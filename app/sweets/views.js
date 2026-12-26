@@ -36,75 +36,301 @@ function subOf(r) {
   return parts.join(' · ') || '—';
 }
 
-/* ---------- أيقونات التابات ---------- */
-/* أيقونة كل تاب حسب نوع الموديول — مش كل التابات نفس أيقونة القائمة */
-var ICON_BY_TYPE = {
-  customer: 'M12 12a4 4 0 100-8 4 4 0 000 8M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1',
-  appt: 'M7 3v3M17 3v3M4 8h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1',
-  job: 'M14 6V5a2 2 0 00-2-2h-0a2 2 0 00-2 2v1M4 7h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1zM9 12h6',
-  part: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
-  group: 'M8 11a3 3 0 100-6 3 3 0 000 6M2 21v-1a5 5 0 015-5h2a5 5 0 015 5v1M17 8a3 3 0 110 6M22 21v-1a5 5 0 00-4-4.9',
-  contract: 'M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h10a1 1 0 001-1V7zM14 3v4h4M9 13h6M9 17h4',
-  service: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',
-  staff: 'M12 12a4 4 0 100-8 4 4 0 000 8M5 21v-1a7 7 0 0114 0v1',
-  record: 'M4 6h16M4 12h16M4 18h10',
-  car: 'M5 17a2 2 0 104 0M15 17a2 2 0 104 0M3 17V11l2-4h10l4 4h2v6h-2M5 17H3M9 17h6',
-  invoice: 'M6 3h12a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6',
-  stock: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'
+/* ---------- أيقونات الموديولات والتابات ----------
+   كل موديول بياخد أيقونة SVG تخصه: بالمفتاح الأول، وبعدين بالنوع، وبعدين بكلمة في الاسم.
+   مفيش fallback موحّد: اللي ملقاش أيقونة بياخد أيقونة من مخزون احتياطي مختلفة،
+   وممنوع تابين في نفس الشاشة يطلعوا بنفس الأيقونة. */
+var MOD_ICON = {
+  /* عملاء وموظفين */
+  staff: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M2 21v-1.5A5.5 5.5 0 017.5 14h3A5.5 5.5 0 0116 19.5V21M17 4.5a3.5 3.5 0 010 7M18 14h.5a4.5 4.5 0 014.5 4.5V21',
+  team: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M2 21v-1.5A5.5 5.5 0 017.5 14h3A5.5 5.5 0 0116 19.5V21M17 4.5a3.5 3.5 0 010 7M18 14h.5a4.5 4.5 0 014.5 4.5V21',
+  customers: 'M12 12a4 4 0 100-8 4 4 0 000 8M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1',
+  clients: 'M12 12a4 4 0 100-8 4 4 0 000 8M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1',
+  patients: 'M12 21a9 9 0 100-18 9 9 0 000 18M7 12h3l2-3 2 5 1-2h2',
+  students: 'M3 9l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5M21 9v5',
+  members: 'M3 6h18v12H3zM8 13a2 2 0 100-4 2 2 0 000 4M5 16c0-1.5 1.5-2 3-2s3 .5 3 2M14 10h4M14 14h3',
+  teachers: 'M3 9l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5M21 9v5',
+  trainers: 'M3 9l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5M21 9v5',
+  translators: 'M12 21a9 9 0 100-18 9 9 0 000 18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  agents: 'M4 8h16v11H4zM9 8V6a1 1 0 011-1h4a1 1 0 011 1v2M4 13h16',
+  suppliers: 'M3 8h11v9H3zM14 11h4l3 3v3h-7M6 20a2 2 0 100-4 2 2 0 000 4M18 20a2 2 0 100-4 2 2 0 000 4',
+
+  /* مواعيد وحصص */
+  appts: 'M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2',
+  visits: 'M13 4a2 2 0 100-4 2 2 0 000 4M12 8l-3 3v4M12 8l3 2 1 4M9 21l1-6M15 21l-1-6',
+  sessions: 'M12 21a9 9 0 100-18 9 9 0 000 18M12 7v5l4 2',
+  schedule: 'M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2M8 13h3M8 17h3',
+  deadlines: 'M12 21a7 7 0 100-14 7 7 0 000 14M12 10v4l3 2M5 4L3 6M19 4l2 2',
+  homeVisits: 'M3 11l9-8 9 8M5 10v10h14V10M12 17a2 2 0 100-4 2 2 0 000 4M9 17v-1a3 3 0 016 0v1',
+  exams: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6zM12 15a3 3 0 100-6 3 3 0 000 6',
+  halaqat: 'M4 4h7v16H4zM13 4h7v16h-7zM11 4v16',
+  shifts: 'M12 21a9 9 0 100-18 9 9 0 000 18M12 7v5l4 2',
+
+  /* خطط وروشتات ومتابعة */
+  plans: 'M9 4h6v3H9zM7 4H5v17h14V4h-2M9 12h6M9 16h4',
+  tasks: 'M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1M8 12l3 3 5-6',
+  procs: 'M9 4h6v3H9zM7 4H5v17h14V4h-2M9 12h6M9 16h4',
+  treatments: 'M8 3c2 0 3 1 4 1s2-1 4-1 3 2 3 5c0 4-2 4-2 7s-1 6-2 6-1-4-2-4-1 4-2 4-2-3-2-6-2-3-2-7c0-3 1-5 3-5',
+  rx: 'M14.5 3.5l6 6a4 4 0 01-5.7 5.7l-6-6a4 4 0 015.7-5.7M11.5 6.5l6 6',
+  vaccines: 'M17 3l4 4M15 5l4 4M13 7l4 4-8 8H5v-4zM11 9l4 4',
+  recalls: 'M15 18H9a1 1 0 01-1-1v-1l2-2v-4a4 4 0 118 0v4l2 2v1a1 1 0 01-1 1M10 21h4',
+  exercises: 'M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12',
+  progress: 'M4 19V5M4 19h16M7 15l4-5 3 3 4-6',
+  certs: 'M12 14a5 5 0 100-10 5 5 0 000 10M8.5 13L7 22l5-3 5 3-1.5-9',
+  courses: 'M4 4h7v16H4zM13 4h7v16h-7zM11 4v16',
+  school: 'M3 21V9l9-5 9 5v12M9 21v-6h6v6M3 21h18',
+  tests: 'M9 3h6M10 3v5l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9',
+  lens: 'M3 14a3 3 0 116 0 3 3 0 01-6 0M15 14a3 3 0 116 0 3 3 0 01-6 0M9 14h6M3 14V9M21 14V9',
+
+  /* أوردرات وشغل */
+  orders: 'M3 4h2l2.5 11h11L21 7H6M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2',
+  jobs: 'M14.5 3a5 5 0 00-4.7 6.8L3 16.6V21h4.4l6.8-6.8A5 5 0 0021 9.5l-3 1.5-2.5-2.5z',
+  tickets: 'M3 9V7h18v2a2 2 0 000 4v2H3v-2a2 2 0 000-4zM9 7v12',
+  repairs: 'M14.5 3a5 5 0 00-4.7 6.8L3 16.6V21h4.4l6.8-6.8A5 5 0 0021 9.5l-3 1.5-2.5-2.5z',
+  printJobs: 'M7 8V3h10v5M7 18H5a1 1 0 01-1-1v-6a1 1 0 011-1h14a1 1 0 011 1v6a1 1 0 01-1 1h-2M7 14h10v7H7z',
+  install: 'M15 3l6 6-3 3-2-2-7 7-3 1 1-3 7-7-2-2z',
+  installs: 'M15 3l6 6-3 3-2-2-7 7-3 1 1-3 7-7-2-2z',
+  projects: 'M12 3v5M6 21v-4M18 21v-4M6 17h12M6 13h12v4H6zM9 8h6v4H9z',
+
+  /* توصيل واستلام */
+  deliveries: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4M18 19a2 2 0 100-4 2 2 0 000 4',
+  delivery: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4M18 19a2 2 0 100-4 2 2 0 000 4',
+  moves: 'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',
+  shipments: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4M18 19a2 2 0 100-4 2 2 0 000 4',
+  pickups: 'M3 8l9-5 9 5v8l-9 5-9-5zM8 12l4-2 4 2M12 10V3',
+  pickup: 'M13 4a2 2 0 100-4 2 2 0 000 4M12 8l-3 3v4M12 8l3 2 1 4M9 21l1-6M15 21l-1-6',
+  fleet: 'M5 17a2 2 0 104 0M15 17a2 2 0 104 0M3 17V11l2-4h10l4 4h2v6h-2M5 17H3M9 17h6',
+  cars: 'M5 17a2 2 0 104 0M15 17a2 2 0 104 0M3 17V11l2-4h10l4 4h2v6h-2M5 17H3M9 17h6',
+
+  /* مخزون وخامات */
+  parts: 'M12 15a3 3 0 100-6 3 3 0 000 6M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1',
+  raw: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  supplies: 'M10 3h4v3l2 3v12H8V9l2-3zM8 13h8',
+  products: 'M10 3h4v3l2 3v12H8V9l2-3zM8 13h8',
+  stocktake: 'M9 4h6v3H9zM7 4H5v17h14V4h-2M9 13l2 2 4-4',
+  samples: 'M12 3s6 6.5 6 10a6 6 0 01-12 0c0-3.5 6-10 6-10z',
+  fruit: 'M12 8c0-2 2-4 5-4 0 3-2 5-5 5M12 8c-3-1-6 1-6 5s3 8 6 8 6-4 6-8-3-6-6-5M12 4v3',
+  mixes: 'M9 3h6M10 3v5l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9',
+  mix: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 3v9l7 5M12 12L5 17',
+  batches: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
+  runs: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  items: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  units: 'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1M11 18h2',
+  devices: 'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1M11 18h2',
+  kitchen: 'M12 3s5 4 5 8a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1 0 1-4 1-7z',
+  recipes: 'M6 3h12v18l-6-4-6 4zM9 8h6M9 12h6',
+  paper: 'M6 3h9l3 3v15H6zM9 8h6M9 12h6M9 16h4',
+  tables: 'M3 9h18M6 9v11M18 9v11M6 14h12',
+
+  /* فلوس وفواتير */
+  invoices: 'M6 3h12a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6',
+  fees: 'M2 7h20v10H2zM12 15a3 3 0 100-6 3 3 0 000 6M5 10h.01M19 14h.01',
+  payments: 'M3 6h18v12H3zM3 10h18M7 14h3',
+  payroll: 'M2 7h20v10H2zM12 15a3 3 0 100-6 3 3 0 000 6M5 10h.01M19 14h.01',
+  expenses: 'M3 7h16a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7V6a2 2 0 012-2h11M17 13h.01',
+  installments: 'M3 6h18v12H3zM3 10h18M7 14h3M16 14h1',
+  prices: 'M20 4h-6L3 15l6 6L20 10zM15 6h.01',
+  quotes: 'M6 3h9l4 4v14H6zM9 9h6M9 13h6M9 17h4',
+  discount: 'M6 18L18 6M8 6a2 2 0 100 4 2 2 0 000-4M16 14a2 2 0 100 4 2 2 0 000-4',
+  offers: 'M6 18L18 6M8 6a2 2 0 100 4 2 2 0 000-4M16 14a2 2 0 100 4 2 2 0 000-4',
+  calc: 'M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',
+  declarations: 'M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h10a1 1 0 001-1V7zM14 3v4h4M9 14l2 2 4-4',
+  docs: 'M3 6h6l2 2h10v11H3z',
+  meters: 'M12 21a9 9 0 110-18 9 9 0 010 18M12 12l4-4M12 12h.01',
+
+  /* بيع وتجارة */
+  purchases: 'M3 6h11l-1 9H6zM3 6L2 3H0M6 20a1 1 0 100-2 1 1 0 000 2M14 20a1 1 0 100-2 1 1 0 000 2M15 9h7M18.5 5.5v7',
+  returns: 'M4 10h11a4 4 0 010 8H9M4 10l4-4M4 10l4 4',
+  waste: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  sizes: 'M3 9l6-6 12 12-6 6zM8 8l2 2M11 5l2 2M5 11l2 2',
+  cuts: 'M6 6a2 2 0 100 4 2 2 0 000-4M6 14a2 2 0 100 4 2 2 0 000-4M8 8l12 12M20 4L8 16',
+  seasons: 'M4 20c8 2 14-4 14-12V4h-4C6 4 2 10 4 20zM4 20l8-8',
+  tradein: 'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',
+  occasions: 'M4 20h16M5 20v-6a2 2 0 012-2h10a2 2 0 012 2v6M9 12V9M12 12V9M15 12V9M9 6a1 1 0 100-2 1 1 0 000 2M12 6a1 1 0 100-2 1 1 0 000 2M15 6a1 1 0 100-2 1 1 0 000 2',
+  extras: 'M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1M12 8v8M8 12h8',
+  warranty: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',
+  incidents: 'M12 3l9 16H3zM12 9v5M12 17h.01',
+  leads: 'M12 21a9 9 0 100-18 9 9 0 000 18M12 16a4 4 0 100-8 4 4 0 000 8M12 13a1 1 0 100-2 1 1 0 000 2',
+  age: 'M12 21a9 9 0 110-18 9 9 0 010 18M12 12l4-4M12 12h.01',
+  daily: 'M12 17a5 5 0 100-10 5 5 0 000 10M12 2v2M12 20v2M4 12H2M22 12h-2M6 6L4.5 4.5M19.5 19.5L18 18M18 6l1.5-1.5M4.5 19.5L6 18',
+  contracts: 'M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h5M14 3v4h4M20 12l-6 6-3 1 1-3 6-6z',
+  packages: 'M4 9h16v4H4zM5 13v8h14v-8M12 9v12M12 9C9 9 7 8 7 6a2 2 0 014 0c0 2 1 3 1 3M12 9c3 0 5-1 5-3a2 2 0 00-4 0c0 2-1 3-1 3',
+  subs: 'M4 9a5 5 0 015-5h9M18 4l-3-2M18 4l-3 2M20 15a5 5 0 01-5 5H6M6 20l3 2M6 20l3-2',
+  services: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',
+  powers: 'M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h5M14 3v4h4M20 12l-6 6-3 1 1-3 6-6z',
+  progressBar: 'M4 19V5M4 19h16M7 15l4-5 3 3 4-6'
 };
-var ICON_BY_KEY = [
-  [/car|vehicle|عربي/i, 'car'],
-  [/invoice|bill|فاتور/i, 'invoice'],
-  [/item|part|stock|صنف|قط/i, 'stock'],
-  [/staff|teacher|employee|موظف|مدرس|فنان/i, 'staff'],
-  [/group|مجموع/i, 'group'],
-  [/contract|عقد|اشتراك/i, 'contract'],
-  [/appt|appoint|موعد|مواعي/i, 'appt'],
-  [/customer|client|عميل|طالب|مريض|عضو/i, 'customer'],
-  [/job|order|أمر|امر|شغل/i, 'job']
+/* مخزون احتياطي: أيقونات مختلفة بتتوزع لو حصل تعارض أو مفيش أيقونة مناسبة */
+var ICON_RESERVE = [
+  'M4 5h16v14H4zM4 10h16M10 10v9',
+  'M12 3l8 4v10l-8 4-8-4V7zM12 11v10M4 7l8 4 8-4',
+  'M3 12h4l2-5 3 10 2-5h4',
+  'M7 4h10v6a5 5 0 01-10 0zM12 15v4M8 21h8',
+  'M6 3h12v18H6zM9 7h6M9 11h6M9 15h3',
+  'M4 12a8 8 0 1116 0 8 8 0 01-16 0M8 12h8M12 8v8',
+  'M12 3v18M3 12h18M5 5l14 14M19 5L5 19',
+  'M5 7h14l-2 13H7zM9 7V4h6v3M9 11v5M15 11v5',
+  'M4 6h7l9 9-4 4-9-9zM7 9l2 2',
+  'M3 20V9l4-3 4 3v11M13 20V5l4-2 4 2v15M3 20h18'
 ];
-function modTabIcon(m) {
-  if (!m) return TAB_ICON.list;
-  var f = (m.fields || []).filter(function (x) { return x.type === 'items'; })[0];
-  if (f) return 'M6 3h12a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6';
-  if (ICON_BY_TYPE[m.t]) return ICON_BY_TYPE[m.t];
+var ICON_BY_TYPE = {
+  customer: MOD_ICON.customers,
+  appt: MOD_ICON.appts,
+  job: MOD_ICON.jobs,
+  part: MOD_ICON.parts,
+  group: 'M8 11a3 3 0 100-6 3 3 0 000 6M2 21v-1a5 5 0 015-5h2a5 5 0 015 5v1M17 8a3 3 0 110 6M22 21v-1a5 5 0 00-4-4.9',
+  contract: MOD_ICON.contracts,
+  service: MOD_ICON.services,
+  staff: MOD_ICON.staff,
+  record: 'M4 6h16M4 12h16M4 18h10',
+  car: MOD_ICON.cars,
+  invoice: MOD_ICON.invoices,
+  stock: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  asset: MOD_ICON.units,
+  contract2: MOD_ICON.contracts,
+  pickup: MOD_ICON.pickups,
+  install: MOD_ICON.install,
+  flow: 'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',
+  sched: MOD_ICON.appts,
+  recur: MOD_ICON.subs,
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'
+};
+/* كلمات مفتاحية إنجليزية/عربية — احتياطي أخير قبل المخزون */
+var ICON_BY_WORD = [
+  [/recall|متابع|تذكير/i, 'recalls'],
+  [/rx|prescri|روشت|وصف/i, 'rx'],
+  [/plan|خطة|خطط/i, 'plans'],
+  [/staff|doctor|tech|موظف|فني|طبيب|أطباء|مدرس|مدرب|خبير/i, 'staff'],
+  [/supplier|vendor|مورد/i, 'suppliers'],
+  [/purchas|توريد|مشتري/i, 'purchases'],
+  [/waste|تالف|مرتجع|هالك/i, 'waste'],
+  [/deliver|توصيل|تسليم/i, 'deliveries'],
+  [/pickup|استلام/i, 'pickups'],
+  [/price|سعر|أسعار/i, 'prices'],
+  [/offer|عرض|عروض/i, 'offers'],
+  [/discount|خصم/i, 'discount'],
+  [/return|مرتجع|استبدال/i, 'returns'],
+  [/invoice|فاتور/i, 'invoices'],
+  [/fee|رسوم|مصاريف/i, 'fees'],
+  [/pay|دفع|دفعة|دفعات/i, 'payments'],
+  [/order|طلب|أوردر|طلبات/i, 'orders'],
+  [/appt|appoint|موعد|مواعي|حجز/i, 'appts'],
+  [/session|حصة|حصة|جلس/i, 'sessions'],
+  [/course|كورس/i, 'courses'],
+  [/cert|شهاد/i, 'certs'],
+  [/stock|مخزون|جرد/i, 'stocktake'],
+  [/part|قط/i, 'parts'],
+  [/car|سيار|عربي/i, 'cars'],
+  [/table|طاول/i, 'tables'],
+  [/kitchen|مطبخ/i, 'kitchen'],
+  [/recipe|وصف/i, 'recipes'],
+  [/batch|تشغيل/i, 'batches'],
+  [/lab|معمل|تحليل/i, 'tests'],
+  [/exam|فحص|كشف/i, 'exams'],
+  [/vaccin|تطعيم/i, 'vaccines'],
+  [/lead|عميل محتمل/i, 'leads'],
+  [/member|عضو/i, 'members'],
+  [/student|طالب|طلبة/i, 'students'],
+  [/group|مجموع/i, 'group'],
+  [/contract|عقد|عقود/i, 'contracts'],
+  [/task|مهمة|مهام/i, 'tasks'],
+  [/doc|مستند/i, 'docs'],
+  [/payroll|مرتب/i, 'payroll'],
+  [/expense|مصروف/i, 'expenses'],
+  [/shift|وردي/i, 'shifts'],
+  [/sample|عينة|عينات/i, 'samples'],
+  [/warranty|ضمان/i, 'warranty'],
+  [/incident|حادث|بلاغ/i, 'incidents'],
+  [/project|مشروع/i, 'projects'],
+  [/fleet|أسطول/i, 'fleet'],
+  [/ship|شحنة|شحن/i, 'shipments'],
+  [/quote|عرض سعر/i, 'quotes'],
+  [/course|دورة/i, 'courses'],
+  [/print|طباعة/i, 'printJobs'],
+  [/size|مقاس/i, 'sizes'],
+  [/season|موسم/i, 'seasons'],
+  [/cut|قص/i, 'cuts'],
+  [/exercise|تمرين/i, 'exercises'],
+  [/translat|ترجم/i, 'translators'],
+  [/job|شغل|أمر شغل/i, 'jobs'],
+  [/customer|client|عميل|عملاء|مريض/i, 'customers']
+];
+function hashStr(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+/* أيقونة الموديول: مفتاح → نوع → كلمة في الاسم */
+function modIcon(m) {
+  if (!m) return ICON_RESERVE[0];
+  if (MOD_ICON[m.k]) return MOD_ICON[m.k];
   var probe = String(m.k || '') + ' ' + String(m.label || '');
-  for (var i = 0; i < ICON_BY_KEY.length; i++) if (ICON_BY_KEY[i][0].test(probe)) return ICON_BY_TYPE[ICON_BY_KEY[i][1]];
-  return TAB_ICON.list;
+  for (var i = 0; i < ICON_BY_WORD.length; i++) if (ICON_BY_WORD[i][0].test(probe)) { var v = MOD_ICON[ICON_BY_WORD[i][1]]; if (v) return v; }
+  if (ICON_BY_TYPE[m.t]) return ICON_BY_TYPE[m.t];
+  return ICON_RESERVE[hashStr(String(m.k || '')) % ICON_RESERVE.length];
 }
+var modTabIcon = modIcon;
 var TAB_ICON = {
   home: 'M3 11l9-8 9 8M5 10v10h14V10',
-  list: 'M4 6h16M4 12h16M4 18h16',
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
   camp: 'M4 5h16v12H8l-4 4z',
   rep: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   alert: 'M12 3l9 16H3zM12 9v5M12 17h.01',
-  more: 'M4 7h16M4 12h16M4 17h16'
+  more: 'M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01',
+  sell: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2'
 };
 /* أرقام كروت الإحصاء: لاتينية — ١ و٠ العربي-هندي بيتقروا شرطة/نقطة في الكارت الكبير */
 function statNum(v) { return groupNum(Math.round(num(v) * 100) / 100); }
+/* تابات التطبيق: بنحترم tabs اللي المجال كاتبه، وبنكمّل الباقي من الموديولات الظاهرة */
+function tabMods() {
+  var mods = MODS(), out = [], cap = D().sellTab ? 2 : 3;
+  var want = D().tabs;
+  if (Array.isArray(want) && want.length) {
+    want.forEach(function (k) {
+      var m = mods.filter(function (x) { return x.k === k; })[0];
+      if (m && out.indexOf(m) < 0) out.push(m);
+    });
+  }
+  if (!out.length) out = navMods();
+  /* لو المجال سمّى تاب أو اتنين بس، بنكمّل من باقي الأقسام الظاهرة عشان التاب بار مايبقاش فاضي */
+  navMods().forEach(function (m) { if (out.length < cap && out.indexOf(m) < 0) out.push(m); });
+  return out.slice(0, cap);
+}
+/* ممنوع تابين بنفس الأيقونة: اللي بيتعارض بياخد أيقونة تانية من المخزون */
+function dedupeTabIcons(list) {
+  var seen = {};
+  list.forEach(function (t) { if (t.k === 'home' || t.k === 'more' || t.k === 'campaigns' || t.k === 'reports' || t.k === 'risk' || t.k === 'sell') seen[t.icon] = 1; });
+  list.forEach(function (t) {
+    if (t.k.indexOf('mod:') !== 0) return;
+    if (!seen[t.icon]) { seen[t.icon] = 1; return; }
+    var h = hashStr(t.k), pick = '';
+    for (var i = 0; i < ICON_RESERVE.length; i++) {
+      var c = ICON_RESERVE[(h + i) % ICON_RESERVE.length];
+      if (!seen[c]) { pick = c; break; }
+    }
+    if (pick) { t.icon = pick; seen[pick] = 1; }
+  });
+  return list;
+}
 function tabDefs() {
-  var mods = MODS(), navs = navMods();
-  var sellTab = { k: 'sell', label: 'بيع', icon: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2' };
+  var mods = MODS(), picks = tabMods();
+  var sellTab = { k: 'sell', label: 'بيع', icon: TAB_ICON.sell };
   if (D().sellTab) {
     var out2 = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }, sellTab];
-    navs.slice(0, 2).forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: modTabIcon(m) }); });
+    picks.forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: modIcon(m) }); });
     out2.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
-    return out2;
+    return dedupeTabIcons(out2);
   }
   if (mods.length === 1) {
-    return [
+    return dedupeTabIcons([
       { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
-      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: modTabIcon(mods[0]) },
+      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: modIcon(mods[0]) },
       { k: 'campaigns', label: 'الحملات', icon: TAB_ICON.camp },
       { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
       { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
-    ];
+    ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
-  navs.slice(0, 3).forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: modTabIcon(m) }); });
-  if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext.risk.label || 'في خطر'), icon: TAB_ICON.alert });
+  picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: modIcon(m) }); });
+  if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
-  return out;
+  return dedupeTabIcons(out);
 }
 
 /* ---------- الرئيسية ---------- */
@@ -136,7 +362,7 @@ function attSectionHTML(m) {
   var list = mrecs(m.k);
   return '<div class="sec"><div class="sec-head"><h2>' + esc((D().attendance || {}).label || 'حضور النهاردة') + '</h2><span class="hint">' + attCountLine(m) + '</span></div><div class="card tight">' +
     (list.length ? list.slice(0, 40).map(function (r) {
-      return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(recTitle(r)) + '</div><div class="l-sub">' + esc(subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
+      return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(typeof rowTitle === 'function' ? rowTitle(m, r) : recTitle(r)) + '</div><div class="l-sub">' + esc(typeof rowSub === 'function' ? rowSub(m, r) : subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
 function viewHome() {
@@ -301,6 +527,7 @@ function viewWeek() {
   return h;
 }
 function viewReports() {
+  if (typeof viewReportsSmart === 'function') return viewReportsSmart();
   var m = UI.month || monthOf(todayISO()), s = monthStats(m);
   var h = '<div class="sec"><div class="sec-head"><h2>التقارير</h2><span class="hint">' + esc(monthLabel(m)) + '</span></div>' +
     '<div class="btn-row"><button class="btn sm" data-a="month-prev" type="button">الشهر السابق</button>' +
@@ -345,10 +572,13 @@ function viewMore() {
     '<div class="kv"><span class="k">الموبايل</span><span class="v mono">' + esc(s.phone || '—') + '</span></div>' +
     '<div class="kv"><span class="k">العنوان</span><span class="v">' + esc(s.address || '—') + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn block" data-a="edit-shop" type="button">تعديل البيانات</button></div></div></div>';
+  /* أقسام الشغل: كل موديول في التطبيق له طريق من هنا — حتى اللي مش في التابات */
+  h += '<div class="sec"><div class="sec-head"><h2>أقسام الشغل</h2><span class="hint">' + arNum(MODS().length) + '</span></div><div class="card tight">' + MODS().map(function (m) {
+    var n = mrecs(m.k).length;
+    return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
+      '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
+  }).join('') + '</div></div>';
   if (MODS().length > 1) {
-    h += '<div class="sec"><div class="sec-head"><h2>أقسام الشغل</h2></div><div class="card tight">' + MODS().map(function (m) {
-      return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + arNum(mrecs(m.k).length) + ' ' + esc(m.one) + '</div></div><span class="mono">›</span></div>';
-    }).join('') + '</div></div>';
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
   }
@@ -368,9 +598,15 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>الحماية والنسخ</h2></div><div class="card">' +
     '<div class="kv"><span class="k">قفل الشاشة</span><span class="v">' + ((DB.meta || {}).pin ? 'شغال' : 'متوقف') + '</span></div>' +
     '<div class="kv"><span class="k">آخر حفظ</span><span class="v mono">' + esc(lastSavedText()) + '</span></div>' +
+    '<div class="kv"><span class="k">آخر نسخة احتياطية</span><span class="v">' + esc(backupInfo().txt) + '</span></div>' +
     '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
-    '<div class="btn-row mt12"><button class="btn block" data-a="theme-open" type="button">شكل التطبيق (لون وشعار ووضع ليلي)</button></div>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="users-open" type="button">المستخدمين والصلاحيات</button></div>' +
+    '<div class="btn-row mt8"><button class="btn block" data-a="branches-open" type="button">الفروع</button></div>' +
+    (typeof I18N_READY !== 'undefined' && I18N_READY
+      ? '<div class="btn-row mt8"><button class="btn block" data-a="lang-open" type="button">' + (typeof tr === 'function' ? tr('اللغة') : 'اللغة') + ': ' + (typeof langNow === 'function' && langNow() === 'en' ? 'English' : 'عربي') + '</button></div>'
+      : '') +
+    '<div class="btn-row mt8"><button class="btn block" data-a="theme-open" type="button">شكل التطبيق (لون وشعار ووضع ليلي)</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="bill-settings" type="button">إعدادات الفاتورة (ضريبة وخصم وترقيم)</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="pin-set" type="button">' + ((DB.meta || {}).pin ? 'تغيير الرقم السري' : 'تشغيل قفل الشاشة') + '</button></div>' +
     '<div class="btn-row"><button class="btn block" data-a="backup" type="button">تنزيل نسخة احتياطية</button>' +
@@ -386,7 +622,9 @@ function viewMore() {
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +
     (hasSales() ? '<div class="kv"><span class="k">مبيعات</span><span class="v mono">' + arNum(DB.sales.length) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn block danger" data-a="wipe" type="button">ابدأ من الأول (مسح كل البيانات)</button></div></div></div>';
-  h += '<div class="hintline center">' + esc(D().name) + ' · نسخة ' + arNum(APP_VER) + (BUILD_ID ? ' · بناء ' + esc(BUILD_ID) : '') + ' · البيانات على جهازك</div>';
+  /* فوتر المزيد: اسم التطبيق ورقم النسخة بس — مفيش أي معرّف بناء داخلي قدام العميل */
+  h += '<div class="hintline center">' + esc(D().name) + ' · نسخة ' + arNum(APP_VER) + '</div>' +
+    '<div class="hintline center">البيانات على جهازك</div>';
   return h;
 }
 function lastSavedText() {
@@ -423,7 +661,7 @@ function render(keep) {
     tb.innerHTML = tabs.map(function (t) {
       var on = !UI.rec && t.k === cur;
       return '<button class="tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + attr(t.k) + '" type="button"' + (on ? ' aria-current="page"' : '') + '>' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(t.label) + '</span></button>';
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(typeof tr === 'function' ? tr(t.label) : t.label) + '</span></button>';
     }).join('') + '<a class="nd-credit" href="' + attr(creditHref()) + '" target="_blank" rel="noopener">من نكست ديجيتال</a>';
   }
   var v = $('#view');
@@ -436,11 +674,13 @@ function render(keep) {
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
   else v.innerHTML = viewMore();
   if (!keep) window.scrollTo(0, 0);
+  if (typeof translateDOM === 'function') { try { translateDOM(document.body); } catch (e5) {} }
 }
 
 /* سطر الإصدار — للمطور والدعم بس، مش على وش التطبيق */
 function appVersionLine() {
   var b = (typeof window !== 'undefined' && window.ND_BUILD) ? String(window.ND_BUILD) : '';
   var v = (typeof APP_VER !== 'undefined') ? APP_VER : '';
-  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.6') + (v ? ' · محرّك ' + v : '') + (b ? ' · بناء ' + b : '');
+  var build = (b && b !== 'dev') ? ' · بناء ' + b : '';
+  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.6') + (v ? ' · محرّك ' + v : '') + build;
 }

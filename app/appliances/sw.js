@@ -1,6 +1,6 @@
 /* appliances — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'appliances-ac7185';
-var ASSETS = ["./","index.html","style.css?v=ac7185","manifest.webmanifest","domain.js?v=ac7185","core.js?v=ac7185","license.js?v=ac7185","modules.js?v=ac7185","views.js?v=ac7185","risk.js?v=ac7185","campaigns.js?v=ac7185","sheets.js?v=ac7185","ops.js?v=ac7185","export.js?v=ac7185","billing.js?v=ac7185","status.js?v=ac7185","approve.js?v=ac7185","booking.js?v=ac7185","search.js?v=ac7185","boot.js?v=ac7185","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'appliances-e7f063';
+var ASSETS = ["./","index.html","style.css?v=e7f063","manifest.webmanifest","domain.js?v=e7f063","core.js?v=e7f063","license.js?v=e7f063","modules.js?v=e7f063","views.js?v=e7f063","risk.js?v=e7f063","campaigns.js?v=e7f063","sheets.js?v=e7f063","ops.js?v=e7f063","export.js?v=e7f063","billing.js?v=e7f063","status.js?v=e7f063","approve.js?v=e7f063","booking.js?v=e7f063","search.js?v=e7f063","reports.js?v=e7f063","users.js?v=e7f063","branches.js?v=e7f063","i18n.js?v=e7f063","boot.js?v=e7f063","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

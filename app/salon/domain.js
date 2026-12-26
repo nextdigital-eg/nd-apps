@@ -11,11 +11,11 @@ window.DOMAIN = {
   record: { key: 'appts', label: 'المواعيد', one: 'موعد', title: 'title' },
   seed: {
     records: [
-      { title: 'منة إبراهيم — قص وتصفيف', clientId: { ref: 0 }, serviceId: { ref: 0 }, staffId: { ref: 0 }, time: '11:00', price: 250, daysAgo: 0, status: 'booked' },
-      { title: 'سارة فؤاد — صبغة كاملة', clientId: { ref: 1 }, serviceId: { ref: 1 }, staffId: { ref: 1 }, time: '13:30', price: 700, daysAgo: 0, status: 'booked' },
-      { title: 'هبة سامي — ماني كير', clientId: { ref: 2 }, serviceId: { ref: 2 }, staffId: { ref: 0 }, time: '16:00', price: 180, daysAgo: 1, status: 'done' },
-      { title: 'نورهان عادل — بروتين', clientId: { ref: 3 }, serviceId: { ref: 3 }, staffId: { ref: 1 }, time: '12:00', price: 1200, daysAgo: 3, status: 'done' },
-      { title: 'مي محمود — تسريح', clientId: { ref: 4 }, serviceId: { ref: 0 }, staffId: { ref: 0 }, time: '18:00', price: 300, daysAgo: 5, status: 'noshow' }
+      { title: 'منة إبراهيم — قص وتصفيف', time: '11:00', price: 250, daysAgo: 0, status: 'booked' },
+      { title: 'سارة فؤاد — صبغة كاملة', time: '13:30', price: 700, daysAgo: 0, status: 'booked' },
+      { title: 'هبة سامي — ماني كير', time: '16:00', price: 180, daysAgo: 1, status: 'done' },
+      { title: 'نورهان عادل — بروتين', time: '12:00', price: 1200, daysAgo: 3, status: 'done' },
+      { title: 'مي محمود — تسريح', time: '18:00', price: 300, daysAgo: 5, status: 'noshow' }
     ],
     payments: [ { r: 2, amount: 180, daysAgo: 1 }, { r: 3, amount: 600, daysAgo: 3 } ],
     mods: {
@@ -39,8 +39,8 @@ window.DOMAIN = {
   sales: { enabled: true },
   stock: { enabled: false },
   attendance: { enabled: false },
-  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'services', priceField: 'price', customerMod: 'clients', from: '10:00', to: '20:00', step: 60, days: 7, deposit: 50 } },
   shift: false,
+  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: '', priceField: 'price', customerMod: 'clients', from: '10:00', to: '22:00', step: 45, days: 7, deposit: 50 } },
   modules: [
     {
       k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',

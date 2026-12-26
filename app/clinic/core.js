@@ -123,7 +123,8 @@ function fmtNum(v) {
   return groupNum(n);
 }
 function money(v) {
-  var n = Math.round(num(v) * 100) / 100;
+  /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
+  var n = Math.round(num(v));
   return fmtNum(n) + '\u00a0ج.م';
 }
 function todayISO(d) { var x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
@@ -425,6 +426,37 @@ function seed() {
     var at = new Date(); at.setDate(at.getDate() - (s.daysAgo || 0)); at.setHours(12, 0, 0, 0);
     return { id: uid('sl'), at: at.toISOString(), date: todayISO(at), recId: idx(s.r), recName: r[titleKey()] || '', qty: s.qty || 1, price: price, cost: cost, total: Math.round(price * (s.qty || 1) * 100) / 100, pay: s.pay || 'cash' };
   });
+  /* الديمو: مبيعات موزّعة على آخر 30 يوم + مصروفات معقولة، عشان التقارير
+     والرسم يبقوا حيّين والصافي يطلع موجب (ديمو بيوري خسارة = أسوأ انطباع) */
+  if (!DB.sales.length && hasSales()) {
+    var priceK = st().price || 'price';
+    var pool = rs.filter(function (r) { return num(r[priceK]) > 0; });
+    if (pool.length) {
+      var DAYS_BACK = 30, N = Math.max(16, Math.min(24, pool.length * 4));
+      for (var i2 = 0; i2 < N; i2++) {
+        var rr2 = pool[i2 % pool.length];
+        var back = Math.floor((i2 * 7) % DAYS_BACK);
+        var at3 = new Date(); at3.setDate(at3.getDate() - back); at3.setHours(11 + (i2 % 8), 0, 0, 0);
+        var pv2 = num(rr2[priceK]) * (i2 % 5 === 0 ? 2 : 1);
+        DB.sales.push({
+          id: uid('sl'), at: at3.toISOString(), date: todayISO(at3), recId: rr2.id,
+          recName: rr2[titleKey()] || '', qty: i2 % 5 === 0 ? 2 : 1,
+          price: num(rr2[priceK]), cost: Math.round(num(rr2[priceK]) * 0.42 * 100) / 100,
+          total: pv2, pay: 'cash'
+        });
+      }
+      /* مصروفات شهرية واقعية (حوالي 30% من الإيراد) */
+      if (!DB.expenses || !DB.expenses.length) {
+        var rev0 = sum(DB.sales, function (x) { return x.total; });
+        var expTotal = Math.round(rev0 * 0.3 / 100) * 100;
+        var parts = [['إيجار', 0.55], ['كهربا ومياه', 0.2], ['بضاعة ومستلزمات', 0.25]];
+        DB.expenses = parts.map(function (pp, ix) {
+          var d0 = new Date(); d0.setDate(d0.getDate() - (2 + ix * 6));
+          return { id: uid('ex'), label: pp[0], amount: Math.round(expTotal * pp[1]), date: todayISO(d0) };
+        });
+      }
+    }
+  }
   DB.att = (sd.att || []).map(function (a) { return { id: uid('at'), recId: idx(a.r), date: a.daysAgo ? shiftISO(t, -a.daysAgo) : t }; });
   seedModules();
   /* مراجع السجلات: customerId: {ref:0} أو '#0' أو {mod:'customers', i:0} */

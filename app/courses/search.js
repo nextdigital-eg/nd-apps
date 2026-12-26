@@ -102,6 +102,11 @@ function bellItems() {
     var pend = mrecs(bm.k).filter(function (r) { return r.book && r.book.dep && !r.book.paid; });
     if (pend.length) out.push({ t: 'عربون مستني تأكيد', n: pend.length, tab: 'mod:' + bm.k, tone: 'booked' });
   }
+  /* نسخة احتياطية متأخرة */
+  if (typeof backupInfo === 'function') {
+    var bi = backupInfo();
+    if (bi.need) out.push({ t: 'اعمل نسخة احتياطية', n: 1, tab: 'more', tone: 'noshow' });
+  }
   /* صيانة مستحقة */
   if (typeof maintOn === 'function' && maintOn()) {
     var ml = maintList();

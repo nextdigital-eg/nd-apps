@@ -1,6 +1,6 @@
 /* beauty — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'beauty-8c2480';
-var ASSETS = ["./","index.html","style.css?v=8c2480","manifest.webmanifest","domain.js?v=8c2480","core.js?v=8c2480","license.js?v=8c2480","modules.js?v=8c2480","views.js?v=8c2480","risk.js?v=8c2480","campaigns.js?v=8c2480","sheets.js?v=8c2480","ops.js?v=8c2480","export.js?v=8c2480","billing.js?v=8c2480","status.js?v=8c2480","approve.js?v=8c2480","booking.js?v=8c2480","search.js?v=8c2480","boot.js?v=8c2480","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'beauty-5f2217';
+var ASSETS = ["./","index.html","style.css?v=5f2217","manifest.webmanifest","domain.js?v=5f2217","core.js?v=5f2217","license.js?v=5f2217","modules.js?v=5f2217","views.js?v=5f2217","risk.js?v=5f2217","campaigns.js?v=5f2217","sheets.js?v=5f2217","ops.js?v=5f2217","export.js?v=5f2217","billing.js?v=5f2217","status.js?v=5f2217","approve.js?v=5f2217","booking.js?v=5f2217","search.js?v=5f2217","reports.js?v=5f2217","users.js?v=5f2217","branches.js?v=5f2217","i18n.js?v=5f2217","boot.js?v=5f2217","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

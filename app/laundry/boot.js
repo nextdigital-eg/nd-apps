@@ -28,12 +28,20 @@ function openApp() {
   }
   migrate();
   if (typeof applyTheme === 'function') applyTheme();
+  if (typeof applyLang === 'function') applyLang();
   snapshot(false);
   if (DB.meta && DB.meta.pin) showLock(); else startApp();
 }
-function startApp() { hideLock(); if (!UI.tab) UI.tab = 'home'; render(); }
+function startApp() {
+  hideLock();
+  if (typeof usersOn === 'function' && usersOn() && !currentUser()) { userPickSheet(); return; }
+  if (!UI.tab) UI.tab = 'home';
+  render();
+}
 function readFields(mod) {
   var out = {}, err = '';
+  var brEl = document.getElementById('f-branch');
+  if (brEl && typeof branchesOn === 'function' && branchesOn()) out.branch = brEl.value || '';
   mfields(mod).forEach(function (f) {
     if (f.type === 'items') {
       out[f.k] = (typeof itemsReadSheet === 'function') ? itemsReadSheet() : [];
@@ -408,6 +416,7 @@ function onClick(e) {
       if (!ir.ok) { toast(ir.err, true); break; }
       render();
       toast('اتصدرت فاتورة ' + ir.no + ' — ' + money(ir.total));
+      if (typeof logAct === 'function') logAct('فاتورة ' + ir.no, money(ir.total));
       break;
     }
     case 'book-open': bookSheet(); break;
@@ -562,6 +571,64 @@ function onClick(e) {
     case 'export-csv': exportCSV(); break;
     case 'edit-shop': shopSheet(); break;
     case 'search-open': searchSheet(); break;
+    case 'users-open': usersSheet(); break;
+    case 'lang-open': langSheet(); break;
+    case 'lang-set': langSet(el.dataset.v); closeSheet(); toast(el.dataset.v === 'en' ? 'Language: English' : 'اللغة: عربي'); break;
+    case 'branches-open': branchesSheet(); break;
+    case 'branch-add': { var bn = (document.getElementById('br-name') || {}).value || ''; if (!String(bn).trim()) { toast('اكتب اسم الفرع', true); break; } branchAdd(bn); branchesSheet(); toast('اتضاف الفرع'); break; }
+    case 'branch-del': branchDel(id); branchesSheet(); break;
+    case 'branch-toggle': { DB.settings.branchesOn = String(el.dataset.v) === '1'; if (!DB.settings.branchesOn) UI.branch = 'all'; save(); closeSheet(); render(); toast(DB.settings.branchesOn ? 'الفروع اتشغّلت' : 'الفروع اتوقفت'); break; }
+    case 'branch-pick': UI.branch = id || 'all'; render(); break;
+    case 'log-open': logSheet(); break;
+    case 'users-toggle': {
+      DB.settings.usersOn = String(el.dataset.v) === '1';
+      if (!DB.settings.usersOn) { DB.meta = DB.meta || {}; DB.meta.activeUser = ''; }
+      save(); closeSheet(); render(); toast(DB.settings.usersOn ? 'المستخدمين اتشغّلوا' : 'المستخدمين اتوقفوا');
+      break;
+    }
+    case 'user-add': {
+      var un = (document.getElementById('u-name') || {}).value || '';
+      var up = (document.getElementById('u-npin') || {}).value || '';
+      if (!String(un).trim()) { toast('اكتب اسم المستخدم', true); break; }
+      userAdd(un, 'staff', up);
+      usersSheet(); toast('اتضاف المستخدم');
+      break;
+    }
+    case 'user-del': userRemove(id); usersSheet(); toast('اتشال'); break;
+    case 'user-pick': { var uu = usersList().filter(function (x) { return x.id === id; })[0]; if (uu && !uu.pin) { userSetActive(id); closeSheet(); startApp(); } else userPinSheet(id); break; }
+    case 'user-enter': {
+      var pv = (document.getElementById('u-pin') || {}).value || '';
+      userCheckPin(id, pv, function (good) {
+        if (!good) { var m2 = document.getElementById('u-msg'); if (m2) { m2.textContent = 'الرقم غلط'; m2.className = 'hintline bad'; } return; }
+        userSetActive(id); closeSheet(); startApp();
+      });
+      break;
+    }
+    case 'wa-tpl-open': { var wm = modOf(mk || UI.mod || MODS()[0].k); waTplSheet(wm, id); break; }
+    case 'wa-tpl': { var wm2 = modOf(mk || UI.mod || MODS()[0].k); var wr = waTplSend(el.dataset.k, wm2, id); if (!wr.ok) toast(wr.err, true); break; }
+    case 'rep-kind': UI.rKind = b.dataset.k || 'month'; render(); break;
+    case 'exp-add': expSheet(); break;
+    case 'exp-save': {
+      var el2 = document.getElementById('ex-l'), ea = document.getElementById('ex-a'), ed = document.getElementById('ex-d');
+      var lbl = (el2 && el2.value || '').trim(), amt = num(ea && ea.value);
+      if (!amt) { toast('اكتب المبلغ', true); break; }
+      var ebr = document.getElementById('ex-br');
+      expenseAdd(lbl || 'مصروف', amt, (ed && ed.value) || todayISO(), ebr ? ebr.value : '');
+      closeSheet(); render(); toast('اتسجل المصروف');
+      break;
+    }
+    case 'exp-del': expenseDel(id); render(); toast('اتشال المصروف'); break;
+    case 'print-a4': printHTML(reportA4HTML(UI.rKind || 'month')); break;
+    case 'list-csv': {
+      var lm = modOf(mk || UI.mod || MODS()[0].k);
+      exportListCSV(lm, window.__lastList || null);
+      break;
+    }
+    case 'list-print': {
+      var lm2 = modOf(mk || UI.mod || MODS()[0].k);
+      printHTML(printListHTML(lm2, window.__lastList || null));
+      break;
+    }
     case 'bell-open': bellSheet(); break;
     case 'search-open-rec': closeSheet(); UI.mod = mk || UI.mod; UI.rec = id; UI.tab = 'mod:' + (mk || UI.mod); render(); break;
     case 'theme-open': themeSheet(); break;
@@ -629,7 +696,13 @@ function onClick(e) {
     }
     case 'backup': {
       var name = 'نسخة-' + D().slug + '-' + todayISO() + '.json';
-      if (download(name, JSON.stringify(DB), 'application/json')) toast('النسخة نزلت');
+      var payload = JSON.stringify({ app: D().slug, ver: APP_REL, at: new Date().toISOString(), db: DB });
+      if (download(name, payload, 'application/json')) {
+        DB.meta.lastBackup = new Date().toISOString();
+        save({ quiet: true });
+        render();
+        toast('النسخة نزلت — احتفظ بالملف برة الموبايل');
+      }
       break;
     }
     case 'restore': { var rf = document.getElementById('restore-file'); if (rf) rf.click(); break; }
@@ -700,7 +773,10 @@ function onChange(e) {
     var rd = new FileReader();
     rd.onload = function () {
       var db = null;
-      try { db = normalizeDB(JSON.parse(String(rd.result))); } catch (err) { db = null; }
+      try {
+        var raw = JSON.parse(String(rd.result));
+        db = normalizeDB(raw && raw.db ? raw.db : raw);
+      } catch (err) { db = null; }
       if (!db) { toast('الملف مش نسخة صحيحة', true); el.value = ''; return; }
       var keys = Object.keys(db.data || {});
       if (!keys.length) { toast('النسخة دي فاضية', true); el.value = ''; return; }

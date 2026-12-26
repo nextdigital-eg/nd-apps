@@ -63,7 +63,20 @@ function mrecs(k) {
 }
 function mrec(k, id) { return mrecs(k).filter(function (x) { return x.id === id; })[0] || { id: id }; }
 function mfields(m) { return m.fields || []; }
-function mtitle(m, r) { return (r && r[m.title]) || 'بدون اسم'; }
+function mtitle(m, r) {
+  if (!r) return 'بدون اسم';
+  var v = r[m.title];
+  if (v === undefined || v === null || String(v).trim() === '') {
+    /* احتياطي: أول حقل نصي فيه قيمة، وبعده رقم المستند — عشان مايطلعش سطر «بدون اسم» */
+    var fs2 = m.fields || [];
+    for (var i = 0; i < fs2.length; i++) {
+      var f = fs2[i], x = r[f.k];
+      if ((f.type === 'text' || f.type === 'tel' || !f.type) && x !== undefined && x !== null && String(x).trim() !== '') { v = x; break; }
+    }
+    if (v === undefined || v === null || String(v).trim() === '') v = r.no || ('#' + String(r.id || '').slice(-4));
+  }
+  return String(v);
+}
 function statusOf(m, r) {
   if (!m.statuses.length) return null;
   var k = r && r[m.statusField || 'status'];
@@ -143,6 +156,7 @@ function viewModList(m) {
   if (st && st !== 'all' && !(m.statuses || []).some(function (x) { return x.k === st; })) st = 'all';
   var all = mrecs(m.k);
   var list = all.filter(function (r) {
+    if (typeof branchMatch === 'function' && !branchMatch(r)) return false;
     if (st && st !== 'all') {
       var s = statusOf(m, r);
       if (!s || s.k !== st) return false;
@@ -177,6 +191,7 @@ function viewModList(m) {
       return '<button class="chip' + (x.k === m.k ? ' on' : '') + '" data-a="mod" data-id="' + attr(x.k) + '" type="button">' + esc(x.label) + '</button>';
     }).join('') + '</div>';
   }
+  if (typeof branchChips === 'function') h += branchChips();
   h += '<div class="searchbar"><input type="search" id="rq" placeholder="دوّر" value="' + attr(UI.q) + '" data-a="rec-q" aria-label="بحث في ' + attr(m.label) + '"></div>';
   if (m.statuses.length) {
     h += '<div class="chips">' +
@@ -200,6 +215,10 @@ function viewModList(m) {
   if (list.length > shown.length) {
     h += '<div class="btn-row mt8"><button class="btn block" data-a="more-rows" type="button">اعرض الباقي (' + arNum(list.length - shown.length) + ')</button></div>';
   }
+  /* تصدير وطباعة القايمة المفلترة زي ما هي على الشاشة */
+  try { window.__lastList = list; } catch (e0) {}
+  h += '<div class="btn-row mt8"><button class="btn sm soft" data-a="list-csv" data-mod="' + attr(m.k) + '" type="button">Excel/CSV</button>' +
+    '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة A4</button></div>';
   /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
      عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
   h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
@@ -463,6 +482,9 @@ function viewModRec(m, id) {
   }
   var acts = '';
   if (hasPay() && m.k === (D().record && D().record.key)) acts += '<button class="btn primary block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تسجيل دفعة</button>';
+  if (typeof waTplSheet === 'function' && waRecPhone(m, r)) {
+    acts += '<button class="btn block" data-a="wa-tpl-open" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">رسالة واتساب</button>';
+  }
   var hasItems = (m.fields || []).some(function (f) { return f.type === 'items'; });
   if (hasItems) {
     acts += (r.inv && r.inv.no)

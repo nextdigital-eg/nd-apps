@@ -1,6 +1,6 @@
 /* officefurniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'officefurniture-928c84';
-var ASSETS = ["./","index.html","style.css?v=928c84","manifest.webmanifest","domain.js?v=928c84","core.js?v=928c84","license.js?v=928c84","modules.js?v=928c84","views.js?v=928c84","risk.js?v=928c84","campaigns.js?v=928c84","sheets.js?v=928c84","ops.js?v=928c84","export.js?v=928c84","billing.js?v=928c84","status.js?v=928c84","approve.js?v=928c84","booking.js?v=928c84","search.js?v=928c84","boot.js?v=928c84","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'officefurniture-ff4caa';
+var ASSETS = ["./","index.html","style.css?v=ff4caa","manifest.webmanifest","domain.js?v=ff4caa","core.js?v=ff4caa","license.js?v=ff4caa","modules.js?v=ff4caa","views.js?v=ff4caa","risk.js?v=ff4caa","campaigns.js?v=ff4caa","sheets.js?v=ff4caa","ops.js?v=ff4caa","export.js?v=ff4caa","billing.js?v=ff4caa","status.js?v=ff4caa","approve.js?v=ff4caa","booking.js?v=ff4caa","search.js?v=ff4caa","reports.js?v=ff4caa","users.js?v=ff4caa","branches.js?v=ff4caa","i18n.js?v=ff4caa","boot.js?v=ff4caa","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

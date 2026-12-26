@@ -1,6 +1,7 @@
 /* ===== محرّك المصنع v2 — ستايل واحد لكل المجالات =====
    اللون بيتحدد من domain.js (brand/brandDark/brandSoft) وبيتحقن في الصفحة. */
 :root{
+  --tabpad:96px;
   --ink:#0f172a; --ink2:#334155; --muted:#5b6b7c; --line:#e2e8ee;
   --bg:#f4f7f8; --card:#fff;
   --brand:#0f766e; --brand-d:#0b5a54; --brand-soft:#ccfbf1;
@@ -24,6 +25,7 @@ html[data-theme="dark"]{
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
+  padding-bottom:calc(var(--tabpad) + env(safe-area-inset-bottom,0px));
   background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;
   font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
   -webkit-tap-highlight-color:transparent;
@@ -42,6 +44,7 @@ body{
 .topbar .sub{font-size:12.5px;opacity:.9;margin-top:2px;overflow-wrap:anywhere}
 .topbar .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.br-dot{display:inline-block;width:9px;height:9px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
 .row-gap{display:flex;gap:6px;align-items:center;position:relative}
 .bell{position:relative;font-size:15px}
 .bell-n{position:absolute;top:-4px;inset-inline-start:-4px;background:#dc2626;color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:1px 5px;line-height:1.35;min-width:16px;text-align:center}
@@ -109,6 +112,8 @@ textarea{min-height:80px;resize:vertical}
 .list-row:last-child{border-bottom:0}
 .list-row:active{background:var(--bg)}
 .avatar{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.mico{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand-d);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .l-main{flex:1;min-width:0}
 .list-row .st{flex:0 0 auto}
 .l-title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -237,6 +242,8 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 .items-empty td{color:var(--muted);text-align:center;padding:12px 4px;font-size:12px}
 .items-tbl.view td,.items-tbl.view th{padding:7px 4px}
 #print-sheet{display:none}
+.rep-chart{width:100%;height:140px;display:block}
+.a4{max-width:none}
 .inv-sheet{background:var(--card);color:var(--ink);padding:14mm 12mm;max-width:190mm;margin:0 auto;font:14px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif}
 .inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px}
 .inv-shop{font-size:19px;font-weight:800}

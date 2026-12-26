@@ -252,3 +252,81 @@ function campDownload(segKey) {
   var csv = campCSV(segKey), name = 'campaign-' + (segKey || 'all') + '-' + todayISO() + '.csv';
   if (download(name, csv, 'text/csv;charset=utf-8')) toast('اتنزل الملف');
 }
+
+/* ============================================================
+   رسائل واتساب جاهزة — قوالب بتتعبأ من بيانات السجل
+   مفيش إرسال تلقائي: بتفتح واتساب والنص جاهز والمحل يبعت بإيده.
+   ============================================================ */
+function waRecPhone(mod, r) {
+  var tel = (mfields(mod) || []).filter(function (f) { return f.type === 'tel'; })[0];
+  if (tel && r[tel.k]) return String(r[tel.k]);
+  var ref = (mfields(mod) || []).filter(function (f) {
+    if (f.type !== 'ref' || !f.mod) return false;
+    var cm = MODS().filter(function (x) { return x.k === f.mod; })[0];
+    return cm && (cm.fields || []).some(function (x) { return x.type === 'tel'; });
+  })[0];
+  if (ref && r[ref.k]) {
+    var cm2 = modOf(ref.mod), c2 = mrec(ref.mod, r[ref.k]);
+    var tel2 = (cm2.fields || []).filter(function (f) { return f.type === 'tel'; })[0];
+    if (tel2 && c2[tel2.k]) return String(c2[tel2.k]);
+  }
+  return '';
+}
+function waCtx(mod, r) {
+  var st = DB.settings || {};
+  var dateF = (mfields(mod) || []).filter(function (f) { return f.type === 'date'; })[0];
+  var timeF = (mfields(mod) || []).filter(function (f) { return f.type === 'time'; })[0];
+  var priceF = (mfields(mod) || []).filter(function (f) { return f.money; })[0];
+  var cust = '';
+  try { cust = partyName(r, mod) || ''; } catch (e) { cust = ''; }
+  var it = itemsTotal(r, 'items');
+  return {
+    shop: String(st.name || D().name || ''),
+    name: cust || (r[titleKey()] || ''),
+    title: (mod.k === (D().record || {}).key) ? recTitle(r) : rowTitle(mod, r),
+    date: dateF && r[dateF.k] ? fullDate(r[dateF.k]) : '',
+    time: timeF && r[timeF.k] ? String(r[timeF.k]).slice(0, 5) : '',
+    amount: priceF && r[priceF.k] ? money(num(r[priceF.k])) : '',
+    total: it ? money(it.total) : '',
+    next: r.nextService ? fullDate(r.nextService) : '',
+    phone: waRecPhone(mod, r)
+  };
+}
+function waTemplates() {
+  return [
+    { k: 'confirm', label: 'تأكيد موعد', build: function (c) {
+      return 'أهلاً ' + c.name + '،\nموعدك في ' + c.shop + ' ' + (c.date ? 'يوم ' + c.date : '') + (c.time ? ' الساعة ' + c.time : '') + '.\nمستنيينك، ولو محتاج تغيّر الميعاد كلمنا.';
+    } },
+    { k: 'remind', label: 'تذكير قبل الموعد', build: function (c) {
+      return 'تذكير ودّي من ' + c.shop + ':\nفاكرينك ' + (c.date ? 'يوم ' + c.date : 'قريب') + (c.time ? ' الساعة ' + c.time : '') + '.\nلو الميعاد مش مناسب، رد علينا ونغيّره.';
+    } },
+    { k: 'thanks', label: 'شكر بعد الزيارة', build: function (c) {
+      return 'شكراً ' + c.name + '،\nنورت ' + c.shop + '. لو الخدمة عجبتك قول لأصحابك، ولو فيه أي حاجة مش عاجبتك قولها لنا الأول.';
+    } },
+    { k: 'maint', label: 'متابعة صيانة', build: function (c) {
+      return 'أهلاً ' + c.name + '،\nمن ' + c.shop + ': ميعاد الصيانة الجاية ' + (c.next ? c.next : 'قرب') + '.\nتحب نحجزلك ميعاد؟';
+    } },
+    { k: 'due', label: 'تذكير بمبلغ متبقي', build: function (c) {
+      return 'أهلاً ' + c.name + '،\nمن ' + c.shop + ': فاضل ' + (c.amount || c.total || 'مبلغ') + ' على حسابك.\nلو تحب نبعتهالك على واتساب أو تستلمها في المحل، قولنا.';
+    } }
+  ];
+}
+function waTplSheet(mod, id) {
+  var r = mrec(mod.k, id), c = waCtx(mod, r);
+  return openSheet(sheetHead('رسالة واتساب') +
+    '<div class="note mb8">' + (c.phone ? 'هتفتح واتساب على رقم ' + esc(c.phone) + ' والنص جاهز — انت اللي بتبعت.' : 'مفيش رقم على السجل ده — ضيف موبايل الأول.') + '</div>' +
+    waTemplates().map(function (t) {
+      return '<button class="btn block mb8" data-a="wa-tpl" data-k="' + attr(t.k) + '" data-id="' + attr(id) + '" data-mod="' + attr(mod.k) + '" type="button">' + esc(t.label) + '</button>';
+    }).join('') +
+    '<div class="btn-row mt8"><button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'رسالة واتساب');
+}
+function waTplSend(kind, mod, id) {
+  var r = mrec(mod.k, id), c = waCtx(mod, r);
+  var t = waTemplates().filter(function (x) { return x.k === kind; })[0];
+  if (!t) return { ok: false, err: 'قالب مش موجود' };
+  var msg = t.build(c);
+  var link = campWaLink(c.phone, msg);
+  if (!link) return { ok: false, err: 'مفيش رقم موبايل على السجل', msg: msg };
+  try { window.open(link, '_blank'); } catch (e) { location.href = link; }
+  return { ok: true, msg: msg, link: link };
+}

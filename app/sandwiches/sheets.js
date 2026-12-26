@@ -35,6 +35,7 @@ function recSheet(mod, r) {
   window.__ITEMS = itf ? (Array.isArray(r && r[itf.k]) ? r[itf.k].map(function (x) { return Object.assign({}, x); }) : []) : [];
   return openSheet(sheetHead(isNew ? mod.one + ' جديد' : 'تعديل ' + mod.one) +
     mfields(mod).map(function (f) { return fieldInput(f, r, mod); }).join('') +
+    (typeof branchFieldHTML === 'function' ? branchFieldHTML(r) : '') +
     '<div id="rec-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="save-rec" data-id="' + attr((r && r.id) || '') + '" data-mod="' + attr(mod.k) + '" type="button">حفظ</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>' +
@@ -180,4 +181,25 @@ function themeSheet() {
       '<button class="btn block' + (t.dark ? '' : ' primary') + '" data-a="theme-dark" data-v="0" type="button">نهاري</button>' +
       '<button class="btn block' + (t.dark ? ' primary' : '') + '" data-a="theme-dark" data-v="1" type="button">ليلي</button></div></div>' +
     '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">تم</button></div>', 'شكل التطبيق');
+}
+
+function expSheet() {
+  return openSheet(sheetHead('سجّل مصروف') +
+    '<div class="field"><label for="ex-l">البيان</label><input id="ex-l" placeholder="إيجار · كهربا · بضاعة…"></div>' +
+    '<div class="field"><label for="ex-a">المبلغ</label><input id="ex-a" inputmode="decimal" dir="ltr" placeholder="0"></div>' +
+    '<div class="field"><label for="ex-d">التاريخ</label><input id="ex-d" type="date" value="' + attr(todayISO()) + '"></div>' +
+    (typeof branchesOn === 'function' && branchesOn() && branchesList().length
+      ? '<div class="field"><label for="ex-br">الفرع</label><select id="ex-br"><option value="">كل الفروع (مصروف عام)</option>' +
+        branchesList().map(function (b) { return '<option value="' + attr(b.id) + '">' + esc(b.name) + '</option>'; }).join('') + '</select></div>'
+      : '') +
+    '<div class="btn-row"><button class="btn primary block" data-a="exp-save" type="button">حفظ</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'مصروف');
+}
+
+function langSheet() {
+  return openSheet(sheetHead('اللغة') +
+    '<div class="note mb8">الواجهة بالكامل بالعربي أو بالإنجليزي. أي نص مش مترجم بيفضل عربي.</div>' +
+    '<div class="btn-row"><button class="btn block' + (langNow() === 'ar' ? ' primary' : '') + '" data-a="lang-set" data-v="ar" type="button">عربي</button>' +
+    '<button class="btn block' + (langNow() === 'en' ? ' primary' : '') + '" data-a="lang-set" data-v="en" type="button">English</button></div>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', 'اللغة');
 }
