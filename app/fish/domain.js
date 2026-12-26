@@ -1,0 +1,180 @@
+window.DOMAIN = {
+ "slug": "fish",
+ "name": "أسماك برو",
+ "sub": "أسماك طازة بالكيلو ومخزون من الموبايل",
+ "brand": "#0284c7",
+ "brandDark": "#075985",
+ "brandSoft": "#e0f2fe",
+ "units": {
+  "one": "نوع",
+  "two": "نوعين",
+  "many": "أنواع"
+ },
+ "record": {
+  "key": "items",
+  "label": "الأنواع",
+  "one": "نوع",
+  "title": "name",
+  "sub": "",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم النوع",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "price",
+    "label": "سعر الكيلو",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية (كيلو)",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": true
+ },
+ "stock": {
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min"
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "بلطي",
+    "price": 85,
+    "cost": 65,
+    "qty": 40,
+    "min": 10
+   },
+   {
+    "name": "بوري",
+    "price": 140,
+    "cost": 110,
+    "qty": 25,
+    "min": 8
+   },
+   {
+    "name": "قاروص",
+    "price": 190,
+    "cost": 150,
+    "qty": 15,
+    "min": 6
+   },
+   {
+    "name": "جمبري وسط",
+    "price": 380,
+    "cost": 310,
+    "qty": 10,
+    "min": 4
+   },
+   {
+    "name": "سبيط",
+    "price": 260,
+    "cost": 200,
+    "qty": 8,
+    "min": 4
+   },
+   {
+    "name": "كاليماري",
+    "price": 220,
+    "cost": 170,
+    "qty": 6,
+    "min": 3
+   },
+   {
+    "name": "سردين",
+    "price": 90,
+    "cost": 65,
+    "qty": 20,
+    "min": 8
+   },
+   {
+    "name": "ماكريل",
+    "price": 120,
+    "cost": 90,
+    "qty": 0,
+    "min": 6
+   }
+  ],
+  "payments": [
+   {
+    "r": 0,
+    "amount": 200,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 3,
+    "amount": 150,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [
+   {
+    "r": 0,
+    "qty": 5,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 1,
+    "qty": 3,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 3,
+    "qty": 1,
+    "pay": "credit",
+    "daysAgo": 2
+   },
+   {
+    "r": 2,
+    "qty": 2,
+    "pay": "cash",
+    "daysAgo": 1
+   },
+   {
+    "r": 6,
+    "qty": 4,
+    "pay": "cash",
+    "daysAgo": 3
+   }
+  ],
+  "att": []
+ },
+ "sellTab": true,
+ "dailyPrice": true,
+ "scale": {
+  "enabled": true,
+  "mode": "weight"
+ }
+};

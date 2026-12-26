@@ -1,0 +1,159 @@
+/* ===== شيتات المصنع v2 ===== */
+function fieldInput(f, r, mod) {
+  var v = r && r[f.k] != null ? r[f.k] : '';
+  if (v && typeof v === 'object') {
+    /* قيمة محسوبة أو قائمة (زي قطع أمر الشغل) — بتتعرض للقراءة بس */
+    var n = Array.isArray(v) ? v.length : 1;
+    return '<div class="field"><label>' + esc(f.label) + '</label><div class="note">' + arNum(n) + ' عنصر — بيتعدل من الأفعال فوق</div></div>';
+  }
+  var id = 'f-' + f.k;
+  var lab = '<label for="' + attr(id) + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+  if (f.type === 'status' || f.type === 'select') {
+    var opts = f.type === 'status' ? (mod ? mod.statuses : []).map(function (s) { return s.k; }) : (f.options || []);
+    var labels = f.type === 'status' ? (mod ? mod.statuses : []).map(function (s) { return s.label; }) : opts;
+    return '<div class="field">' + lab + '<select id="' + attr(id) + '">' +
+      opts.map(function (o, i) { return '<option value="' + attr(o) + '"' + (String(v) === String(o) ? ' selected' : '') + '>' + esc(labels[i] || o) + '</option>'; }).join('') +
+      '</select></div>';
+  }
+  if (f.type === 'ref') {
+    return '<div class="field">' + lab + '<select id="' + attr(id) + '">' + refOptions(f, v) + '</select></div>';
+  }
+  if (f.type === 'note') {
+    return '<div class="field">' + lab + '<textarea id="' + attr(id) + '" rows="3">' + esc(v) + '</textarea></div>';
+  }
+  var ty = f.type === 'date' ? 'date' : (f.type === 'time' ? 'time' : (f.type === 'tel' ? 'tel' : 'text'));
+  var im = (f.type === 'num' || f.money) ? ' inputmode="decimal"' : (f.type === 'tel' ? ' inputmode="numeric"' : '');
+  var dir = f.type === 'tel' ? ' dir="ltr"' : '';
+  return '<div class="field">' + lab + '<input id="' + attr(id) + '" type="' + ty + '"' + im + dir + ' value="' + attr(v) + '"' +
+    (f.type === 'num' || f.money ? ' autocomplete="off"' : '') + '></div>';
+}
+function recSheet(mod, r) {
+  var isNew = !r || !r.id;
+  return openSheet(sheetHead(isNew ? mod.one + ' جديد' : 'تعديل ' + mod.one) +
+    mfields(mod).map(function (f) { return fieldInput(f, r, mod); }).join('') +
+    '<div id="rec-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="save-rec" data-id="' + attr((r && r.id) || '') + '" data-mod="' + attr(mod.k) + '" type="button">حفظ</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>' +
+    (isNew ? '' : '<button class="btn block danger mt8" data-a="del-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(mod.k) + '" type="button">حذف</button>'),
+    isNew ? mod.one + ' جديد' : 'تعديل');
+}
+function paySheet(id) {
+  var r = rec(id), t = totals(r);
+  return openSheet(sheetHead('تسجيل دفعة') +
+    '<div class="note mb8">' + esc(recTitle(r)) + ' — المستحق ' + money(t.due) + '</div>' +
+    '<div class="field"><label for="f-amount">المبلغ</label><input id="f-amount" inputmode="decimal" value=""></div>' +
+    '<div class="field"><label for="f-date">التاريخ</label><input id="f-date" type="date" value="' + todayISO() + '"></div>' +
+    '<div class="field"><label for="f-note">ملاحظة (اختياري)</label><input id="f-note" value=""></div>' +
+    '<div id="pay-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="save-pay" data-id="' + attr(id) + '" type="button">حفظ الدفعة</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'تسجيل دفعة');
+}
+function saleSheet(id, pre) {
+  var r = rec(id);
+  pre = pre || {};
+  var dp = dayPriceOf(r.id);
+  var basePrice = dp != null ? dp : (r[st().price || 'price'] || '');
+  var scale = scaleCfg();
+  return openSheet(sheetHead('بيع') +
+    '<div class="note mb8">' + esc(recTitle(r)) + ' — المتاح ' + arNum(qtyOf(r)) +
+    (dp != null ? ' · سعر النهاردة ' + money(dp) : '') + '</div>' +
+    (scale.enabled
+      ? '<div class="field"><label for="f-scan">باركود الميزان</label>' +
+        '<div class="two"><input id="f-scan" inputmode="numeric" dir="ltr" placeholder="امسح الباركود أو اكتب الوزن">' +
+        '<button class="btn soft" data-a="scan-read" data-id="' + attr(id) + '" type="button">اقرأ</button></div>' +
+        '<div id="scan-msg" class="hintline" role="status" aria-live="polite"></div></div>'
+      : '') +
+    '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(pre.qty != null ? pre.qty : 1) + '"></div>' +
+    '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice) + '"></div></div>' +
+    '<div id="sale-total" class="total-box"><span>الإجمالي</span><b class="mono">—</b></div>' +
+    '<div class="field"><label for="f-pay">الدفع</label><select id="f-pay"><option value="cash">كاش</option><option value="credit">على الحساب</option></select></div>' +
+    '<div id="sale-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="save-sale" data-id="' + attr(id) + '" type="button">تم البيع</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'بيع');
+}
+function shopSheet() {
+  var s = DB.settings || {};
+  return openSheet(sheetHead('بيانات ' + D().name) +
+    '<div class="field"><label for="f-sname">الاسم</label><input id="f-sname" value="' + attr(s.name || '') + '"></div>' +
+    '<div class="field"><label for="f-sphone">الموبايل</label><input id="f-sphone" inputmode="numeric" dir="ltr" value="' + attr(s.phone || '') + '"></div>' +
+    '<div class="field"><label for="f-saddr">العنوان</label><input id="f-saddr" value="' + attr(s.address || '') + '"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="save-shop" type="button">حفظ</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'بيانات ' + D().name);
+}
+function pinSheet() {
+  return openSheet(sheetHead('قفل الشاشة') +
+    '<div class="note mb8">الرقم ده قفل شاشة بس — بيمنع اللي يفتح التطبيق من غير ما يعرف الرقم. مش تشفير للبيانات.</div>' +
+    '<div class="field"><label for="pin1">الرقم السري</label><input id="pin1" type="password" inputmode="numeric" autocomplete="off"></div>' +
+    '<div class="field"><label for="pin2">تأكيد الرقم</label><input id="pin2" type="password" inputmode="numeric" autocomplete="off"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="pin-save" type="button">تشغيل القفل</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>' +
+    ((DB.meta || {}).pin ? '<button class="btn block mt8" data-a="pin-off" type="button">إيقاف القفل</button>' : ''), 'قفل الشاشة');
+}
+function statusSheet(mod, id) {
+  var r = mrec(mod.k, id), cur = statusOf(mod, r);
+  return openSheet(sheetHead('حالة ' + mod.one) +
+    '<div class="note mb8">' + esc(rowTitle(mod, r)) + '</div>' +
+    mod.statuses.map(function (s) {
+      return '<button class="btn block mb8' + (cur && cur.k === s.k ? ' primary' : '') + '" data-a="status-pick" data-id="' + attr(id) + '" data-mod="' + attr(mod.k) + '" data-status="' + attr(s.k) + '" type="button">' + esc(s.label) + '</button>';
+    }).join('') +
+    '<button class="btn block mt8" data-a="close-sheet" type="button">إلغاء</button>', 'الحالة');
+}
+function receiptHTML(saleId) {
+  var s = DB.sales.filter(function (x) { return x.id === saleId; })[0];
+  if (!s) return '';
+  var stt = DB.settings || {};
+  return '<div class="receipt"><h2>' + esc(stt.name || D().name) + '</h2>' +
+    '<div>' + esc(stt.address || '') + (stt.phone ? ' · ' + esc(stt.phone) : '') + '</div><hr>' +
+    '<div>إيصال: ' + esc(String(s.id).slice(-6)) + '</div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
+    '<div>' + esc(s.recName) + '</div><hr>' +
+    '<div>' + arNum(s.qty) + ' × ' + money(s.price) + '</div><hr><div><b>الإجمالي: ' + money(s.total) + '</b></div>' +
+    '<div>' + (s.pay === 'credit' ? 'على الحساب' : 'مدفوع كاش') + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
+}
+function toothSheet(patientId, tooth) {
+  var m = toothMod();
+  if (!m) { toast('مفيش موديول جلسات', true); return; }
+  var list = toothJobs(patientId, tooth);
+  var refF = mfields(m).filter(function (f) { return f.type === 'ref'; })[0];
+  openSheet(sheetHead('سن ' + tooth) +
+    (list.length
+      ? '<div class="card tight mb8">' + list.map(function (x) {
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(mtitle(m, x)) + '</div>' +
+          '<div class="l-sub">' + esc(x[m.date] || '') + (x[m.price] ? ' · ' + money(x[m.price]) : '') + '</div></div>' + statusBadge(m, x) + '</div>';
+      }).join('') + '</div>'
+      : '<div class="note mb8">مفيش علاج مسجل على السن ده.</div>') +
+    '<div class="btn-row"><button class="btn primary block" data-a="tooth-add" data-tooth="' + attr(tooth) + '" data-id="' + attr(patientId) + '" type="button">+ بند علاج للسن ' + esc(tooth) + '</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', 'سن ' + tooth);
+}
+
+function dayPricesSheet() {
+  var m = MODS()[0];
+  var list = mrecs(m.k).slice(0, 60);
+  openSheet(sheetHead('أسعار النهاردة') +
+    '<div class="note mb8">اكتب سعر النهاردة لكل صنف. السعر ده هو اللي شاشة البيع هتستخدمه، ومايغيّرش سعر الصنف الأصلي.</div>' +
+    (list.length ? list.map(function (r) {
+      var dp = dayPriceOf(r.id);
+      return '<div class="two"><div class="field"><label for="dp-' + attr(r.id) + '">' + esc(mtitle(m, r)) + '</label>' +
+        '<input id="dp-' + attr(r.id) + '" inputmode="decimal" value="' + attr(dp != null ? dp : '') + '" placeholder="' + attr(num(r[m.price || 'price']) || '') + '"></div></div>';
+    }).join('') : '<div class="empty">مفيش أصناف</div>') +
+    '<div class="btn-row"><button class="btn primary block" data-a="day-prices-save" type="button">حفظ أسعار النهاردة</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'أسعار النهاردة');
+}
+
+function shiftOpenSheet() {
+  return openSheet(sheetHead('فتح وردية') +
+    '<div class="note mb8">اكتب النقدية اللي في الدرج دلوقتي قبل أول عملية.</div>' +
+    '<div class="field"><label for="f-open">نقدية البداية</label><input id="f-open" inputmode="decimal" value="0"></div>' +
+    '<div id="shift-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="shift-do-open" type="button">افتح الوردية</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'فتح وردية');
+}
+function shiftCloseSheet() {
+  var exp = shiftExpected();
+  return openSheet(sheetHead('تقفيل الوردية') +
+    '<div class="kv"><span class="k">المتوقع في الدرج</span><span class="v mono">' + money(exp) + '</span></div>' +
+    '<div class="field mt12"><label for="f-count">عدّ الدرج واكتب المبلغ</label><input id="f-count" inputmode="decimal" value=""></div>' +
+    '<div id="shift-diff" class="hintline"></div>' +
+    '<div id="shift-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="shift-do-close" type="button">قفل الوردية</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'تقفيل الوردية');
+}

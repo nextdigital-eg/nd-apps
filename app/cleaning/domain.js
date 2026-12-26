@@ -1,0 +1,381 @@
+window.DOMAIN = {
+ "slug": "cleaning",
+ "name": "شركة تنظيف برو",
+ "sub": "أوردرات تنظيف وعمالة وتحصيل من الموبايل",
+ "brand": "#52525b",
+ "brandDark": "#3f3f46",
+ "brandSoft": "#e4e4e7",
+ "units": {
+  "one": "أوردر",
+  "two": "أوردرين",
+  "many": "أوردرات"
+ },
+ "record": {
+  "key": "orders",
+  "label": "الأوردرات",
+  "one": "أوردر",
+  "title": "name",
+  "sub": "phone",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم العميل",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "text"
+   },
+   {
+    "k": "service",
+    "label": "نوع الخدمة",
+    "type": "text"
+   },
+   {
+    "k": "total",
+    "label": "قيمة الأوردر",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "address",
+    "label": "العنوان",
+    "type": "text"
+   },
+   {
+    "k": "size",
+    "label": "المساحة/عدد الغرف",
+    "type": "text"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": true,
+  "label": "أوردرات النهاردة"
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "أحمد سمير",
+    "phone": "01011223344",
+    "service": "تنظيف شقة ٣ غرف",
+    "total": 1200
+   },
+   {
+    "name": "منى فتحي",
+    "phone": "01277889900",
+    "service": "تنظيف فيلا",
+    "total": 3000
+   },
+   {
+    "name": "خالد عمر",
+    "phone": "01155667788",
+    "service": "تنظيف مكتب",
+    "total": 800
+   },
+   {
+    "name": "سارة ياسر",
+    "phone": "01555443322",
+    "service": "تنظيف بعد تشطيب",
+    "total": 2500
+   },
+   {
+    "name": "مصطفى عادل",
+    "phone": "01099887766",
+    "service": "تنظيف شقة غرفتين",
+    "total": 900
+   },
+   {
+    "name": "نورهان حسن",
+    "phone": "01233445566",
+    "service": "تنظيف واجهة محل",
+    "total": 600
+   }
+  ],
+  "payments": [
+   {
+    "r": 1,
+    "amount": 1500,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 5,
+    "amount": 300,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [],
+  "att": [],
+  "mods": {
+   "jobs": [
+    {
+     "r": 0,
+     "address": "فيلا ١٢ — سموحة",
+     "kind": "بعد تشطيب",
+     "team": "فريق أ",
+     "rooms": 6,
+     "status": "الفريق شغال",
+     "price": 3500,
+     "daysAgo": 1
+    },
+    {
+     "r": 1,
+     "address": "شركة النور — سيدي بشر",
+     "kind": "شركة",
+     "team": "فريق ب",
+     "rooms": 10,
+     "status": "مجدول",
+     "price": 2200,
+     "daysAgo": 0
+    },
+    {
+     "r": 2,
+     "address": "شقة ٧ — العجمي",
+     "kind": "منزل",
+     "team": "فريق أ",
+     "rooms": 3,
+     "status": "خلص",
+     "price": 800,
+     "daysAgo": 2
+    }
+   ],
+   "contracts": [
+    {
+     "r": 3,
+     "plan": "زيارة أسبوعية",
+     "address": "مول سيتي — المنتزه",
+     "price": 1200,
+     "everyMonths": 1,
+     "inDays": -2,
+     "visits": 6
+    },
+    {
+     "r": 1,
+     "plan": "زيارة نصف شهرية",
+     "address": "شركة النور",
+     "price": 900,
+     "everyMonths": 1,
+     "inDays": 5,
+     "visits": 3
+    }
+   ],
+   "team": [
+    {
+     "name": "فريق أ — عادل",
+     "phone": "01011227733",
+     "shift": "صباحي"
+    },
+    {
+     "name": "فريق ب — رمضان",
+     "phone": "01122338844",
+     "shift": "مسائي"
+    }
+   ],
+   "supplies": [
+    {
+     "name": "كلور",
+     "supplier": "مواد النظافة",
+     "qty": 8,
+     "min": 10,
+     "cost": 45,
+     "price": 0
+    },
+    {
+     "name": "منظف أرضيات",
+     "supplier": "مواد النظافة",
+     "qty": 4,
+     "min": 4,
+     "cost": 120,
+     "price": 0
+    }
+   ],
+   "appts": [
+    {
+     "team": "فريق ب",
+     "address": "شركة النور — سيدي بشر",
+     "time": "09:00",
+     "status": "مؤكد",
+     "daysAgo": 0
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "jobs",
+   "t": "flow",
+   "label": "أوردرات التنظيف",
+   "one": "أوردر",
+   "home": true,
+   "homeTitle": "أوردرات مفتوحة",
+   "statuses": [
+    {
+     "k": "معاينة",
+     "label": "معاينة",
+     "tone": "new"
+    },
+    {
+     "k": "مجدول",
+     "label": "مجدول",
+     "tone": "active"
+    },
+    {
+     "k": "الفريق شغال",
+     "label": "الفريق شغال",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
+     "tone": "active"
+    },
+    {
+     "k": "اتسلّم",
+     "label": "اتسلّم",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "address",
+     "label": "العنوان"
+    },
+    {
+     "k": "kind",
+     "label": "نوع التنظيف",
+     "type": "select",
+     "options": [
+      "منزل",
+      "شركة",
+      "بعد تشطيب",
+      "سجاد وكنب",
+      "خزانات"
+     ]
+    },
+    {
+     "k": "team",
+     "label": "الفريق"
+    },
+    {
+     "k": "rooms",
+     "label": "عدد الغرف",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة الأوردر",
+   "wa": "أهلاً {name}، أوردر التنظيف عند {shop}: «{status}». الفريق هيتواصل معاك."
+  },
+  {
+   "k": "contracts",
+   "t": "recur",
+   "label": "العقود الشهرية",
+   "one": "عقد",
+   "home": true,
+   "homeTitle": "عقود مستحقة",
+   "soonDays": 7,
+   "hint": "شركات ومنازل — زيارة دورية",
+   "fields": [
+    {
+     "k": "plan",
+     "label": "نوع العقد",
+     "type": "select",
+     "options": [
+      "زيارة أسبوعية",
+      "زيارة نصف شهرية",
+      "زيارة شهرية"
+     ]
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    }
+   ],
+   "priceLabel": "قيمة الزيارة",
+   "wa": "أهلاً {name}، زيارة التنظيف الدورية ({date}) قرّبت. نأكد الميعاد؟ — {shop}"
+  },
+  {
+   "k": "team",
+   "t": "list",
+   "label": "الفريق",
+   "one": "عامل",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "shift",
+     "label": "الوردية",
+     "type": "select",
+     "options": [
+      "صباحي",
+      "مسائي"
+     ]
+    }
+   ]
+  },
+  {
+   "k": "supplies",
+   "t": "stock",
+   "label": "مواد التنظيف",
+   "one": "مادة",
+   "unit": "لتر",
+   "home": true,
+   "homeTitle": "مواد ناقصة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المادة",
+     "req": true
+    },
+    {
+     "k": "supplier",
+     "label": "المورد"
+    }
+   ]
+  },
+  {
+   "k": "appts",
+   "t": "sched",
+   "label": "جدولة الفرق",
+   "one": "موعد",
+   "fields": [
+    {
+     "k": "team",
+     "label": "الفريق"
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "jobs",
+  "contracts",
+  "supplies"
+ ]
+};

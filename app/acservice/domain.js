@@ -1,0 +1,403 @@
+window.DOMAIN = {
+ "slug": "acservice",
+ "name": "صيانة تكييف برو",
+ "sub": "أوردرات صيانة وقطع غيار وحسابات",
+ "brand": "#57534e",
+ "brandDark": "#44403c",
+ "brandSoft": "#e7e5e4",
+ "units": {
+  "one": "أوردر",
+  "two": "أوردرين",
+  "many": "أوردرات"
+ },
+ "record": {
+  "key": "orders",
+  "label": "الأوردرات",
+  "one": "أوردر",
+  "title": "name",
+  "sub": "phone",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم العميل",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "text"
+   },
+   {
+    "k": "service",
+    "label": "نوع الخدمة",
+    "type": "text"
+   },
+   {
+    "k": "total",
+    "label": "قيمة الأوردر",
+    "type": "num",
+    "money": true
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "أحمد سمير",
+    "phone": "01011223344",
+    "service": "تنظيف وشحن فريون",
+    "total": 450
+   },
+   {
+    "name": "منى فتحي",
+    "phone": "01277889900",
+    "service": "تركيب تكييف",
+    "total": 900
+   },
+   {
+    "name": "خالد عمر",
+    "phone": "01155667788",
+    "service": "صيانة دورية",
+    "total": 300
+   },
+   {
+    "name": "سارة ياسر",
+    "phone": "01555443322",
+    "service": "تغيير كباس",
+    "total": 2200
+   },
+   {
+    "name": "مصطفى عادل",
+    "phone": "01099887766",
+    "service": "تنظيف وشحن فريون",
+    "total": 450
+   },
+   {
+    "name": "نورهان حسن",
+    "phone": "01233445566",
+    "service": "فك وتركيب",
+    "total": 700
+   }
+  ],
+  "payments": [
+   {
+    "r": 1,
+    "amount": 400,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 5,
+    "amount": 300,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [],
+  "att": []
+ },
+ "mods": [
+  {
+   "k": "jobs",
+   "t": "job",
+   "label": "أوردرات الشغل",
+   "one": "أوردر",
+   "two": "أوردرين",
+   "icon": "job",
+   "kpi": "open",
+   "kpiLabel": "أوردر مفتوح",
+   "kpi2": "month",
+   "statuses": [
+    "جديد",
+    "شغال",
+    "مستني قطع",
+    "خلص",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "b",
+    "y",
+    "g",
+    "n"
+   ],
+   "warrantyDays": 90,
+   "fields": [
+    {
+     "k": "gas",
+     "label": "نوع الشحنة (فريون)",
+     "type": "text"
+    },
+    {
+     "k": "units",
+     "label": "عدد الوحدات",
+     "type": "num"
+    }
+   ],
+   "wa": "أهلاً {name}، أوردر {device} عندنا حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}",
+   "quick": [
+    {
+     "label": "شحن فريون",
+     "price": 450,
+     "issue": "شحن فريون"
+    },
+    {
+     "label": "تنظيف وصيانة",
+     "price": 300,
+     "issue": "تنظيف وصيانة"
+    },
+    {
+     "label": "تركيب وحدة",
+     "price": 900,
+     "issue": "تركيب وحدة جديدة"
+    }
+   ],
+   "seed": [
+    {
+     "r": 0,
+     "device": "تكييف شارب ١.٥ حصان",
+     "issue": "مش ببرد",
+     "tech": "محمد فني",
+     "price": 450,
+     "dueIn": 0,
+     "status": "شغال",
+     "gas": "R410",
+     "units": 1,
+     "daysAgo": 1
+    },
+    {
+     "r": 1,
+     "device": "تكييف كاريير ٢.٢٥",
+     "issue": "تركيب وحدة جديدة",
+     "tech": "أحمد فني",
+     "price": 900,
+     "dueIn": 1,
+     "status": "جديد",
+     "gas": "R32",
+     "units": 1,
+     "daysAgo": 0
+    },
+    {
+     "r": 3,
+     "device": "تكييف LG ٣ حصان",
+     "issue": "تغيير كباس",
+     "tech": "محمد فني",
+     "price": 2200,
+     "dueIn": 2,
+     "status": "مستني قطع",
+     "units": 1,
+     "daysAgo": 3
+    },
+    {
+     "r": 4,
+     "device": "تكييف شارب ١.٥",
+     "issue": "تنظيف وصيانة",
+     "tech": "أحمد فني",
+     "price": 300,
+     "status": "اتسلّم",
+     "deliveredAgo": 2,
+     "warrantyDays": 90,
+     "units": 1,
+     "daysAgo": 5
+    }
+   ],
+   "deviceLabel": "التكييف / الوحدة"
+  },
+  {
+   "k": "units",
+   "t": "asset",
+   "label": "وحدات العملاء",
+   "one": "وحدة",
+   "icon": "asset",
+   "fields": [
+    {
+     "k": "btu",
+     "label": "القدرة (حصان)",
+     "type": "text"
+    },
+    {
+     "k": "gasType",
+     "label": "نوع الشحنة",
+     "type": "text"
+    }
+   ],
+   "seed": [
+    {
+     "r": 0,
+     "brand": "شارب",
+     "model": "AH-X12",
+     "serial": "SH-88231",
+     "btu": "١.٥",
+     "gasType": "R410",
+     "installDate": "2024-06-12"
+    },
+    {
+     "r": 3,
+     "brand": "LG",
+     "model": "S4-Q12",
+     "serial": "LG-55210",
+     "btu": "٣",
+     "gasType": "R32",
+     "installDate": "2023-05-02"
+    },
+    {
+     "r": 5,
+     "brand": "كاريير",
+     "model": "42QHC",
+     "serial": "CR-11902",
+     "btu": "٢.٢٥",
+     "gasType": "R410",
+     "installDate": "2025-07-20"
+    }
+   ]
+  },
+  {
+   "k": "contracts",
+   "t": "contract",
+   "label": "عقود الصيانة",
+   "one": "عقد",
+   "icon": "contract",
+   "kpi": "urgent",
+   "kpiLabel": "عقود مستحقة",
+   "every": 6,
+   "seed": [
+    {
+     "r": 0,
+     "every": 6,
+     "nextIn": 3,
+     "price": 1200,
+     "visits": 2
+    },
+    {
+     "r": 2,
+     "every": 6,
+     "nextIn": 20,
+     "price": 900,
+     "visits": 1
+    }
+   ]
+  },
+  {
+   "k": "parts",
+   "t": "part",
+   "label": "قطع الغيار",
+   "one": "قطعة",
+   "icon": "part",
+   "kpi": "value",
+   "kpiLabel": "قيمة قطع الغيار",
+   "seed": [
+    {
+     "name": "كباس ١.٥ حصان",
+     "qty": 3,
+     "min": 2,
+     "cost": 1400,
+     "price": 2200,
+     "supplier": "الشرق للتكييف"
+    },
+    {
+     "name": "شحنة فريون R410 (كجم)",
+     "qty": 8,
+     "min": 4,
+     "cost": 280,
+     "price": 450,
+     "supplier": "الشرق للتكييف"
+    },
+    {
+     "name": "موتور مروحة خارجي",
+     "qty": 2,
+     "min": 3,
+     "cost": 520,
+     "price": 850,
+     "supplier": "الخليج"
+    },
+    {
+     "name": "فلتر هواء",
+     "qty": 15,
+     "min": 5,
+     "cost": 40,
+     "price": 120,
+     "supplier": "الخليج"
+    },
+    {
+     "name": "ريموت شارب أصلي",
+     "qty": 4,
+     "min": 2,
+     "cost": 90,
+     "price": 200,
+     "supplier": "الشرق للتكييف"
+    }
+   ]
+  },
+  {
+   "k": "appts",
+   "t": "appt",
+   "label": "زيارات ميدانية",
+   "one": "زيارة",
+   "icon": "appt",
+   "seed": [
+    {
+     "r": 2,
+     "dateIn": 0,
+     "time": "11:00",
+     "service": "فحص دوري",
+     "status": "مؤكد"
+    },
+    {
+     "r": 5,
+     "dateIn": 0,
+     "time": "16:30",
+     "service": "شحن فريون",
+     "status": "مؤكد"
+    },
+    {
+     "r": 1,
+     "dateIn": 1,
+     "time": "10:00",
+     "service": "تركيب",
+     "status": "مؤكد"
+    }
+   ]
+  },
+  {
+   "k": "staff",
+   "t": "staff",
+   "label": "الفنيين",
+   "one": "فني",
+   "icon": "staff",
+   "seed": [
+    {
+     "name": "محمد فني",
+     "phone": "01099887766",
+     "role": "فني تكييفات",
+     "pct": 15
+    },
+    {
+     "name": "أحمد فني",
+     "phone": "01155667788",
+     "role": "فني تركيب",
+     "pct": 12
+    },
+    {
+     "name": "سيد مساعد",
+     "phone": "01233445566",
+     "role": "مساعد",
+     "pct": 8
+    }
+   ]
+  }
+ ]
+};

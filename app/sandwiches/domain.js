@@ -1,0 +1,439 @@
+window.DOMAIN = {
+ "slug": "sandwiches",
+ "name": "ساندوتشات برو",
+ "sub": "ساندوتشات ووجبات سريعة ومخزون",
+ "brand": "#d97706",
+ "brandDark": "#b45309",
+ "brandSoft": "#fef3c7",
+ "units": {
+  "one": "صنف",
+  "two": "صنفين",
+  "many": "أصناف"
+ },
+ "record": {
+  "key": "items",
+  "label": "الأصناف",
+  "one": "صنف",
+  "title": "name",
+  "sub": "",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم الصنف",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "التكلفة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "المتاح",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "addons",
+    "label": "إضافات",
+    "type": "text"
+   },
+   {
+    "k": "recipeCost",
+    "label": "تكلفة الساندوتش",
+    "type": "num"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": true
+ },
+ "stock": {
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min"
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "ساندوتش فلافل",
+    "price": 20,
+    "cost": 9,
+    "qty": 60,
+    "min": 20
+   },
+   {
+    "name": "ساندوتش شاورما",
+    "price": 75,
+    "cost": 48,
+    "qty": 30,
+    "min": 10
+   },
+   {
+    "name": "ساندوتش كبدة",
+    "price": 45,
+    "cost": 25,
+    "qty": 35,
+    "min": 12
+   },
+   {
+    "name": "ساندوتش سجق",
+    "price": 40,
+    "cost": 22,
+    "qty": 40,
+    "min": 12
+   },
+   {
+    "name": "برجر لحم",
+    "price": 90,
+    "cost": 58,
+    "qty": 20,
+    "min": 8
+   },
+   {
+    "name": "بطاطس مقلية",
+    "price": 35,
+    "cost": 15,
+    "qty": 45,
+    "min": 15
+   },
+   {
+    "name": "عصير مانجا",
+    "price": 30,
+    "cost": 14,
+    "qty": 25,
+    "min": 10
+   },
+   {
+    "name": "مياه ٦٠٠ مل",
+    "price": 10,
+    "cost": 5,
+    "qty": 80,
+    "min": 24
+   },
+   {
+    "name": "سلطة صغيرة",
+    "price": 25,
+    "cost": 10,
+    "qty": 0,
+    "min": 10
+   }
+  ],
+  "payments": [
+   {
+    "r": 0,
+    "amount": 100,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 4,
+    "amount": 90,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [
+   {
+    "r": 0,
+    "qty": 15,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 1,
+    "qty": 6,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 4,
+    "qty": 3,
+    "pay": "cash",
+    "daysAgo": 1
+   },
+   {
+    "r": 2,
+    "qty": 5,
+    "pay": "credit",
+    "daysAgo": 2
+   },
+   {
+    "r": 5,
+    "qty": 8,
+    "pay": "cash",
+    "daysAgo": 3
+   }
+  ],
+  "att": [],
+  "mods": {
+   "orders": [
+    {
+     "cname": "أ. عمرو",
+     "cphone": "01011223311",
+     "items": "٢ شاورما + بطاطس",
+     "type": "دليفري",
+     "address": "سموحة — شقة ٣",
+     "addons": "جبنة زيادة",
+     "status": "بيتجهز",
+     "price": 175,
+     "daysAgo": 0
+    },
+    {
+     "cname": "أ. سارة",
+     "cphone": "01122334422",
+     "items": "ساندوتش فلافل",
+     "type": "تيك أواي",
+     "addons": "بدون",
+     "status": "جاهز",
+     "price": 35,
+     "daysAgo": 0
+    }
+   ],
+   "delivery": [
+    {
+     "items": "٢ شاورما + بطاطس",
+     "address": "سموحة — شقة ٣",
+     "rider": "محمد",
+     "time": "13:30",
+     "status": "مؤكد",
+     "daysAgo": 0
+    }
+   ],
+   "recipes": [
+    {
+     "name": "شاورما",
+     "parts": "خبز + فراخ + صوص + مخلل",
+     "cost": 45,
+     "price": 80
+    },
+    {
+     "name": "فلافل",
+     "parts": "خبز + طعمية + طحينة",
+     "cost": 12,
+     "price": 35
+    }
+   ],
+   "raw": [
+    {
+     "name": "فراخ شاورما",
+     "supplier": "دواجن البركة",
+     "qty": 5,
+     "min": 8,
+     "cost": 110,
+     "price": 0
+    },
+    {
+     "name": "خبز صاج",
+     "supplier": "مخبز النور",
+     "qty": 60,
+     "min": 40,
+     "cost": 3,
+     "price": 0
+    }
+   ],
+   "waste": [
+    {
+     "name": "خبز",
+     "reason": "تلف",
+     "qty": 10,
+     "cost": 30,
+     "daysAgo": 1
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "orders",
+   "t": "flow",
+   "label": "الطلبات",
+   "one": "طلب",
+   "home": true,
+   "homeTitle": "طلبات مفتوحة",
+   "cust": true,
+   "statuses": [
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "بيتجهز",
+     "label": "بيتجهز",
+     "tone": "active"
+    },
+    {
+     "k": "جاهز",
+     "label": "جاهز",
+     "tone": "active"
+    },
+    {
+     "k": "اتسلّم",
+     "label": "اتسلّم",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "items",
+     "label": "الطلب"
+    },
+    {
+     "k": "type",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "تيك أواي",
+      "دليفري",
+      "صالة"
+     ]
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    },
+    {
+     "k": "addons",
+     "label": "إضافات (جبنة/بطاطس)"
+    }
+   ],
+   "priceLabel": "قيمة الطلب",
+   "wa": "أهلاً {name}، طلبك من {shop} «{status}». الإجمالي {price}."
+  },
+  {
+   "k": "delivery",
+   "t": "sched",
+   "label": "مواعيد الدليفري",
+   "one": "دليفري",
+   "home": true,
+   "homeTitle": "دليفري النهاردة",
+   "fields": [
+    {
+     "k": "items",
+     "label": "الطلب"
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    },
+    {
+     "k": "rider",
+     "label": "المناديب"
+    }
+   ]
+  },
+  {
+   "k": "recipes",
+   "t": "list",
+   "label": "تكلفة الساندوتشات",
+   "one": "ساندوتش",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "req": true
+    },
+    {
+     "k": "parts",
+     "label": "المكونات"
+    },
+    {
+     "k": "cost",
+     "label": "تكلفة المكونات",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "سعر البيع",
+     "type": "num"
+    }
+   ]
+  },
+  {
+   "k": "raw",
+   "t": "stock",
+   "label": "خامات",
+   "one": "خامة",
+   "unit": "كجم",
+   "home": true,
+   "homeTitle": "خامات ناقصة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الخامة",
+     "req": true
+    },
+    {
+     "k": "supplier",
+     "label": "المورد"
+    }
+   ]
+  },
+  {
+   "k": "waste",
+   "t": "list",
+   "label": "تالف",
+   "one": "حركة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "req": true
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "select",
+     "options": [
+      "تلف",
+      "مرتجع",
+      "خطأ تحضير"
+     ]
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "cost",
+     "label": "التكلفة",
+     "type": "num"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "orders",
+  "delivery",
+  "raw"
+ ],
+ "pricing": {
+  "addons": true
+ }
+};

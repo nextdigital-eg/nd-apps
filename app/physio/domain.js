@@ -1,0 +1,399 @@
+window.DOMAIN = {
+ "slug": "physio",
+ "name": "علاج طبيعي برو",
+ "sub": "مرضى وجلسات وحسابات من الموبايل",
+ "brand": "#15803d",
+ "brandDark": "#166534",
+ "brandSoft": "#dcfce7",
+ "units": {
+  "one": "مريض",
+  "two": "مريضين",
+  "many": "مرضى"
+ },
+ "record": {
+  "key": "patients",
+  "label": "المرضى",
+  "one": "مريض",
+  "title": "name",
+  "sub": "phone",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم المريض",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "text"
+   },
+   {
+    "k": "case",
+    "label": "نوع الحالة",
+    "type": "text"
+   },
+   {
+    "k": "fee",
+    "label": "قيمة الجلسة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "diagnosis",
+    "label": "التشخيص",
+    "type": "text"
+   },
+   {
+    "k": "doctor",
+    "label": "الدكتور المحوّل",
+    "type": "text"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": true,
+  "label": "جلسات النهاردة"
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "أحمد سمير",
+    "phone": "01011223344",
+    "case": "آلام أسفل الظهر",
+    "fee": 350
+   },
+   {
+    "name": "منى فتحي",
+    "phone": "01277889900",
+    "case": "تأهيل بعد جراحة",
+    "fee": 500
+   },
+   {
+    "name": "خالد عمر",
+    "phone": "01155667788",
+    "case": "خشونة ركبة",
+    "fee": 400
+   },
+   {
+    "name": "سارة ياسر",
+    "phone": "01555443322",
+    "case": "شد عضلي",
+    "fee": 300
+   },
+   {
+    "name": "مصطفى عادل",
+    "phone": "01099887766",
+    "case": "تأهيل كتف",
+    "fee": 450
+   },
+   {
+    "name": "نورهان حسن",
+    "phone": "01233445566",
+    "case": "آلام رقبة",
+    "fee": 350
+   }
+  ],
+  "payments": [
+   {
+    "r": 1,
+    "amount": 250,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 5,
+    "amount": 200,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [],
+  "att": [],
+  "mods": {
+   "appts": [
+    {
+     "r": 0,
+     "therapist": "أ. رانيا",
+     "session": "كهرباء",
+     "duration": 45,
+     "price": 300,
+     "time": "11:00",
+     "status": "مؤكد",
+     "daysAgo": 0
+    },
+    {
+     "r": 1,
+     "therapist": "أ. رانيا",
+     "session": "تمارين",
+     "duration": 40,
+     "price": 250,
+     "time": "12:00",
+     "status": "مؤكد",
+     "daysAgo": 0
+    },
+    {
+     "r": 2,
+     "therapist": "أ. محمود",
+     "session": "مساج علاجي",
+     "duration": 30,
+     "price": 200,
+     "time": "13:00",
+     "status": "حضر",
+     "daysAgo": 0
+    }
+   ],
+   "plans": [
+    {
+     "r": 0,
+     "problem": "خشونة ركبة",
+     "sessions": 10,
+     "therapist": "أ. رانيا",
+     "progress": "٤ جلسات — تحسن بسيط",
+     "status": "تحت التنفيذ",
+     "price": 3000,
+     "daysAgo": 3
+    },
+    {
+     "r": 1,
+     "problem": "شد عضلي في الظهر",
+     "sessions": 6,
+     "therapist": "أ. محمود",
+     "progress": "لسه التقييم",
+     "status": "تقييم",
+     "price": 1500,
+     "daysAgo": 0
+    }
+   ],
+   "packages": [
+    {
+     "r": 2,
+     "plan": "١٠ جلسات",
+     "left": 2,
+     "price": 2500,
+     "everyMonths": 1,
+     "inDays": 3,
+     "visits": 8
+    }
+   ],
+   "exercises": [
+    {
+     "name": "تمديد الركبة",
+     "reps": "٣ × ١٠",
+     "note": "مرتين يوميًا"
+    },
+    {
+     "name": "رفع الساق مستقيمة",
+     "reps": "٢ × ١٢",
+     "note": "على السرير"
+    }
+   ],
+   "staff": [
+    {
+     "name": "أ. رانيا سامي",
+     "phone": "01011223388",
+     "role": "علاج طبيعي"
+    },
+    {
+     "name": "أ. محمود عيد",
+     "phone": "01122334499",
+     "role": "مساج علاجي"
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "appts",
+   "t": "sched",
+   "label": "المواعيد",
+   "one": "ميعاد",
+   "home": true,
+   "homeTitle": "جلسات النهاردة",
+   "statuses": [
+    {
+     "k": "مؤكد",
+     "label": "مؤكد",
+     "tone": "new"
+    },
+    {
+     "k": "حضر",
+     "label": "حضر",
+     "tone": "active"
+    },
+    {
+     "k": "ملغي",
+     "label": "ملغي",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "therapist",
+     "label": "الأخصائي"
+    },
+    {
+     "k": "session",
+     "label": "نوع الجلسة",
+     "type": "select",
+     "options": [
+      "كهرباء",
+      "تمارين",
+      "مساج علاجي",
+      "ليزر"
+     ]
+    },
+    {
+     "k": "duration",
+     "label": "المدة (دقيقة)",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num"
+    }
+   ],
+   "wa": "أهلاً {name}، جلسة العلاج الطبيعي في {shop} {date} الساعة {time}."
+  },
+  {
+   "k": "plans",
+   "t": "flow",
+   "label": "برامج العلاج",
+   "one": "برنامج",
+   "home": true,
+   "homeTitle": "برامج جارية",
+   "statuses": [
+    {
+     "k": "تقييم",
+     "label": "تقييم",
+     "tone": "new"
+    },
+    {
+     "k": "تحت التنفيذ",
+     "label": "تحت التنفيذ",
+     "tone": "active"
+    },
+    {
+     "k": "مراجعة",
+     "label": "مراجعة",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "problem",
+     "label": "المشكلة"
+    },
+    {
+     "k": "sessions",
+     "label": "عدد الجلسات",
+     "type": "num"
+    },
+    {
+     "k": "therapist",
+     "label": "الأخصائي"
+    },
+    {
+     "k": "progress",
+     "label": "التقدم"
+    }
+   ],
+   "priceLabel": "قيمة البرنامج",
+   "approval": true
+  },
+  {
+   "k": "packages",
+   "t": "recur",
+   "label": "باقات الجلسات",
+   "one": "باقة",
+   "home": true,
+   "homeTitle": "باقات قربت تخلص",
+   "soonDays": 14,
+   "fields": [
+    {
+     "k": "plan",
+     "label": "الباقة",
+     "type": "select",
+     "options": [
+      "١٠ جلسات",
+      "٦ جلسات",
+      "جلسة شهرية"
+     ]
+    },
+    {
+     "k": "left",
+     "label": "الفاضل",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة الباقة",
+   "wa": "أهلاً {name}، باقتك في {shop} فاضل فيها {status} جلسة."
+  },
+  {
+   "k": "exercises",
+   "t": "list",
+   "label": "تمارين منزلية",
+   "one": "تمرين",
+   "hint": "تمارين تتبعت للعميل",
+   "fields": [
+    {
+     "k": "name",
+     "label": "التمرين",
+     "req": true
+    },
+    {
+     "k": "reps",
+     "label": "العدد/التكرار"
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة"
+    }
+   ]
+  },
+  {
+   "k": "staff",
+   "t": "list",
+   "label": "الأخصائيين",
+   "one": "أخصائي",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "role",
+     "label": "الشغل"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "appts",
+  "plans",
+  "packages"
+ ]
+};

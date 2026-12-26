@@ -1,0 +1,496 @@
+window.DOMAIN = {
+ "slug": "medical",
+ "name": "مستلزمات طبية برو",
+ "sub": "مستلزمات طبية ومخزون وبيع من الموبايل",
+ "brand": "#0369a1",
+ "brandDark": "#075985",
+ "brandSoft": "#e0f2fe",
+ "units": {
+  "one": "صنف",
+  "two": "صنفين",
+  "many": "أصناف"
+ },
+ "record": {
+  "key": "items",
+  "label": "الأصناف",
+  "one": "صنف",
+  "title": "name",
+  "sub": "",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم الصنف",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "exp",
+    "label": "تاريخ الانتهاء",
+    "type": "date"
+   },
+   {
+    "k": "unit",
+    "label": "الوحدة",
+    "type": "select",
+    "options": [
+     "علبة",
+     "كرتونة",
+     "قطعة",
+     "لتر"
+    ]
+   },
+   {
+    "k": "batch",
+    "label": "رقم التشغيلة",
+    "type": "text"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": true
+ },
+ "stock": {
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min",
+  "exp": "exp"
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "جهاز ضغط رقمي",
+    "price": 1400,
+    "cost": 1050,
+    "qty": 6,
+    "min": 3,
+    "inDays": 900
+   },
+   {
+    "name": "جهاز سكر",
+    "price": 650,
+    "cost": 480,
+    "qty": 8,
+    "min": 3,
+    "inDays": 700
+   },
+   {
+    "name": "ترمومتر رقمي",
+    "price": 220,
+    "cost": 130,
+    "qty": 20,
+    "min": 6,
+    "inDays": 900
+   },
+   {
+    "name": "كمامة طبية ٥٠",
+    "price": 120,
+    "cost": 70,
+    "qty": 40,
+    "min": 12,
+    "inDays": 500
+   },
+   {
+    "name": "قفازات لاتكس ١٠٠",
+    "price": 180,
+    "cost": 110,
+    "qty": 25,
+    "min": 8,
+    "inDays": 600
+   },
+   {
+    "name": "شاش طبي",
+    "price": 45,
+    "cost": 22,
+    "qty": 60,
+    "min": 20,
+    "inDays": 400
+   },
+   {
+    "name": "كرسي متحرك",
+    "price": 4500,
+    "cost": 3400,
+    "qty": 2,
+    "min": 2,
+    "inDays": 1000
+   },
+   {
+    "name": "عكاز طبي",
+    "price": 750,
+    "cost": 520,
+    "qty": 5,
+    "min": 3,
+    "inDays": 1000
+   },
+   {
+    "name": "محلول معالجة جفاف",
+    "price": 35,
+    "cost": 18,
+    "qty": 0,
+    "min": 15,
+    "inDays": 300
+   }
+  ],
+  "payments": [
+   {
+    "r": 0,
+    "amount": 500,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 6,
+    "amount": 1000,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [
+   {
+    "r": 2,
+    "qty": 3,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 3,
+    "qty": 5,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 1,
+    "qty": 1,
+    "pay": "credit",
+    "daysAgo": 2
+   },
+   {
+    "r": 4,
+    "qty": 4,
+    "pay": "cash",
+    "daysAgo": 1
+   },
+   {
+    "r": 5,
+    "qty": 10,
+    "pay": "cash",
+    "daysAgo": 3
+   }
+  ],
+  "att": [],
+  "mods": {
+   "batches": [
+    {
+     "name": "سرنجات ٥ مل",
+     "batch": "S-2201",
+     "exp": "2028-01-01",
+     "supplier": "المستلزمات الطبية",
+     "qty": 40,
+     "min": 20,
+     "cost": 1.5,
+     "price": 3
+    },
+    {
+     "name": "شاش طبي",
+     "batch": "G-1188",
+     "exp": "2027-06-01",
+     "supplier": "المستلزمات الطبية",
+     "qty": 10,
+     "min": 15,
+     "cost": 12,
+     "price": 20
+    },
+    {
+     "name": "كحول ٧٠٪",
+     "batch": "A-77",
+     "exp": "2026-12-31",
+     "supplier": "شركة المعقمات",
+     "qty": 6,
+     "min": 4,
+     "cost": 45,
+     "price": 75
+    }
+   ],
+   "orders": [
+    {
+     "cname": "عيادة د. هالة",
+     "cphone": "01011228800",
+     "items": "٢٠ علبة سرنجات + ١٠ شاش",
+     "clinic": "عيادة د. هالة",
+     "address": "سموحة",
+     "discount": 10,
+     "status": "في الطريق",
+     "price": 320,
+     "daysAgo": 0
+    },
+    {
+     "cname": "معمل النور",
+     "cphone": "01122339911",
+     "items": "٥ لتر كحول + ٢٠ علبة أنابيب",
+     "clinic": "معمل النور",
+     "address": "سيدي بشر",
+     "discount": 15,
+     "status": "جديد",
+     "price": 780,
+     "daysAgo": 0
+    }
+   ],
+   "purchases": [
+    {
+     "supplier": "المستلزمات الطبية",
+     "items": "١٠٠ علبة سرنجات + ٥٠ شاش",
+     "total": 12000,
+     "status": "وصل",
+     "daysAgo": 4
+    }
+   ],
+   "waste": [
+    {
+     "name": "كحول ٧٠٪",
+     "reason": "انتهاء صلاحية",
+     "qty": 2,
+     "cost": 90,
+     "daysAgo": 2
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "المستلزمات الطبية",
+     "phone": "01000113300",
+     "terms": "٣٠ يوم"
+    },
+    {
+     "name": "شركة المعقمات",
+     "phone": "01122441122",
+     "terms": "كاش"
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "batches",
+   "t": "stock",
+   "label": "الصلاحية والتشغيلات",
+   "one": "تشغيلة",
+   "unit": "علبة",
+   "home": true,
+   "homeTitle": "قرب ينتهي",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "req": true
+    },
+    {
+     "k": "batch",
+     "label": "التشغيلة"
+    },
+    {
+     "k": "exp",
+     "label": "تاريخ الانتهاء",
+     "type": "date"
+    },
+    {
+     "k": "supplier",
+     "label": "المورد"
+    }
+   ]
+  },
+  {
+   "k": "orders",
+   "t": "flow",
+   "label": "طلبات العيادات",
+   "one": "طلب",
+   "home": true,
+   "homeTitle": "طلبات مفتوحة",
+   "cust": true,
+   "hint": "جملة للعيادات والمعامل",
+   "statuses": [
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "اتجهز",
+     "label": "اتجهز",
+     "tone": "active"
+    },
+    {
+     "k": "في الطريق",
+     "label": "في الطريق",
+     "tone": "active"
+    },
+    {
+     "k": "اتسلّم",
+     "label": "اتسلّم",
+     "tone": "active"
+    },
+    {
+     "k": "اتدفع",
+     "label": "اتدفع",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "items",
+     "label": "الأصناف"
+    },
+    {
+     "k": "clinic",
+     "label": "العيادة/المعمل"
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    },
+    {
+     "k": "discount",
+     "label": "خصم الجملة %",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة الطلب",
+   "approval": true,
+   "wa": "أهلاً {name}، طلبك من {shop}: {price}. الحالة «{status}»."
+  },
+  {
+   "k": "purchases",
+   "t": "flow",
+   "label": "توريد",
+   "one": "توريد",
+   "customer": false,
+   "statuses": [
+    {
+     "k": "مطلوب",
+     "label": "مطلوب",
+     "tone": "new"
+    },
+    {
+     "k": "وصل",
+     "label": "وصل",
+     "tone": "active"
+    },
+    {
+     "k": "اتدفع",
+     "label": "اتدفع",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "supplier",
+     "label": "المورد"
+    },
+    {
+     "k": "items",
+     "label": "الأصناف"
+    },
+    {
+     "k": "total",
+     "label": "الإجمالي",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة التوريد"
+  },
+  {
+   "k": "waste",
+   "t": "list",
+   "label": "تالف ومنتهي",
+   "one": "حركة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "req": true
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "select",
+     "options": [
+      "انتهاء صلاحية",
+      "تلف",
+      "كسر",
+      "مرتجع"
+     ]
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "cost",
+     "label": "التكلفة",
+     "type": "num"
+    }
+   ]
+  },
+  {
+   "k": "suppliers",
+   "t": "list",
+   "label": "الموردين",
+   "one": "مورد",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المورد",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "terms",
+     "label": "السداد"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "batches",
+  "orders"
+ ],
+ "pricing": {
+  "wholesale": true
+ }
+};

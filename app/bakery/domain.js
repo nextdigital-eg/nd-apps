@@ -1,0 +1,527 @@
+window.DOMAIN = {
+ "slug": "bakery",
+ "name": "مخبز برو",
+ "sub": "أصناف وبيع ومخزون من الموبايل",
+ "brand": "#b45309",
+ "brandDark": "#92400e",
+ "brandSoft": "#fef3c7",
+ "units": {
+  "one": "صنف",
+  "two": "صنفين",
+  "many": "أصناف"
+ },
+ "record": {
+  "key": "items",
+  "label": "الأصناف",
+  "one": "صنف",
+  "title": "name",
+  "sub": "",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم الصنف",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "exp",
+    "label": "تاريخ الانتهاء",
+    "type": "date"
+   },
+   {
+    "k": "unit",
+    "label": "وحدة البيع",
+    "type": "select",
+    "options": [
+     "كيلو",
+     "نصف كيلو",
+     "ربع كيلو",
+     "علبة",
+     "كرتونة",
+     "قطعة"
+    ]
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": true
+ },
+ "stock": {
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min",
+  "exp": "exp"
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "عيش بلدي",
+    "price": 2,
+    "cost": 1.2,
+    "qty": 120,
+    "min": 30,
+    "inDays": 2
+   },
+   {
+    "name": "عيش فينو",
+    "price": 3,
+    "cost": 1.8,
+    "qty": 60,
+    "min": 20,
+    "inDays": 2
+   },
+   {
+    "name": "كرواسون سادة",
+    "price": 12,
+    "cost": 7,
+    "qty": 18,
+    "min": 10,
+    "inDays": 3
+   },
+   {
+    "name": "كيك شوكولاتة",
+    "price": 95,
+    "cost": 62,
+    "qty": 4,
+    "min": 6,
+    "inDays": 6
+   },
+   {
+    "name": "بسكويت برتقال",
+    "price": 45,
+    "cost": 30,
+    "qty": 22,
+    "min": 8,
+    "inDays": 120
+   },
+   {
+    "name": "تورتة فراولة",
+    "price": 260,
+    "cost": 180,
+    "qty": 2,
+    "min": 3,
+    "inDays": 2
+   },
+   {
+    "name": "كحك عجوة",
+    "price": 180,
+    "cost": 120,
+    "qty": 9,
+    "min": 4,
+    "inDays": 90
+   },
+   {
+    "name": "بيتيفور مشكل",
+    "price": 150,
+    "cost": 95,
+    "qty": 0,
+    "min": 5,
+    "inDays": 60
+   }
+  ],
+  "payments": [
+   {
+    "r": 3,
+    "amount": 95,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 5,
+    "amount": 100,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [
+   {
+    "r": 0,
+    "qty": 40,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 1,
+    "qty": 12,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 2,
+    "qty": 6,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 3,
+    "qty": 1,
+    "pay": "credit",
+    "daysAgo": 2
+   },
+   {
+    "r": 5,
+    "qty": 1,
+    "pay": "credit",
+    "daysAgo": 1
+   },
+   {
+    "r": 4,
+    "qty": 4,
+    "pay": "cash",
+    "daysAgo": 3
+   }
+  ],
+  "att": [],
+  "mods": {
+   "runs": [
+    {
+     "product": "عيش بلدي",
+     "qty": 400,
+     "baker": "عم رجب",
+     "shift": "صباحي",
+     "status": "في الفرن",
+     "price": 320,
+     "daysAgo": 0
+    },
+    {
+     "product": "فينو",
+     "qty": 200,
+     "baker": "عم رجب",
+     "shift": "صباحي",
+     "status": "جاهزة",
+     "price": 180,
+     "daysAgo": 0
+    },
+    {
+     "product": "كرواسون",
+     "qty": 120,
+     "baker": "شريف",
+     "shift": "مسائي",
+     "status": "مخططة",
+     "price": 240,
+     "daysAgo": 0
+    }
+   ],
+   "orders": [
+    {
+     "cname": "أ. منال حسن",
+     "cphone": "01011223344",
+     "items": "٣ تورتة + ٥٠ قطعة حلو",
+     "occasion": "فرح",
+     "address": "سموحة",
+     "due": "2026-12-28",
+     "status": "تحت التنفيذ",
+     "price": 4200,
+     "daysAgo": 2
+    },
+    {
+     "cname": "مدرسة النور",
+     "cphone": "01223344556",
+     "items": "١٠٠ كرواسون",
+     "occasion": "إفطار مدرسة",
+     "address": "المنتزه",
+     "due": "2026-12-27",
+     "status": "اتأكد",
+     "price": 1500,
+     "daysAgo": 1
+    }
+   ],
+   "raw": [
+    {
+     "name": "دقيق فاخر",
+     "supplier": "مطاحن الإسكندرية",
+     "qty": 6,
+     "min": 10,
+     "cost": 22,
+     "price": 0
+    },
+    {
+     "name": "سمن",
+     "supplier": "مطاحن الإسكندرية",
+     "qty": 3,
+     "min": 4,
+     "cost": 95,
+     "price": 0
+    },
+    {
+     "name": "سكر",
+     "supplier": "التجار",
+     "qty": 12,
+     "min": 6,
+     "cost": 32,
+     "price": 0
+    }
+   ],
+   "waste": [
+    {
+     "name": "فينو",
+     "reason": "مرتجع عميل",
+     "qty": 15,
+     "cost": 60,
+     "daysAgo": 1
+    },
+    {
+     "name": "كرواسون",
+     "reason": "تلف",
+     "qty": 8,
+     "cost": 48,
+     "daysAgo": 2
+    }
+   ],
+   "deliveries": [
+    {
+     "items": "٣ تورتة",
+     "address": "سموحة — فيلا ١٢",
+     "time": "18:00",
+     "status": "مؤكد",
+     "daysAgo": 0
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "runs",
+   "t": "flow",
+   "label": "تشغيلات الإنتاج",
+   "one": "تشغيلة",
+   "home": true,
+   "homeTitle": "تشغيلات النهاردة",
+   "customer": false,
+   "hint": "عجين ← فرن ← جاهز",
+   "statuses": [
+    {
+     "k": "مخططة",
+     "label": "مخططة",
+     "tone": "new"
+    },
+    {
+     "k": "في العجن",
+     "label": "في العجن",
+     "tone": "active"
+    },
+    {
+     "k": "في الفرن",
+     "label": "في الفرن",
+     "tone": "active"
+    },
+    {
+     "k": "جاهزة",
+     "label": "جاهزة",
+     "tone": "active"
+    },
+    {
+     "k": "اتوزعت",
+     "label": "اتوزعت",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "product",
+     "label": "المنتج"
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "baker",
+     "label": "الخباز"
+    },
+    {
+     "k": "shift",
+     "label": "الوردية",
+     "type": "select",
+     "options": [
+      "صباحي",
+      "مسائي"
+     ]
+    }
+   ],
+   "priceLabel": "تكلفة التشغيلة"
+  },
+  {
+   "k": "orders",
+   "t": "flow",
+   "label": "طلبات ومناسبات",
+   "one": "طلب",
+   "home": true,
+   "homeTitle": "طلبات مستحقة",
+   "cust": true,
+   "statuses": [
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "اتأكد",
+     "label": "اتأكد",
+     "tone": "active"
+    },
+    {
+     "k": "تحت التنفيذ",
+     "label": "تحت التنفيذ",
+     "tone": "active"
+    },
+    {
+     "k": "جاهز",
+     "label": "جاهز",
+     "tone": "active"
+    },
+    {
+     "k": "اتسلّم",
+     "label": "اتسلّم",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "items",
+     "label": "المطلوب"
+    },
+    {
+     "k": "occasion",
+     "label": "المناسبة"
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    },
+    {
+     "k": "due",
+     "label": "التسليم",
+     "type": "date"
+    }
+   ],
+   "priceLabel": "قيمة الطلب",
+   "approval": true,
+   "wa": "أهلاً {name}، طلب {item} من {shop}: «{status}». التسليم {date}."
+  },
+  {
+   "k": "raw",
+   "t": "stock",
+   "label": "خامات الفرن",
+   "one": "خامة",
+   "unit": "كجم",
+   "home": true,
+   "homeTitle": "خامات ناقصة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الخامة",
+     "req": true
+    },
+    {
+     "k": "supplier",
+     "label": "المورد"
+    }
+   ]
+  },
+  {
+   "k": "waste",
+   "t": "list",
+   "label": "تالف ومرتجع",
+   "one": "حركة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "req": true
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "select",
+     "options": [
+      "تلف",
+      "كسر",
+      "انتهاء صلاحية",
+      "مرتجع عميل",
+      "وزن غلط",
+      "فرق جرد"
+     ]
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "cost",
+     "label": "التكلفة",
+     "type": "num"
+    }
+   ]
+  },
+  {
+   "k": "deliveries",
+   "t": "sched",
+   "label": "توصيل الطلبات",
+   "one": "توصيل",
+   "fields": [
+    {
+     "k": "items",
+     "label": "الطلب"
+    },
+    {
+     "k": "address",
+     "label": "العنوان"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "runs",
+  "orders",
+  "raw"
+ ],
+ "pricing": {
+  "units": [
+   "قطعة",
+   "كيلو",
+   "علبة"
+  ],
+  "wholesale": true
+ }
+};

@@ -1,0 +1,433 @@
+window.DOMAIN = {
+ "slug": "shoes",
+ "name": "أحذية وحقائب برو",
+ "sub": "أحذية وحقائب ومخزون وبيع من الموبايل",
+ "brand": "#be185d",
+ "brandDark": "#9d174d",
+ "brandSoft": "#fce7f3",
+ "units": {
+  "one": "موديل",
+  "two": "موديلين",
+  "many": "موديلات"
+ },
+ "record": {
+  "key": "items",
+  "label": "الموديلات",
+  "one": "موديل",
+  "title": "name",
+  "sub": "",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم الموديل",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "sizes",
+    "label": "المقاسات",
+    "type": "text"
+   },
+   {
+    "k": "colors",
+    "label": "الألوان",
+    "type": "text"
+   },
+   {
+    "k": "barcode",
+    "label": "الباركود",
+    "type": "text"
+   }
+  ]
+ },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": true
+ },
+ "stock": {
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min"
+ },
+ "seed": {
+  "records": [
+   {
+    "name": "حذاء رجالي جلد",
+    "price": 850,
+    "cost": 580,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "حذاء رياضي",
+    "price": 650,
+    "cost": 430,
+    "qty": 18,
+    "min": 6
+   },
+   {
+    "name": "حذاء حريمي كعب",
+    "price": 720,
+    "cost": 480,
+    "qty": 10,
+    "min": 4
+   },
+   {
+    "name": "صندل رجالي",
+    "price": 380,
+    "cost": 240,
+    "qty": 15,
+    "min": 5
+   },
+   {
+    "name": "شبشب بيتي",
+    "price": 120,
+    "cost": 65,
+    "qty": 40,
+    "min": 12
+   },
+   {
+    "name": "شنطة يد حريمي",
+    "price": 950,
+    "cost": 620,
+    "qty": 8,
+    "min": 3
+   },
+   {
+    "name": "شنطة لابتوب",
+    "price": 550,
+    "cost": 360,
+    "qty": 14,
+    "min": 5
+   },
+   {
+    "name": "حزام جلد",
+    "price": 220,
+    "cost": 130,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "محفظة جلد",
+    "price": 180,
+    "cost": 100,
+    "qty": 0,
+    "min": 8
+   }
+  ],
+  "payments": [
+   {
+    "r": 0,
+    "amount": 300,
+    "daysAgo": 2,
+    "note": "دفعة على الحساب"
+   },
+   {
+    "r": 5,
+    "amount": 400,
+    "daysAgo": 1,
+    "note": "دفعة جزئية"
+   }
+  ],
+  "sales": [
+   {
+    "r": 1,
+    "qty": 2,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 0,
+    "qty": 1,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 2,
+    "qty": 1,
+    "pay": "credit",
+    "daysAgo": 2
+   },
+   {
+    "r": 4,
+    "qty": 4,
+    "pay": "cash",
+    "daysAgo": 1
+   },
+   {
+    "r": 6,
+    "qty": 1,
+    "pay": "cash",
+    "daysAgo": 3
+   }
+  ],
+  "att": [],
+  "mods": {
+   "returns": [
+    {
+     "cname": "أ. نورا",
+     "cphone": "01011226655",
+     "item": "سنيكرز أبيض",
+     "size": "39",
+     "reason": "مقاس ضيق",
+     "barcode": "SH-3301",
+     "status": "اتبدل",
+     "price": 1200,
+     "daysAgo": 1
+    }
+   ],
+   "sizes": [
+    {
+     "name": "سنيكرز أبيض",
+     "size": "42",
+     "phone": "01099887766",
+     "daysAgo": 0
+    },
+    {
+     "name": "كوتشي رياضي",
+     "size": "44",
+     "phone": "01188776655",
+     "daysAgo": 1
+    }
+   ],
+   "purchases": [
+    {
+     "supplier": "توزيع الأحذية",
+     "items": "٤٠ زوج سنيكرز",
+     "total": 28000,
+     "status": "وصل",
+     "daysAgo": 4
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "توزيع الأحذية",
+     "phone": "01000335566",
+     "terms": "٣٠ يوم"
+    }
+   ],
+   "stocktake": [
+    {
+     "name": "سنيكرز أبيض",
+     "size": "40",
+     "sys": 6,
+     "counted": 5,
+     "daysAgo": 2
+    }
+   ]
+  }
+ },
+ "mods": [
+  {
+   "k": "returns",
+   "t": "flow",
+   "label": "المرتجع والاستبدال",
+   "one": "مرتجع",
+   "home": true,
+   "homeTitle": "مرتجعات مفتوحة",
+   "statuses": [
+    {
+     "k": "مستلم",
+     "label": "مستلم",
+     "tone": "new"
+    },
+    {
+     "k": "اتفحص",
+     "label": "اتفحص",
+     "tone": "active"
+    },
+    {
+     "k": "اتبدل",
+     "label": "اتبدل",
+     "tone": "active"
+    },
+    {
+     "k": "اترجّع فلوس",
+     "label": "اترجّع فلوس",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "item",
+     "label": "الموديل"
+    },
+    {
+     "k": "size",
+     "label": "المقاس"
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "select",
+     "options": [
+      "مقاس ضيق",
+      "مقاس واسع",
+      "عيب",
+      "مش عاجبه"
+     ]
+    },
+    {
+     "k": "barcode",
+     "label": "الباركود"
+    }
+   ],
+   "priceLabel": "قيمة المرتجع"
+  },
+  {
+   "k": "sizes",
+   "t": "list",
+   "label": "المقاسات الناقصة",
+   "one": "مقاس",
+   "customer": false,
+   "home": true,
+   "homeTitle": "مقاسات مطلوبة",
+   "hint": "العميل بيسأل على مقاس مش موجود — سجله",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الموديل",
+     "req": true
+    },
+    {
+     "k": "size",
+     "label": "المقاس"
+    },
+    {
+     "k": "phone",
+     "label": "موبايل العميل",
+     "type": "tel"
+    }
+   ]
+  },
+  {
+   "k": "purchases",
+   "t": "flow",
+   "label": "توريد",
+   "one": "توريد",
+   "customer": false,
+   "statuses": [
+    {
+     "k": "مطلوب",
+     "label": "مطلوب",
+     "tone": "new"
+    },
+    {
+     "k": "وصل",
+     "label": "وصل",
+     "tone": "active"
+    },
+    {
+     "k": "اتدفع",
+     "label": "اتدفع",
+     "tone": "done"
+    }
+   ],
+   "fields": [
+    {
+     "k": "supplier",
+     "label": "المورد"
+    },
+    {
+     "k": "items",
+     "label": "الأصناف"
+    },
+    {
+     "k": "total",
+     "label": "الإجمالي",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة التوريد"
+  },
+  {
+   "k": "suppliers",
+   "t": "list",
+   "label": "الموردين",
+   "one": "مورد",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المورد",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "terms",
+     "label": "السداد"
+    }
+   ]
+  },
+  {
+   "k": "stocktake",
+   "t": "list",
+   "label": "جرد",
+   "one": "جرد",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الموديل",
+     "req": true
+    },
+    {
+     "k": "size",
+     "label": "المقاس"
+    },
+    {
+     "k": "sys",
+     "label": "في النظام",
+     "type": "num"
+    },
+    {
+     "k": "counted",
+     "label": "المعدود",
+     "type": "num"
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  "returns",
+  "sizes"
+ ],
+ "pricing": {
+  "variants": true,
+  "barcode": true
+ }
+};

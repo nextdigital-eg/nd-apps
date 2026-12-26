@@ -1,0 +1,172 @@
+/* عيادة برو — على محرّك المصنع v2.
+   الترحيل من `clinic.db.v1`: المرضى والإجراءات والمواعيد وجلسات العلاج والدفعات.
+   مؤجل: مخطط الأسنان التفاعلي (بند منفصل). */
+window.DOMAIN = {
+  slug: 'clinic',
+  name: 'عيادة برو',
+  sub: 'مرضى ومواعيد وجلسات علاج',
+  brand: '#0e7490',
+  brandDark: '#155e75',
+  brandSoft: '#cffafe',
+  units: { one: 'مريض', two: 'مريضين', many: 'مرضى' },
+  record: { key: 'patients', label: 'المرضى', one: 'مريض', title: 'name' },
+  seed: {
+    records: [
+      { name: 'محمد سيد', phone: '01012345678', age: 34, daysAgo: 120 },
+      { name: 'فاطمة علي', phone: '01112345678', age: 28, daysAgo: 80 },
+      { name: 'حسن إبراهيم', phone: '01212345678', age: 45, daysAgo: 40 },
+      { name: 'نادية فؤاد', phone: '01512345678', age: 31, daysAgo: 14 },
+      { name: 'عمر خالد', phone: '01098765432', age: 52, daysAgo: 3 }
+    ],
+    payments: [ { r: 0, amount: 400, daysAgo: 20 }, { r: 2, amount: 250, daysAgo: 6 } ],
+    mods: {
+      appts: [
+        { title: 'محمد سيد — كشف', time: '10:30', price: 200, daysAgo: 0, status: 'booked' },
+        { title: 'فاطمة علي — متابعة', time: '12:00', price: 150, daysAgo: 0, status: 'booked' },
+        { title: 'حسن إبراهيم — حشو', time: '17:00', price: 600, daysAgo: 2, status: 'done' }
+      ],
+      procs: [
+        { name: 'كشف', price: 200 },
+        { name: 'متابعة', price: 150 },
+        { name: 'حشو', price: 600 },
+        { name: 'تنظيف جير', price: 400 }
+      ],
+      treatments: [
+        { title: 'علاج جذور — محمد سيد', price: 1500, daysAgo: 10, status: 'working' }
+      ]
+    }
+  },
+  payments: { enabled: true, label: 'الدفعات' },
+  sales: { enabled: true },
+  stock: { enabled: false },
+  attendance: { enabled: false },
+  shift: false,
+  /* المستحق على المريض = مجموع جلسات العلاج */
+  chargesFrom: { mod: 'treatments', field: 'price', ref: 'patientId' },
+  toothChart: true,
+  modules: [
+    {
+      k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',
+      title: 'title', date: 'date', price: 'price', priceLabel: 'السعر',
+      nav: true,
+      statuses: [
+        { k: 'booked', label: 'محجوز', tone: 'active' },
+        { k: 'done', label: 'تم', tone: 'done' },
+        { k: 'noshow', label: 'لم يحضر', tone: 'hold' },
+        { k: 'cancel', label: 'ملغي', tone: 'cancel' }
+      ],
+      fields: [
+        { k: 'title', label: 'المريض والإجراء', type: 'text', req: true },
+        { k: 'patientId', label: 'المريض', type: 'ref', mod: 'patients' },
+        { k: 'procId', label: 'الإجراء', type: 'ref', mod: 'procs' },
+        { k: 'date', label: 'التاريخ', type: 'date', req: true },
+        { k: 'time', label: 'الميعاد', type: 'time', req: true },
+        { k: 'price', label: 'السعر', type: 'num', money: true },
+        { k: 'status', label: 'الحالة', type: 'status' },
+        { k: 'notes', label: 'ملاحظات', type: 'note' }
+      ]
+    },
+    {
+      k: 'patients', t: 'customer', label: 'المرضى', one: 'مريض',
+      title: 'name', date: 'since', nav: true,
+      fields: [
+        { k: 'name', label: 'الاسم', type: 'text', req: true },
+        { k: 'phone', label: 'الموبايل', type: 'tel' },
+        { k: 'age', label: 'السن', type: 'num' },
+        { k: 'notes', label: 'ملاحظات', type: 'note' }
+      ]
+    },
+    {
+      k: 'treatments', t: 'job', label: 'جلسات العلاج', one: 'جلسة',
+      title: 'title', date: 'date', price: 'price', priceLabel: 'قيمة الجلسة',
+      saleOnDone: true, nav: true,
+      statuses: [
+        { k: 'open', label: 'مفتوحة', tone: 'active' },
+        { k: 'done', label: 'خلصت', tone: 'done' },
+        { k: 'cancel', label: 'ملغية', tone: 'cancel' }
+      ],
+      fields: [
+        { k: 'title', label: 'الجلسة', type: 'text', req: true },
+        { k: 'patientId', label: 'المريض', type: 'ref', mod: 'patients' },
+        { k: 'procId', label: 'الإجراء', type: 'ref', mod: 'procs' },
+        { k: 'tooth', label: 'السن', type: 'text' },
+        { k: 'date', label: 'التاريخ', type: 'date' },
+        { k: 'price', label: 'القيمة', type: 'num', money: true },
+        { k: 'status', label: 'الحالة', type: 'status' }
+      ]
+    },
+    {
+      k: 'procs', t: 'part', label: 'الإجراءات', one: 'إجراء',
+      title: 'name', price: 'price', nav: false,
+      fields: [
+        { k: 'name', label: 'الإجراء', type: 'text', req: true },
+        { k: 'price', label: 'السعر', type: 'num', money: true },
+        { k: 'days', label: 'مدة المتابعة (يوم)', type: 'num' }
+      ]
+    }
+  ],
+  legacy: { key: 'clinic.db.v1' },
+  migrate: function (old) {
+    var c = old.clinic || {};
+    var db = {
+      v: 2, demo: false,
+      meta: old.meta || {},
+      settings: { name: c.name || 'عيادة برو', phone: c.phone || '', address: c.address || '' },
+      data: {}, payments: [], sales: [], att: [], customers: [], shifts: []
+    };
+    var byPat = {}, byProc = {};
+    db.data.patients = (old.patients || []).map(function (p) {
+      byPat[p.id] = p.name || '';
+      return { id: p.id, name: p.name || '', phone: p.phone || '', age: Number(p.age) || 0, notes: p.notes || '', since: String(p.createdAt || '').slice(0, 10) };
+    });
+    db.data.procs = (old.procs || []).map(function (p) {
+      byProc[p.id] = p.name || '';
+      return { id: p.id, name: p.name || '', price: Number(p.price) || 0, days: Number(p.days) || 0 };
+    });
+    db.data.appts = (old.appts || []).map(function (a) {
+      var pn = byPat[a.patientId] || '', kn = byProc[a.procId] || '';
+      var price = 0;
+      (db.data.procs || []).forEach(function (p) { if (p.id === a.procId) price = p.price; });
+      return {
+        id: a.id,
+        title: [kn, pn].filter(function (x) { return x; }).join(' — ') || 'موعد',
+        patientId: a.patientId || '', procId: a.procId || '',
+        date: a.date || '', time: a.time || '', price: price,
+        status: a.done ? 'done' : 'booked',
+        notes: a.notes || ''
+      };
+    });
+    db.data.treatments = (old.treatments || []).map(function (t) {
+      var pn = byPat[t.patientId] || '', kn = byProc[t.procId] || '';
+      var price = 0;
+      (db.data.procs || []).forEach(function (p) { if (p.id === t.procId) price = p.price; });
+      return {
+        id: t.id,
+        title: [kn, t.tooth ? 'سن ' + t.tooth : '', pn].filter(function (x) { return x; }).join(' — '),
+        patientId: t.patientId || '', procId: t.procId || '', tooth: t.tooth || '',
+        date: t.date || '', price: Number(t.price) || price,
+        status: t.done ? 'done' : 'open'
+      };
+    });
+    /* الجلسات اللي خلصت ومدفوعة بتتحول لمبيعات */
+    (old.treatments || []).forEach(function (t) {
+      if (!t.done || !t.paid) return;
+      var pn = byPat[t.patientId] || '', kn = byProc[t.procId] || '';
+      var price = Number(t.price) || 0;
+      if (!price) (db.data.procs || []).forEach(function (p) { if (p.id === t.procId) price = p.price; });
+      db.sales.push({
+        id: 'sl-' + t.id, at: (t.date || '') + 'T12:00:00.000Z', date: t.date || '',
+        recId: t.id, recName: [pn, kn].filter(function (x) { return x; }).join(' — '),
+        qty: 1, price: price, cost: 0, total: price, pay: 'cash', src: 'job'
+      });
+    });
+    db.payments = (old.payments || []).map(function (p) {
+      return {
+        id: p.id, recId: p.patientId || p.recId || '',
+        amount: Number(p.amount) || 0, date: p.date || '',
+        note: [p.method, p.no, p.note].filter(function (x) { return x; }).join(' · ')
+      };
+    });
+    return db;
+  }
+};
