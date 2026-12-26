@@ -131,12 +131,23 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
   }
   function keepUrl(c) { try { history.replaceState(null, '', pageUrl(c)); } catch (e) {} }
   /* طلب الطالب مع بيانات الربط */
-  function studentUrl(c) {
+  /* Apps Script مبيعرفش مسارات زي /api/s/... — كل حاجة بتمشي على ?path= */
+  function apiUrl(path, params, cb) {
+    var p = ['path=' + encodeURIComponent(path)];
+    (params || []).forEach(function (kv) { if (kv) p.push(kv); });
+    if (cb) p.push('callback=' + encodeURIComponent(cb));
+    return API + '?' + p.join('&');
+  }
+  function studentUrl(c, cb) {
     var p = [];
     if (CENTER) p.push('center=' + encodeURIComponent(CENTER));
     if (BOOK) p.push('book=' + encodeURIComponent(BOOK));
-    return API + '/api/s/' + encodeURIComponent(c) + (p.length ? '?' + p.join('&') : '');
+    return apiUrl('/api/s/' + c, p, cb);
   }
+  function booksUrl(center, cb) {
+    return apiUrl('/api/books', [center ? 'center=' + encodeURIComponent(center) : ''], cb);
+  }
+  window.__tilaawaUrls = function (c, center) { return { student: studentUrl(c || 'ABC123', 'cb'), books: booksUrl(center || CENTER || 'dawlat-altilawa', 'cb') }; };
   /* رقم الكراسة جزء من الحالة المحفوظة على الجهاز */
   function saveState(c, d) {
     try {
@@ -239,7 +250,7 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
       show('err');
     }
     sc.onerror = netFail;
-    sc.src = studentUrl(c) + (studentUrl(c).indexOf('?') > -1 ? '&' : '?') + 'callback=' + cbName;
+    sc.src = studentUrl(c, cbName);
     document.body.appendChild(sc);
   }
 
