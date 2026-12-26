@@ -365,7 +365,7 @@ function render(keep) {
       var on = !UI.rec && t.k === cur;
       return '<button class="tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + attr(t.k) + '" type="button"' + (on ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(t.label) + '</span></button>';
-    }).join('') + '<a class="nd-credit" href="/">من نكست ديجيتال</a>';
+    }).join('') + '<a class="nd-credit" href="https://nextdigital-eg.github.io/nd-apps/catalog/">من نكست ديجيتال</a>';
   }
   var v = $('#view');
   if (UI.rec) { v.innerHTML = viewModRec(cm, UI.rec); return; }
