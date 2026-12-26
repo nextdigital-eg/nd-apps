@@ -610,6 +610,9 @@ function onClick(e) {
       closeSheet(); toast('اتفك التجميد واتأجل ' + arNum(ext || 0) + ' يوم'); render();
       break;
     }
+    case 'store-open': if (window.STORE) STORE.open(); break;
+    case 'store-copy': if (window.STORE) STORE.copy(); break;
+    case 'store-sheet': if (window.STORE) STORE.sheet(); break;
     case 'remind-open': remindSheet(); break;
     case 'remind-wa': remindWa(el.dataset.kind, el.dataset.i); break;
     case 'pkg-open': pkgSheet(); break;

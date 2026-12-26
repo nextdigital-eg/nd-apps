@@ -1,6 +1,6 @@
 /* juices — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'juices-4ae5a6';
-var ASSETS = ["./","index.html","style.css?v=4ae5a6","manifest.webmanifest","domain.js?v=4ae5a6","core.js?v=4ae5a6","license.js?v=4ae5a6","modules.js?v=4ae5a6","views.js?v=4ae5a6","risk.js?v=4ae5a6","campaigns.js?v=4ae5a6","sheets.js?v=4ae5a6","ops.js?v=4ae5a6","export.js?v=4ae5a6","billing.js?v=4ae5a6","status.js?v=4ae5a6","approve.js?v=4ae5a6","booking.js?v=4ae5a6","search.js?v=4ae5a6","reports.js?v=4ae5a6","users.js?v=4ae5a6","members.js?v=4ae5a6","dues.js?v=4ae5a6","rows.js?v=4ae5a6","remind.js?v=4ae5a6","branches.js?v=4ae5a6","i18n.js?v=4ae5a6","boot.js?v=4ae5a6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'juices-d3d21d';
+var ASSETS = ["./","index.html","style.css?v=d3d21d","manifest.webmanifest","domain.js?v=d3d21d","core.js?v=d3d21d","license.js?v=d3d21d","modules.js?v=d3d21d","views.js?v=d3d21d","risk.js?v=d3d21d","campaigns.js?v=d3d21d","sheets.js?v=d3d21d","ops.js?v=d3d21d","export.js?v=d3d21d","billing.js?v=d3d21d","status.js?v=d3d21d","approve.js?v=d3d21d","booking.js?v=d3d21d","search.js?v=d3d21d","reports.js?v=d3d21d","users.js?v=d3d21d","members.js?v=d3d21d","dues.js?v=d3d21d","rows.js?v=d3d21d","remind.js?v=d3d21d","branches.js?v=d3d21d","i18n.js?v=d3d21d","store.js?v=d3d21d","boot.js?v=d3d21d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

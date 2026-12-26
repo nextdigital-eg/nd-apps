@@ -1,6 +1,6 @@
 /* officefurniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'officefurniture-87d1ab';
-var ASSETS = ["./","index.html","style.css?v=87d1ab","manifest.webmanifest","domain.js?v=87d1ab","core.js?v=87d1ab","license.js?v=87d1ab","modules.js?v=87d1ab","views.js?v=87d1ab","risk.js?v=87d1ab","campaigns.js?v=87d1ab","sheets.js?v=87d1ab","ops.js?v=87d1ab","export.js?v=87d1ab","billing.js?v=87d1ab","status.js?v=87d1ab","approve.js?v=87d1ab","booking.js?v=87d1ab","search.js?v=87d1ab","reports.js?v=87d1ab","users.js?v=87d1ab","members.js?v=87d1ab","dues.js?v=87d1ab","rows.js?v=87d1ab","remind.js?v=87d1ab","branches.js?v=87d1ab","i18n.js?v=87d1ab","boot.js?v=87d1ab","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'officefurniture-348784';
+var ASSETS = ["./","index.html","style.css?v=348784","manifest.webmanifest","domain.js?v=348784","core.js?v=348784","license.js?v=348784","modules.js?v=348784","views.js?v=348784","risk.js?v=348784","campaigns.js?v=348784","sheets.js?v=348784","ops.js?v=348784","export.js?v=348784","billing.js?v=348784","status.js?v=348784","approve.js?v=348784","booking.js?v=348784","search.js?v=348784","reports.js?v=348784","users.js?v=348784","members.js?v=348784","dues.js?v=348784","rows.js?v=348784","remind.js?v=348784","branches.js?v=348784","i18n.js?v=348784","store.js?v=348784","boot.js?v=348784","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

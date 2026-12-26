@@ -696,6 +696,7 @@ function viewMore() {
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
     (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
+    (typeof window !== 'undefined' && typeof window.storeMoreButton === 'function' ? window.storeMoreButton() : '') +
     (typeof remindMoreButton === 'function' ? remindMoreButton() : '') +
     (typeof pkgMoreButtons === 'function' ? pkgMoreButtons() : '') +
     (typeof membersMoreButtons === 'function' ? membersMoreButtons() : '') +

@@ -1,6 +1,6 @@
 /* restaurant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'restaurant-b965db';
-var ASSETS = ["./","index.html","style.css?v=b965db","manifest.webmanifest","domain.js?v=b965db","core.js?v=b965db","license.js?v=b965db","modules.js?v=b965db","views.js?v=b965db","risk.js?v=b965db","campaigns.js?v=b965db","sheets.js?v=b965db","ops.js?v=b965db","export.js?v=b965db","billing.js?v=b965db","status.js?v=b965db","approve.js?v=b965db","booking.js?v=b965db","search.js?v=b965db","reports.js?v=b965db","users.js?v=b965db","members.js?v=b965db","dues.js?v=b965db","rows.js?v=b965db","remind.js?v=b965db","branches.js?v=b965db","i18n.js?v=b965db","boot.js?v=b965db","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'restaurant-ba43b4';
+var ASSETS = ["./","index.html","style.css?v=ba43b4","manifest.webmanifest","domain.js?v=ba43b4","core.js?v=ba43b4","license.js?v=ba43b4","modules.js?v=ba43b4","views.js?v=ba43b4","risk.js?v=ba43b4","campaigns.js?v=ba43b4","sheets.js?v=ba43b4","ops.js?v=ba43b4","export.js?v=ba43b4","billing.js?v=ba43b4","status.js?v=ba43b4","approve.js?v=ba43b4","booking.js?v=ba43b4","search.js?v=ba43b4","reports.js?v=ba43b4","users.js?v=ba43b4","members.js?v=ba43b4","dues.js?v=ba43b4","rows.js?v=ba43b4","remind.js?v=ba43b4","branches.js?v=ba43b4","i18n.js?v=ba43b4","store.js?v=ba43b4","boot.js?v=ba43b4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
