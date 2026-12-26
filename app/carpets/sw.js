@@ -1,6 +1,6 @@
 /* carpets — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'carpets-753067';
-var ASSETS = ["./","index.html","style.css?v=753067","manifest.webmanifest","domain.js?v=753067","core.js?v=753067","license.js?v=753067","modules.js?v=753067","views.js?v=753067","risk.js?v=753067","campaigns.js?v=753067","sheets.js?v=753067","ops.js?v=753067","export.js?v=753067","billing.js?v=753067","status.js?v=753067","approve.js?v=753067","booking.js?v=753067","search.js?v=753067","reports.js?v=753067","users.js?v=753067","members.js?v=753067","dues.js?v=753067","rows.js?v=753067","remind.js?v=753067","branches.js?v=753067","i18n.js?v=753067","store.js?v=753067","boot.js?v=753067","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'carpets-662a61';
+var ASSETS = ["./","index.html","style.css?v=662a61","manifest.webmanifest","domain.js?v=662a61","core.js?v=662a61","license.js?v=662a61","modules.js?v=662a61","views.js?v=662a61","risk.js?v=662a61","campaigns.js?v=662a61","sheets.js?v=662a61","ops.js?v=662a61","export.js?v=662a61","billing.js?v=662a61","status.js?v=662a61","approve.js?v=662a61","booking.js?v=662a61","search.js?v=662a61","reports.js?v=662a61","users.js?v=662a61","members.js?v=662a61","dues.js?v=662a61","rows.js?v=662a61","remind.js?v=662a61","branches.js?v=662a61","i18n.js?v=662a61","store.js?v=662a61","boot.js?v=662a61","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

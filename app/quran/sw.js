@@ -1,6 +1,6 @@
 /* quran — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'quran-3f6785';
-var ASSETS = ["./","index.html","style.css?v=3f6785","manifest.webmanifest","domain.js?v=3f6785","core.js?v=3f6785","license.js?v=3f6785","modules.js?v=3f6785","views.js?v=3f6785","risk.js?v=3f6785","campaigns.js?v=3f6785","sheets.js?v=3f6785","ops.js?v=3f6785","export.js?v=3f6785","billing.js?v=3f6785","status.js?v=3f6785","approve.js?v=3f6785","booking.js?v=3f6785","search.js?v=3f6785","reports.js?v=3f6785","users.js?v=3f6785","members.js?v=3f6785","dues.js?v=3f6785","rows.js?v=3f6785","remind.js?v=3f6785","branches.js?v=3f6785","i18n.js?v=3f6785","store.js?v=3f6785","boot.js?v=3f6785","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'quran-065baf';
+var ASSETS = ["./","index.html","style.css?v=065baf","manifest.webmanifest","domain.js?v=065baf","core.js?v=065baf","license.js?v=065baf","modules.js?v=065baf","views.js?v=065baf","risk.js?v=065baf","campaigns.js?v=065baf","sheets.js?v=065baf","ops.js?v=065baf","export.js?v=065baf","billing.js?v=065baf","status.js?v=065baf","approve.js?v=065baf","booking.js?v=065baf","search.js?v=065baf","reports.js?v=065baf","users.js?v=065baf","members.js?v=065baf","dues.js?v=065baf","rows.js?v=065baf","remind.js?v=065baf","branches.js?v=065baf","i18n.js?v=065baf","store.js?v=065baf","boot.js?v=065baf","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

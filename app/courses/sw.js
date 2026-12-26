@@ -1,6 +1,6 @@
 /* courses — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'courses-43431c';
-var ASSETS = ["./","index.html","style.css?v=43431c","manifest.webmanifest","domain.js?v=43431c","core.js?v=43431c","license.js?v=43431c","modules.js?v=43431c","views.js?v=43431c","risk.js?v=43431c","campaigns.js?v=43431c","sheets.js?v=43431c","ops.js?v=43431c","export.js?v=43431c","billing.js?v=43431c","status.js?v=43431c","approve.js?v=43431c","booking.js?v=43431c","search.js?v=43431c","reports.js?v=43431c","users.js?v=43431c","members.js?v=43431c","dues.js?v=43431c","rows.js?v=43431c","remind.js?v=43431c","branches.js?v=43431c","i18n.js?v=43431c","store.js?v=43431c","boot.js?v=43431c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'courses-875357';
+var ASSETS = ["./","index.html","style.css?v=875357","manifest.webmanifest","domain.js?v=875357","core.js?v=875357","license.js?v=875357","modules.js?v=875357","views.js?v=875357","risk.js?v=875357","campaigns.js?v=875357","sheets.js?v=875357","ops.js?v=875357","export.js?v=875357","billing.js?v=875357","status.js?v=875357","approve.js?v=875357","booking.js?v=875357","search.js?v=875357","reports.js?v=875357","users.js?v=875357","members.js?v=875357","dues.js?v=875357","rows.js?v=875357","remind.js?v=875357","branches.js?v=875357","i18n.js?v=875357","store.js?v=875357","boot.js?v=875357","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

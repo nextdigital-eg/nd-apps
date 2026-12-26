@@ -1,6 +1,6 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-fdfc5c';
-var ASSETS = ["./","index.html","style.css?v=fdfc5c","manifest.webmanifest","domain.js?v=fdfc5c","core.js?v=fdfc5c","license.js?v=fdfc5c","modules.js?v=fdfc5c","views.js?v=fdfc5c","risk.js?v=fdfc5c","campaigns.js?v=fdfc5c","sheets.js?v=fdfc5c","ops.js?v=fdfc5c","export.js?v=fdfc5c","billing.js?v=fdfc5c","status.js?v=fdfc5c","approve.js?v=fdfc5c","booking.js?v=fdfc5c","search.js?v=fdfc5c","reports.js?v=fdfc5c","users.js?v=fdfc5c","members.js?v=fdfc5c","dues.js?v=fdfc5c","rows.js?v=fdfc5c","remind.js?v=fdfc5c","branches.js?v=fdfc5c","i18n.js?v=fdfc5c","store.js?v=fdfc5c","boot.js?v=fdfc5c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'bike-f1d3c0';
+var ASSETS = ["./","index.html","style.css?v=f1d3c0","manifest.webmanifest","domain.js?v=f1d3c0","core.js?v=f1d3c0","license.js?v=f1d3c0","modules.js?v=f1d3c0","views.js?v=f1d3c0","risk.js?v=f1d3c0","campaigns.js?v=f1d3c0","sheets.js?v=f1d3c0","ops.js?v=f1d3c0","export.js?v=f1d3c0","billing.js?v=f1d3c0","status.js?v=f1d3c0","approve.js?v=f1d3c0","booking.js?v=f1d3c0","search.js?v=f1d3c0","reports.js?v=f1d3c0","users.js?v=f1d3c0","members.js?v=f1d3c0","dues.js?v=f1d3c0","rows.js?v=f1d3c0","remind.js?v=f1d3c0","branches.js?v=f1d3c0","i18n.js?v=f1d3c0","store.js?v=f1d3c0","boot.js?v=f1d3c0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

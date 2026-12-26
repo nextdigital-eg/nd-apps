@@ -530,6 +530,9 @@ window.DOMAIN = {
 
 
 
+
+
+
 /* ===== fnb: الطلبات والفرن ===== */
 (function () {
   var D = window.DOMAIN;

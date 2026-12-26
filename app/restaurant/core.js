@@ -90,13 +90,11 @@ var SVG_ICON = {
 
 /* الأرقام المعروضة: عربية-هندية (٠١٢٣) — المخزّن والمدخل والتصدير بيفضلوا لاتيني */
 var AR_DIGITS = ['\u0660', '\u0661', '\u0662', '\u0663', '\u0664', '\u0665', '\u0666', '\u0667', '\u0668', '\u0669'];
+/* الأرقام لاتينية في الواجهة كلها — الأرقام الهندية بتطلع مربعات/شرط
+   على أجهزة كتير من غير خط عربي كامل، والتطبيق كله فلوس وعدادات.
+   التصدير والطباعة لاتيني أصلاً، فبقى الشكل واحد في كل حاجة. */
 function arDigits(str) {
-  var s = String(str == null ? '' : str), out = '';
-  for (var i = 0; i < s.length; i++) {
-    var c = s.charCodeAt(i);
-    out += (c >= 48 && c <= 57) ? AR_DIGITS[c - 48] : s.charAt(i);
-  }
-  return out;
+  return String(str == null ? '' : str);
 }
 function arNum(v) { return arDigits(String(v == null ? '' : v)); }
 /* تنسيق رقم بفاصلة الآلاف من غير toLocaleString (أسرع بكتير على الموبايلات الضعيفة) */

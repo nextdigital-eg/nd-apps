@@ -1,6 +1,6 @@
 /* butcher — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'butcher-f2b8f9';
-var ASSETS = ["./","index.html","style.css?v=f2b8f9","manifest.webmanifest","domain.js?v=f2b8f9","core.js?v=f2b8f9","license.js?v=f2b8f9","modules.js?v=f2b8f9","views.js?v=f2b8f9","risk.js?v=f2b8f9","campaigns.js?v=f2b8f9","sheets.js?v=f2b8f9","ops.js?v=f2b8f9","export.js?v=f2b8f9","billing.js?v=f2b8f9","status.js?v=f2b8f9","approve.js?v=f2b8f9","booking.js?v=f2b8f9","search.js?v=f2b8f9","reports.js?v=f2b8f9","users.js?v=f2b8f9","members.js?v=f2b8f9","dues.js?v=f2b8f9","rows.js?v=f2b8f9","remind.js?v=f2b8f9","branches.js?v=f2b8f9","i18n.js?v=f2b8f9","store.js?v=f2b8f9","boot.js?v=f2b8f9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'butcher-41542b';
+var ASSETS = ["./","index.html","style.css?v=41542b","manifest.webmanifest","domain.js?v=41542b","core.js?v=41542b","license.js?v=41542b","modules.js?v=41542b","views.js?v=41542b","risk.js?v=41542b","campaigns.js?v=41542b","sheets.js?v=41542b","ops.js?v=41542b","export.js?v=41542b","billing.js?v=41542b","status.js?v=41542b","approve.js?v=41542b","booking.js?v=41542b","search.js?v=41542b","reports.js?v=41542b","users.js?v=41542b","members.js?v=41542b","dues.js?v=41542b","rows.js?v=41542b","remind.js?v=41542b","branches.js?v=41542b","i18n.js?v=41542b","store.js?v=41542b","boot.js?v=41542b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* optician — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'optician-cad327';
-var ASSETS = ["./","index.html","style.css?v=cad327","manifest.webmanifest","domain.js?v=cad327","core.js?v=cad327","license.js?v=cad327","modules.js?v=cad327","views.js?v=cad327","risk.js?v=cad327","campaigns.js?v=cad327","sheets.js?v=cad327","ops.js?v=cad327","export.js?v=cad327","billing.js?v=cad327","status.js?v=cad327","approve.js?v=cad327","booking.js?v=cad327","search.js?v=cad327","reports.js?v=cad327","users.js?v=cad327","members.js?v=cad327","dues.js?v=cad327","rows.js?v=cad327","remind.js?v=cad327","branches.js?v=cad327","i18n.js?v=cad327","store.js?v=cad327","boot.js?v=cad327","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'optician-553a9b';
+var ASSETS = ["./","index.html","style.css?v=553a9b","manifest.webmanifest","domain.js?v=553a9b","core.js?v=553a9b","license.js?v=553a9b","modules.js?v=553a9b","views.js?v=553a9b","risk.js?v=553a9b","campaigns.js?v=553a9b","sheets.js?v=553a9b","ops.js?v=553a9b","export.js?v=553a9b","billing.js?v=553a9b","status.js?v=553a9b","approve.js?v=553a9b","booking.js?v=553a9b","search.js?v=553a9b","reports.js?v=553a9b","users.js?v=553a9b","members.js?v=553a9b","dues.js?v=553a9b","rows.js?v=553a9b","remind.js?v=553a9b","branches.js?v=553a9b","i18n.js?v=553a9b","store.js?v=553a9b","boot.js?v=553a9b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

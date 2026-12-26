@@ -12,6 +12,40 @@
 
 var FNB = { bill: '', q: '' };
 
+/* مصطلحات المجال — القالب بيغيّرها، والافتراضي بتاع الأكل */
+function fnbT(k) {
+  var t = fnbCfg().terms || {};
+  var def = {
+    newOrder: 'طلب تيك أواي', waste: 'سجّل هالك', wasteTitle: 'سجّل هالك',
+    kdsBtn: 'شاشة التحضير', recipesBtn: 'وصفات الأصناف وتكلفتها', floor: 'الصالة',
+    bill: 'فاتورة', openBills: 'طلبات مفتوحة', addItem: '+ أضف صنف', send: 'ابعت للتحضير',
+    items: 'الأصناف', tables: 'الطاولات', takeaway: 'تيك أواي',
+    openStat: 'طلبات مفتوحة', openTotal: 'إجمالي المفتوح', inPrep: 'في التحضير'
+  };
+  return t[k] || def[k] || k;
+}
+/* بيانات ديمو: طلبات مفتوحة فعلية عشان الديمو مايفتحش على صفر */
+function fnbSeedDemo() {
+  if (!DEMO) return;
+  var f = fnbDB();
+  if (f._seeded || f.bills.length) return;
+  f._seeded = 1;
+  var menu = fnbMenuMod(); if (!menu) return;
+  var items = mrecs(menu.k).slice(0, 4);
+  if (!items.length) return;
+  var tm = fnbTablesMod();
+  var t1 = tm ? mrecs(tm.k)[0] : null;
+  var b1 = fnbNewBill({ tableId: t1 ? t1.id : '', tableName: t1 ? mtitle(tm, t1) : '', guests: 2, waiter: 'حسن' });
+  fnbAddLine(b1, items[0], { qty: 2, size: (fnbSizes()[0] || {}).k || '', extras: [] });
+  fnbAddLine(b1, items[1], { qty: 1, size: '', extras: [] });
+  b1.lines[0].kds = 'new';
+  var b2 = fnbNewBill({ guests: 1, pickup: fnbDefaultPickup() });
+  fnbAddLine(b2, items[2] || items[0], { qty: 1, size: '', extras: [] });
+  b2.lines[0].kds = 'cook';
+  f.bills.forEach(function (b) { b.openedAt = new Date(Date.now() - 12 * 60000).toISOString(); });
+}
+
+
 function fnbCfg() { return D().fnb || {}; }
 function fnbOn() { var c = fnbCfg(); return !!(c && c.enabled !== false && (c.menu || c.tables || c.raw)); }
 function fnbR2(x) { return Math.round(num(x) * 100) / 100; }
@@ -89,7 +123,7 @@ function fnbBillTotal(bill) {
 }
 function fnbBillLabel(bill) {
   if (!bill) return '';
-  return bill.tableName ? bill.tableName : ('تيك أواي ' + arNum(bill.no));
+  return bill.tableName ? bill.tableName : (fnbT('takeaway') + ' ' + arNum(bill.no));
 }
 function fnbBillById(id) {
   var list = fnbDB().bills;
@@ -312,6 +346,7 @@ function fnbTableCard(t) {
     '</button>';
 }
 function viewFnb() {
+  fnbSeedDemo();
   if (FNB.bill) {
     var b0 = fnbBillById(FNB.bill);
     if (b0) return viewFnbBill(b0);
@@ -321,9 +356,9 @@ function viewFnb() {
   var openTotal = open.reduce(function (s, b) { return s + fnbBillTotal(b); }, 0);
   var h = '<div class="sec"><div class="sec-head"><h2>' + esc(fnbCfg().label || 'الصالة والطلبات') + '</h2><span class="hint">' + arNum(open.length) + ' مفتوح</span></div>' +
     '<div class="stat-grid">' +
-    '<div class="stat"><div class="k">طلبات مفتوحة</div><div class="v mono">' + arNum(open.length) + '</div></div>' +
-    '<div class="stat"><div class="k">إجمالي المفتوح</div><div class="v mono">' + money(openTotal) + '</div></div>' +
-    (fnbOn() && fnbKdsCount() ? '<div class="stat"><div class="k">في التحضير</div><div class="v mono">' + arNum(fnbKdsCount()) + '</div></div>' : '') +
+    '<div class="stat"><div class="k">' + esc(fnbT('openStat')) + '</div><div class="v mono">' + arNum(open.length) + '</div></div>' +
+    '<div class="stat"><div class="k">' + esc(fnbT('openTotal')) + '</div><div class="v mono">' + money(openTotal) + '</div></div>' +
+    (fnbOn() && fnbKdsCount() ? '<div class="stat"><div class="k">' + esc(fnbT('inPrep')) + '</div><div class="v mono">' + arNum(fnbKdsCount()) + '</div></div>' : '') +
     (fnbDB().waste.length ? '<div class="stat"><div class="k">هالك النهاردة</div><div class="v mono">' + money(fnbWasteTotal()) + '</div></div>' : '') +
     '</div></div>';
   var tm = fnbTablesMod();
@@ -333,7 +368,7 @@ function viewFnb() {
       (tables.length ? '<div class="fnb-floor">' + tables.map(fnbTableCard).join('') + '</div>'
         : '<div class="empty">مفيش طاولات — ضيفها من «' + esc(tm.label) + '»</div>') + '</div>';
   }
-  h += '<div class="sec"><div class="sec-head"><h2>طلبات مفتوحة</h2><span class="hint">' + arNum(open.length) + '</span></div><div class="card tight">' +
+  h += '<div class="sec"><div class="sec-head"><h2>' + esc(fnbT('openBills')) + '</h2><span class="hint">' + arNum(open.length) + '</span></div><div class="card tight">' +
     (open.length ? open.map(function (b) {
       return '<div class="list-row"><div class="l-main" data-a="fnb-bill" data-id="' + attr(b.id) + '">' +
         '<div class="l-title">' + esc(fnbBillLabel(b)) + ' · ' + money(fnbBillTotal(b)) + '</div>' +
@@ -341,11 +376,11 @@ function viewFnb() {
         (b.pickup ? ' · استلام ' + esc(fmtTime(b.pickup)) : '') + (b.guests > 1 ? ' · ' + arNum(b.guests) + ' أفراد' : '') + '</div></div>' +
         '<button class="btn sm" data-a="fnb-bill" data-id="' + attr(b.id) + '" type="button">افتح</button></div>';
     }).join('') : '<div class="empty">مفيش طلبات مفتوحة</div>') + '</div>' +
-    '<div class="btn-row mt8"><button class="btn primary block" data-a="fnb-takeaway" type="button">+ طلب تيك أواي</button></div></div>';
+    '<div class="btn-row mt8"><button class="btn primary block" data-a="fnb-takeaway" type="button">+ ' + esc(fnbT('newOrder')) + '</button></div></div>';
   h += '<div class="sec"><div class="btn-row">' +
-    '<button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير (' + arNum(fnbKdsCount()) + ')</button>' +
-    '<button class="btn block" data-a="fnb-waste" type="button">سجّل هالك</button>' +
-    '<button class="btn block" data-a="fnb-recipes" type="button">وصفات الأصناف وتكلفتها</button>' +
+    '<button class="btn block" data-a="fnb-kds" type="button">' + esc(fnbT('kdsBtn')) + ' (' + arNum(fnbKdsCount()) + ')</button>' +
+    '<button class="btn block" data-a="fnb-waste" type="button">' + esc(fnbT('waste')) + '</button>' +
+    '<button class="btn block" data-a="fnb-recipes" type="button">' + esc(fnbT('recipesBtn')) + '</button>' +
     '</div><div class="hintline mt8">كل حاجة بتتحسب على الجهاز. الفاتورة لما تتقفل بتتسجل في المبيعات وبتخصم الخامات لوحده.</div></div>';
   return h;
 }
@@ -416,7 +451,7 @@ function fnbRecipesView() {
 function fnbNewBillSheet(tableId) {
   var tm = fnbTablesMod();
   var t = tm && tableId ? mrec(tm.k, tableId) : null;
-  openSheet(sheetHead(t ? 'فاتورة ' + mtitle(tm, t) : 'طلب تيك أواي') +
+  openSheet(sheetHead(t ? fnbT('bill') + ' ' + mtitle(tm, t) : fnbT('newOrder')) +
     '<div class="field"><label for="fb-g">عدد الأفراد</label><input id="fb-g" inputmode="numeric" value="' + (t ? attr(num(t.seats) || 1) : '1') + '"></div>' +
     (t ? '' : '<div class="field"><label for="fb-p">وقت الاستلام</label><input id="fb-p" type="time" value="' + attr(fnbDefaultPickup()) + '"></div>') +
     '<div class="field"><label for="fb-w">الويتر (اختياري)</label><input id="fb-w" value=""></div>' +
@@ -489,7 +524,7 @@ function fnbWasteSheet() {
       return '<option value="' + attr(kind + '|' + r.id) + '">' + esc(fnbItemName(r)) + '</option>';
     }).join('');
   };
-  openSheet(sheetHead('سجّل هالك') +
+  openSheet(sheetHead(fnbT('wasteTitle')) +
     '<div class="field"><label for="fw-ref">الحاجة اللي تلفت</label><select id="fw-ref">' + opts(menu, 'item') + opts(raw, 'raw') + '</select></div>' +
     '<div class="two"><div class="field"><label for="fw-q">الكمية</label><input id="fw-q" inputmode="decimal" value="1"></div>' +
     '<div class="field"><label for="fw-r">السبب</label><select id="fw-r"><option>تلف</option><option>انتهاء صلاحية</option><option>خطأ تحضير</option><option>كسر</option><option>ترجيع عميل</option></select></div></div>' +

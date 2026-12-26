@@ -1,6 +1,6 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-4fc7e5';
-var ASSETS = ["./","index.html","style.css?v=4fc7e5","manifest.webmanifest","domain.js?v=4fc7e5","core.js?v=4fc7e5","license.js?v=4fc7e5","modules.js?v=4fc7e5","views.js?v=4fc7e5","risk.js?v=4fc7e5","campaigns.js?v=4fc7e5","sheets.js?v=4fc7e5","ops.js?v=4fc7e5","export.js?v=4fc7e5","billing.js?v=4fc7e5","status.js?v=4fc7e5","approve.js?v=4fc7e5","booking.js?v=4fc7e5","search.js?v=4fc7e5","reports.js?v=4fc7e5","users.js?v=4fc7e5","members.js?v=4fc7e5","dues.js?v=4fc7e5","rows.js?v=4fc7e5","remind.js?v=4fc7e5","branches.js?v=4fc7e5","i18n.js?v=4fc7e5","store.js?v=4fc7e5","boot.js?v=4fc7e5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'barber-ee157c';
+var ASSETS = ["./","index.html","style.css?v=ee157c","manifest.webmanifest","domain.js?v=ee157c","core.js?v=ee157c","license.js?v=ee157c","modules.js?v=ee157c","views.js?v=ee157c","risk.js?v=ee157c","campaigns.js?v=ee157c","sheets.js?v=ee157c","ops.js?v=ee157c","export.js?v=ee157c","billing.js?v=ee157c","status.js?v=ee157c","approve.js?v=ee157c","booking.js?v=ee157c","search.js?v=ee157c","reports.js?v=ee157c","users.js?v=ee157c","members.js?v=ee157c","dues.js?v=ee157c","rows.js?v=ee157c","remind.js?v=ee157c","branches.js?v=ee157c","i18n.js?v=ee157c","store.js?v=ee157c","boot.js?v=ee157c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
