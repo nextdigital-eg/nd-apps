@@ -213,3 +213,9 @@ textarea{min-height:80px;resize:vertical}
 .app{padding-bottom:104px}
 .tabbar{padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}
 .tabbar .nd-credit{padding-bottom:6px}
+
+/* صف كروت الإحصاء: لو التطبيق عنده كارتين أو ٣ بس، يتوزعوا على العرض كله بدل ما يبقى فيه فراغ */
+@media (min-width:900px){
+  .stat-grid:has(> .stat:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+  .stat-grid:has(> .stat:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+}
