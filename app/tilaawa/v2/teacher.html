@@ -216,7 +216,7 @@
       '<div class="field"><label>ملاحظة مكتوبة (بتوصل لولي الأمر)</label><textarea id="rnote" rows="2" placeholder="مثال: ركّزي في المدود وآخر الآية"></textarea></div>' +
       '<div class="field"><label>ملاحظة صوتية (اختياري)</label>' +
       '<button class="btn ghost block sm" id="vrec">● سجّلي ملاحظة صوتية</button><div id="vwrap" class="small muted" style="margin-top:6px"></div></div>' +
-      '<button class="btn block" id="rsave">ابعت التصحيح للطالب وولي الأمر</button>';
+      '<div style="position:sticky;bottom:-6px;background:#fff;padding:10px 0 2px;margin-top:6px"><button class="btn block" id="rsave">ابعت التصحيح للطالب وولي الأمر</button></div>';
     openSheet(html);
     var marks = [], grade = "جيد جدًا", voiceAudio = null, voiceDur = 0;
 
@@ -224,7 +224,7 @@
     ayahs.forEach(function (a) {
       var words = (T.ayahText(r.surah, a) || "").split(/\s+/);
       var line = el('<div style="margin-bottom:8px"><div class="ayah" style="font-size:20px">' +
-        words.map(function (w, i) { return '<span class="w" data-a="' + a + '" data-i="' + (i + 1) + '">' + w + '</span>'; }).join(" ") +
+        words.map(function (w, i) { return '<span class="w" role="button" tabindex="0" aria-label="كلمة ' + (i + 1) + ' آية ' + a + '" data-a="' + a + '" data-i="' + (i + 1) + '">' + w + '</span>'; }).join(" ") +
         ' <span class="num">﴿' + ar(a) + '﴾</span></div>' +
         '<button class="btn ghost sm" data-hear="' + a + '" style="margin-top:4px">▶ اسمعي الصح</button></div>');
       line.querySelectorAll(".w").forEach(function (w) {
