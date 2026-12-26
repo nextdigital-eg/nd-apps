@@ -64,7 +64,7 @@ function readFields(mod) {
 }
 function showErr(id, msg) {
   var el = document.getElementById(id);
-  if (el) { el.textContent = msg; el.className = 'hintline bad'; }
+  if (el) { el.textContent = msg; el.className = 'hintline bad'; return; }
   toast(msg, true);
 }
 function curMod() { return UI.mod ? modOf(UI.mod) : MODS()[0]; }
