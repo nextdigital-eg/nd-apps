@@ -42,41 +42,29 @@ var TAB_ICON = {
   list: 'M4 6h16M4 12h16M4 18h16',
   camp: 'M4 5h16v12H8l-4 4z',
   rep: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-  alert: 'M12 3l9 16H3M12 9v5M12 17h.01',
-  more: 'M12 6h.01M12 12h.01M12 18h.01',
-  appt: 'M7 3v3M17 3v3M4 8h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1zM8 13h3',
-  customer: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6',
-  job: 'M14 6l4 4M4 20l3-1 11-11-3-3L4 16z',
-  part: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
-  contract: 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4',
-  staff: 'M12 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM5 21c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5',
-  group: 'M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 21c0-3 2.7-5 6-5s6 2 6 5M14 16.5c2.6.4 4.5 2 4.5 4.5',
-  asset: 'M3 13l2-6h14l2 6v5h-3M6 18H3v-5M7 18h10M6.5 15.5h.01M17.5 15.5h.01'
+  alert: 'M12 3l9 16H3zM12 9v5M12 17h.01',
+  more: 'M4 7h16M4 12h16M4 17h16'
 };
-function iconFor(m) {
-  if (!m) return TAB_ICON.list;
-  return TAB_ICON[m.t] || TAB_ICON[m.k] || TAB_ICON.list;
-}
 function tabDefs() {
   var mods = MODS(), navs = navMods();
   var sellTab = { k: 'sell', label: 'بيع', icon: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2' };
   if (D().sellTab) {
     var out2 = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }, sellTab];
-    navs.slice(0, 2).forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: iconFor(m) }); });
+    navs.slice(0, 2).forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: TAB_ICON.list }); });
     out2.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
     return out2;
   }
   if (mods.length === 1) {
     return [
       { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
-      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: iconFor(mods[0]) },
+      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: TAB_ICON.list },
       { k: 'campaigns', label: 'الحملات', icon: TAB_ICON.camp },
       { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
       { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
     ];
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
-  navs.slice(0, 3).forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: iconFor(m) }); });
+  navs.slice(0, 3).forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: TAB_ICON.list }); });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext.risk.label || 'في خطر'), icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return out;
@@ -114,18 +102,6 @@ function attSectionHTML(m) {
       return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(recTitle(r)) + '</div><div class="l-sub">' + esc(subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
-/* وحدة القياس جنب الرقم في كروت الرئيسية */
-function modUnit(m, n) {
-  var k = Math.abs(Number(n) || 0);
-  var rec = D().record || {};
-  var u = m.units || ((rec.key === m.k || rec.k === m.k) ? D().units : null);
-  if (u) return k === 1 ? (u.one || '') : (k === 2 ? (u.two || u.one || '') : (u.many || u.one || ''));
-  var lab = String(m.label || '').replace(/^ال/, '');
-  if (k === 1) return m.one || lab;
-  if (lab.indexOf(' ') >= 0) return m.one || lab;
-  if (lab && lab !== m.one) return lab;
-  return m.one || lab;
-}
 function viewHome() {
   var mods = MODS();
   var h = '';
@@ -155,7 +131,7 @@ function viewHome() {
       var n = mrecs(m.k).length;
       var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
-        '<div class="k">' + esc(m.label) + '</div><div class="v mono">' + arNum(n) + ' <span class="u">' + esc(modUnit(m, n)) + '</span></div>' +
+        '<div class="k">' + esc(m.label) + '</div><div class="v mono">' + arNum(n) + '</div>' +
         (m.statuses.length ? '<div class="k">' + arNum(open) + ' شغال</div>' : '') + '</button>';
     }).join('') + '</div>';
     h += attSectionHTML(attModule());
@@ -174,7 +150,7 @@ function viewHome() {
 function viewHomeSingle(m) {
   var d = dayStats(todayISO());
   var h = '<div class="stat-grid">' +
-    '<div class="stat"><div class="k">' + esc(D().record.label || m.label) + '</div><div class="v mono">' + arNum(mrecs(m.k).length) + ' <span class="u">' + esc(modUnit(m, mrecs(m.k).length)) + '</span></div></div>' +
+    '<div class="stat"><div class="k">' + esc(D().record.label || m.label) + '</div><div class="v mono">' + arNum(mrecs(m.k).length) + '</div></div>' +
     (hasStock()
       ? '<div class="stat"><div class="k">مبيعات النهاردة</div><div class="v mono">' + money(d.sales) + '</div></div>' +
         '<div class="stat"><div class="k">نواقص</div><div class="v mono">' + arNum(lowList().length) + '</div></div>' +

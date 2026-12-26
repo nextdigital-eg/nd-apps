@@ -1,6 +1,6 @@
 /* vet — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'vet-7caa49';
-var ASSETS = ["./","index.html","style.css?v=7caa49","manifest.webmanifest","domain.js?v=7caa49","core.js?v=7caa49","license.js?v=7caa49","modules.js?v=7caa49","views.js?v=7caa49","risk.js?v=7caa49","campaigns.js?v=7caa49","sheets.js?v=7caa49","ops.js?v=7caa49","export.js?v=7caa49","status.js?v=7caa49","boot.js?v=7caa49","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'vet-5230f4';
+var ASSETS = ["./","index.html","style.css?v=5230f4","manifest.webmanifest","domain.js?v=5230f4","core.js?v=5230f4","license.js?v=5230f4","modules.js?v=5230f4","views.js?v=5230f4","risk.js?v=5230f4","campaigns.js?v=5230f4","sheets.js?v=5230f4","ops.js?v=5230f4","export.js?v=5230f4","status.js?v=5230f4","boot.js?v=5230f4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

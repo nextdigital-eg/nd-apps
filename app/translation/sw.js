@@ -1,6 +1,6 @@
 /* translation — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'translation-930aa5';
-var ASSETS = ["./","index.html","style.css?v=930aa5","manifest.webmanifest","domain.js?v=930aa5","core.js?v=930aa5","license.js?v=930aa5","modules.js?v=930aa5","views.js?v=930aa5","risk.js?v=930aa5","campaigns.js?v=930aa5","sheets.js?v=930aa5","ops.js?v=930aa5","export.js?v=930aa5","status.js?v=930aa5","boot.js?v=930aa5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'translation-b25868';
+var ASSETS = ["./","index.html","style.css?v=b25868","manifest.webmanifest","domain.js?v=b25868","core.js?v=b25868","license.js?v=b25868","modules.js?v=b25868","views.js?v=b25868","risk.js?v=b25868","campaigns.js?v=b25868","sheets.js?v=b25868","ops.js?v=b25868","export.js?v=b25868","status.js?v=b25868","boot.js?v=b25868","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

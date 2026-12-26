@@ -1,6 +1,6 @@
 /* workshop — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'workshop-a2e84c';
-var ASSETS = ["./","index.html","style.css?v=a2e84c","manifest.webmanifest","domain.js?v=a2e84c","core.js?v=a2e84c","license.js?v=a2e84c","modules.js?v=a2e84c","views.js?v=a2e84c","risk.js?v=a2e84c","campaigns.js?v=a2e84c","sheets.js?v=a2e84c","ops.js?v=a2e84c","export.js?v=a2e84c","status.js?v=a2e84c","boot.js?v=a2e84c","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","status.html"];
+var CACHE = 'workshop-e45274';
+var ASSETS = ["./","index.html","style.css?v=e45274","manifest.webmanifest","domain.js?v=e45274","core.js?v=e45274","license.js?v=e45274","modules.js?v=e45274","views.js?v=e45274","risk.js?v=e45274","campaigns.js?v=e45274","sheets.js?v=e45274","ops.js?v=e45274","export.js?v=e45274","status.js?v=e45274","boot.js?v=e45274","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","status.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

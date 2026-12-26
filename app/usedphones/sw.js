@@ -1,6 +1,6 @@
 /* usedphones — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'usedphones-aa3500';
-var ASSETS = ["./","index.html","style.css?v=aa3500","manifest.webmanifest","domain.js?v=aa3500","core.js?v=aa3500","license.js?v=aa3500","modules.js?v=aa3500","views.js?v=aa3500","risk.js?v=aa3500","campaigns.js?v=aa3500","sheets.js?v=aa3500","ops.js?v=aa3500","export.js?v=aa3500","status.js?v=aa3500","boot.js?v=aa3500","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'usedphones-1bcf12';
+var ASSETS = ["./","index.html","style.css?v=1bcf12","manifest.webmanifest","domain.js?v=1bcf12","core.js?v=1bcf12","license.js?v=1bcf12","modules.js?v=1bcf12","views.js?v=1bcf12","risk.js?v=1bcf12","campaigns.js?v=1bcf12","sheets.js?v=1bcf12","ops.js?v=1bcf12","export.js?v=1bcf12","status.js?v=1bcf12","boot.js?v=1bcf12","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

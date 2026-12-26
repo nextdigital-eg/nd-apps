@@ -1,6 +1,6 @@
 /* plumbing — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'plumbing-13c3ee';
-var ASSETS = ["./","index.html","style.css?v=13c3ee","manifest.webmanifest","domain.js?v=13c3ee","core.js?v=13c3ee","license.js?v=13c3ee","modules.js?v=13c3ee","views.js?v=13c3ee","risk.js?v=13c3ee","campaigns.js?v=13c3ee","sheets.js?v=13c3ee","ops.js?v=13c3ee","export.js?v=13c3ee","status.js?v=13c3ee","boot.js?v=13c3ee","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'plumbing-b20fae';
+var ASSETS = ["./","index.html","style.css?v=b20fae","manifest.webmanifest","domain.js?v=b20fae","core.js?v=b20fae","license.js?v=b20fae","modules.js?v=b20fae","views.js?v=b20fae","risk.js?v=b20fae","campaigns.js?v=b20fae","sheets.js?v=b20fae","ops.js?v=b20fae","export.js?v=b20fae","status.js?v=b20fae","boot.js?v=b20fae","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

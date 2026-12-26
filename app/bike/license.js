@@ -6,7 +6,7 @@
    - لو السيرفر مش متظبط (LIC_API فاضي) التطبيق بيعتمد على توقيع الكود بس. */
 var LIC_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMvrv67YEY81UWqR017UHOZ3WBxh5MHjz0BvFrzp0Kw00W2RJ9kdwehxhyEXrNTKUKF5FQY7wGufv5WDPVrDm/w==';
 /* مفيش سيرفر افتراضي: التفعيل بيتحقق منه أوفلاين بالتوقيع بس.
-   pages.dev محجوب في مصر، وأي نداء شبكة مش لازم أصلًا. لو حبيت تفعّل سيرفر
+   الاستضافة المجانية محجوبة في مصر، وأي نداء شبكة مش لازم أصلًا. لو حبيت تفعّل سيرفر
    اختياري (زي فحص الإلغاء) حطّه في DOMAIN.licApi — والفشل مش بيمنع الفتح. */
 var LIC_API = (window.DOMAIN && DOMAIN.licApi) || '';
 var LIC_PRODUCT = (window.DOMAIN && DOMAIN.slug) || 'app';

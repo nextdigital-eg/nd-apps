@@ -1,6 +1,6 @@
 /* perfume — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'perfume-d3c60b';
-var ASSETS = ["./","index.html","style.css?v=d3c60b","manifest.webmanifest","domain.js?v=d3c60b","core.js?v=d3c60b","license.js?v=d3c60b","modules.js?v=d3c60b","views.js?v=d3c60b","risk.js?v=d3c60b","campaigns.js?v=d3c60b","sheets.js?v=d3c60b","ops.js?v=d3c60b","export.js?v=d3c60b","status.js?v=d3c60b","boot.js?v=d3c60b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'perfume-a0057a';
+var ASSETS = ["./","index.html","style.css?v=a0057a","manifest.webmanifest","domain.js?v=a0057a","core.js?v=a0057a","license.js?v=a0057a","modules.js?v=a0057a","views.js?v=a0057a","risk.js?v=a0057a","campaigns.js?v=a0057a","sheets.js?v=a0057a","ops.js?v=a0057a","export.js?v=a0057a","status.js?v=a0057a","boot.js?v=a0057a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

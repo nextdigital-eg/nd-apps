@@ -60,18 +60,18 @@ function render(){
   var steps='';
   for(var i=1;i<=4;i++){ var cls= st.done||st.step>i ? 'step done' : (st.step===i?'step on':'step'); steps+='<div class="'+cls+'"></div>'; }
   box.innerHTML =
-    '<div class="head"><div class="shop">'+esc(d.w||'')+'</div><h1>حالة أمر الشغل '+ar(d.n)+'</h1></div>'+
+    '<div class="head"><div class="shop">'+esc(d.w||'')+'</div><h1>حالة أمر الشغل '+esc(d.n)+'</h1></div>'+
     '<div class="card">'+
       '<div class="kv"><span class="k">الحالة</span><span class="v"><span class="badge'+(st.done?' done':'')+'">'+esc(st.label)+'</span></span></div>'+
       '<div class="steps">'+steps+'</div>'+
-      (d.m?'<div class="kv" style="margin-top:10px"><span class="k">العربية</span><span class="v">'+esc(d.m)+'</span></div>':'')+
-      (d.d?'<div class="kv"><span class="k">تاريخ الاستلام</span><span class="v">'+esc(fullDate(d.d))+'</span></div>':'')+
-      (d.pr?'<div class="kv"><span class="k">وعد التسليم</span><span class="v">'+esc(fullDate(d.pr))+'</span></div>':'')+
-      (d.ic?'<div class="kv"><span class="k">عدد البنود</span><span class="v">'+ar(d.ic)+'</span></div>':'')+
+      '<div class="kv" style="margin-top:10px"><span class="k">العربية</span><span class="v">'+esc(d.m||'—')+'</span></div>'+
+      '<div class="kv"><span class="k">تاريخ الاستلام</span><span class="v">'+esc(fullDate(d.d))+'</span></div>'+
+      '<div class="kv"><span class="k">وعد التسليم</span><span class="v">'+esc(fullDate(d.pr))+'</span></div>'+
+      '<div class="kv"><span class="k">عدد البنود</span><span class="v">'+ar(d.ic||0)+'</span></div>'+
     '</div>'+
-    (d.t?'<div class="card"><div class="total"><span>الإجمالي</span><span>'+money(d.t)+'</span></div></div>':'')+
+    '<div class="card"><div class="total"><span>الإجمالي</span><span>'+money(d.t)+'</span></div></div>'+
     '<div class="note">الصفحة دي بتعرض حالة الأمر بس — مفيش بيانات شخصية ولا أسعار بنود.<br>لو محتاج تعدّل حاجة كلّم المحل.</div>';
-  document.title = 'حالة أمر الشغل ' + ar(d.n);
+  document.title = 'حالة أمر الشغل ' + d.n;
 }
 render();
 </script>

@@ -86,6 +86,14 @@ function groupNum(v) {
 /* ===== التنسيق المركزي للأرقام =====
    أي رقم بيتعرض للمستخدم لازم يعدّي من هنا: أرقام عربية-هندية + فاصل آلاف عربي (٬).
    التصدير (Excel/CSV) بيفضل لاتيني عشان الملفات تفتح صح في أي برنامج. */
+/* ===== أساس اللينكات: من إعداد البناء (window.ND_BASE) — مفيش دومين مكتوب في الكود =====
+   أي لينك بيتشارك مع حد (حالة أمر شغل، مشاركة تطبيق) بيتبني من هنا. */
+function appBase() {
+  var b = (typeof window !== 'undefined' && window.ND_BASE) ? String(window.ND_BASE) : '';
+  if (b) return b.replace(/\/?$/, '/');
+  return location.origin + location.pathname.replace(/index\.html$/, '').replace(/[^/]*$/, '');
+}
+function appUrl() { return appBase(); }
 function fmtNum(v) {
   var n = num(v);
   if (v === '' || v === null || v === undefined || !isFinite(n)) return arNum(String(v == null ? '' : v));

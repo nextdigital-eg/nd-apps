@@ -1,6 +1,6 @@
 /* cleaning — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cleaning-8559c6';
-var ASSETS = ["./","index.html","style.css?v=8559c6","manifest.webmanifest","domain.js?v=8559c6","core.js?v=8559c6","license.js?v=8559c6","modules.js?v=8559c6","views.js?v=8559c6","risk.js?v=8559c6","campaigns.js?v=8559c6","sheets.js?v=8559c6","ops.js?v=8559c6","export.js?v=8559c6","status.js?v=8559c6","boot.js?v=8559c6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'cleaning-66f952';
+var ASSETS = ["./","index.html","style.css?v=66f952","manifest.webmanifest","domain.js?v=66f952","core.js?v=66f952","license.js?v=66f952","modules.js?v=66f952","views.js?v=66f952","risk.js?v=66f952","campaigns.js?v=66f952","sheets.js?v=66f952","ops.js?v=66f952","export.js?v=66f952","status.js?v=66f952","boot.js?v=66f952","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

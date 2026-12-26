@@ -1,6 +1,6 @@
 /* medical — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'medical-e31052';
-var ASSETS = ["./","index.html","style.css?v=e31052","manifest.webmanifest","domain.js?v=e31052","core.js?v=e31052","license.js?v=e31052","modules.js?v=e31052","views.js?v=e31052","risk.js?v=e31052","campaigns.js?v=e31052","sheets.js?v=e31052","ops.js?v=e31052","export.js?v=e31052","status.js?v=e31052","boot.js?v=e31052","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'medical-e5200e';
+var ASSETS = ["./","index.html","style.css?v=e5200e","manifest.webmanifest","domain.js?v=e5200e","core.js?v=e5200e","license.js?v=e5200e","modules.js?v=e5200e","views.js?v=e5200e","risk.js?v=e5200e","campaigns.js?v=e5200e","sheets.js?v=e5200e","ops.js?v=e5200e","export.js?v=e5200e","status.js?v=e5200e","boot.js?v=e5200e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

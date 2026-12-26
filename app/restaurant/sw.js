@@ -1,6 +1,6 @@
 /* restaurant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'restaurant-cc4441';
-var ASSETS = ["./","index.html","style.css?v=cc4441","manifest.webmanifest","domain.js?v=cc4441","core.js?v=cc4441","license.js?v=cc4441","modules.js?v=cc4441","views.js?v=cc4441","risk.js?v=cc4441","campaigns.js?v=cc4441","sheets.js?v=cc4441","ops.js?v=cc4441","export.js?v=cc4441","status.js?v=cc4441","boot.js?v=cc4441","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'restaurant-330204';
+var ASSETS = ["./","index.html","style.css?v=330204","manifest.webmanifest","domain.js?v=330204","core.js?v=330204","license.js?v=330204","modules.js?v=330204","views.js?v=330204","risk.js?v=330204","campaigns.js?v=330204","sheets.js?v=330204","ops.js?v=330204","export.js?v=330204","status.js?v=330204","boot.js?v=330204","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

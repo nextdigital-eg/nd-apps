@@ -1,6 +1,6 @@
 /* appliances — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'appliances-d606e6';
-var ASSETS = ["./","index.html","style.css?v=d606e6","manifest.webmanifest","domain.js?v=d606e6","core.js?v=d606e6","license.js?v=d606e6","modules.js?v=d606e6","views.js?v=d606e6","risk.js?v=d606e6","campaigns.js?v=d606e6","sheets.js?v=d606e6","ops.js?v=d606e6","export.js?v=d606e6","status.js?v=d606e6","boot.js?v=d606e6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'appliances-4016dd';
+var ASSETS = ["./","index.html","style.css?v=4016dd","manifest.webmanifest","domain.js?v=4016dd","core.js?v=4016dd","license.js?v=4016dd","modules.js?v=4016dd","views.js?v=4016dd","risk.js?v=4016dd","campaigns.js?v=4016dd","sheets.js?v=4016dd","ops.js?v=4016dd","export.js?v=4016dd","status.js?v=4016dd","boot.js?v=4016dd","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

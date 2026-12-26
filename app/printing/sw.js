@@ -1,6 +1,6 @@
 /* printing — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'printing-71800e';
-var ASSETS = ["./","index.html","style.css?v=71800e","manifest.webmanifest","domain.js?v=71800e","core.js?v=71800e","license.js?v=71800e","modules.js?v=71800e","views.js?v=71800e","risk.js?v=71800e","campaigns.js?v=71800e","sheets.js?v=71800e","ops.js?v=71800e","export.js?v=71800e","status.js?v=71800e","boot.js?v=71800e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'printing-645d20';
+var ASSETS = ["./","index.html","style.css?v=645d20","manifest.webmanifest","domain.js?v=645d20","core.js?v=645d20","license.js?v=645d20","modules.js?v=645d20","views.js?v=645d20","risk.js?v=645d20","campaigns.js?v=645d20","sheets.js?v=645d20","ops.js?v=645d20","export.js?v=645d20","status.js?v=645d20","boot.js?v=645d20","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

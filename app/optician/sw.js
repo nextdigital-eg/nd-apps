@@ -1,6 +1,6 @@
 /* optician — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'optician-002b03';
-var ASSETS = ["./","index.html","style.css?v=002b03","manifest.webmanifest","domain.js?v=002b03","core.js?v=002b03","license.js?v=002b03","modules.js?v=002b03","views.js?v=002b03","risk.js?v=002b03","campaigns.js?v=002b03","sheets.js?v=002b03","ops.js?v=002b03","export.js?v=002b03","status.js?v=002b03","boot.js?v=002b03","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'optician-12c725';
+var ASSETS = ["./","index.html","style.css?v=12c725","manifest.webmanifest","domain.js?v=12c725","core.js?v=12c725","license.js?v=12c725","modules.js?v=12c725","views.js?v=12c725","risk.js?v=12c725","campaigns.js?v=12c725","sheets.js?v=12c725","ops.js?v=12c725","export.js?v=12c725","status.js?v=12c725","boot.js?v=12c725","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

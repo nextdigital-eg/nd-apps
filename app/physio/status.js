@@ -41,6 +41,5 @@ function statusPayload(r, m) {
 }
 function statusUrl(r, m) {
   var p = statusPayload(r, m || modOf((statusCfg() || {}).mod) || MODS()[0]);
-  var base = location.href.split('?')[0].split('#')[0].replace(/index\.html$/, '');
-  return base + 'status.html?s=' + statusB64u(JSON.stringify(p));
+  return appBase() + 'status.html?s=' + statusB64u(JSON.stringify(p));
 }

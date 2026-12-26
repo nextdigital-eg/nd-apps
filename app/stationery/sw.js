@@ -1,6 +1,6 @@
 /* stationery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'stationery-49c518';
-var ASSETS = ["./","index.html","style.css?v=49c518","manifest.webmanifest","domain.js?v=49c518","core.js?v=49c518","license.js?v=49c518","modules.js?v=49c518","views.js?v=49c518","risk.js?v=49c518","campaigns.js?v=49c518","sheets.js?v=49c518","ops.js?v=49c518","export.js?v=49c518","status.js?v=49c518","boot.js?v=49c518","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'stationery-c7ead4';
+var ASSETS = ["./","index.html","style.css?v=c7ead4","manifest.webmanifest","domain.js?v=c7ead4","core.js?v=c7ead4","license.js?v=c7ead4","modules.js?v=c7ead4","views.js?v=c7ead4","risk.js?v=c7ead4","campaigns.js?v=c7ead4","sheets.js?v=c7ead4","ops.js?v=c7ead4","export.js?v=c7ead4","status.js?v=c7ead4","boot.js?v=c7ead4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

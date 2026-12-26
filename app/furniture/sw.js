@@ -1,6 +1,6 @@
 /* furniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'furniture-2c5cad';
-var ASSETS = ["./","index.html","style.css?v=2c5cad","manifest.webmanifest","domain.js?v=2c5cad","core.js?v=2c5cad","license.js?v=2c5cad","modules.js?v=2c5cad","views.js?v=2c5cad","risk.js?v=2c5cad","campaigns.js?v=2c5cad","sheets.js?v=2c5cad","ops.js?v=2c5cad","export.js?v=2c5cad","status.js?v=2c5cad","boot.js?v=2c5cad","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'furniture-15278e';
+var ASSETS = ["./","index.html","style.css?v=15278e","manifest.webmanifest","domain.js?v=15278e","core.js?v=15278e","license.js?v=15278e","modules.js?v=15278e","views.js?v=15278e","risk.js?v=15278e","campaigns.js?v=15278e","sheets.js?v=15278e","ops.js?v=15278e","export.js?v=15278e","status.js?v=15278e","boot.js?v=15278e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

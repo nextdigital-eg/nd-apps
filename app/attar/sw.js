@@ -1,6 +1,6 @@
 /* attar — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'attar-df44c6';
-var ASSETS = ["./","index.html","style.css?v=df44c6","manifest.webmanifest","domain.js?v=df44c6","core.js?v=df44c6","license.js?v=df44c6","modules.js?v=df44c6","views.js?v=df44c6","risk.js?v=df44c6","campaigns.js?v=df44c6","sheets.js?v=df44c6","ops.js?v=df44c6","export.js?v=df44c6","status.js?v=df44c6","boot.js?v=df44c6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'attar-8e5afd';
+var ASSETS = ["./","index.html","style.css?v=8e5afd","manifest.webmanifest","domain.js?v=8e5afd","core.js?v=8e5afd","license.js?v=8e5afd","modules.js?v=8e5afd","views.js?v=8e5afd","risk.js?v=8e5afd","campaigns.js?v=8e5afd","sheets.js?v=8e5afd","ops.js?v=8e5afd","export.js?v=8e5afd","status.js?v=8e5afd","boot.js?v=8e5afd","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

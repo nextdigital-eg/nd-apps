@@ -1,6 +1,6 @@
 /* fish — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fish-bd9cbb';
-var ASSETS = ["./","index.html","style.css?v=bd9cbb","manifest.webmanifest","domain.js?v=bd9cbb","core.js?v=bd9cbb","license.js?v=bd9cbb","modules.js?v=bd9cbb","views.js?v=bd9cbb","risk.js?v=bd9cbb","campaigns.js?v=bd9cbb","sheets.js?v=bd9cbb","ops.js?v=bd9cbb","export.js?v=bd9cbb","status.js?v=bd9cbb","boot.js?v=bd9cbb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'fish-082cfb';
+var ASSETS = ["./","index.html","style.css?v=082cfb","manifest.webmanifest","domain.js?v=082cfb","core.js?v=082cfb","license.js?v=082cfb","modules.js?v=082cfb","views.js?v=082cfb","risk.js?v=082cfb","campaigns.js?v=082cfb","sheets.js?v=082cfb","ops.js?v=082cfb","export.js?v=082cfb","status.js?v=082cfb","boot.js?v=082cfb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
