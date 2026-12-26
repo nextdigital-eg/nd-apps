@@ -25,7 +25,7 @@
   var T = window.TIL, C = T.C;
   var q = new URLSearchParams(location.search);
   var ctr = q.get("center") || T.SLUG;
-  var base = function (p) { return p + "?center=" + ctr; };
+  var base = function (p) { return p + (p.indexOf("?") < 0 ? "?" : "&") + "center=" + ctr; };
   var app = document.getElementById("app");
   document.getElementById("logo").textContent = C.letter;
   document.getElementById("cname").textContent = C.name;
