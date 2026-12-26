@@ -1,6 +1,6 @@
 /* realestate — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'realestate-49bc57';
-var ASSETS = ["./","index.html","style.css?v=49bc57","manifest.webmanifest","domain.js?v=49bc57","core.js?v=49bc57","license.js?v=49bc57","modules.js?v=49bc57","views.js?v=49bc57","risk.js?v=49bc57","campaigns.js?v=49bc57","sheets.js?v=49bc57","ops.js?v=49bc57","export.js?v=49bc57","billing.js?v=49bc57","status.js?v=49bc57","boot.js?v=49bc57","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'realestate-28f025';
+var ASSETS = ["./","index.html","style.css?v=28f025","manifest.webmanifest","domain.js?v=28f025","core.js?v=28f025","license.js?v=28f025","modules.js?v=28f025","views.js?v=28f025","risk.js?v=28f025","campaigns.js?v=28f025","sheets.js?v=28f025","ops.js?v=28f025","export.js?v=28f025","billing.js?v=28f025","status.js?v=28f025","boot.js?v=28f025","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

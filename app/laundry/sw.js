@@ -1,6 +1,6 @@
 /* laundry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'laundry-9d2cd4';
-var ASSETS = ["./","index.html","style.css?v=9d2cd4","manifest.webmanifest","domain.js?v=9d2cd4","core.js?v=9d2cd4","license.js?v=9d2cd4","modules.js?v=9d2cd4","views.js?v=9d2cd4","risk.js?v=9d2cd4","campaigns.js?v=9d2cd4","sheets.js?v=9d2cd4","ops.js?v=9d2cd4","export.js?v=9d2cd4","billing.js?v=9d2cd4","status.js?v=9d2cd4","boot.js?v=9d2cd4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'laundry-e3409b';
+var ASSETS = ["./","index.html","style.css?v=e3409b","manifest.webmanifest","domain.js?v=e3409b","core.js?v=e3409b","license.js?v=e3409b","modules.js?v=e3409b","views.js?v=e3409b","risk.js?v=e3409b","campaigns.js?v=e3409b","sheets.js?v=e3409b","ops.js?v=e3409b","export.js?v=e3409b","billing.js?v=e3409b","status.js?v=e3409b","boot.js?v=e3409b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

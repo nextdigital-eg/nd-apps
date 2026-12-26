@@ -1,6 +1,6 @@
 /* restaurant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'restaurant-4f5ed7';
-var ASSETS = ["./","index.html","style.css?v=4f5ed7","manifest.webmanifest","domain.js?v=4f5ed7","core.js?v=4f5ed7","license.js?v=4f5ed7","modules.js?v=4f5ed7","views.js?v=4f5ed7","risk.js?v=4f5ed7","campaigns.js?v=4f5ed7","sheets.js?v=4f5ed7","ops.js?v=4f5ed7","export.js?v=4f5ed7","billing.js?v=4f5ed7","status.js?v=4f5ed7","boot.js?v=4f5ed7","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'restaurant-4af61a';
+var ASSETS = ["./","index.html","style.css?v=4af61a","manifest.webmanifest","domain.js?v=4af61a","core.js?v=4af61a","license.js?v=4af61a","modules.js?v=4af61a","views.js?v=4af61a","risk.js?v=4af61a","campaigns.js?v=4af61a","sheets.js?v=4af61a","ops.js?v=4af61a","export.js?v=4af61a","billing.js?v=4af61a","status.js?v=4af61a","boot.js?v=4af61a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

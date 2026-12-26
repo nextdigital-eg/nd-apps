@@ -1,6 +1,6 @@
 /* itservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'itservice-242646';
-var ASSETS = ["./","index.html","style.css?v=242646","manifest.webmanifest","domain.js?v=242646","core.js?v=242646","license.js?v=242646","modules.js?v=242646","views.js?v=242646","risk.js?v=242646","campaigns.js?v=242646","sheets.js?v=242646","ops.js?v=242646","export.js?v=242646","billing.js?v=242646","status.js?v=242646","boot.js?v=242646","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'itservice-bfe5a6';
+var ASSETS = ["./","index.html","style.css?v=bfe5a6","manifest.webmanifest","domain.js?v=bfe5a6","core.js?v=bfe5a6","license.js?v=bfe5a6","modules.js?v=bfe5a6","views.js?v=bfe5a6","risk.js?v=bfe5a6","campaigns.js?v=bfe5a6","sheets.js?v=bfe5a6","ops.js?v=bfe5a6","export.js?v=bfe5a6","billing.js?v=bfe5a6","status.js?v=bfe5a6","boot.js?v=bfe5a6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

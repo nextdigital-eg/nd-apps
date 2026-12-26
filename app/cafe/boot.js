@@ -115,7 +115,7 @@ function onClick(e) {
         if (sm.statuses.length && !got.data[sm.statusField || 'status']) got.data[sm.statusField || 'status'] = sm.statuses[0].k;
         /* فاتورة: رقم تسلسلي بيتولد مرة واحدة ومش بيتكرر */
         var noF = mfields(sm).filter(function (f) { return f.type === 'text' && f.no; })[0];
-        if (noF && !got.data[noF.k] && typeof billNextNo === 'function') got.data[noF.k] = billNextNo();
+        if (noF && !got.data[noF.k] && typeof billNextNo === 'function') got.data[noF.k] = billNextNo(sm);
         mrecs(sm.k).push(got.data);
         UI.rec = got.data.id; UI.mod = sm.k;
       }

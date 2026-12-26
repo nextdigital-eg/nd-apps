@@ -1,6 +1,6 @@
 /* quran — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'quran-203b7f';
-var ASSETS = ["./","index.html","style.css?v=203b7f","manifest.webmanifest","domain.js?v=203b7f","core.js?v=203b7f","license.js?v=203b7f","modules.js?v=203b7f","views.js?v=203b7f","risk.js?v=203b7f","campaigns.js?v=203b7f","sheets.js?v=203b7f","ops.js?v=203b7f","export.js?v=203b7f","billing.js?v=203b7f","status.js?v=203b7f","boot.js?v=203b7f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'quran-cd1595';
+var ASSETS = ["./","index.html","style.css?v=cd1595","manifest.webmanifest","domain.js?v=cd1595","core.js?v=cd1595","license.js?v=cd1595","modules.js?v=cd1595","views.js?v=cd1595","risk.js?v=cd1595","campaigns.js?v=cd1595","sheets.js?v=cd1595","ops.js?v=cd1595","export.js?v=cd1595","billing.js?v=cd1595","status.js?v=cd1595","boot.js?v=cd1595","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

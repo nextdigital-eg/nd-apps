@@ -1,6 +1,6 @@
 /* sports — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sports-cab429';
-var ASSETS = ["./","index.html","style.css?v=cab429","manifest.webmanifest","domain.js?v=cab429","core.js?v=cab429","license.js?v=cab429","modules.js?v=cab429","views.js?v=cab429","risk.js?v=cab429","campaigns.js?v=cab429","sheets.js?v=cab429","ops.js?v=cab429","export.js?v=cab429","billing.js?v=cab429","status.js?v=cab429","boot.js?v=cab429","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'sports-06ff07';
+var ASSETS = ["./","index.html","style.css?v=06ff07","manifest.webmanifest","domain.js?v=06ff07","core.js?v=06ff07","license.js?v=06ff07","modules.js?v=06ff07","views.js?v=06ff07","risk.js?v=06ff07","campaigns.js?v=06ff07","sheets.js?v=06ff07","ops.js?v=06ff07","export.js?v=06ff07","billing.js?v=06ff07","status.js?v=06ff07","boot.js?v=06ff07","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

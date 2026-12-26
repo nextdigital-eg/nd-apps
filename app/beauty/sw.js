@@ -1,6 +1,6 @@
 /* beauty — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'beauty-ae10b7';
-var ASSETS = ["./","index.html","style.css?v=ae10b7","manifest.webmanifest","domain.js?v=ae10b7","core.js?v=ae10b7","license.js?v=ae10b7","modules.js?v=ae10b7","views.js?v=ae10b7","risk.js?v=ae10b7","campaigns.js?v=ae10b7","sheets.js?v=ae10b7","ops.js?v=ae10b7","export.js?v=ae10b7","billing.js?v=ae10b7","status.js?v=ae10b7","boot.js?v=ae10b7","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'beauty-1752a5';
+var ASSETS = ["./","index.html","style.css?v=1752a5","manifest.webmanifest","domain.js?v=1752a5","core.js?v=1752a5","license.js?v=1752a5","modules.js?v=1752a5","views.js?v=1752a5","risk.js?v=1752a5","campaigns.js?v=1752a5","sheets.js?v=1752a5","ops.js?v=1752a5","export.js?v=1752a5","billing.js?v=1752a5","status.js?v=1752a5","boot.js?v=1752a5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

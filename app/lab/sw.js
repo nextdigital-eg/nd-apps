@@ -1,6 +1,6 @@
 /* lab — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'lab-2c3a39';
-var ASSETS = ["./","index.html","style.css?v=2c3a39","manifest.webmanifest","domain.js?v=2c3a39","core.js?v=2c3a39","license.js?v=2c3a39","modules.js?v=2c3a39","views.js?v=2c3a39","risk.js?v=2c3a39","campaigns.js?v=2c3a39","sheets.js?v=2c3a39","ops.js?v=2c3a39","export.js?v=2c3a39","billing.js?v=2c3a39","status.js?v=2c3a39","boot.js?v=2c3a39","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'lab-2d1e9e';
+var ASSETS = ["./","index.html","style.css?v=2d1e9e","manifest.webmanifest","domain.js?v=2d1e9e","core.js?v=2d1e9e","license.js?v=2d1e9e","modules.js?v=2d1e9e","views.js?v=2d1e9e","risk.js?v=2d1e9e","campaigns.js?v=2d1e9e","sheets.js?v=2d1e9e","ops.js?v=2d1e9e","export.js?v=2d1e9e","billing.js?v=2d1e9e","status.js?v=2d1e9e","boot.js?v=2d1e9e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

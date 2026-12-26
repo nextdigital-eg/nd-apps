@@ -1,6 +1,6 @@
 /* accountant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'accountant-864856';
-var ASSETS = ["./","index.html","style.css?v=864856","manifest.webmanifest","domain.js?v=864856","core.js?v=864856","license.js?v=864856","modules.js?v=864856","views.js?v=864856","risk.js?v=864856","campaigns.js?v=864856","sheets.js?v=864856","ops.js?v=864856","export.js?v=864856","billing.js?v=864856","status.js?v=864856","boot.js?v=864856","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'accountant-590937';
+var ASSETS = ["./","index.html","style.css?v=590937","manifest.webmanifest","domain.js?v=590937","core.js?v=590937","license.js?v=590937","modules.js?v=590937","views.js?v=590937","risk.js?v=590937","campaigns.js?v=590937","sheets.js?v=590937","ops.js?v=590937","export.js?v=590937","billing.js?v=590937","status.js?v=590937","boot.js?v=590937","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

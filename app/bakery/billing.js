@@ -73,17 +73,50 @@ function billNoPad(n, pad) {
   while (s.length < Math.max(1, num(pad) || 4)) s = '0' + s;
   return s;
 }
-function billPeekNo() {
+/* الموديول اللي فيه حقل رقم (no) — افتراضيًا أول واحد في التطبيق */
+function billNoModule(mod) {
+  if (mod) return mod;
+  if (typeof MODS !== 'function') return null;
+  var mods = MODS();
+  for (var i = 0; i < mods.length; i++) {
+    var fs2 = mods[i].fields || [];
+    for (var j = 0; j < fs2.length; j++) if (fs2[j].no) return mods[i];
+  }
+  return null;
+}
+function billNoField(mod) {
+  var m = billNoModule(mod);
+  if (!m) return null;
+  return (m.fields || []).filter(function (f) { return f.no; })[0] || null;
+}
+/* أعلى رقم مستخدم فعلًا في الموديول — عشان الترقيم يكمل مش يبدأ من الأول */
+function billMaxUsed(mod) {
+  var m = billNoModule(mod), f = billNoField(m), max = 0;
+  if (!m || !f || typeof mrecs !== 'function') return 0;
+  mrecs(m.k).forEach(function (r) {
+    var v = String(r[f.k] || '');
+    var digits = v.replace(/[^0-9]/g, '');
+    if (!digits) return;
+    var n = num(digits);
+    if (n > max) max = n;
+  });
+  return max;
+}
+function billPeekNo(mod) {
   var c = billCfg();
   DB.meta = DB.meta || {};
-  var n = DB.meta.invNext != null ? num(DB.meta.invNext) : c.start;
+  var used = billMaxUsed(mod);
+  var stored = DB.meta.invNext != null ? num(DB.meta.invNext) : 0;
+  var n = Math.max(used + 1, stored, c.start);
   return c.prefix + billNoPad(n, c.pad);
 }
 /* الرقم بيتزود مرة واحدة ومش بيرجع لو اتلغى حفظ أو اتحذف سجل */
-function billNextNo() {
+function billNextNo(mod) {
   var c = billCfg();
   DB.meta = DB.meta || {};
-  var n = DB.meta.invNext != null ? num(DB.meta.invNext) : c.start;
+  var used = billMaxUsed(mod);
+  var stored = DB.meta.invNext != null ? num(DB.meta.invNext) : 0;
+  var n = Math.max(used + 1, stored, c.start);
   DB.meta.invNext = n + 1;
   if (typeof save === 'function') save({ quiet: true });
   return c.prefix + billNoPad(n, c.pad);
@@ -188,6 +221,35 @@ function itemsBlockHTML(r, mod) {
   return h;
 }
 
+
+/* ---------- طرف المستند (العميل) ----------
+   لو السجل فيه مرجع لموديول عملاء، بنطبع اسم السجل المرتبط مش عنوان المستند.
+   سلوك عام: فاتورة · عرض سعر · أمر شغل. */
+function partyRef(mod) {
+  var fs2 = (mod && mod.fields) || [];
+  for (var i = 0; i < fs2.length; i++) {
+    var f = fs2[i];
+    if (f.type !== 'ref' || !f.mod) continue;
+    var tm = (typeof modOf === 'function') ? modOf(f.mod) : null;
+    if (tm && tm.t === 'customer') return f;
+  }
+  return null;
+}
+function partyName(r, mod) {
+  var f = partyRef(mod);
+  if (f && r && r[f.k] && typeof mrec === 'function') {
+    var tm = modOf(f.mod), cr = mrec(f.mod, r[f.k]);
+    var nm = cr && (cr[tm.title || 'name'] || cr.name || '');
+    if (nm) return String(nm);
+  }
+  return (typeof recTitle === 'function') ? recTitle(r) : '';
+}
+function partyLabel(mod) {
+  var f = partyRef(mod);
+  if (f && f.label) return f.label;      /* اسم الحقل زي ما هو مكتوب في الـdomain */
+  return 'العميل';
+}
+
 /* ---------- قالب الطباعة ---------- */
 function invoiceHTML(r, mod) {
   var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0] || {};
@@ -211,7 +273,7 @@ function invoiceHTML(r, mod) {
     '<div class="inv-title"><h1>فاتورة</h1>' +
     (no ? '<div class="inv-no">' + esc(no) + '</div>' : '') +
     '<div class="inv-meta">' + esc(pdate(r[dateK] || todayISO())) + '</div></div></div>' +
-    '<div class="inv-cust"><span class="k">العميل</span><span class="v">' + esc(recTitle(r) || '—') + '</span></div>' +
+    '<div class="inv-cust"><span class="k">' + esc(partyLabel(mod)) + '</span><span class="v">' + esc(partyName(r, mod) || '—') + '</span></div>' +
     '<table class="inv-tbl"><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="5" class="c">مفيش بنود</td></tr>') + '</tbody></table>' +
     '<div class="inv-tot">' +
