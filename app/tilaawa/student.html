@@ -199,8 +199,15 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
       show('err'); return;
     }
     var done = false;
+    /* السيرفر بيسخّن: أول طلب بعد فترة سكون ممكن ياخد ٥–١٥ ثانية.
+       فبنستنى ٨ ثواني ونطمّن المستخدم بدل ما نقول «مش بيرد»، وبعد ٢٥ ثانية بس نعتبره وقع. */
+    var soft = setTimeout(function () {
+      if (done) return;
+      var sp = $('spin');
+      if (sp) sp.textContent = 'بنجيب آخر حالة… السيرفر بيصحى، ممكن ياخد كام ثانية.';
+    }, 8000);
     var timer = setTimeout(function () {
-      if (done) return; done = true;
+      if (done) return; done = true; clearTimeout(soft);
       if (cached) { render(cached, true); }
       else {
         $('errText').textContent = navigator.onLine
@@ -208,13 +215,13 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
           : 'مفيش اتصال بالنت ومفيش حالة محفوظة على الجهاز.';
         show('err');
       }
-    }, 7000);
+    }, 25000);
 
     /* JSONP: بيشتغل مع Apps Script من أي دومين، ومش بيتأثر بإعادة التوجيه */
     var cbName = 'stu_' + Math.random().toString(36).slice(2);
     var sc = document.createElement('script');
     window[cbName] = function (j) {
-      if (done) return; done = true; clearTimeout(timer);
+      if (done) return; done = true; clearTimeout(timer); clearTimeout(soft);
       try { delete window[cbName]; } catch (e) { window[cbName] = null; }
       if (sc && sc.parentNode) sc.parentNode.removeChild(sc);
       if (j && j.ok) { saveState(c, j); render(j, false); return; }
@@ -224,7 +231,7 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
       $('errText').textContent = 'السيرفر رد بخطأ. جرّب تاني بعد شوي.'; show('err');
     };
     function netFail() {
-      if (done) return; done = true; clearTimeout(timer);
+      if (done) return; done = true; clearTimeout(timer); clearTimeout(soft);
       if (cached) { render(cached, true); return; }
       $('errText').textContent = navigator.onLine
         ? 'السيرفر مش بيرد دلوقتي. جرّب تاني بعد شوي.'
