@@ -1,6 +1,6 @@
 /* shoes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'shoes-ca463f';
-var ASSETS = ["./","index.html","style.css?v=ca463f","manifest.webmanifest","domain.js?v=ca463f","core.js?v=ca463f","license.js?v=ca463f","modules.js?v=ca463f","views.js?v=ca463f","risk.js?v=ca463f","campaigns.js?v=ca463f","sheets.js?v=ca463f","ops.js?v=ca463f","export.js?v=ca463f","billing.js?v=ca463f","status.js?v=ca463f","approve.js?v=ca463f","booking.js?v=ca463f","boot.js?v=ca463f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'shoes-8ee0a1';
+var ASSETS = ["./","index.html","style.css?v=8ee0a1","manifest.webmanifest","domain.js?v=8ee0a1","core.js?v=8ee0a1","license.js?v=8ee0a1","modules.js?v=8ee0a1","views.js?v=8ee0a1","risk.js?v=8ee0a1","campaigns.js?v=8ee0a1","sheets.js?v=8ee0a1","ops.js?v=8ee0a1","export.js?v=8ee0a1","billing.js?v=8ee0a1","status.js?v=8ee0a1","approve.js?v=8ee0a1","booking.js?v=8ee0a1","boot.js?v=8ee0a1","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

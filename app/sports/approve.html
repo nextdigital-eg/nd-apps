@@ -94,7 +94,7 @@ else {
   function send(ok){
     var code='APV-'+b64enc(JSON.stringify({id:D.id,ok:!!ok,note:(document.getElementById('nt')||{}).value||'',at:new Date().toISOString()}));
     var msg='رد على أمر شغل '+D.n+': '+(ok?'موافق':'مش موافق');
-    box.innerHTML='<div class="done">'+(ok?'تم تسجيل موافقتك ✅':'تم تسجيل رفضك')+'</div>'+
+    box.innerHTML='<div class="done">'+(ok?'<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" style=\"vertical-align:-3px\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> تم تسجيل موافقتك':'تم تسجيل رفضك')+'</div>'+
       '<div class="card"><div class="kv"><span class="k">أمر الشغل</span><span class="v">'+esc(D.n)+'</span></div>'+
       '<div style="font-weight:800;margin:10px 0 4px">ابعت الكود ده للمحل على واتساب</div>'+
       '<div class="code" id="cd">'+esc(code)+'</div>'+

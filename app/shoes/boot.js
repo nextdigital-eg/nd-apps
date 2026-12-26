@@ -417,6 +417,7 @@ function onClick(e) {
       break;
     }
     case 'book-paste': bookPasteSheet(); break;
+    case 'book-scan': bookScanSheet(); break;
     case 'book-save': {
       var elb = document.getElementById('bkg-code');
       var rb = bookApply(elb ? elb.value : '');

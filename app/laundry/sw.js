@@ -1,6 +1,6 @@
 /* laundry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'laundry-32c954';
-var ASSETS = ["./","index.html","style.css?v=32c954","manifest.webmanifest","domain.js?v=32c954","core.js?v=32c954","license.js?v=32c954","modules.js?v=32c954","views.js?v=32c954","risk.js?v=32c954","campaigns.js?v=32c954","sheets.js?v=32c954","ops.js?v=32c954","export.js?v=32c954","billing.js?v=32c954","status.js?v=32c954","approve.js?v=32c954","booking.js?v=32c954","boot.js?v=32c954","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'laundry-40fde5';
+var ASSETS = ["./","index.html","style.css?v=40fde5","manifest.webmanifest","domain.js?v=40fde5","core.js?v=40fde5","license.js?v=40fde5","modules.js?v=40fde5","views.js?v=40fde5","risk.js?v=40fde5","campaigns.js?v=40fde5","sheets.js?v=40fde5","ops.js?v=40fde5","export.js?v=40fde5","billing.js?v=40fde5","status.js?v=40fde5","approve.js?v=40fde5","booking.js?v=40fde5","boot.js?v=40fde5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

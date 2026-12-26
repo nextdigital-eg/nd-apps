@@ -31,6 +31,10 @@ input{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:11px;font:i
 .btn.ghost{background:#eef2f4;color:var(--ink)}
 .dep{background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
 .code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;overflow-wrap:anywhere;max-width:100%;direction:ltr;text-align:left;margin-top:10px}
+.short{background:#eef2f4;border-radius:12px;padding:9px 12px;margin-top:12px;font-size:14px;text-align:center}
+.short b{font-size:17px;letter-spacing:1px}
+.qrbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;justify-content:center}
+.qrbox svg,.qrbox img{width:100%;max-width:260px;height:auto;display:block}
 .shopline{font-size:13px;margin-top:10px;color:var(--muted)}
 .shopline a{color:var(--brand-d);font-weight:800;text-decoration:none}
 .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
@@ -48,6 +52,8 @@ input{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:11px;font:i
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
 function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function shortCode(str){var s=String(str||''),h1=0,h2=0,i;for(i=0;i<s.length;i++){h1=(h1*31+s.charCodeAt(i))>>>0;h2=(h2*17+s.charCodeAt(i)*7)>>>0;}
+  var A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',o='';for(i=0;i<5;i++){o+=A.charAt((h1+i*7)%A.length);h1=((h1>>>3)^(h2>>>2)^(i*2654435761))>>>0;}return 'BKG-'+o;}
 function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0ج.م';}
 var D=null;try{D=JSON.parse(b64dec(new URLSearchParams(location.search).get('d')));}catch(e){D=null;}
 /* اللينك القصير (v2): الأوقات والأيام والأوقات المشغولة بأرقام مش نصوص — عشان الـQR يبقى أقل كثافة */
@@ -118,18 +124,24 @@ else {
       var j={n:n.trim(),ph:ph.trim(),d:sel.day,t:sel.time,sv:sel.svc?sel.n:'',p:sel.svc?Number(sel.p||0):0,dep:Number(D.dep||0),w:D.w,at:new Date().toISOString()};
       var code='BKG-'+b64enc(JSON.stringify(j));
       var msg='حجز في '+D.w+': '+sel.day+' الساعة '+sel.time+(j.sv?' — '+j.sv:'');
-      box.innerHTML='<div class="done">تم تسجيل طلب الحجز ✅</div>'+
+      box.innerHTML='<div class="done"><svg viewBox="0 0 24 24" width="17" height="17" style="vertical-align:-3px" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> تم تسجيل طلب الحجز</div>'+
         '<div class="card">'+
         '<div class="kv"><span class="k">اليوم</span><span class="v">'+esc(dayLabel(sel.day))+'</span></div>'+
         '<div class="kv"><span class="k">الميعاد</span><span class="v">'+esc(sel.time)+'</span></div>'+
         (j.sv?'<div class="kv"><span class="k">الخدمة</span><span class="v">'+esc(j.sv)+'</span></div>':'')+
         '<div class="kv"><span class="k">الاسم</span><span class="v">'+esc(j.n)+'</span></div>'+
         (Number(D.dep)?'<div class="kv"><span class="k">العربون</span><span class="v">'+money(D.dep)+' — بانتظار التأكيد</span></div>':'')+
-        '<div style="font-weight:800;margin:12px 0 4px">ابعت الكود ده للمحل على واتساب</div>'+
-        '<div class="code" id="cd">'+esc(code)+'</div>'+
+        '<div class="short">رقم حجزك: <b dir="ltr">'+esc(shortCode(code))+'</b></div>'+
+        '<div style="font-weight:800;margin:12px 0 4px">ورّي الـQR ده للمحل</div>'+
+        '<div class="qrbox" id="cq"><div class="hintline">بيجهّز الكود…</div></div>'+
         '<button class="btn" id="wa">ابعته على واتساب</button>'+
         '<button class="btn ghost" id="cp">انسخ الكود</button>'+
-        '<div class="note">المحل هيلزق الكود في التطبيق فيظهر الحجز عنده.</div></div>';
+        '<div class="code" id="cd" hidden>'+esc(code)+'</div>'+
+        '<div class="note">المحل بيمسح الكود بكاميرا التطبيق فيظهر الحجز عنده على طول.</div></div>';
+      (function(){var sc=document.createElement('script');sc.src='qrcode.js?v=1';sc.onload=function(){
+        try{var q=qrcode(0,'L');q.addData(code);q.make();var b=document.getElementById('cq');if(b)b.innerHTML=q.createSvgTag({cellSize:4,margin:1,scalable:true});}
+        catch(e){var b2=document.getElementById('cq');if(b2)b2.innerHTML='<div class="hintline">تعذر توليد الكود — استخدم «انسخ الكود»</div>';}
+      };sc.onerror=function(){var b=document.getElementById('cq');if(b)b.innerHTML='<div class="hintline">تعذر تحميل الكود — استخدم «انسخ الكود»</div>';};document.head.appendChild(sc);})();
       document.getElementById('wa').onclick=function(){
         var p=String(D.ph||'').replace(/[^0-9]/g,'');
         if(p.indexOf('20')!==0)p='20'+p.replace(/^0/,'');

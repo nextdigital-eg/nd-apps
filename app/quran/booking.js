@@ -90,6 +90,7 @@ function bookSheet() {
     (num(c.deposit) && String(c.depositPhone || '').trim() ? '<div class="kv"><span class="k">تحويل العربون</span><span class="v mono" dir="ltr">' + esc(String(c.depositPhone || '')) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="book-print" type="button">اطبع الكود</button>' +
     '<button class="btn block" data-a="book-copy" type="button">انسخ اللينك</button>' +
+    '<button class="btn soft block" data-a="book-scan" type="button">امسح كود العميل</button>' +
     '<button class="btn soft block" data-a="book-paste" type="button">الصق كود حجز</button></div>', 'حجز أونلاين');
   loadQrLib(function (ok) {
     var box = document.getElementById('qr-box');
@@ -172,4 +173,56 @@ function bookPasteSheet() {
     '<div id="bkg-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="book-save" type="button">سجّل الحجز</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'كود حجز');
+}
+
+/* ---------- كود قصير للعميل (للعرض/المراجعة بس) ---------- */
+function bookShortCode(code) {
+  var s = String(code || ''), h1 = 0, h2 = 0, i;
+  for (i = 0; i < s.length; i++) { h1 = (h1 * 31 + s.charCodeAt(i)) >>> 0; h2 = (h2 * 17 + s.charCodeAt(i) * 7) >>> 0; }
+  var A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', out = '';
+  for (i = 0; i < 5; i++) { out += A.charAt((h1 + i * 7) % A.length); h1 = ((h1 >>> 3) ^ (h2 >>> 2) ^ (i * 2654435761)) >>> 0; }
+  return 'BKG-' + out;
+}
+
+/* ---------- مسح كود العميل بالكاميرا (بدون مكتبة خارجية) ---------- */
+function bookScanSheet() {
+  var supported = (typeof window !== 'undefined') && ('BarcodeDetector' in window);
+  openSheet(sheetHead('امسح كود العميل') +
+    '<div class="note mb8">خلّي العميل يفتح صفحة التأكيد ويوريك الـQR — صوّبه في الكاميرا.</div>' +
+    '<div id="scan-box" class="scan-box">' + (supported ? '<div class="hintline">بنشغّل الكاميرا…</div>' : '') + '</div>' +
+    '<div id="scan-msg" class="hintline" role="status" aria-live="polite">' + (supported ? '' : 'المتصفح ده مابيدعمش المسح بالكاميرا — استخدم «الصق كود حجز» أو خلي العميل يبعته على واتساب.') + '</div>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="book-paste" type="button">الصق كود حجز</button>' +
+    '<button class="btn soft block" data-a="close-sheet" type="button">إلغاء</button></div>', 'امسح كود العميل');
+  if (!supported) return;
+  var box = document.getElementById('scan-box'), msg = document.getElementById('scan-msg');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+    if (!box) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    var v = document.createElement('video');
+    v.setAttribute('playsinline', '');
+    v.muted = true; v.srcObject = stream; v.style.width = '100%'; v.style.borderRadius = '12px';
+    box.innerHTML = ''; box.appendChild(v);
+    v.play();
+    var det = new window.BarcodeDetector({ formats: ['qr_code'] });
+    var done = false;
+    function stop() { done = true; stream.getTracks().forEach(function (t) { t.stop(); }); }
+    function tick() {
+      if (done) return;
+      det.detect(v).then(function (codes) {
+        if (codes && codes.length && codes[0].rawValue) {
+          var txt = String(codes[0].rawValue);
+          if (txt.indexOf('BKG-') >= 0) {
+            stop();
+            var res = bookApply(txt);
+            if (msg) { msg.textContent = res.ok ? 'تم تسجيل الحجز ✓' : res.err; msg.className = 'hintline ' + (res.ok ? 'good' : 'bad'); }
+            if (res.ok) { setTimeout(function () { closeSheet(); render(); toast('اتسجل حجز جديد'); }, 700); }
+            return;
+          }
+        }
+        setTimeout(tick, 350);
+      }).catch(function () { setTimeout(tick, 500); });
+    }
+    tick();
+  }).catch(function (e) {
+    if (msg) { msg.textContent = 'مش قادر أشغّل الكاميرا — استخدم «الصق كود حجز».'; msg.className = 'hintline bad'; }
+  });
 }

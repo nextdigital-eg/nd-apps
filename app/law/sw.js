@@ -1,6 +1,6 @@
 /* law — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'law-c6c865';
-var ASSETS = ["./","index.html","style.css?v=c6c865","manifest.webmanifest","domain.js?v=c6c865","core.js?v=c6c865","license.js?v=c6c865","modules.js?v=c6c865","views.js?v=c6c865","risk.js?v=c6c865","campaigns.js?v=c6c865","sheets.js?v=c6c865","ops.js?v=c6c865","export.js?v=c6c865","billing.js?v=c6c865","status.js?v=c6c865","approve.js?v=c6c865","booking.js?v=c6c865","boot.js?v=c6c865","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'law-baf897';
+var ASSETS = ["./","index.html","style.css?v=baf897","manifest.webmanifest","domain.js?v=baf897","core.js?v=baf897","license.js?v=baf897","modules.js?v=baf897","views.js?v=baf897","risk.js?v=baf897","campaigns.js?v=baf897","sheets.js?v=baf897","ops.js?v=baf897","export.js?v=baf897","billing.js?v=baf897","status.js?v=baf897","approve.js?v=baf897","booking.js?v=baf897","boot.js?v=baf897","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

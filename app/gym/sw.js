@@ -1,6 +1,6 @@
 /* gym — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gym-91dc52';
-var ASSETS = ["./","index.html","style.css?v=91dc52","manifest.webmanifest","domain.js?v=91dc52","core.js?v=91dc52","license.js?v=91dc52","modules.js?v=91dc52","views.js?v=91dc52","risk.js?v=91dc52","campaigns.js?v=91dc52","sheets.js?v=91dc52","ops.js?v=91dc52","export.js?v=91dc52","billing.js?v=91dc52","status.js?v=91dc52","approve.js?v=91dc52","booking.js?v=91dc52","boot.js?v=91dc52","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'gym-8bb8cb';
+var ASSETS = ["./","index.html","style.css?v=8bb8cb","manifest.webmanifest","domain.js?v=8bb8cb","core.js?v=8bb8cb","license.js?v=8bb8cb","modules.js?v=8bb8cb","views.js?v=8bb8cb","risk.js?v=8bb8cb","campaigns.js?v=8bb8cb","sheets.js?v=8bb8cb","ops.js?v=8bb8cb","export.js?v=8bb8cb","billing.js?v=8bb8cb","status.js?v=8bb8cb","approve.js?v=8bb8cb","booking.js?v=8bb8cb","boot.js?v=8bb8cb","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

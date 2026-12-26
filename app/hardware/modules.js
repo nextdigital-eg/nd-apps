@@ -139,6 +139,8 @@ function rowSub(m, r) {
 var LIST_LIMIT = 60;
 function viewModList(m) {
   var q = UI.q.trim().toLowerCase(), st = UI.filter;
+  /* فلتر من موديول تاني مالوش وجود هنا → اعتبره «الكل» بدل ما القايمة تطلع فاضية */
+  if (st && st !== 'all' && !(m.statuses || []).some(function (x) { return x.k === st; })) st = 'all';
   var all = mrecs(m.k);
   var list = all.filter(function (r) {
     if (st && st !== 'all') {
