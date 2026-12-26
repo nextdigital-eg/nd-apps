@@ -12,17 +12,17 @@ window.DOMAIN = {
   record: { key: 'invoices', label: 'الفواتير', one: 'فاتورة', title: 'cust' },
   seed: {
     records: [
-      { no: '١٠٠١', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة ١٠٠١', amount: 4047, customerId: '', daysAgo: 40, term: '٣٠ يوم', notes: 'توريد مستلزمات — ضريبة ١٤٪ مسجلة', status: 'paid',
+      { no: '1001', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة 1001', amount: 4047, customerId: '', daysAgo: 40, term: '٣٠ يوم', notes: 'توريد مستلزمات — ضريبة ١٤٪ مسجلة', status: 'paid',
         items: [{ name: 'ورق A4 — ٥ رزم', qty: 5, price: 180 }, { name: 'أحبار طابعة', qty: 2, price: 850 }, { name: 'ملفات أرشيف', qty: 10, price: 95 }] },
-      { no: '١٠٠٢', cust: 'كافيه سموحة', title: 'فاتورة ١٠٠٢', amount: 1850, customerId: '', daysAgo: 28, term: 'عند الاستلام', notes: 'صيانة شهرية', status: 'paid',
+      { no: '1002', cust: 'كافيه سموحة', title: 'فاتورة 1002', amount: 1850, customerId: '', daysAgo: 28, term: 'عند الاستلام', notes: 'صيانة شهرية', status: 'paid',
         items: [{ name: 'صيانة شهرية', qty: 1, price: 1500 }, { name: 'قطع غيار', qty: 1, price: 350 }] },
-      { no: '١٠٠٣', cust: 'ورشة الأمانة', title: 'فاتورة ١٠٠٣', amount: 8322, customerId: '', daysAgo: 21, term: '٦٠ يوم', notes: 'دفع ٣٠٠٠ مقدم والباقي بعد التركيب', status: 'partial',
+      { no: '1003', cust: 'ورشة الأمانة', title: 'فاتورة 1003', amount: 8322, customerId: '', daysAgo: 21, term: '٦٠ يوم', notes: 'دفع ٣٠٠٠ مقدم والباقي بعد التركيب', status: 'partial',
         items: [{ name: 'تركيب وتشغيل', qty: 1, price: 4500 }, { name: 'تدريب الفريق', qty: 2, price: 900 }, { name: 'زيارة متابعة', qty: 2, price: 500 }] },
-      { no: '١٠٠٤', cust: 'ماركت المدينة', title: 'فاتورة ١٠٠٤', amount: 2600, customerId: '', daysAgo: 14, term: '٣٠ يوم', notes: 'متابعة التحصيل يوم الخميس', status: 'unpaid',
+      { no: '1004', cust: 'ماركت المدينة', title: 'فاتورة 1004', amount: 2600, customerId: '', daysAgo: 14, term: '٣٠ يوم', notes: 'متابعة التحصيل يوم الخميس', status: 'unpaid',
         items: [{ name: 'توريد أسبوعي', qty: 4, price: 500 }, { name: 'نقل وتوصيل', qty: 2, price: 300 }] },
-      { no: '١٠٠٥', cust: 'مركز د. سامي', title: 'فاتورة ١٠٠٥', amount: 980, customerId: '', daysAgo: 7, term: 'عند الاستلام', notes: '', status: 'unpaid',
+      { no: '1005', cust: 'مركز د. سامي', title: 'فاتورة 1005', amount: 980, customerId: '', daysAgo: 7, term: 'عند الاستلام', notes: '', status: 'unpaid',
         items: [{ name: 'استشارة', qty: 1, price: 980 }] },
-      { no: '١٠٠٦', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة ١٠٠٦', amount: 6156, customerId: '', daysAgo: 2, term: '٩٠ يوم', notes: 'عميل جديد — أول فاتورة', status: 'unpaid',
+      { no: '1006', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة 1006', amount: 6156, customerId: '', daysAgo: 2, term: '٩٠ يوم', notes: 'عميل جديد — أول فاتورة', status: 'unpaid',
         items: [{ name: 'باقة تأسيس', qty: 1, price: 3600 }, { name: 'لوحات دعائية', qty: 3, price: 600 }] }
     ],
     payments: [
