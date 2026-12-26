@@ -80,6 +80,7 @@ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--br
       <div class="box wide"><div class="k">آخر شهر مدفوع</div><div class="v" id="f">—</div></div>
     </div>
     <p class="note" id="upd"></p>
+    <div class="card err hide" id="bookWarn" style="margin:10px 0"></div>
     <a class="btn hide" id="wa" href="#" target="_blank" rel="noopener">اسأل المركز على واتساب</a>
     <button class="btn ghost" id="refresh" type="button">تحديث</button>
     <button class="btn ghost" id="other" type="button">كود تاني</button>
@@ -94,10 +95,14 @@ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--br
 </div>
 
 <script>
+window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wYbIT7fY9635Wo35D9lkeuumXfS1chEqHhkk7wue63duV8v_twL-g/exec";
 (function () {
   var API = (window.STUDENT_API || '').replace(/\/$/, '');   // مثال: https://quran-student.<حساب>.workers.dev
   var q = new URLSearchParams(location.search);
   var code = (q.get('code') || q.get('c') || '').trim().toUpperCase();
+  /* ربط الكراسة: center = كود المركز، book = رقم الكراسة المطبوع على الغلاف */
+  var CENTER = (q.get('center') || q.get('c2') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  var BOOK = (q.get('book') || q.get('b') || '').trim().replace(/[^0-9A-Za-z-]/g, '').slice(0, 12);
 
   function ar(v) { return String(v == null ? '' : v).replace(/\d/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c)); }); }
   function $(id) { return document.getElementById(id); }
@@ -116,8 +121,42 @@ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--br
     return 'من ' + ar(Math.round(diff / 1440)) + ' يوم';
   }
   function cacheKey(c) { return 'stu.' + c; }
+  /* رابط الصفحة مع الحفاظ على كود المركز ورقم الكراسة */
+  function pageUrl(c) {
+    var p = [];
+    if (c) p.push('code=' + encodeURIComponent(c));
+    if (CENTER) p.push('center=' + encodeURIComponent(CENTER));
+    if (BOOK) p.push('book=' + encodeURIComponent(BOOK));
+    return location.pathname + (p.length ? '?' + p.join('&') : '');
+  }
+  function keepUrl(c) { try { history.replaceState(null, '', pageUrl(c)); } catch (e) {} }
+  /* طلب الطالب مع بيانات الربط */
+  function studentUrl(c) {
+    var p = [];
+    if (CENTER) p.push('center=' + encodeURIComponent(CENTER));
+    if (BOOK) p.push('book=' + encodeURIComponent(BOOK));
+    return API + '/api/s/' + encodeURIComponent(c) + (p.length ? '?' + p.join('&') : '');
+  }
+  /* رقم الكراسة جزء من الحالة المحفوظة على الجهاز */
+  function saveState(c, d) {
+    try {
+      var prev = null; try { prev = JSON.parse(localStorage.getItem(cacheKey(c)) || 'null'); } catch (e) {}
+      var out = Object.assign({}, d); delete out.bookConflict; delete out.boundTo;
+      if (BOOK) out.book = BOOK;
+      else if (prev && prev.book) out.book = prev.book;
+      if (CENTER) out.center = CENTER;
+      localStorage.setItem(cacheKey(c), JSON.stringify(out));
+    } catch (e) {}
+  }
 
   function render(d, stale) {
+    var conflict = document.getElementById('bookWarn');
+    if (conflict) {
+      if (d.bookConflict) {
+        conflict.classList.remove('hide');
+        conflict.textContent = 'الكراسة رقم ' + ar(BOOK) + ' مربوطة بكود طالب تاني. راجع المركز قبل ما تستخدمها.';
+      } else { conflict.classList.add('hide'); }
+    }
     $('name').textContent = d.n || '—';
     $('center').textContent = d.c || '—';
     $('group').textContent = d.g || '—';
@@ -153,6 +192,7 @@ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--br
     show('spin');
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(cacheKey(c)) || 'null'); } catch (e) {}
+    keepUrl(c);
     if (!API) {
       if (cached) { render(cached, true); return; }
       $('errText').textContent = 'الصفحة لسه مش مربوطة بالسيرفر.';
@@ -164,30 +204,31 @@ input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--br
       if (cached) { render(cached, true); } else { $('errText').textContent = 'السيرفر مش بيرد دلوقتي ومفيش حالة محفوظة.'; show('err'); }
     }, 7000);
 
-    fetch(API + '/api/s/' + encodeURIComponent(c), { cache: 'no-store' })
-      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
-      .then(function (r) {
-        if (done) return; done = true; clearTimeout(timer);
-        if (r.ok && r.j && r.j.ok) {
-          try { localStorage.setItem(cacheKey(c), JSON.stringify(r.j)); } catch (e) {}
-          render(r.j, false);
-        } else if (r.j && r.j.err === 'not_found') {
-          $('errText').textContent = 'مفيش طالب بالكود ده. راجع الكود مع المركز.';
-          show('err');
-        } else {
-          if (cached) render(cached, true); else { $('errText').textContent = 'حصلت مشكلة في القراءة. جرّب تاني.'; show('err'); }
-        }
-      })
-      .catch(function () {
-        if (done) return; done = true; clearTimeout(timer);
-        if (cached) render(cached, true); else { $('errText').textContent = 'مفيش اتصال بالنت ومفيش حالة محفوظة على الجهاز.'; show('err'); }
-      });
+    /* JSONP: بيشتغل مع Apps Script من أي دومين، ومش بيتأثر بإعادة التوجيه */
+    var cbName = 'stu_' + Math.random().toString(36).slice(2);
+    var sc = document.createElement('script');
+    window[cbName] = function (j) {
+      if (done) return; done = true; clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = null; }
+      if (sc && sc.parentNode) sc.parentNode.removeChild(sc);
+      if (j && j.ok) { saveState(c, j); render(j, false); }
+      else if (j && j.err === 'not_found') { $('errText').textContent = 'مفيش طالب بالكود ده. راجع الكود مع المركز.'; show('err'); }
+      else if (cached) render(cached, true);
+      else { $('errText').textContent = 'حصلت مشكلة في القراءة. جرّب تاني.'; show('err'); }
+    };
+    sc.onerror = function () {
+      if (done) return; done = true; clearTimeout(timer);
+      if (cached) render(cached, true);
+      else { $('errText').textContent = 'مفيش اتصال بالنت ومفيش حالة محفوظة على الجهاز.'; show('err'); }
+    };
+    sc.src = studentUrl(c) + (studentUrl(c).indexOf('?') > -1 ? '&' : '?') + 'callback=' + cbName;
+    document.body.appendChild(sc);
   }
 
   $('go').addEventListener('click', function () {
     var c = ($('code').value || '').trim().toUpperCase();
     if (c.length < 4) { $('code').focus(); return; }
-    try { history.replaceState(null, '', location.pathname + '?code=' + encodeURIComponent(c)); } catch (e) {}
+    keepUrl(c);
     load(c);
   });
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
