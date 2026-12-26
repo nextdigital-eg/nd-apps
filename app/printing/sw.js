@@ -1,6 +1,6 @@
 /* printing — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'printing-d9c0ca';
-var ASSETS = ["./","index.html","style.css?v=d9c0ca","manifest.webmanifest","domain.js?v=d9c0ca","core.js?v=d9c0ca","license.js?v=d9c0ca","modules.js?v=d9c0ca","views.js?v=d9c0ca","risk.js?v=d9c0ca","campaigns.js?v=d9c0ca","sheets.js?v=d9c0ca","ops.js?v=d9c0ca","export.js?v=d9c0ca","billing.js?v=d9c0ca","status.js?v=d9c0ca","approve.js?v=d9c0ca","booking.js?v=d9c0ca","search.js?v=d9c0ca","reports.js?v=d9c0ca","users.js?v=d9c0ca","members.js?v=d9c0ca","dues.js?v=d9c0ca","rows.js?v=d9c0ca","remind.js?v=d9c0ca","branches.js?v=d9c0ca","i18n.js?v=d9c0ca","boot.js?v=d9c0ca","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'printing-761707';
+var ASSETS = ["./","index.html","style.css?v=761707","manifest.webmanifest","domain.js?v=761707","core.js?v=761707","license.js?v=761707","modules.js?v=761707","views.js?v=761707","risk.js?v=761707","campaigns.js?v=761707","sheets.js?v=761707","ops.js?v=761707","export.js?v=761707","billing.js?v=761707","status.js?v=761707","approve.js?v=761707","booking.js?v=761707","search.js?v=761707","reports.js?v=761707","users.js?v=761707","members.js?v=761707","dues.js?v=761707","rows.js?v=761707","remind.js?v=761707","branches.js?v=761707","i18n.js?v=761707","boot.js?v=761707","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

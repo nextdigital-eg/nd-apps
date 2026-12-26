@@ -78,6 +78,12 @@ h2{font-size:14px;margin:16px 0 6px;color:var(--muted)}
   var ST = { present: ['حاضر','g'], absent: ['غايب','r'], late: ['متأخر','y'] };
   function ar(v){return String(v==null?'':v).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));});}
   function money(v) { return ar((Number(v || 0)).toLocaleString('en-US')) + ' ج.م'; }
+  /* تاريخ العرض: ١٨/١٢/٢٠٢٦ — مش ISO */
+  function dmy(iso) {
+    var t = String(iso || '').slice(0, 10).split('-');
+    function two(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+    return t.length === 3 ? ar(two(Number(t[2]))) + '/' + ar(two(Number(t[1]))) + '/' + ar(t[0]) : ar(iso);
+  }
   function monthLabel(m) { var p = String(m || '').split('-'); return (MONTHS[Number(p[1]) - 1] || '') + ' ' + (p[0] || ''); }
   document.title = 'كشف حساب ' + (d.s || '') + ' — ' + (d.c || '');
   document.getElementById('center').textContent = d.c || 'السنتر';
@@ -97,7 +103,7 @@ h2{font-size:14px;margin:16px 0 6px;color:var(--muted)}
   (d.at || []).forEach(function (a) {
     var s = ST[a[1]] || [a[1], ''];
     var sp = document.createElement('span');
-    sp.className = s[1]; sp.textContent = s[0] + ' · ' + ar(a[0]);
+    sp.className = s[1]; sp.textContent = s[0] + ' · ' + dmy(a[0]);
     document.getElementById('att').appendChild(sp);
   });
   if (!(d.at || []).length) document.getElementById('att').textContent = 'مفيش حضور مسجل';
@@ -105,7 +111,7 @@ h2{font-size:14px;margin:16px 0 6px;color:var(--muted)}
   if (!pays.length) document.getElementById('pays').innerHTML = '<div class="row" style="border:0"><span class="k">مفيش دفعات الشهر ده</span></div>';
   pays.forEach(function (p) {
     var r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = '<span class="k">' + ar(p[0]) + (p[2] ? ' · ' + p[2] : '') + '</span><span class="v">' + money(p[1]) + '</span>';
+    r.innerHTML = '<span class="k">' + dmy(p[0]) + (p[2] ? ' · ' + p[2] : '') + '</span><span class="v">' + money(p[1]) + '</span>';
     document.getElementById('pays').appendChild(r);
   });
 })();

@@ -1,6 +1,6 @@
 /* stationery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'stationery-10192c';
-var ASSETS = ["./","index.html","style.css?v=10192c","manifest.webmanifest","domain.js?v=10192c","core.js?v=10192c","license.js?v=10192c","modules.js?v=10192c","views.js?v=10192c","risk.js?v=10192c","campaigns.js?v=10192c","sheets.js?v=10192c","ops.js?v=10192c","export.js?v=10192c","billing.js?v=10192c","status.js?v=10192c","approve.js?v=10192c","booking.js?v=10192c","search.js?v=10192c","reports.js?v=10192c","users.js?v=10192c","members.js?v=10192c","dues.js?v=10192c","rows.js?v=10192c","remind.js?v=10192c","branches.js?v=10192c","i18n.js?v=10192c","boot.js?v=10192c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'stationery-b28c1d';
+var ASSETS = ["./","index.html","style.css?v=b28c1d","manifest.webmanifest","domain.js?v=b28c1d","core.js?v=b28c1d","license.js?v=b28c1d","modules.js?v=b28c1d","views.js?v=b28c1d","risk.js?v=b28c1d","campaigns.js?v=b28c1d","sheets.js?v=b28c1d","ops.js?v=b28c1d","export.js?v=b28c1d","billing.js?v=b28c1d","status.js?v=b28c1d","approve.js?v=b28c1d","booking.js?v=b28c1d","search.js?v=b28c1d","reports.js?v=b28c1d","users.js?v=b28c1d","members.js?v=b28c1d","dues.js?v=b28c1d","rows.js?v=b28c1d","remind.js?v=b28c1d","branches.js?v=b28c1d","i18n.js?v=b28c1d","boot.js?v=b28c1d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -2,98 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
 <title>حالة أمر الشغل</title>
 <style>
+:root{--brand:#1d4ed8;--brand-d:#1e3a8a;--brand-soft:#e5edff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e4ebee;--bg:#f4f7f8;--ok:#15803d;--ok-soft:#dcfce7;--warn:#b45309;--warn-soft:#fef3c7}
 *{box-sizing:border-box}
-:root{--brand:#0f766e;--brand-d:#0b5a54;--brand-soft:#ccfbf1;--ink:#0f172a;--muted:#5b6b7c;--line:#e2e8ee;--bg:#f4f7f8;--card:#fff}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif}
-.head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;padding:22px 18px 26px;border-radius:0 0 22px 22px}
-.head .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:10px}
-.head h1{margin:0 0 4px;font-size:21px;font-weight:800}
-.head p{margin:0;font-size:13.5px;opacity:.92}
-.wrap{max-width:520px;margin:0 auto;padding:0 14px 26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:-14px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
-.st{display:inline-block;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:800;background:var(--brand-soft);color:var(--brand-d)}
-.st.done{background:#dcfce7;color:#15803d}
-.st.wait{background:#fef3c7;color:#92400e}
-.st.cancel{background:#fee2e2;color:#b91c1c}
-.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.row:last-child{border-bottom:0}
-.row .k{color:var(--muted);font-weight:600}
-.row .v{font-weight:700}
-.total{display:flex;justify-content:space-between;align-items:center;background:var(--brand-soft);border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:800}
-.total b{font-size:19px}
-.steps{display:flex;gap:6px;margin:14px 0 4px}
-.step{flex:1;height:7px;border-radius:99px;background:#e2e8ee}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tahoma,system-ui,-apple-system,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.head .shop{font-size:13px;opacity:.9}
+.head h1{margin:2px 0 0;font-size:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:700}
+.total{background:var(--brand-soft);border-radius:12px;padding:11px 13px;display:flex;justify-content:space-between;font-weight:800;color:var(--brand-d);font-size:17px}
+.steps{display:flex;gap:6px;margin-top:6px}
+.step{flex:1;height:7px;border-radius:99px;background:#e2e8f0}
 .step.on{background:var(--brand)}
-.step-labels{display:flex;gap:6px;margin-top:6px}
-.step-labels span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);font-weight:700}
-.step-labels span.on{color:var(--brand-d)}
-h2{font-size:15px;margin:0 0 6px}
-.note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:14px 2px 0}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:800;background:var(--brand);color:#fff;text-decoration:none;text-align:center;margin-top:12px}
-.err{text-align:center;padding:30px 10px;color:var(--muted);line-height:1.9}
+.step.done{background:var(--ok)}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;background:var(--warn-soft);color:#92400e}
+.badge.done{background:var(--ok-soft);color:#166534}
+.note{color:var(--muted);font-size:12px;text-align:center;margin-top:14px}
+.err{background:#fee2e2;color:#991b1b;border-radius:12px;padding:14px;text-align:center;font-weight:700}
+@media (min-width:900px){.wrap{max-width:600px}}
 </style>
 </head>
 <body>
-<div class="head">
-  <span class="badge">حالة أمر الشغل</span>
-  <h1 id="shop">الورشة</h1>
-  <p id="sub">متابعة حالة العربية خطوة بخطوة</p>
-</div>
-<div class="wrap">
-  <div class="card" id="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
-      <div><div style="font-size:12.5px;color:var(--muted);font-weight:700">أمر رقم</div><div id="no" style="font-size:19px;font-weight:800"></div></div>
-      <span class="st" id="st"></span>
-    </div>
-    <div class="steps" id="steps"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
-    <div class="step-labels"><span>مستلمة</span><span>فحص</span><span>شغال</span><span>جاهزة</span><span>اتسلمت</span></div>
-    <div class="row"><span class="k">العربية</span><span class="v" id="car">—</span></div>
-    <div class="row"><span class="k">دخلت يوم</span><span class="v" id="in">—</span></div>
-    <div class="row"><span class="k">الوعد</span><span class="v" id="pr">—</span></div>
-    <div class="row"><span class="k">عدد البنود</span><span class="v" id="items">—</span></div>
-    <div class="total"><span>الإجمالي</span><b id="total">—</b></div>
-    <p class="note">الصفحة دي بتعرض حالة الأمر والإجمالي بس. لو عندك سؤال، كلّم الورشة على واتساب.</p>
-  </div>
-  <div class="card err" id="err" style="display:none">اللينك ده ناقص أو قديم.<br>اطلب لينك جديد من الورشة.</div>
-</div>
+<div class="wrap" id="app"><div class="card">جاري التحميل…</div></div>
 <script>
-(function () {
-  var q = new URLSearchParams(location.search);
-  var raw = q.get('s') || '';
-  var d = null;
-  try {
-    var b = raw.replace(/-/g, '+').replace(/_/g, '/');
-    while (b.length % 4) b += '=';
-    var bin = atob(b), bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    d = JSON.parse(new TextDecoder().decode(bytes));
-  } catch (e) { d = null; }
-  if (!d) { document.getElementById('card').style.display = 'none'; document.getElementById('err').style.display = 'block'; return; }
-  var ST = {
-    received: ['مستلمة', 1, ''], inspect: ['تحت الفحص', 2, ''], working: ['شغال', 3, ''],
-    parts: ['مستنية قطع', 3, 'wait'], ready: ['جاهزة', 4, 'done'], delivered: ['اتسلمت', 5, 'done'], cancelled: ['ملغي', 0, 'cancel']
-  };
-  var s = ST[d.s] || ST.received;
-  document.title = 'حالة أمر ' + (d.n || '') + ' — ' + (d.w || '');
-  document.getElementById('shop').textContent = d.w || 'الورشة';
-  document.getElementById('no').textContent = d.n || '—';
-  var el = document.getElementById('st');
-  el.textContent = s[0]; if (s[2]) el.className = 'st ' + s[2];
-  var steps = document.querySelectorAll('#steps .step'), labs = document.querySelectorAll('.step-labels span');
-  for (var i = 0; i < steps.length; i++) { if (i < s[1]) steps[i].className = 'step on'; if (i < s[1]) labs[i].className = 'on'; }
-  document.getElementById('car').textContent = d.m || '—';
-  function ar(v){return String(v==null?'':v).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));});}
-  function fmt(x) { if (!x) return '—'; var p = String(x).slice(0, 10).split('-'); return ar(p[2] + '/' + p[1] + '/' + p[0]); }
-  document.getElementById('in').textContent = fmt(d.d);
-  document.getElementById('pr').textContent = fmt(d.pr);
-  var ic = Number(d.ic || 0); document.getElementById('items').textContent = ar(ic) + (ic === 1 ? ' بند' : ' بنود');
-  document.getElementById('total').textContent = ar(Number(d.t || 0).toLocaleString('en-US')) + ' ج.م';
-})();
+var ST = {
+  received: { label: 'مستلمة', step: 1, done: 0 },
+  inspect: { label: 'تحت الفحص', step: 2, done: 0 },
+  working: { label: 'شغال', step: 3, done: 0 },
+  parts: { label: 'مستنية قطع', step: 3, done: 0 },
+  ready: { label: 'جاهزة للاستلام', step: 4, done: 1 },
+  delivered: { label: 'اتسلمت', step: 5, done: 1 },
+  cancelled: { label: 'ملغي', step: 0, done: 0 }
+};
+var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function ar(v){return String(v==null?'':v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fullDate(iso){ if(!iso) return '—'; var d=new Date(String(iso).slice(0,10)+'T12:00:00'); if(isNaN(d)) return String(iso); return DAYS[d.getDay()]+' '+ar(d.getDate())+' '+MONTHS[d.getMonth()]; }
+function money(v){ return ar(Math.round(Number(v||0)*100)/100) + '\u00a0ج.م'; }
+function b64dec(s){ var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var bin=atob(b); var bytes=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+function render(){
+  var box=document.getElementById('app');
+  var q=new URLSearchParams(location.search).get('s');
+  var d=null;
+  try { d=q?JSON.parse(b64dec(q)):null; } catch(e){ d=null; }
+  if(!d||!d.n){ box.innerHTML='<div class="err">اللينك ده مش مظبوط أو ناقص.<br>اطلب من المحل يبعتلك لينك الحالة تاني.</div>'; return; }
+  var st=ST[d.s]||{label:'قيد التنفيذ',step:2,done:0};
+  var steps='';
+  for(var i=1;i<=4;i++){ var cls= st.done||st.step>i ? 'step done' : (st.step===i?'step on':'step'); steps+='<div class="'+cls+'"></div>'; }
+  box.innerHTML =
+    '<div class="head"><div class="shop">'+esc(d.w||'')+'</div><h1>حالة أمر الشغل '+esc(d.n)+'</h1></div>'+
+    '<div class="card">'+
+      '<div class="kv"><span class="k">الحالة</span><span class="v"><span class="badge'+(st.done?' done':'')+'">'+esc(st.label)+'</span></span></div>'+
+      '<div class="steps">'+steps+'</div>'+
+      '<div class="kv" style="margin-top:10px"><span class="k">العربية</span><span class="v">'+esc(d.m||'—')+'</span></div>'+
+      '<div class="kv"><span class="k">تاريخ الاستلام</span><span class="v">'+esc(fullDate(d.d))+'</span></div>'+
+      '<div class="kv"><span class="k">وعد التسليم</span><span class="v">'+esc(fullDate(d.pr))+'</span></div>'+
+      '<div class="kv"><span class="k">عدد البنود</span><span class="v">'+ar(d.ic||0)+'</span></div>'+
+    '</div>'+
+    '<div class="card"><div class="total"><span>الإجمالي</span><span>'+money(d.t)+'</span></div></div>'+
+    '<div class="note">الصفحة دي بتعرض حالة الأمر بس — مفيش بيانات شخصية ولا أسعار بنود.<br>لو محتاج تعدّل حاجة كلّم المحل.</div>';
+  document.title = 'حالة أمر الشغل ' + d.n;
+}
+render();
 </script>
 </body>
 </html>

@@ -618,6 +618,18 @@ function onClick(e) {
       if (lft !== false) { toast('اتخصمت جلسة — باقي ' + arNum(lft)); closeSheet(); render(); }
       break;
     }
+    case 'app-row-act': {
+      var am = modOf(mk || UI.mod || MODS()[0].k), ar2 = mrec(am.k, id);
+      var aa = (typeof window !== 'undefined' && typeof window.appRowAction === 'function') ? window.appRowAction(am, ar2) : null;
+      if (aa && typeof aa.run === 'function') aa.run();
+      break;
+    }
+    case 'app-sheet': {
+      var sh2 = (typeof window !== 'undefined' && window.appSheets) ? window.appSheets[el.dataset.sheet] : null;
+      if (!sh2) { toast('الشاشة دي مش متاحة', true); break; }
+      openSheet(sheetHead(sh2.label) + sh2.html() + '<div class="btn-row mt12"><button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>', sh2.label);
+      break;
+    }
     case 'dues-open': duesSheet(); break;
     case 'dues-wa': duesWa(el.dataset.id); break;
     case 'dues-pay': paySheet(el.dataset.id); break;

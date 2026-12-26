@@ -207,10 +207,18 @@ function viewModList(m) {
   h += '<div class="card tight">' + (shown.length ? shown.map(function (r) {
     var sub = isMain ? subOf(r) : rowSub(m, r);
     var badge = m.statuses.length ? statusBadge(m, r) : (isMain ? badgeOf(r) : '');
+    /* التطبيق يقدر يضيف زر في الصف (زي «كشف حساب ولي الأمر» في السنتر) */
+    var extra = '';
+    try {
+      if (typeof window !== 'undefined' && typeof window.appRowAction === 'function') {
+        var act = window.appRowAction(m, r);
+        if (act && act.label) extra = '<button class="btn sm soft" data-a="app-row-act" data-mod="' + attr(m.k) + '" data-id="' + attr(r.id) + '" type="button">' + esc(act.label) + '</button>';
+      }
+    } catch (e9) { extra = ''; }
     return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '">' +
       '<div class="avatar" aria-hidden="true">' + esc(String(rowTitle(m, r)).trim().charAt(0)) + '</div>' +
       '<div class="l-main"><div class="l-title">' + esc(rowTitle(m, r)) + '</div><div class="l-sub">' + esc(sub) + '</div></div>' +
-      badge + '</div>';
+      extra + badge + '</div>';
   }).join('') : '<div class="empty">' + (q || (UI.filter && UI.filter !== 'all') ? 'مفيش نتايج' : 'لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق') + '</div>') + '</div>';
   if (list.length > shown.length) {
     h += '<div class="btn-row mt8"><button class="btn block" data-a="more-rows" type="button">اعرض الباقي (' + arNum(list.length - shown.length) + ')</button></div>';

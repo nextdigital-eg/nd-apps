@@ -1,6 +1,6 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-7b069a';
-var ASSETS = ["./","index.html","style.css?v=7b069a","manifest.webmanifest","domain.js?v=7b069a","core.js?v=7b069a","license.js?v=7b069a","modules.js?v=7b069a","views.js?v=7b069a","risk.js?v=7b069a","campaigns.js?v=7b069a","sheets.js?v=7b069a","ops.js?v=7b069a","export.js?v=7b069a","billing.js?v=7b069a","status.js?v=7b069a","approve.js?v=7b069a","booking.js?v=7b069a","search.js?v=7b069a","reports.js?v=7b069a","users.js?v=7b069a","members.js?v=7b069a","dues.js?v=7b069a","rows.js?v=7b069a","remind.js?v=7b069a","branches.js?v=7b069a","i18n.js?v=7b069a","boot.js?v=7b069a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'bike-4c0e8d';
+var ASSETS = ["./","index.html","style.css?v=4c0e8d","manifest.webmanifest","domain.js?v=4c0e8d","core.js?v=4c0e8d","license.js?v=4c0e8d","modules.js?v=4c0e8d","views.js?v=4c0e8d","risk.js?v=4c0e8d","campaigns.js?v=4c0e8d","sheets.js?v=4c0e8d","ops.js?v=4c0e8d","export.js?v=4c0e8d","billing.js?v=4c0e8d","status.js?v=4c0e8d","approve.js?v=4c0e8d","booking.js?v=4c0e8d","search.js?v=4c0e8d","reports.js?v=4c0e8d","users.js?v=4c0e8d","members.js?v=4c0e8d","dues.js?v=4c0e8d","rows.js?v=4c0e8d","remind.js?v=4c0e8d","branches.js?v=4c0e8d","i18n.js?v=4c0e8d","boot.js?v=4c0e8d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* carwash — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'carwash-b597d9';
-var ASSETS = ["./","index.html","style.css?v=b597d9","manifest.webmanifest","domain.js?v=b597d9","core.js?v=b597d9","license.js?v=b597d9","modules.js?v=b597d9","views.js?v=b597d9","risk.js?v=b597d9","campaigns.js?v=b597d9","sheets.js?v=b597d9","ops.js?v=b597d9","export.js?v=b597d9","billing.js?v=b597d9","status.js?v=b597d9","approve.js?v=b597d9","booking.js?v=b597d9","search.js?v=b597d9","reports.js?v=b597d9","users.js?v=b597d9","members.js?v=b597d9","dues.js?v=b597d9","rows.js?v=b597d9","remind.js?v=b597d9","branches.js?v=b597d9","i18n.js?v=b597d9","boot.js?v=b597d9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'carwash-6057ef';
+var ASSETS = ["./","index.html","style.css?v=6057ef","manifest.webmanifest","domain.js?v=6057ef","core.js?v=6057ef","license.js?v=6057ef","modules.js?v=6057ef","views.js?v=6057ef","risk.js?v=6057ef","campaigns.js?v=6057ef","sheets.js?v=6057ef","ops.js?v=6057ef","export.js?v=6057ef","billing.js?v=6057ef","status.js?v=6057ef","approve.js?v=6057ef","booking.js?v=6057ef","search.js?v=6057ef","reports.js?v=6057ef","users.js?v=6057ef","members.js?v=6057ef","dues.js?v=6057ef","rows.js?v=6057ef","remind.js?v=6057ef","branches.js?v=6057ef","i18n.js?v=6057ef","boot.js?v=6057ef","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
