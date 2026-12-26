@@ -26,8 +26,8 @@ window.DOMAIN = {
         { name: 'سنوي', price: 2500 }
       ],
       subs: [
-        { title: 'اشتراك علي — شهري', price: 300, daysAgo: 12, status: 'active' },
-        { title: 'اشتراك سارة — 3 شهور', price: 800, daysAgo: 40, status: 'active' }
+        { title: 'اشتراك علي — شهري', price: 300, daysAgo: 12, status: 'active', memberId: { ref: 0 } },
+        { title: 'اشتراك سارة — 3 شهور', price: 800, daysAgo: 40, status: 'active', memberId: { ref: 1 } }
       ]
     }
   },
