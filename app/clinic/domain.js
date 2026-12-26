@@ -44,7 +44,7 @@ window.DOMAIN = {
   /* المستحق على المريض = مجموع جلسات العلاج */
   chargesFrom: { mod: 'treatments', field: 'price', ref: 'patientId' },
   toothChart: true,
-  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'treatments', priceField: 'price', customerMod: 'patients', from: '09:00', to: '20:00', step: 30, days: 7, deposit: 100 } },
+  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'procs', priceField: 'price', customerMod: 'patients', from: '09:00', to: '20:00', step: 30, days: 7, deposit: 100 } },
   modules: [
     {
       k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',
