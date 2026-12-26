@@ -76,7 +76,7 @@ window.TIL = (function () {
         var to = ac > 4 && R() > .5 ? Math.ceil(ac / 2) : ac;
         db.mem.push({
           id: "m" + db.mem.length, studentId: s.id, surah: surah, from: 1, to: to,
-          grade: GRADES[Math.floor(R() * 3)], type: "new", date: ago(70 - k * 4 - Math.floor(R() * 3)),
+          grade: GRADES[Math.floor(R() * 3)], type: "new", date: ago(Math.max(0, Math.round((d.mem - 1 - k) * 4.5 + R() * 2))),
           by: (db.groups.filter(function (g) { return g.id === d.g; })[0] || {}).teacherId || "t1"
         });
       }
