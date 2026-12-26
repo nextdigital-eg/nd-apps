@@ -11,11 +11,11 @@ window.DOMAIN = {
   record: { key: 'members', label: 'الأعضاء', one: 'عضو', title: 'name' },
   seed: {
     records: [
-      { name: 'علي حسن', phone: '01012345678', daysAgo: 150, status: 'active' },
-      { name: 'سارة محمود', phone: '01112345678', daysAgo: 90, status: 'active' },
-      { name: 'محمود فؤاد', phone: '01212345678', daysAgo: 45, status: 'active' },
-      { name: 'دينا سمير', phone: '01512345678', daysAgo: 20, status: 'active' },
-      { name: 'أحمد عادل', phone: '01098765432', daysAgo: 6, status: 'hold' }
+      { name: 'علي حسن', price: 300, phone: '01012345678', daysAgo: 150, status: 'active' },
+      { name: 'سارة محمود', price: 800, phone: '01112345678', daysAgo: 90, status: 'active' },
+      { name: 'محمود فؤاد', price: 600, phone: '01212345678', daysAgo: 45, status: 'active' },
+      { name: 'دينا سمير', price: 300, phone: '01512345678', daysAgo: 20, status: 'active' },
+      { name: 'أحمد عادل', price: 300, phone: '01098765432', daysAgo: 6, status: 'hold' }
     ],
     payments: [ { r: 0, amount: 600, daysAgo: 25 }, { r: 1, amount: 450, daysAgo: 10 }, { r: 2, amount: 300, daysAgo: 4 } ],
     att: [ { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 }, { r: 3, daysAgo: 2 }, { r: 0, daysAgo: 1 } ],
@@ -49,6 +49,7 @@ window.DOMAIN = {
       fields: [
         { k: 'name', label: 'الاسم', type: 'text', req: true },
         { k: 'phone', label: 'الموبايل', type: 'tel' },
+        { k: 'price', label: 'قيمة الاشتراك الشهري', type: 'num', money: true },
         { k: 'status', label: 'الحالة', type: 'status' },
         { k: 'notes', label: 'ملاحظات', type: 'note' }
       ]
