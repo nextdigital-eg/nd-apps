@@ -1,6 +1,6 @@
 /* games — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'games-15334b';
-var ASSETS = ["./","index.html","style.css?v=15334b","manifest.webmanifest","domain.js?v=15334b","core.js?v=15334b","license.js?v=15334b","modules.js?v=15334b","views.js?v=15334b","risk.js?v=15334b","campaigns.js?v=15334b","sheets.js?v=15334b","ops.js?v=15334b","export.js?v=15334b","billing.js?v=15334b","status.js?v=15334b","approve.js?v=15334b","boot.js?v=15334b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'games-aea743';
+var ASSETS = ["./","index.html","style.css?v=aea743","manifest.webmanifest","domain.js?v=aea743","core.js?v=aea743","license.js?v=aea743","modules.js?v=aea743","views.js?v=aea743","risk.js?v=aea743","campaigns.js?v=aea743","sheets.js?v=aea743","ops.js?v=aea743","export.js?v=aea743","billing.js?v=aea743","status.js?v=aea743","approve.js?v=aea743","boot.js?v=aea743","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

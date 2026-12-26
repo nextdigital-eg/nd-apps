@@ -11,10 +11,18 @@ window.DOMAIN = {
   record: { key: 'jobs', label: 'أوامر الشغل', one: 'أمر شغل', title: 'title' },
   seed: {
     records: [
-      { title: 'صيانة دورية — تويوتا كورولا', price: 1850, daysAgo: 2, ago: { promised: -2 }, status: 'working' },
-      { title: 'تغيير فرامل — هيونداي إلنترا', price: 2400, daysAgo: 5, ago: { promised: 1 }, status: 'ready' },
-      { title: 'تكييف مش بيبرّد — نيسان صني', price: 900, daysAgo: 1, ago: { promised: -3 }, status: 'inspect' },
-      { title: 'سمكرة ودهان — فيات', price: 6500, daysAgo: 9, status: 'delivered' }
+      { title: 'صيانة دورية — تويوتا كورولا', customerId: { ref: 0 }, carId: { ref: 0 }, engineer: 'م. أحمد',
+        items: [{ name: 'فلتر زيت', qty: 1, price: 450 }, { name: 'زيت موتور', qty: 1, price: 900 }, { name: 'مصنعية', qty: 1, price: 500 }],
+        daysAgo: 2, ago: { promised: -2 }, status: 'working' },
+      { title: 'تغيير فرامل — هيونداي إلنترا', customerId: { ref: 1 }, carId: { ref: 1 }, engineer: 'م. سامي',
+        items: [{ name: 'تيل فرامل', qty: 1, price: 1400 }, { name: 'مصنعية', qty: 1, price: 1000 }],
+        daysAgo: 5, ago: { promised: 1 }, status: 'ready' },
+      { title: 'تكييف مش بيبرّد — نيسان صني', customerId: { ref: 2 }, carId: { ref: 2 }, engineer: 'م. أحمد',
+        items: [{ name: 'شحن فريون', qty: 1, price: 900 }],
+        daysAgo: 1, ago: { promised: -3 }, status: 'inspect' },
+      { title: 'سمكرة ودهان — فيات', customerId: { ref: 0 }, carId: { ref: 1 }, engineer: 'م. سامي',
+        items: [{ name: 'سمكرة', qty: 1, price: 4500 }, { name: 'دهان', qty: 1, price: 2000 }],
+        daysAgo: 9, status: 'delivered' }
     ],
     payments: [ { r: 3, amount: 6500, daysAgo: 8 }, { r: 1, amount: 1000, daysAgo: 4 } ],
     mods: {

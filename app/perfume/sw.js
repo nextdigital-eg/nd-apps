@@ -1,6 +1,6 @@
 /* perfume — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'perfume-6c422a';
-var ASSETS = ["./","index.html","style.css?v=6c422a","manifest.webmanifest","domain.js?v=6c422a","core.js?v=6c422a","license.js?v=6c422a","modules.js?v=6c422a","views.js?v=6c422a","risk.js?v=6c422a","campaigns.js?v=6c422a","sheets.js?v=6c422a","ops.js?v=6c422a","export.js?v=6c422a","billing.js?v=6c422a","status.js?v=6c422a","approve.js?v=6c422a","boot.js?v=6c422a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'perfume-6b6e01';
+var ASSETS = ["./","index.html","style.css?v=6b6e01","manifest.webmanifest","domain.js?v=6b6e01","core.js?v=6b6e01","license.js?v=6b6e01","modules.js?v=6b6e01","views.js?v=6b6e01","risk.js?v=6b6e01","campaigns.js?v=6b6e01","sheets.js?v=6b6e01","ops.js?v=6b6e01","export.js?v=6b6e01","billing.js?v=6b6e01","status.js?v=6b6e01","approve.js?v=6b6e01","boot.js?v=6b6e01","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

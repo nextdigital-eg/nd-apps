@@ -94,6 +94,13 @@ function appBase() {
   return location.origin + location.pathname.replace(/index\.html$/, '').replace(/[^/]*$/, '');
 }
 function appUrl() { return appBase(); }
+/* لينك «من نكست ديجيتال»: موقع الشركة من إعداد البناء، وإلا لأب التطبيق — مفيش "/" مطلق */
+function creditHref() {
+  var s = (typeof window !== 'undefined' && window.ND_SITE) ? String(window.ND_SITE) : '';
+  if (s) return s.replace(/\/?$/, '/');
+  var b = appBase();
+  return b.replace(/app\/[^/]+\/?$/, '');
+}
 function fmtNum(v) {
   var n = num(v);
   if (v === '' || v === null || v === undefined || !isFinite(n)) return arNum(String(v == null ? '' : v));
@@ -367,6 +374,29 @@ function seed() {
   });
   DB.att = (sd.att || []).map(function (a) { return { id: uid('at'), recId: idx(a.r), date: a.daysAgo ? shiftISO(t, -a.daysAgo) : t }; });
   seedModules();
+  /* مراجع السجلات: customerId: {ref:0} أو '#0' أو {mod:'customers', i:0} */
+  var byMod = {};
+  function refTarget(v, ownMod) {
+    if (!v) return null;
+    var mod = ownMod, i = null;
+    if (typeof v === 'object') { mod = v.mod || ownMod; i = v.ref != null ? v.ref : v.i; }
+    else if (typeof v === 'string' && v.charAt(0) === '#') { i = Number(v.slice(1)); }
+    if (i == null || isNaN(i)) return null;
+    var list = (mod === D().record.key) ? rs : mrecs(mod);
+    var hit = list[i];
+    return hit ? hit.id : '';
+  }
+  if (typeof mfields === 'function') {
+    mfields(modOf(D().record.key)).forEach(function (f) {
+      if (f.type !== 'ref') return;
+      rs.forEach(function (r) {
+        var v = r[f.k];
+        if (v == null || v === '') return;
+        var id2 = refTarget(v, f.mod || D().record.key);
+        if (id2 !== null) r[f.k] = id2;
+      });
+    });
+  }
   migrate();
 }
 /* بذر الموديولات: كل موديول ممكن يكون ليه seed، والمراجع بتتكتب '#2' = تالت سجل في الموديول */

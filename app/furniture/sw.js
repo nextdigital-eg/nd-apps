@@ -1,6 +1,6 @@
 /* furniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'furniture-eef198';
-var ASSETS = ["./","index.html","style.css?v=eef198","manifest.webmanifest","domain.js?v=eef198","core.js?v=eef198","license.js?v=eef198","modules.js?v=eef198","views.js?v=eef198","risk.js?v=eef198","campaigns.js?v=eef198","sheets.js?v=eef198","ops.js?v=eef198","export.js?v=eef198","billing.js?v=eef198","status.js?v=eef198","approve.js?v=eef198","boot.js?v=eef198","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'furniture-9fa0e3';
+var ASSETS = ["./","index.html","style.css?v=9fa0e3","manifest.webmanifest","domain.js?v=9fa0e3","core.js?v=9fa0e3","license.js?v=9fa0e3","modules.js?v=9fa0e3","views.js?v=9fa0e3","risk.js?v=9fa0e3","campaigns.js?v=9fa0e3","sheets.js?v=9fa0e3","ops.js?v=9fa0e3","export.js?v=9fa0e3","billing.js?v=9fa0e3","status.js?v=9fa0e3","approve.js?v=9fa0e3","boot.js?v=9fa0e3","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="صالون برو">
-<link rel="stylesheet" href="style.css?v=2bb0a0">
+<link rel="stylesheet" href="style.css?v=c66d8d">
 <style>:root{--brand:#0f766e;--brand-d:#0b5a54;--brand-soft:#ccfbf1}</style>
 <style>.tabbar{grid-template-columns:repeat(6,1fr)}.tabbar .nd-credit{grid-column:1/-1;text-align:center;font:600 10px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#94a3b8;text-decoration:none;padding-bottom:3px}.app{padding-bottom:110px}</style>
 <script>window.ND_BASE="https://nextdigital-eg.github.io/nd-apps/app/salon/";window.ND_SITE="https://nextdigital-eg.github.io/nd-site";</script>
@@ -31,38 +31,20 @@
 <div id="printArea" hidden></div>
 <input type="file" id="csv-file" class="sr" data-a="csv-file" accept=".csv,.txt,.tsv,text/csv">
 <input type="file" id="restore-file" class="sr" data-a="restore-file" accept="application/json,.json">
-<script src="domain.js?v=2bb0a0"></script>
-<script src="core.js?v=2bb0a0"></script>
-<script src="license.js?v=2bb0a0"></script>
-<script src="modules.js?v=2bb0a0"></script>
-<script src="views.js?v=2bb0a0"></script>
-<script src="risk.js?v=2bb0a0"></script>
-<script src="campaigns.js?v=2bb0a0"></script>
-<script src="sheets.js?v=2bb0a0"></script>
-<script src="ops.js?v=2bb0a0"></script>
-<script src="export.js?v=2bb0a0"></script>
-<script src="billing.js?v=2bb0a0"></script>
-<script src="status.js?v=2bb0a0"></script>
-<script src="approve.js?v=2bb0a0"></script>
-<script src="boot.js?v=2bb0a0"></script>
+<script src="domain.js?v=c66d8d"></script>
+<script src="core.js?v=c66d8d"></script>
+<script src="license.js?v=c66d8d"></script>
+<script src="modules.js?v=c66d8d"></script>
+<script src="views.js?v=c66d8d"></script>
+<script src="risk.js?v=c66d8d"></script>
+<script src="campaigns.js?v=c66d8d"></script>
+<script src="sheets.js?v=c66d8d"></script>
+<script src="ops.js?v=c66d8d"></script>
+<script src="export.js?v=c66d8d"></script>
+<script src="billing.js?v=c66d8d"></script>
+<script src="status.js?v=c66d8d"></script>
+<script src="approve.js?v=c66d8d"></script>
+<script src="boot.js?v=c66d8d"></script>
 <script src="store-publish.js?v=2"></script>
-<div id="nd-demo-bar"><button type="button" id="nd-demo-reset">ابدأ من الأول</button></div>
-<style>
-#nd-demo-bar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:600px;bottom:calc(108px + env(safe-area-inset-bottom));padding:0 12px;display:none;justify-content:flex-start;pointer-events:none;z-index:35}
-#nd-demo-bar.on{display:flex}
-@media (min-width:900px){#nd-demo-bar{max-width:1040px}}
-#nd-demo-reset{pointer-events:auto;appearance:none;border:1px solid var(--line,#e2e8f0);background:#fff;color:#1d4ed8;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.12);cursor:pointer}
-#nd-demo-reset:active{transform:translateY(1px)}
-</style>
-<script>
-(function(){
-  if(!/(?:^|[?&])demo=1(?:&|$)/.test(location.search)) return;
-  var bar=document.getElementById('nd-demo-bar'); if(!bar) return; bar.className='on';
-  document.getElementById('nd-demo-reset').addEventListener('click',function(){
-    try{Object.keys(localStorage).forEach(function(k){ if(k.indexOf('factory.')===0 && k.indexOf('.demo')>-1) localStorage.removeItem(k); });}catch(e){}
-    location.reload();
-  });
-})();
-</script>
 </body>
 </html>

@@ -37,6 +37,41 @@ function subOf(r) {
 }
 
 /* ---------- أيقونات التابات ---------- */
+/* أيقونة كل تاب حسب نوع الموديول — مش كل التابات نفس أيقونة القائمة */
+var ICON_BY_TYPE = {
+  customer: 'M12 12a4 4 0 100-8 4 4 0 000 8M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1',
+  appt: 'M7 3v3M17 3v3M4 8h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1',
+  job: 'M14 6V5a2 2 0 00-2-2h-0a2 2 0 00-2 2v1M4 7h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1zM9 12h6',
+  part: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  group: 'M8 11a3 3 0 100-6 3 3 0 000 6M2 21v-1a5 5 0 015-5h2a5 5 0 015 5v1M17 8a3 3 0 110 6M22 21v-1a5 5 0 00-4-4.9',
+  contract: 'M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h10a1 1 0 001-1V7zM14 3v4h4M9 13h6M9 17h4',
+  service: 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',
+  staff: 'M12 12a4 4 0 100-8 4 4 0 000 8M5 21v-1a7 7 0 0114 0v1',
+  record: 'M4 6h16M4 12h16M4 18h10',
+  car: 'M5 17a2 2 0 104 0M15 17a2 2 0 104 0M3 17V11l2-4h10l4 4h2v6h-2M5 17H3M9 17h6',
+  invoice: 'M6 3h12a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6',
+  stock: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'
+};
+var ICON_BY_KEY = [
+  [/car|vehicle|عربي/i, 'car'],
+  [/invoice|bill|فاتور/i, 'invoice'],
+  [/item|part|stock|صنف|قط/i, 'stock'],
+  [/staff|teacher|employee|موظف|مدرس|فنان/i, 'staff'],
+  [/group|مجموع/i, 'group'],
+  [/contract|عقد|اشتراك/i, 'contract'],
+  [/appt|appoint|موعد|مواعي/i, 'appt'],
+  [/customer|client|عميل|طالب|مريض|عضو/i, 'customer'],
+  [/job|order|أمر|امر|شغل/i, 'job']
+];
+function modTabIcon(m) {
+  if (!m) return TAB_ICON.list;
+  var f = (m.fields || []).filter(function (x) { return x.type === 'items'; })[0];
+  if (f) return 'M6 3h12a1 1 0 011 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 011-1zM9 8h6M9 12h6';
+  if (ICON_BY_TYPE[m.t]) return ICON_BY_TYPE[m.t];
+  var probe = String(m.k || '') + ' ' + String(m.label || '');
+  for (var i = 0; i < ICON_BY_KEY.length; i++) if (ICON_BY_KEY[i][0].test(probe)) return ICON_BY_TYPE[ICON_BY_KEY[i][1]];
+  return TAB_ICON.list;
+}
 var TAB_ICON = {
   home: 'M3 11l9-8 9 8M5 10v10h14V10',
   list: 'M4 6h16M4 12h16M4 18h16',
@@ -52,21 +87,21 @@ function tabDefs() {
   var sellTab = { k: 'sell', label: 'بيع', icon: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2' };
   if (D().sellTab) {
     var out2 = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }, sellTab];
-    navs.slice(0, 2).forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: TAB_ICON.list }); });
+    navs.slice(0, 2).forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: m.label, icon: modTabIcon(m) }); });
     out2.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
     return out2;
   }
   if (mods.length === 1) {
     return [
       { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
-      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: TAB_ICON.list },
+      { k: 'mod:' + mods[0].k, label: mods[0].label, icon: modTabIcon(mods[0]) },
       { k: 'campaigns', label: 'الحملات', icon: TAB_ICON.camp },
       { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
       { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
     ];
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
-  navs.slice(0, 3).forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: TAB_ICON.list }); });
+  navs.slice(0, 3).forEach(function (m) { out.push({ k: 'mod:' + m.k, label: m.label, icon: modTabIcon(m) }); });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext.risk.label || 'في خطر'), icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return out;
@@ -344,7 +379,7 @@ function viewMore() {
     '<div class="kv"><span class="k">' + esc(D().record.label) + '</span><span class="v mono">' + arNum(recs().length) + '</span></div>' +
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +
     (hasSales() ? '<div class="kv"><span class="k">مبيعات</span><span class="v mono">' + arNum(DB.sales.length) + '</span></div>' : '') +
-    '<div class="btn-row mt12"><button class="btn block danger" data-a="wipe" type="button">مسح كل البيانات</button></div></div></div>';
+    '<div class="btn-row mt12"><button class="btn block danger" data-a="wipe" type="button">ابدأ من الأول (مسح كل البيانات)</button></div></div></div>';
   h += '<div class="hintline center">' + esc(D().name) + ' · نسخة ' + arNum(APP_VER) + (BUILD_ID ? ' · بناء ' + esc(BUILD_ID) : '') + ' · البيانات على جهازك</div>';
   return h;
 }
@@ -380,7 +415,7 @@ function render(keep) {
       var on = !UI.rec && t.k === cur;
       return '<button class="tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + attr(t.k) + '" type="button"' + (on ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(t.label) + '</span></button>';
-    }).join('') + '<a class="nd-credit" href="https://nextdigital-eg.github.io/nd-apps/catalog/">من نكست ديجيتال</a>';
+    }).join('') + '<a class="nd-credit" href="' + attr(creditHref()) + '" target="_blank" rel="noopener">من نكست ديجيتال</a>';
   }
   var v = $('#view');
   if (UI.rec) { v.innerHTML = viewModRec(cm, UI.rec); return; }

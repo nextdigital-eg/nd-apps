@@ -1,6 +1,6 @@
 /* florist — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'florist-d41342';
-var ASSETS = ["./","index.html","style.css?v=d41342","manifest.webmanifest","domain.js?v=d41342","core.js?v=d41342","license.js?v=d41342","modules.js?v=d41342","views.js?v=d41342","risk.js?v=d41342","campaigns.js?v=d41342","sheets.js?v=d41342","ops.js?v=d41342","export.js?v=d41342","billing.js?v=d41342","status.js?v=d41342","approve.js?v=d41342","boot.js?v=d41342","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'florist-3d1b0f';
+var ASSETS = ["./","index.html","style.css?v=3d1b0f","manifest.webmanifest","domain.js?v=3d1b0f","core.js?v=3d1b0f","license.js?v=3d1b0f","modules.js?v=3d1b0f","views.js?v=3d1b0f","risk.js?v=3d1b0f","campaigns.js?v=3d1b0f","sheets.js?v=3d1b0f","ops.js?v=3d1b0f","export.js?v=3d1b0f","billing.js?v=3d1b0f","status.js?v=3d1b0f","approve.js?v=3d1b0f","boot.js?v=3d1b0f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

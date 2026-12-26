@@ -1,6 +1,6 @@
 /* restaurant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'restaurant-df4505';
-var ASSETS = ["./","index.html","style.css?v=df4505","manifest.webmanifest","domain.js?v=df4505","core.js?v=df4505","license.js?v=df4505","modules.js?v=df4505","views.js?v=df4505","risk.js?v=df4505","campaigns.js?v=df4505","sheets.js?v=df4505","ops.js?v=df4505","export.js?v=df4505","billing.js?v=df4505","status.js?v=df4505","approve.js?v=df4505","boot.js?v=df4505","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'restaurant-dc4e23';
+var ASSETS = ["./","index.html","style.css?v=dc4e23","manifest.webmanifest","domain.js?v=dc4e23","core.js?v=dc4e23","license.js?v=dc4e23","modules.js?v=dc4e23","views.js?v=dc4e23","risk.js?v=dc4e23","campaigns.js?v=dc4e23","sheets.js?v=dc4e23","ops.js?v=dc4e23","export.js?v=dc4e23","billing.js?v=dc4e23","status.js?v=dc4e23","approve.js?v=dc4e23","boot.js?v=dc4e23","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

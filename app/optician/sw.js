@@ -1,6 +1,6 @@
 /* optician — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'optician-129636';
-var ASSETS = ["./","index.html","style.css?v=129636","manifest.webmanifest","domain.js?v=129636","core.js?v=129636","license.js?v=129636","modules.js?v=129636","views.js?v=129636","risk.js?v=129636","campaigns.js?v=129636","sheets.js?v=129636","ops.js?v=129636","export.js?v=129636","billing.js?v=129636","status.js?v=129636","approve.js?v=129636","boot.js?v=129636","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'optician-42e4b8';
+var ASSETS = ["./","index.html","style.css?v=42e4b8","manifest.webmanifest","domain.js?v=42e4b8","core.js?v=42e4b8","license.js?v=42e4b8","modules.js?v=42e4b8","views.js?v=42e4b8","risk.js?v=42e4b8","campaigns.js?v=42e4b8","sheets.js?v=42e4b8","ops.js?v=42e4b8","export.js?v=42e4b8","billing.js?v=42e4b8","status.js?v=42e4b8","approve.js?v=42e4b8","boot.js?v=42e4b8","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

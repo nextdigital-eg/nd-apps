@@ -1,6 +1,6 @@
 /* electronics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'electronics-b4f0c2';
-var ASSETS = ["./","index.html","style.css?v=b4f0c2","manifest.webmanifest","domain.js?v=b4f0c2","core.js?v=b4f0c2","license.js?v=b4f0c2","modules.js?v=b4f0c2","views.js?v=b4f0c2","risk.js?v=b4f0c2","campaigns.js?v=b4f0c2","sheets.js?v=b4f0c2","ops.js?v=b4f0c2","export.js?v=b4f0c2","billing.js?v=b4f0c2","status.js?v=b4f0c2","approve.js?v=b4f0c2","boot.js?v=b4f0c2","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'electronics-1cfe77';
+var ASSETS = ["./","index.html","style.css?v=1cfe77","manifest.webmanifest","domain.js?v=1cfe77","core.js?v=1cfe77","license.js?v=1cfe77","modules.js?v=1cfe77","views.js?v=1cfe77","risk.js?v=1cfe77","campaigns.js?v=1cfe77","sheets.js?v=1cfe77","ops.js?v=1cfe77","export.js?v=1cfe77","billing.js?v=1cfe77","status.js?v=1cfe77","approve.js?v=1cfe77","boot.js?v=1cfe77","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
