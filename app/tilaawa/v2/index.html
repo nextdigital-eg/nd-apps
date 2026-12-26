@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B6B4F">
+<meta name="robots" content="noindex">
+<title>دولة التلاوة — النسخة الجديدة</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="appbar">
+  <div class="in">
+    <div class="logo" id="logo">د</div>
+    <div style="flex:1;min-width:0"><h1 id="cname">دولة التلاوة</h1><p>الخمس أفكار — نسخة شغالة للتجربة</p></div>
+  </div>
+</div>
+<div class="wrap" id="app"></div>
+<script src="quran.js"></script>
+<script src="centers.js"></script>
+<script src="designs.js"></script>
+<script src="store.js"></script>
+<script>
+(function () {
+  var T = window.TIL, C = T.C;
+  var q = new URLSearchParams(location.search);
+  var ctr = q.get("center") || T.SLUG;
+  var base = function (p) { return p + "?center=" + ctr; };
+  var app = document.getElementById("app");
+  document.getElementById("logo").textContent = C.letter;
+  document.getElementById("cname").textContent = C.name;
+  document.documentElement.style.setProperty("--brand", C.brand);
+  document.documentElement.style.setProperty("--brand-d", C.brandDark);
+  function el(h) { var d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; }
+
+  var FEATURES = [
+    { n: "١", t: "كارت المتابعة الأسبوعي لولي الأمر", d: "حضر كام، حفظ إيه، تقديره، وملاحظة الأستاذة — بيتولد لوحده من بيانات الأسبوع وجاهز للإرسال على واتساب بضغطة.",
+      go: base("parent.html?code=TST09"), goT: "شوف كارت مريم", alt: base("teacher.html?tab=parents"), altT: "الأستاذة تبعت لكل الأولياء" },
+    { n: "٢", t: "تسجيل التسميع جوه التطبيق", d: "الطالب يختار السورة ونطاق الآيات ويسجّل صوته. التسجيل يروح لطابور الأستاذة: تسمع، تحدد الكلمة الغلط في الآية، تحط تقدير وملاحظة صوتية، وترجع للطالب وولي الأمر.",
+      go: base("student.html?code=TST09&tab=rec"), goT: "سمّع كمريم", alt: base("teacher.html?tab=recs"), altT: "طابور الأستاذة" },
+    { n: "٣", t: "اختبار تلقائي من نطاق حفظه", d: "٥ أسئلة بالصوت من السور اللي حفظها هو بس: يسمع الآية ويحدد السورة، أو يكمّل الآية. الدرجة بتطلع على طول وبتتسجل في لوحة الأستاذة.",
+      go: base("student.html?code=TST09&tab=quiz"), goT: "اختبر مريم", alt: base("teacher.html?tab=all"), altT: "نتايج الاختبارات" },
+    { n: "٤", t: "شهادات المراحل + QR بيتحقق منه", d: "كل ما يقفل مرحلة تطلع شهادة برقم وتوقيع، والـQR بيفتح صفحة تحقق بتأكد الشهادة من غير سيرفر. التصميم بيتغيّر من مكان واحد.",
+      go: base("cert.html?c=" + (T.certsOf(T.byCode("TST09").id)[1] || {}).id), goT: "شهادة مريم", alt: base("verify.html?d=eyJ2IjoxLCJjIjoiZGF3bGF0LWFsdGlsYXdhIn0&s=x"), altT: "صفحة التحقق" },
+    { n: "٥", t: "لوحة المركز", d: "الأستاذة تسجل الحضور والحفظ في ٣٠ ثانية، والإدارة تشوف كل الحلقات في شاشة واحدة: الحضور، حفظ الأسبوع، التسجيلات المعلقة، والطلاب اللي محتاجين متابعة.",
+      go: base("teacher.html?tab=circle"), goT: "لوحة الأستاذة", alt: base("teacher.html?tab=all"), altT: "كل الحلقات" }
+  ];
+
+  var head = el('<div class="card" style="margin-top:4px"><h2 style="margin-bottom:4px">الخمس أفكار شغالة على بيانات مريم (TST09)</h2>' +
+    '<p class="small muted" style="margin:0">كل زرار بيفتح الشاشة الحقيقية على بيانات الطالبة التجريبية في ' + C.name + '. مفيش حاجة هنا للعرض بس — البيانات بتتحفظ وبتتحرك بين الشاشات.</p></div>');
+  app.appendChild(head);
+
+  FEATURES.forEach(function (f) {
+    var card = el('<div class="card"><div style="display:flex;gap:10px;align-items:flex-start">' +
+      '<div class="av" style="background:' + C.brand + '1a;color:' + C.brand + '">' + f.n + '</div>' +
+      '<div style="flex:1"><div style="font-weight:800;font-size:15px">' + f.t + '</div>' +
+      '<div class="small muted" style="margin-top:4px">' + f.d + '</div></div></div>' +
+      '<div class="btnrow" style="margin-top:10px"><a class="btn" style="flex:1" href="' + f.go + '">' + f.goT + '</a>' +
+      '<a class="btn ghost" style="flex:1" href="' + f.alt + '">' + f.altT + '</a></div></div>');
+    app.appendChild(card);
+  });
+
+  var wl = el('<div class="card" style="background:#f8fbfa"><h2>نسخة المركز (white-label)</h2>' +
+    '<p class="small muted">كل الشاشات دي بتتغير باسم المركز وشعاره ولونه ولينكه من ملف إعدادات واحد. جرب نسخة مركز تاني بنفس الكود:</p>' +
+    '<div class="btnrow"><a class="btn ghost" href="index.html?center=nour-demo">نسخة «مركز النور»</a>' +
+    '<a class="btn ghost" href="teacher.html?center=nour-demo&tab=all">لوحة مركز تاني</a></div>' +
+    '<p class="small muted" style="margin-top:10px">الباقة السنوية: المركز بياخد النسخة باسمه وشعاره ولينكه، وكل بياناته منفصلة.</p></div>');
+  app.appendChild(wl);
+
+  app.appendChild(el('<div class="card" style="background:#fffdf3"><h2>ملاحظتين قبل أي عرض على مركز</h2>' +
+    '<p class="small muted" style="margin:0 0 6px">• تصميم الشهادة لسه بيتحدد — التصميم الحالي محايد ومكتوب عليه كده، والتبديل من مكان واحد.</p>' +
+    '<p class="small muted" style="margin:0">• نسخة التجربة دي بتستخدم نقل مؤقت (ntfy) لتوصيل التسجيل من موبايل الطالب للوحة الأستاذة؛ بيتمسح بعد ٣ ساعات. النسخة النهائية بتتخزن على سيرفر المركز.</p></div>'));
+
+  app.appendChild(el('<div class="card"><h2>صفحات قديمة (زي ما هي)</h2>' +
+    '<div class="btnrow"><a class="btn ghost sm" href="../student.html?code=TST09&center=dawlat-altilawa">صفحة الطالب القديمة</a>' +
+    '<a class="btn ghost sm" href="../cert.html?code=TST09&center=dawlat-altilawa">الشهادة القديمة</a></div></div>'));
+})();
+</script>
+</body>
+</html>

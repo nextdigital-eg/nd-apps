@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>التحقق من الشهادة</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="appbar"><div class="in"><div class="logo" id="logo">د</div>
+  <div style="flex:1"><h1 id="cname">التحقق من شهادة</h1><p>مركز تحفيظ</p></div></div></div>
+<div class="wrap" id="app"></div>
+<script src="centers.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var app = document.getElementById("app");
+  var d = q.get("d"), s = q.get("s");
+  function unb64u(x) { x = x.replace(/-/g, "+").replace(/_/g, "/"); return decodeURIComponent(escape(atob(x))); }
+  function sha(str) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("").slice(0, 20);
+    });
+  }
+  function bad(msg) {
+    app.innerHTML = '<div class="card" style="margin-top:16px;border-color:#fecaca;background:#fff5f5">' +
+      '<div style="font-size:40px;text-align:center">✕</div>' +
+      '<h2 style="text-align:center;color:#b42318">الشهادة غير صحيحة</h2>' +
+      '<p class="small center" style="color:#b42318">' + msg + '</p>' +
+      '<p class="small muted center">لو الشهادة دي مطبوعة عندك، راجع المركز اللي أصدرها.</p></div>';
+  }
+  if (!d || !s) { bad("اللينك ناقص بيانات الشهادة."); return; }
+  var payload;
+  try { payload = JSON.parse(unb64u(d)); } catch (e) { bad("بيانات الشهادة مش مقروءة."); return; }
+  var C = window.CENTERS[payload.c];
+  if (!C) { bad("المركز غير معروف."); return; }
+  document.getElementById("cname").textContent = C.name;
+  document.getElementById("logo").textContent = C.letter;
+  document.documentElement.style.setProperty("--brand", C.brand);
+  sha(JSON.stringify(payload) + "|" + (C.verifyKey || "")).then(function (calc) {
+    if (calc !== s) { bad("التوقيع الرقمي مش مطابق — الشهادة دي متعدّلة أو مش صادرة من المركز."); return; }
+    app.innerHTML = '<div class="card" style="margin-top:16px;border-color:#bbf7d0;background:#f6fef9">' +
+      '<div style="font-size:44px;text-align:center">✓</div>' +
+      '<h2 style="text-align:center;color:#15803d;margin-top:4px">شهادة صحيحة</h2>' +
+      '<div class="row"><span class="k">الطالب</span><span class="v">' + payload.n + '</span></div>' +
+      '<div class="row"><span class="k">المرحلة</span><span class="v">' + payload.st + ' (' + payload.need + ' سور)</span></div>' +
+      '<div class="row"><span class="k">المركز</span><span class="v">' + payload.cn + '</span></div>' +
+      '<div class="row"><span class="k">المعلّم</span><span class="v">' + payload.t + '</span></div>' +
+      '<div class="row"><span class="k">تاريخ الإصدار</span><span class="v">' + payload.d + '</span></div>' +
+      '<div class="row"><span class="k">رقم الشهادة</span><span class="v">' + payload.i + '</span></div>' +
+      '<p class="small muted" style="margin-top:10px">التحقق بيحصل على الجهاز من غير أي سيرفر — التوقيع محسوب من بيانات الشهادة ومفتاح المركز.</p></div>';
+  });
+})();
+</script>
+</body>
+</html>

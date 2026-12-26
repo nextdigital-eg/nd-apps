@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B6B4F">
+<meta name="robots" content="noindex">
+<title>كارت ولي الأمر</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="appbar">
+  <div class="in">
+    <div class="logo" id="logo">د</div>
+    <div style="flex:1;min-width:0"><h1 id="cname">المركز</h1><p>كارت المتابعة الأسبوعي</p></div>
+    <a class="back" id="backLink" href="#">صفحة الطالب</a>
+  </div>
+</div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="quran.js"></script>
+<script src="centers.js"></script>
+<script src="designs.js"></script>
+<script src="store.js"></script>
+<script>
+(function () {
+  var T = window.TIL, C = T.C;
+  var q = new URLSearchParams(location.search);
+  var CODE = (q.get("code") || "").toUpperCase();
+  var S = T.byCode(CODE);
+  var app = document.getElementById("app");
+  document.getElementById("logo").textContent = C.letter;
+  document.getElementById("cname").textContent = C.name;
+  document.documentElement.style.setProperty("--brand", C.brand);
+  document.documentElement.style.setProperty("--brand-d", C.brandDark);
+  document.getElementById("backLink").href = "student.html?code=" + CODE + "&center=" + T.SLUG;
+  function el(h) { var d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; }
+  function toast(t) { var x = document.getElementById("toast"); x.textContent = t; x.classList.add("on"); setTimeout(function () { x.classList.remove("on"); }, 2200); }
+
+  if (!S) { app.innerHTML = '<div class="card" style="margin-top:16px"><h2>مفيش طالب بالكود ده</h2><p class="small muted">راجع الكود مع المركز.</p></div>'; return; }
+
+  var c = T.weekCard(S), p = T.progress(S), ns = T.nextStage(S);
+  var DAYS = [];
+  for (var i = 6; i >= 0; i--) DAYS.push(T.ago(i));
+
+  var card = el('<div class="card" style="margin-top:4px">' +
+    '<div style="display:flex;gap:10px;align-items:center">' +
+      '<div class="av" style="width:46px;height:46px;font-size:17px">' + S.name.charAt(0) + '</div>' +
+      '<div style="flex:1"><div style="font-weight:800;font-size:16px">' + S.name + '</div>' +
+      '<div class="small muted">' + (T.group(S.groupId) || {}).name + ' · ' + c.teacher + '</div></div>' +
+      '<span class="chip brand">' + S.code + '</span>' +
+    '</div>' +
+    '<div class="small muted" style="margin-top:10px">الأسبوع: ' + T.dmy(DAYS[0]) + ' — ' + T.dmy(DAYS[6]) + '</div>' +
+    '</div>');
+  app.appendChild(card);
+
+  /* الحضور */
+  var attCard = el('<div class="card"><h2>الحضور</h2><div class="grid g4" id="days"></div></div>');
+  var days = attCard.querySelector("#days");
+  DAYS.forEach(function (d) {
+    var a = T.attOf(S.id).filter(function (x) { return x.date === d; })[0];
+    var st = a ? a.status : "";
+    var col = st === "present" ? "#15803d" : st === "late" ? "#b45309" : st === "absent" ? "#b42318" : "#c9d3db";
+    days.appendChild(el('<div style="text-align:center;border:1px solid var(--line);border-radius:11px;padding:7px 4px">' +
+      '<div class="small muted" style="font-size:10.5px">' + T.dayName(d) + '</div>' +
+      '<div style="font-weight:800;font-size:12.5px">' + T.ar(String(d).slice(8)) + '</div>' +
+      '<div style="width:9px;height:9px;border-radius:50%;background:' + col + ';margin:4px auto 0"></div></div>'));
+  });
+  attCard.appendChild(el('<div class="row" style="margin-top:8px"><span class="k">حضر</span><span class="v">' + T.ar(c.att.present + c.att.late) + ' من ' + T.ar(c.att.total) + (c.att.absent ? " · غياب " + T.ar(c.att.absent) : "") + '</span></div>'));
+  app.appendChild(attCard);
+
+  /* الحفظ */
+  var memCard = el('<div class="card"><h2>الحفظ والمراجعة الأسبوع ده</h2></div>');
+  if (!c.mem.length) memCard.appendChild(el('<p class="small muted">مفيش تسجيل حفظ الأسبوع ده.</p>'));
+  c.mem.forEach(function (m) {
+    memCard.appendChild(el('<div class="lrow"><div class="grow"><div class="t">' + T.surahName(m.surah) + ' · ' + T.ar(m.from) + '-' + T.ar(m.to) + '</div>' +
+      '<div class="s">' + (m.type === "new" ? "حفظ جديد" : "مراجعة") + ' · ' + T.dmy(m.date) + '</div></div>' +
+      '<span class="chip ' + (m.grade === "ممتاز" ? "ok" : m.grade === "يحتاج مراجعة" ? "bad" : "brand") + '">' + m.grade + '</span></div>'));
+  });
+  app.appendChild(memCard);
+
+  /* التسميع */
+  var recCard = el('<div class="card"><h2>تسميع مسجّل</h2></div>');
+  if (!c.recs.length) recCard.appendChild(el('<p class="small muted">مفيش تسجيل تسميع الأسبوع ده.</p>'));
+  c.recs.forEach(function (r) {
+    var src = T.audio(r.id) || r.remoteUrl || "";
+    var line = el('<div style="border-bottom:1px solid var(--line);padding:9px 0">' +
+      '<div style="display:flex;justify-content:space-between;gap:8px"><div class="t" style="font-weight:800;font-size:13.5px">' + T.surahName(r.surah) + ' · ' + T.ar(r.from) + '-' + T.ar(r.to) + '</div>' +
+      (r.status === "reviewed" ? '<span class="chip ok">' + r.review.grade + '</span>' : '<span class="chip warn">بانتظار التصحيح</span>') + '</div>' +
+      '<div class="small muted">' + T.dmy(r.ts) + ' · ' + T.ar(r.dur) + ' ثانية</div>' +
+      (src ? '<audio controls preload="none" src="' + src + '" style="margin-top:6px"></audio>' : '') +
+      (r.status === "reviewed" && r.review.note ? '<div class="small" style="margin-top:6px;font-weight:700">ملاحظة الأستاذة: «' + r.review.note + '»</div>' : '') +
+      '</div>');
+    recCard.appendChild(line);
+  });
+  app.appendChild(recCard);
+
+  /* التقدير والنصيحة */
+  app.appendChild(el('<div class="card"><h2>الخلاصة</h2>' +
+    '<div class="row"><span class="k">التقدير العام</span><span class="v">' + c.grade + '</span></div>' +
+    '<div class="row"><span class="k">الحفظ الكلي</span><span class="v">' + T.ar(p.done) + ' من ' + T.ar(p.total) + ' سورة</span></div>' +
+    (ns ? '<div class="row"><span class="k">المرحلة الجاية</span><span class="v">' + ns.stage.name + ' (' + T.ar(ns.done) + '/' + T.ar(ns.stage.need) + ')</span></div>' : '') +
+    (c.note ? '<p style="margin:10px 0 0;font-weight:700">«' + c.note + '»</p>' : '') +
+    '</div>'));
+
+  app.appendChild(el('<div class="card"><div class="btnrow">' +
+    '<button class="btn block" id="wa">ابعت الكارت على واتساب</button>' +
+    '<button class="btn ghost block" id="pr">طباعة / PDF</button></div>' +
+    '<p class="small muted" style="margin-top:8px">المركز بيبعت الكارت ده كل أسبوع على واتساب ولي الأمر.</p></div>'));
+
+  document.getElementById("wa").addEventListener("click", function () {
+    var num = String(S.phone || C.whatsapp).replace(/\D/g, "");
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(T.cardText(S)), "_blank");
+  });
+  document.getElementById("pr").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>
