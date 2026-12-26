@@ -99,7 +99,7 @@ input.bad{border-color:#e39b93;box-shadow:0 0 0 3px #fdecea}
 </div>
 
 <script>
-window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wYbIT7fY9635Wo35D9lkeuumXfS1chEqHhkk7wue63duV8v_twL-g/exec";
+window.STUDENT_API = "https://script.google.com/macros/s/AKfycbzbVbBdwhoiqw0axRoBBLWLj8N7qRotEjsgw8gjNf2VrYJjsnmQdUXuvRIVmd87xZkRfw/exec";
 (function () {
   var API = (window.STUDENT_API || '').replace(/\/$/, '');   // مثال: https://quran-student.<حساب>.workers.dev
   var q = new URLSearchParams(location.search);
@@ -164,6 +164,14 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
     } catch (e) {}
   }
 
+  /* شبكة أمان: أي رقم لاتيني فاضل في كارت البيانات بيتحوّل عربي */
+  function fixDigits(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (/[0-9]/.test(n.nodeValue)) n.nodeValue = ar(n.nodeValue);
+    }
+  }
   function render(d, stale) {
     var conflict = document.getElementById('bookWarn');
     if (conflict) {
@@ -191,13 +199,14 @@ window.STUDENT_API = "https://script.google.com/macros/s/AKfycbwkF55dJ5ACHFWB3wY
     var pct = Math.max(0, Math.min(100, Number(d.pr) || 0));
     $('prLbl').textContent = ar(pct) + '٪';
     $('prBar').style.width = pct + '%';
-    $('prNote').textContent = (d.ps && d.pt) ? ('حفظ ' + ar(d.ps) + ' من ' + ar(d.pt) + ' سورة') : 'لسه مفيش حفظ مسجل';
+    $('prNote').textContent = d.pt ? ('حفظ ' + ar(d.ps || 0) + ' من ' + ar(d.pt) + ' سورة') : 'لسه مفيش حفظ مسجل';
     $('f').textContent = d.f ? monthName(d.f) : '—';
     $('upd').textContent = d.u ? 'آخر تحديث: ' + when(d.u) : '';
     var st = $('stale');
     if (stale) { st.style.display = 'block'; st.textContent = 'مفيش اتصال دلوقتي — دي آخر حالة محفوظة على الجهاز (' + (d.u ? 'آخر تحديث ' + when(d.u) : 'بدون تاريخ') + ').'; }
     else { st.style.display = 'none'; }
     show('dataCard');
+    fixDigits(document.getElementById('dataCard'));
   }
 
   function load(c) {
