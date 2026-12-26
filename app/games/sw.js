@@ -1,6 +1,6 @@
 /* games — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'games-6f05f9';
-var ASSETS = ["./","index.html","style.css?v=6f05f9","manifest.webmanifest","domain.js?v=6f05f9","core.js?v=6f05f9","license.js?v=6f05f9","modules.js?v=6f05f9","views.js?v=6f05f9","risk.js?v=6f05f9","campaigns.js?v=6f05f9","sheets.js?v=6f05f9","ops.js?v=6f05f9","export.js?v=6f05f9","billing.js?v=6f05f9","status.js?v=6f05f9","approve.js?v=6f05f9","booking.js?v=6f05f9","search.js?v=6f05f9","reports.js?v=6f05f9","users.js?v=6f05f9","branches.js?v=6f05f9","i18n.js?v=6f05f9","boot.js?v=6f05f9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'games-2be80e';
+var ASSETS = ["./","index.html","style.css?v=2be80e","manifest.webmanifest","domain.js?v=2be80e","core.js?v=2be80e","license.js?v=2be80e","modules.js?v=2be80e","views.js?v=2be80e","risk.js?v=2be80e","campaigns.js?v=2be80e","sheets.js?v=2be80e","ops.js?v=2be80e","export.js?v=2be80e","billing.js?v=2be80e","status.js?v=2be80e","approve.js?v=2be80e","booking.js?v=2be80e","search.js?v=2be80e","reports.js?v=2be80e","users.js?v=2be80e","branches.js?v=2be80e","i18n.js?v=2be80e","boot.js?v=2be80e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* pharmacy — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'pharmacy-81cdca';
-var ASSETS = ["./","index.html","style.css?v=81cdca","manifest.webmanifest","domain.js?v=81cdca","core.js?v=81cdca","license.js?v=81cdca","modules.js?v=81cdca","views.js?v=81cdca","risk.js?v=81cdca","campaigns.js?v=81cdca","sheets.js?v=81cdca","ops.js?v=81cdca","export.js?v=81cdca","billing.js?v=81cdca","status.js?v=81cdca","approve.js?v=81cdca","booking.js?v=81cdca","search.js?v=81cdca","reports.js?v=81cdca","users.js?v=81cdca","branches.js?v=81cdca","i18n.js?v=81cdca","boot.js?v=81cdca","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'pharmacy-b9f511';
+var ASSETS = ["./","index.html","style.css?v=b9f511","manifest.webmanifest","domain.js?v=b9f511","core.js?v=b9f511","license.js?v=b9f511","modules.js?v=b9f511","views.js?v=b9f511","risk.js?v=b9f511","campaigns.js?v=b9f511","sheets.js?v=b9f511","ops.js?v=b9f511","export.js?v=b9f511","billing.js?v=b9f511","status.js?v=b9f511","approve.js?v=b9f511","booking.js?v=b9f511","search.js?v=b9f511","reports.js?v=b9f511","users.js?v=b9f511","branches.js?v=b9f511","i18n.js?v=b9f511","boot.js?v=b9f511","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* sandwiches — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sandwiches-8c293c';
-var ASSETS = ["./","index.html","style.css?v=8c293c","manifest.webmanifest","domain.js?v=8c293c","core.js?v=8c293c","license.js?v=8c293c","modules.js?v=8c293c","views.js?v=8c293c","risk.js?v=8c293c","campaigns.js?v=8c293c","sheets.js?v=8c293c","ops.js?v=8c293c","export.js?v=8c293c","billing.js?v=8c293c","status.js?v=8c293c","approve.js?v=8c293c","booking.js?v=8c293c","search.js?v=8c293c","reports.js?v=8c293c","users.js?v=8c293c","branches.js?v=8c293c","i18n.js?v=8c293c","boot.js?v=8c293c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'sandwiches-f6e465';
+var ASSETS = ["./","index.html","style.css?v=f6e465","manifest.webmanifest","domain.js?v=f6e465","core.js?v=f6e465","license.js?v=f6e465","modules.js?v=f6e465","views.js?v=f6e465","risk.js?v=f6e465","campaigns.js?v=f6e465","sheets.js?v=f6e465","ops.js?v=f6e465","export.js?v=f6e465","billing.js?v=f6e465","status.js?v=f6e465","approve.js?v=f6e465","booking.js?v=f6e465","search.js?v=f6e465","reports.js?v=f6e465","users.js?v=f6e465","branches.js?v=f6e465","i18n.js?v=f6e465","boot.js?v=f6e465","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

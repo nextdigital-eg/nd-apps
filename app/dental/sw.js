@@ -1,6 +1,6 @@
 /* dental — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'dental-1b45d9';
-var ASSETS = ["./","index.html","style.css?v=1b45d9","manifest.webmanifest","domain.js?v=1b45d9","core.js?v=1b45d9","license.js?v=1b45d9","modules.js?v=1b45d9","views.js?v=1b45d9","risk.js?v=1b45d9","campaigns.js?v=1b45d9","sheets.js?v=1b45d9","ops.js?v=1b45d9","export.js?v=1b45d9","billing.js?v=1b45d9","status.js?v=1b45d9","approve.js?v=1b45d9","booking.js?v=1b45d9","search.js?v=1b45d9","reports.js?v=1b45d9","users.js?v=1b45d9","branches.js?v=1b45d9","i18n.js?v=1b45d9","boot.js?v=1b45d9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'dental-684419';
+var ASSETS = ["./","index.html","style.css?v=684419","manifest.webmanifest","domain.js?v=684419","core.js?v=684419","license.js?v=684419","modules.js?v=684419","views.js?v=684419","risk.js?v=684419","campaigns.js?v=684419","sheets.js?v=684419","ops.js?v=684419","export.js?v=684419","billing.js?v=684419","status.js?v=684419","approve.js?v=684419","booking.js?v=684419","search.js?v=684419","reports.js?v=684419","users.js?v=684419","branches.js?v=684419","i18n.js?v=684419","boot.js?v=684419","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

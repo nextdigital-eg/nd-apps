@@ -1,6 +1,6 @@
 /* furniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'furniture-964c80';
-var ASSETS = ["./","index.html","style.css?v=964c80","manifest.webmanifest","domain.js?v=964c80","core.js?v=964c80","license.js?v=964c80","modules.js?v=964c80","views.js?v=964c80","risk.js?v=964c80","campaigns.js?v=964c80","sheets.js?v=964c80","ops.js?v=964c80","export.js?v=964c80","billing.js?v=964c80","status.js?v=964c80","approve.js?v=964c80","booking.js?v=964c80","search.js?v=964c80","reports.js?v=964c80","users.js?v=964c80","branches.js?v=964c80","i18n.js?v=964c80","boot.js?v=964c80","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'furniture-4b8d4e';
+var ASSETS = ["./","index.html","style.css?v=4b8d4e","manifest.webmanifest","domain.js?v=4b8d4e","core.js?v=4b8d4e","license.js?v=4b8d4e","modules.js?v=4b8d4e","views.js?v=4b8d4e","risk.js?v=4b8d4e","campaigns.js?v=4b8d4e","sheets.js?v=4b8d4e","ops.js?v=4b8d4e","export.js?v=4b8d4e","billing.js?v=4b8d4e","status.js?v=4b8d4e","approve.js?v=4b8d4e","booking.js?v=4b8d4e","search.js?v=4b8d4e","reports.js?v=4b8d4e","users.js?v=4b8d4e","branches.js?v=4b8d4e","i18n.js?v=4b8d4e","boot.js?v=4b8d4e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
