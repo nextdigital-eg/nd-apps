@@ -62,7 +62,7 @@ window.DOMAIN = {
         { k: 'no', label: 'رقم الفاتورة', type: 'text', no: true },
         { k: 'items', label: 'البنود', type: 'items' },
         { k: 'cust', label: 'اسم العميل', type: 'text', req: true },
-        { k: 'customerId', label: 'ربط بالعميل', type: 'ref', mod: 'customers' },
+        { k: 'customerId', label: 'العميل', type: 'ref', mod: 'customers' },
         { k: 'date', label: 'تاريخ الفاتورة', type: 'date' },
         { k: 'term', label: 'مدة السداد', type: 'select', options: ['عند الاستلام', '٣٠ يوم', '٦٠ يوم', '٩٠ يوم'] },
         { k: 'due', label: 'تاريخ الاستحقاق', type: 'date' },
