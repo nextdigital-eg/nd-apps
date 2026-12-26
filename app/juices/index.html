@@ -52,5 +52,20 @@
 <script src="boot.js?v=0e9f4e"></script>
 <script src="store-publish.js?v=2"></script>
 <script src="qrcode.js?v=2"></script>
+<div id="nd-demo-flag" aria-hidden="true">وضع ديمو — البيانات وهمية</div>
+<style>
+#nd-demo-flag{position:fixed;top:0;left:0;right:0;z-index:70;display:none;text-align:center;
+ font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;
+ padding:7px 10px;background:#0f172a;color:#fff;box-shadow:0 2px 8px rgba(15,23,42,.18)}
+#nd-demo-flag.on{display:block}
+body.nd-demo-on .app{padding-top:34px}
+</style>
+<script>
+(function(){
+ if(!/(?:^|[?&])demo=1(?:&|$)/.test(location.search))return;
+ var f=document.getElementById('nd-demo-flag');if(!f)return;
+ f.className='on';document.body.classList.add('nd-demo-on');
+})();
+</script>
 </body>
 </html>
