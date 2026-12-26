@@ -32,12 +32,13 @@ window.DOMAIN = {
     }
   },
   payments: { enabled: true, label: 'الدفعات' },
+  /* المستحق على العضو = قيمة الاشتراكات السارية */
+  chargesFrom: { mod: 'subs', field: 'price', ref: 'memberId', where: { field: 'status', value: 'active' } },
   sales: { enabled: true },
   stock: { enabled: false },
   attendance: { enabled: true, label: 'حضور النهاردة' },
   shift: false,
   /* المستحق على العضو = الاشتراكات اللي لسه متدفعتش */
-  chargesFrom: { mod: 'subs', field: 'price', ref: 'memberId', where: { field: 'paid', value: false } },
   modules: [
     {
       k: 'members', t: 'customer', label: 'الأعضاء', one: 'عضو',
