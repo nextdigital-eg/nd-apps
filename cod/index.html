@@ -274,7 +274,15 @@
       <div class="field"><label>تكلفة الشحن عليك</label><input class="input" id="fShip" type="number" inputmode="numeric"></div>
       <div class="field"><label>مصروف إعلان</label><input class="input" id="fAd" type="number" inputmode="numeric" value="0"></div>
     </div>
-    <div class="field"><label>الحالة</label><select class="input" id="fStatus"></select></div>
+    <div class="grid2">
+      <div class="field"><label>شركة الشحن</label><select class="input" id="fCarrier">
+        <option value="bosta">بوسطة (Bosta)</option>
+        <option value="mylerz">ميلرز (Mylerz)</option>
+        <option value="aramex">أرامكس (Aramex)</option>
+        <option value="">من غير شركة / توصيل بنفسي</option>
+      </select></div>
+      <div class="field"><label>الحالة</label><select class="input" id="fStatus"></select></div>
+    </div>
     <div class="field"><label>ملاحظات</label><textarea class="input" id="fNote" rows="2"></textarea></div>
     <div class="card" style="background:#f7fbfb;margin:0 0 10px">
       <div class="dl">
@@ -481,7 +489,7 @@ function orderCard(o){
   return '<div class="o-card" data-open-order="'+o.id+'">'+
     '<div class="o-top"><span class="o-name">'+esc(o.customer||'بدون اسم')+'</span><span class="grow"></span>'+
     '<span class="pill '+(o.status||'new')+'">'+esc(STATUS_LABEL[o.status]||o.status||'')+'</span></div>'+
-    '<div class="o-meta">'+esc(o.ref)+' · '+esc(o.phone||'')+' · '+esc(o.gov||'')+'</div>'+
+    '<div class="o-meta">'+esc(o.ref)+' · '+esc(o.phone||'')+' · '+esc(o.gov||'')+((o.carrier && CARRIERS[o.carrier])?' · '+esc(CARRIERS[o.carrier].label):'')+'</div>'+
     '<div class="o-meta"><span class="money">'+esc(money(codOf(o)))+'</span> · '+esc(o.product||'')+' × '+esc(o.qty||1)+' · '+esc(dt(o.createdAt))+'</div>'+
   '</div>';
 }
@@ -598,6 +606,7 @@ function openOrder(order){
   $('fNote').value = order? order.note||'' : '';
   $('fStatus').innerHTML = STATUS.map(x=>'<option value="'+x+'">'+STATUS_LABEL[x]+'</option>').join('');
   $('fStatus').value = order? order.status||'new' : 'new';
+  $('fCarrier').value = order ? (order.carrier||'') : (s.lastCarrier||'bosta');
   $('fProductPick').innerHTML = '<option value="">— منتج حر مش من المخزون —</option>' +
     state.products.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' ('+p.stock+' قطعة)</option>').join('');
   $('fProductPick').value = order && order.productId ? String(order.productId) : '';
@@ -641,7 +650,8 @@ $('btnSaveOrder').addEventListener('click', ()=>{
     productId: n($('fProductPick').value)||null,
     qty: Math.max(1, n($('fQty').value)||1), unitPrice,
     productCost: n($('fCost').value), shippingFee: n($('fFee').value), shippingCost: n($('fShip').value),
-    adCost: n($('fAd').value), note: $('fNote').value.trim(), status: $('fStatus').value
+    adCost: n($('fAd').value), note: $('fNote').value.trim(), status: $('fStatus').value,
+    carrier: $('fCarrier').value || ''
   };
   if(editingOrder){
     const o = state.orders.find(x=>x.id===editingOrder.id);
@@ -671,6 +681,7 @@ function openDetail(id){
     ['المنتج', o.product||'—'], ['الكمية', o.qty||1], ['سعر الوحدة', money(o.unitPrice)],
     ['شحن محصّل', money(o.shippingFee)], ['تكلفة الشحن', money(o.shippingCost)], ['تكلفة المنتج', money(o.productCost)],
     ['مصروف إعلان', money(o.adCost)], ['المطلوب تحصيله', money(codOf(o))], ['الربح المتوقع', money(orderProfit(o))],
+    ['شركة الشحن', (o.carrier && CARRIERS[o.carrier]) ? CARRIERS[o.carrier].label : 'من غير شركة'],
     ['الحالة', STATUS_LABEL[o.status]||o.status], ['أُنشئ', dt(o.createdAt)], ['آخر تحديث', dt(o.updatedAt)]
   ];
   const statusBtns = STATUS.filter(s=>s!==o.status).map(s=>'<button class="btn sm ghost" data-setstatus="'+s+'">'+STATUS_LABEL[s]+'</button>').join('');
@@ -1136,10 +1147,27 @@ window.addEventListener('beforeunload', save);
   });
 
   /* --- ربط الرسم بالتاب --- */
+  /* في الرئيسية: سطر «عند شركات الشحن» يودّي على التاب */
+  function augmentHome() {
+    if (currentTab !== 'home') return;
+    const box = document.getElementById('homeTodo');
+    if (!box) return;
+    const [from, to] = rangeOf(shipRange);
+    const t = totals(statsOf(from, to));
+    if (!(t.balance > 0)) return;
+    const row = document.createElement('div');
+    row.className = 'list-item';
+    row.innerHTML = '<span class="grow">عند شركات الشحن: <b>' + moneyJ(t.balance) + '</b></span>' +
+      '<button class="btn sm soft">افتح التحصيل</button>';
+    row.querySelector('button').addEventListener('click', () => showTab('ship'));
+    box.appendChild(row);
+  }
+
   const baseRender = render;
   render = function () {
     baseRender();
     if (currentTab === 'ship') renderShip();
+    augmentHome();
   };
   render();
 })();
