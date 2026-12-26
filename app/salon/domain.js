@@ -40,7 +40,7 @@ window.DOMAIN = {
   stock: { enabled: false },
   attendance: { enabled: false },
   shift: false,
-  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: '', priceField: 'price', customerMod: 'clients', from: '10:00', to: '22:00', step: 45, days: 7, deposit: 50 } },
+  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'services', priceField: 'price', customerMod: 'clients', from: '10:00', to: '22:00', step: 45, days: 7, deposit: 50 } },
   modules: [
     {
       k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',

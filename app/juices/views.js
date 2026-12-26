@@ -503,7 +503,7 @@ function viewHome() {
       var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
         '<div class="k">' + esc(m.label) + '</div><div class="v mono">' + statNum(n) + '</div>' +
-        '</button>';
+        (m.statuses.length ? '<div class="k">' + statNum(open) + ' مفتوح</div>' : '') + '</button>';
     }).join('') + '</div>';
     h += attSectionHTML(attModule());
     var recent = [];
