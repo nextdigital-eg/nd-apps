@@ -1,6 +1,6 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-3cca75';
-var ASSETS = ["./","index.html","style.css?v=3cca75","manifest.webmanifest","domain.js?v=3cca75","core.js?v=3cca75","license.js?v=3cca75","modules.js?v=3cca75","views.js?v=3cca75","risk.js?v=3cca75","campaigns.js?v=3cca75","sheets.js?v=3cca75","ops.js?v=3cca75","export.js?v=3cca75","status.js?v=3cca75","boot.js?v=3cca75","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'barber-5ae588';
+var ASSETS = ["./","index.html","style.css?v=5ae588","manifest.webmanifest","domain.js?v=5ae588","core.js?v=5ae588","license.js?v=5ae588","modules.js?v=5ae588","views.js?v=5ae588","risk.js?v=5ae588","campaigns.js?v=5ae588","sheets.js?v=5ae588","ops.js?v=5ae588","export.js?v=5ae588","billing.js?v=5ae588","status.js?v=5ae588","boot.js?v=5ae588","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

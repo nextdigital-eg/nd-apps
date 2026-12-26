@@ -1,6 +1,6 @@
 /* clinic — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'clinic-966b7c';
-var ASSETS = ["./","index.html","style.css?v=966b7c","manifest.webmanifest","domain.js?v=966b7c","core.js?v=966b7c","license.js?v=966b7c","modules.js?v=966b7c","views.js?v=966b7c","risk.js?v=966b7c","campaigns.js?v=966b7c","sheets.js?v=966b7c","ops.js?v=966b7c","export.js?v=966b7c","status.js?v=966b7c","boot.js?v=966b7c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'clinic-ecacc0';
+var ASSETS = ["./","index.html","style.css?v=ecacc0","manifest.webmanifest","domain.js?v=ecacc0","core.js?v=ecacc0","license.js?v=ecacc0","modules.js?v=ecacc0","views.js?v=ecacc0","risk.js?v=ecacc0","campaigns.js?v=ecacc0","sheets.js?v=ecacc0","ops.js?v=ecacc0","export.js?v=ecacc0","billing.js?v=ecacc0","status.js?v=ecacc0","boot.js?v=ecacc0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

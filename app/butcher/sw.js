@@ -1,6 +1,6 @@
 /* butcher — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'butcher-6d82fb';
-var ASSETS = ["./","index.html","style.css?v=6d82fb","manifest.webmanifest","domain.js?v=6d82fb","core.js?v=6d82fb","license.js?v=6d82fb","modules.js?v=6d82fb","views.js?v=6d82fb","risk.js?v=6d82fb","campaigns.js?v=6d82fb","sheets.js?v=6d82fb","ops.js?v=6d82fb","export.js?v=6d82fb","status.js?v=6d82fb","boot.js?v=6d82fb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'butcher-cabd71';
+var ASSETS = ["./","index.html","style.css?v=cabd71","manifest.webmanifest","domain.js?v=cabd71","core.js?v=cabd71","license.js?v=cabd71","modules.js?v=cabd71","views.js?v=cabd71","risk.js?v=cabd71","campaigns.js?v=cabd71","sheets.js?v=cabd71","ops.js?v=cabd71","export.js?v=cabd71","billing.js?v=cabd71","status.js?v=cabd71","boot.js?v=cabd71","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

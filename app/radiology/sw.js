@@ -1,6 +1,6 @@
 /* radiology — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'radiology-be6db1';
-var ASSETS = ["./","index.html","style.css?v=be6db1","manifest.webmanifest","domain.js?v=be6db1","core.js?v=be6db1","license.js?v=be6db1","modules.js?v=be6db1","views.js?v=be6db1","risk.js?v=be6db1","campaigns.js?v=be6db1","sheets.js?v=be6db1","ops.js?v=be6db1","export.js?v=be6db1","status.js?v=be6db1","boot.js?v=be6db1","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'radiology-89b2b1';
+var ASSETS = ["./","index.html","style.css?v=89b2b1","manifest.webmanifest","domain.js?v=89b2b1","core.js?v=89b2b1","license.js?v=89b2b1","modules.js?v=89b2b1","views.js?v=89b2b1","risk.js?v=89b2b1","campaigns.js?v=89b2b1","sheets.js?v=89b2b1","ops.js?v=89b2b1","export.js?v=89b2b1","billing.js?v=89b2b1","status.js?v=89b2b1","boot.js?v=89b2b1","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

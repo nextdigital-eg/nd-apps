@@ -34,6 +34,10 @@ function startApp() { hideLock(); if (!UI.tab) UI.tab = 'home'; render(); }
 function readFields(mod) {
   var out = {}, err = '';
   mfields(mod).forEach(function (f) {
+    if (f.type === 'items') {
+      out[f.k] = (typeof itemsReadSheet === 'function') ? itemsReadSheet() : [];
+      return;
+    }
     var el = document.getElementById('f-' + f.k);
     if (!el) return;                 /* حقل مش معروض (زي القطع) — قيمته بتفضل زي ما هي */
     var raw = String(el.value || '').trim();
@@ -88,6 +92,14 @@ function onClick(e) {
       if (!licCanWrite()) { toast(licBlockedMsg(), true); return; }
       var got = readFields(sm);
       if (!got.ok) { showErr('rec-msg', got.err); return; }
+      /* سجل فيه بنود: الإجمالي بيتحسب لوحده وبيتكتب في حقل الفلوس — المستخدم مش بيكتبه بإيده */
+      var itf2 = mfields(sm).filter(function (f) { return f.type === 'items'; })[0];
+      if (itf2 && typeof billTotals === 'function') {
+        var lt = itemLines({ items: got.data[itf2.k] }, 'items');
+        var bt = billTotals(got.data[itf2.k] || [], billCfg());
+        var moneyF = mfields(sm).filter(function (f) { return f.money; })[0];
+        if (moneyF) got.data[moneyF.k] = bt.total;
+      }
       if (sm.t === 'appt') {
         var cand = Object.assign({}, id ? mrec(sm.k, id) : {}, got.data);
         var clash = apptConflict(sm, cand, id);
@@ -101,6 +113,9 @@ function onClick(e) {
         got.data.since = todayISO();
         got.data.createdAt = new Date().toISOString();
         if (sm.statuses.length && !got.data[sm.statusField || 'status']) got.data[sm.statusField || 'status'] = sm.statuses[0].k;
+        /* فاتورة: رقم تسلسلي بيتولد مرة واحدة ومش بيتكرر */
+        var noF = mfields(sm).filter(function (f) { return f.type === 'text' && f.no; })[0];
+        if (noF && !got.data[noF.k] && typeof billNextNo === 'function') got.data[noF.k] = billNextNo();
         mrecs(sm.k).push(got.data);
         UI.rec = got.data.id; UI.mod = sm.k;
       }
@@ -348,6 +363,30 @@ function onClick(e) {
       window.open(linkR, '_blank'); toast('اتفتح واتساب — ابعت الرسالة بنفسك');
       break;
     }
+    case 'item-add': {
+      window.__ITEMS = window.__ITEMS || [];
+      window.__ITEMS.push({ name: '', qty: 1, price: '' });
+      itemsRefreshSheet();
+      break;
+    }
+    case 'item-del': {
+      var di = Number(el.dataset.i);
+      window.__ITEMS = (window.__ITEMS || []).filter(function (x, i) { return i !== di; });
+      itemsRefreshSheet();
+      break;
+    }
+    case 'invoice-print': {
+      var pm = modOf(mk || UI.mod || MODS()[0].k);
+      invoicePrint(rec(id), pm);
+      break;
+    }
+    case 'bill-settings': billSettingsSheet(); break;
+    case 'bill-save': {
+      var bv = function (id2) { var e2 = document.getElementById(id2); return e2 ? String(e2.value || '').trim() : ''; };
+      billSave({ tax: bv('b-tax'), discType: bv('b-dtype'), discVal: bv('b-dval'), prefix: bv('b-prefix'), start: bv('b-start'), pad: bv('b-pad') });
+      closeSheet(); render(); toast('اتحفظت إعدادات الفاتورة');
+      break;
+    }
     case 'debt-wa': {
       var r2 = rec(id), t2 = totals(r2);
       var phone = fields().filter(function (f) { return f.type === 'tel'; })[0];
@@ -577,6 +616,20 @@ var _sellRender = debounce(function () {
   if (box) { box.focus(); try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) { } }
 }, 140);
 function onInput(e) {
+  var it = e.target.closest && e.target.closest('#items-body input');
+  if (it) {
+    var ri = Number(it.dataset.i), cls = it.className || '';
+    window.__ITEMS = window.__ITEMS || [];
+    var row = window.__ITEMS[ri] || (window.__ITEMS[ri] = { name: '', qty: 1, price: '' });
+    if (cls.indexOf('it-name') >= 0) row.name = it.value;
+    else if (cls.indexOf('it-qty') >= 0) row.qty = num(it.value);
+    else if (cls.indexOf('it-price') >= 0) row.price = num(it.value);
+    var cell = document.querySelector('.it-sum[data-i="' + ri + '"]');
+    if (cell) cell.textContent = money(lineTotal(row));
+    var tot = document.getElementById('items-total');
+    if (tot) tot.innerHTML = itemsTotalsHTML(window.__ITEMS);
+    return;
+  }
   var el = e.target.closest('[data-a]');
   if (!el) return;
   if (el.dataset.a === 'scan-read' || (el.id === 'f-qty' || el.id === 'f-price')) updSaleTotal();

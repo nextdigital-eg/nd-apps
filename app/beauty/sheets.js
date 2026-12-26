@@ -1,5 +1,6 @@
 /* ===== شيتات المصنع v2 ===== */
 function fieldInput(f, r, mod) {
+  if (f.type === 'items' && typeof itemsFieldHTML === 'function') return itemsFieldHTML(f, r);
   var v = r && r[f.k] != null ? r[f.k] : '';
   if (v && typeof v === 'object') {
     /* قيمة محسوبة أو قائمة (زي قطع أمر الشغل) — بتتعرض للقراءة بس */
@@ -29,6 +30,9 @@ function fieldInput(f, r, mod) {
 }
 function recSheet(mod, r) {
   var isNew = !r || !r.id;
+  /* البنود بتتعدل في نسخة مؤقتة لحد الحفظ */
+  var itf = (mfields(mod) || []).filter(function (f) { return f.type === 'items'; })[0];
+  window.__ITEMS = itf ? (Array.isArray(r && r[itf.k]) ? r[itf.k].map(function (x) { return Object.assign({}, x); }) : []) : [];
   return openSheet(sheetHead(isNew ? mod.one + ' جديد' : 'تعديل ' + mod.one) +
     mfields(mod).map(function (f) { return fieldInput(f, r, mod); }).join('') +
     '<div id="rec-msg" class="hintline" role="alert" aria-live="polite"></div>' +

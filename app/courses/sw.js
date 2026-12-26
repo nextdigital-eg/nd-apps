@@ -1,6 +1,6 @@
 /* courses — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'courses-0481bc';
-var ASSETS = ["./","index.html","style.css?v=0481bc","manifest.webmanifest","domain.js?v=0481bc","core.js?v=0481bc","license.js?v=0481bc","modules.js?v=0481bc","views.js?v=0481bc","risk.js?v=0481bc","campaigns.js?v=0481bc","sheets.js?v=0481bc","ops.js?v=0481bc","export.js?v=0481bc","status.js?v=0481bc","boot.js?v=0481bc","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'courses-7034ae';
+var ASSETS = ["./","index.html","style.css?v=7034ae","manifest.webmanifest","domain.js?v=7034ae","core.js?v=7034ae","license.js?v=7034ae","modules.js?v=7034ae","views.js?v=7034ae","risk.js?v=7034ae","campaigns.js?v=7034ae","sheets.js?v=7034ae","ops.js?v=7034ae","export.js?v=7034ae","billing.js?v=7034ae","status.js?v=7034ae","boot.js?v=7034ae","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

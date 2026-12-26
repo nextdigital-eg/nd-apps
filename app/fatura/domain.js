@@ -9,15 +9,21 @@ window.DOMAIN = {
   brandDark: '#115e59',
   brandSoft: '#ccfbf1',
   units: { one: 'فاتورة', two: 'فاتورتين', many: 'فواتير' },
-  record: { key: 'invoices', label: 'الفواتير', one: 'فاتورة', title: 'number' },
+  record: { key: 'invoices', label: 'الفواتير', one: 'فاتورة', title: 'cust' },
   seed: {
     records: [
-      { number: '١٠٠١', customerId: '', title: 'فاتورة ١٠٠١', amount: 4200, daysAgo: 40, term: '٣٠ يوم', vat: 'ضريبة ١٤٪', notes: 'توريد مستلزمات — ضريبة ١٤٪ مسجلة على الفاتورة', status: 'paid' },
-      { number: '١٠٠٢', customerId: '', title: 'فاتورة ١٠٠٢', amount: 1850, daysAgo: 28, term: 'عند الاستلام', vat: 'بدون ضريبة', notes: 'صيانة شهرية', status: 'paid' },
-      { number: '١٠٠٣', customerId: '', title: 'فاتورة ١٠٠٣', amount: 7300, daysAgo: 21, term: '٦٠ يوم', vat: 'ضريبة ١٤٪', notes: 'دفع ٣٠٠٠ مقدم والباقي بعد التركيب', status: 'partial' },
-      { number: '١٠٠٤', customerId: '', title: 'فاتورة ١٠٠٤', amount: 2600, daysAgo: 14, term: '٣٠ يوم', vat: 'بدون ضريبة', notes: 'متابعة التحصيل يوم الخميس', status: 'unpaid' },
-      { number: '١٠٠٥', customerId: '', title: 'فاتورة ١٠٠٥', amount: 980, daysAgo: 7, term: 'عند الاستلام', vat: 'بدون ضريبة', notes: '', status: 'unpaid' },
-      { number: '١٠٠٦', customerId: '', title: 'فاتورة ١٠٠٦', amount: 5400, daysAgo: 2, term: '٩٠ يوم', vat: 'ضريبة ١٤٪', notes: 'عميل جديد — أول فاتورة', status: 'unpaid' }
+      { no: '١٠٠١', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة ١٠٠١', amount: 4047, customerId: '', daysAgo: 40, term: '٣٠ يوم', notes: 'توريد مستلزمات — ضريبة ١٤٪ مسجلة', status: 'paid',
+        items: [{ name: 'ورق A4 — ٥ رزم', qty: 5, price: 180 }, { name: 'أحبار طابعة', qty: 2, price: 850 }, { name: 'ملفات أرشيف', qty: 10, price: 95 }] },
+      { no: '١٠٠٢', cust: 'كافيه سموحة', title: 'فاتورة ١٠٠٢', amount: 1850, customerId: '', daysAgo: 28, term: 'عند الاستلام', notes: 'صيانة شهرية', status: 'paid',
+        items: [{ name: 'صيانة شهرية', qty: 1, price: 1500 }, { name: 'قطع غيار', qty: 1, price: 350 }] },
+      { no: '١٠٠٣', cust: 'ورشة الأمانة', title: 'فاتورة ١٠٠٣', amount: 8322, customerId: '', daysAgo: 21, term: '٦٠ يوم', notes: 'دفع ٣٠٠٠ مقدم والباقي بعد التركيب', status: 'partial',
+        items: [{ name: 'تركيب وتشغيل', qty: 1, price: 4500 }, { name: 'تدريب الفريق', qty: 2, price: 900 }, { name: 'زيارة متابعة', qty: 2, price: 500 }] },
+      { no: '١٠٠٤', cust: 'ماركت المدينة', title: 'فاتورة ١٠٠٤', amount: 2600, customerId: '', daysAgo: 14, term: '٣٠ يوم', notes: 'متابعة التحصيل يوم الخميس', status: 'unpaid',
+        items: [{ name: 'توريد أسبوعي', qty: 4, price: 500 }, { name: 'نقل وتوصيل', qty: 2, price: 300 }] },
+      { no: '١٠٠٥', cust: 'مركز د. سامي', title: 'فاتورة ١٠٠٥', amount: 980, customerId: '', daysAgo: 7, term: 'عند الاستلام', notes: '', status: 'unpaid',
+        items: [{ name: 'استشارة', qty: 1, price: 980 }] },
+      { no: '١٠٠٦', cust: 'مؤسسة النور للتوريدات', title: 'فاتورة ١٠٠٦', amount: 6156, customerId: '', daysAgo: 2, term: '٩٠ يوم', notes: 'عميل جديد — أول فاتورة', status: 'unpaid',
+        items: [{ name: 'باقة تأسيس', qty: 1, price: 3600 }, { name: 'لوحات دعائية', qty: 3, price: 600 }] }
     ],
     payments: [
       { r: 0, amount: 4200, daysAgo: 35, note: 'تحويل بنكي' },
@@ -45,7 +51,7 @@ window.DOMAIN = {
   modules: [
     {
       k: 'invoices', t: 'invoice', label: 'الفواتير', one: 'فاتورة',
-      title: 'number', date: 'date', price: 'amount', priceLabel: 'قيمة الفاتورة',
+      title: 'cust', date: 'date', price: 'amount', priceLabel: 'إجمالي الفاتورة',
       nav: true,
       statuses: [
         { k: 'unpaid', label: 'غير مدفوعة', tone: 'new' },
@@ -53,13 +59,14 @@ window.DOMAIN = {
         { k: 'paid', label: 'مدفوعة', tone: 'done' }
       ],
       fields: [
-        { k: 'number', label: 'رقم الفاتورة', type: 'text', req: true },
-        { k: 'customerId', label: 'العميل', type: 'ref', mod: 'customers' },
+        { k: 'no', label: 'رقم الفاتورة', type: 'text', no: true },
+        { k: 'items', label: 'البنود', type: 'items' },
+        { k: 'cust', label: 'اسم العميل', type: 'text', req: true },
+        { k: 'customerId', label: 'ربط بالعميل', type: 'ref', mod: 'customers' },
         { k: 'date', label: 'تاريخ الفاتورة', type: 'date' },
         { k: 'term', label: 'مدة السداد', type: 'select', options: ['عند الاستلام', '٣٠ يوم', '٦٠ يوم', '٩٠ يوم'] },
         { k: 'due', label: 'تاريخ الاستحقاق', type: 'date' },
-        { k: 'amount', label: 'قيمة الفاتورة', type: 'num', money: true },
-        { k: 'vat', label: 'الضريبة', type: 'select', options: ['بدون ضريبة', 'ضريبة ١٤٪'] },
+        { k: 'amount', label: 'إجمالي الفاتورة', type: 'num', money: true },
         { k: 'notes', label: 'ملاحظات', type: 'note' },
         { k: 'status', label: 'الحالة', type: 'status' }
       ]

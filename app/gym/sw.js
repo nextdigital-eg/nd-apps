@@ -1,6 +1,6 @@
 /* gym — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gym-6da641';
-var ASSETS = ["./","index.html","style.css?v=6da641","manifest.webmanifest","domain.js?v=6da641","core.js?v=6da641","license.js?v=6da641","modules.js?v=6da641","views.js?v=6da641","risk.js?v=6da641","campaigns.js?v=6da641","sheets.js?v=6da641","ops.js?v=6da641","export.js?v=6da641","status.js?v=6da641","boot.js?v=6da641","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'gym-b88b38';
+var ASSETS = ["./","index.html","style.css?v=b88b38","manifest.webmanifest","domain.js?v=b88b38","core.js?v=b88b38","license.js?v=b88b38","modules.js?v=b88b38","views.js?v=b88b38","risk.js?v=b88b38","campaigns.js?v=b88b38","sheets.js?v=b88b38","ops.js?v=b88b38","export.js?v=b88b38","billing.js?v=b88b38","status.js?v=b88b38","boot.js?v=b88b38","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

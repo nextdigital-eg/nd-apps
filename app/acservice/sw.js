@@ -1,6 +1,6 @@
 /* acservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'acservice-f11159';
-var ASSETS = ["./","index.html","style.css?v=f11159","manifest.webmanifest","domain.js?v=f11159","core.js?v=f11159","license.js?v=f11159","modules.js?v=f11159","views.js?v=f11159","risk.js?v=f11159","campaigns.js?v=f11159","sheets.js?v=f11159","ops.js?v=f11159","export.js?v=f11159","status.js?v=f11159","boot.js?v=f11159","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'acservice-16d907';
+var ASSETS = ["./","index.html","style.css?v=16d907","manifest.webmanifest","domain.js?v=16d907","core.js?v=16d907","license.js?v=16d907","modules.js?v=16d907","views.js?v=16d907","risk.js?v=16d907","campaigns.js?v=16d907","sheets.js?v=16d907","ops.js?v=16d907","export.js?v=16d907","billing.js?v=16d907","status.js?v=16d907","boot.js?v=16d907","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

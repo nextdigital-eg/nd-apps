@@ -1,6 +1,6 @@
 /* itservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'itservice-f0f3fc';
-var ASSETS = ["./","index.html","style.css?v=f0f3fc","manifest.webmanifest","domain.js?v=f0f3fc","core.js?v=f0f3fc","license.js?v=f0f3fc","modules.js?v=f0f3fc","views.js?v=f0f3fc","risk.js?v=f0f3fc","campaigns.js?v=f0f3fc","sheets.js?v=f0f3fc","ops.js?v=f0f3fc","export.js?v=f0f3fc","status.js?v=f0f3fc","boot.js?v=f0f3fc","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'itservice-242646';
+var ASSETS = ["./","index.html","style.css?v=242646","manifest.webmanifest","domain.js?v=242646","core.js?v=242646","license.js?v=242646","modules.js?v=242646","views.js?v=242646","risk.js?v=242646","campaigns.js?v=242646","sheets.js?v=242646","ops.js?v=242646","export.js?v=242646","billing.js?v=242646","status.js?v=242646","boot.js?v=242646","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

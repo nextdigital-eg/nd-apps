@@ -1,6 +1,6 @@
 /* electronics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'electronics-7e0cfe';
-var ASSETS = ["./","index.html","style.css?v=7e0cfe","manifest.webmanifest","domain.js?v=7e0cfe","core.js?v=7e0cfe","license.js?v=7e0cfe","modules.js?v=7e0cfe","views.js?v=7e0cfe","risk.js?v=7e0cfe","campaigns.js?v=7e0cfe","sheets.js?v=7e0cfe","ops.js?v=7e0cfe","export.js?v=7e0cfe","status.js?v=7e0cfe","boot.js?v=7e0cfe","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'electronics-de38d3';
+var ASSETS = ["./","index.html","style.css?v=de38d3","manifest.webmanifest","domain.js?v=de38d3","core.js?v=de38d3","license.js?v=de38d3","modules.js?v=de38d3","views.js?v=de38d3","risk.js?v=de38d3","campaigns.js?v=de38d3","sheets.js?v=de38d3","ops.js?v=de38d3","export.js?v=de38d3","billing.js?v=de38d3","status.js?v=de38d3","boot.js?v=de38d3","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

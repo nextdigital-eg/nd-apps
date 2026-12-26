@@ -1,6 +1,6 @@
 /* cafe — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cafe-bd2725';
-var ASSETS = ["./","index.html","style.css?v=bd2725","manifest.webmanifest","domain.js?v=bd2725","core.js?v=bd2725","license.js?v=bd2725","modules.js?v=bd2725","views.js?v=bd2725","risk.js?v=bd2725","campaigns.js?v=bd2725","sheets.js?v=bd2725","ops.js?v=bd2725","export.js?v=bd2725","status.js?v=bd2725","boot.js?v=bd2725","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'cafe-f174fd';
+var ASSETS = ["./","index.html","style.css?v=f174fd","manifest.webmanifest","domain.js?v=f174fd","core.js?v=f174fd","license.js?v=f174fd","modules.js?v=f174fd","views.js?v=f174fd","risk.js?v=f174fd","campaigns.js?v=f174fd","sheets.js?v=f174fd","ops.js?v=f174fd","export.js?v=f174fd","billing.js?v=f174fd","status.js?v=f174fd","boot.js?v=f174fd","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

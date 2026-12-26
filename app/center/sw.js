@@ -1,6 +1,6 @@
 /* center — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'center-0296ef';
-var ASSETS = ["./","index.html","style.css?v=0296ef","manifest.webmanifest","domain.js?v=0296ef","core.js?v=0296ef","license.js?v=0296ef","modules.js?v=0296ef","views.js?v=0296ef","risk.js?v=0296ef","campaigns.js?v=0296ef","sheets.js?v=0296ef","ops.js?v=0296ef","export.js?v=0296ef","status.js?v=0296ef","boot.js?v=0296ef","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'center-1ba35b';
+var ASSETS = ["./","index.html","style.css?v=1ba35b","manifest.webmanifest","domain.js?v=1ba35b","core.js?v=1ba35b","license.js?v=1ba35b","modules.js?v=1ba35b","views.js?v=1ba35b","risk.js?v=1ba35b","campaigns.js?v=1ba35b","sheets.js?v=1ba35b","ops.js?v=1ba35b","export.js?v=1ba35b","billing.js?v=1ba35b","status.js?v=1ba35b","boot.js?v=1ba35b","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

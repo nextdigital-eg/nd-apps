@@ -1,6 +1,6 @@
 /* vet — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'vet-5230f4';
-var ASSETS = ["./","index.html","style.css?v=5230f4","manifest.webmanifest","domain.js?v=5230f4","core.js?v=5230f4","license.js?v=5230f4","modules.js?v=5230f4","views.js?v=5230f4","risk.js?v=5230f4","campaigns.js?v=5230f4","sheets.js?v=5230f4","ops.js?v=5230f4","export.js?v=5230f4","status.js?v=5230f4","boot.js?v=5230f4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'vet-c5a20c';
+var ASSETS = ["./","index.html","style.css?v=c5a20c","manifest.webmanifest","domain.js?v=c5a20c","core.js?v=c5a20c","license.js?v=c5a20c","modules.js?v=c5a20c","views.js?v=c5a20c","risk.js?v=c5a20c","campaigns.js?v=c5a20c","sheets.js?v=c5a20c","ops.js?v=c5a20c","export.js?v=c5a20c","billing.js?v=c5a20c","status.js?v=c5a20c","boot.js?v=c5a20c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

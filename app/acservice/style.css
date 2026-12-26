@@ -198,6 +198,47 @@ textarea{min-height:80px;resize:vertical}
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
 
+/* ---------- البنود والفاتورة ---------- */
+.items-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.items-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:300px}
+.items-tbl th{font-size:11px;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);font-weight:700}
+.items-tbl td{padding:4px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.items-tbl input{width:100%;min-width:44px;padding:7px 6px;border:1px solid #dbe3ec;border-radius:9px;font:inherit;font-size:12.5px;background:#fff}
+.items-tbl .it-sum{white-space:nowrap;font-size:11.5px;color:var(--ink2);text-align:left}
+.items-empty td{color:var(--muted);text-align:center;padding:12px 4px;font-size:12px}
+.items-tbl.view td,.items-tbl.view th{padding:7px 4px}
+#print-sheet{display:none}
+.inv-sheet{background:#fff;color:#0f172a;padding:14mm 12mm;max-width:190mm;margin:0 auto;font:14px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px}
+.inv-shop{font-size:19px;font-weight:800}
+.inv-meta{font-size:12px;color:#475569}
+.inv-title{text-align:left}
+.inv-title h1{margin:0;font-size:22px;letter-spacing:.5px}
+.inv-no{font-size:13px;font-weight:800;color:#0f172a}
+.inv-cust{display:flex;justify-content:space-between;background:#f1f5f9;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13px}
+.inv-cust .k{color:#475569}
+.inv-cust .v{font-weight:800}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.inv-tbl th{background:#0f172a;color:#fff;padding:9px 6px;text-align:right;font-size:12.5px}
+.inv-tbl td{padding:9px 6px;border-bottom:1px solid #e2e8f0;font-size:14.5px}
+.inv-tbl .c{text-align:center}
+.inv-tbl .qty b{font-size:16px}
+.inv-tbl .qty .x{font-size:10px;color:#94a3b8;margin-inline-start:2px}
+.inv-tbl .tot{font-weight:800;white-space:nowrap}
+.inv-tot{margin-top:10px;display:flex;flex-direction:column;gap:5px;align-items:stretch;max-width:78mm;margin-inline-start:auto}
+.inv-tot .r{display:flex;justify-content:space-between;gap:14px;font-size:14px;padding:5px 0;border-bottom:1px dashed #e2e8f0}
+.inv-tot .r.grand{border-bottom:0;border-top:2px solid #0f172a;margin-top:4px;padding-top:9px;font-size:18px;font-weight:800}
+.inv-tot .st{font-size:12px;padding:2px 9px;border-radius:999px;background:#eef2f7}
+.inv-foot{margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;font-size:12px;color:#475569;text-align:center}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff!important}
+  body.printing>*:not(#print-sheet){display:none!important}
+  #print-sheet{display:block!important}
+  .inv-sheet{max-width:none;padding:0 4mm;box-shadow:none}
+  .inv-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 /* صف كروت الإحصاء: لو التطبيق عنده كارتين أو ٣ بس، يتوزعوا على العرض كله بدل ما يبقى فيه فراغ */
 @media (min-width:900px){
   .stat-grid:has(> .stat:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
