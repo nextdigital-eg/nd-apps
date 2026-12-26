@@ -1,6 +1,6 @@
 /* workshop — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'workshop-d69bee';
-var ASSETS = ["./","index.html","style.css?v=d69bee","manifest.webmanifest","domain.js?v=d69bee","core.js?v=d69bee","license.js?v=d69bee","modules.js?v=d69bee","views.js?v=d69bee","risk.js?v=d69bee","campaigns.js?v=d69bee","sheets.js?v=d69bee","ops.js?v=d69bee","export.js?v=d69bee","billing.js?v=d69bee","status.js?v=d69bee","approve.js?v=d69bee","booking.js?v=d69bee","boot.js?v=d69bee","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","status.html","approve.html","book.html"];
+var CACHE = 'workshop-b79194';
+var ASSETS = ["./","index.html","style.css?v=b79194","manifest.webmanifest","domain.js?v=b79194","core.js?v=b79194","license.js?v=b79194","modules.js?v=b79194","views.js?v=b79194","risk.js?v=b79194","campaigns.js?v=b79194","sheets.js?v=b79194","ops.js?v=b79194","export.js?v=b79194","billing.js?v=b79194","status.js?v=b79194","approve.js?v=b79194","booking.js?v=b79194","boot.js?v=b79194","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","status.html","approve.html","book.html","qrcode.js?v=1"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

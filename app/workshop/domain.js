@@ -9,6 +9,35 @@ window.DOMAIN = {
   brandSoft: '#fef3c7',
   units: { one: 'أمر شغل', two: 'أمرين', many: 'أوامر' },
   record: { key: 'jobs', label: 'أوامر الشغل', one: 'أمر شغل', title: 'title' },
+  seed: {
+    records: [
+      { title: 'صيانة دورية — تويوتا كورولا', customerId: { ref: 0 }, carId: { ref: 0 }, engineer: 'م. أحمد',
+        items: [{ name: 'فلتر زيت', qty: 1, price: 450 }, { name: 'زيت موتور', qty: 1, price: 900 }, { name: 'مصنعية', qty: 1, price: 500 }],
+        daysAgo: 2, ago: { promised: -2 }, status: 'working' },
+      { title: 'تغيير فرامل — هيونداي إلنترا', customerId: { ref: 1 }, carId: { ref: 1 }, engineer: 'م. سامي',
+        items: [{ name: 'تيل فرامل', qty: 1, price: 1400 }, { name: 'مصنعية', qty: 1, price: 1000 }],
+        daysAgo: 5, ago: { promised: 1 }, status: 'ready' },
+      { title: 'تكييف مش بيبرّد — نيسان صني', customerId: { ref: 2 }, carId: { ref: 2 }, engineer: 'م. أحمد',
+        items: [{ name: 'شحن فريون', qty: 1, price: 900 }],
+        daysAgo: 1, ago: { promised: -3 }, status: 'inspect' },
+      { title: 'سمكرة ودهان — فيات', customerId: { ref: 0 }, carId: { ref: 1 }, engineer: 'م. سامي',
+        items: [{ name: 'سمكرة', qty: 1, price: 4500 }, { name: 'دهان', qty: 1, price: 2000 }],
+        daysAgo: 9, status: 'delivered' }
+    ],
+    payments: [ { r: 3, amount: 6500, daysAgo: 8 }, { r: 1, amount: 1000, daysAgo: 4 } ],
+    mods: {
+      customers: [
+        { name: 'محمد سيد', phone: '01012345678' },
+        { name: 'هدى فؤاد', phone: '01112345678' },
+        { name: 'سامح عادل', phone: '01212345678' }
+      ],
+      cars: [
+        { plate: 'أ ب ج ١٢٣', model: 'تويوتا كورولا' },
+        { plate: 'س ص ع ٤٥٦', model: 'هيونداي إلنترا' },
+        { plate: 'ط ك ل ٧٨٩', model: 'نيسان صني' }
+      ]
+    }
+  },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: true },
   stock: { enabled: false },
@@ -17,10 +46,17 @@ window.DOMAIN = {
   warrantyMonths: 6,
   /* المستحق على العميل = قيمة أوامر الشغل اللي لسه متدفعتش */
   chargesFrom: { mod: 'jobs', field: 'price', ref: 'customerId', where: { field: 'paid', value: 'false' } },
+  ext: {
+    status: { mod: 'jobs', car: 'carId', date: 'dateIn', promise: 'promised', price: 'price', items: 'parts' },
+    approve: { mod: 'jobs' },
+    maintenance: { mod: 'jobs', field: 'nextService', label: 'صيانة مستحقة' },
+    booking: { mod: 'jobs', dateField: 'dateIn', timeField: 'time', serviceMod: '', priceField: 'price', customerMod: 'customers', from: '09:00', to: '18:00', step: 60, days: 7, deposit: 100 }
+  },
   modules: [
     {
       k: 'jobs', t: 'job', label: 'أوامر الشغل', one: 'أمر شغل',
       title: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
+      docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'WO-',
       saleOnDone: true, nav: true,
       statuses: [
         { k: 'received', label: 'مستلم', tone: 'new' },
@@ -36,11 +72,18 @@ window.DOMAIN = {
         { k: 'carId', label: 'العربية', type: 'ref', mod: 'cars' },
         { k: 'complaint', label: 'الشكوى', type: 'note' },
         { k: 'dateIn', label: 'دخلت الورشة', type: 'date' },
+        { k: 'time', label: 'وقت الاستلام', type: 'time' },
         { k: 'promised', label: 'وعد التسليم', type: 'date' },
-        { k: 'price', label: 'قيمة الشغل', type: 'num', money: true },
+        { k: 'price', label: 'قيمة الشغل (قبل الضريبة)', type: 'num', money: true },
+        { k: 'tax', label: 'الضريبة', type: 'num', money: true },
+        { k: 'total', label: 'الإجمالي', type: 'num', money: true },
         { k: 'paid', label: 'متدفع', type: 'select', options: ['false', 'true'] },
         { k: 'delivered', label: 'تاريخ التسليم', type: 'date' },
         { k: 'warrantyEnd', label: 'الضمان لحد', type: 'date' },
+        { k: 'no', label: 'رقم أمر الشغل', type: 'text', no: true },
+        { k: 'items', label: 'البنود (قطع + مصنعية)', type: 'items' },
+        { k: 'engineer', label: 'المهندس المسؤول', type: 'text' },
+        { k: 'nextService', label: 'تذكير الصيانة الجاية', type: 'date' },
         { k: 'parts', label: 'القطع المستخدمة', type: 'note' },
         { k: 'status', label: 'الحالة', type: 'status' }
       ]

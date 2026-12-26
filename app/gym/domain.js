@@ -9,6 +9,28 @@ window.DOMAIN = {
   brandSoft: '#ccfbf1',
   units: { one: 'عضو', two: 'عضوين', many: 'أعضاء' },
   record: { key: 'members', label: 'الأعضاء', one: 'عضو', title: 'name' },
+  seed: {
+    records: [
+      { name: 'علي حسن', phone: '01012345678', daysAgo: 150, status: 'active' },
+      { name: 'سارة محمود', phone: '01112345678', daysAgo: 90, status: 'active' },
+      { name: 'محمود فؤاد', phone: '01212345678', daysAgo: 45, status: 'active' },
+      { name: 'دينا سمير', phone: '01512345678', daysAgo: 20, status: 'active' },
+      { name: 'أحمد عادل', phone: '01098765432', daysAgo: 6, status: 'hold' }
+    ],
+    payments: [ { r: 0, amount: 600, daysAgo: 25 }, { r: 1, amount: 450, daysAgo: 10 }, { r: 2, amount: 300, daysAgo: 4 } ],
+    att: [ { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 }, { r: 3, daysAgo: 2 }, { r: 0, daysAgo: 1 } ],
+    mods: {
+      plans: [
+        { name: 'شهري', price: 300 },
+        { name: '٣ شهور', price: 800 },
+        { name: 'سنوي', price: 2500 }
+      ],
+      subs: [
+        { title: 'اشتراك علي — شهري', price: 300, daysAgo: 12, status: 'active' },
+        { title: 'اشتراك سارة — ٣ شهور', price: 800, daysAgo: 40, status: 'active' }
+      ]
+    }
+  },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: false },
   stock: { enabled: false },

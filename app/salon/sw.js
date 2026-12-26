@@ -1,6 +1,6 @@
 /* salon — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'salon-0cf8de';
-var ASSETS = ["./","index.html","style.css?v=0cf8de","manifest.webmanifest","domain.js?v=0cf8de","core.js?v=0cf8de","license.js?v=0cf8de","modules.js?v=0cf8de","views.js?v=0cf8de","risk.js?v=0cf8de","campaigns.js?v=0cf8de","sheets.js?v=0cf8de","ops.js?v=0cf8de","export.js?v=0cf8de","billing.js?v=0cf8de","status.js?v=0cf8de","approve.js?v=0cf8de","booking.js?v=0cf8de","boot.js?v=0cf8de","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'salon-d30ee3';
+var ASSETS = ["./","index.html","style.css?v=d30ee3","manifest.webmanifest","domain.js?v=d30ee3","core.js?v=d30ee3","license.js?v=d30ee3","modules.js?v=d30ee3","views.js?v=d30ee3","risk.js?v=d30ee3","campaigns.js?v=d30ee3","sheets.js?v=d30ee3","ops.js?v=d30ee3","export.js?v=d30ee3","billing.js?v=d30ee3","status.js?v=d30ee3","approve.js?v=d30ee3","booking.js?v=d30ee3","boot.js?v=d30ee3","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

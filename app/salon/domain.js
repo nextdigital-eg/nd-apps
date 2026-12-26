@@ -9,6 +9,32 @@ window.DOMAIN = {
   brandSoft: '#ccfbf1',
   units: { one: 'موعد', two: 'موعدين', many: 'مواعيد' },
   record: { key: 'appts', label: 'المواعيد', one: 'موعد', title: 'title' },
+  seed: {
+    records: [
+      { title: 'منة إبراهيم — قص وتصفيف', time: '11:00', price: 250, daysAgo: 0, status: 'booked' },
+      { title: 'سارة فؤاد — صبغة كاملة', time: '13:30', price: 700, daysAgo: 0, status: 'booked' },
+      { title: 'هبة سامي — ماني كير', time: '16:00', price: 180, daysAgo: 1, status: 'done' },
+      { title: 'نورهان عادل — بروتين', time: '12:00', price: 1200, daysAgo: 3, status: 'done' },
+      { title: 'مي محمود — تسريح', time: '18:00', price: 300, daysAgo: 5, status: 'noshow' }
+    ],
+    payments: [ { r: 2, amount: 180, daysAgo: 1 }, { r: 3, amount: 600, daysAgo: 3 } ],
+    mods: {
+      clients: [
+        { name: 'منة إبراهيم', phone: '01012345678' },
+        { name: 'سارة فؤاد', phone: '01112345678' },
+        { name: 'هبة سامي', phone: '01212345678' },
+        { name: 'نورهان عادل', phone: '01512345678' },
+        { name: 'مي محمود', phone: '01098765432' }
+      ],
+      services: [
+        { name: 'قص وتصفيف', price: 250 },
+        { name: 'صبغة كاملة', price: 700 },
+        { name: 'ماني كير', price: 180 },
+        { name: 'بروتين', price: 1200 }
+      ],
+      staff: [ { name: 'أميرة', phone: '01001112223' }, { name: 'شيماء', phone: '01112223334' } ]
+    }
+  },
   payments: { enabled: false },
   sales: { enabled: true },
   stock: { enabled: false },
