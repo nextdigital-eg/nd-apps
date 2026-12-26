@@ -40,7 +40,7 @@
 <script src="quran.js?v=5"></script>
 <script src="centers.js?v=5"></script>
 <script src="designs.js?v=5"></script>
-<script src="store.js?v=6"></script>
+<script src="store.js?v=7"></script>
 <script src="../qrcode.js?v=5"></script>
 <script>
 (function () {
@@ -81,9 +81,9 @@
     var html = '<div class="cert" style="' + D.css + ';color:' + D.gold + '">' +
       '<div class="brandline">' + C.name + '</div>' +
       '<h1 style="color:' + D.gold + '">شهادة إتمام مرحلة</h1>' +
-      '<div class="sub" style="color:#5b6b7c">' + cert.stageName + ' — ' + cert.need + ' سور</div>' +
+      '<div class="sub" style="color:#5b6b7c">' + cert.stageName + ' — ' + T.ar(cert.need) + ' سور</div>' +
       '<div class="nm" style="color:#0f172a">' + (S ? S.name : "") + '</div>' +
-      '<div class="txt" style="color:#243244">أتمّ حفظ ' + cert.need + ' سور من كتاب الله، وأتمّ المرحلة بتقدير مشرّف، مع متابعة أسبوعية لحضوره ومراجعته.</div>' +
+      '<div class="txt" style="color:#243244">أتمّ حفظ ' + T.ar(cert.need) + ' سور من كتاب الله، وأتمّ المرحلة بتقدير مشرّف، مع متابعة أسبوعية لحضوره ومراجعته.</div>' +
       '<div class="surahs">' + sur + '</div>' +
       '<div class="foot">' +
         '<div class="sign">المعلّم: ' + cert.teacher + '</div>' +
