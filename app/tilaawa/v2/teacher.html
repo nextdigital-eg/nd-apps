@@ -27,7 +27,7 @@
 <script src="quran.js?v=5"></script>
 <script src="centers.js?v=5"></script>
 <script src="designs.js?v=5"></script>
-<script src="store.js?v=7"></script>
+<script src="store.js?v=8"></script>
 <script src="relay.js?v=5"></script>
 <script>
 (function () {
@@ -55,6 +55,7 @@
 
   var TABS = [{ id: "circle", t: "الحلقة" }, { id: "recs", t: "التسجيلات" }, { id: "all", t: "كل الحلقات" }, { id: "parents", t: "أولياء الأمور" }, { id: "certs", t: "الشهادات" }];
   function render() {
+    clearInterval(window.__recIv);
     app.innerHTML = "";
     var bar = el('<div class="tabs"></div>');
     TABS.forEach(function (x) {
@@ -199,11 +200,16 @@
       if (b) b.addEventListener("click", function () { teacherRecordSheet(); });
     }, 0);
     if (window.RELAY) {
-      window.RELAY.pollRecs().then(function (list) {
-        var fresh = 0;
-        list.forEach(function (o) { if (T.mergeRec(o)) fresh++; });
-        if (fresh) { toast("وصل " + ar(fresh) + " تسميع جديد"); render(); }
-      }).catch(function () {});
+      var pull = function () {
+        window.RELAY.pollRecs().then(function (list) {
+          var fresh = 0;
+          list.forEach(function (o) { if (T.mergeRec(o)) fresh++; });
+          if (fresh) { toast("وصل " + ar(fresh) + " تسميع جديد"); render(); }
+        }).catch(function () {});
+      };
+      pull();
+      clearInterval(window.__recIv);
+      window.__recIv = setInterval(function () { if (tab === "recs") pull(); else clearInterval(window.__recIv); }, 20000);
     }
     return box;
   }
