@@ -307,7 +307,7 @@ function invoiceHTML(r, mod) {
     '<div class="inv-meta">' + esc(pdate(r[dateK] || todayISO())) + '</div></div></div>' +
     '<div class="inv-cust"><span class="k">' + esc(partyLabel(mod)) + '</span><span class="v">' + esc(partyName(r, mod) || '—') + '</span></div>' +
     docExtraRows(r, mod).map(function (x) {
-      return '<div class="inv-cust" style="background:#f8fafc"><span class="k">' + esc(x.k) + '</span><span class="v">' + esc(x.v) + '</span></div>';
+      return '<div class="inv-cust" style="background:var(--bg)"><span class="k">' + esc(x.k) + '</span><span class="v">' + esc(x.v) + '</span></div>';
     }).join('') +
     '<table class="inv-tbl"><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="5" class="c">مفيش بنود</td></tr>') + '</tbody></table>' +

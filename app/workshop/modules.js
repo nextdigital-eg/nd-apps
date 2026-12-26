@@ -200,7 +200,10 @@ function viewModList(m) {
   if (list.length > shown.length) {
     h += '<div class="btn-row mt8"><button class="btn block" data-a="more-rows" type="button">اعرض الباقي (' + arNum(list.length - shown.length) + ')</button></div>';
   }
-  h += '<div class="hintline center mt8">' + arNum(list.length) + ' من ' + arNum(all.length) + ' ' + esc(m.label) + '</div>';
+  /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
+     عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
+  h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
+    esc(m.label) + ' ' + arNum(all.length) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') + '</div>';
   return h;
 }
 
@@ -523,4 +526,27 @@ function viewModRec(m, id) {
     }
   }
   return h;
+}
+
+/* ============================================================
+   تذكير الصيانة بيتكتب على العميل كمان
+   ------------------------------------------------------------
+   أمر شغل فيه «تذكير الصيانة الجاية» + مربوط بعميل → التاريخ بيتنقل
+   لسجل العميل، فالتذكير في الرئيسية بيفضل شغال حتى بعد ما الأمر يتقفل.
+   ============================================================ */
+function carryMaintenance(mod, r) {
+  if (!mod || !r) return false;
+  var nf = (mod.fields || []).filter(function (f) { return f.k === 'nextService'; })[0];
+  if (!nf || !r.nextService) return false;
+  var refF = (mod.fields || []).filter(function (f) {
+    if (f.type !== 'ref' || !f.mod) return false;
+    var cm = MODS().filter(function (x) { return x.k === f.mod; })[0];
+    return cm && (cm.fields || []).some(function (x) { return x.k === 'nextService'; });
+  })[0];
+  if (!refF) return false;
+  var cust = mrec(refF.mod, r[refF.k]);
+  if (!cust || !cust.id) return false;
+  var cur = cust.nextService ? String(cust.nextService) : '';
+  if (String(r.nextService) > cur) { cust.nextService = r.nextService; return true; }
+  return false;
 }

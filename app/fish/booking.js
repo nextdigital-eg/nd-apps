@@ -129,7 +129,7 @@ function bookParse(str) {
 }
 function bookApply(str) {
   var j = bookParse(str);
-  if (!j) return { ok: false, err: 'كود الحجز مش مقروء — اطلب من العميل يبعته تاني' };
+  if (!j) return { ok: false, err: 'الكود مش كامل — خلي العميل يبعتلك الكود من صفحته أو امسح الـQR. (رقم الحجز القصير مرجع للسؤال بس، مش كود يتلزق)' };
   var c = bookCfg() || {}, m = bookMod();
   if (!m) return { ok: false, err: 'الحجز مش متظبط في التطبيق' };
   var df = c.dateField || 'date', tf = c.timeField || 'time';
@@ -168,7 +168,7 @@ function bookApply(str) {
 }
 function bookPasteSheet() {
   return openSheet(sheetHead('كود حجز') +
-    '<div class="note mb8">الصق الكود اللي العميل بعته (يبدأ بـBKG-).</div>' +
+    '<div class="note mb8">الصق الكود الكامل اللي العميل بعته (يبدأ بـBKG- وطويل). رقم الحجز القصير زي BKG-7Q4X2 مرجع للسؤال بس — مش بيتلزق.</div>' +
     '<div class="field"><label for="bkg-code">كود الحجز</label><textarea id="bkg-code" rows="3" dir="ltr" style="font-size:12px"></textarea></div>' +
     '<div id="bkg-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="book-save" type="button">سجّل الحجز</button>' +
@@ -213,7 +213,7 @@ function bookScanSheet() {
           if (txt.indexOf('BKG-') >= 0) {
             stop();
             var res = bookApply(txt);
-            if (msg) { msg.textContent = res.ok ? 'تم تسجيل الحجز ✓' : res.err; msg.className = 'hintline ' + (res.ok ? 'good' : 'bad'); }
+            if (msg) { msg.textContent = res.ok ? 'تم تسجيل الحجز' : res.err; msg.className = 'hintline ' + (res.ok ? 'good' : 'bad'); }
             if (res.ok) { setTimeout(function () { closeSheet(); render(); toast('اتسجل حجز جديد'); }, 700); }
             return;
           }

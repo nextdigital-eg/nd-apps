@@ -161,3 +161,23 @@ function shiftCloseSheet() {
     '<div class="btn-row"><button class="btn primary block" data-a="shift-do-close" type="button">قفل الوردية</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'تقفيل الوردية');
 }
+
+function themeSheet() {
+  var t = themeCfg();
+  var presets = ['#0f766e', '#1d4ed8', '#7c3aed', '#be123c', '#b45309', '#0f172a', '#15803d', '#0e7490'];
+  return openSheet(sheetHead('شكل التطبيق') +
+    '<div class="note mb8">اللون والشعار بيظهروا في كل الشاشات وفي الطباعة.</div>' +
+    '<div class="field"><label>لون المحل</label><div class="swatches">' +
+      presets.map(function (c) {
+        return '<button class="swatch' + (t.c === c ? ' on' : '') + '" style="background:' + c + '" data-a="theme-color" data-c="' + attr(c) + '" type="button" aria-label="' + attr(c) + '"></button>';
+      }).join('') + '</div></div>' +
+    '<div class="field"><label>الشعار</label>' +
+      (t.logo ? '<img src="' + attr(t.logo) + '" alt="شعار المحل" style="width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line)">' : '<div class="hintline">مفيش شعار</div>') +
+      '<div class="btn-row mt8"><label class="btn block" for="f-logo" style="cursor:pointer;text-align:center">' + (t.logo ? 'تغيير الشعار' : 'ارفع شعار') + '</label>' +
+      '<input id="f-logo" type="file" accept="image/*" data-a="logo-pick" hidden>' +
+      (t.logo ? '<button class="btn block" data-a="logo-clear" type="button">شيل الشعار</button>' : '') + '</div></div>' +
+    '<div class="field"><label>الوضع</label><div class="btn-row">' +
+      '<button class="btn block' + (t.dark ? '' : ' primary') + '" data-a="theme-dark" data-v="0" type="button">نهاري</button>' +
+      '<button class="btn block' + (t.dark ? ' primary' : '') + '" data-a="theme-dark" data-v="1" type="button">ليلي</button></div></div>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">تم</button></div>', 'شكل التطبيق');
+}

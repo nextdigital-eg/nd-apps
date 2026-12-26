@@ -40,11 +40,11 @@ window.DOMAIN = {
   sales: { enabled: true },
   stock: { enabled: false },
   attendance: { enabled: false },
+  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'procs', priceField: 'price', customerMod: 'patients', from: '10:00', to: '20:00', step: 30, days: 7, deposit: 50 } },
   shift: false,
   /* المستحق على المريض = مجموع جلسات العلاج */
   chargesFrom: { mod: 'treatments', field: 'price', ref: 'patientId' },
   toothChart: true,
-  ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: '', priceField: 'price', customerMod: 'patients', from: '09:00', to: '20:00', step: 30, days: 7, deposit: 100 } },
   modules: [
     {
       k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',

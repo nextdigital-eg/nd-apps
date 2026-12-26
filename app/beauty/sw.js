@@ -1,6 +1,6 @@
 /* beauty — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'beauty-d2cd0e';
-var ASSETS = ["./","index.html","style.css?v=d2cd0e","manifest.webmanifest","domain.js?v=d2cd0e","core.js?v=d2cd0e","license.js?v=d2cd0e","modules.js?v=d2cd0e","views.js?v=d2cd0e","risk.js?v=d2cd0e","campaigns.js?v=d2cd0e","sheets.js?v=d2cd0e","ops.js?v=d2cd0e","export.js?v=d2cd0e","billing.js?v=d2cd0e","status.js?v=d2cd0e","approve.js?v=d2cd0e","booking.js?v=d2cd0e","boot.js?v=d2cd0e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'beauty-8c2480';
+var ASSETS = ["./","index.html","style.css?v=8c2480","manifest.webmanifest","domain.js?v=8c2480","core.js?v=8c2480","license.js?v=8c2480","modules.js?v=8c2480","views.js?v=8c2480","risk.js?v=8c2480","campaigns.js?v=8c2480","sheets.js?v=8c2480","ops.js?v=8c2480","export.js?v=8c2480","billing.js?v=8c2480","status.js?v=8c2480","approve.js?v=8c2480","booking.js?v=8c2480","search.js?v=8c2480","boot.js?v=8c2480","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

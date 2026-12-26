@@ -1,6 +1,6 @@
 /* accountant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'accountant-7dfd2c';
-var ASSETS = ["./","index.html","style.css?v=7dfd2c","manifest.webmanifest","domain.js?v=7dfd2c","core.js?v=7dfd2c","license.js?v=7dfd2c","modules.js?v=7dfd2c","views.js?v=7dfd2c","risk.js?v=7dfd2c","campaigns.js?v=7dfd2c","sheets.js?v=7dfd2c","ops.js?v=7dfd2c","export.js?v=7dfd2c","billing.js?v=7dfd2c","status.js?v=7dfd2c","approve.js?v=7dfd2c","booking.js?v=7dfd2c","boot.js?v=7dfd2c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'accountant-9d503b';
+var ASSETS = ["./","index.html","style.css?v=9d503b","manifest.webmanifest","domain.js?v=9d503b","core.js?v=9d503b","license.js?v=9d503b","modules.js?v=9d503b","views.js?v=9d503b","risk.js?v=9d503b","campaigns.js?v=9d503b","sheets.js?v=9d503b","ops.js?v=9d503b","export.js?v=9d503b","billing.js?v=9d503b","status.js?v=9d503b","approve.js?v=9d503b","booking.js?v=9d503b","search.js?v=9d503b","boot.js?v=9d503b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -44,7 +44,7 @@ textarea{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:10px;fon
 <script>
 function ar(v){return String(v==null?'':v);}
 var ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],ARDY=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ARDW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-function ad(v){return String(v==null?'':v).replace(/[0-9]/g,function(c){return ARD[+c];}).replace(/,/g,'\u066c');}
+function ad(v){return String(v==null?'':v);}   /* أرقام لاتينية زي باقي التطبيقات */
 function pad2(n){return (n<10?'0':'')+n;}
 function adate(iso){
   var s=String(iso||''); if(!s) return '';
@@ -108,7 +108,7 @@ else {
     };
     document.getElementById('cp').onclick=function(){
       var t=document.getElementById('cd').textContent;
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ✓';}).catch(function(){});}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ';}).catch(function(){});}
     };
   }
   document.getElementById('yes').onclick=function(){send(true);};

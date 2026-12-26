@@ -260,7 +260,7 @@
       '.sp-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #eef2f7}' +
       '.sp-nm{flex:1 1 auto;min-width:40px;font:700 13px/1.4 system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '.sp-pr{font:700 12px/1 system-ui;color:#64748b;white-space:nowrap}' +
-      '.sp-sel{flex:0 0 auto;width:auto;max-width:96px;font:700 12px/1 system-ui;padding:6px 8px;border-radius:9px;border:1px solid #dbe3ec;background:#fff;color:#0f172a}';
+      '.sp-sel{flex:0 0 auto;width:auto;max-width:96px;font:700 12px/1 system-ui;padding:6px 8px;border-radius:9px;border:1px solid #dbe3ec;background:var(--card);color:#0f172a}';
     document.head.appendChild(st);
   }
 

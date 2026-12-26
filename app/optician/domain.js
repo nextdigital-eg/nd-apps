@@ -41,24 +41,14 @@ window.DOMAIN = {
     "type": "num"
    },
    {
+    "k": "nextService",
+    "label": "تذكير الصيانة الجاية",
+    "type": "date"
+   },
+   {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
-   },
-   {
-    "k": "sph",
-    "label": "مقاس العين (SPH)",
-    "type": "text"
-   },
-   {
-    "k": "cyl",
-    "label": "CYL",
-    "type": "text"
-   },
-   {
-    "k": "axis",
-    "label": "AXIS",
-    "type": "text"
    }
   ]
  },
@@ -86,21 +76,30 @@ window.DOMAIN = {
     "price": 850,
     "cost": 560,
     "qty": 12,
-    "min": 4
+    "min": 4,
+    "ago": {
+     "nextService": -4
+    }
    },
    {
     "name": "نظارة طبية حريمي",
     "price": 900,
     "cost": 600,
     "qty": 10,
-    "min": 4
+    "min": 4,
+    "ago": {
+     "nextService": -25
+    }
    },
    {
     "name": "نظارة شمس رجالي",
     "price": 650,
     "cost": 420,
     "qty": 8,
-    "min": 3
+    "min": 3,
+    "ago": {
+     "nextService": -11
+    }
    },
    {
     "name": "نظارة شمس حريمي",
@@ -184,239 +183,13 @@ window.DOMAIN = {
     "daysAgo": 3
    }
   ],
-  "att": [],
-  "mods": {
-   "exams": [
-    {
-     "r": 0,
-     "name": "كشف — أ. منى",
-     "sph": "-٢.٠٠ / -٢.٢٥",
-     "cyl": "-٠.٧٥",
-     "axis": "٩٠",
-     "add": "—",
-     "daysAgo": 1
-    },
-    {
-     "r": 1,
-     "name": "كشف — أ. حسن",
-     "sph": "+١.٥٠",
-     "cyl": "—",
-     "axis": "—",
-     "add": "+٢.٠٠",
-     "daysAgo": 2
-    }
-   ],
-   "lens": [
-    {
-     "name": "-٢.٠٠",
-     "kind": "بلو لايت",
-     "qty": 2,
-     "min": 4,
-     "cost": 180,
-     "price": 350
-    },
-    {
-     "name": "-٢.٢٥",
-     "kind": "بلو لايت",
-     "qty": 3,
-     "min": 3,
-     "cost": 180,
-     "price": 350
-    },
-    {
-     "name": "+١.٥٠",
-     "kind": "متعددة البؤر",
-     "qty": 1,
-     "min": 2,
-     "cost": 420,
-     "price": 750
-    }
-   ],
-   "lab": [
-    {
-     "r": 0,
-     "frame": "فريم تيتانيوم",
-     "lens": "بلو لايت -٢.٠٠",
-     "rx": "SPH -٢.٠٠ / CYL -٠.٧٥",
-     "lab": "معمل النور",
-     "status": "في المعمل",
-     "price": 1800,
-     "daysAgo": 2
-    }
-   ],
-   "appts": [
-    {
-     "r": 2,
-     "doctor": "د. سامي",
-     "reason": "كشف نظر",
-     "time": "17:00",
-     "status": "مؤكد",
-     "daysAgo": 0
-    }
-   ],
-   "suppliers": [
-    {
-     "name": "معمل النور",
-     "phone": "01000335511",
-     "terms": "أسبوع"
-    }
-   ]
-  }
+  "att": []
  },
- "mods": [
-  {
-   "k": "exams",
-   "t": "list",
-   "label": "كشف المقاسات",
-   "one": "كشف",
-   "home": true,
-   "homeTitle": "كشوف النهاردة",
-   "hint": "مقاس كل عين — ووصفة النظارة",
-   "fields": [
-    {
-     "k": "name",
-     "label": "العميل/الكشف",
-     "req": true
-    },
-    {
-     "k": "sph",
-     "label": "SPH"
-    },
-    {
-     "k": "cyl",
-     "label": "CYL"
-    },
-    {
-     "k": "axis",
-     "label": "AXIS"
-    },
-    {
-     "k": "add",
-     "label": "ADD"
-    }
-   ]
-  },
-  {
-   "k": "lens",
-   "t": "stock",
-   "label": "مخزون العدسات بالدرجة",
-   "one": "درجة",
-   "unit": "عدسة",
-   "home": true,
-   "homeTitle": "درجات ناقصة",
-   "customer": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "الدرجة",
-     "req": true
-    },
-    {
-     "k": "kind",
-     "label": "النوع",
-     "type": "select",
-     "options": [
-      "عادية",
-      "بلو لايت",
-      "فوتوكروميك",
-      "متعددة البؤر"
-     ]
-    }
-   ]
-  },
-  {
-   "k": "lab",
-   "t": "flow",
-   "label": "طلبات المعمل",
-   "one": "طلب",
-   "home": true,
-   "homeTitle": "طلبات عند المعمل",
-   "statuses": [
-    {
-     "k": "اتطلب",
-     "label": "اتطلب",
-     "tone": "new"
-    },
-    {
-     "k": "في المعمل",
-     "label": "في المعمل",
-     "tone": "active"
-    },
-    {
-     "k": "وصل",
-     "label": "وصل",
-     "tone": "active"
-    },
-    {
-     "k": "اتسلّم",
-     "label": "اتسلّم",
-     "tone": "done"
-    }
-   ],
-   "fields": [
-    {
-     "k": "frame",
-     "label": "النظارة/الفريم"
-    },
-    {
-     "k": "lens",
-     "label": "العدسة"
-    },
-    {
-     "k": "rx",
-     "label": "المقاس"
-    },
-    {
-     "k": "lab",
-     "label": "المعمل"
-    }
-   ],
-   "priceLabel": "قيمة الطلب",
-   "wa": "أهلاً {name}، نظارتك في {shop}: «{status}». جاهزة للاستلام."
-  },
-  {
-   "k": "appts",
-   "t": "sched",
-   "label": "مواعيد الكشف",
-   "one": "ميعاد",
-   "fields": [
-    {
-     "k": "doctor",
-     "label": "الدكتور"
-    },
-    {
-     "k": "reason",
-     "label": "السبب"
-    }
-   ]
-  },
-  {
-   "k": "suppliers",
-   "t": "list",
-   "label": "الموردين",
-   "one": "مورد",
-   "customer": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "المورد",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    },
-    {
-     "k": "terms",
-     "label": "السداد"
-    }
-   ]
+ "ext": {
+  "maintenance": {
+   "mod": "items",
+   "field": "nextService",
+   "label": "صيانة مستحقة"
   }
- ],
- "tabs": [
-  "exams",
-  "lens",
-  "lab"
- ]
+ }
 };

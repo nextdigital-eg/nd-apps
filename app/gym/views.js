@@ -161,6 +161,21 @@ function viewHome() {
         : '<button class="alert-chip" data-a="tab" data-tab="' + attr(a.tab) + '" type="button">' + inner + '</button>';
     }).join('') + '</div>';
   }
+  if (typeof maintOn === 'function' && maintOn()) {
+      var ml = maintList();
+      if (ml.length) {
+        var mm = modOf(maintCfg().mod || (maintCfg().mods && maintCfg().mods[0] && maintCfg().mods[0].mod));
+        h += '<div class="sec"><div class="sec-head"><h2>' + esc(maintCfg().label || 'صيانة مستحقة') + '</h2><span class="hint">' + fmtNum(ml.length) + '</span></div><div class="card tight">' +
+          ml.slice(0, 8).map(function (r) {
+            var fm = r.__field || maintCfg().field;
+            var rm = (r.__mod ? modOf(r.__mod) : mm) || mm;
+            var dd = daysTo(r[fm]);
+            var when = dd < 0 ? ('متأخرة ' + fmtNum(Math.abs(dd)) + ' يوم') : dd === 0 ? 'النهاردة' : ('بعد ' + fmtNum(dd) + ' يوم');
+            var ttl = rm && rm.k === (D().record || {}).key ? recTitle(r) : rowTitle(rm, r);
+            return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(rm.k) + '"><div class="l-main"><div class="l-title">' + esc(ttl) + '</div><div class="l-sub">' + esc(when) + ' · ' + esc(fullDate(r[fm])) + '</div></div><span class="st ' + (dd < 0 ? 'noshow' : 'booked') + '">صيانة</span></div>';
+          }).join('') + '</div></div>';
+      }
+    }
   if (mods.length === 1) {
     h += viewHomeSingle(mods[0]);
   } else {
@@ -172,18 +187,6 @@ function viewHome() {
         (m.statuses.length ? '<div class="k">' + statNum(open) + ' مفتوح</div>' : '') + '</button>';
     }).join('') + '</div>';
     h += attSectionHTML(attModule());
-    if (typeof maintOn === 'function' && maintOn()) {
-      var ml = maintList();
-      if (ml.length) {
-        var mm = modOf(maintCfg().mod);
-        h += '<div class="sec"><div class="sec-head"><h2>' + esc(maintCfg().label || 'صيانة مستحقة') + '</h2><span class="hint">' + fmtNum(ml.length) + '</span></div><div class="card tight">' +
-          ml.slice(0, 8).map(function (r) {
-            var dd = daysTo(r[maintCfg().field]);
-            var when = dd < 0 ? ('متأخرة ' + fmtNum(Math.abs(dd)) + ' يوم') : dd === 0 ? 'النهاردة' : ('بعد ' + fmtNum(dd) + ' يوم');
-            return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(mm.k) + '"><div class="l-main"><div class="l-title">' + esc(recTitle(r)) + '</div><div class="l-sub">' + esc(when) + ' · ' + esc(fullDate(r[maintCfg().field])) + '</div></div><span class="st ' + (dd < 0 ? 'noshow' : 'booked') + '">صيانة</span></div>';
-          }).join('') + '</div></div>';
-      }
-    }
     var recent = [];
     mods.forEach(function (m) {
       mrecs(m.k).forEach(function (r) { recent.push({ m: m, r: r, d: String(r[m.date] || r.since || '').slice(0, 10) }); });
@@ -365,8 +368,10 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>الحماية والنسخ</h2></div><div class="card">' +
     '<div class="kv"><span class="k">قفل الشاشة</span><span class="v">' + ((DB.meta || {}).pin ? 'شغال' : 'متوقف') + '</span></div>' +
     '<div class="kv"><span class="k">آخر حفظ</span><span class="v mono">' + esc(lastSavedText()) + '</span></div>' +
+    '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
-    '<div class="btn-row mt12"><button class="btn block" data-a="bill-settings" type="button">إعدادات الفاتورة (ضريبة وخصم وترقيم)</button></div>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="theme-open" type="button">شكل التطبيق (لون وشعار ووضع ليلي)</button></div>' +
+    '<div class="btn-row mt8"><button class="btn block" data-a="bill-settings" type="button">إعدادات الفاتورة (ضريبة وخصم وترقيم)</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="pin-set" type="button">' + ((DB.meta || {}).pin ? 'تغيير الرقم السري' : 'تشغيل قفل الشاشة') + '</button></div>' +
     '<div class="btn-row"><button class="btn block" data-a="backup" type="button">تنزيل نسخة احتياطية</button>' +
     '<button class="btn block" data-a="restore" type="button">استرجاع نسخة</button></div>' +
@@ -402,11 +407,14 @@ function render(keep) {
     var cm = UI.mod ? modOf(UI.mod) : MODS()[0];
     var rr = mrec(cm.k, UI.rec);
     $('#topbar').innerHTML = '<div class="row-between"><div><h1>' + esc(rowTitle(cm, rr)) + '</h1><div class="sub">' + esc(rowSub(cm, rr)) + '</div></div>' +
-      '<button class="back" data-a="back" type="button" aria-label="رجوع">‹</button></div>';
+      '<div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' +
+      (typeof bellHTML === 'function' ? bellHTML() : '') +
+      '<button class="back" data-a="back" type="button" aria-label="رجوع">‹</button></div></div>';
   } else {
     var d = new Date();
-    $('#topbar').innerHTML = '<div class="row-between"><div><h1>' + esc(s.name || D().name) + '</h1>' +
-      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="pill">' + esc(DAYS[d.getDay()]) + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + '</div></div>';
+    var _lg = (typeof themeCfg === 'function' ? themeCfg().logo : '');
+    $('#topbar').innerHTML = '<div class="row-between"><div>' + (_lg ? '<img class="brand-logo" src="' + attr(_lg) + '" alt="">' : '') + '<h1>' + esc(s.name || D().name) + '</h1>' +
+      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(DAYS[d.getDay()]) + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + '</div></div>';
   }
   /* التاب بار بيتبني من الموديولات */
   var tabs = tabDefs(), cur = UI.rec ? '' : (UI.tab.indexOf('mod:') === 0 ? UI.tab : UI.tab);
@@ -428,4 +436,11 @@ function render(keep) {
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
   else v.innerHTML = viewMore();
   if (!keep) window.scrollTo(0, 0);
+}
+
+/* سطر الإصدار — للمطور والدعم بس، مش على وش التطبيق */
+function appVersionLine() {
+  var b = (typeof window !== 'undefined' && window.ND_BUILD) ? String(window.ND_BUILD) : '';
+  var v = (typeof APP_VER !== 'undefined') ? APP_VER : '';
+  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.6') + (v ? ' · محرّك ' + v : '') + (b ? ' · بناء ' + b : '');
 }

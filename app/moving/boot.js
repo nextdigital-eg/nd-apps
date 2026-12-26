@@ -27,6 +27,7 @@ function openApp() {
     DB = blank(); migrate();
   }
   migrate();
+  if (typeof applyTheme === 'function') applyTheme();
   snapshot(false);
   if (DB.meta && DB.meta.pin) showLock(); else startApp();
 }
@@ -157,6 +158,7 @@ function onClick(e) {
       pr.statusAt = new Date().toISOString();
       var pickS = pm.statuses.filter(function (z) { return z.k === el.dataset.status; })[0];
       var sold2 = maybeRecordSale(pm, pr, pickS);
+      carryMaintenance(pm, pr);
       save(); closeSheet(); render(); toast('اتغيرت الحالة' + (sold2 ? ' — واتسجل في المبيعات' : ''));
       break;
     }
@@ -559,6 +561,36 @@ function onClick(e) {
     case 'export-pdf': exportPDF(); break;
     case 'export-csv': exportCSV(); break;
     case 'edit-shop': shopSheet(); break;
+    case 'search-open': searchSheet(); break;
+    case 'bell-open': bellSheet(); break;
+    case 'search-open-rec': closeSheet(); UI.mod = mk || UI.mod; UI.rec = id; UI.tab = 'mod:' + (mk || UI.mod); render(); break;
+    case 'theme-open': themeSheet(); break;
+    case 'theme-color': themeSave({ c: String(b.dataset.c || '') }); themeSheet(); break;
+    case 'theme-dark': themeSave({ dark: String(b.dataset.v) === '1' }); themeSheet(); break;
+    case 'logo-clear': themeSave({ logo: '' }); themeSheet(); break;
+    case 'logo-pick': {
+      var fi = document.getElementById('f-logo');
+      var f2 = fi && fi.files && fi.files[0];
+      if (!f2) break;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var cv = document.createElement('canvas'), sz = 120;
+          cv.width = sz; cv.height = sz;
+          var cx = cv.getContext('2d');
+          var k = Math.max(sz / im.width, sz / im.height);
+          cx.drawImage(im, (sz - im.width * k) / 2, (sz - im.height * k) / 2, im.width * k, im.height * k);
+          themeSave({ logo: cv.toDataURL('image/png') });
+          themeSheet(); render();
+          toast('اتحفظ الشعار');
+        };
+        im.onerror = function () { toast('الصورة مش مقروءة', true); };
+        im.src = String(rd.result);
+      };
+      rd.readAsDataURL(f2);
+      break;
+    }
     case 'save-shop': {
       DB.settings.name = ($('#f-sname').value || '').trim() || D().name;
       DB.settings.phone = ($('#f-sphone').value || '').trim();

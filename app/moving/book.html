@@ -131,11 +131,11 @@ else {
         (j.sv?'<div class="kv"><span class="k">الخدمة</span><span class="v">'+esc(j.sv)+'</span></div>':'')+
         '<div class="kv"><span class="k">الاسم</span><span class="v">'+esc(j.n)+'</span></div>'+
         (Number(D.dep)?'<div class="kv"><span class="k">العربون</span><span class="v">'+money(D.dep)+' — بانتظار التأكيد</span></div>':'')+
-        '<div class="short">رقم حجزك: <b dir="ltr">'+esc(shortCode(code))+'</b></div>'+
+        '<div class="short">رقم حجزك (مرجع للسؤال بس): <b dir="ltr">'+esc(shortCode(code))+'</b></div>'+
         '<div style="font-weight:800;margin:12px 0 4px">ورّي الـQR ده للمحل</div>'+
         '<div class="qrbox" id="cq"><div class="hintline">بيجهّز الكود…</div></div>'+
         '<button class="btn" id="wa">ابعته على واتساب</button>'+
-        '<button class="btn ghost" id="cp">انسخ الكود</button>'+
+        '<button class="btn ghost" id="cp">انسخ الكود الكامل</button>'+
         '<div class="code" id="cd" hidden>'+esc(code)+'</div>'+
         '<div class="note">المحل بيمسح الكود بكاميرا التطبيق فيظهر الحجز عنده على طول.</div></div>';
       (function(){var sc=document.createElement('script');sc.src='qrcode.js?v=1';sc.onload=function(){
@@ -149,7 +149,7 @@ else {
       };
       document.getElementById('cp').onclick=function(){
         var t=document.getElementById('cd').textContent;
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ✓';});
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ';});
       };
     };
   }

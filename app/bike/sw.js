@@ -1,6 +1,6 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-014aba';
-var ASSETS = ["./","index.html","style.css?v=014aba","manifest.webmanifest","domain.js?v=014aba","core.js?v=014aba","license.js?v=014aba","modules.js?v=014aba","views.js?v=014aba","risk.js?v=014aba","campaigns.js?v=014aba","sheets.js?v=014aba","ops.js?v=014aba","export.js?v=014aba","billing.js?v=014aba","status.js?v=014aba","approve.js?v=014aba","booking.js?v=014aba","boot.js?v=014aba","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'bike-481406';
+var ASSETS = ["./","index.html","style.css?v=481406","manifest.webmanifest","domain.js?v=481406","core.js?v=481406","license.js?v=481406","modules.js?v=481406","views.js?v=481406","risk.js?v=481406","campaigns.js?v=481406","sheets.js?v=481406","ops.js?v=481406","export.js?v=481406","billing.js?v=481406","status.js?v=481406","approve.js?v=481406","booking.js?v=481406","search.js?v=481406","boot.js?v=481406","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

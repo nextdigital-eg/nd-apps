@@ -41,6 +41,11 @@ window.DOMAIN = {
     "type": "num"
    },
    {
+    "k": "nextService",
+    "label": "تذكير الصيانة الجاية",
+    "type": "date"
+   },
+   {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
@@ -71,21 +76,30 @@ window.DOMAIN = {
     "price": 12500,
     "cost": 10800,
     "qty": 3,
-    "min": 2
+    "min": 2,
+    "ago": {
+     "nextService": -4
+    }
    },
    {
     "name": "تلاجة ١٤ قدم",
     "price": 18500,
     "cost": 16000,
     "qty": 2,
-    "min": 2
+    "min": 2,
+    "ago": {
+     "nextService": -25
+    }
    },
    {
     "name": "بوتاجاز ٥ شعلة",
     "price": 9800,
     "cost": 8300,
     "qty": 4,
-    "min": 2
+    "min": 2,
+    "ago": {
+     "nextService": -11
+    }
    },
    {
     "name": "مكيف ١.٥ حصان",
@@ -178,190 +192,11 @@ window.DOMAIN = {
   ],
   "att": []
  },
- "mods": [
-  {
-   "k": "jobs",
-   "t": "job",
-   "label": "أوردرات الصيانة",
-   "one": "أوردر",
-   "kpi": "open",
-   "kpiLabel": "أوردر مفتوح",
-   "statuses": [
-    "جديد",
-    "شغال",
-    "مستني قطع",
-    "خلص",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "y",
-    "g",
-    "n"
-   ],
-   "warrantyDays": 30,
-   "wa": "أهلاً {name}، جهازك في {shop}: {status}. التسليم {due}. القيمة {price}.",
-   "quick": [
-    {
-     "label": "إصلاح شاشة",
-     "price": 700,
-     "issue": "إصلاح شاشة"
-    },
-    {
-     "label": "لوحة بور",
-     "price": 450,
-     "issue": "تغيير لوحة بور"
-    }
-   ],
-   "seed": [
-    {
-     "r": 0,
-     "device": "تلفزيون ٥٥ بوصة",
-     "issue": "الشاشة مكسورة",
-     "tech": "كريم",
-     "price": 1800,
-     "dueIn": 1,
-     "status": "مستني قطع",
-     "daysAgo": 2
-    },
-    {
-     "r": 2,
-     "device": "رسيفر",
-     "issue": "مش بيفتح",
-     "tech": "كريم",
-     "price": 200,
-     "status": "اتسلّم",
-     "deliveredAgo": 1,
-     "warrantyDays": 30,
-     "daysAgo": 3
-    }
-   ],
-   "noRec": true,
-   "fields": [
-    {
-     "k": "cname",
-     "label": "اسم العميل",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "موبايل العميل",
-     "type": "tel"
-    }
-   ],
-   "deviceLabel": "الجهاز"
-  },
-  {
-   "k": "installs",
-   "t": "install",
-   "label": "تركيبات وتوصيل",
-   "one": "تركيب",
-   "icon": "install",
-   "seed": [
-    {
-     "r": 1,
-     "dateIn": 0,
-     "time": "15:00",
-     "address": "العجمي — البيطاش",
-     "driver": "كريم",
-     "price": 250,
-     "status": "مجدول"
-    },
-    {
-     "r": 4,
-     "dateIn": 2,
-     "time": "11:00",
-     "address": "المنتزه — شارع جمال عبد الناصر",
-     "driver": "كريم",
-     "price": 350,
-     "status": "مجدول"
-    }
-   ],
-   "noRec": true,
-   "fields": [
-    {
-     "k": "cname",
-     "label": "اسم العميل",
-     "type": "text"
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    }
-   ]
-  },
-  {
-   "k": "parts",
-   "t": "part",
-   "label": "قطع غيار",
-   "one": "قطعة",
-   "kpi": "value",
-   "kpiLabel": "قيمة قطع الغيار",
-   "seed": [
-    {
-     "name": "شاشة ٥٥ بوصة",
-     "qty": 1,
-     "min": 1,
-     "cost": 1200,
-     "price": 1800,
-     "supplier": "قطع غيار الشاشات"
-    },
-    {
-     "name": "لوحة بور",
-     "qty": 3,
-     "min": 2,
-     "cost": 280,
-     "price": 450,
-     "supplier": "قطع غيار الشاشات"
-    }
-   ]
-  },
-  {
-   "k": "units",
-   "t": "asset",
-   "label": "أجهزة العملاء",
-   "one": "جهاز",
-   "icon": "asset",
-   "seed": [
-    {
-     "r": 0,
-     "brand": "سامسونج",
-     "model": "AU7000",
-     "serial": "SM-77120",
-     "installDate": "2023-11-02"
-    }
-   ],
-   "noRec": true,
-   "fields": [
-    {
-     "k": "cname",
-     "label": "اسم العميل",
-     "type": "text"
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    }
-   ]
-  },
-  {
-   "k": "staff",
-   "t": "staff",
-   "label": "الفنيين",
-   "one": "فني",
-   "icon": "staff",
-   "seed": [
-    {
-     "name": "كريم",
-     "phone": "01099887766",
-     "role": "فني إلكترونيات",
-     "pct": 15
-    }
-   ]
+ "ext": {
+  "maintenance": {
+   "mod": "items",
+   "field": "nextService",
+   "label": "صيانة مستحقة"
   }
- ]
+ }
 };

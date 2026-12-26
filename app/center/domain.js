@@ -41,9 +41,7 @@ window.DOMAIN = {
   sales: { enabled: false },
   stock: { enabled: false },
   attendance: { enabled: true, label: 'حضور النهاردة' },
-  ext: {
-    risk: { mod: 'students', label: 'في خطر' }
-  },
+  ext: { risk: { mod: 'students', label: 'في خطر' } },
   shift: false,
   modules: [
     {

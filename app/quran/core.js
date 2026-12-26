@@ -5,7 +5,7 @@
 'use strict';
 var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-var APP_VER = 2, BUILD_ID = 'dev';
+var APP_VER = 2, APP_REL = '3.6', BUILD_ID = 'dev';
 var DB = null;
 var UI = { tab: 'home', q: '', filter: 'all', rec: null, mod: '', month: '', locked: false, campSeg: null, campShow: false, more: '' };
 var SAVE_STATE = { at: 0, ok: true, msg: '' };
@@ -72,7 +72,23 @@ document.addEventListener('input', function (e) {
 }, true);
 
 /* ---------- أرقام وتواريخ ---------- */
-function arNum(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); }); }
+/* كل الأرقام اللي بتظهر في واجهة التطبيقات لاتينية (0-9).
+   السبب: ٥ العربية-هندية بتتكتب دايرة فبتتقري صفر — لبس حقيقي على المحل.
+   النقطة الواحدة دي هي اللي بتمر منها كل الأرقام المعروضة. */
+
+/* ============================================================
+   أيقونات SVG مرسومة جوّه الكود — مش إيموجي ومش رموز خطوط
+   (الإيموجي بيتحوّل مربع فاضي على أجهزة كتير، وخصوصًا أندرويد قديم)
+   كل أيقونة بتاخد currentColor فبتشتغل في الوضعين.
+   ============================================================ */
+var SVG_ICON = {
+  search: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+function arNum(v) { return String(v == null ? '' : v); }
 /* تنسيق رقم بفاصلة الآلاف من غير toLocaleString (أسرع بكتير على الموبايلات الضعيفة) */
 function groupNum(v) {
   var n = Math.round(num(v) * 100) / 100;
@@ -104,7 +120,7 @@ function creditHref() {
 function fmtNum(v) {
   var n = num(v);
   if (v === '' || v === null || v === undefined || !isFinite(n)) return arNum(String(v == null ? '' : v));
-  return arNum(groupNum(n)).replace(/,/g, '\u066c');
+  return groupNum(n);
 }
 function money(v) {
   var n = Math.round(num(v) * 100) / 100;
@@ -210,7 +226,28 @@ function maintCfg() { var e = D().ext || {}; return e.maintenance || null; }
 function maintOn() { return !!maintCfg(); }
 function maintList(days) {
   var c = maintCfg();
-  if (!c || !c.mod || !c.field) return [];
+  if (!c) return [];
+  /* أكتر من موديول (عميل + أمر شغل): بنجمعهم وبنشيل التكرار */
+  var mods = Array.isArray(c.mods) ? c.mods : null;
+  if (mods && mods.length) {
+    var lim0 = days == null ? 14 : days, seen = {}, out0 = [];
+    mods.forEach(function (mc) {
+      if (!mc || !mc.mod || !mc.field) return;
+      mrecs(mc.mod).forEach(function (r) {
+        if (!r[mc.field]) return;
+        var d0 = daysTo(r[mc.field]);
+        if (d0 == null || d0 > lim0) return;
+        var key = mc.mod + ':' + r.id;
+        if (seen[key]) return;
+        seen[key] = 1;
+        out0.push(Object.assign({}, r, { __mod: mc.mod, __field: mc.field }));
+      });
+    });
+    return out0.sort(function (a, b) {
+      return String(a[a.__field]).localeCompare(String(b[b.__field]));
+    });
+  }
+  if (!c.mod || !c.field) return [];
   var lim = days == null ? 14 : days;
   return mrecs(c.mod).filter(function (r) {
     if (!r[c.field]) return false;
@@ -431,6 +468,10 @@ function seedModules() {
       r.id = uid('rc');
       if (r.daysAgo != null) { r.since = shiftISO(todayISO(), -r.daysAgo); delete r.daysAgo; }
       if (r.inDays != null) { r.due = shiftISO(todayISO(), r.inDays); delete r.inDays; }
+      if (r.ago && typeof r.ago === 'object') {
+        Object.keys(r.ago).forEach(function (k2) { r[k2] = shiftISO(todayISO(), -Number(r.ago[k2]) || 0); });
+        delete r.ago;
+      }
       return r;
     });
     DB.data[m.k] = made[m.k];
@@ -732,7 +773,7 @@ function sheetKeys(e) {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 function sheetHead(t) {
-  return '<h3 id="sheet-title">' + esc(t) + '<button class="x" data-a="close-sheet" type="button" aria-label="إغلاق">✕</button></h3>';
+  return '<h3 id="sheet-title">' + esc(t) + '<button class="x" data-a="close-sheet" type="button" aria-label="إغلاق">' + SVG_ICON.close + '</button></h3>';
 }
 function waPhone(phone) {
   var d = normDigits(phone).replace(/\D/g, '');
@@ -785,4 +826,42 @@ function download(name, data, mime) {
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     return true;
   } catch (e) { toast('التنزيل مش مسموح هنا', true); return false; }
+}
+
+/* ============================================================
+   الثيم: لون المحل + شعار + وضع ليلي — محفوظ في الإعدادات
+   ============================================================ */
+function themeCfg() {
+  var t = (DB && DB.settings && DB.settings.theme) || {};
+  return { c: String(t.c || ''), dark: !!t.dark, logo: String(t.logo || '') };
+}
+function hexMix(hex, withHex, p) {
+  var h = String(hex || '').replace('#', ''), w = String(withHex || '').replace('#', '');
+  if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return hex;
+  var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  var wr = parseInt(w.slice(0, 2), 16) || 0, wg = parseInt(w.slice(2, 4), 16) || 0, wb = parseInt(w.slice(4, 6), 16) || 0;
+  function m(a, c) { return Math.round(a + (c - a) * p); }
+  return '#' + [m(r, wr), m(g, wg), m(b, wb)].map(function (x) { return ('0' + Math.max(0, Math.min(255, x)).toString(16)).slice(-2); }).join('');
+}
+function applyTheme() {
+  if (typeof document === 'undefined') return;
+  var t = themeCfg(), root = document.documentElement;
+  root.setAttribute('data-theme', t.dark ? 'dark' : 'light');
+  if (t.c) {
+    root.style.setProperty('--brand', t.c);
+    root.style.setProperty('--brand-d', hexMix(t.c, '#000000', 0.22));
+    root.style.setProperty('--brand-soft', t.dark ? hexMix(t.c, '#000000', 0.65) : hexMix(t.c, '#ffffff', 0.86));
+  } else {
+    root.style.removeProperty('--brand');
+    root.style.removeProperty('--brand-d');
+    root.style.removeProperty('--brand-soft');
+  }
+}
+function themeSave(patch) {
+  DB.settings = DB.settings || {};
+  DB.settings.theme = Object.assign(themeCfg(), DB.settings.theme || {}, patch || {});
+  save({ quiet: true });
+  applyTheme();
+  return themeCfg();
 }

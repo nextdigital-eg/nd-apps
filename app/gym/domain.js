@@ -35,6 +35,7 @@ window.DOMAIN = {
   sales: { enabled: false },
   stock: { enabled: false },
   attendance: { enabled: true, label: 'حضور النهاردة' },
+  ext: { booking: { mod: 'bookings', dateField: 'date', timeField: 'time', serviceMod: 'plans', priceField: 'price', customerMod: 'members', from: '08:00', to: '22:00', step: 60, days: 7, deposit: 50 } },
   shift: false,
   /* المستحق على العضو = الاشتراكات اللي لسه متدفعتش */
   chargesFrom: { mod: 'subs', field: 'price', ref: 'memberId', where: { field: 'paid', value: false } },
@@ -70,6 +71,25 @@ window.DOMAIN = {
         { k: 'price', label: 'القيمة', type: 'num', money: true },
         { k: 'paid', label: 'متدفع', type: 'select', options: ['false', 'true'] },
         { k: 'status', label: 'الحالة', type: 'status' }
+      ]
+    },
+    {
+      k: 'bookings', t: 'appt', label: 'حجوزات الحصة', one: 'حجز', title: 'title',
+      date: 'date', price: 'price', priceLabel: 'قيمة الحصة', nav: true,
+      statuses: [
+        { k: 'booked', label: 'محجوز', tone: 'active' },
+        { k: 'done', label: 'تم', tone: 'done' },
+        { k: 'noshow', label: 'لم يحضر', tone: 'hold' },
+        { k: 'cancel', label: 'ملغي', tone: 'cancel' }
+      ],
+      fields: [
+        { k: 'title', label: 'الحجز', type: 'text', req: true },
+        { k: 'memberId', label: 'العضو', type: 'ref', mod: 'members' },
+        { k: 'date', label: 'التاريخ', type: 'date', req: true },
+        { k: 'time', label: 'الميعاد', type: 'time', req: true },
+        { k: 'price', label: 'القيمة', type: 'num', money: true },
+        { k: 'status', label: 'الحالة', type: 'status' },
+        { k: 'note', label: 'ملاحظات', type: 'note' }
       ]
     },
     {

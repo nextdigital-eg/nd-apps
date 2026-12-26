@@ -27,14 +27,14 @@ window.DOMAIN = {
     payments: [ { r: 3, amount: 6500, daysAgo: 8 }, { r: 1, amount: 1000, daysAgo: 4 } ],
     mods: {
       customers: [
-        { name: 'محمد سيد', phone: '01012345678' },
-        { name: 'هدى فؤاد', phone: '01112345678' },
-        { name: 'سامح عادل', phone: '01212345678' }
+        { name: 'محمد سيد', phone: '01012345678', ago: { nextService: -3 } },
+        { name: 'هدى فؤاد', phone: '01112345678', ago: { nextService: -8 } },
+        { name: 'سامح عادل', phone: '01212345678', ago: { nextService: 20 } }
       ],
       cars: [
-        { plate: 'أ ب ج ١٢٣', model: 'تويوتا كورولا' },
-        { plate: 'س ص ع ٤٥٦', model: 'هيونداي إلنترا' },
-        { plate: 'ط ك ل ٧٨٩', model: 'نيسان صني' }
+        { plate: 'أ ب ج 123', model: 'تويوتا كورولا' },
+        { plate: 'س ص ع 456', model: 'هيونداي إلنترا' },
+        { plate: 'ط ك ل 789', model: 'نيسان صني' }
       ]
     }
   },
@@ -49,7 +49,7 @@ window.DOMAIN = {
   ext: {
     status: { mod: 'jobs', car: 'carId', date: 'dateIn', promise: 'promised', price: 'price', items: 'parts' },
     approve: { mod: 'jobs' },
-    maintenance: { mod: 'jobs', field: 'nextService', label: 'صيانة مستحقة' },
+    maintenance: { mods: [{ mod: 'customers', field: 'nextService' }, { mod: 'jobs', field: 'nextService' }], label: 'صيانة مستحقة' },
     booking: { mod: 'jobs', dateField: 'dateIn', timeField: 'time', serviceMod: '', priceField: 'price', customerMod: 'customers', from: '09:00', to: '18:00', step: 60, days: 7, deposit: 100 }
   },
   modules: [
@@ -94,6 +94,7 @@ window.DOMAIN = {
       fields: [
         { k: 'name', label: 'الاسم', type: 'text', req: true },
         { k: 'phone', label: 'الموبايل', type: 'tel' },
+        { k: 'nextService', label: 'تذكير الصيانة الجاية', type: 'date' },
         { k: 'notes', label: 'ملاحظات', type: 'note' }
       ]
     },

@@ -34,6 +34,11 @@ window.DOMAIN = {
     "type": "text"
    },
    {
+    "k": "nextService",
+    "label": "تذكير الصيانة الجاية",
+    "type": "date"
+   },
+   {
     "k": "total",
     "label": "قيمة الأوردر",
     "type": "num",
@@ -60,19 +65,28 @@ window.DOMAIN = {
     "name": "أحمد سمير",
     "phone": "01011223344",
     "service": "غسالة — تغيير طلمبة",
-    "total": 700
+    "total": 700,
+    "ago": {
+     "nextService": -4
+    }
    },
    {
     "name": "منى فتحي",
     "phone": "01277889900",
     "service": "تلاجة — شحن فريون",
-    "total": 950
+    "total": 950,
+    "ago": {
+     "nextService": -25
+    }
    },
    {
     "name": "خالد عمر",
     "phone": "01155667788",
     "service": "بوتاجاز — صيانة شعلة",
-    "total": 300
+    "total": 300,
+    "ago": {
+     "nextService": -11
+    }
    },
    {
     "name": "سارة ياسر",
@@ -110,217 +124,11 @@ window.DOMAIN = {
   "sales": [],
   "att": []
  },
- "mods": [
-  {
-   "k": "jobs",
-   "t": "job",
-   "label": "أوردرات الصيانة",
-   "one": "أوردر",
-   "two": "أوردرين",
-   "kpi": "open",
-   "kpiLabel": "أوردر مفتوح",
-   "kpi2": "month",
-   "statuses": [
-    "جديد",
-    "شغال",
-    "مستني قطع",
-    "خلص",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "y",
-    "g",
-    "n"
-   ],
-   "warrantyDays": 60,
-   "fields": [
-    {
-     "k": "brand",
-     "label": "الماركة",
-     "type": "text"
-    },
-    {
-     "k": "serial",
-     "label": "السيريال",
-     "type": "text"
-    }
-   ],
-   "wa": "أهلاً {name}، جهازك عندنا في {shop} حالته: {status}. وعد التسليم {due}. التكلفة {price}.",
-   "quick": [
-    {
-     "label": "كشف وتشخيص",
-     "price": 150,
-     "issue": "كشف وتشخيص"
-    },
-    {
-     "label": "صيانة غسالة",
-     "price": 400,
-     "issue": "صيانة غسالة أوتوماتيك"
-    },
-    {
-     "label": "تغيير موتور",
-     "price": 850,
-     "issue": "تغيير موتور"
-    }
-   ],
-   "seed": [
-    {
-     "r": 0,
-     "device": "غسالة أوتوماتيك",
-     "issue": "مش بتعصر",
-     "tech": "حسن",
-     "price": 400,
-     "dueIn": 0,
-     "status": "شغال",
-     "brand": "إل جي",
-     "daysAgo": 1
-    },
-    {
-     "r": 1,
-     "device": "ثلاجة ١٦ قدم",
-     "issue": "مش بتبرد تحت",
-     "tech": "حسن",
-     "price": 650,
-     "dueIn": 1,
-     "status": "مستني قطع",
-     "brand": "توشيبا",
-     "daysAgo": 2
-    },
-    {
-     "r": 3,
-     "device": "ميكروويف",
-     "issue": "مش بيسخن",
-     "tech": "مصطفى",
-     "price": 250,
-     "status": "اتسلّم",
-     "deliveredAgo": 1,
-     "warrantyDays": 60,
-     "brand": "سامسونج",
-     "daysAgo": 4
-    }
-   ],
-   "deviceLabel": "الجهاز"
-  },
-  {
-   "k": "pickups",
-   "t": "pickup",
-   "label": "استلام وتسليم الأجهزة",
-   "one": "استلام",
-   "icon": "pickup",
-   "seed": [
-    {
-     "r": 0,
-     "dateIn": 0,
-     "time": "17:00",
-     "address": "سموحة — شارع فوزي معاذ",
-     "driver": "حسن",
-     "status": "مجدول"
-    },
-    {
-     "r": 3,
-     "dateIn": 1,
-     "time": "12:00",
-     "address": "سيدي جابر — شارع مصطفى كامل",
-     "driver": "مصطفى",
-     "status": "مجدول"
-    }
-   ]
-  },
-  {
-   "k": "parts",
-   "t": "part",
-   "label": "قطع الغيار",
-   "one": "قطعة",
-   "kpi": "value",
-   "kpiLabel": "قيمة قطع الغيار",
-   "seed": [
-    {
-     "name": "طلمبة طرد غسالة",
-     "qty": 4,
-     "min": 2,
-     "cost": 180,
-     "price": 320,
-     "supplier": "قطع غيار الأجهزة"
-    },
-    {
-     "name": "ترموستات ثلاجة",
-     "qty": 2,
-     "min": 3,
-     "cost": 120,
-     "price": 240,
-     "supplier": "قطع غيار الأجهزة"
-    },
-    {
-     "name": "سير غسالة",
-     "qty": 9,
-     "min": 3,
-     "cost": 35,
-     "price": 90,
-     "supplier": "قطع غيار الأجهزة"
-    }
-   ]
-  },
-  {
-   "k": "units",
-   "t": "asset",
-   "label": "أجهزة العملاء",
-   "one": "جهاز",
-   "icon": "asset",
-   "seed": [
-    {
-     "r": 0,
-     "brand": "إل جي",
-     "model": "F4V5",
-     "serial": "LG-W9210",
-     "installDate": "2022-09-01"
-    },
-    {
-     "r": 1,
-     "brand": "توشيبا",
-     "model": "GR-EF40",
-     "serial": "TS-4410",
-     "installDate": "2021-03-11"
-    }
-   ]
-  },
-  {
-   "k": "appts",
-   "t": "appt",
-   "label": "مواعيد الزيارات",
-   "one": "ميعاد",
-   "icon": "appt",
-   "seed": [
-    {
-     "r": 2,
-     "dateIn": 0,
-     "time": "13:00",
-     "service": "فحص ثلاجة",
-     "status": "مؤكد"
-    }
-   ]
-  },
-  {
-   "k": "staff",
-   "t": "staff",
-   "label": "الفنيين",
-   "one": "فني",
-   "icon": "staff",
-   "seed": [
-    {
-     "name": "حسن",
-     "phone": "01099887766",
-     "role": "فني أجهزة منزلية",
-     "pct": 15
-    },
-    {
-     "name": "مصطفى",
-     "phone": "01155667788",
-     "role": "فني تكييف وميكروويف",
-     "pct": 12
-    }
-   ]
+ "ext": {
+  "maintenance": {
+   "mod": "orders",
+   "field": "nextService",
+   "label": "صيانة مستحقة"
   }
- ]
+ }
 };

@@ -11,7 +11,7 @@ var LIC_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMvrv67YEY81UWqR017UHOZ3WBxh5M
 var LIC_API = (window.DOMAIN && DOMAIN.licApi) || '';
 var LIC_PRODUCT = (window.DOMAIN && DOMAIN.slug) || 'app';
 var LIC_TRIAL_DAYS = 7;
-function licAr(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); }); }
+function licAr(v) { return String(v == null ? '' : v); }
 var LIC_WA = 'واتساب';
 var LIC_WA_URL = 'https://wa.me/201041665487';
 /* ---------- السعر: المكان الوحيد اللي بيتغير فيه ---------- */
