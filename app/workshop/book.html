@@ -9,18 +9,19 @@
 <style>
 :root{--brand:#b45309;--brand-d:#92400e;--brand-soft:#fef3c7;--ink:#0f172a;--muted:#64748b;--line:#e4ebee;--bg:#f4f7f8;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tahoma,system-ui,-apple-system,sans-serif}
 .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
 .head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
 .head .shop{font-size:13px;opacity:.9}
 .head h1{margin:2px 0 0;font-size:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;max-width:100%;overflow:hidden}
 h2{font-size:14.5px;margin:0 0 10px}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .chip{border:1px solid #dbe3ec;background:#fff;border-radius:11px;padding:8px 11px;font:inherit;font-size:13px;cursor:pointer}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
 .chip.off{opacity:.38;text-decoration:line-through;cursor:not-allowed}
-.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;padding-inline:2px;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch}
 .day{flex:0 0 auto;border:1px solid #dbe3ec;background:#fff;border-radius:12px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:center;min-width:62px}
 .day.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
 .day b{display:block;font-size:15px}
@@ -29,11 +30,14 @@ input{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:11px;font:i
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px;background:var(--brand);color:#fff}
 .btn.ghost{background:#eef2f4;color:var(--ink)}
 .dep{background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
-.code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;direction:ltr;text-align:left;margin-top:10px}
+.code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;overflow-wrap:anywhere;max-width:100%;direction:ltr;text-align:left;margin-top:10px}
+.shopline{font-size:13px;margin-top:10px;color:var(--muted)}
+.shopline a{color:var(--brand-d);font-weight:800;text-decoration:none}
 .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
 .err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:14px;text-align:center;font-weight:700}
 .done{background:var(--ok-soft);color:#166534;border-radius:12px;padding:14px;text-align:center;font-weight:800}
-.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv .v{text-align:left;min-width:0;overflow-wrap:anywhere}
 .kv:last-child{border-bottom:0}
 .kv .k{color:var(--muted)}
 </style>
@@ -46,6 +50,28 @@ function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while
 function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0ج.م';}
 var D=null;try{D=JSON.parse(b64dec(new URLSearchParams(location.search).get('d')));}catch(e){D=null;}
+/* اللينك القصير (v2): الأوقات والأيام والأوقات المشغولة بأرقام مش نصوص — عشان الـQR يبقى أقل كثافة */
+if(D&&D.v===3){
+  function m3(x){var p=String(x||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+  function h3(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+  var hr3=[],e3=m3(D.t),st3=Number(D.k||60)||60;
+  for(var t3=m3(D.f);t3<e3;t3+=st3)hr3.push(h3(t3));
+  var dy3=[],d0=new Date(String(D.d||'')+'T12:00:00');
+  for(var i3=0;i3<Number(D.n||5);i3++){var dd3=new Date(d0.getTime());dd3.setDate(dd3.getDate()+i3);dy3.push(dd3.getFullYear()+'-'+('0'+(dd3.getMonth()+1)).slice(-2)+'-'+('0'+dd3.getDate()).slice(-2));}
+  var bm3=[];(String(D.b||'').split(',')).forEach(function(k3){if(!k3)return;var a3=k3.split('-');if(hr3[+a3[1]])bm3.push((dy3[+a3[0]]||'')+' '+hr3[+a3[1]]);});
+  D={v:3,w:D.w,ph:D.p,dep:D.o,depPh:D.q,days:dy3,hours:hr3,busy:bm3,
+     svc:(D.s||[]).map(function(x,i){return {i:i,n:x[0],p:x[1]}})};
+}
+if(D&&D.v===2){
+  function minsOf(x){var p=String(x||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+  function hhmm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+  var hrs=[],e=minsOf(D.h&&D.h[1]),stp=Number((D.h&&D.h[2])||60)||60;
+  for(var t=minsOf(D.h&&D.h[0]);t<e;t+=stp)hrs.push(hhmm(t));
+  var bmap=[];(D.b||[]).forEach(function(k){var a=String(k).split('-');if(hrs[+a[1]])bmap.push((D.d[+a[0]]||'')+' '+hrs[+a[1]]);});
+  D={v:2,w:D.w,ph:D.ph,dep:D.dep,depPh:D.dp,days:D.d,hours:hrs,busy:bmap,
+     svc:(D.sv||[]).map(function(x,i){return {i:i,n:x[0],p:x[1]}}),
+     lbl:D.lbl||''};
+}
 var box=document.getElementById('app');
 if(!D||!D.w){ box.innerHTML='<div class="err">اللينك ده مش مظبوط أو ناقص.<br>اطلب من المحل يبعتلك اللينك تاني.</div>'; }
 else {
@@ -77,6 +103,7 @@ else {
        '<label for="nm">الاسم</label><input id="nm" placeholder="اسمك">'+
        '<label for="ph">الموبايل</label><input id="ph" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'+
        (Number(D.dep)?'<div class="dep">العربون <b>'+money(D.dep)+'</b> — '+(D.depPh?'حوّله فودافون كاش على <b dir="ltr">'+esc(D.depPh)+'</b> بعد ما تحجز':'اتفق مع المحل على طريقة دفعه')+'، والحجز يفضل «بانتظار تأكيد العربون» لحد ما المحل يأكد.</div>':'')+
+       (String(D.ph||'').replace(/[^0-9]/g,'')?'<div class="shopline">عايز تسأل الأول؟ <a href="tel:'+esc(D.ph)+'">اتصل بالمحل</a> · <a href="https://wa.me/'+(function(p){p=String(p).replace(/[^0-9]/g,'');return p.indexOf('20')===0?p:'20'+p.replace(/^0/,'');})(D.ph)+'">واتساب</a></div>':'')+
        '<button class="btn" id="go">تأكيد الحجز</button>'+
        '<div class="note">الحجز بيتراجع عند المحل — لو الميعاد اتاخد هيتواصل معاك.</div>'+
      '</div>';

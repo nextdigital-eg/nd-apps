@@ -359,6 +359,7 @@ function seed() {
   var t = todayISO(), sd = D().seed || {};
   DB = blank();
   DB.demo = true;
+  if (DB.settings && !DB.settings.phone) DB.settings.phone = '01001234567';   /* رقم ديمو عشان أزرار الاتصال تبان */
   function mk(list, kind, mod) {
     var dk = (mod && mod.date) || 'since';
     return (list || []).map(function (o) {

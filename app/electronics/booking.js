@@ -43,16 +43,22 @@ function bookPayload() {
   if (svcMod) {
     var priceK = (svcMod.price || 'price');
     svcs = mrecs(svcMod.k).map(function (r) {
-      return { i: r.id, n: String(r[svcMod.title || 'name'] || ''), p: num(r[priceK]) };
-    }).filter(function (x) { return x.n; });
+      return [String(r[svcMod.title || 'name'] || ''), num(r[priceK])];
+    }).filter(function (x) { return x[0]; });
   }
+  /* نسخة ٣: أقصر ما يمكن — أول يوم + عدد الأيام، والأوقات المشغولة بأرقام،
+     ومفاتيح بحرف واحد. اللينك ده بيتحول لـQR، فكل حرف بيتحول لبكسلات. */
+  var days = bookDays(num(c.days) || 5), hours = bookHours();
   var busy = bookBusy(m), busyList = [];
-  Object.keys(busy).forEach(function (d) { Object.keys(busy[d]).forEach(function (t) { busyList.push(d + ' ' + t); }); });
+  days.forEach(function (d, di) {
+    hours.forEach(function (t, ti) { if (busy[d + ' ' + t]) busyList.push(di + '-' + ti); });
+  });
   return {
-    v: 1, w: String(s.name || D().name || ''), ph: String(s.phone || ''),
-    svc: svcs, hours: bookHours(), days: bookDays(num(c.days) || 7), busy: busyList,
-    dep: num(c.deposit), depPh: String(c.depositPhone || s.phone || ''),
-    lbl: (m && m.label) || 'مواعيد'
+    v: 3, w: String(s.name || D().name || ''), p: String(s.phone || c.depositPhone || ''),
+    s: svcs,
+    f: String(c.from || '10:00'), t: String(c.to || '20:00'), k: num(c.step) || 60,
+    d: days[0] || todayISO(), n: days.length, b: busyList.join(','),
+    o: num(c.deposit), q: String(c.depositPhone || s.phone || '')
   };
 }
 function bookLink() { return appBase() + 'book.html?d=' + statusB64u(JSON.stringify(bookPayload())); }
@@ -61,10 +67,10 @@ function bookLink() { return appBase() + 'book.html?d=' + statusB64u(JSON.string
 function qrSvg(text, size) {
   try {
     if (typeof qrcode !== 'function') return '';
-    var q = qrcode(0, 'M');
+    var q = qrcode(0, 'L');   /* تصحيح خطأ أقل = بكسلات أقل = قراية أسهل من بعيد */
     q.addData(text);
     q.make();
-    return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    return q.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
   } catch (e) { return ''; }
 }
 function loadQrLib(cb) {

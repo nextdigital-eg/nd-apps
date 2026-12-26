@@ -1,6 +1,6 @@
 /* cafe — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cafe-3317b5';
-var ASSETS = ["./","index.html","style.css?v=3317b5","manifest.webmanifest","domain.js?v=3317b5","core.js?v=3317b5","license.js?v=3317b5","modules.js?v=3317b5","views.js?v=3317b5","risk.js?v=3317b5","campaigns.js?v=3317b5","sheets.js?v=3317b5","ops.js?v=3317b5","export.js?v=3317b5","billing.js?v=3317b5","status.js?v=3317b5","approve.js?v=3317b5","booking.js?v=3317b5","boot.js?v=3317b5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'cafe-f98fd9';
+var ASSETS = ["./","index.html","style.css?v=f98fd9","manifest.webmanifest","domain.js?v=f98fd9","core.js?v=f98fd9","license.js?v=f98fd9","modules.js?v=f98fd9","views.js?v=f98fd9","risk.js?v=f98fd9","campaigns.js?v=f98fd9","sheets.js?v=f98fd9","ops.js?v=f98fd9","export.js?v=f98fd9","billing.js?v=f98fd9","status.js?v=f98fd9","approve.js?v=f98fd9","booking.js?v=f98fd9","boot.js?v=f98fd9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

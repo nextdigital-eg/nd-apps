@@ -1,6 +1,6 @@
 /* toys — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'toys-7c646d';
-var ASSETS = ["./","index.html","style.css?v=7c646d","manifest.webmanifest","domain.js?v=7c646d","core.js?v=7c646d","license.js?v=7c646d","modules.js?v=7c646d","views.js?v=7c646d","risk.js?v=7c646d","campaigns.js?v=7c646d","sheets.js?v=7c646d","ops.js?v=7c646d","export.js?v=7c646d","billing.js?v=7c646d","status.js?v=7c646d","approve.js?v=7c646d","booking.js?v=7c646d","boot.js?v=7c646d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'toys-47320a';
+var ASSETS = ["./","index.html","style.css?v=47320a","manifest.webmanifest","domain.js?v=47320a","core.js?v=47320a","license.js?v=47320a","modules.js?v=47320a","views.js?v=47320a","risk.js?v=47320a","campaigns.js?v=47320a","sheets.js?v=47320a","ops.js?v=47320a","export.js?v=47320a","billing.js?v=47320a","status.js?v=47320a","approve.js?v=47320a","booking.js?v=47320a","boot.js?v=47320a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-e809bc';
-var ASSETS = ["./","index.html","style.css?v=e809bc","manifest.webmanifest","domain.js?v=e809bc","core.js?v=e809bc","license.js?v=e809bc","modules.js?v=e809bc","views.js?v=e809bc","risk.js?v=e809bc","campaigns.js?v=e809bc","sheets.js?v=e809bc","ops.js?v=e809bc","export.js?v=e809bc","billing.js?v=e809bc","status.js?v=e809bc","approve.js?v=e809bc","booking.js?v=e809bc","boot.js?v=e809bc","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'bike-ae9244';
+var ASSETS = ["./","index.html","style.css?v=ae9244","manifest.webmanifest","domain.js?v=ae9244","core.js?v=ae9244","license.js?v=ae9244","modules.js?v=ae9244","views.js?v=ae9244","risk.js?v=ae9244","campaigns.js?v=ae9244","sheets.js?v=ae9244","ops.js?v=ae9244","export.js?v=ae9244","billing.js?v=ae9244","status.js?v=ae9244","approve.js?v=ae9244","booking.js?v=ae9244","boot.js?v=ae9244","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
