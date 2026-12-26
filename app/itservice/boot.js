@@ -23,6 +23,7 @@ function openApp() {
   } else if (DEMO) {
     /* بيانات العرض بتتزرع في مسار الديمو بس — عميل جديد بيبدأ فاضي تمامًا */
     seed();
+    if (typeof memDemoFix === 'function') memDemoFix();
   } else {
     DB = blank(); migrate();
   }
@@ -43,7 +44,7 @@ function readFields(mod) {
   var brEl = document.getElementById('f-branch');
   if (brEl && typeof branchesOn === 'function' && branchesOn()) out.branch = brEl.value || '';
   mfields(mod).forEach(function (f) {
-    if (f.type === 'items') {
+    if (f.type === 'items' || f.type === 'rows') {
       out[f.k] = (typeof itemsReadSheet === 'function') ? itemsReadSheet() : [];
       return;
     }
@@ -92,7 +93,15 @@ function onClick(e) {
     }
     case 'mod': UI.tab = 'mod:' + id; UI.mod = id; UI.rec = null; UI.q = ''; UI.filter = 'all'; render(); break;
     case 'back': UI.rec = null; render(); break;
-    case 'open-rec': UI.rec = id; UI.mod = mk || UI.mod || MODS()[0].k; render(); break;
+    case 'open-rec': {
+      UI.rec = id; UI.mod = mk || UI.mod || MODS()[0].k;
+      if (typeof migrateRows === 'function') {
+        var om = modOf(UI.mod), orr = mrec(om.k, id);
+        if (migrateRows(om, orr)) save({ quiet: true });
+      }
+      render();
+      break;
+    }
     case 'more-rows': LIST_LIMIT += 60; render(true); break;
     case 'new-rec': recSheet(modOf(id || UI.mod || MODS()[0].k), null); break;
     case 'edit-rec': { var em = modOf(mk || UI.mod || MODS()[0].k); recSheet(em, mrec(em.k, id)); break; }
@@ -101,6 +110,9 @@ function onClick(e) {
       if (!licCanWrite()) { toast(licBlockedMsg(), true); return; }
       var got = readFields(sm);
       if (!got.ok) { showErr('rec-msg', got.err); return; }
+      var prevRec = id ? JSON.parse(JSON.stringify(mrec(sm.k, id))) : null;
+      if (typeof rowsApplyTotal === 'function') rowsApplyTotal(sm, got.data);
+      if (typeof stockApplyPurchase === 'function') stockApplyPurchase(sm, got.data, prevRec);
       /* سجل فيه بنود: الإجمالي بيتحسب لوحده وبيتكتب في حقل الفلوس — المستخدم مش بيكتبه بإيده */
       var itf2 = mfields(sm).filter(function (f) { return f.type === 'items'; })[0];
       if (itf2 && typeof billTotals === 'function') {
@@ -133,14 +145,18 @@ function onClick(e) {
         var noF = mfields(sm).filter(function (f) { return f.type === 'text' && f.no; })[0];
         if (noF && !got.data[noF.k] && typeof billNextNo === 'function') got.data[noF.k] = billNextNo(sm);
         mrecs(sm.k).push(got.data);
+        if (typeof stockApplyPurchase === 'function') stockApplyPurchase(sm, got.data, prevRec);
         UI.rec = got.data.id; UI.mod = sm.k;
       }
       save(); closeSheet(); render(); toast(id ? 'اتعدل' : 'اتضاف');
       break;
     }
     case 'del-rec': {
+      if (typeof can === 'function' && !can('delete')) { toast('الدور الحالي مش مسموح له بالحذف', true); break; }
       var dm = modOf(mk || UI.mod || MODS()[0].k);
       if (!confirm('هتمسح السجل ده. متأكد؟')) return;
+      var gone = mrecs(dm.k).filter(function (x) { return x.id === id; })[0];
+      if (gone && typeof stockUndoPurchase === 'function') stockUndoPurchase(dm, gone);
       DB.data[dm.k] = mrecs(dm.k).filter(function (x) { return x.id !== id; });
       if (dm.k === (D().record || {}).key) {
         DB.payments = DB.payments.filter(function (p) { return p.recId !== id; });
@@ -162,12 +178,15 @@ function onClick(e) {
     case 'status-set': statusSheet(modOf(mk || UI.mod || MODS()[0].k), id); break;
     case 'status-pick': {
       var pm = modOf(mk || UI.mod || MODS()[0].k), pr = mrec(pm.k, id);
+      var prevStatusRec = JSON.parse(JSON.stringify(pr));
       pr[pm.statusField || 'status'] = el.dataset.status;
       pr.statusAt = new Date().toISOString();
       var pickS = pm.statuses.filter(function (z) { return z.k === el.dataset.status; })[0];
       var sold2 = maybeRecordSale(pm, pr, pickS);
       carryMaintenance(pm, pr);
-      save(); closeSheet(); render(); toast('اتغيرت الحالة' + (sold2 ? ' — واتسجل في المبيعات' : ''));
+      var tookPkg = (typeof pkgAutoDeduct === 'function') ? pkgAutoDeduct(pm, pr, null) : false;
+      var stocked = (typeof applyStock === 'function') ? applyStock(pm, pr, prevStatusRec) : 0;
+      save(); closeSheet(); render(); toast('اتغيرت الحالة' + (sold2 ? ' — واتسجل في المبيعات' : '') + (tookPkg ? ' — اتخصمت جلسة من الباقة' : '') + (stocked ? ' — اتزوّد المخزون' : ''));
       break;
     }
     /* ---------- أفعال المجال ---------- */
@@ -405,7 +424,7 @@ function onClick(e) {
     case 'bill-settings': billSettingsSheet(); break;
     case 'bill-save': {
       var bv = function (id2) { var e2 = document.getElementById(id2); return e2 ? String(e2.value || '').trim() : ''; };
-      billSave({ tax: bv('b-tax'), discType: bv('b-dtype'), discVal: bv('b-dval'), prefix: bv('b-prefix'), start: bv('b-start'), pad: bv('b-pad') });
+      billSave({ taxOn: bv('b-taxon') === '1', tax: bv('b-tax'), discType: bv('b-dtype'), discVal: bv('b-dval'), prefix: bv('b-prefix'), start: bv('b-start'), pad: bv('b-pad') });
       closeSheet(); render(); toast('اتحفظت إعدادات الفاتورة');
       break;
     }
@@ -572,6 +591,38 @@ function onClick(e) {
     case 'edit-shop': shopSheet(); break;
     case 'search-open': searchSheet(); break;
     case 'users-open': usersSheet(); break;
+    case 'gate-open': gateSheet(); break;
+    case 'gate-code': gateCodeSubmit(); break;
+    case 'gate-cards': memCardsSheet(); break;
+    case 'gate-card': memCardOne(el.dataset.id); break;
+    case 'gate-print': memCardsPrint(); break;
+    case 'gate-print-one': memCardsPrint([mrec(memMemberMod().k, el.dataset.id)]); break;
+    case 'gate-verdict': {
+      var gv = gateApply(memCardPayload(el.dataset.id));
+      openSheet(sheetHead('اختبار البوابة') + gateVerdictHTML(gv) + '<div class="btn-row mt12"><button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>', 'اختبار البوابة');
+      break;
+    }
+    case 'freeze-open': memFreezeSheet(el.dataset.id); break;
+    case 'freeze-do': memFreezeSubmit(el.dataset.id); break;
+    case 'freeze-quick': { var fd = document.getElementById('fz-days'); if (fd) fd.value = el.dataset.days || '7'; break; }
+    case 'freeze-off': {
+      var ext = memUnfreezeDo(el.dataset.id);
+      closeSheet(); toast('اتفك التجميد واتأجل ' + arNum(ext || 0) + ' يوم'); render();
+      break;
+    }
+    case 'remind-open': remindSheet(); break;
+    case 'remind-wa': remindWa(el.dataset.kind, el.dataset.i); break;
+    case 'pkg-open': pkgSheet(); break;
+    case 'pkg-take': {
+      var lft = pkgDeduct(el.dataset.id, 1);
+      if (lft !== false) { toast('اتخصمت جلسة — باقي ' + arNum(lft)); closeSheet(); render(); }
+      break;
+    }
+    case 'dues-open': duesSheet(); break;
+    case 'dues-wa': duesWa(el.dataset.id); break;
+    case 'dues-pay': paySheet(el.dataset.id); break;
+    case 'settle-open': settleSheet(); break;
+    case 'settle-do': settleDo(el.dataset.month || SETTLE_MONTH || todayISO().slice(0, 7)); break;
     case 'lang-open': langSheet(); break;
     case 'lang-set': langSet(el.dataset.v); closeSheet(); toast(el.dataset.v === 'en' ? 'Language: English' : 'اللغة: عربي'); break;
     case 'branches-open': branchesSheet(); break;
@@ -707,6 +758,7 @@ function onClick(e) {
     }
     case 'restore': { var rf = document.getElementById('restore-file'); if (rf) rf.click(); break; }
     case 'wipe': {
+      if (typeof can === 'function' && !can('wipe')) { toast('مسح البيانات للمالك بس', true); break; }
       if (!confirm('هتمسح كل البيانات وتبدأ من جديد. متأكد؟')) return;
       snapshot(true);
       DB.data = {}; DB.payments = []; DB.sales = []; DB.att = []; DB.customers = []; DB.shifts = []; DB.demo = false;
@@ -786,6 +838,10 @@ function onChange(e) {
       toast('النسخة اترجعت');
     };
     rd.readAsText(f, 'utf-8'); el.value = '';
+  }
+  if (el.dataset.a === 'settle-month') {
+    SETTLE_MONTH = String(el.value || '').slice(0, 7);
+    settleSheet();
   }
   if (el.dataset.a === 'shift-count-input') {
     var exp = shiftExpected(), c = num(el.value);

@@ -1,6 +1,6 @@
 /* gym — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gym-a0ef64';
-var ASSETS = ["./","index.html","style.css?v=a0ef64","manifest.webmanifest","domain.js?v=a0ef64","core.js?v=a0ef64","license.js?v=a0ef64","modules.js?v=a0ef64","views.js?v=a0ef64","risk.js?v=a0ef64","campaigns.js?v=a0ef64","sheets.js?v=a0ef64","ops.js?v=a0ef64","export.js?v=a0ef64","billing.js?v=a0ef64","status.js?v=a0ef64","approve.js?v=a0ef64","booking.js?v=a0ef64","search.js?v=a0ef64","reports.js?v=a0ef64","users.js?v=a0ef64","branches.js?v=a0ef64","i18n.js?v=a0ef64","boot.js?v=a0ef64","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'gym-42a082';
+var ASSETS = ["./","index.html","style.css?v=42a082","manifest.webmanifest","domain.js?v=42a082","core.js?v=42a082","license.js?v=42a082","modules.js?v=42a082","views.js?v=42a082","risk.js?v=42a082","campaigns.js?v=42a082","sheets.js?v=42a082","ops.js?v=42a082","export.js?v=42a082","billing.js?v=42a082","status.js?v=42a082","approve.js?v=42a082","booking.js?v=42a082","search.js?v=42a082","reports.js?v=42a082","users.js?v=42a082","members.js?v=42a082","dues.js?v=42a082","rows.js?v=42a082","remind.js?v=42a082","branches.js?v=42a082","i18n.js?v=42a082","boot.js?v=42a082","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

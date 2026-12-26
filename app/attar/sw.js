@@ -1,6 +1,6 @@
 /* attar — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'attar-e40cd9';
-var ASSETS = ["./","index.html","style.css?v=e40cd9","manifest.webmanifest","domain.js?v=e40cd9","core.js?v=e40cd9","license.js?v=e40cd9","modules.js?v=e40cd9","views.js?v=e40cd9","risk.js?v=e40cd9","campaigns.js?v=e40cd9","sheets.js?v=e40cd9","ops.js?v=e40cd9","export.js?v=e40cd9","billing.js?v=e40cd9","status.js?v=e40cd9","approve.js?v=e40cd9","booking.js?v=e40cd9","search.js?v=e40cd9","reports.js?v=e40cd9","users.js?v=e40cd9","branches.js?v=e40cd9","i18n.js?v=e40cd9","boot.js?v=e40cd9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'attar-d39fd0';
+var ASSETS = ["./","index.html","style.css?v=d39fd0","manifest.webmanifest","domain.js?v=d39fd0","core.js?v=d39fd0","license.js?v=d39fd0","modules.js?v=d39fd0","views.js?v=d39fd0","risk.js?v=d39fd0","campaigns.js?v=d39fd0","sheets.js?v=d39fd0","ops.js?v=d39fd0","export.js?v=d39fd0","billing.js?v=d39fd0","status.js?v=d39fd0","approve.js?v=d39fd0","booking.js?v=d39fd0","search.js?v=d39fd0","reports.js?v=d39fd0","users.js?v=d39fd0","members.js?v=d39fd0","dues.js?v=d39fd0","rows.js?v=d39fd0","remind.js?v=d39fd0","branches.js?v=d39fd0","i18n.js?v=d39fd0","boot.js?v=d39fd0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

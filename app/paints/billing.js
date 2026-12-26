@@ -10,6 +10,7 @@ function billCfg() {
   DB.settings = DB.settings || {};
   var b = DB.settings.bill || {};
   return {
+    taxOn: b.taxOn === true,                     /* الضريبة مقفولة افتراضيًا */
     tax: b.tax != null && b.tax !== '' ? num(b.tax) : 14,
     discType: b.discType === 'amt' ? 'amt' : 'pct',
     discVal: b.discVal != null && b.discVal !== '' ? num(b.discVal) : 0,
@@ -37,7 +38,7 @@ function lineTotal(it) { return Math.round(num(it.qty != null ? it.qty : 1) * nu
 /* ---------- أرقام الطباعة ----------
    على الورق، ٥ العربية-هندية بتتقري ٠ في الخطوط الصغيرة (١٥٥٠ بتتقري ١٠٠٠)،
    فالفواتير المطبوعة بتستخدم أرقام لاتينية بفاصل آلاف. الواجهة تفضل عربية-هندية. */
-function pnum(v) { return groupNum(Math.round(num(v) * 100) / 100); }
+function pnum(v) { return latGroup(Math.round(num(v) * 100) / 100); }   /* المطبوع لاتيني */
 function pmoney(v) { return pnum(v) + '\u00a0ج.م'; }
 function pdate(iso) {
   if (!iso) return '';
@@ -45,7 +46,7 @@ function pdate(iso) {
   if (isNaN(d.getTime())) return String(iso);
   return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
 }
-function pqty(v) { var n = num(v); return n === Math.round(n) ? String(Math.round(n)) : groupNum(n); }
+function pqty(v) { var n = num(v); return n === Math.round(n) ? String(Math.round(n)) : latGroup(n); }
 
 /* ---------- الحساب ---------- */
 function billTotals(lines, cfg) {
@@ -56,9 +57,10 @@ function billTotals(lines, cfg) {
   var disc = cfg.discType === 'amt' ? num(cfg.discVal) : Math.round(sub * num(cfg.discVal)) / 100;
   disc = Math.min(sub, Math.max(0, Math.round(disc * 100) / 100));
   var before = Math.max(0, Math.round((sub - disc) * 100) / 100);
-  var tax = Math.round(before * num(cfg.tax)) / 100;
+  var rate = cfg.taxOn === false || cfg.taxOn === undefined ? 0 : num(cfg.tax);
+  var tax = Math.round(before * rate) / 100;
   var total = Math.round((before + tax) * 100) / 100;
-  return { sub: sub, disc: disc, before: before, tax: tax, total: total, taxPct: num(cfg.tax) };
+  return { sub: sub, disc: disc, before: before, tax: tax, total: total, taxPct: rate };
 }
 /* إجمالي أي سجل فيه بنود — لو مفيش بنود بيرجع null عشان ميتلخبطش مع الأرقام العادية */
 function itemsTotal(r, k) {
@@ -156,7 +158,10 @@ function billPayState(r, tot) {
 function billSettingsSheet() {
   var c = billCfg();
   return openSheet(sheetHead('إعدادات الفاتورة') +
-    '<div class="field"><label for="b-tax">الضريبة (٪)</label><input id="b-tax" inputmode="decimal" value="' + attr(c.tax) + '"></div>' +
+    '<div class="field"><label for="b-taxon">ضريبة القيمة المضافة</label><select id="b-taxon">' +
+    '<option value="0"' + (c.taxOn ? '' : ' selected') + '>مقفولة — مفيش ضريبة في الفاتورة</option>' +
+    '<option value="1"' + (c.taxOn ? ' selected' : '') + '>شغالة</option></select></div>' +
+    (c.taxOn ? '<div class="field"><label for="b-tax">نسبة الضريبة (٪)</label><input id="b-tax" inputmode="decimal" value="' + attr(c.tax) + '"></div>' : '') +
     '<div class="two"><div class="field"><label for="b-dtype">الخصم</label><select id="b-dtype">' +
     '<option value="pct"' + (c.discType === 'pct' ? ' selected' : '') + '>نسبة ٪</option>' +
     '<option value="amt"' + (c.discType === 'amt' ? ' selected' : '') + '>مبلغ ثابت</option></select></div>' +
@@ -194,9 +199,9 @@ function itemsRowsHTML(lines) {
 }
 function itemsTotalsHTML(lines) {
   var t = billTotals(lines, billCfg());
-  return '<span>الإجمالي قبل الضريبة</span><b class="mono">' + money(t.sub) + '</b>' +
-    '<span>الخصم</span><b class="mono">' + money(t.disc) + '</b>' +
-    '<span>الضريبة ' + fmtNum(t.taxPct) + '٪</span><b class="mono">' + money(t.tax) + '</b>' +
+  return '<span>' + (t.taxPct > 0 ? 'الإجمالي قبل الضريبة' : 'الإجمالي') + '</span><b class="mono">' + money(t.sub) + '</b>' +
+    (t.disc ? '<span>الخصم</span><b class="mono">' + money(t.disc) + '</b>' : '') +
+    (t.taxPct > 0 ? '<span>الضريبة ' + fmtNum(t.taxPct) + '٪</span><b class="mono">' + money(t.tax) + '</b>' : '') +
     '<span>الإجمالي النهائي</span><b class="mono">' + money(t.total) + '</b>';
 }
 function itemsReadSheet() {
@@ -235,7 +240,7 @@ function itemsBlockHTML(r, mod) {
     }).join('') + '</tbody></table>' +
     '<div class="kv mt8"><span class="k">قبل الضريبة</span><span class="v mono">' + money(t.sub) + '</span></div>' +
     (t.disc ? '<div class="kv"><span class="k">الخصم</span><span class="v mono">− ' + money(t.disc) + '</span></div>' : '') +
-    '<div class="kv"><span class="k">الضريبة ' + fmtNum(t.taxPct) + '٪</span><span class="v mono">' + money(t.tax) + '</span></div>' +
+    (t.taxPct > 0 ? '<div class="kv"><span class="k">الضريبة ' + fmtNum(t.taxPct) + '٪</span><span class="v mono">' + money(t.tax) + '</span></div>' : '') +
     '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(t.total) + '</b></span></div>' +
     '</div></div>' +
     '<div class="btn-row mt8"><button class="btn primary block" data-a="invoice-print" data-id="' + attr(r.id) + '" data-mod="' + attr(mod.k) + '" type="button">طباعة الفاتورة</button></div>';
@@ -312,9 +317,9 @@ function invoiceHTML(r, mod) {
     '<table class="inv-tbl"><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="5" class="c">مفيش بنود</td></tr>') + '</tbody></table>' +
     '<div class="inv-tot">' +
-    '<div class="r"><span>الإجمالي قبل الضريبة</span><b>' + pmoney(t.sub) + '</b></div>' +
+    '<div class="r"><span>' + (t.taxPct > 0 ? 'الإجمالي قبل الضريبة' : 'الإجمالي') + '</span><b>' + pmoney(t.sub) + '</b></div>' +
     (t.disc ? '<div class="r"><span>الخصم</span><b>− ' + pmoney(t.disc) + '</b></div>' : '') +
-    '<div class="r"><span>الضريبة ' + pnum(t.taxPct) + '٪</span><b>' + pmoney(t.tax) + '</b></div>' +
+    (t.taxPct > 0 ? '<div class="r"><span>الضريبة ' + pnum(t.taxPct) + '٪</span><b>' + pmoney(t.tax) + '</b></div>' : '') +
     '<div class="r grand"><span>الإجمالي</span><b>' + pmoney(t.total) + '</b></div>' +
     '<div class="r"><span>حالة السداد</span><b class="st ' + pay.cls + '">' + esc(pay.label) + '</b></div>' +
     '</div>' +
@@ -386,7 +391,7 @@ function invoiceDoneHTML(r, mod) {
   if (!r || !r.inv || !r.inv.no) return '';
   return '<div class="sec"><div class="sec-head"><h2>الفاتورة</h2><span class="st done">' + esc(r.inv.no) + '</span></div><div class="card">' +
     '<div class="kv"><span class="k">قبل الضريبة</span><span class="v mono">' + money(r.inv.net) + '</span></div>' +
-    '<div class="kv"><span class="k">الضريبة</span><span class="v mono">' + money(r.inv.tax) + '</span></div>' +
+    (num(r.inv.tax) > 0 ? '<div class="kv"><span class="k">الضريبة</span><span class="v mono">' + money(r.inv.tax) + '</span></div>' : '') +
     '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(r.inv.total) + '</b></span></div>' +
     '<div class="kv"><span class="k">اتصدرت</span><span class="v">' + esc(arDateTime(r.inv.at)) + '</span></div>' +
     '</div></div>';

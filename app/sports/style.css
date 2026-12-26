@@ -282,3 +282,30 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 .qr-box{display:flex;align-items:center;justify-content:center;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:120px}
 .qr-box svg{width:100%;max-width:260px;height:auto;display:block}
 .qr-print svg{width:70mm;height:70mm;display:block;margin:0 auto}
+
+/* بوابة العضوية + العمولات */
+.gate-verdict{margin-top:10px;border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line);background:var(--card)}
+.gate-verdict.good{background:#ecfdf5;border-color:#a7f3d0}
+.gate-verdict.bad{background:#fef2f2;border-color:#fecaca}
+.gate-verdict .gv-head{font-size:22px;font-weight:800;letter-spacing:.5px}
+.gate-verdict.good .gv-head{color:#047857}
+.gate-verdict.bad .gv-head{color:#b91c1c}
+.gate-verdict .gv-name{font-size:16px;font-weight:800;margin-top:4px}
+.gate-verdict .gv-msg{font-size:13px;color:var(--muted);margin-top:4px}
+.gate-verdict .gv-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.mem-card{width:100%;max-width:300px;margin:0 auto 12px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;color:#0f172a;text-align:center;page-break-inside:avoid}
+.mem-card .mc-shop{font-size:12px;font-weight:700;color:#475569}
+.mem-card .mc-name{font-size:17px;font-weight:800;margin:4px 0 8px}
+.mem-card .mc-qr svg{width:150px;height:150px}
+.mem-card .mc-code{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:1px;margin-top:6px}
+.mem-card .mc-end{font-size:12px;color:#64748b;margin-top:2px}
+@media print{ .mem-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .mem-card{border:1px dashed #94a3b8} }
+
+/* صندوق إجمالي البنود جوه الشيت: سطر لكل بند بدل ما كله يتزنق في صف واحد */
+#items-total{display:block;font-size:14px;font-weight:700;line-height:1.7}
+#items-total > *{display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap}
+#items-total b{font-size:15px}
+.items-field .items-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.items-field .items-tbl th{font-weight:700;color:var(--muted);font-size:11.5px;padding:4px 2px;white-space:nowrap}
+.items-field .items-tbl td{padding:3px 2px;vertical-align:middle}
+.items-field .items-tbl input{width:100%;min-width:0;padding:7px 8px;font-size:13px}

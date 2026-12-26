@@ -54,11 +54,19 @@ function reportStats(kind) {
   } else {
     exps = expsAll;
   }
+  /* الإيراد = المبيعات بس (استحقاق). التحصيل رقم منفصل بيتعرض لوحده،
+     والصافي = مبيعات + تحصيل − مصروف. الدفعة اللي بتسدّد بيع آجل مسجّل
+     مش بتتضاف تاني في الصافي (مفيش ازدواج). */
   var revenue = Math.round(sum(sales, function (s) { return s.total; }));
   var cost = Math.round(sum(sales, function (s) { return num(s.cost) * num(s.qty || 1); }));
   var exp = Math.round(sum(exps, function (x) { return x.amount; }));
-  var net = Math.round(revenue - cost - exp);
+  var settled = Math.round(sum(pays.filter(function (x) {
+    if (x.saleId) return true;
+    return !!DB.sales.filter(function (sl) { return sl.recId === x.recId && sl.pay === 'credit'; })[0];
+  }), function (x) { return x.amount; }));
   var collected = Math.round(sum(pays, function (p) { return p.amount; }) * 100) / 100;
+  var collectedFree = Math.max(0, Math.round((collected - settled) * 100) / 100);
+  var net = Math.round(revenue + collectedFree - cost - exp);
 
   /* أعلى 5 عملاء: من المبيعات (اسم السجل) ومن الدفعات */
   var byCust = {};
@@ -96,7 +104,7 @@ function reportStats(kind) {
     for (var d = 1; d <= days; d++) {
       var iso = rng.month + '-' + (d < 10 ? '0' + d : d);
       var v = sum(sales.filter(function (s) { return String(s.date).slice(0, 10) === iso; }), function (s) { return s.total; });
-      series.push({ label: String(d), value: Math.round(v * 100) / 100 });
+      series.push({ label: arNum(d), value: Math.round(v * 100) / 100 });
     }
   } else {
     for (var i = 6; i >= 0; i--) {
@@ -107,7 +115,7 @@ function reportStats(kind) {
     }
   }
   return { rng: rng, revenue: revenue, cost: cost, exp: exp, expUnalloc: expUnalloc, net: net, collected: collected,
-    count: sales.length, topCust: topCust, topSvc: topSvc, series: series,
+    count: sales.length, settled: settled, collectedFree: collectedFree, topCust: topCust, topSvc: topSvc, series: series,
     debt: debtTotal(), expList: exps };
 }
 
@@ -136,7 +144,7 @@ function drawBars(cv, series) {
   cx.beginPath(); cx.moveTo(0, 12.5); cx.lineTo(w, 12.5); cx.stroke();
   cx.setLineDash([]);
   cx.fillStyle = muted; cx.font = '10px system-ui,sans-serif'; cx.textAlign = 'left';
-  cx.fillText(pnum(max), 2, 9);
+  cx.fillText(arDigits(pnum(max)), 2, 9);   /* محور الرسم على الشاشة: أرقام عربية */
   series.forEach(function (x, i) {
     var bh = Math.max(2, Math.round((x.value / max) * (h - 26)));
     var bx = pad + i * (bw + gap);
@@ -173,10 +181,14 @@ function viewReportsSmart() {
     '</div>';
 
   h += '<div class="stat-grid">' +
-    '<div class="stat"><div class="k">إيراد</div><div class="v mono">' + fmtNum(s.revenue) + ' ج.م</div></div>' +
+    '<div class="stat"><div class="k">مبيعات</div><div class="v mono">' + fmtNum(s.revenue) + ' ج.م</div></div>' +
+    '<div class="stat"><div class="k">تحصيل</div><div class="v mono">' + fmtNum(s.collected) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">مصروف</div><div class="v mono">' + fmtNum(s.cost + s.exp) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">صافي</div><div class="v mono">' + fmtNum(s.net) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + fmtNum(s.count) + '</div></div>' +
+    '</div>';
+  h += '<div class="hintline mt8">الصافي = مبيعات + تحصيل − مصروف.' +
+    (s.settled ? ' فيه ' + fmtNum(s.settled) + ' ج.م من التحصيل تسديد لمبيعات آجلة مسجّلة — اتحسبت مرة واحدة ومش بتتضاف تاني في الصافي.' : '') +
     '</div>';
 
   if (s.expUnalloc) {

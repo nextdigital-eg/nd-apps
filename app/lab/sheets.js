@@ -1,6 +1,6 @@
 /* ===== شيتات المصنع v2 ===== */
 function fieldInput(f, r, mod) {
-  if (f.type === 'items' && typeof itemsFieldHTML === 'function') return itemsFieldHTML(f, r);
+  if ((f.type === 'items' || f.type === 'rows') && typeof itemsFieldHTML === 'function') return itemsFieldHTML(f, r);
   var v = r && r[f.k] != null ? r[f.k] : '';
   if (v && typeof v === 'object') {
     /* قيمة محسوبة أو قائمة (زي قطع أمر الشغل) — بتتعرض للقراءة بس */

@@ -88,9 +88,20 @@ var SVG_ICON = {
   check: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
-function arNum(v) { return String(v == null ? '' : v); }
+/* الأرقام المعروضة: عربية-هندية (٠١٢٣) — المخزّن والمدخل والتصدير بيفضلوا لاتيني */
+var AR_DIGITS = ['\u0660', '\u0661', '\u0662', '\u0663', '\u0664', '\u0665', '\u0666', '\u0667', '\u0668', '\u0669'];
+function arDigits(str) {
+  var s = String(str == null ? '' : str), out = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    out += (c >= 48 && c <= 57) ? AR_DIGITS[c - 48] : s.charAt(i);
+  }
+  return out;
+}
+function arNum(v) { return arDigits(String(v == null ? '' : v)); }
 /* تنسيق رقم بفاصلة الآلاف من غير toLocaleString (أسرع بكتير على الموبايلات الضعيفة) */
-function groupNum(v) {
+/* تجميع لاتيني داخلي (للمطبوع والتصدير) */
+function latGroup(v) {
   var n = Math.round(num(v) * 100) / 100;
   var neg = n < 0; n = Math.abs(n);
   var s = String(n), p = s.split('.');
@@ -99,6 +110,8 @@ function groupNum(v) {
   out = i + out + (p[1] ? '.' + p[1] : '');
   return (neg ? '-' : '') + out;
 }
+/* العرض الافتراضي: عربي-هندي — أي شاشة بتنادي groupNum بتاخد أرقام عربية */
+function groupNum(v) { return arDigits(latGroup(v)); }
 /* ===== التنسيق المركزي للأرقام =====
    أي رقم بيتعرض للمستخدم لازم يعدّي من هنا: أرقام عربية-هندية + فاصل آلاف عربي (٬).
    التصدير (Excel/CSV) بيفضل لاتيني عشان الملفات تفتح صح في أي برنامج. */
@@ -149,7 +162,7 @@ function dateBtn(iso) {
   var d = new Date(String(iso).slice(0, 10) + 'T12:00:00');
   if (isNaN(d.getTime())) return String(iso);
   var s = DAYS[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()];
-  if (d.getFullYear() !== new Date().getFullYear()) s += ' ' + d.getFullYear();
+  if (d.getFullYear() !== new Date().getFullYear()) s += ' ' + arNum(d.getFullYear());
   return s;
 }
 function prettyDate(iso) {
@@ -290,6 +303,8 @@ function normalizeDB(db) {
 }
 function save(opts) {
   opts = opts || {};
+  /* الفهرس بيتبطل فورًا — حتى في الديمو، وإلا شاشة المستحق تفضل على الرقم القديم */
+  bump();
   if (DEMO) { try { DB.meta = DB.meta || {}; DB.meta.savedAt = new Date().toISOString(); } catch (e0) {} return true; }  /* الديمو مش بيتحفظ — بس بنسجل وقت آخر حفظ */
   if (!DB) return false;
   try {
@@ -565,6 +580,17 @@ function monthsActive(r) {
   var m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()) + 1;
   return Math.max(1, m);
 }
+/* مقارنة شرط chargesFrom: بتفهم true/false كنصوص ومفقود = مش مدفوع */
+function chargeWhere(v, want) {
+  var sv = (v === undefined || v === null) ? '' : String(v).trim().toLowerCase();
+  if (want === false || want === 'false' || want === 0 || want === '0') {
+    return sv === '' || sv === 'false' || sv === '0' || sv === 'لا' || sv === 'مش متدفع' || sv === 'غير مدفوع';
+  }
+  if (want === true || want === 'true' || want === 1 || want === '1') {
+    return sv === 'true' || sv === '1' || sv === 'أيوه' || sv === 'مدفوع' || sv === 'ايوه';
+  }
+  return sv === String(want).trim().toLowerCase();
+}
 function charges(r) {
   if (hasStock()) return sum(DB.sales.filter(function (s) { return s.recId === r.id && s.pay === 'credit'; }), function (s) { return s.total; });
   /* مجال بيحسب المستحق من سجلات تانية (زي جلسات العلاج على المريض) */
@@ -574,9 +600,15 @@ function charges(r) {
     var src = (typeof mrecs === 'function') ? mrecs(cf.mod) : (DB.data[cf.mod] || []);
     return sum(src.filter(function (x) {
       if (String(x[refK]) !== String(r.id)) return false;
-      if (cf.where && cf.where.field) return String(x[cf.where.field]) === String(cf.where.value);
+      if (cf.where && cf.where.field) return chargeWhere(x[cf.where.field], cf.where.value);
       return true;
-    }), function (x) { return num(x[cf.field]); });
+    }), function (x) {
+      var v = num(x[cf.field]);
+      /* خصم من المستحق: حصة تأمين/تغطية متسجلة في حقل تاني (زي insAmt) */
+      if (cf.minus) v -= num(x[cf.minus]);
+      if (cf.mult) v = v * num(cf.mult);
+      return Math.max(0, Math.round(v * 100) / 100);
+    });
   }
   var f = feeField();
   return f ? num(r[f.k]) * monthsActive(r) : 0;

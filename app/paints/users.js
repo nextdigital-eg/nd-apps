@@ -19,7 +19,8 @@ function currentUser() {
 function userName() { var u = currentUser(); return u ? u.name : '—'; }
 function userSetActive(id) { DB.meta = DB.meta || {}; DB.meta.activeUser = id; save({ quiet: true }); }
 function userAdd(name, role, pin) {
-  var u = { id: uid('us'), name: String(name || '').trim() || 'موظف', role: role === 'owner' ? 'owner' : 'staff', pin: null };
+  var r = ROLE_DEFS[role] ? role : 'cashier';
+  var u = { id: uid('us'), name: String(name || '').trim() || 'موظف', role: r, pin: null };
   usersList().push(u);
   if (pin) userSetPin(u.id, pin, function () { });
   save();
@@ -42,6 +43,36 @@ function userRemove(id) {
   if ((DB.meta || {}).activeUser === id) DB.meta.activeUser = '';
   save();
 }
+
+
+/* ---------- الأدوار والصلاحيات ----------
+   مالك: كل حاجة. كاشير: بيع وتحصيل من غير تكلفة ولا تقارير مالية.
+   فني: شغله وبس، مفيش فلوس. استقبال: مواعيد وحضور وتسجيل عملاء. */
+var ROLE_DEFS = {
+  owner: { label: 'مالك', allow: ['*'] },
+  cashier: { label: 'كاشير', allow: ['sell', 'pay', 'att', 'list', 'search', 'print', 'shift', 'reports'] },
+  tech: { label: 'فني', allow: ['list', 'att', 'search', 'status'] },
+  reception: { label: 'استقبال', allow: ['list', 'att', 'search', 'appt', 'customer', 'shift'] }
+};
+function roleOf(u) {
+  var r = (u && u.role) || 'owner';
+  return ROLE_DEFS[r] ? r : 'owner';
+}
+function roleLabel(r) { return (ROLE_DEFS[r] || ROLE_DEFS.owner).label; }
+function currentRole() {
+  var u = currentUser();
+  return u ? roleOf(u) : 'owner';
+}
+/* الصلاحية بتتشاف من الدور — والدور بيتحكم في الزراير والشاشات */
+function can(perm) {
+  if (!usersOn()) return true;           /* المستخدمين متوقفين = مفيش قيود */
+  var r = currentRole();
+  if (r === 'owner') return true;
+  var def = ROLE_DEFS[r] || ROLE_DEFS.owner;
+  if (def.allow.indexOf('*') >= 0) return true;
+  return def.allow.indexOf(perm) >= 0;
+}
+function canSeeMoney() { return can('pay') || can('sell'); }
 
 /* ---------- سجل العمليات ---------- */
 function logAll() { if (!Array.isArray(DB.log)) DB.log = []; return DB.log; }
@@ -75,10 +106,12 @@ function usersSheet() {
     '<div class="note mb8">اختياري: لو شغّال، كل واحد بيدخل باسمه ورقمه السري، وكل عملية بتتسجل باسمه.</div>' +
     '<div class="card tight">' + us.map(function (u) {
       return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(u.name) + '</div>' +
-        '<div class="l-sub">' + (u.role === 'owner' ? 'مالك' : 'موظف') + (u.pin ? ' · عليه رقم سري' : ' · بدون رقم') + '</div></div>' +
+        '<div class="l-sub">' + roleLabel(roleOf(u)) + (u.pin ? ' · عليه رقم سري' : ' · بدون رقم') + '</div></div>' +
         (u.role === 'owner' ? '' : '<button class="btn sm" data-a="user-del" data-id="' + attr(u.id) + '" type="button">حذف</button>') + '</div>';
     }).join('') + '</div>' +
     '<div class="field mt12"><label for="u-name">اسم المستخدم الجديد</label><input id="u-name" placeholder="اسم الموظف"></div>' +
+    '<div class="field"><label for="u-role">الدور</label><select id="u-role">' +
+    ['cashier', 'reception', 'tech', 'owner'].map(function (k) { return '<option value="' + k + '">' + ROLE_DEFS[k].label + '</option>'; }).join('') + '</select></div>' +
     '<div class="field"><label for="u-npin">الرقم السري</label><input id="u-npin" type="password" inputmode="numeric" autocomplete="off"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="user-add" type="button">إضافة مستخدم</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="users-toggle" data-v="' + (usersOn() ? '0' : '1') + '" type="button">' + (usersOn() ? 'إيقاف المستخدمين' : 'تشغيل المستخدمين') + '</button></div>' +

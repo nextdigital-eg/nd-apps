@@ -372,7 +372,7 @@ function tabLabel(m) {
 }
 /* تابات التطبيق: بنحترم tabs اللي المجال كاتبه، وبنكمّل الباقي من الموديولات الظاهرة */
 function tabMods() {
-  var mods = MODS(), out = [], cap = D().sellTab ? 2 : 3;
+  var mods = MODS(), out = [], cap = D().sellTab ? 3 : 4;   /* أقصى ٤ أقسام في الشريط — الأسماء بتتقصّر لوحدها */
   var want = D().tabs;
   if (Array.isArray(want) && want.length) {
     want.forEach(function (k) {
@@ -415,7 +415,7 @@ function tabDefs() {
       { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
       { k: 'mod:' + mods[0].k, label: tabLabel(mods[0]), icon: modIcon(mods[0]) },
       { k: 'campaigns', label: 'الحملات', icon: TAB_ICON.camp },
-      { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
+      (typeof can === 'function' && !can('reports')) ? { k: 'more', label: 'المزيد', icon: TAB_ICON.more } : { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
       { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
     ]);
   }
@@ -694,6 +694,10 @@ function viewMore() {
     '<div class="kv"><span class="k">آخر نسخة احتياطية</span><span class="v">' + esc(backupInfo().txt) + '</span></div>' +
     '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
+    (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
+    (typeof remindMoreButton === 'function' ? remindMoreButton() : '') +
+    (typeof pkgMoreButtons === 'function' ? pkgMoreButtons() : '') +
+    (typeof membersMoreButtons === 'function' ? membersMoreButtons() : '') +
     '<div class="btn-row mt12"><button class="btn block" data-a="users-open" type="button">المستخدمين والصلاحيات</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="branches-open" type="button">الفروع</button></div>' +
     (typeof I18N_READY !== 'undefined' && I18N_READY
@@ -772,8 +776,7 @@ function render(keep) {
 
 /* سطر الإصدار — للمطور والدعم بس، مش على وش التطبيق */
 function appVersionLine() {
-  var b = (typeof window !== 'undefined' && window.ND_BUILD) ? String(window.ND_BUILD) : '';
+  /* واجهة العميل: الإصدار والمحرّك بس — مفيش hash بناء ولا أي رقم داخلي */
   var v = (typeof APP_VER !== 'undefined') ? APP_VER : '';
-  var build = (b && b !== 'dev') ? ' · بناء ' + b : '';
-  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.6') + (v ? ' · محرّك ' + v : '') + build;
+  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.7') + (v ? ' · محرّك ' + v : '');
 }
