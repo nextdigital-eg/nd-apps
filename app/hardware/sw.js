@@ -1,6 +1,6 @@
 /* hardware — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'hardware-c6a63d';
-var ASSETS = ["./","index.html","style.css?v=c6a63d","manifest.webmanifest","domain.js?v=c6a63d","core.js?v=c6a63d","license.js?v=c6a63d","modules.js?v=c6a63d","views.js?v=c6a63d","risk.js?v=c6a63d","campaigns.js?v=c6a63d","sheets.js?v=c6a63d","ops.js?v=c6a63d","export.js?v=c6a63d","status.js?v=c6a63d","boot.js?v=c6a63d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'hardware-a55725';
+var ASSETS = ["./","index.html","style.css?v=a55725","manifest.webmanifest","domain.js?v=a55725","core.js?v=a55725","license.js?v=a55725","modules.js?v=a55725","views.js?v=a55725","risk.js?v=a55725","campaigns.js?v=a55725","sheets.js?v=a55725","ops.js?v=a55725","export.js?v=a55725","status.js?v=a55725","boot.js?v=a55725","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

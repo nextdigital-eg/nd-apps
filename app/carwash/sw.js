@@ -1,6 +1,6 @@
 /* carwash — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'carwash-f2e149';
-var ASSETS = ["./","index.html","style.css?v=f2e149","manifest.webmanifest","domain.js?v=f2e149","core.js?v=f2e149","license.js?v=f2e149","modules.js?v=f2e149","views.js?v=f2e149","risk.js?v=f2e149","campaigns.js?v=f2e149","sheets.js?v=f2e149","ops.js?v=f2e149","export.js?v=f2e149","status.js?v=f2e149","boot.js?v=f2e149","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'carwash-95937d';
+var ASSETS = ["./","index.html","style.css?v=95937d","manifest.webmanifest","domain.js?v=95937d","core.js?v=95937d","license.js?v=95937d","modules.js?v=95937d","views.js?v=95937d","risk.js?v=95937d","campaigns.js?v=95937d","sheets.js?v=95937d","ops.js?v=95937d","export.js?v=95937d","status.js?v=95937d","boot.js?v=95937d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

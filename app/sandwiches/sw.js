@@ -1,6 +1,6 @@
 /* sandwiches — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sandwiches-bf393e';
-var ASSETS = ["./","index.html","style.css?v=bf393e","manifest.webmanifest","domain.js?v=bf393e","core.js?v=bf393e","license.js?v=bf393e","modules.js?v=bf393e","views.js?v=bf393e","risk.js?v=bf393e","campaigns.js?v=bf393e","sheets.js?v=bf393e","ops.js?v=bf393e","export.js?v=bf393e","status.js?v=bf393e","boot.js?v=bf393e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'sandwiches-5ea7b9';
+var ASSETS = ["./","index.html","style.css?v=5ea7b9","manifest.webmanifest","domain.js?v=5ea7b9","core.js?v=5ea7b9","license.js?v=5ea7b9","modules.js?v=5ea7b9","views.js?v=5ea7b9","risk.js?v=5ea7b9","campaigns.js?v=5ea7b9","sheets.js?v=5ea7b9","ops.js?v=5ea7b9","export.js?v=5ea7b9","status.js?v=5ea7b9","boot.js?v=5ea7b9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

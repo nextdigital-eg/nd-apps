@@ -1,6 +1,6 @@
 /* marble — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'marble-dee70b';
-var ASSETS = ["./","index.html","style.css?v=dee70b","manifest.webmanifest","domain.js?v=dee70b","core.js?v=dee70b","license.js?v=dee70b","modules.js?v=dee70b","views.js?v=dee70b","risk.js?v=dee70b","campaigns.js?v=dee70b","sheets.js?v=dee70b","ops.js?v=dee70b","export.js?v=dee70b","status.js?v=dee70b","boot.js?v=dee70b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'marble-a5da5a';
+var ASSETS = ["./","index.html","style.css?v=a5da5a","manifest.webmanifest","domain.js?v=a5da5a","core.js?v=a5da5a","license.js?v=a5da5a","modules.js?v=a5da5a","views.js?v=a5da5a","risk.js?v=a5da5a","campaigns.js?v=a5da5a","sheets.js?v=a5da5a","ops.js?v=a5da5a","export.js?v=a5da5a","status.js?v=a5da5a","boot.js?v=a5da5a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

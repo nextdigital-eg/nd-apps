@@ -1,6 +1,6 @@
 /* laundry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'laundry-0f27a0';
-var ASSETS = ["./","index.html","style.css?v=0f27a0","manifest.webmanifest","domain.js?v=0f27a0","core.js?v=0f27a0","license.js?v=0f27a0","modules.js?v=0f27a0","views.js?v=0f27a0","risk.js?v=0f27a0","campaigns.js?v=0f27a0","sheets.js?v=0f27a0","ops.js?v=0f27a0","export.js?v=0f27a0","status.js?v=0f27a0","boot.js?v=0f27a0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'laundry-2a0a2e';
+var ASSETS = ["./","index.html","style.css?v=2a0a2e","manifest.webmanifest","domain.js?v=2a0a2e","core.js?v=2a0a2e","license.js?v=2a0a2e","modules.js?v=2a0a2e","views.js?v=2a0a2e","risk.js?v=2a0a2e","campaigns.js?v=2a0a2e","sheets.js?v=2a0a2e","ops.js?v=2a0a2e","export.js?v=2a0a2e","status.js?v=2a0a2e","boot.js?v=2a0a2e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

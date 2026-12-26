@@ -1,6 +1,6 @@
 /* clothes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'clothes-5ea11f';
-var ASSETS = ["./","index.html","style.css?v=5ea11f","manifest.webmanifest","domain.js?v=5ea11f","core.js?v=5ea11f","license.js?v=5ea11f","modules.js?v=5ea11f","views.js?v=5ea11f","risk.js?v=5ea11f","campaigns.js?v=5ea11f","sheets.js?v=5ea11f","ops.js?v=5ea11f","export.js?v=5ea11f","status.js?v=5ea11f","boot.js?v=5ea11f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'clothes-fde4eb';
+var ASSETS = ["./","index.html","style.css?v=fde4eb","manifest.webmanifest","domain.js?v=fde4eb","core.js?v=fde4eb","license.js?v=fde4eb","modules.js?v=fde4eb","views.js?v=fde4eb","risk.js?v=fde4eb","campaigns.js?v=fde4eb","sheets.js?v=fde4eb","ops.js?v=fde4eb","export.js?v=fde4eb","status.js?v=fde4eb","boot.js?v=fde4eb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

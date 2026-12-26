@@ -1,6 +1,6 @@
 /* florist — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'florist-2e6b79';
-var ASSETS = ["./","index.html","style.css?v=2e6b79","manifest.webmanifest","domain.js?v=2e6b79","core.js?v=2e6b79","license.js?v=2e6b79","modules.js?v=2e6b79","views.js?v=2e6b79","risk.js?v=2e6b79","campaigns.js?v=2e6b79","sheets.js?v=2e6b79","ops.js?v=2e6b79","export.js?v=2e6b79","status.js?v=2e6b79","boot.js?v=2e6b79","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'florist-989f2d';
+var ASSETS = ["./","index.html","style.css?v=989f2d","manifest.webmanifest","domain.js?v=989f2d","core.js?v=989f2d","license.js?v=989f2d","modules.js?v=989f2d","views.js?v=989f2d","risk.js?v=989f2d","campaigns.js?v=989f2d","sheets.js?v=989f2d","ops.js?v=989f2d","export.js?v=989f2d","status.js?v=989f2d","boot.js?v=989f2d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

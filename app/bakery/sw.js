@@ -1,6 +1,6 @@
 /* bakery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bakery-28515d';
-var ASSETS = ["./","index.html","style.css?v=28515d","manifest.webmanifest","domain.js?v=28515d","core.js?v=28515d","license.js?v=28515d","modules.js?v=28515d","views.js?v=28515d","risk.js?v=28515d","campaigns.js?v=28515d","sheets.js?v=28515d","ops.js?v=28515d","export.js?v=28515d","status.js?v=28515d","boot.js?v=28515d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'bakery-dc35ad';
+var ASSETS = ["./","index.html","style.css?v=dc35ad","manifest.webmanifest","domain.js?v=dc35ad","core.js?v=dc35ad","license.js?v=dc35ad","modules.js?v=dc35ad","views.js?v=dc35ad","risk.js?v=dc35ad","campaigns.js?v=dc35ad","sheets.js?v=dc35ad","ops.js?v=dc35ad","export.js?v=dc35ad","status.js?v=dc35ad","boot.js?v=dc35ad","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

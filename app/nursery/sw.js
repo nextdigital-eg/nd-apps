@@ -1,6 +1,6 @@
 /* nursery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'nursery-ad8871';
-var ASSETS = ["./","index.html","style.css?v=ad8871","manifest.webmanifest","domain.js?v=ad8871","core.js?v=ad8871","license.js?v=ad8871","modules.js?v=ad8871","views.js?v=ad8871","risk.js?v=ad8871","campaigns.js?v=ad8871","sheets.js?v=ad8871","ops.js?v=ad8871","export.js?v=ad8871","status.js?v=ad8871","boot.js?v=ad8871","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'nursery-f4f12d';
+var ASSETS = ["./","index.html","style.css?v=f4f12d","manifest.webmanifest","domain.js?v=f4f12d","core.js?v=f4f12d","license.js?v=f4f12d","modules.js?v=f4f12d","views.js?v=f4f12d","risk.js?v=f4f12d","campaigns.js?v=f4f12d","sheets.js?v=f4f12d","ops.js?v=f4f12d","export.js?v=f4f12d","status.js?v=f4f12d","boot.js?v=f4f12d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

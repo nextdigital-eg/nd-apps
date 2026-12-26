@@ -1,6 +1,6 @@
 /* juices — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'juices-7a8fee';
-var ASSETS = ["./","index.html","style.css?v=7a8fee","manifest.webmanifest","domain.js?v=7a8fee","core.js?v=7a8fee","license.js?v=7a8fee","modules.js?v=7a8fee","views.js?v=7a8fee","risk.js?v=7a8fee","campaigns.js?v=7a8fee","sheets.js?v=7a8fee","ops.js?v=7a8fee","export.js?v=7a8fee","status.js?v=7a8fee","boot.js?v=7a8fee","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'juices-3429ec';
+var ASSETS = ["./","index.html","style.css?v=3429ec","manifest.webmanifest","domain.js?v=3429ec","core.js?v=3429ec","license.js?v=3429ec","modules.js?v=3429ec","views.js?v=3429ec","risk.js?v=3429ec","campaigns.js?v=3429ec","sheets.js?v=3429ec","ops.js?v=3429ec","export.js?v=3429ec","status.js?v=3429ec","boot.js?v=3429ec","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

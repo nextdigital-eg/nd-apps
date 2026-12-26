@@ -1,6 +1,6 @@
 /* games — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'games-b67290';
-var ASSETS = ["./","index.html","style.css?v=b67290","manifest.webmanifest","domain.js?v=b67290","core.js?v=b67290","license.js?v=b67290","modules.js?v=b67290","views.js?v=b67290","risk.js?v=b67290","campaigns.js?v=b67290","sheets.js?v=b67290","ops.js?v=b67290","export.js?v=b67290","status.js?v=b67290","boot.js?v=b67290","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'games-744276';
+var ASSETS = ["./","index.html","style.css?v=744276","manifest.webmanifest","domain.js?v=744276","core.js?v=744276","license.js?v=744276","modules.js?v=744276","views.js?v=744276","risk.js?v=744276","campaigns.js?v=744276","sheets.js?v=744276","ops.js?v=744276","export.js?v=744276","status.js?v=744276","boot.js?v=744276","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* cafe — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cafe-0e3849';
-var ASSETS = ["./","index.html","style.css?v=0e3849","manifest.webmanifest","domain.js?v=0e3849","core.js?v=0e3849","license.js?v=0e3849","modules.js?v=0e3849","views.js?v=0e3849","risk.js?v=0e3849","campaigns.js?v=0e3849","sheets.js?v=0e3849","ops.js?v=0e3849","export.js?v=0e3849","status.js?v=0e3849","boot.js?v=0e3849","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'cafe-02305e';
+var ASSETS = ["./","index.html","style.css?v=02305e","manifest.webmanifest","domain.js?v=02305e","core.js?v=02305e","license.js?v=02305e","modules.js?v=02305e","views.js?v=02305e","risk.js?v=02305e","campaigns.js?v=02305e","sheets.js?v=02305e","ops.js?v=02305e","export.js?v=02305e","status.js?v=02305e","boot.js?v=02305e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

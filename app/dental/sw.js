@@ -1,6 +1,6 @@
 /* dental — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'dental-d687f9';
-var ASSETS = ["./","index.html","style.css?v=d687f9","manifest.webmanifest","domain.js?v=d687f9","core.js?v=d687f9","license.js?v=d687f9","modules.js?v=d687f9","views.js?v=d687f9","risk.js?v=d687f9","campaigns.js?v=d687f9","sheets.js?v=d687f9","ops.js?v=d687f9","export.js?v=d687f9","status.js?v=d687f9","boot.js?v=d687f9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'dental-5f615a';
+var ASSETS = ["./","index.html","style.css?v=5f615a","manifest.webmanifest","domain.js?v=5f615a","core.js?v=5f615a","license.js?v=5f615a","modules.js?v=5f615a","views.js?v=5f615a","risk.js?v=5f615a","campaigns.js?v=5f615a","sheets.js?v=5f615a","ops.js?v=5f615a","export.js?v=5f615a","status.js?v=5f615a","boot.js?v=5f615a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* salon — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'salon-7116b3';
-var ASSETS = ["./","index.html","style.css?v=7116b3","manifest.webmanifest","domain.js?v=7116b3","core.js?v=7116b3","license.js?v=7116b3","modules.js?v=7116b3","views.js?v=7116b3","risk.js?v=7116b3","campaigns.js?v=7116b3","sheets.js?v=7116b3","ops.js?v=7116b3","export.js?v=7116b3","status.js?v=7116b3","boot.js?v=7116b3","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'salon-d30bcd';
+var ASSETS = ["./","index.html","style.css?v=d30bcd","manifest.webmanifest","domain.js?v=d30bcd","core.js?v=d30bcd","license.js?v=d30bcd","modules.js?v=d30bcd","views.js?v=d30bcd","risk.js?v=d30bcd","campaigns.js?v=d30bcd","sheets.js?v=d30bcd","ops.js?v=d30bcd","export.js?v=d30bcd","status.js?v=d30bcd","boot.js?v=d30bcd","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
