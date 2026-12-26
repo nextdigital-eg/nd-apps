@@ -1,6 +1,6 @@
 /* fatura — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fatura-399ef4';
-var ASSETS = ["./","index.html","style.css?v=399ef4","manifest.webmanifest","domain.js?v=399ef4","core.js?v=399ef4","license.js?v=399ef4","modules.js?v=399ef4","views.js?v=399ef4","risk.js?v=399ef4","campaigns.js?v=399ef4","sheets.js?v=399ef4","ops.js?v=399ef4","export.js?v=399ef4","billing.js?v=399ef4","status.js?v=399ef4","boot.js?v=399ef4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'fatura-c38cb5';
+var ASSETS = ["./","index.html","style.css?v=c38cb5","manifest.webmanifest","domain.js?v=c38cb5","core.js?v=c38cb5","license.js?v=c38cb5","modules.js?v=c38cb5","views.js?v=c38cb5","risk.js?v=c38cb5","campaigns.js?v=c38cb5","sheets.js?v=c38cb5","ops.js?v=c38cb5","export.js?v=c38cb5","billing.js?v=c38cb5","status.js?v=c38cb5","approve.js?v=c38cb5","boot.js?v=c38cb5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

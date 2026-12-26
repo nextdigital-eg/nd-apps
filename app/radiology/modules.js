@@ -436,6 +436,7 @@ function viewModRec(m, id) {
       '<div class="kv"><span class="k">الباقي</span><span class="v mono">' + money(tt.due) + '</span></div></div>';
   }
   if (typeof itemsBlockHTML === 'function') { var ib = itemsBlockHTML(r, m); if (ib) h += ib; }
+  if (typeof approveBlockHTML === 'function') { var ab = approveBlockHTML(r, m); if (ab) h += ab; }
   if (typeof statusOn === 'function' && statusOn() && (statusCfg() || {}).mod === m.k) {
     h += '<div class="btn-row mt8"><button class="btn block" data-a="status-link" data-id="' + attr(r.id) + '" type="button">لينك الحالة للعميل</button></div>';
   }

@@ -97,8 +97,15 @@ function onClick(e) {
       if (itf2 && typeof billTotals === 'function') {
         var lt = itemLines({ items: got.data[itf2.k] }, 'items');
         var bt = billTotals(got.data[itf2.k] || [], billCfg());
-        var moneyF = mfields(sm).filter(function (f) { return f.money; })[0];
-        if (moneyF) got.data[moneyF.k] = bt.total;
+        /* الفلوس: الصافي في حقل القيمة · الضريبة في حقلها · الإجمالي في حقله (لو موجودين) */
+        var moneyFs = mfields(sm).filter(function (f) { return f.money; });
+        var cleanLab = function (f) { return String(f.label || '').replace(/\s*\([^)]*\)\s*/g, '').trim(); };
+        var taxF = moneyFs.filter(function (f) { return f.k === 'tax' || /^الضريبة$/.test(cleanLab(f)); })[0];
+        var totF = moneyFs.filter(function (f) { return f.k === 'total' || /^(الإجمالي|اجمالي|الاجمالي)$/.test(cleanLab(f)); })[0];
+        var netF = moneyFs.filter(function (f) { return f !== taxF && f !== totF; })[0];
+        if (netF) got.data[netF.k] = bt.before;
+        if (taxF) got.data[taxF.k] = bt.tax;
+        if (totF) got.data[totF.k] = bt.total;
       }
       if (sm.t === 'appt') {
         var cand = Object.assign({}, id ? mrec(sm.k, id) : {}, got.data);
@@ -385,6 +392,43 @@ function onClick(e) {
       var bv = function (id2) { var e2 = document.getElementById(id2); return e2 ? String(e2.value || '').trim() : ''; };
       billSave({ tax: bv('b-tax'), discType: bv('b-dtype'), discVal: bv('b-dval'), prefix: bv('b-prefix'), start: bv('b-start'), pad: bv('b-pad') });
       closeSheet(); render(); toast('اتحفظت إعدادات الفاتورة');
+      break;
+    }
+    case 'approve-open': approveSheet(rec(id), modOf(mk || UI.mod || MODS()[0].k)); break;
+    case 'approve-wa': {
+      var am = modOf(mk || UI.mod || MODS()[0].k), ar2 = rec(id);
+      var lnk = approveLink(ar2, am);
+      var cf2 = (am.fields || []).filter(function (f) { return f.type === 'ref' && f.mod && modOf(f.mod).t === 'customer'; })[0];
+      var ph3 = '';
+      if (cf2 && ar2[cf2.k]) {
+        var cm4 = modOf(cf2.mod), cr4 = mrec(cf2.mod, ar2[cf2.k]);
+        var t4 = (cm4.fields || []).filter(function (f) { return f.type === 'tel'; })[0];
+        if (t4) ph3 = cr4[t4.k] || '';
+      }
+      var noF2 = (am.fields || []).filter(function (f) { return f.no; })[0];
+      var docNo = noF2 && ar2[noF2.k] ? ar2[noF2.k] : '';
+      var msg2 = 'أهلاً ' + (partyName(ar2, am) || '') + '، ده أمر شغل' + (docNo ? ' رقم ' + docNo : '') + ' من ' + (statusShopName ? statusShopName() : (DB.settings || {}).name || '') +
+        '. افتح اللينك تشوف البنود والإجمالي وتوافق:\n' + lnk;
+      var wl2 = waLink(ph3, msg2);
+      if (!wl2) { toast('مفيش رقم للعميل', true); break; }
+      window.open(wl2, '_blank'); toast('اتفتح واتساب — ابعت اللينك بنفسك');
+      break;
+    }
+    case 'approve-copy': {
+      var u4 = approveLink(rec(id), modOf(mk || UI.mod || MODS()[0].k));
+      var ok4 = function () { toast('اتنسخ لينك الموافقة'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u4).then(ok4).catch(function () { licCopyFallback(u4, ok4); });
+      else licCopyFallback(u4, ok4);
+      break;
+    }
+    case 'approve-paste': approvePasteSheet(rec(id), modOf(mk || UI.mod || MODS()[0].k)); break;
+    case 'approve-save': {
+      var am2 = modOf(mk || UI.mod || MODS()[0].k), ar3 = rec(id);
+      var el5 = document.getElementById('apv-code');
+      var res2 = approveApply(ar3, el5 ? el5.value : '');
+      if (!res2.ok) { showErr('apv-msg', res2.err); break; }
+      closeSheet(); render();
+      toast(res2.approval.ok ? 'العميل وافق' : 'العميل رفض', !res2.approval.ok);
       break;
     }
     case 'debt-wa': {

@@ -1,6 +1,6 @@
 /* medical — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'medical-631b9d';
-var ASSETS = ["./","index.html","style.css?v=631b9d","manifest.webmanifest","domain.js?v=631b9d","core.js?v=631b9d","license.js?v=631b9d","modules.js?v=631b9d","views.js?v=631b9d","risk.js?v=631b9d","campaigns.js?v=631b9d","sheets.js?v=631b9d","ops.js?v=631b9d","export.js?v=631b9d","billing.js?v=631b9d","status.js?v=631b9d","boot.js?v=631b9d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'medical-0d4562';
+var ASSETS = ["./","index.html","style.css?v=0d4562","manifest.webmanifest","domain.js?v=0d4562","core.js?v=0d4562","license.js?v=0d4562","modules.js?v=0d4562","views.js?v=0d4562","risk.js?v=0d4562","campaigns.js?v=0d4562","sheets.js?v=0d4562","ops.js?v=0d4562","export.js?v=0d4562","billing.js?v=0d4562","status.js?v=0d4562","approve.js?v=0d4562","boot.js?v=0d4562","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

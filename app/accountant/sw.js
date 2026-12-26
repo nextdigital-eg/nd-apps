@@ -1,6 +1,6 @@
 /* accountant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'accountant-590937';
-var ASSETS = ["./","index.html","style.css?v=590937","manifest.webmanifest","domain.js?v=590937","core.js?v=590937","license.js?v=590937","modules.js?v=590937","views.js?v=590937","risk.js?v=590937","campaigns.js?v=590937","sheets.js?v=590937","ops.js?v=590937","export.js?v=590937","billing.js?v=590937","status.js?v=590937","boot.js?v=590937","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'accountant-50efb3';
+var ASSETS = ["./","index.html","style.css?v=50efb3","manifest.webmanifest","domain.js?v=50efb3","core.js?v=50efb3","license.js?v=50efb3","modules.js?v=50efb3","views.js?v=50efb3","risk.js?v=50efb3","campaigns.js?v=50efb3","sheets.js?v=50efb3","ops.js?v=50efb3","export.js?v=50efb3","billing.js?v=50efb3","status.js?v=50efb3","approve.js?v=50efb3","boot.js?v=50efb3","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* market — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'market-5da006';
-var ASSETS = ["./","index.html","style.css?v=5da006","manifest.webmanifest","domain.js?v=5da006","core.js?v=5da006","license.js?v=5da006","modules.js?v=5da006","views.js?v=5da006","risk.js?v=5da006","campaigns.js?v=5da006","sheets.js?v=5da006","ops.js?v=5da006","export.js?v=5da006","billing.js?v=5da006","status.js?v=5da006","boot.js?v=5da006","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'market-cdd7b9';
+var ASSETS = ["./","index.html","style.css?v=cdd7b9","manifest.webmanifest","domain.js?v=cdd7b9","core.js?v=cdd7b9","license.js?v=cdd7b9","modules.js?v=cdd7b9","views.js?v=cdd7b9","risk.js?v=cdd7b9","campaigns.js?v=cdd7b9","sheets.js?v=cdd7b9","ops.js?v=cdd7b9","export.js?v=cdd7b9","billing.js?v=cdd7b9","status.js?v=cdd7b9","approve.js?v=cdd7b9","boot.js?v=cdd7b9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

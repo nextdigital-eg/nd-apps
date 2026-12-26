@@ -38,11 +38,16 @@ window.DOMAIN = {
   warrantyMonths: 6,
   /* المستحق على العميل = قيمة أوامر الشغل اللي لسه متدفعتش */
   chargesFrom: { mod: 'jobs', field: 'price', ref: 'customerId', where: { field: 'paid', value: 'false' } },
-  ext: { status: { mod: 'jobs', car: 'carId', date: 'dateIn', promise: 'promised', price: 'price', items: 'parts' } },
+  ext: {
+    status: { mod: 'jobs', car: 'carId', date: 'dateIn', promise: 'promised', price: 'price', items: 'parts' },
+    approve: { mod: 'jobs' },
+    maintenance: { mod: 'jobs', field: 'nextService', label: 'صيانة مستحقة' }
+  },
   modules: [
     {
       k: 'jobs', t: 'job', label: 'أوامر الشغل', one: 'أمر شغل',
       title: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
+      docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'WO-',
       saleOnDone: true, nav: true,
       statuses: [
         { k: 'received', label: 'مستلم', tone: 'new' },
@@ -59,10 +64,16 @@ window.DOMAIN = {
         { k: 'complaint', label: 'الشكوى', type: 'note' },
         { k: 'dateIn', label: 'دخلت الورشة', type: 'date' },
         { k: 'promised', label: 'وعد التسليم', type: 'date' },
-        { k: 'price', label: 'قيمة الشغل', type: 'num', money: true },
+        { k: 'price', label: 'قيمة الشغل (قبل الضريبة)', type: 'num', money: true },
+        { k: 'tax', label: 'الضريبة', type: 'num', money: true },
+        { k: 'total', label: 'الإجمالي', type: 'num', money: true },
         { k: 'paid', label: 'متدفع', type: 'select', options: ['false', 'true'] },
         { k: 'delivered', label: 'تاريخ التسليم', type: 'date' },
         { k: 'warrantyEnd', label: 'الضمان لحد', type: 'date' },
+        { k: 'no', label: 'رقم أمر الشغل', type: 'text', no: true },
+        { k: 'items', label: 'البنود (قطع + مصنعية)', type: 'items' },
+        { k: 'engineer', label: 'المهندس المسؤول', type: 'text' },
+        { k: 'nextService', label: 'تذكير الصيانة الجاية', type: 'date' },
         { k: 'parts', label: 'القطع المستخدمة', type: 'note' },
         { k: 'status', label: 'الحالة', type: 'status' }
       ]

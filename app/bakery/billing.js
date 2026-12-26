@@ -102,22 +102,42 @@ function billMaxUsed(mod) {
   });
   return max;
 }
-function billPeekNo(mod) {
-  var c = billCfg();
+/* بادئة وبداية لكل موديول (أمر شغل WO- · فاتورة INV-) — والعداد منفصل لكل واحد */
+function billModCfg(mod) {
+  var c = billCfg(), m = billNoModule(mod) || {};
+  return {
+    prefix: m.docPrefix != null ? String(m.docPrefix) : c.prefix,
+    pad: m.docPad != null ? num(m.docPad) : c.pad,
+    start: m.docStart != null ? num(m.docStart) : c.start
+  };
+}
+function billCounterKey(mod) {
+  var m = billNoModule(mod) || {};
+  return 'noNext:' + (m.k || 'default');
+}
+function billStoredNext(mod) {
   DB.meta = DB.meta || {};
+  DB.meta.noNext = DB.meta.noNext || {};
+  var k = billCounterKey(mod);
+  return DB.meta.noNext[k] != null ? num(DB.meta.noNext[k]) : 0;
+}
+function billSetStoredNext(mod, n) {
+  DB.meta = DB.meta || {};
+  DB.meta.noNext = DB.meta.noNext || {};
+  DB.meta.noNext[billCounterKey(mod)] = n;
+}
+function billPeekNo(mod) {
+  var c = billModCfg(mod);
   var used = billMaxUsed(mod);
-  var stored = DB.meta.invNext != null ? num(DB.meta.invNext) : 0;
-  var n = Math.max(used + 1, stored, c.start);
+  var n = Math.max(used + 1, billStoredNext(mod), c.start);
   return c.prefix + billNoPad(n, c.pad);
 }
 /* الرقم بيتزود مرة واحدة ومش بيرجع لو اتلغى حفظ أو اتحذف سجل */
 function billNextNo(mod) {
-  var c = billCfg();
-  DB.meta = DB.meta || {};
+  var c = billModCfg(mod);
   var used = billMaxUsed(mod);
-  var stored = DB.meta.invNext != null ? num(DB.meta.invNext) : 0;
-  var n = Math.max(used + 1, stored, c.start);
-  DB.meta.invNext = n + 1;
+  var n = Math.max(used + 1, billStoredNext(mod), c.start);
+  billSetStoredNext(mod, n + 1);
   if (typeof save === 'function') save({ quiet: true });
   return c.prefix + billNoPad(n, c.pad);
 }
@@ -207,7 +227,8 @@ function itemsBlockHTML(r, mod) {
   if (!lines.length) return '';
   var t = billTotals(lines, billCfg());
   var pay = billPayState(r, t);
-  var h = '<div class="sec"><div class="sec-head"><h2>' + esc(f.label || 'البنود') + '</h2><span class="st ' + pay.cls + '">' + esc(pay.label) + '</span></div><div class="card tight">' +
+  var headLab = String(f.label || 'البنود').replace(/\s*\([^)]*\)\s*/g, '').trim() || 'البنود';
+  var h = '<div class="sec"><div class="sec-head"><h2>' + esc(headLab) + '</h2><span class="st ' + pay.cls + '">' + esc(pay.k === 'unpaid' ? 'غير مدفوع' : pay.label) + '</span></div><div class="card tight">' +
     '<table class="items-tbl view"><thead><tr><th>الصنف</th><th>كمية</th><th>سعر</th><th>إجمالي</th></tr></thead><tbody>' +
     lines.map(function (it) {
       return '<tr><td>' + esc(it.name || '') + '</td><td class="mono">' + fmtNum(it.qty != null ? it.qty : 1) + '</td><td class="mono">' + money(it.price) + '</td><td class="mono">' + money(lineTotal(it)) + '</td></tr>';
@@ -251,6 +272,17 @@ function partyLabel(mod) {
 }
 
 /* ---------- قالب الطباعة ---------- */
+function docTitle(mod) { return (mod && mod.docTitle) || 'فاتورة'; }
+function docExtraRows(r, mod) {
+  var rows = [], fs2 = (mod && mod.fields) || [];
+  (mod && mod.docRows || []).forEach(function (k) {
+    var f = fs2.filter(function (x) { return x.k === k; })[0];
+    if (!f || !r[k]) return;
+    var val = f.type === 'ref' ? (refLabel(f, r[k]) || '') : (f.type === 'date' ? pdate(r[k]) : String(r[k]));
+    if (val) rows.push({ k: f.label, v: val });
+  });
+  return rows;
+}
 function invoiceHTML(r, mod) {
   var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0] || {};
   var lines = itemLines(r, f.k), t = billTotals(lines, billCfg()), pay = billPayState(r, t);
@@ -270,10 +302,13 @@ function invoiceHTML(r, mod) {
     '<div class="inv-head"><div><div class="inv-shop">' + esc(s.name || D().name || '') + '</div>' +
     (s.phone ? '<div class="inv-meta">' + esc(s.phone) + '</div>' : '') +
     (s.address ? '<div class="inv-meta">' + esc(s.address) + '</div>' : '') + '</div>' +
-    '<div class="inv-title"><h1>فاتورة</h1>' +
+    '<div class="inv-title"><h1>' + esc(docTitle(mod)) + '</h1>' +
     (no ? '<div class="inv-no">' + esc(no) + '</div>' : '') +
     '<div class="inv-meta">' + esc(pdate(r[dateK] || todayISO())) + '</div></div></div>' +
     '<div class="inv-cust"><span class="k">' + esc(partyLabel(mod)) + '</span><span class="v">' + esc(partyName(r, mod) || '—') + '</span></div>' +
+    docExtraRows(r, mod).map(function (x) {
+      return '<div class="inv-cust" style="background:#f8fafc"><span class="k">' + esc(x.k) + '</span><span class="v">' + esc(x.v) + '</span></div>';
+    }).join('') +
     '<table class="inv-tbl"><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="5" class="c">مفيش بنود</td></tr>') + '</tbody></table>' +
     '<div class="inv-tot">' +

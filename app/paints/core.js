@@ -190,6 +190,19 @@ function fields() {
 }
 function feeField() { return fields().filter(function (f) { return f.money; })[0] || null; }
 function hasStock() { return !!(D().stock && D().stock.enabled); }
+/* ---------- صيانة مستحقة: أي موديول عنده تاريخ تذكير ---------- */
+function maintCfg() { var e = D().ext || {}; return e.maintenance || null; }
+function maintOn() { return !!maintCfg(); }
+function maintList(days) {
+  var c = maintCfg();
+  if (!c || !c.mod || !c.field) return [];
+  var lim = days == null ? 14 : days;
+  return mrecs(c.mod).filter(function (r) {
+    if (!r[c.field]) return false;
+    var d = daysTo(r[c.field]);
+    return d != null && d <= lim;
+  }).sort(function (a, b) { return String(a[c.field]).localeCompare(String(b[c.field])); });
+}
 function hasAtt() { return !!(D().attendance && D().attendance.enabled); }
 function hasPay() { return !!(D().payments && D().payments.enabled); }
 function hasSales() { return !!(D().sales && D().sales.enabled); }

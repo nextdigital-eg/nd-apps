@@ -1,6 +1,6 @@
 /* physio — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'physio-e931ac';
-var ASSETS = ["./","index.html","style.css?v=e931ac","manifest.webmanifest","domain.js?v=e931ac","core.js?v=e931ac","license.js?v=e931ac","modules.js?v=e931ac","views.js?v=e931ac","risk.js?v=e931ac","campaigns.js?v=e931ac","sheets.js?v=e931ac","ops.js?v=e931ac","export.js?v=e931ac","billing.js?v=e931ac","status.js?v=e931ac","boot.js?v=e931ac","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'physio-cfcdaf';
+var ASSETS = ["./","index.html","style.css?v=cfcdaf","manifest.webmanifest","domain.js?v=cfcdaf","core.js?v=cfcdaf","license.js?v=cfcdaf","modules.js?v=cfcdaf","views.js?v=cfcdaf","risk.js?v=cfcdaf","campaigns.js?v=cfcdaf","sheets.js?v=cfcdaf","ops.js?v=cfcdaf","export.js?v=cfcdaf","billing.js?v=cfcdaf","status.js?v=cfcdaf","approve.js?v=cfcdaf","boot.js?v=cfcdaf","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-615304';
-var ASSETS = ["./","index.html","style.css?v=615304","manifest.webmanifest","domain.js?v=615304","core.js?v=615304","license.js?v=615304","modules.js?v=615304","views.js?v=615304","risk.js?v=615304","campaigns.js?v=615304","sheets.js?v=615304","ops.js?v=615304","export.js?v=615304","billing.js?v=615304","status.js?v=615304","boot.js?v=615304","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2"];
+var CACHE = 'barber-f262cf';
+var ASSETS = ["./","index.html","style.css?v=f262cf","manifest.webmanifest","domain.js?v=f262cf","core.js?v=f262cf","license.js?v=f262cf","modules.js?v=f262cf","views.js?v=f262cf","risk.js?v=f262cf","campaigns.js?v=f262cf","sheets.js?v=f262cf","ops.js?v=f262cf","export.js?v=f262cf","billing.js?v=f262cf","status.js?v=f262cf","approve.js?v=f262cf","boot.js?v=f262cf","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
