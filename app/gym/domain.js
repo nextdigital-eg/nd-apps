@@ -27,7 +27,9 @@ window.DOMAIN = {
       ],
       subs: [
         { title: 'اشتراك علي — شهري', price: 300, daysAgo: 12, status: 'active', memberId: '#0' },
-        { title: 'اشتراك سارة — 3 شهور', price: 800, daysAgo: 40, status: 'active', memberId: '#1' }
+        { title: 'اشتراك سارة — 3 شهور', price: 800, daysAgo: 40, status: 'active', memberId: '#1' },
+        { title: 'اشتراك محمود — شهري', price: 600, daysAgo: 30, status: 'active', memberId: '#2' },
+        { title: 'اشتراك دينا — شهري', price: 300, daysAgo: 18, status: 'active', memberId: '#3' }
       ]
     }
   },
