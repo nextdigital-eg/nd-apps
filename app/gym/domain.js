@@ -22,17 +22,17 @@ window.DOMAIN = {
     mods: {
       plans: [
         { name: 'شهري', price: 300 },
-        { name: '٣ شهور', price: 800 },
+        { name: '3 شهور', price: 800 },
         { name: 'سنوي', price: 2500 }
       ],
       subs: [
         { title: 'اشتراك علي — شهري', price: 300, daysAgo: 12, status: 'active' },
-        { title: 'اشتراك سارة — ٣ شهور', price: 800, daysAgo: 40, status: 'active' }
+        { title: 'اشتراك سارة — 3 شهور', price: 800, daysAgo: 40, status: 'active' }
       ]
     }
   },
   payments: { enabled: true, label: 'الدفعات' },
-  sales: { enabled: false },
+  sales: { enabled: true },
   stock: { enabled: false },
   attendance: { enabled: true, label: 'حضور النهاردة' },
   shift: false,
