@@ -1,6 +1,6 @@
 /* marble — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'marble-666713';
-var ASSETS = ["./","index.html","style.css?v=666713","manifest.webmanifest","domain.js?v=666713","core.js?v=666713","license.js?v=666713","modules.js?v=666713","views.js?v=666713","risk.js?v=666713","campaigns.js?v=666713","sheets.js?v=666713","ops.js?v=666713","export.js?v=666713","billing.js?v=666713","status.js?v=666713","approve.js?v=666713","booking.js?v=666713","boot.js?v=666713","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'marble-6ccf42';
+var ASSETS = ["./","index.html","style.css?v=6ccf42","manifest.webmanifest","domain.js?v=6ccf42","core.js?v=6ccf42","license.js?v=6ccf42","modules.js?v=6ccf42","views.js?v=6ccf42","risk.js?v=6ccf42","campaigns.js?v=6ccf42","sheets.js?v=6ccf42","ops.js?v=6ccf42","export.js?v=6ccf42","billing.js?v=6ccf42","status.js?v=6ccf42","approve.js?v=6ccf42","booking.js?v=6ccf42","boot.js?v=6ccf42","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

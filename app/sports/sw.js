@@ -1,6 +1,6 @@
 /* sports — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sports-260d56';
-var ASSETS = ["./","index.html","style.css?v=260d56","manifest.webmanifest","domain.js?v=260d56","core.js?v=260d56","license.js?v=260d56","modules.js?v=260d56","views.js?v=260d56","risk.js?v=260d56","campaigns.js?v=260d56","sheets.js?v=260d56","ops.js?v=260d56","export.js?v=260d56","billing.js?v=260d56","status.js?v=260d56","approve.js?v=260d56","booking.js?v=260d56","boot.js?v=260d56","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'sports-a8b46f';
+var ASSETS = ["./","index.html","style.css?v=a8b46f","manifest.webmanifest","domain.js?v=a8b46f","core.js?v=a8b46f","license.js?v=a8b46f","modules.js?v=a8b46f","views.js?v=a8b46f","risk.js?v=a8b46f","campaigns.js?v=a8b46f","sheets.js?v=a8b46f","ops.js?v=a8b46f","export.js?v=a8b46f","billing.js?v=a8b46f","status.js?v=a8b46f","approve.js?v=a8b46f","booking.js?v=a8b46f","boot.js?v=a8b46f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

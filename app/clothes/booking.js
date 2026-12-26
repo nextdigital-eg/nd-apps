@@ -81,7 +81,7 @@ function bookSheet() {
     '<div class="note mb8">اطبع الكود وحطه في المحل أو ابعته للعملاء. العميل يحجز من موبايله بدون تسجيل، والحجز يرجعلك بكود.</div>' +
     '<div id="qr-box" class="qr-box"><div class="hintline">بيجهّز الكود…</div></div>' +
     '<div class="kv"><span class="k">العربون</span><span class="v mono">' + (num(c.deposit) ? money(num(c.deposit)) : 'بدون') + '</span></div>' +
-    (num(c.deposit) ? '<div class="kv"><span class="k">تحويل العربون</span><span class="v mono" dir="ltr">' + esc(String(c.depositPhone || '')) + '</span></div>' : '') +
+    (num(c.deposit) && String(c.depositPhone || '').trim() ? '<div class="kv"><span class="k">تحويل العربون</span><span class="v mono" dir="ltr">' + esc(String(c.depositPhone || '')) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="book-print" type="button">اطبع الكود</button>' +
     '<button class="btn block" data-a="book-copy" type="button">انسخ اللينك</button>' +
     '<button class="btn soft block" data-a="book-paste" type="button">الصق كود حجز</button></div>', 'حجز أونلاين');

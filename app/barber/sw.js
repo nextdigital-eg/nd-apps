@@ -1,6 +1,6 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-e0741c';
-var ASSETS = ["./","index.html","style.css?v=e0741c","manifest.webmanifest","domain.js?v=e0741c","core.js?v=e0741c","license.js?v=e0741c","modules.js?v=e0741c","views.js?v=e0741c","risk.js?v=e0741c","campaigns.js?v=e0741c","sheets.js?v=e0741c","ops.js?v=e0741c","export.js?v=e0741c","billing.js?v=e0741c","status.js?v=e0741c","approve.js?v=e0741c","booking.js?v=e0741c","boot.js?v=e0741c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'barber-2ba61d';
+var ASSETS = ["./","index.html","style.css?v=2ba61d","manifest.webmanifest","domain.js?v=2ba61d","core.js?v=2ba61d","license.js?v=2ba61d","modules.js?v=2ba61d","views.js?v=2ba61d","risk.js?v=2ba61d","campaigns.js?v=2ba61d","sheets.js?v=2ba61d","ops.js?v=2ba61d","export.js?v=2ba61d","billing.js?v=2ba61d","status.js?v=2ba61d","approve.js?v=2ba61d","booking.js?v=2ba61d","boot.js?v=2ba61d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

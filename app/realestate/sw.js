@@ -1,6 +1,6 @@
 /* realestate — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'realestate-c4b915';
-var ASSETS = ["./","index.html","style.css?v=c4b915","manifest.webmanifest","domain.js?v=c4b915","core.js?v=c4b915","license.js?v=c4b915","modules.js?v=c4b915","views.js?v=c4b915","risk.js?v=c4b915","campaigns.js?v=c4b915","sheets.js?v=c4b915","ops.js?v=c4b915","export.js?v=c4b915","billing.js?v=c4b915","status.js?v=c4b915","approve.js?v=c4b915","booking.js?v=c4b915","boot.js?v=c4b915","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
+var CACHE = 'realestate-8c8c5d';
+var ASSETS = ["./","index.html","style.css?v=8c8c5d","manifest.webmanifest","domain.js?v=8c8c5d","core.js?v=8c8c5d","license.js?v=8c8c5d","modules.js?v=8c8c5d","views.js?v=8c8c5d","risk.js?v=8c8c5d","campaigns.js?v=8c8c5d","sheets.js?v=8c8c5d","ops.js?v=8c8c5d","export.js?v=8c8c5d","billing.js?v=8c8c5d","status.js?v=8c8c5d","approve.js?v=8c8c5d","booking.js?v=8c8c5d","boot.js?v=8c8c5d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

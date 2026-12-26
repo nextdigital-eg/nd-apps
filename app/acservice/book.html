@@ -58,7 +58,8 @@ else {
     var hours=D.hours||[];
     var daysHTML=(D.days||[]).map(function(d){
       var free=hours.filter(function(t){return !busy[d+' '+t];}).length;
-      return '<button class="day'+(sel.day===d?' on':'')+(free?'':' off')+'" data-d="'+d+'"'+(free?'':' disabled')+'>'+dayLabel(d).split(' ')[0]+'<b>'+new Date(d+'T12:00:00').getDate()+'</b></button>';
+      var SHORT=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+      return '<button class="day'+(sel.day===d?' on':'')+(free?'':' off')+'" data-d="'+d+'"'+(free?'':' disabled')+'>'+SHORT[new Date(d+'T12:00:00').getDay()]+'<b>'+new Date(d+'T12:00:00').getDate()+'</b></button>';
     }).join('');
     var slots=hours.map(function(t){
       var off=!!busy[sel.day+' '+t];
@@ -75,7 +76,7 @@ else {
      '<div class="card"><h2>بياناتك</h2>'+
        '<label for="nm">الاسم</label><input id="nm" placeholder="اسمك">'+
        '<label for="ph">الموبايل</label><input id="ph" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'+
-       (Number(D.dep)?'<div class="dep">العربون <b>'+money(D.dep)+'</b> — حوّله فودافون كاش على <b dir="ltr">'+esc(D.depPh||'')+'</b> بعد ما تحجز، والحجز يفضل «بانتظار تأكيد العربون» لحد ما المحل يأكد.</div>':'')+
+       (Number(D.dep)?'<div class="dep">العربون <b>'+money(D.dep)+'</b> — '+(D.depPh?'حوّله فودافون كاش على <b dir="ltr">'+esc(D.depPh)+'</b> بعد ما تحجز':'اتفق مع المحل على طريقة دفعه')+'، والحجز يفضل «بانتظار تأكيد العربون» لحد ما المحل يأكد.</div>':'')+
        '<button class="btn" id="go">تأكيد الحجز</button>'+
        '<div class="note">الحجز بيتراجع عند المحل — لو الميعاد اتاخد هيتواصل معاك.</div>'+
      '</div>';
