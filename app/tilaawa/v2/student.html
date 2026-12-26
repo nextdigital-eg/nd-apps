@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B6B4F">
 <meta name="robots" content="noindex">
 <title>صفحة الطالب</title>
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div class="appbar">
@@ -22,11 +22,11 @@
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
 
-<script src="quran.js?v=4"></script>
-<script src="centers.js?v=4"></script>
-<script src="designs.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="relay.js?v=4"></script>
+<script src="quran.js?v=5"></script>
+<script src="centers.js?v=5"></script>
+<script src="designs.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script src="relay.js?v=5"></script>
 <script>
 (function () {
   var T = window.TIL, C = T.C;
@@ -99,7 +99,7 @@
     /* الأرقام اللي مش جوه الأزرار بتتحول عربي */
     var w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
-      if (/[0-9]/.test(n.nodeValue) && !n.parentNode.closest("button,input,select")) n.nodeValue = T.ar(n.nodeValue);
+      if (/[0-9]/.test(n.nodeValue) && !n.parentNode.closest("button,input,select,.chip")) n.nodeValue = T.ar(n.nodeValue);
     }
   }
 
@@ -356,8 +356,11 @@
       '<div id="opts" class="slist"></div><div id="fb" style="margin-top:10px"></div></div>');
     box.appendChild(card);
     var optsWrap = card.querySelector("#opts");
-    it.opts.forEach(function (o) {
-      var b = el('<button class="btn ghost block" style="text-align:right;justify-content:flex-start;font-family:inherit">' + o.t + '</button>');
+    var LETTERS = ["أ", "ب", "ج", "د"];
+    it.opts.forEach(function (o, oi) {
+      var b = el('<button class="btn ghost block" style="text-align:right;justify-content:flex-start;font-family:inherit;padding:13px 14px;gap:10px">' +
+        '<span style="width:22px;height:22px;border-radius:7px;background:#eef2f5;color:#5b6b7c;display:inline-grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto">' + LETTERS[oi] + '</span>' +
+        '<span style="flex:1">' + o.t + '</span></button>');
       b.addEventListener("click", function () {
         if (card.dataset.done) return;
         card.dataset.done = "1";

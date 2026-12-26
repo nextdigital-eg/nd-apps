@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B6B4F">
 <meta name="robots" content="noindex">
 <title>لوحة الأستاذة</title>
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div class="appbar">
@@ -24,11 +24,11 @@
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
 
-<script src="quran.js?v=4"></script>
-<script src="centers.js?v=4"></script>
-<script src="designs.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="relay.js?v=4"></script>
+<script src="quran.js?v=5"></script>
+<script src="centers.js?v=5"></script>
+<script src="designs.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script src="relay.js?v=5"></script>
 <script>
 (function () {
   var T = window.TIL, C = T.C;
@@ -87,6 +87,13 @@
       '<div class="stat"><div class="k">الحضور متسجل</div><div class="v">' + ar(marked) + '<small>/' + ar(list.length) + '</small></div></div>' +
       '<div class="stat"><div class="k">حفظ النهاردة</div><div class="v">' + ar(withMem) + '</div></div>' +
       '</div>'));
+    box.appendChild(el('<div class="small muted center" style="margin-top:6px">مدة الحلقة <b id="sessClock">٠:٠٠</b></div>'));
+    clearInterval(window.__sessIv);
+    window.__sessIv = setInterval(function () {
+      var el2 = document.getElementById("sessClock"); if (!el2) { clearInterval(window.__sessIv); return; }
+      var s2 = Math.round((Date.now() - t0) / 1000);
+      el2.textContent = ar(Math.floor(s2 / 60)) + ":" + ar(String(s2 % 60).padStart(2, "0"));
+    }, 1000);
 
     var hint = el('<div class="card" style="background:#f8fbfa"><div class="small" style="font-weight:800">الحضور والحفظ في ٣٠ ثانية</div>' +
       '<div class="small muted">دوس حاضر/غايب، وبعدها «حفظ» تكتب السورة والتقدير وتنتقل للطالب اللي بعده على طول.</div></div>');
@@ -331,6 +338,18 @@
         '<span class="chip warn">' + x.reasons[0] + '</span></div>'));
     });
     box.appendChild(need);
+
+    var qz = el('<div class="card"><h2>آخر الاختبارات</h2></div>');
+    var allQ = T.db().quizzes.slice().sort(function (a, b) { return a.ts < b.ts ? 1 : -1; }).slice(0, 6);
+    if (!allQ.length) qz.appendChild(el('<p class="small muted">مفيش اختبارات مسجلة.</p>'));
+    allQ.forEach(function (x) {
+      var st = T.byId(x.studentId);
+      var pct = Math.round(x.score / x.total * 100);
+      qz.appendChild(el('<div class="lrow"><div class="grow"><div class="t">' + (st ? st.name : "") + '</div>' +
+        '<div class="s">' + T.dmy(x.ts) + ' · ' + (st ? (T.group(st.groupId) || {}).name : "") + '</div></div>' +
+        '<span class="chip ' + (pct >= 80 ? "ok" : pct >= 60 ? "warn" : "bad") + '">' + ar(x.score) + '/' + ar(x.total) + '</span></div>'));
+    });
+    box.appendChild(qz);
     return box;
   }
 
