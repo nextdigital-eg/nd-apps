@@ -1,6 +1,6 @@
 /* furniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'furniture-5a3267';
-var ASSETS = ["./","index.html","style.css?v=5a3267","manifest.webmanifest","domain.js?v=5a3267","core.js?v=5a3267","license.js?v=5a3267","modules.js?v=5a3267","views.js?v=5a3267","risk.js?v=5a3267","campaigns.js?v=5a3267","sheets.js?v=5a3267","ops.js?v=5a3267","export.js?v=5a3267","billing.js?v=5a3267","status.js?v=5a3267","approve.js?v=5a3267","booking.js?v=5a3267","search.js?v=5a3267","reports.js?v=5a3267","users.js?v=5a3267","members.js?v=5a3267","dues.js?v=5a3267","rows.js?v=5a3267","remind.js?v=5a3267","branches.js?v=5a3267","i18n.js?v=5a3267","store.js?v=5a3267","boot.js?v=5a3267","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'furniture-a4fa05';
+var ASSETS = ["./","index.html","style.css?v=a4fa05","manifest.webmanifest","domain.js?v=a4fa05","core.js?v=a4fa05","license.js?v=a4fa05","modules.js?v=a4fa05","views.js?v=a4fa05","risk.js?v=a4fa05","campaigns.js?v=a4fa05","sheets.js?v=a4fa05","ops.js?v=a4fa05","export.js?v=a4fa05","billing.js?v=a4fa05","status.js?v=a4fa05","approve.js?v=a4fa05","booking.js?v=a4fa05","search.js?v=a4fa05","reports.js?v=a4fa05","users.js?v=a4fa05","members.js?v=a4fa05","dues.js?v=a4fa05","rows.js?v=a4fa05","remind.js?v=a4fa05","branches.js?v=a4fa05","i18n.js?v=a4fa05","store.js?v=a4fa05","boot.js?v=a4fa05","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* vet — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'vet-7b8969';
-var ASSETS = ["./","index.html","style.css?v=7b8969","manifest.webmanifest","domain.js?v=7b8969","core.js?v=7b8969","license.js?v=7b8969","modules.js?v=7b8969","views.js?v=7b8969","risk.js?v=7b8969","campaigns.js?v=7b8969","sheets.js?v=7b8969","ops.js?v=7b8969","export.js?v=7b8969","billing.js?v=7b8969","status.js?v=7b8969","approve.js?v=7b8969","booking.js?v=7b8969","search.js?v=7b8969","reports.js?v=7b8969","users.js?v=7b8969","members.js?v=7b8969","dues.js?v=7b8969","rows.js?v=7b8969","remind.js?v=7b8969","branches.js?v=7b8969","i18n.js?v=7b8969","store.js?v=7b8969","boot.js?v=7b8969","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'vet-e27398';
+var ASSETS = ["./","index.html","style.css?v=e27398","manifest.webmanifest","domain.js?v=e27398","core.js?v=e27398","license.js?v=e27398","modules.js?v=e27398","views.js?v=e27398","risk.js?v=e27398","campaigns.js?v=e27398","sheets.js?v=e27398","ops.js?v=e27398","export.js?v=e27398","billing.js?v=e27398","status.js?v=e27398","approve.js?v=e27398","booking.js?v=e27398","search.js?v=e27398","reports.js?v=e27398","users.js?v=e27398","members.js?v=e27398","dues.js?v=e27398","rows.js?v=e27398","remind.js?v=e27398","branches.js?v=e27398","i18n.js?v=e27398","store.js?v=e27398","boot.js?v=e27398","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

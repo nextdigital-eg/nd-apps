@@ -442,3 +442,34 @@ window.DOMAIN = {
   "addons": true
  }
 };
+
+
+
+
+/* ===== fnb: الطلبات والتحضير ===== */
+(function () {
+  var D = window.DOMAIN;
+  D.fnb = {
+    enabled: true, label: 'الطلبات والتحضير', short: 'الطلبات',
+    menu: 'items', tables: '', raw: 'fruit', waste: 'waste', kdsLabel: 'شاشة العصائر',
+    sizes: [{ k: 'cup', label: 'كوب', d: 0 }, { k: 'jug', label: 'براد', d: 30 }],
+    extras: [{ k: 'lessugar', label: 'سكر خفيف', p: 0 }, { k: 'milk', label: 'حليب', p: 7 },
+             { k: 'ice', label: 'آيس كريم', p: 12 }, { k: 'mint', label: 'نعناع', p: 3 }],
+    features: [
+      'طلب مفتوح باسم العميل ووقت استلام — يتزود على مراحل ويتقفل بيع',
+      'كوب أو براد بسعر مختلف، وإضافات بسعر في نفس السطر',
+      'شاشة العصائر: تذكرة لكل طلب — جديد ← بيتحضر ← جاهز',
+      'تكلفة كل عصير من فاكهته، والفاكهة تتخصم لوحدها مع كل بيع',
+      'سجل هالك بسبب، بيتخصم من المخزون وبيظهر بتكلفته',
+      'تقسيم الفاتورة على الأفراد وطباعة نصيب كل واحد'
+    ]
+  };
+  var raw = (D.mods || []).filter(function (m) { return m.k === 'fruit'; })[0];
+  if (raw) {
+    raw.t = 'stock';
+    var have = {}; (raw.fields || []).forEach(function (f) { have[f.k] = 1; });
+    if (!have.qty) raw.fields.push({ k: 'qty', label: 'المتاح', type: 'num' });
+    if (!have.min) raw.fields.push({ k: 'min', label: 'الحد الأدنى', type: 'num' });
+    if (!have.cost) raw.fields.push({ k: 'cost', label: 'تكلفة الوحدة', type: 'num', money: true });
+  }
+})();

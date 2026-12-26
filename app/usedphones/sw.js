@@ -1,6 +1,6 @@
 /* usedphones — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'usedphones-c2dbfc';
-var ASSETS = ["./","index.html","style.css?v=c2dbfc","manifest.webmanifest","domain.js?v=c2dbfc","core.js?v=c2dbfc","license.js?v=c2dbfc","modules.js?v=c2dbfc","views.js?v=c2dbfc","risk.js?v=c2dbfc","campaigns.js?v=c2dbfc","sheets.js?v=c2dbfc","ops.js?v=c2dbfc","export.js?v=c2dbfc","billing.js?v=c2dbfc","status.js?v=c2dbfc","approve.js?v=c2dbfc","booking.js?v=c2dbfc","search.js?v=c2dbfc","reports.js?v=c2dbfc","users.js?v=c2dbfc","members.js?v=c2dbfc","dues.js?v=c2dbfc","rows.js?v=c2dbfc","remind.js?v=c2dbfc","branches.js?v=c2dbfc","i18n.js?v=c2dbfc","store.js?v=c2dbfc","boot.js?v=c2dbfc","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'usedphones-81f21d';
+var ASSETS = ["./","index.html","style.css?v=81f21d","manifest.webmanifest","domain.js?v=81f21d","core.js?v=81f21d","license.js?v=81f21d","modules.js?v=81f21d","views.js?v=81f21d","risk.js?v=81f21d","campaigns.js?v=81f21d","sheets.js?v=81f21d","ops.js?v=81f21d","export.js?v=81f21d","billing.js?v=81f21d","status.js?v=81f21d","approve.js?v=81f21d","booking.js?v=81f21d","search.js?v=81f21d","reports.js?v=81f21d","users.js?v=81f21d","members.js?v=81f21d","dues.js?v=81f21d","rows.js?v=81f21d","remind.js?v=81f21d","branches.js?v=81f21d","i18n.js?v=81f21d","store.js?v=81f21d","boot.js?v=81f21d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

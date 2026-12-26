@@ -518,3 +518,44 @@ window.DOMAIN = {
   "addons": true
  }
 };
+
+
+
+
+/* ===== fnb: الصالة والطلبات ===== */
+(function () {
+  var D = window.DOMAIN;
+  D.fnb = {
+    enabled: true, label: 'الصالة والطلبات', short: 'الصالة',
+    menu: 'items', tables: 'tables', raw: 'raw', waste: '', kdsLabel: 'شاشة المطبخ',
+    sizes: [{ k: 'half', label: 'نصف', d: -20 }, { k: 'one', label: 'عادي', d: 0 }, { k: 'double', label: 'دبل', d: 35 }],
+    extras: [{ k: 'cheese', label: 'جبنة زيادة', p: 10 }, { k: 'sauce', label: 'صوص زيادة', p: 5 },
+             { k: 'pickle', label: 'مخلل', p: 3 }, { k: 'nonoin', label: 'بدون بصل', p: 0 }],
+    features: [
+      'فاتورة مفتوحة على الطاولة — الطلب يتزود على مراحل والفاتورة تفضل مفتوحة',
+      'أحجام (نصف/عادي/دبل) وإضافات بسعر بتتحسب في سطر الفاتورة',
+      'شاشة المطبخ: تذكرة لكل طلب — جديد ← بيتحضر ← جاهز ← اتقدم',
+      'تكلفة كل طبق من خاماته، وخامات المطبخ تتخصم لوحدها مع كل بيع',
+      'سجل هالك بسبب، بيتخصم من المخزون وبيظهر بتكلفته',
+      'تقسيم الفاتورة على الأفراد وطباعة نصيب كل واحد'
+    ]
+  };
+  var hasRaw = (D.mods || []).some(function (m) { return m.k === 'raw'; });
+  if (!hasRaw) {
+    D.mods.push({
+      k: 'raw', t: 'stock', label: 'خامات المطبخ', one: 'خامة', title: 'name', nav: false, fields: [
+        { k: 'name', label: 'الخامة', type: 'text', req: true },
+        { k: 'supplier', label: 'المورد', type: 'text' },
+        { k: 'qty', label: 'المتاح', type: 'num' },
+        { k: 'min', label: 'الحد الأدنى', type: 'num' },
+        { k: 'cost', label: 'تكلفة الوحدة', type: 'num', money: true }
+      ], statuses: [], seed: [
+        { name: 'لحمة مفرومة', supplier: 'جزارة النور', qty: 6, min: 2, cost: 320 },
+        { name: 'فراخ صدور', supplier: 'دواجن الحرمين', qty: 8, min: 3, cost: 180 },
+        { name: 'رز بسمتي', supplier: 'العطار', qty: 10, min: 4, cost: 45 },
+        { name: 'جبنة موتزاريلا', supplier: 'ألبان مصر', qty: 3, min: 2, cost: 210 },
+        { name: 'زيت قلي', supplier: 'العطار', qty: 12, min: 5, cost: 95 }
+      ]
+    });
+  }
+})();

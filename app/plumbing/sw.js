@@ -1,6 +1,6 @@
 /* plumbing — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'plumbing-63707f';
-var ASSETS = ["./","index.html","style.css?v=63707f","manifest.webmanifest","domain.js?v=63707f","core.js?v=63707f","license.js?v=63707f","modules.js?v=63707f","views.js?v=63707f","risk.js?v=63707f","campaigns.js?v=63707f","sheets.js?v=63707f","ops.js?v=63707f","export.js?v=63707f","billing.js?v=63707f","status.js?v=63707f","approve.js?v=63707f","booking.js?v=63707f","search.js?v=63707f","reports.js?v=63707f","users.js?v=63707f","members.js?v=63707f","dues.js?v=63707f","rows.js?v=63707f","remind.js?v=63707f","branches.js?v=63707f","i18n.js?v=63707f","store.js?v=63707f","boot.js?v=63707f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'plumbing-ff1e05';
+var ASSETS = ["./","index.html","style.css?v=ff1e05","manifest.webmanifest","domain.js?v=ff1e05","core.js?v=ff1e05","license.js?v=ff1e05","modules.js?v=ff1e05","views.js?v=ff1e05","risk.js?v=ff1e05","campaigns.js?v=ff1e05","sheets.js?v=ff1e05","ops.js?v=ff1e05","export.js?v=ff1e05","billing.js?v=ff1e05","status.js?v=ff1e05","approve.js?v=ff1e05","booking.js?v=ff1e05","search.js?v=ff1e05","reports.js?v=ff1e05","users.js?v=ff1e05","members.js?v=ff1e05","dues.js?v=ff1e05","rows.js?v=ff1e05","remind.js?v=ff1e05","branches.js?v=ff1e05","i18n.js?v=ff1e05","store.js?v=ff1e05","boot.js?v=ff1e05","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

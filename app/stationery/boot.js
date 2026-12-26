@@ -85,6 +85,7 @@ function onClick(e) {
   if (!el) return;
   var a = el.dataset.a, id = el.dataset.id || '', mk = el.dataset.mod || '';
   if (typeof licGate === 'function' && !licGate(a)) return;
+  if (typeof fnbAct === 'function' && fnbAct(a, id, mk, el)) return;
   switch (a) {
     case 'tab': {
       UI.tab = el.dataset.tab; UI.rec = null; UI.mod = ''; UI.q = ''; UI.filter = 'all';
@@ -891,6 +892,12 @@ function onInput(e) {
   if (el.dataset.a === 'rec-q') {
     UI.q = el.value;
     _searchRender();
+  }
+  if (el.dataset.a === 'fnb-q') {
+    var fq = String(el.value || '').toLowerCase();
+    document.querySelectorAll('#sheet [data-a="fnb-pick"]').forEach(function (row) {
+      row.style.display = (!fq || row.textContent.toLowerCase().indexOf(fq) >= 0) ? '' : 'none';
+    });
   }
   if (el.dataset.a === 'sell-q') {
     UI.sellQ = el.value;

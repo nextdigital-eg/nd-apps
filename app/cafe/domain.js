@@ -517,3 +517,35 @@ window.DOMAIN = {
   "addons": true
  }
 };
+
+
+
+
+
+/* ===== fnb: الصالة والطلبات ===== */
+(function () {
+  var D = window.DOMAIN;
+  D.fnb = {
+    enabled: true, label: 'الصالة والطلبات', short: 'الصالة',
+    menu: 'items', tables: 'tables', raw: 'raw', waste: '', kdsLabel: 'شاشة البار',
+    sizes: [{ k: 's', label: 'صغير', d: -5 }, { k: 'm', label: 'وسط', d: 0 }, { k: 'l', label: 'كبير', d: 10 }],
+    extras: [{ k: 'shot', label: 'شوت زيادة', p: 10 }, { k: 'milk', label: 'لبن خالي الدسم', p: 5 },
+             { k: 'syrup', label: 'سيرب زيادة', p: 5 }, { k: 'decaf', label: 'ديكاف', p: 0 }],
+    features: [
+      'فاتورة مفتوحة على الطاولة — تتفتح، تزوّد أصناف، وتتقفل بيع في خطوة',
+      'أحجام وإضافات بسعر (صغير/وسط/كبير + شوت) بتتحسب في سطر الفاتورة',
+      'شاشة البار: تذكرة لكل طلب — جديد ← بيتحضر ← جاهز ← اتقدم',
+      'تكلفة كل مشروب من خاماته، والخامات تتخصم لوحدها مع كل بيع',
+      'سجل هالك بسبب، بيتخصم من المخزون وبيظهر بتكلفته',
+      'تقسيم الفاتورة على الأفراد وطباعة نصيب كل واحد'
+    ]
+  };
+  var raw = (D.mods || []).filter(function (m) { return m.k === 'raw'; })[0];
+  if (raw) {
+    raw.t = 'stock';
+    var have = {}; (raw.fields || []).forEach(function (f) { have[f.k] = 1; });
+    if (!have.qty) raw.fields.push({ k: 'qty', label: 'المتاح', type: 'num' });
+    if (!have.min) raw.fields.push({ k: 'min', label: 'الحد الأدنى', type: 'num' });
+    if (!have.cost) raw.fields.push({ k: 'cost', label: 'تكلفة الوحدة', type: 'num', money: true });
+  }
+})();

@@ -437,3 +437,34 @@ window.DOMAIN = {
   "addons": true
  }
 };
+
+
+
+
+/* ===== fnb: الطلبات والتحضير ===== */
+(function () {
+  var D = window.DOMAIN;
+  D.fnb = {
+    enabled: true, label: 'الطلبات والتحضير', short: 'الطلبات',
+    menu: 'items', tables: '', raw: 'raw', waste: 'waste', kdsLabel: 'شاشة التحضير',
+    sizes: [{ k: 'single', label: 'ساندوتش', d: 0 }, { k: 'meal', label: 'وجبة (بطاطس + مشروب)', d: 25 }],
+    extras: [{ k: 'cheese', label: 'جبنة زيادة', p: 7 }, { k: 'fries', label: 'بطاطس', p: 15 },
+             { k: 'drink', label: 'مشروب', p: 10 }, { k: 'spicy', label: 'حار', p: 0 }],
+    features: [
+      'طلب مفتوح باسم العميل ووقت استلام — يتزود على مراحل ويتقفل بيع',
+      'ساندوتش أو وجبة بسعر مختلف، وإضافات بسعر في نفس السطر',
+      'شاشة تحضير: تذكرة لكل طلب — جديد ← بيتحضر ← جاهز ← اتسلم',
+      'تكلفة الساندوتش من خاماته، والخامات تتخصم لوحدها مع كل بيع',
+      'سجل هالك بسبب، بيتخصم من المخزون وبيظهر بتكلفته',
+      'تقسيم الفاتورة على الأفراد وطباعة نصيب كل واحد'
+    ]
+  };
+  var raw = (D.mods || []).filter(function (m) { return m.k === 'raw'; })[0];
+  if (raw) {
+    raw.t = 'stock';
+    var have = {}; (raw.fields || []).forEach(function (f) { have[f.k] = 1; });
+    if (!have.qty) raw.fields.push({ k: 'qty', label: 'المتاح', type: 'num' });
+    if (!have.min) raw.fields.push({ k: 'min', label: 'الحد الأدنى', type: 'num' });
+    if (!have.cost) raw.fields.push({ k: 'cost', label: 'تكلفة الوحدة', type: 'num', money: true });
+  }
+})();

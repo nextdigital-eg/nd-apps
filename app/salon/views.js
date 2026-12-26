@@ -403,6 +403,12 @@ function dedupeTabIcons(list) {
 }
 function tabDefs() {
   var mods = MODS(), picks = tabMods();
+  /* الصالة بتحل محل تاب الطاولات وبتقصّر الشريط */
+  if (typeof fnbOn === 'function' && fnbOn()) {
+    var hide = (D().fnb || {}).hideTabs || ['tables', 'orders', 'kitchen', 'runs', 'delivery'];
+    picks = picks.filter(function (m) { return hide.indexOf(m.k) < 0; });
+    picks = picks.slice(0, 2);
+  }
   var sellTab = { k: 'sell', label: 'بيع', icon: TAB_ICON.sell };
   if (D().sellTab) {
     var out2 = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }, sellTab];
@@ -420,6 +426,7 @@ function tabDefs() {
     ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
+  if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
@@ -696,6 +703,8 @@ function viewMore() {
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
     (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
+    (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
+    (typeof fnbAbout === 'function' && typeof fnbOn === 'function' && fnbOn() ? fnbAbout() : '') +
     (typeof window !== 'undefined' && typeof window.storeMoreButton === 'function' ? window.storeMoreButton() : '') +
     (typeof remindMoreButton === 'function' ? remindMoreButton() : '') +
     (typeof pkgMoreButtons === 'function' ? pkgMoreButtons() : '') +
@@ -768,6 +777,9 @@ function render(keep) {
   if (UI.tab === 'home') v.innerHTML = viewHome();
   else if (UI.tab === 'sell') v.innerHTML = viewSell();
   else if (UI.tab.indexOf('mod:') === 0) v.innerHTML = viewModList(modOf(UI.tab.slice(4)));
+  else if (UI.tab === 'fnb' && typeof viewFnb === 'function') v.innerHTML = viewFnb();
+  else if (UI.tab === 'kds' && typeof viewKds === 'function') v.innerHTML = viewKds();
+  else if (UI.tab === 'fnbrec' && typeof fnbRecipesView === 'function') v.innerHTML = fnbRecipesView();
   else if (UI.tab === 'risk' && typeof viewRisk === 'function') v.innerHTML = viewRisk();
   else if (UI.tab === 'campaigns') v.innerHTML = viewCampaigns();
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
