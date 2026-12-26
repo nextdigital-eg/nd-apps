@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ea580c">
+<title>احجز موعدك</title>
+<style>
+:root{--brand:#ea580c;--brand-d:#c2410c;--brand-soft:#ffedd5;--ink:#0f172a;--muted:#64748b;--line:#e4ebee;--bg:#f4f7f8;--ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tahoma,system-ui,-apple-system,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.head .shop{font-size:13px;opacity:.9}
+.head h1{margin:2px 0 0;font-size:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:14.5px;margin:0 0 10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #dbe3ec;background:#fff;border-radius:11px;padding:8px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+.chip.off{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.day{flex:0 0 auto;border:1px solid #dbe3ec;background:#fff;border-radius:12px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:center;min-width:62px}
+.day.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+.day b{display:block;font-size:15px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px;font-weight:700}
+input{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:11px;font:inherit}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px;background:var(--brand);color:#fff}
+.btn.ghost{background:#eef2f4;color:var(--ink)}
+.dep{background:var(--brand-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;direction:ltr;text-align:left;margin-top:10px}
+.note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:14px;text-align:center;font-weight:700}
+.done{background:var(--ok-soft);color:#166534;border-radius:12px;padding:14px;text-align:center;font-weight:800}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="card">جاري التحميل…</div></div>
+<script>
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
+function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0ج.م';}
+var D=null;try{D=JSON.parse(b64dec(new URLSearchParams(location.search).get('d')));}catch(e){D=null;}
+var box=document.getElementById('app');
+if(!D||!D.w){ box.innerHTML='<div class="err">اللينك ده مش مظبوط أو ناقص.<br>اطلب من المحل يبعتلك اللينك تاني.</div>'; }
+else {
+  var DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var busy={};(D.busy||[]).forEach(function(x){busy[x]=1;});
+  var sel={day:(D.days||[])[0],time:'',svc:null};
+  function dayLabel(iso){var d=new Date(iso+'T12:00:00');return DAYN[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];}
+  function render(){
+    var hours=D.hours||[];
+    var daysHTML=(D.days||[]).map(function(d){
+      var free=hours.filter(function(t){return !busy[d+' '+t];}).length;
+      return '<button class="day'+(sel.day===d?' on':'')+(free?'':' off')+'" data-d="'+d+'"'+(free?'':' disabled')+'>'+dayLabel(d).split(' ')[0]+'<b>'+new Date(d+'T12:00:00').getDate()+'</b></button>';
+    }).join('');
+    var slots=hours.map(function(t){
+      var off=!!busy[sel.day+' '+t];
+      return '<button class="chip'+(sel.time===t?' on':'')+(off?' off':'')+'" data-t="'+t+'"'+(off?' disabled':'')+'>'+t+'</button>';
+    }).join('');
+    var svcs=(D.svc||[]).map(function(s){
+      return '<button class="chip'+(sel.svc===s.i?' on':'')+'" data-s="'+s.i+'" data-p="'+s.p+'" data-n="'+esc(s.n)+'">'+esc(s.n)+(s.p?' · '+money(s.p):'')+'</button>';
+    }).join('');
+    box.innerHTML=
+     '<div class="head"><div class="shop">'+esc(D.w)+'</div><h1>احجز موعدك</h1></div>'+
+     '<div class="card"><h2>اختار اليوم</h2><div class="days">'+daysHTML+'</div>'+
+       '<h2 style="margin-top:14px">اختار الميعاد</h2><div class="chips">'+slots+'</div></div>'+
+     (svcs?'<div class="card"><h2>اختار الخدمة</h2><div class="chips">'+svcs+'</div></div>':'')+
+     '<div class="card"><h2>بياناتك</h2>'+
+       '<label for="nm">الاسم</label><input id="nm" placeholder="اسمك">'+
+       '<label for="ph">الموبايل</label><input id="ph" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'+
+       (Number(D.dep)?'<div class="dep">العربون <b>'+money(D.dep)+'</b> — حوّله فودافون كاش على <b dir="ltr">'+esc(D.depPh||'')+'</b> بعد ما تحجز، والحجز يفضل «بانتظار تأكيد العربون» لحد ما المحل يأكد.</div>':'')+
+       '<button class="btn" id="go">تأكيد الحجز</button>'+
+       '<div class="note">الحجز بيتراجع عند المحل — لو الميعاد اتاخد هيتواصل معاك.</div>'+
+     '</div>';
+    box.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){sel.day=b.dataset.d;sel.time='';render();};});
+    box.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){sel.time=b.dataset.t;render();};});
+    box.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){sel.svc=b.dataset.s;sel.p=b.dataset.p;sel.n=b.dataset.n;render();};});
+    var go=document.getElementById('go');
+    if(go) go.onclick=function(){
+      var n=(document.getElementById('nm')||{}).value||'', ph=(document.getElementById('ph')||{}).value||'';
+      if(!n.trim()){alert('اكتب اسمك');return;}
+      if(!sel.time){alert('اختار الميعاد');return;}
+      var j={n:n.trim(),ph:ph.trim(),d:sel.day,t:sel.time,sv:sel.svc?sel.n:'',p:sel.svc?Number(sel.p||0):0,dep:Number(D.dep||0),w:D.w,at:new Date().toISOString()};
+      var code='BKG-'+b64enc(JSON.stringify(j));
+      var msg='حجز في '+D.w+': '+sel.day+' الساعة '+sel.time+(j.sv?' — '+j.sv:'');
+      box.innerHTML='<div class="done">تم تسجيل طلب الحجز ✅</div>'+
+        '<div class="card">'+
+        '<div class="kv"><span class="k">اليوم</span><span class="v">'+esc(dayLabel(sel.day))+'</span></div>'+
+        '<div class="kv"><span class="k">الميعاد</span><span class="v">'+esc(sel.time)+'</span></div>'+
+        (j.sv?'<div class="kv"><span class="k">الخدمة</span><span class="v">'+esc(j.sv)+'</span></div>':'')+
+        '<div class="kv"><span class="k">الاسم</span><span class="v">'+esc(j.n)+'</span></div>'+
+        (Number(D.dep)?'<div class="kv"><span class="k">العربون</span><span class="v">'+money(D.dep)+' — بانتظار التأكيد</span></div>':'')+
+        '<div style="font-weight:800;margin:12px 0 4px">ابعت الكود ده للمحل على واتساب</div>'+
+        '<div class="code" id="cd">'+esc(code)+'</div>'+
+        '<button class="btn" id="wa">ابعته على واتساب</button>'+
+        '<button class="btn ghost" id="cp">انسخ الكود</button>'+
+        '<div class="note">المحل هيلزق الكود في التطبيق فيظهر الحجز عنده.</div></div>';
+      document.getElementById('wa').onclick=function(){
+        var p=String(D.ph||'').replace(/[^0-9]/g,'');
+        if(p.indexOf('20')!==0)p='20'+p.replace(/^0/,'');
+        location.href='https://wa.me/'+p+'?text='+encodeURIComponent(msg+'\n'+code);
+      };
+      document.getElementById('cp').onclick=function(){
+        var t=document.getElementById('cd').textContent;
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ✓';});
+      };
+    };
+  }
+  render();
+}
+</script>
+</body>
+</html>

@@ -31,7 +31,7 @@ function badgeOf(r) {
 function subOf(r) {
   var parts = [];
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
-  if (hasStock()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
+  if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
   return parts.join(' · ') || '—';
 }
@@ -169,7 +169,7 @@ function viewHome() {
       var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
         '<div class="k">' + esc(m.label) + '</div><div class="v mono">' + statNum(n) + '</div>' +
-        (m.statuses.length ? '<div class="k">' + arNum(open) + ' شغال</div>' : '') + '</button>';
+        (m.statuses.length ? '<div class="k">' + statNum(open) + ' مفتوح</div>' : '') + '</button>';
     }).join('') + '</div>';
     h += attSectionHTML(attModule());
     if (typeof maintOn === 'function' && maintOn()) {
@@ -281,11 +281,11 @@ function viewWeek() {
   var w = weekStats();
   var h = '<div class="sec"><div class="sec-head"><h2>تقرير الأسبوع</h2><span class="hint">' + esc(fullDate(w.start)) + ' → ' + esc(fullDate(w.end)) + '</span></div>';
   h += '<div class="stat-grid">' +
-    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + statNum(w.sales) + " ج.م" + '</div></div>' : '') +
-    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + statNum(w.collected) + " ج.م" + '</div></div>' : '') +
-    '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + statNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + statNum(w.debt) + " ج.م" + '</div></div>' +
-    '<div class="stat"><div class="k">جداد الأسبوع</div><div class="v mono">' + statNum(w.newCount) + ' <span class="unit">' + esc(D().record.one || 'سجل') + '</span></div></div>' +
+    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " ج.م" + '</div></div>' : '') +
+    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " ج.م" + '</div></div>' : '') +
+    '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + arNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " ج.م" + '</div></div>' +
+    '<div class="stat"><div class="k">جداد الأسبوع</div><div class="v mono">' + arNum(w.newCount) + ' <span class="unit">' + esc(D().record.one || 'سجل') + '</span></div></div>' +
     '</div>';
   if (w.top.length) {
     h += '<div class="card tight mt8">' + w.top.map(function (x) {
@@ -308,12 +308,12 @@ function viewReports() {
   h += viewWeek();
   h += '<div class="stat-grid">' +
     (hasSales()
-      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + statNum(s.sales) + " ج.م" + '</div></div>' +
-        '<div class="stat"><div class="k">عدد الفواتير</div><div class="v mono">' + statNum(s.salesCount) + '</div></div>' +
-        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + statNum(s.profit) + " ج.م" + '</div></div>'
-      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + statNum(s.collected) + " ج.م" + '</div></div>' +
-        '<div class="stat"><div class="k">عدد الدفعات</div><div class="v mono">' + statNum(s.payCount) + '</div></div>') +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + statNum(s.debt) + " ج.م" + '</div></div></div>';
+      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + arNum(s.sales) + " ج.م" + '</div></div>' +
+        '<div class="stat"><div class="k">عدد الفواتير</div><div class="v mono">' + arNum(s.salesCount) + '</div></div>' +
+        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + arNum(s.profit) + " ج.م" + '</div></div>'
+      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + arNum(s.collected) + " ج.م" + '</div></div>' +
+        '<div class="stat"><div class="k">عدد الدفعات</div><div class="v mono">' + arNum(s.payCount) + '</div></div>') +
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(s.debt) + " ج.م" + '</div></div></div>';
   if (s.top.length) {
     h += '<div class="sec"><div class="sec-head"><h2>أكتر مبيعات</h2></div><div class="card tight">' + s.top.map(function (x) {
       return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + arNum(x.qty) + '</span></div>';
@@ -365,6 +365,7 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>الحماية والنسخ</h2></div><div class="card">' +
     '<div class="kv"><span class="k">قفل الشاشة</span><span class="v">' + ((DB.meta || {}).pin ? 'شغال' : 'متوقف') + '</span></div>' +
     '<div class="kv"><span class="k">آخر حفظ</span><span class="v mono">' + esc(lastSavedText()) + '</span></div>' +
+    (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
     '<div class="btn-row mt12"><button class="btn block" data-a="bill-settings" type="button">إعدادات الفاتورة (ضريبة وخصم وترقيم)</button></div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="pin-set" type="button">' + ((DB.meta || {}).pin ? 'تغيير الرقم السري' : 'تشغيل قفل الشاشة') + '</button></div>' +
     '<div class="btn-row"><button class="btn block" data-a="backup" type="button">تنزيل نسخة احتياطية</button>' +

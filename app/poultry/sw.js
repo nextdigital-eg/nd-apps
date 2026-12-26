@@ -1,6 +1,6 @@
 /* poultry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'poultry-3691e4';
-var ASSETS = ["./","index.html","style.css?v=3691e4","manifest.webmanifest","domain.js?v=3691e4","core.js?v=3691e4","license.js?v=3691e4","modules.js?v=3691e4","views.js?v=3691e4","risk.js?v=3691e4","campaigns.js?v=3691e4","sheets.js?v=3691e4","ops.js?v=3691e4","export.js?v=3691e4","billing.js?v=3691e4","status.js?v=3691e4","approve.js?v=3691e4","boot.js?v=3691e4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'poultry-b54bd3';
+var ASSETS = ["./","index.html","style.css?v=b54bd3","manifest.webmanifest","domain.js?v=b54bd3","core.js?v=b54bd3","license.js?v=b54bd3","modules.js?v=b54bd3","views.js?v=b54bd3","risk.js?v=b54bd3","campaigns.js?v=b54bd3","sheets.js?v=b54bd3","ops.js?v=b54bd3","export.js?v=b54bd3","billing.js?v=b54bd3","status.js?v=b54bd3","approve.js?v=b54bd3","booking.js?v=b54bd3","boot.js?v=b54bd3","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

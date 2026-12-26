@@ -144,6 +144,14 @@ function prettyDate(iso) {
   var d = new Date(iso + 'T12:00:00');
   return DAYS[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()];
 }
+/* تاريخ ووقت بصيغة عربية من ISO — بيتحوّل لوقت الجهاز (مش UTC زي ما هو) */
+function arDateTime(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return DAYS[d.getDay()] + '، ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + arNum(d.getFullYear()) +
+    ' في ' + (function () { var h = d.getHours(), m = d.getMinutes(); return arNum(pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m)) + ' ' + (h < 12 ? 'ص' : 'م'); })();
+}
 function fmtTime(t) {
   var p = String(t || '0:0').split(':').map(Number);
   var h = p[0], m = p[1] || 0;
@@ -215,6 +223,13 @@ function hasPay() { return !!(D().payments && D().payments.enabled); }
 function hasSales() { return !!(D().sales && D().sales.enabled); }
 function hasShift() { return !!(D().shift !== false && (hasSales() || hasPay())); }
 function st() { return D().stock || {}; }
+/* موديول المخزون هو اللي بيعرض «المتاح» — مش أي سجل في تطبيق فيه مخزون */
+function isStockMod(m) {
+  var mm = m || (typeof curMod === 'function' ? curMod() : null);
+  if (!mm) return false;
+  if (mm.t === 'part' || mm.t === 'stock') return true;
+  return (mm.fields || []).some(function (f) { return f.k === (st().qty || 'qty'); });
+}
 function titleKey() { return (D().record || {}).title || (typeof MODS === 'function' && MODS().length ? MODS()[0].title : '') || (fields()[0] || {}).k || 'name'; }
 function subKey() { return (D().record || {}).sub || ''; }
 
@@ -237,7 +252,7 @@ function normalizeDB(db) {
 }
 function save(opts) {
   opts = opts || {};
-  if (DEMO) return true;               /* الديمو مش بيتحفظ — بيتصفّر كل مرة */
+  if (DEMO) { try { DB.meta = DB.meta || {}; DB.meta.savedAt = new Date().toISOString(); } catch (e0) {} return true; }  /* الديمو مش بيتحفظ — بس بنسجل وقت آخر حفظ */
   if (!DB) return false;
   try {
     DB.meta = DB.meta || {};
@@ -397,6 +412,8 @@ function seed() {
       });
     });
   }
+  /* الأرقام والحسابات بتتولد بنفس دوال المحرّك — الـseed مابيكتبهاش بإيده */
+  if (typeof fillComputed === 'function') { try { fillComputed(); } catch (e3) {} }
   migrate();
 }
 /* بذر الموديولات: كل موديول ممكن يكون ليه seed، والمراجع بتتكتب '#2' = تالت سجل في الموديول */

@@ -1,6 +1,6 @@
 /* radiology — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'radiology-5c1be2';
-var ASSETS = ["./","index.html","style.css?v=5c1be2","manifest.webmanifest","domain.js?v=5c1be2","core.js?v=5c1be2","license.js?v=5c1be2","modules.js?v=5c1be2","views.js?v=5c1be2","risk.js?v=5c1be2","campaigns.js?v=5c1be2","sheets.js?v=5c1be2","ops.js?v=5c1be2","export.js?v=5c1be2","billing.js?v=5c1be2","status.js?v=5c1be2","approve.js?v=5c1be2","boot.js?v=5c1be2","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'radiology-747c49';
+var ASSETS = ["./","index.html","style.css?v=747c49","manifest.webmanifest","domain.js?v=747c49","core.js?v=747c49","license.js?v=747c49","modules.js?v=747c49","views.js?v=747c49","risk.js?v=747c49","campaigns.js?v=747c49","sheets.js?v=747c49","ops.js?v=747c49","export.js?v=747c49","billing.js?v=747c49","status.js?v=747c49","approve.js?v=747c49","booking.js?v=747c49","boot.js?v=747c49","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

@@ -1,6 +1,6 @@
 /* medical — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'medical-8f7aa3';
-var ASSETS = ["./","index.html","style.css?v=8f7aa3","manifest.webmanifest","domain.js?v=8f7aa3","core.js?v=8f7aa3","license.js?v=8f7aa3","modules.js?v=8f7aa3","views.js?v=8f7aa3","risk.js?v=8f7aa3","campaigns.js?v=8f7aa3","sheets.js?v=8f7aa3","ops.js?v=8f7aa3","export.js?v=8f7aa3","billing.js?v=8f7aa3","status.js?v=8f7aa3","approve.js?v=8f7aa3","boot.js?v=8f7aa3","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'medical-1dca22';
+var ASSETS = ["./","index.html","style.css?v=1dca22","manifest.webmanifest","domain.js?v=1dca22","core.js?v=1dca22","license.js?v=1dca22","modules.js?v=1dca22","views.js?v=1dca22","risk.js?v=1dca22","campaigns.js?v=1dca22","sheets.js?v=1dca22","ops.js?v=1dca22","export.js?v=1dca22","billing.js?v=1dca22","status.js?v=1dca22","approve.js?v=1dca22","booking.js?v=1dca22","boot.js?v=1dca22","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

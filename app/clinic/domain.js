@@ -10,32 +10,6 @@ window.DOMAIN = {
   brandSoft: '#cffafe',
   units: { one: 'مريض', two: 'مريضين', many: 'مرضى' },
   record: { key: 'patients', label: 'المرضى', one: 'مريض', title: 'name' },
-  seed: {
-    records: [
-      { name: 'محمد سيد', phone: '01012345678', age: 34, daysAgo: 120 },
-      { name: 'فاطمة علي', phone: '01112345678', age: 28, daysAgo: 80 },
-      { name: 'حسن إبراهيم', phone: '01212345678', age: 45, daysAgo: 40 },
-      { name: 'نادية فؤاد', phone: '01512345678', age: 31, daysAgo: 14 },
-      { name: 'عمر خالد', phone: '01098765432', age: 52, daysAgo: 3 }
-    ],
-    payments: [ { r: 0, amount: 400, daysAgo: 20 }, { r: 2, amount: 250, daysAgo: 6 } ],
-    mods: {
-      appts: [
-        { title: 'محمد سيد — كشف', time: '10:30', price: 200, daysAgo: 0, status: 'booked' },
-        { title: 'فاطمة علي — متابعة', time: '12:00', price: 150, daysAgo: 0, status: 'booked' },
-        { title: 'حسن إبراهيم — حشو', time: '17:00', price: 600, daysAgo: 2, status: 'done' }
-      ],
-      procs: [
-        { name: 'كشف', price: 200 },
-        { name: 'متابعة', price: 150 },
-        { name: 'حشو', price: 600 },
-        { name: 'تنظيف جير', price: 400 }
-      ],
-      treatments: [
-        { title: 'علاج جذور — محمد سيد', price: 1500, daysAgo: 10, status: 'working' }
-      ]
-    }
-  },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: true },
   stock: { enabled: false },

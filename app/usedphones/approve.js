@@ -87,7 +87,7 @@ function approveBlockHTML(r, mod) {
   if (!approveOn(mod)) return '';
   var st = approveLabel(r), a = approveOf(r);
   return '<div class="sec"><div class="sec-head"><h2>موافقة العميل</h2><span class="st ' + st.cls + '">' + esc(st.label) + '</span></div><div class="card">' +
-    (a ? '<div class="kv"><span class="k">وقت الرد</span><span class="v mono">' + esc(pdate(String(a.at).slice(0, 10))) + ' ' + esc(String(a.at).slice(11, 16)) + '</span></div>' : '<div class="hintline">لسه ماتبعتش للعميل.</div>') +
+    (a ? '<div class="kv"><span class="k">وقت الرد</span><span class="v">' + esc(arDateTime(a.at)) + '</span></div>' : '<div class="hintline">لسه ماتبعتش للعميل.</div>') +
     (a && a.note ? '<div class="kv"><span class="k">ملاحظة</span><span class="v">' + esc(a.note) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn block" data-a="approve-open" data-id="' + attr(r.id) + '" data-mod="' + attr(mod.k) + '" type="button">لينك الموافقة</button></div>' +
     '</div></div>';

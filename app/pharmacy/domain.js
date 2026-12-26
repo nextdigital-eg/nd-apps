@@ -9,23 +9,6 @@ window.DOMAIN = {
   brandSoft: '#ccfbf1',
   units: { one: 'صنف', two: 'صنفين', many: 'أصناف' },
   record: { key: 'items', label: 'الأصناف', one: 'صنف', title: 'name' },
-  seed: {
-    records: [
-      { name: 'بنادول ٢٤ قرص', price: 45, cost: 32, qty: 40, min: 10, inDays: 420, supplier: 'ابن سينا' },
-      { name: 'أوجمنتين ١ جم', price: 120, cost: 95, qty: 18, min: 6, inDays: 300, supplier: 'النهدي' },
-      { name: 'فولتارين جل', price: 65, cost: 48, qty: 4, min: 8, inDays: 210, supplier: 'ابن سينا' },
-      { name: 'كونجستال', price: 30, cost: 22, qty: 60, min: 15, inDays: 25, supplier: 'سيدلي' },
-      { name: 'فيتامين د ٥٠٠٠', price: 180, cost: 140, qty: 9, min: 5, inDays: 500, supplier: 'النهدي' }
-    ],
-    payments: [ { r: 0, amount: 45, daysAgo: 3 }, { r: 3, amount: 30, daysAgo: 1 } ],
-    mods: {
-      customers: [
-        { name: 'أم محمد', phone: '01012345678' },
-        { name: 'عم صابر', phone: '01112345678' },
-        { name: 'هند سامي', phone: '01212345678' }
-      ]
-    }
-  },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: true },
   stock: { enabled: true, qty: 'qty', price: 'price', cost: 'cost', min: 'min', exp: 'exp' },

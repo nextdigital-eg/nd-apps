@@ -9,39 +9,10 @@ window.DOMAIN = {
   brandSoft: '#ccfbf1',
   units: { one: 'طالب', two: 'طالبين', many: 'طلبة' },
   record: { key: 'students', label: 'الطلبة', one: 'طالب', title: 'name' },
-  seed: {
-    records: [
-      { name: 'أحمد محمود', guardian: 'محمود سيد', phone: '01012345678', fee: 300, daysAgo: 95, status: 'active' },
-      { name: 'منة إبراهيم', guardian: 'إبراهيم فؤاد', phone: '01112345678', fee: 300, daysAgo: 60, status: 'active' },
-      { name: 'كريم سامي', guardian: 'سامي عبد الله', phone: '01212345678', fee: 350, daysAgo: 40, status: 'active' },
-      { name: 'سلمى فؤاد', guardian: 'فؤاد حسن', phone: '01512345678', fee: 300, daysAgo: 28, status: 'active' },
-      { name: 'يوسف عادل', guardian: 'عادل رمضان', phone: '01098765432', fee: 350, daysAgo: 12, status: 'active' },
-      { name: 'هبة مصطفى', guardian: 'مصطفى كامل', phone: '01287654321', fee: 300, daysAgo: 5, status: 'hold' }
-    ],
-    payments: [
-      { r: 0, amount: 900, daysAgo: 22, note: '٣ شهور' },
-      { r: 1, amount: 300, daysAgo: 15 },
-      { r: 2, amount: 350, daysAgo: 8 },
-      { r: 3, amount: 150, daysAgo: 3 }
-    ],
-    att: [
-      { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 },
-      { r: 0, daysAgo: 1 }, { r: 1, daysAgo: 1 }, { r: 3, daysAgo: 2 },
-      { r: 0, daysAgo: 8 }, { r: 4, daysAgo: 6 }
-    ],
-    mods: {
-      groups: [
-        { name: 'أولى ثانوي — سبت', fee: 300 },
-        { name: 'تانية ثانوي — أحد', fee: 350 },
-        { name: 'ثالثة ثانوي — جمعة', fee: 400 }
-      ]
-    }
-  },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: false },
   stock: { enabled: false },
   attendance: { enabled: true, label: 'حضور النهاردة' },
-  ext: { risk: { mod: 'students', label: 'في خطر' } },
   shift: false,
   modules: [
     {

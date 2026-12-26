@@ -328,3 +328,120 @@ function invoicePrint(r, mod) {
   document.body.classList.add('printing');
   setTimeout(function () { try { window.print(); } catch (e) { } }, 120);
 }
+
+/* ============================================================
+   فاتورة من بنود سجل (أمر شغل/خدمة) — منفصلة تمامًا عن المخزون
+   بتاخد بنود السجل + الضريبة، بتطلع رقم INV- من عدّاد الفواتير،
+   وبتسجل مبيعات في التقارير.
+   ============================================================ */
+function invCfg() {
+  var c = billCfg();
+  return { prefix: c.prefix, pad: c.pad, start: c.start };
+}
+function invMaxUsed() {
+  var max = 0;
+  (DB.sales || []).forEach(function (x) {
+    var d = String(x.no || '').replace(/[^0-9]/g, '');
+    if (d) max = Math.max(max, num(d));
+  });
+  if (typeof mrecs === 'function' && typeof MODS === 'function') {
+    MODS().forEach(function (m) {
+      if ((m.fields || []).some(function (f) { return f.no; }) && m.docPrefix) return;
+      mrecs(m.k).forEach(function (r) {
+        if (!r || !r.inv || !r.inv.no) return;
+        var d2 = String(r.inv.no).replace(/[^0-9]/g, '');
+        if (d2) max = Math.max(max, num(d2));
+      });
+    });
+  }
+  return max;
+}
+function invNextNo() {
+  var c = invCfg();
+  DB.meta = DB.meta || {};
+  DB.meta.noNext = DB.meta.noNext || {};
+  var stored = DB.meta.noNext['noNext:__inv'] != null ? num(DB.meta.noNext['noNext:__inv']) : 0;
+  var n = Math.max(invMaxUsed() + 1, stored, c.start);
+  DB.meta.noNext['noNext:__inv'] = n + 1;
+  return c.prefix + billNoPad(n, c.pad);
+}
+function makeInvoice(r, mod) {
+  var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0];
+  var lines = itemLines(r, f ? f.k : 'items');
+  if (!lines.length) return { ok: false, err: 'مفيش بنود في السجل — ضيف البنود الأول' };
+  if (r.inv && r.inv.no) return { ok: false, err: 'السجل ده اتفوتر خلاص (' + r.inv.no + ')' };
+  var t = billTotals(lines, billCfg());
+  var no = invNextNo();
+  r.inv = { no: no, net: t.before, tax: t.tax, total: t.total, at: new Date().toISOString() };
+  DB.sales = DB.sales || [];
+  DB.sales.push({
+    id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id,
+    recName: (typeof recTitle === 'function' ? recTitle(r) : ''), qty: 1,
+    price: t.before, cost: 0, total: t.before, tax: t.tax, no: no, pay: 'cash'
+  });
+  save();
+  return { ok: true, no: no, total: t.total, net: t.before, tax: t.tax };
+}
+function invoiceDoneHTML(r, mod) {
+  if (!r || !r.inv || !r.inv.no) return '';
+  return '<div class="sec"><div class="sec-head"><h2>الفاتورة</h2><span class="st done">' + esc(r.inv.no) + '</span></div><div class="card">' +
+    '<div class="kv"><span class="k">قبل الضريبة</span><span class="v mono">' + money(r.inv.net) + '</span></div>' +
+    '<div class="kv"><span class="k">الضريبة</span><span class="v mono">' + money(r.inv.tax) + '</span></div>' +
+    '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(r.inv.total) + '</b></span></div>' +
+    '<div class="kv"><span class="k">اتصدرت</span><span class="v">' + esc(arDateTime(r.inv.at)) + '</span></div>' +
+    '</div></div>';
+}
+
+/* طباعة فاتورة من سجل (أمر شغل/خدمة) — أرقام لاتينية على الورق */
+function invoicePrintHTML(r, mod) {
+  var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0];
+  var lines = itemLines(r, f ? f.k : 'items');
+  var cfg = billCfg(), t = billTotals(lines, cfg), s2 = DB.settings || {};
+  var inv = r.inv || {};
+  var rows = lines.map(function (it, i) {
+    return '<tr><td>' + (i + 1) + '</td><td>' + esc(String(it.name || '')) + '</td>' +
+      '<td class="n">' + pqty(it.qty != null ? it.qty : 1) + '</td>' +
+      '<td class="n">' + pmoney(it.price) + '</td><td class="n">' + pmoney(lineTotal(it)) + '</td></tr>';
+  }).join('');
+  return '<div class="receipt"><h2>' + esc(s2.name || D().name) + '</h2>' +
+    '<div>' + esc(s2.address || '') + (s2.phone ? ' · ' + esc(s2.phone) : '') + '</div><hr>' +
+    '<div><b>فاتورة</b> ' + esc(inv.no || '') + ' · ' + esc(pdate(inv.at || todayISO())) + '</div>' +
+    '<div>' + esc(mtitle(mod, r)) + '</div><hr>' +
+    '<table class="tbl"><thead><tr><th>#</th><th>البند</th><th class="n">كمية</th><th class="n">سعر</th><th class="n">إجمالي</th></tr></thead><tbody>' + rows + '</tbody></table><hr>' +
+    '<div class="kv"><span class="k">قبل الضريبة</span><span class="v">' + pmoney(t.before) + '</span></div>' +
+    (t.disc ? '<div class="kv"><span class="k">خصم</span><span class="v">' + pmoney(t.disc) + '</span></div>' : '') +
+    '<div class="kv"><span class="k">ضريبة ' + pnum(t.taxPct) + '%</span><span class="v">' + pmoney(t.tax) + '</span></div>' +
+    '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v"><b>' + pmoney(t.total) + '</b></span></div>' +
+    '<hr><div>شكرًا لتعاملكم معانا</div></div>';
+}
+
+/* ============================================================
+   تعبئة الحقول المحسوبة بنفس دوال المحرّك
+   ------------------------------------------------------------
+   أي سجل فيه بنود: رقم المستند من مولّد الأرقام، وقيمة الشغل/الضريبة/الإجمالي
+   من نفس دالة الحساب اللي الشاشة والطباعة بتستعملها. الـseed بيمر من هنا،
+   وأي شاشة بتلاقي حقل فاضي وبنود موجودة بتحسبه بدل ما تعرض «—».
+   ============================================================ */
+function fillComputedRec(r, mod, opts) {
+  opts = opts || {};
+  if (!r || !mod || !mod.fields) return false;
+  var changed = false;
+  var itemsF = mod.fields.filter(function (f) { return f.type === 'items'; })[0];
+  var lines = itemLines(r, itemsF ? itemsF.k : 'items');
+  var nf = mod.fields.filter(function (f) { return f.no; })[0];
+  if (nf && !r[nf.k] && lines.length && !opts.noNumber) { r[nf.k] = billNextNo(mod); changed = true; }
+  if (!lines.length) return changed;
+  var t = billTotals(lines, billCfg()), s2 = st();
+  [[s2.price || 'price', t.before], [s2.tax || 'tax', t.tax], [s2.total || 'total', t.total]].forEach(function (pair) {
+    if (!mod.fields.some(function (f) { return f.k === pair[0]; })) return;
+    if (r[pair[0]] == null || r[pair[0]] === '') { r[pair[0]] = pair[1]; changed = true; }
+  });
+  return changed;
+}
+function fillComputed() {
+  if (typeof MODS !== 'function') return;
+  MODS().forEach(function (m) {
+    if (!m.fields || !m.fields.some(function (f) { return f.type === 'items'; })) return;
+    mrecs(m.k).forEach(function (r) { fillComputedRec(r, m); });
+  });
+}

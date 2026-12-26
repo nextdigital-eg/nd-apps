@@ -1,6 +1,6 @@
 /* shoes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'shoes-d1972e';
-var ASSETS = ["./","index.html","style.css?v=d1972e","manifest.webmanifest","domain.js?v=d1972e","core.js?v=d1972e","license.js?v=d1972e","modules.js?v=d1972e","views.js?v=d1972e","risk.js?v=d1972e","campaigns.js?v=d1972e","sheets.js?v=d1972e","ops.js?v=d1972e","export.js?v=d1972e","billing.js?v=d1972e","status.js?v=d1972e","approve.js?v=d1972e","boot.js?v=d1972e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html"];
+var CACHE = 'shoes-5be055';
+var ASSETS = ["./","index.html","style.css?v=5be055","manifest.webmanifest","domain.js?v=5be055","core.js?v=5be055","license.js?v=5be055","modules.js?v=5be055","views.js?v=5be055","risk.js?v=5be055","campaigns.js?v=5be055","sheets.js?v=5be055","ops.js?v=5be055","export.js?v=5be055","billing.js?v=5be055","status.js?v=5be055","approve.js?v=5be055","booking.js?v=5be055","boot.js?v=5be055","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

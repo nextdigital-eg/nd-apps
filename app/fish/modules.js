@@ -412,6 +412,8 @@ function domainIndicators() {
 
 /* ---------- عرض سجل ---------- */
 function viewModRec(m, id) {
+  /* سجل قديم/مستورد: بنود موجودة وحقول الفلوس فاضية → نحسبها بنفس دالة المحرّك */
+  try { var _r0 = mrec(m.k, id); if (_r0 && typeof fillComputedRec === 'function') fillComputedRec(_r0, m); } catch (e4) {}
   var r = mrec(m.k, id);
   var h = '<div class="card">';
   (m.fields || []).forEach(function (f) {
@@ -436,6 +438,7 @@ function viewModRec(m, id) {
       '<div class="kv"><span class="k">الباقي</span><span class="v mono">' + money(tt.due) + '</span></div></div>';
   }
   if (typeof itemsBlockHTML === 'function') { var ib = itemsBlockHTML(r, m); if (ib) h += ib; }
+  if (typeof invoiceDoneHTML === 'function') { var vd = invoiceDoneHTML(r, m); if (vd) h += vd; }
   if (typeof approveBlockHTML === 'function') { var ab = approveBlockHTML(r, m); if (ab) h += ab; }
   if (typeof statusOn === 'function' && statusOn() && (statusCfg() || {}).mod === m.k) {
     h += '<div class="btn-row mt8"><button class="btn block" data-a="status-link" data-id="' + attr(r.id) + '" type="button">لينك الحالة للعميل</button></div>';
@@ -455,7 +458,14 @@ function viewModRec(m, id) {
   }
   var acts = '';
   if (hasPay() && m.k === (D().record && D().record.key)) acts += '<button class="btn primary block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تسجيل دفعة</button>';
-  if (hasSales() && m.k === (D().record && D().record.key)) acts += '<button class="btn ok block" data-a="sell" data-id="' + attr(r.id) + '" type="button">بيع</button>';
+  var hasItems = (m.fields || []).some(function (f) { return f.type === 'items'; });
+  if (hasItems) {
+    acts += (r.inv && r.inv.no)
+      ? '<button class="btn block" data-a="invoice-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
+      : '<button class="btn ok block" data-a="make-invoice" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار فاتورة</button>';
+  } else if (hasSales() && m.k === (D().record && D().record.key)) {
+    acts += '<button class="btn ok block" data-a="sell" data-id="' + attr(r.id) + '" type="button">بيع</button>';
+  }
   if (hasAtt() && m.k === (D().record && D().record.key)) acts += '<button class="btn soft block" data-a="att-toggle" data-id="' + attr(r.id) + '" type="button">' + (isHere(r.id) ? 'إلغاء حضور النهاردة' : 'تسجيل حضور النهاردة') + '</button>';
   var telF = (m.fields || []).filter(function (f) { return f.type === 'tel'; })[0];
   if (telF && r[telF.k]) acts += '<button class="btn block" data-a="rec-wa" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">واتساب</button>';

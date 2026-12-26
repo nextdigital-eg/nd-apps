@@ -186,6 +186,11 @@ function onClick(e) {
       closeSheet(); render(); toast('اتصرفت — الباقي في المخزن ' + arNum(ip.left));
       break;
     }
+    case 'invoice-print': {
+      var im2 = modOf(mk || MODS()[0].k);
+      printHTML(invoicePrintHTML(rec(id), im2));
+      break;
+    }
     case 'print-job': printHTML(jobPrintHTML(modOf(mk || MODS()[0].k), id)); break;
     case 'tooth': toothSheet(id, el.dataset.tooth || ''); break;
     case 'tooth-add': {
@@ -392,6 +397,32 @@ function onClick(e) {
       var bv = function (id2) { var e2 = document.getElementById(id2); return e2 ? String(e2.value || '').trim() : ''; };
       billSave({ tax: bv('b-tax'), discType: bv('b-dtype'), discVal: bv('b-dval'), prefix: bv('b-prefix'), start: bv('b-start'), pad: bv('b-pad') });
       closeSheet(); render(); toast('اتحفظت إعدادات الفاتورة');
+      break;
+    }
+    case 'make-invoice': {
+      if (!licCanWrite()) { toast(licBlockedMsg(), true); return; }
+      var im = modOf(mk || UI.mod || MODS()[0].k);
+      var ir = makeInvoice(rec(id), im);
+      if (!ir.ok) { toast(ir.err, true); break; }
+      render();
+      toast('اتصدرت فاتورة ' + ir.no + ' — ' + money(ir.total));
+      break;
+    }
+    case 'book-open': bookSheet(); break;
+    case 'book-print': bookPrint(); break;
+    case 'book-copy': {
+      var bl = bookLink(), okb = function () { toast('اتنسخ لينك الحجز'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bl).then(okb).catch(function () { licCopyFallback(bl, okb); });
+      else licCopyFallback(bl, okb);
+      break;
+    }
+    case 'book-paste': bookPasteSheet(); break;
+    case 'book-save': {
+      var elb = document.getElementById('bkg-code');
+      var rb = bookApply(elb ? elb.value : '');
+      if (!rb.ok) { showErr('bkg-msg', rb.err); break; }
+      closeSheet(); render();
+      toast('اتسجل الحجز' + (rb.dep ? ' — عربون ' + money(rb.dep) + ' بانتظار التأكيد' : ''));
       break;
     }
     case 'approve-open': approveSheet(rec(id), modOf(mk || UI.mod || MODS()[0].k)); break;

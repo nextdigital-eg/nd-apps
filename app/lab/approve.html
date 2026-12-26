@@ -31,6 +31,7 @@ td{padding:8px 6px;border-bottom:1px solid #e2e8f0}
 .btn.no{background:var(--bad-soft);color:var(--bad);border:1px solid #fca5a5}
 textarea{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:10px;font:inherit;min-height:70px}
 .code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;direction:ltr;text-align:left;margin-top:10px}
+.head .call{display:inline-block;margin:4px 6px 0;padding:7px 14px;border-radius:999px;background:var(--ok-soft);color:#166534;font-weight:700;font-size:13px;text-decoration:none}.head .call.wa{background:#dcfce7;color:#166534}
 .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
 .err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:14px;text-align:center;font-weight:700}
 .done{background:var(--ok-soft);color:#166534;border-radius:12px;padding:14px;text-align:center;font-weight:800}
@@ -40,7 +41,18 @@ textarea{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:10px;fon
 <div class="wrap" id="app"><div class="card">جاري التحميل…</div></div>
 <script>
 function ar(v){return String(v==null?'':v);}
-function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0ج.م';}
+var ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],ARDY=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ARDW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function ad(v){return String(v==null?'':v).replace(/[0-9]/g,function(c){return ARD[+c];}).replace(/,/g,'\u066c');}
+function pad2(n){return (n<10?'0':'')+n;}
+function adate(iso){
+  var s=String(iso||''); if(!s) return '';
+  var d=new Date(s.indexOf('T')>0?s:s+'T12:00:00');
+  if(isNaN(d.getTime())) return ad(s);
+  var out=ARDW[d.getDay()]+'، '+ad(d.getDate())+' '+ARDY[d.getMonth()]+' '+ad(d.getFullYear());
+  if(s.indexOf('T')>0){var h=d.getHours(),m=d.getMinutes();out+=' في '+ad(pad2(h%12===0?12:h%12)+':'+pad2(m))+' '+(h<12?'ص':'م');}
+  return out;
+}
+function money(v){var n=Math.round(Number(v||0)*100)/100;return ad(n.toLocaleString('en-US'))+'\u00a0ج.م';}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
 function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
@@ -50,21 +62,23 @@ var box=document.getElementById('app');
 if(!D||!D.id){ box.innerHTML='<div class="err">اللينك ده مش مظبوط أو ناقص.<br>اطلب من المحل يبعتلك اللينك تاني.</div>'; }
 else {
   var rows=(D.it||[]).map(function(x,i){
-    return '<tr><td class="c">'+(i+1)+'</td><td>'+esc(x.n)+'</td><td class="c">'+ar(x.q)+'</td><td class="c">'+money(x.p)+'</td><td class="c">'+money(x.q*x.p)+'</td></tr>';
+    return '<tr><td class="c">'+ad(i+1)+'</td><td>'+esc(x.n)+'</td><td class="c">'+ad(x.q)+'</td><td class="c">'+money(x.p)+'</td><td class="c">'+money(x.q*x.p)+'</td></tr>';
   }).join('');
   box.innerHTML =
-   '<div class="head"><div class="shop">'+esc(D.w)+'</div><h1>أمر شغل '+esc(D.n)+'</h1></div>'+
+   '<div class="head"><div class="shop">'+esc(D.w)+'</div><h1>أمر شغل '+esc(D.n)+'</h1>'+
+     (String(D.ph||'').replace(/[^0-9]/g,'')?'<a class="call" href="tel:'+esc(D.ph)+'">اتصل بالمحل</a> <a class="call wa" href="https://wa.me/'+(function(p){p=String(p).replace(/[^0-9]/g,'');return p.indexOf('20')===0?p:'20'+p.replace(/^0/,'');})(D.ph)+'">واتساب</a>':'')+
+   '</div>'+
    '<div class="card">'+
      '<div class="kv"><span class="k">العميل</span><span class="v">'+esc(D.c||'—')+'</span></div>'+
      (D.car?'<div class="kv"><span class="k">العربية</span><span class="v">'+esc(D.car)+'</span></div>':'')+
-     '<div class="kv"><span class="k">التاريخ</span><span class="v">'+esc(D.at)+'</span></div>'+
+     '<div class="kv"><span class="k">التاريخ</span><span class="v">'+esc(adate(D.at))+'</span></div>'+
    '</div>'+
    '<div class="card"><table><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>'+
      (rows||'<tr><td colspan="5" class="c">مفيش بنود</td></tr>')+'</tbody></table>'+
      '<div class="tot">'+
        '<div class="r"><span>الإجمالي قبل الضريبة</span><b>'+money(D.sub)+'</b></div>'+
        (D.disc?'<div class="r"><span>الخصم</span><b>− '+money(D.disc)+'</b></div>':'')+
-       '<div class="r"><span>الضريبة '+ar(D.taxPct)+'٪</span><b>'+money(D.tax)+'</b></div>'+
+       '<div class="r"><span>الضريبة '+ad(D.taxPct)+'٪</span><b>'+money(D.tax)+'</b></div>'+
        '<div class="r g"><span>الإجمالي</span><b>'+money(D.tot)+'</b></div>'+
      '</div>'+
    '</div>'+
