@@ -54,9 +54,12 @@ section > .lead{margin:0 0 14px;font-size:13.5px;color:var(--gray)}
 .price small{font-weight:600;color:var(--gray);font-size:12px}
 .acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .rows{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 2px 8px rgba(28,25,23,.04)}
-.row .th{width:74px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#FBF7F1;aspect-ratio:390/844}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 2px 8px rgba(28,25,23,.04)}
+.row .txt{flex:0 1 auto;max-width:430px;min-width:0}
+.row .acts{margin:0;flex:0 0 auto}
+.row .th{flex:0 0 180px;width:180px;height:118px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#FBF7F1}
 .row .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.nowrap{white-space:nowrap}
 .row h4{margin:0;font-size:15px;color:var(--title)}
 .row .d{margin:2px 0 3px;font-size:12.5px;color:var(--gray)}
 .row .acts{margin:0;align-items:center}
@@ -91,7 +94,9 @@ footer{padding:26px 18px 30px;text-align:center;font-size:12px;color:var(--gray)
 .pbox .q{font-size:12.5px;color:var(--gray);margin:0 0 12px}
 .pk-opt{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#44403C}
 .pk-opt:hover{border-color:var(--green);color:var(--green)}
-.pk-bar{display:flex;gap:8px;margin-top:6px}
+.pk-bar{display:flex;gap:8px;margin-top:14px}
+#pk-body{padding-bottom:8px}
+.pk-opt:last-of-type{margin-bottom:4px}
 .pk-res .pic{max-width:250px;margin:0 auto 10px}
 .bar{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,25,23,.08);z-index:40}
 .bar .p{font-size:13px;font-weight:800;color:var(--title);white-space:nowrap}
@@ -116,9 +121,10 @@ footer{padding:26px 18px 30px;text-align:center;font-size:12px;color:var(--gray)
  .featured .pic img{max-height:320px}
  .steps{grid-template-columns:1fr}
  section > h2{font-size:20px}
- .row{grid-template-columns:64px 1fr;gap:10px}
- .row .th{width:64px}
- .row .acts{grid-column:1/-1;display:flex;gap:8px}
+ .row{display:grid;grid-template-columns:64px 1fr;gap:10px}
+ .row .th{flex:auto;width:64px;height:96px}
+ .row .txt{max-width:none}
+ .row .acts{grid-column:1/-1;display:flex;gap:8px;margin:0}
  .row .acts .btn{flex:1;padding:11px 8px;font-size:13.5px}
  .bar{display:flex}
  body{padding-bottom:76px}
@@ -126,7 +132,7 @@ footer{padding:26px 18px 30px;text-align:center;font-size:12px;color:var(--gray)
 </style>
 </head>
 <body>
-<div class="top"><a class="back" href="../../sector/food/">‹ أكل وشرب</a><span>ساندوتشات برو</span></div><div class="wrap" style="padding-top:14px;padding-bottom:8px"><div class="featured" style="grid-template-columns:1fr 1fr;align-items:start"><div class="pic" data-zoom="sandwiches.png"><img src="sandwiches.png" alt="شاشة تطبيق ساندوتشات برو" width="390" height="844" loading="eager"><span class="zoomhint">دوس على الصورة تكبّرها</span></div><div><span class="badge">تطبيق إدارة الساندوتشات</span><h3 style="font-size:24px">ساندوتشات برو</h3><p class="d">طلبات ساندوتش ووجبة بحجمها وإضافاتها، وشاشة تحضير، ووصفة تخصم الخامات، ودليفري.</p><ul class="feats"><li>ساندوتش أو وجبة</li><li>شاشة تحضير للطلبات</li><li>وصفة تخصم الخامات</li></ul><div class="tiny" style="margin:4px 0 10px"><b>لمين:</b> لمحلات الساندوتشات والوجبات السريعة.</div><div class="price" style="font-size:22px">750 ج.م <small>مرة واحدة · مش اشتراك شهري</small></div><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div><div class="tiny" style="margin-top:10px">بيشتغل من غير إنترنت · البيانات على جهازك · نسخة احتياطية من الإعدادات</div></div></div><section><h2>بياناتك على جهازك</h2><div class="steps"><div class="step"><b>١</b><h3>من غير إنترنت</h3><p>بعد أول فتحة، بيفتح ويشتغل عادي ولو النت قطع.</p></div><div class="step"><b>٢</b><h3>البيانات على جهازك</h3><p>الأصناف والأوردرات والعملاء متخزنين على جهازك انت.</p></div><div class="step"><b>٣</b><h3>نسخة احتياطية</h3><p>من إعدادات التطبيق: «تنزيل نسخة احتياطية».</p></div></div></section><section class="end"><h2>جرّب ساندوتشات برو قبل ما تدفع</h2><p>افتح التجربة ببيانات جاهزة، ولو عاجبك كلّمنا على واتساب.</p><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div></section></div><footer>ساندوتشات برو · السعر 750 ج.م مرة واحدة</footer>
+<div class="top"><a class="back" href="../../sector/food/">‹ أكل وشرب</a><span>ساندوتشات برو</span></div><div class="wrap" style="padding-top:14px;padding-bottom:8px"><div class="featured" style="grid-template-columns:1fr 1fr;align-items:start"><div class="pic" data-zoom="sandwiches.png"><img src="sandwiches.png" alt="شاشة تطبيق ساندوتشات برو" width="390" height="844" loading="eager"><span class="zoomhint">دوس على الصورة تكبّرها</span></div><div><span class="badge">تطبيق إدارة الساندوتشات</span><h3 style="font-size:24px">ساندوتشات برو</h3><p class="d">طلبات ساندوتش ووجبة بحجمها وإضافاتها، وشاشة تحضير، ووصفة تخصم الخامات، ودليفري.</p><ul class="feats"><li>ساندوتش أو وجبة</li><li>شاشة تحضير للطلبات</li><li>وصفة تخصم الخامات</li></ul><div class="tiny" style="margin:4px 0 10px"><b>لمين:</b> لمحلات الساندوتشات والوجبات السريعة.</div><div class="price" style="font-size:22px"><span class="nowrap">750 ج.م مرة واحدة</span></div><div class="tiny" style="margin:2px 0 8px">مش اشتراك شهري · مفيش رسوم تأسيس · مفيش عقد</div><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div><div class="tiny" style="margin-top:10px">بيشتغل من غير إنترنت · البيانات على جهازك · نسخة احتياطية من الإعدادات</div></div></div><section><h2>بياناتك على جهازك</h2><div class="steps"><div class="step"><b>١</b><h3>من غير إنترنت</h3><p>بعد أول فتحة، بيفتح ويشتغل عادي ولو النت قطع.</p></div><div class="step"><b>٢</b><h3>البيانات على جهازك</h3><p>الأصناف والأوردرات والعملاء متخزنين على جهازك انت.</p></div><div class="step"><b>٣</b><h3>نسخة احتياطية</h3><p>من إعدادات التطبيق: «تنزيل نسخة احتياطية».</p></div></div></section><section class="end"><h2>جرّب ساندوتشات برو قبل ما تدفع</h2><p>افتح التجربة ببيانات جاهزة، ولو عاجبك كلّمنا على واتساب.</p><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div></section></div><footer>ساندوتشات برو · السعر 750 ج.م مرة واحدة</footer>
 <div class="lb" id="lb"><button class="x" aria-label="قفل">×</button><img alt="شاشة التطبيق"></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>window.PORTAL={"apps": [{"slug": "sandwiches", "name": "ساندوتشات برو", "sub": "ساندوتشات ووجبات سريعة ومخزون", "brand": "#d97706", "brandDark": "#b45309", "brandSoft": "#fef3c7", "price": 750, "demo": "https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1", "what": "طلبات ساندوتش ووجبة بحجمها وإضافاتها، وشاشة تحضير، ووصفة تخصم الخامات، ودليفري.", "feats": ["ساندوتش أو وجبة", "شاشة تحضير للطلبات", "وصفة تخصم الخامات"], "who": "لمحلات الساندوتشات والوجبات السريعة.", "sector": "food", "noun": "الساندوتشات"}], "price": 750, "wa": "201041665487", "sector": "food"};</script>
