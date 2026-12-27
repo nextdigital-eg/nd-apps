@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2a4a">
+<title>بكام أبيع؟ — حاسبة سعر البيع للدفع عند الاستلام</title>
+<meta name="description" content="احسب سعر البيع الصح لمنتجك: التكلفة + الشحن + رسوم التحصيل + نسبة المرتجع + مصروف الإعلان = السعر اللي بيطلع منه ربح حقيقي.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">بكام أبيع؟</a>
+    <nav>
+      <a href="how.html">الطريقة</a>
+      <a href="buy.html">عن الأداة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">بكام أبيع؟</h1>
+  <p class="sub">اكتب أرقامك الحقيقية، وخد السعر اللي بيطلّع منه ربح بعد الشحن والمرتجع.</p>
+
+  <section class="card">
+    <h2>1. أرقامك</h2>
+    <div class="grid">
+      <label class="field"><span>تكلفة المنتج</span><input id="i-cost" type="number" inputmode="decimal" min="0" value="130"></label>
+      <label class="field"><span>الشحن عليك لكل أوردر</span><input id="i-ship" type="number" inputmode="decimal" min="0" value="60"></label>
+      <label class="field"><span>نسبة شركة الشحن %</span><input id="i-fee" type="number" inputmode="decimal" min="0" step="0.1" value="1.5"></label>
+      <label class="field"><span>نسبة المرتجع المتوقعة %</span><input id="i-ret" type="number" inputmode="decimal" min="0" step="1" value="15"></label>
+      <label class="field"><span>مصروف الإعلان لكل أوردر</span><input id="i-ad" type="number" inputmode="decimal" min="0" value="40"></label>
+      <label class="field"><span>الربح المطلوب لكل أوردر</span><input id="i-target" type="number" inputmode="decimal" value="100"></label>
+    </div>
+    <div class="seg" role="group" aria-label="شحن المرتجع">
+      <span>شحن المرتجع:</span>
+      <button type="button" data-rf="2" class="on">رايح جاي (×2)</button>
+      <button type="button" data-rf="1">مرة واحدة</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>2. السعر</h2>
+    <div class="big">
+      <span class="lbl">السعر المقترح (الدفع عند الاستلام)</span>
+      <b id="r-price">—</b>
+      <span class="note" id="r-round"></span>
+    </div>
+    <div class="kpis">
+      <div><span>ربح الأوردر المسلّم</span><b id="r-delivered">—</b></div>
+      <div><span>الربح المتوقع لكل أوردر</span><b id="r-expected">—</b></div>
+      <div><span>سعر التعادل (مفيش ربح)</span><b id="r-be">—</b></div>
+      <div><span>خسارة الأوردر المرتجع</span><b id="r-loss">—</b></div>
+    </div>
+    <p class="hint" id="r-hint"></p>
+    <div class="row-actions">
+      <button class="btn" type="button" id="btn-save">احفظ السيناريو</button>
+      <button class="btn ghost" type="button" id="btn-print">طباعة الملخص</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. لو نسبة المرتجع اتغيرت</h2>
+    <p class="mini">نفس السعر، وكل مرة نسبة مرتجع مختلفة. شوف السعر بيقف على رجليه لحد فين.</p>
+    <table class="t" id="ret-table">
+      <thead><tr><th>نسبة المرتجع</th><th>الربح المتوقع لكل أوردر</th><th>الحكم</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. عندك سعر في السوق؟</h2>
+    <p class="mini">اكتب السعر اللي المنافسين بيبيعوا بيه، ونقولك ربحك المتوقع وأقصى نسبة مرتجع تقدر تستحملها.</p>
+    <div class="grid">
+      <label class="field"><span>سعر السوق</span><input id="i-market" type="number" inputmode="decimal" min="0" value="450"></label>
+    </div>
+    <div class="kpis" id="rev-box">
+      <div><span>ربح الأوردر المسلّم</span><b id="v-delivered">—</b></div>
+      <div><span>الربح المتوقع لكل أوردر</span><b id="v-expected">—</b></div>
+      <div><span>أقصى نسبة مرتجع تستحملها</span><b id="v-maxret">—</b></div>
+      <div><span>الفرق عن السعر المقترح</span><b id="v-gap">—</b></div>
+    </div>
+    <p class="hint" id="v-hint"></p>
+  </section>
+
+  <section class="card">
+    <h2>السيناريوهات المحفوظة</h2>
+    <div id="saves"></div>
+    <p class="mini">كل حاجة بتتحفظ على جهازك بس. مفيش حساب ولا سيرفر.</p>
+  </section>
+
+  <p class="foot-note">الأرقام اللي بتكتبها هي اللي بتحدد النتيجة. لو مش عارف نسبة مرتجعك، ابدأ بـ 15% وعدّلها بعد أول 20 أوردر.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>بكام أبيع؟</b> — أداة تسعير للبائع اللي بيبيع دفع عند الاستلام</p>
+    <p class="tiny">الحساب تعليمي ومساعد للقرار، مش نصيحة محاسبية.</p>
+  </div>
+</footer>
+
+<div id="printArea" hidden></div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
