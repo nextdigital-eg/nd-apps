@@ -9,6 +9,13 @@ window.PORTAL = {
    "brandSoft": "#e0e7ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/accountant/?demo=1",
+   "what": "عملاء ومحاسبة كل واحد، وإقرارات وفواتير، ومستندات، ومرتبات، ومهام متابعة.",
+   "feats": [
+    "إقرارات وفواتير لكل عميل",
+    "مرتبات ومستندات",
+    "مهام ومتابعة"
+   ],
+   "who": "للمحاسبين ومكاتب المحاسبة.",
    "sector": "office"
   },
   {
@@ -20,6 +27,13 @@ window.PORTAL = {
    "brandSoft": "#e7e5e4",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/acservice/?demo=1",
+   "what": "عقد صيانة لكل عميل وأجهزته، وأوامر شغل بحالة، وقطع غيار، ومواعيد لكل فني.",
+   "feats": [
+    "عقد صيانة لكل عميل",
+    "أجهزة العميل بسجلها",
+    "مواعيد لكل فني"
+   ],
+   "who": "لشركات وورش صيانة التكييف.",
    "sector": "services"
   },
   {
@@ -31,6 +45,13 @@ window.PORTAL = {
    "brandSoft": "#fef9c3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/appliances/?demo=1",
+   "what": "بيسجل جهاز العميل ورقمه وعطله، ويتابع استلامه للورشة وتسليمه، وقطع الغيار والمواعيد.",
+   "feats": [
+    "استلام جهاز ورقمه",
+    "قطع غيار ومخزون",
+    "مواعيد لكل فني"
+   ],
+   "who": "لورش صيانة الأجهزة المنزلية والثلاجات والغسالات.",
    "sector": "retail"
   },
   {
@@ -42,6 +63,13 @@ window.PORTAL = {
    "brandSoft": "#ede9fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/attar/?demo=1",
+   "what": "خلطات العطارة بوصفاتها، وتشغيلة لكل دفعة، وصلاحية وهالك، وطلبات وموردين.",
+   "feats": [
+    "خلطات بوصفاتها",
+    "تشغيلة لكل دفعة",
+    "صلاحية وهالك"
+   ],
+   "who": "لمحلات العطارة والأعشاب.",
    "sector": "food"
   },
   {
@@ -53,6 +81,13 @@ window.PORTAL = {
    "brandSoft": "#fef3c7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/bakery/?demo=1",
+   "what": "أمر إنتاج للفرن بحالته، وطلبات بوقت استلام، وخامات بتتخصم، وهالك بدليله.",
+   "feats": [
+    "أمر إنتاج للفرن",
+    "طلبات بوقت استلام",
+    "خامات وهالك"
+   ],
+   "who": "للمخابز والأفران ومحلات الفطير.",
    "sector": "food"
   },
   {
@@ -64,6 +99,13 @@ window.PORTAL = {
    "brandSoft": "#e2e8f0",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/barber/?demo=1",
+   "what": "مواعيد بحالتها، وزيارات كل عميل وسعره، وباقات، وحضور الفريق، ومصروفات.",
+   "feats": [
+    "مواعيد بحالتها",
+    "باقات وزيارات",
+    "حضور فريق ومصروفات"
+   ],
+   "who": "للحلاقة وصالونات الرجال.",
    "sector": "beauty"
   },
   {
@@ -75,6 +117,13 @@ window.PORTAL = {
    "brandSoft": "#fce7f3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/beauty/?demo=1",
+   "what": "مواعيد عميلات بحالتها، وزيارات وخدمات بسعرها، وباقات، ومنتجات، وحضور الفريق.",
+   "feats": [
+    "مواعيد وزيارات",
+    "باقات وخدمات",
+    "منتجات وحضور فريق"
+   ],
+   "who": "لمراكز التجميل وصالونات السيدات.",
    "sector": "beauty"
   },
   {
@@ -86,6 +135,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/bike/?demo=1",
+   "what": "أمر شغل لكل دراجة وعميلها، ومتابعة حالتها، وقطع غيار، ومواعيد تسليم.",
+   "feats": [
+    "أمر شغل لكل دراجة",
+    "حالة الأمر ومتابعتها",
+    "قطع غيار ومواعيد"
+   ],
+   "who": "لورش صيانة الدراجات الموتوسيكل والتوك توك.",
    "sector": "services"
   },
   {
@@ -97,6 +153,13 @@ window.PORTAL = {
    "brandSoft": "#fee2e2",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/butcher/?demo=1",
+   "what": "بيع اللحوم بالكيلو من الميزان، وسعر النهاردة، ومخزون وتنبيه نواقص.",
+   "feats": [
+    "بيع بالكيلو والميزان",
+    "أسعار النهاردة",
+    "مخزون ونواقص"
+   ],
+   "who": "للجزارة ومحلات اللحوم.",
    "sector": "food"
   },
   {
@@ -108,6 +171,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/cafe/?demo=1",
+   "what": "فاتورة على الطاولة أو تيك أواي، وأحجام وإضافات بسعر، وشاشة بار، ووصفة تخصم الخامات.",
+   "feats": [
+    "فاتورة على الطاولة",
+    "أحجام وإضافات بسعر",
+    "شاشة بار وتقفيل وردية"
+   ],
+   "who": "للكافيهات ومحلات القهوة.",
    "sector": "food"
   },
   {
@@ -119,6 +189,13 @@ window.PORTAL = {
    "brandSoft": "#ccfbf1",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/carpets/?demo=1",
+   "what": "استلام وتسليم السجاد بحالته، وسعر بالمتر، ومستلزمات الغسيل، وحساب العمال.",
+   "feats": [
+    "استلام وتسليم السجاد",
+    "سعر بالمتر",
+    "مستلزمات وحساب عمال"
+   ],
+   "who": "لمغاسل السجاد والموكيت.",
    "sector": "services"
   },
   {
@@ -130,6 +207,13 @@ window.PORTAL = {
    "brandSoft": "#e0f2fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/carwash/?demo=1",
+   "what": "تذكرة غسيل بلوحة العربية وموديلها، وقائمة أسعار الخدمات، ومستلزمات، وحساب الفريق.",
+   "feats": [
+    "تذكرة بلوحة العربية",
+    "قائمة أسعار الخدمات",
+    "مستلزمات وحساب فريق"
+   ],
+   "who": "لمغاسل السيارات ومراكز التلميع.",
    "sector": "services"
   },
   {
@@ -141,6 +225,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/center/?demo=1",
+   "what": "طلبة ومجموعات، وحضور يومي، وشهرية لكل طالب، وتحصيل المتأخرات بواتساب.",
+   "feats": [
+    "حضور يومي لكل طالب",
+    "شهرية وتحصيل متأخرات",
+    "تقرير لكل مجموعة"
+   ],
+   "who": "للسناتر التعليمية والدروس.",
    "sector": "education"
   },
   {
@@ -152,6 +243,13 @@ window.PORTAL = {
    "brandSoft": "#e4e4e7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/cleaning/?demo=1",
+   "what": "عقود تنظيف متكررة، وأوامر شغل بحالة، وفريق ومواعيد، ومستلزمات.",
+   "feats": [
+    "عقد تنظيف متكرر",
+    "فريق ومواعيد",
+    "مستلزمات وأوامر شغل"
+   ],
+   "who": "لشركات ومكاتب خدمات التنظيف.",
    "sector": "services"
   },
   {
@@ -163,6 +261,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/clinic/?demo=1",
+   "what": "مواعيد المرضى بحالتها، وملف لكل مريض، وحساب الكشف والجلسات، وتحصيل.",
+   "feats": [
+    "مواعيد بحالتها",
+    "ملف لكل مريض",
+    "حساب الكشف والتحصيل"
+   ],
+   "who": "للعيادات العامة وعيادات الأطباء.",
    "sector": "health"
   },
   {
@@ -174,6 +279,13 @@ window.PORTAL = {
    "brandSoft": "#ffe4e6",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/clothes/?demo=1",
+   "what": "بيقف على مخزون كل مقاس ولون، بيبيع بالباركود، والمرتجع بيرجع للمخزون لوحده.",
+   "feats": [
+    "مخزون لكل مقاس ولون",
+    "بيع بالباركود في ثانية",
+    "مرتجع يرجع المخزون"
+   ],
+   "who": "لمحلات الملابس اللي بتشتغل بالمقاسات والألوان.",
    "sector": "retail"
   },
   {
@@ -185,6 +297,13 @@ window.PORTAL = {
    "brandSoft": "#dbeafe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/courses/?demo=1",
+   "what": "مجموعات ومحاضرات، وحضور، واشتراك لكل طالب، وشهادات، وحساب المدرسين.",
+   "feats": [
+    "مجموعات ومحاضرات",
+    "اشتراك وشهادات",
+    "حساب المدرسين"
+   ],
+   "who": "لمراكز الكورسات والدورات.",
    "sector": "education"
   },
   {
@@ -196,6 +315,13 @@ window.PORTAL = {
    "brandSoft": "#ccfbf1",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/dental/?demo=1",
+   "what": "مواعيد الأسنان بحالتها، وخطة علاج لكل مريض، وروشتة، وتذكير مراجعة، وحضور الفريق.",
+   "feats": [
+    "خطة علاج لكل مريض",
+    "مواعيد وتذكير مراجعة",
+    "روشتة وحضور فريق"
+   ],
+   "who": "لعيادات ومراكز الأسنان.",
    "sector": "health"
   },
   {
@@ -207,6 +333,13 @@ window.PORTAL = {
    "brandSoft": "#dbeafe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/electronics/?demo=1",
+   "what": "مخزون أجهزة وقطع، أوامر تركيب بحالة، ومتابعة الأجهزة اللي عند العميل، وكل فني بمواعيده.",
+   "feats": [
+    "أوامر تركيب بحالة",
+    "مخزون قطع الغيار",
+    "متابعة أجهزة العملاء"
+   ],
+   "who": "لمحلات الأجهزة الكهربائية اللي بتركّب وتصلّح.",
    "sector": "retail"
   },
   {
@@ -218,6 +351,13 @@ window.PORTAL = {
    "brandSoft": "#f3e8ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fabrics/?demo=1",
+   "what": "بيبيع بالمتر ويسجل كل قصّة، ويفرّق بين عينات المحل والأقمشة المتباعة، مع طلبات العملاء.",
+   "feats": [
+    "بيع بالمتر بدقة",
+    "سجل القصّات والعينات",
+    "طلبات عملاء بحالة"
+   ],
+   "who": "لمحلات الأقمشة والستائر اللي بتبيع بالمتر.",
    "sector": "retail"
   },
   {
@@ -229,6 +369,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fatura/?demo=1",
+   "what": "فواتير بحالتها (غير مدفوعة · جزئي · مدفوعة)، وتحصيل لكل عميل، وطباعة الفاتورة.",
+   "feats": [
+    "فاتورة بحالتها",
+    "تحصيل ومتابعة متأخرات",
+    "طباعة وتصدير"
+   ],
+   "who": "لأصحاب الأنشطة اللي بيصدروا فواتير.",
    "sector": "office"
   },
   {
@@ -240,6 +387,13 @@ window.PORTAL = {
    "brandSoft": "#e0f2fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fish/?demo=1",
+   "what": "بيع الأسماك بالكيلو، وسعر النهاردة لكل نوع، ومخزون وتنبيه نواقص.",
+   "feats": [
+    "بيع بالكيلو",
+    "سعر النهاردة لكل نوع",
+    "مخزون ونواقص"
+   ],
+   "who": "لمحلات الأسماك الطازة.",
    "sector": "food"
   },
   {
@@ -251,6 +405,13 @@ window.PORTAL = {
    "brandSoft": "#ffe4e6",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/florist/?demo=1",
+   "what": "بوكيهات ومناسبات لكل عميل، وتوصيل بموعده، وسجل هالك الورد بسببه، وموردين.",
+   "feats": [
+    "بوكيه ومناسبة لكل طلب",
+    "توصيل بموعد",
+    "هالك ورد بسببه"
+   ],
+   "who": "لمحلات الورد والبوكيهات ومحلات التغليف.",
    "sector": "retail"
   },
   {
@@ -262,6 +423,13 @@ window.PORTAL = {
    "brandSoft": "#fef9c3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/furniture/?demo=1",
+   "what": "بيبيع الأثاث مع خاماته، ويتابع التركيب والتسليم، ويسجّل التقسيط لكل عميل.",
+   "feats": [
+    "تقسيط لكل عميل",
+    "متابعة تركيب وتسليم",
+    "خامات وأصناف بالمقاس"
+   ],
+   "who": "لمحلات الأثاث اللي بتبيع بالتركيب والتقسيط.",
    "sector": "retail"
   },
   {
@@ -273,6 +441,13 @@ window.PORTAL = {
    "brandSoft": "#fee2e2",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/games/?demo=1",
+   "what": "مخزون ألعاب وأجهزة بالسيريال والمنصة، وضمان، واستبدال، وصيانة وقطع غيار.",
+   "feats": [
+    "سيريال ومنصة لكل جهاز",
+    "ضمان واستبدال",
+    "صيانة وقطع غيار"
+   ],
+   "who": "لمحلات ألعاب الفيديو والأجهزة.",
    "sector": "education"
   },
   {
@@ -284,6 +459,13 @@ window.PORTAL = {
    "brandSoft": "#fae8ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/gifts/?demo=1",
+   "what": "بيبيع الهدايا مع مناسبة كل واحدة والتغليف، ويتابع التوصيل في وقته، ويجهّز مناسبات متكررة.",
+   "feats": [
+    "مناسبة وتغليف لكل هدية",
+    "توصيل بموعد",
+    "مناسبات متكررة جاهزة"
+   ],
+   "who": "لمحلات الهدايا والورد والتغليف.",
    "sector": "retail"
   },
   {
@@ -295,6 +477,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/gym/?demo=1",
+   "what": "أعضاء واشتراكاتهم، وحضور يومي، وتنبيه التجديد، وتحصيل المتأخرات.",
+   "feats": [
+    "عضو واشتراكه",
+    "حضور يومي",
+    "تنبيه تجديد ومتأخرات"
+   ],
+   "who": "للجيم ومراكز اللياقة.",
    "sector": "fitness"
   },
   {
@@ -306,6 +495,13 @@ window.PORTAL = {
    "brandSoft": "#fef3c7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/hardware/?demo=1",
+   "what": "بيع بالجملة والقطعة، وقص وتقطيع بحسابه، وجرد للمخزون، وموردين.",
+   "feats": [
+    "بيع جملة وقطعة",
+    "قص وتقطيع بحساب",
+    "جرد وموردين"
+   ],
+   "who": "لمحلات الحدايد والأدوات.",
    "sector": "retail"
   },
   {
@@ -317,6 +513,13 @@ window.PORTAL = {
    "brandSoft": "#ecfccb",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/itservice/?demo=1",
+   "what": "تذكرة لكل جهاز ببياناته، وأوامر صيانة بحالة، وقطع غيار، ومواعيد تسليم للعميل.",
+   "feats": [
+    "تذكرة لكل جهاز",
+    "قطع غيار ومخزون",
+    "مواعيد تسليم العميل"
+   ],
+   "who": "لمراكز صيانة الكمبيوتر واللابتوب.",
    "sector": "services"
   },
   {
@@ -328,6 +531,13 @@ window.PORTAL = {
    "brandSoft": "#cffafe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/juices/?demo=1",
+   "what": "طلبات عصير بحجمها وإضافاتها، ووصفة بتخصم الفاكهة، وهالك، ووردية بتتقفل.",
+   "feats": [
+    "طلب بحجم وإضافات",
+    "وصفة تخصم الفاكهة",
+    "وردية وتقفيل كاش"
+   ],
+   "who": "لمحلات العصير والكوكتيلات.",
    "sector": "food"
   },
   {
@@ -339,6 +549,13 @@ window.PORTAL = {
    "brandSoft": "#fce7f3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/lab/?demo=1",
+   "what": "حالة تحليل لكل عميل بتحليلها وسعرها، وطلبات بحالتها، وزيارات منزلية، وتحاليل وأسعار.",
+   "feats": [
+    "حالة تحليل لكل عميل",
+    "طلبات وزيارات منزلية",
+    "قائمة تحاليل بأسعارها"
+   ],
+   "who": "لمعامل التحاليل الطبية.",
    "sector": "health"
   },
   {
@@ -350,6 +567,13 @@ window.PORTAL = {
    "brandSoft": "#cffafe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/laundry/?demo=1",
+   "what": "تذكرة لكل أوردر بحالته، واستلام وتسليم، وأسعار بالقطعة، ومستلزمات وحساب الفريق.",
+   "feats": [
+    "تذكرة لكل أوردر",
+    "استلام وتسليم",
+    "أسعار بالقطعة"
+   ],
+   "who": "للمغاسل والدراي كلين.",
    "sector": "services"
   },
   {
@@ -361,6 +585,13 @@ window.PORTAL = {
    "brandSoft": "#e5e7eb",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/law/?demo=1",
+   "what": "قضايا لكل عميل بموضوعها ومحكمتها، وجلسات ومواعيد نهائية، وأتعاب، وتوكيلات.",
+   "feats": [
+    "قضية بجلساتها",
+    "مواعيد نهائية وأتعاب",
+    "توكيلات ومستندات"
+   ],
+   "who": "للمحامين ومكاتب المحاماة.",
    "sector": "office"
   },
   {
@@ -372,6 +603,13 @@ window.PORTAL = {
    "brandSoft": "#e2e8f0",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/marble/?demo=1",
+   "what": "متر الرخام بسعره ونوعه وسُمكه، وعينات للعميل، وأوامر شغل بحالة، وتركيب مجدول.",
+   "feats": [
+    "متر الرخام بسعره",
+    "عينات وأوامر شغل",
+    "تركيب مجدول"
+   ],
+   "who": "لمحلات الرخام والجرانيت ومقاولي التركيب.",
    "sector": "retail"
   },
   {
@@ -383,6 +621,13 @@ window.PORTAL = {
    "brandSoft": "#dcfce7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/market/?demo=1",
+   "what": "بيع بالكيلو من الميزان، وأسعار النهاردة، وصلاحية وتنبيه نواقص.",
+   "feats": [
+    "بيع بالكيلو والميزان",
+    "أسعار النهاردة",
+    "صلاحية ونواقص"
+   ],
+   "who": "للماركت والبقالة والسوبر ماركت الصغير.",
    "sector": "food"
   },
   {
@@ -394,6 +639,13 @@ window.PORTAL = {
    "brandSoft": "#e0f2fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/medical/?demo=1",
+   "what": "مخزون مستلزمات طبية بتشغيلتها وصلاحيتها، وطلبات ومشتريات، وهالك وموردين.",
+   "feats": [
+    "تشغيلة وصلاحية لكل صنف",
+    "طلبات ومشتريات",
+    "هالك وموردين"
+   ],
+   "who": "لمحلات وموزعي المستلزمات الطبية.",
    "sector": "health"
   },
   {
@@ -405,6 +657,13 @@ window.PORTAL = {
    "brandSoft": "#e2e8f0",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/mobile/?demo=1",
+   "what": "بيع أجهزة وإكسسوارات، وسجل صيانة لكل جهاز، وقطع غيار، ومواعيد العملاء.",
+   "feats": [
+    "سجل صيانة لكل جهاز",
+    "مخزون إكسسوارات وقطع",
+    "مواعيد تسليم العميل"
+   ],
+   "who": "لمحلات الموبايلات اللي بتبيع وتصلّح.",
    "sector": "retail"
   },
   {
@@ -416,6 +675,13 @@ window.PORTAL = {
    "brandSoft": "#e2e8f0",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/moving/?demo=1",
+   "what": "عرض سعر للنقلة من عنوان لعنوان، وجدول نقل وعربيات، ومصاريف كل نقلة.",
+   "feats": [
+    "عرض سعر للنقلة",
+    "جدول نقل وعربيات",
+    "مصاريف كل نقلة"
+   ],
+   "who": "لشركات نقل الأثاث والعفش.",
    "sector": "services"
   },
   {
@@ -427,6 +693,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/nd/?demo=1",
+   "what": "نظام واحد: أوردرات ومخزون وشحن وتحصيل ومرتجعات وعملاء وتقارير على نفس البيانات.",
+   "feats": [
+    "أوردرات ومخزون",
+    "شحن وتحصيل وكشف حساب",
+    "مرتجعات وعملاء وتقارير"
+   ],
+   "who": "لأي نشاط بيبيع ويشحن ويحصّل.",
    "sector": "system"
   },
   {
@@ -438,6 +711,13 @@ window.PORTAL = {
    "brandSoft": "#ede9fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/nursery/?demo=1",
+   "what": "أطفال ومجموعات، وحضور يومي، واستلام بيد مين، واشتراك شهري، وملاحظات وأحداث.",
+   "feats": [
+    "حضور واستلام بيد مين",
+    "اشتراك شهري ومتأخرات",
+    "ملاحظات وحوادث يومية"
+   ],
+   "who": "للحضانات ورياض الأطفال.",
    "sector": "education"
   },
   {
@@ -449,6 +729,13 @@ window.PORTAL = {
    "brandSoft": "#e7e5e4",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/officefurniture/?demo=1",
+   "what": "مشاريع تجهيز مكاتب بحالة، ومتابعة تركيب وتسليم، وتقسيط على كل مشروع، وخامات المخزن.",
+   "feats": [
+    "مشروع تجهيز بحالة",
+    "تقسيط على المشروع",
+    "تركيب وتسليم مجدول"
+   ],
+   "who": "لمحلات الأثاث المكتبي ومجهزي المكاتب والشركات.",
    "sector": "retail"
   },
   {
@@ -460,6 +747,13 @@ window.PORTAL = {
    "brandSoft": "#e0e7ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/optician/?demo=1",
+   "what": "قياسات النظر لكل عميل (كورة واسطوانة ومحور)، وطلبات عدسات للمعمل، ومواعيد فحص وتسليم.",
+   "feats": [
+    "قياس نظر لكل عميل",
+    "طلبات عدسات للمعمل",
+    "مواعيد فحص وتسليم"
+   ],
+   "who": "لمحلات النظارات والعدسات الطبية.",
    "sector": "retail"
   },
   {
@@ -471,6 +765,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/paints/?demo=1",
+   "what": "كود لون لكل عبوة، وخلط ألوان بحسابه، وحاسبة كمية الدهان، وطلبات ومشتريات.",
+   "feats": [
+    "كود لون لكل عبوة",
+    "حاسبة كمية الدهان",
+    "خلطات وطلبات"
+   ],
+   "who": "لمحلات الدهانات وورق الحائط.",
    "sector": "retail"
   },
   {
@@ -482,6 +783,13 @@ window.PORTAL = {
    "brandSoft": "#fae8ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/perfume/?demo=1",
+   "what": "مخزون عطور بحجمها وماركتها، وتشغيلات، وطلبات، ومرتجع، وجرد وموردين.",
+   "feats": [
+    "حجم وماركة لكل عطر",
+    "تشغيلات ومرتجع",
+    "جرد وموردين"
+   ],
+   "who": "لمحلات العطور ومستحضرات التجميل.",
    "sector": "beauty"
   },
   {
@@ -493,6 +801,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/pharmacy/?demo=1",
+   "what": "مخزون أصناف بصلاحيتها وباركودها، وبيع سريع، وتنبيه نواقص وأصناف قرب تنتهي.",
+   "feats": [
+    "صلاحية لكل صنف",
+    "بيع بالباركود",
+    "تنبيه نواقص وصلاحية"
+   ],
+   "who": "للصيدليات.",
    "sector": "health"
   },
   {
@@ -504,6 +819,13 @@ window.PORTAL = {
    "brandSoft": "#dcfce7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/physio/?demo=1",
+   "what": "مواعيد جلسات علاج طبيعي، وخطة لكل مريض، وباقات جلسات، وتمارين، وحضور الفريق.",
+   "feats": [
+    "باقة جلسات لكل مريض",
+    "خطة وتمارين",
+    "مواعيد وحضور فريق"
+   ],
+   "who": "لعيادات ومراكز العلاج الطبيعي.",
    "sector": "health"
   },
   {
@@ -515,6 +837,13 @@ window.PORTAL = {
    "brandSoft": "#ccfbf1",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/plumbing/?demo=1",
+   "what": "بيع أدوات السباكة بالقطعة والجملة، ومرتجع بيرجع للمخزون، وجرد وموردين.",
+   "feats": [
+    "بيع قطعة وجملة",
+    "مرتجع يرجّع المخزون",
+    "جرد وموردين"
+   ],
+   "who": "لمحلات مستلزمات السباكة.",
    "sector": "services"
   },
   {
@@ -526,6 +855,13 @@ window.PORTAL = {
    "brandSoft": "#dcfce7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/poultry/?demo=1",
+   "what": "بيع الفراخ والبيض بالكيلو، وسعر النهاردة، ومخزون وتنبيه نواقص.",
+   "feats": [
+    "بيع بالكيلو",
+    "سعر النهاردة",
+    "مخزون ونواقص"
+   ],
+   "who": "لمحلات ومزارع الفراخ والبيض.",
    "sector": "food"
   },
   {
@@ -537,6 +873,13 @@ window.PORTAL = {
    "brandSoft": "#f3e8ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/printing/?demo=1",
+   "what": "طلبات طباعة بنوعها ووحدتها، وحساب بالمتر، وتسليم مجدول، وورق وموردين.",
+   "feats": [
+    "طلب طباعة بنوعه",
+    "حساب بالمتر",
+    "تسليم مجدول وورق"
+   ],
+   "who": "للمطابع ومحلات الطباعة الرقمية.",
    "sector": "services"
   },
   {
@@ -548,6 +891,13 @@ window.PORTAL = {
    "brandSoft": "#fef3c7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/quran/?demo=1",
+   "what": "حلقات ومستويات، وحضور الطلبة، ومتابعة الحفظ والتقدم، واشتراك شهري، وحساب المحفظين.",
+   "feats": [
+    "حلقة ومستوى لكل طالب",
+    "متابعة الحفظ والتقدم",
+    "اشتراك وحساب محفظين"
+   ],
+   "who": "لمراكز تحفيظ القرآن.",
    "sector": "education"
   },
   {
@@ -559,6 +909,13 @@ window.PORTAL = {
    "brandSoft": "#e0f2fe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/radiology/?demo=1",
+   "what": "حالة أشعة لكل عميل، ومواعيد بحالتها، وقائمة فحوصات بأسعارها، وحضور الفريق.",
+   "feats": [
+    "حالة أشعة لكل عميل",
+    "مواعيد بحالتها",
+    "فحوصات بأسعارها"
+   ],
+   "who": "لمراكز الأشعة والتصوير الطبي.",
    "sector": "health"
   },
   {
@@ -570,6 +927,13 @@ window.PORTAL = {
    "brandSoft": "#ccfbf1",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/realestate/?demo=1",
+   "what": "وحدات بمساحتها وسعرها، وعملاء وزيارات، وعروض، وعمولة، وحساب السماسرة.",
+   "feats": [
+    "وحدة بمساحتها وسعرها",
+    "عملاء وزيارات وعروض",
+    "عمولة وحساب سماسرة"
+   ],
+   "who": "لمكاتب العقارات والسماسرة.",
    "sector": "office"
   },
   {
@@ -581,6 +945,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/restaurant/?demo=1",
+   "what": "طاولات وأوردرات على مراحل، وشاشة مطبخ للتحضير، ووصفة وتكلفة لكل طبق، وخامات.",
+   "feats": [
+    "طاولة وأوردر على مراحل",
+    "شاشة تحضير للمطبخ",
+    "تكلفة طبق من خاماته"
+   ],
+   "who": "للمطاعم والكافيهات اللي بتقدم أكل.",
    "sector": "food"
   },
   {
@@ -592,6 +963,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/salon/?demo=1",
+   "what": "مواعيد بحالتها (محجوز · تم · لم يحضر)، وسعر كل خدمة، وحساب وتحصيل.",
+   "feats": [
+    "مواعيد بحالتها",
+    "سعر لكل خدمة",
+    "حساب وتحصيل"
+   ],
+   "who": "للصالونات ومراكز العناية.",
    "sector": "beauty"
   },
   {
@@ -603,6 +981,13 @@ window.PORTAL = {
    "brandSoft": "#fef3c7",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1",
+   "what": "طلبات ساندوتش ووجبة بحجمها وإضافاتها، وشاشة تحضير، ووصفة تخصم الخامات، ودليفري.",
+   "feats": [
+    "ساندوتش أو وجبة",
+    "شاشة تحضير للطلبات",
+    "وصفة تخصم الخامات"
+   ],
+   "who": "لمحلات الساندوتشات والوجبات السريعة.",
    "sector": "food"
   },
   {
@@ -614,6 +999,13 @@ window.PORTAL = {
    "brandSoft": "#ecfccb",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/seeds/?demo=1",
+   "what": "مخزون البذور والأسمدة بالوحدة والجملة، وموسم لكل صنف، وطلبات المزارع، وهالك ومشتريات.",
+   "feats": [
+    "موسم لكل صنف",
+    "بيع جملة وقطعة",
+    "هالك ومشتريات"
+   ],
+   "who": "لمحلات البذور والأسمدة والمستلزمات الزراعية.",
    "sector": "food"
   },
   {
@@ -625,6 +1017,13 @@ window.PORTAL = {
    "brandSoft": "#fce7f3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/shoes/?demo=1",
+   "what": "مخزون للمقاسات والألوان، جدول مقاسات جاهز للبيع، ومرتجع بيتسجل ويرجع للمخزون.",
+   "feats": [
+    "جدول مقاسات جاهز",
+    "بيع سريع بالباركود",
+    "مرتجع يرجّع المخزون"
+   ],
+   "who": "لمحلات الأحذية والحقائب.",
    "sector": "retail"
   },
   {
@@ -636,6 +1035,13 @@ window.PORTAL = {
    "brandSoft": "#e7e5e4",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/showroom/?demo=1",
+   "what": "كل عربية بموديلها وسعرها وتكلفتها، وعمرها في المعرض، وتخفيضها، واستبدالها وتقسيطها.",
+   "feats": [
+    "عمر كل عربية في المعرض",
+    "فرق السعر والتخفيض",
+    "استبدال وتقسيط"
+   ],
+   "who": "لمعارض السيارات وتجار المستعمل.",
    "sector": "retail"
   },
   {
@@ -647,6 +1053,13 @@ window.PORTAL = {
    "brandSoft": "#fef9c3",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sports/?demo=1",
+   "what": "مخزون أدوات ومقاسات، وتقسيط على الأجهزة الرياضية، ومرتجعات ومشتريات.",
+   "feats": [
+    "مقاسات ومخزون",
+    "تقسيط على الأدوات",
+    "مرتجعات ومشتريات"
+   ],
+   "who": "لمحلات الأدوات والملابس الرياضية.",
    "sector": "retail"
   },
   {
@@ -658,6 +1071,13 @@ window.PORTAL = {
    "brandSoft": "#ecfccb",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/stationery/?demo=1",
+   "what": "مخزون أدوات بالوحدة والباركود، وطلبات طباعة وتصوير، وقوائم مدارس جاهزة، وموردين.",
+   "feats": [
+    "طلبات طباعة وتصوير",
+    "قوائم مدارس جاهزة",
+    "مخزون بالوحدة والباركود"
+   ],
+   "who": "لمكتبات الأدوات المكتبية ومحلات الطباعة والتصوير.",
    "sector": "retail"
   },
   {
@@ -669,6 +1089,13 @@ window.PORTAL = {
    "brandSoft": "#f3e8ff",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sweets/?demo=1",
+   "what": "بيع الحلويات بالكيلو، وسعر النهاردة، وصلاحية وتنبيه نواقص.",
+   "feats": [
+    "بيع بالكيلو",
+    "أسعار النهاردة",
+    "صلاحية ونواقص"
+   ],
+   "who": "لمحلات الحلويات الشرقية والغربية.",
    "sector": "food"
   },
   {
@@ -680,6 +1107,13 @@ window.PORTAL = {
    "brandSoft": "#ffe4e6",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/toys/?demo=1",
+   "what": "مخزون ألعاب بعمرها المناسب وباركودها، وعروض ومرتجعات، وجرد وموردين.",
+   "feats": [
+    "عمر مناسب لكل لعبة",
+    "عروض ومرتجعات",
+    "جرد وموردين"
+   ],
+   "who": "لمحلات ألعاب الأطفال.",
    "sector": "retail"
   },
   {
@@ -691,6 +1125,13 @@ window.PORTAL = {
    "brandSoft": "#ffedd5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/training/?demo=1",
+   "what": "دورات ومجموعات تدريب، وحضور المتدربين، واشتراك، وشهادة، وحساب المدربين.",
+   "feats": [
+    "دورات ومجموعات",
+    "حضور واشتراك",
+    "شهادات ومدربين"
+   ],
+   "who": "لمراكز التدريب المهني.",
    "sector": "education"
   },
   {
@@ -702,6 +1143,13 @@ window.PORTAL = {
    "brandSoft": "#ccfbf1",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/translation/?demo=1",
+   "what": "طلبات ترجمة بلغتها وسعرها، وأوامر شغل بحالتها، وتسليم مجدول، وحساب المترجمين.",
+   "feats": [
+    "طلب بلغته وسعره",
+    "أوامر شغل بحالتها",
+    "تسليم وحساب مترجمين"
+   ],
+   "who": "لمكاتب الترجمة المعتمدة.",
    "sector": "education"
   },
   {
@@ -713,6 +1161,13 @@ window.PORTAL = {
    "brandSoft": "#cffafe",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/usedphones/?demo=1",
+   "what": "مخزون مستعمل بسعر شرائه وتكلفته، وسجل صيانة لكل جهاز، ومتابعة الأجهزة اللي في التصليح.",
+   "feats": [
+    "تكلفة شراء لكل جهاز",
+    "سجل صيانة الجهاز",
+    "متابعة أجهزة العملاء"
+   ],
+   "who": "لتجار الموبايلات المستعملة اللي بيشتروا ويبيعوا.",
    "sector": "retail"
   },
   {
@@ -724,6 +1179,13 @@ window.PORTAL = {
    "brandSoft": "#d1fae5",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/vet/?demo=1",
+   "what": "حالة لكل حيوان وعمره ونوعه، ومواعيد بحالتها، وتطعيمات، وزيارات، وروشتة.",
+   "feats": [
+    "حالة لكل حيوان",
+    "تطعيمات وزيارات",
+    "مواعيد وروشتة"
+   ],
+   "who": "للعيادات البيطرية.",
    "sector": "health"
   },
   {
@@ -735,6 +1197,13 @@ window.PORTAL = {
    "brandSoft": "",
    "price": 750,
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/workshop/?demo=1",
+   "what": "أمر شغل لكل عربية بحالته من الاستلام للتسليم، وبيتسجل في المبيعات لما يخلص.",
+   "feats": [
+    "أمر شغل لكل عربية",
+    "حالة من الاستلام للتسليم",
+    "حساب العميل والشغل"
+   ],
+   "who": "لورش إصلاح السيارات والسمكرة والميكانيكا.",
    "sector": "services"
   }
  ],
