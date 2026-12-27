@@ -432,7 +432,7 @@ window.PORTAL = {
    "brand": "#0d9488",
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
-   "price": 750,
+   "price": 999,
    "fields": [
     "اسم المريض",
     "الموبايل",
