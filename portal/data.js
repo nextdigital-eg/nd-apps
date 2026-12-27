@@ -432,7 +432,7 @@ window.PORTAL = {
    "brand": "#0d9488",
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
-   "price": 999,
+   "price": 750,
    "fields": [
     "اسم المريض",
     "الموبايل",
@@ -1822,6 +1822,29 @@ window.PORTAL = {
     "#7c2d12",
     "#fdba74"
    ]
+  }
+ ],
+ "products": [
+  {
+   "name": "أول رد",
+   "tag": "ردود واتساب",
+   "price": 149,
+   "sub": "٢٤ رد جاهز على أسئلة الزباين قبل الشراء — السعر، المقاس، الشحن، التوفر.",
+   "url": "https://nextdigital-eg.github.io/nd-awalrad/"
+  },
+  {
+   "name": "هدّي العميل",
+   "tag": "خدمة عملاء",
+   "price": 99,
+   "sub": "٢٤ رد على العميل الزعلان بعد البيع — تأخير، مكسور، مرتجع، كومنت وحش.",
+   "url": "https://nextdigital-eg.github.io/nd-haddy/"
+  },
+  {
+   "name": "رسائل المتابعة",
+   "tag": "متابعة أوردرات",
+   "price": 750,
+   "sub": "٧ رسائل واتساب لكل مراحل الأوردر — من «اتأكد» لحد «وصلك» — ببيانات متجرك.",
+   "url": "https://nextdigital-eg.github.io/nd-follow/app.html"
   }
  ],
  "price": 750,
