@@ -19,6 +19,7 @@ main{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
 .search{display:flex;gap:8px;margin:14px 0}
 .search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips .chip{flex:1 1 auto;text-align:center;min-width:92px}
 .chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
@@ -75,13 +76,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 14px 30px;font-size:12px;color:v
       return '<div class="card" style="border-top:4px solid ' + (a.brand||'#0f766e') + '">' +
         '<span class="sec">' + a.sector + '</span>' +
         '<h3>' + a.name + '</h3><div class="s">' + a.sub + '</div>' +
-        '<div class="price">' + money(a.price) + ' — مرة واحدة</div>' +
+        '<div class="price">' + (a.price ? money(a.price) + ' — مرة واحدة' : 'السعر لسه بيتحدد') + '</div>' +
         '<div class="row"><a class="btn block" href="' + a.demo + '" target="_blank" rel="noopener">جرّب التطبيق</a>' +
         '<button class="btn primary block" data-slug="' + a.slug + '">التفاصيل والطلب</button></div></div>';
     }).join('') : '<div class="tiny">مفيش تطبيق بالاسم ده.</div>';
     document.getElementById('stats').innerHTML =
       '<div class="stat">' + apps.length + ' تطبيق شغال</div>' +
-      '<div class="stat">' + sectors.length + ' قطاع</div>' +
+      '<div class="stat">' + sectors.length + ' ' + (sectors.length >= 3 && sectors.length <= 10 ? 'قطاعات' : 'قطاع') + '</div>' +
       '<div class="stat">سعر واحد ' + money(P.price) + '</div>';
   }
   function openApp(slug){
@@ -89,7 +90,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 14px 30px;font-size:12px;color:v
     var msg = 'أهلاً، عايز أستفسر عن تطبيق ' + a.name + ' (' + money(a.price) + ')';
     document.getElementById('panel').innerHTML =
       '<h2>' + a.name + '</h2><div class="tiny">' + a.sector + ' · ' + a.sub + '</div>' +
-      '<div class="kv"><span>السعر</span><b>' + money(a.price) + ' — مرة واحدة</b></div>' +
+      '<div class="kv"><span>السعر</span><b>' + (a.price ? money(a.price) + ' — مرة واحدة' : 'لسه بيتحدد') + '</b></div>' +
       '<div class="kv"><span>التجربة</span><b>مجانًا</b></div>' +
       '<div class="kv"><span>التشغيل</span><b>من غير إنترنت</b></div>' +
       '<div class="kv"><span>البيانات</span><b>على جهازك</b></div>' +
