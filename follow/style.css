@@ -1,0 +1,99 @@
+:root{
+  --ink:#12202f; --ink2:#33465e; --muted:#6b7d94; --bg:#f3f6f9; --card:#fff;
+  --line:#e1e8ef; --brand:#12324f; --brand2:#1d4ed8; --soft:#e9f0fa;
+  --ok:#0f6b52; --ok-soft:#e6f5f0;
+  --r:16px;
+  --ff:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--ff);-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;flex:0 0 auto}
+.top nav{margin-inline-start:auto;display:flex;gap:4px;flex:0 0 auto}
+.top nav a{color:#c9d7e8;text-decoration:none;font-size:11.5px;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+
+.page-title{font-size:25px;margin:18px 0 2px;letter-spacing:-.3px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:14.5px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(18,32,47,.04)}
+.card h2{font-size:15px;margin:0;font-weight:800}
+
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.fld>span em{font-weight:400;color:var(--muted);font-style:normal;font-size:12px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--ink);margin-bottom:7px}
+.fld input:focus,.fld select:focus{outline:2px solid #bfd3ef;outline-offset:1px;border-color:#9dbde6}
+.fld input:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tones{display:flex;gap:7px}
+.tone{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:11px;padding:9px 6px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.tone.on{background:var(--soft);border-color:#9dbde6;color:var(--brand2)}
+
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--brand);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.row-actions{display:flex;gap:8px;margin:12px 0}
+.row-actions .btn{font-size:13.5px;padding:11px 10px}
+.hint{color:#a52218;font-size:13px;margin:9px 0 0;font-weight:700}
+
+.blk{padding:13px 14px}
+.blk-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.blk-head h2{flex:1}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.mini-btn.copied{background:var(--ok-soft);border-color:#a8d8c9;color:var(--ok)}
+.titles{margin:0;padding-inline-start:20px}
+.titles li{font-size:14.5px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.titles li:last-child{margin-bottom:0}
+#o-desc p{margin:0 0 9px;font-size:14.5px;color:var(--ink2)}
+#o-desc p:last-child{margin-bottom:0}
+.bullets{margin:0;padding-inline-start:18px}
+.bullets li{font-size:14px;color:var(--ink2);margin-bottom:5px}
+.bullets li::marker{color:var(--ok)}
+.wa{margin:0;white-space:pre-wrap;font:14px/1.8 var(--ff);background:#f7fafc;border:1px dashed var(--line);border-radius:11px;padding:11px 12px;color:var(--ink)}
+.tags{margin:0;font-size:13.5px;color:var(--brand2);word-spacing:2px;line-height:2}
+.foot-note{font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.foot{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 40px;color:var(--muted);font-size:13px}
+.foot .tiny{font-size:11.5px}
+
+/* صفحات المحتوى */
+.doc{max-width:700px;margin:0 auto;padding:18px 16px 60px}
+.doc h1{font-size:25px;margin:6px 0 10px}
+.doc h2{font-size:19px;margin:24px 0 8px}
+.doc h3{font-size:16px;margin:16px 0 6px}
+.doc p,.doc li{font-size:15.5px;color:var(--ink2)}
+.doc ul,.doc ol{padding-inline-start:20px}
+.doc li{margin-bottom:6px}
+.doc .box{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand2);border-radius:12px;padding:12px 14px;margin:12px 0}
+.doc .box p{margin:0 0 8px}
+.doc .box p:last-child{margin:0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;margin:10px 0}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 9px;text-align:start}
+.doc th{background:#f1f5f9;font-weight:800}
+.doc .cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.doc .cta a{text-decoration:none;text-align:center;flex:1;min-width:140px;display:inline-block;border-radius:12px;padding:13px 16px;font-weight:800;background:var(--brand);color:#fff}
+.doc .cta a.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.price-note{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:13px 15px;margin:14px 0}
+
+#printArea[hidden]{display:none}
+@media print{
+  .top,.row-actions,.foot,.mini-btn,.hint{display:none!important}
+  body{background:#fff}
+  #printArea{display:block!important}
+  #printArea h1{font-size:18px}
+  #printArea h2{font-size:14px;margin:12px 0 4px}
+  #printArea p,#printArea li{font-size:12px}
+}
+@media (max-width:360px){ .two{grid-template-columns:1fr} }
+
+/* كروت الرسائل */
+.meta{font-size:12.5px;color:var(--muted);margin:0 2px 10px}
+.msg{padding:13px 14px}
+.msg-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.msg-head h2{flex:1;font-size:15px}
+.num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--brand2);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.when{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}
+.txt{margin:0;white-space:pre-wrap;font:14px/1.85 var(--ff);background:#f7fafc;border:1px dashed var(--line);border-radius:11px;padding:11px 12px;color:var(--ink)}
+.why{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.why b{color:var(--ink2)}

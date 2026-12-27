@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسائل المتابعة — ٧ رسائل بتحوّل الأوردر لتسليم وتقييم</title>
+<meta name="description" content="تسلسل رسائل واتساب جاهز لمتابعة الأوردر: تأكيد، قبل الشحن، يوم التسليم، بعد التسليم، تقييم، عميل مش بيرد، ومرتجع.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">رسائل المتابعة</a>
+    <nav><a href="index.html">المولّد</a><a href="how.html">الطريقة</a><a href="buy.html">الأداة</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">٧ رسائل بتحوّل الأوردر لتسليم</h1>
+  <p class="sub">املأ بياناتك مرة واحدة، وطلع تسلسل رسائل واتساب لكل مرحلة: من لحظة الطلب لحد التقييم والمرتجع.</p>
+
+  <section class="card form">
+    <div class="two">
+      <label class="fld">
+        <span>اسم المتجر</span>
+        <input id="f-store" type="text" placeholder="مثال: نكست ستور" autocomplete="off">
+      </label>
+      <label class="fld">
+        <span>اسم المنتج <em>(اختياري)</em></span>
+        <input id="f-product" type="text" placeholder="مثال: تيشيرت قطن" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="two">
+      <label class="fld">
+        <span>مدة التوصيل</span>
+        <select id="f-days">
+          <option value="1-2">يوم لـ يومين</option>
+          <option value="2-4" selected>٢ لـ ٤ أيام</option>
+          <option value="4-7">٤ لـ ٧ أيام</option>
+        </select>
+      </label>
+      <label class="fld">
+        <span>مين بيوصّل؟</span>
+        <select id="f-ship">
+          <option value="company">شركة شحن</option>
+          <option value="courier">مندوب المتجر</option>
+          <option value="pickup">استلام من الفرع</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="two">
+      <label class="fld">
+        <span>مدة الاستبدال</span>
+        <select id="f-policy">
+          <option value="3">٣ أيام</option>
+          <option value="7" selected>أسبوع</option>
+          <option value="14">١٤ يوم</option>
+        </select>
+      </label>
+      <div class="fld">
+        <span>نبرة الرسائل</span>
+        <div class="tones">
+          <button type="button" class="tone on" data-tone="friendly">ودود</button>
+          <button type="button" class="tone" data-tone="direct">مباشر</button>
+          <button type="button" class="tone" data-tone="short">مختصر</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" type="button" id="btn-build">جهّز الرسائل</button>
+  </section>
+
+  <section id="out" hidden>
+    <div class="row-actions">
+      <button class="btn ghost" type="button" id="btn-again">صياغة تانية</button>
+      <button class="btn ghost" type="button" id="btn-print">طباعة</button>
+      <button class="btn ghost" type="button" id="btn-reset">ابدأ من جديد</button>
+    </div>
+    <p class="meta" id="meta"></p>
+    <div id="list"></div>
+    <div class="row-actions">
+      <button class="btn" type="button" data-copy="all" data-label="انسخ التسلسل كله">انسخ التسلسل كله</button>
+    </div>
+    <p class="foot-note">عدّل أي رسالة فيها وعد (استبدال/ترجيع/ميعاد) على سياستك قبل ما تبعتها. الأداة بتكتب الهيكل، والقرار قرارك.</p>
+  </section>
+
+  <div id="printArea" hidden></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p class="tiny">رسائل المتابعة — أداة كتابة، بتشتغل على جهازك من غير حساب.</p></div>
+</footer>
+
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
