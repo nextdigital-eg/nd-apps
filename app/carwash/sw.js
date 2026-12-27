@@ -1,6 +1,6 @@
 /* carwash — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'carwash-6e6b73';
-var ASSETS = ["./","index.html","style.css?v=6e6b73","manifest.webmanifest","domain.js?v=6e6b73","core.js?v=6e6b73","license.js?v=6e6b73","modules.js?v=6e6b73","views.js?v=6e6b73","risk.js?v=6e6b73","campaigns.js?v=6e6b73","sheets.js?v=6e6b73","ops.js?v=6e6b73","export.js?v=6e6b73","billing.js?v=6e6b73","status.js?v=6e6b73","approve.js?v=6e6b73","booking.js?v=6e6b73","search.js?v=6e6b73","reports.js?v=6e6b73","users.js?v=6e6b73","members.js?v=6e6b73","dues.js?v=6e6b73","rows.js?v=6e6b73","remind.js?v=6e6b73","branches.js?v=6e6b73","i18n.js?v=6e6b73","store.js?v=6e6b73","boot.js?v=6e6b73","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'carwash-829f44';
+var ASSETS = ["./","index.html","style.css?v=829f44","manifest.webmanifest","domain.js?v=829f44","core.js?v=829f44","license.js?v=829f44","modules.js?v=829f44","views.js?v=829f44","risk.js?v=829f44","campaigns.js?v=829f44","sheets.js?v=829f44","ops.js?v=829f44","export.js?v=829f44","billing.js?v=829f44","status.js?v=829f44","approve.js?v=829f44","booking.js?v=829f44","search.js?v=829f44","reports.js?v=829f44","users.js?v=829f44","members.js?v=829f44","dues.js?v=829f44","rows.js?v=829f44","remind.js?v=829f44","branches.js?v=829f44","i18n.js?v=829f44","store.js?v=829f44","about.js?v=829f44","boot.js?v=829f44","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

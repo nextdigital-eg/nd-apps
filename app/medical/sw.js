@@ -1,6 +1,6 @@
 /* medical — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'medical-74e6fa';
-var ASSETS = ["./","index.html","style.css?v=74e6fa","manifest.webmanifest","domain.js?v=74e6fa","core.js?v=74e6fa","license.js?v=74e6fa","modules.js?v=74e6fa","views.js?v=74e6fa","risk.js?v=74e6fa","campaigns.js?v=74e6fa","sheets.js?v=74e6fa","ops.js?v=74e6fa","export.js?v=74e6fa","billing.js?v=74e6fa","status.js?v=74e6fa","approve.js?v=74e6fa","booking.js?v=74e6fa","search.js?v=74e6fa","reports.js?v=74e6fa","users.js?v=74e6fa","members.js?v=74e6fa","dues.js?v=74e6fa","rows.js?v=74e6fa","remind.js?v=74e6fa","branches.js?v=74e6fa","i18n.js?v=74e6fa","store.js?v=74e6fa","boot.js?v=74e6fa","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'medical-a68c2b';
+var ASSETS = ["./","index.html","style.css?v=a68c2b","manifest.webmanifest","domain.js?v=a68c2b","core.js?v=a68c2b","license.js?v=a68c2b","modules.js?v=a68c2b","views.js?v=a68c2b","risk.js?v=a68c2b","campaigns.js?v=a68c2b","sheets.js?v=a68c2b","ops.js?v=a68c2b","export.js?v=a68c2b","billing.js?v=a68c2b","status.js?v=a68c2b","approve.js?v=a68c2b","booking.js?v=a68c2b","search.js?v=a68c2b","reports.js?v=a68c2b","users.js?v=a68c2b","members.js?v=a68c2b","dues.js?v=a68c2b","rows.js?v=a68c2b","remind.js?v=a68c2b","branches.js?v=a68c2b","i18n.js?v=a68c2b","store.js?v=a68c2b","about.js?v=a68c2b","boot.js?v=a68c2b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

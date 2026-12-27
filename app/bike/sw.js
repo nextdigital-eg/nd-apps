@@ -1,6 +1,6 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-f1d3c0';
-var ASSETS = ["./","index.html","style.css?v=f1d3c0","manifest.webmanifest","domain.js?v=f1d3c0","core.js?v=f1d3c0","license.js?v=f1d3c0","modules.js?v=f1d3c0","views.js?v=f1d3c0","risk.js?v=f1d3c0","campaigns.js?v=f1d3c0","sheets.js?v=f1d3c0","ops.js?v=f1d3c0","export.js?v=f1d3c0","billing.js?v=f1d3c0","status.js?v=f1d3c0","approve.js?v=f1d3c0","booking.js?v=f1d3c0","search.js?v=f1d3c0","reports.js?v=f1d3c0","users.js?v=f1d3c0","members.js?v=f1d3c0","dues.js?v=f1d3c0","rows.js?v=f1d3c0","remind.js?v=f1d3c0","branches.js?v=f1d3c0","i18n.js?v=f1d3c0","store.js?v=f1d3c0","boot.js?v=f1d3c0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'bike-efdf28';
+var ASSETS = ["./","index.html","style.css?v=efdf28","manifest.webmanifest","domain.js?v=efdf28","core.js?v=efdf28","license.js?v=efdf28","modules.js?v=efdf28","views.js?v=efdf28","risk.js?v=efdf28","campaigns.js?v=efdf28","sheets.js?v=efdf28","ops.js?v=efdf28","export.js?v=efdf28","billing.js?v=efdf28","status.js?v=efdf28","approve.js?v=efdf28","booking.js?v=efdf28","search.js?v=efdf28","reports.js?v=efdf28","users.js?v=efdf28","members.js?v=efdf28","dues.js?v=efdf28","rows.js?v=efdf28","remind.js?v=efdf28","branches.js?v=efdf28","i18n.js?v=efdf28","store.js?v=efdf28","about.js?v=efdf28","boot.js?v=efdf28","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {

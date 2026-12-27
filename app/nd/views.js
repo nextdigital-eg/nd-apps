@@ -706,6 +706,7 @@ function viewMore() {
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
     (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
     (typeof fnbAbout === 'function' && typeof fnbOn === 'function' && fnbOn() ? fnbAbout() : '') +
+    (typeof appAbout === 'function' ? appAbout() : '') +
     (typeof window !== 'undefined' && typeof window.storeMoreButton === 'function' ? window.storeMoreButton() : '') +
     (typeof remindMoreButton === 'function' ? remindMoreButton() : '') +
     (typeof pkgMoreButtons === 'function' ? pkgMoreButtons() : '') +
