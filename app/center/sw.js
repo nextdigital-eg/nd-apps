@@ -1,5 +1,5 @@
 /* center — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'center-37046b';
+var CACHE = 'center-b33053';
 var ASSETS = ["./","index.html","style.css?v=0a77d1","manifest.webmanifest","domain.js?v=0a77d1","core.js?v=0a77d1","license.js?v=0a77d1","modules.js?v=0a77d1","views.js?v=0a77d1","risk.js?v=0a77d1","campaigns.js?v=0a77d1","sheets.js?v=0a77d1","ops.js?v=0a77d1","export.js?v=0a77d1","billing.js?v=0a77d1","status.js?v=0a77d1","approve.js?v=0a77d1","booking.js?v=0a77d1","search.js?v=0a77d1","reports.js?v=0a77d1","users.js?v=0a77d1","members.js?v=0a77d1","dues.js?v=0a77d1","rows.js?v=0a77d1","remind.js?v=0a77d1","branches.js?v=0a77d1","i18n.js?v=0a77d1","store.js?v=0a77d1","about.js?v=0a77d1","boot.js?v=0a77d1","center-app.js?v=0a77d1","center-ext.js?v=0a77d1","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","book.html","stmt.html","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

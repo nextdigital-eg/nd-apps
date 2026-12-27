@@ -1,5 +1,5 @@
 /* gym — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gym-37046b';
+var CACHE = 'gym-b33053';
 var ASSETS = ["./","index.html","style.css?v=21f48d","manifest.webmanifest","domain.js?v=21f48d","core.js?v=21f48d","license.js?v=21f48d","modules.js?v=21f48d","views.js?v=21f48d","risk.js?v=21f48d","campaigns.js?v=21f48d","sheets.js?v=21f48d","ops.js?v=21f48d","export.js?v=21f48d","billing.js?v=21f48d","status.js?v=21f48d","approve.js?v=21f48d","booking.js?v=21f48d","search.js?v=21f48d","reports.js?v=21f48d","users.js?v=21f48d","members.js?v=21f48d","dues.js?v=21f48d","rows.js?v=21f48d","remind.js?v=21f48d","branches.js?v=21f48d","i18n.js?v=21f48d","store.js?v=21f48d","about.js?v=21f48d","boot.js?v=21f48d","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

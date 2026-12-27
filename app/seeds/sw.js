@@ -1,5 +1,5 @@
 /* seeds — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'seeds-37046b';
+var CACHE = 'seeds-b33053';
 var ASSETS = ["./","index.html","style.css?v=a3630f","manifest.webmanifest","domain.js?v=a3630f","core.js?v=a3630f","license.js?v=a3630f","modules.js?v=a3630f","views.js?v=a3630f","risk.js?v=a3630f","campaigns.js?v=a3630f","sheets.js?v=a3630f","ops.js?v=a3630f","export.js?v=a3630f","billing.js?v=a3630f","status.js?v=a3630f","approve.js?v=a3630f","booking.js?v=a3630f","search.js?v=a3630f","reports.js?v=a3630f","users.js?v=a3630f","members.js?v=a3630f","dues.js?v=a3630f","rows.js?v=a3630f","remind.js?v=a3630f","branches.js?v=a3630f","i18n.js?v=a3630f","store.js?v=a3630f","about.js?v=a3630f","boot.js?v=a3630f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

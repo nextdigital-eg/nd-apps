@@ -1,5 +1,5 @@
 /* gifts — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gifts-37046b';
+var CACHE = 'gifts-b33053';
 var ASSETS = ["./","index.html","style.css?v=32e131","manifest.webmanifest","domain.js?v=32e131","core.js?v=32e131","license.js?v=32e131","modules.js?v=32e131","views.js?v=32e131","risk.js?v=32e131","campaigns.js?v=32e131","sheets.js?v=32e131","ops.js?v=32e131","export.js?v=32e131","billing.js?v=32e131","status.js?v=32e131","approve.js?v=32e131","booking.js?v=32e131","search.js?v=32e131","reports.js?v=32e131","users.js?v=32e131","members.js?v=32e131","dues.js?v=32e131","rows.js?v=32e131","remind.js?v=32e131","branches.js?v=32e131","i18n.js?v=32e131","store.js?v=32e131","about.js?v=32e131","boot.js?v=32e131","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* accountant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'accountant-37046b';
+var CACHE = 'accountant-b33053';
 var ASSETS = ["./","index.html","style.css?v=8a20d2","manifest.webmanifest","domain.js?v=8a20d2","core.js?v=8a20d2","license.js?v=8a20d2","modules.js?v=8a20d2","views.js?v=8a20d2","risk.js?v=8a20d2","campaigns.js?v=8a20d2","sheets.js?v=8a20d2","ops.js?v=8a20d2","export.js?v=8a20d2","billing.js?v=8a20d2","status.js?v=8a20d2","approve.js?v=8a20d2","booking.js?v=8a20d2","search.js?v=8a20d2","reports.js?v=8a20d2","users.js?v=8a20d2","members.js?v=8a20d2","dues.js?v=8a20d2","rows.js?v=8a20d2","remind.js?v=8a20d2","branches.js?v=8a20d2","i18n.js?v=8a20d2","store.js?v=8a20d2","about.js?v=8a20d2","boot.js?v=8a20d2","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

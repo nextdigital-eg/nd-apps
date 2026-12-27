@@ -1,5 +1,5 @@
 /* salon — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'salon-37046b';
+var CACHE = 'salon-b33053';
 var ASSETS = ["./","index.html","style.css?v=50f6b5","manifest.webmanifest","domain.js?v=50f6b5","core.js?v=50f6b5","license.js?v=50f6b5","modules.js?v=50f6b5","views.js?v=50f6b5","risk.js?v=50f6b5","campaigns.js?v=50f6b5","sheets.js?v=50f6b5","ops.js?v=50f6b5","export.js?v=50f6b5","billing.js?v=50f6b5","status.js?v=50f6b5","approve.js?v=50f6b5","booking.js?v=50f6b5","search.js?v=50f6b5","reports.js?v=50f6b5","users.js?v=50f6b5","members.js?v=50f6b5","dues.js?v=50f6b5","rows.js?v=50f6b5","remind.js?v=50f6b5","branches.js?v=50f6b5","i18n.js?v=50f6b5","store.js?v=50f6b5","about.js?v=50f6b5","boot.js?v=50f6b5","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html","qrcode.js?v=1"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* pharmacy — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'pharmacy-37046b';
+var CACHE = 'pharmacy-b33053';
 var ASSETS = ["./","index.html","style.css?v=75e6ba","manifest.webmanifest","domain.js?v=75e6ba","core.js?v=75e6ba","license.js?v=75e6ba","modules.js?v=75e6ba","views.js?v=75e6ba","risk.js?v=75e6ba","campaigns.js?v=75e6ba","sheets.js?v=75e6ba","ops.js?v=75e6ba","export.js?v=75e6ba","billing.js?v=75e6ba","status.js?v=75e6ba","approve.js?v=75e6ba","booking.js?v=75e6ba","search.js?v=75e6ba","reports.js?v=75e6ba","users.js?v=75e6ba","members.js?v=75e6ba","dues.js?v=75e6ba","rows.js?v=75e6ba","remind.js?v=75e6ba","branches.js?v=75e6ba","i18n.js?v=75e6ba","store.js?v=75e6ba","about.js?v=75e6ba","boot.js?v=75e6ba","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

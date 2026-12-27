@@ -1,5 +1,5 @@
 /* sports — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sports-37046b';
+var CACHE = 'sports-b33053';
 var ASSETS = ["./","index.html","style.css?v=857eea","manifest.webmanifest","domain.js?v=857eea","core.js?v=857eea","license.js?v=857eea","modules.js?v=857eea","views.js?v=857eea","risk.js?v=857eea","campaigns.js?v=857eea","sheets.js?v=857eea","ops.js?v=857eea","export.js?v=857eea","billing.js?v=857eea","status.js?v=857eea","approve.js?v=857eea","booking.js?v=857eea","search.js?v=857eea","reports.js?v=857eea","users.js?v=857eea","members.js?v=857eea","dues.js?v=857eea","rows.js?v=857eea","remind.js?v=857eea","branches.js?v=857eea","i18n.js?v=857eea","store.js?v=857eea","about.js?v=857eea","boot.js?v=857eea","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

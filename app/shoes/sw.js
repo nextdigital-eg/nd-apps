@@ -1,5 +1,5 @@
 /* shoes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'shoes-37046b';
+var CACHE = 'shoes-b33053';
 var ASSETS = ["./","index.html","style.css?v=755f00","manifest.webmanifest","domain.js?v=755f00","core.js?v=755f00","license.js?v=755f00","modules.js?v=755f00","views.js?v=755f00","risk.js?v=755f00","campaigns.js?v=755f00","sheets.js?v=755f00","ops.js?v=755f00","export.js?v=755f00","billing.js?v=755f00","status.js?v=755f00","approve.js?v=755f00","booking.js?v=755f00","search.js?v=755f00","reports.js?v=755f00","users.js?v=755f00","members.js?v=755f00","dues.js?v=755f00","rows.js?v=755f00","remind.js?v=755f00","branches.js?v=755f00","i18n.js?v=755f00","store.js?v=755f00","about.js?v=755f00","boot.js?v=755f00","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

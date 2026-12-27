@@ -1,5 +1,5 @@
 /* translation — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'translation-37046b';
+var CACHE = 'translation-b33053';
 var ASSETS = ["./","index.html","style.css?v=7f15a6","manifest.webmanifest","domain.js?v=7f15a6","core.js?v=7f15a6","license.js?v=7f15a6","modules.js?v=7f15a6","views.js?v=7f15a6","risk.js?v=7f15a6","campaigns.js?v=7f15a6","sheets.js?v=7f15a6","ops.js?v=7f15a6","export.js?v=7f15a6","billing.js?v=7f15a6","status.js?v=7f15a6","approve.js?v=7f15a6","booking.js?v=7f15a6","search.js?v=7f15a6","reports.js?v=7f15a6","users.js?v=7f15a6","members.js?v=7f15a6","dues.js?v=7f15a6","rows.js?v=7f15a6","remind.js?v=7f15a6","branches.js?v=7f15a6","i18n.js?v=7f15a6","store.js?v=7f15a6","about.js?v=7f15a6","boot.js?v=7f15a6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

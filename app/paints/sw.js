@@ -1,5 +1,5 @@
 /* paints — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'paints-37046b';
+var CACHE = 'paints-b33053';
 var ASSETS = ["./","index.html","style.css?v=268861","manifest.webmanifest","domain.js?v=268861","core.js?v=268861","license.js?v=268861","modules.js?v=268861","views.js?v=268861","risk.js?v=268861","campaigns.js?v=268861","sheets.js?v=268861","ops.js?v=268861","export.js?v=268861","billing.js?v=268861","status.js?v=268861","approve.js?v=268861","booking.js?v=268861","search.js?v=268861","reports.js?v=268861","users.js?v=268861","members.js?v=268861","dues.js?v=268861","rows.js?v=268861","remind.js?v=268861","branches.js?v=268861","i18n.js?v=268861","store.js?v=268861","about.js?v=268861","boot.js?v=268861","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

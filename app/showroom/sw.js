@@ -1,5 +1,5 @@
 /* showroom — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'showroom-37046b';
+var CACHE = 'showroom-b33053';
 var ASSETS = ["./","index.html","style.css?v=6715bf","manifest.webmanifest","domain.js?v=6715bf","core.js?v=6715bf","license.js?v=6715bf","modules.js?v=6715bf","views.js?v=6715bf","risk.js?v=6715bf","campaigns.js?v=6715bf","sheets.js?v=6715bf","ops.js?v=6715bf","export.js?v=6715bf","billing.js?v=6715bf","status.js?v=6715bf","approve.js?v=6715bf","booking.js?v=6715bf","search.js?v=6715bf","reports.js?v=6715bf","users.js?v=6715bf","members.js?v=6715bf","dues.js?v=6715bf","rows.js?v=6715bf","remind.js?v=6715bf","branches.js?v=6715bf","i18n.js?v=6715bf","store.js?v=6715bf","about.js?v=6715bf","boot.js?v=6715bf","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

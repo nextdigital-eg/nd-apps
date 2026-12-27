@@ -1,5 +1,5 @@
 /* acservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'acservice-37046b';
+var CACHE = 'acservice-b33053';
 var ASSETS = ["./","index.html","style.css?v=67adfb","manifest.webmanifest","domain.js?v=67adfb","core.js?v=67adfb","license.js?v=67adfb","modules.js?v=67adfb","views.js?v=67adfb","risk.js?v=67adfb","campaigns.js?v=67adfb","sheets.js?v=67adfb","ops.js?v=67adfb","export.js?v=67adfb","billing.js?v=67adfb","status.js?v=67adfb","approve.js?v=67adfb","booking.js?v=67adfb","search.js?v=67adfb","reports.js?v=67adfb","users.js?v=67adfb","members.js?v=67adfb","dues.js?v=67adfb","rows.js?v=67adfb","remind.js?v=67adfb","branches.js?v=67adfb","i18n.js?v=67adfb","store.js?v=67adfb","about.js?v=67adfb","boot.js?v=67adfb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

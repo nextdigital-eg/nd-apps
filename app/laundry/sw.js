@@ -1,5 +1,5 @@
 /* laundry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'laundry-37046b';
+var CACHE = 'laundry-b33053';
 var ASSETS = ["./","index.html","style.css?v=407a69","manifest.webmanifest","domain.js?v=407a69","core.js?v=407a69","license.js?v=407a69","modules.js?v=407a69","views.js?v=407a69","risk.js?v=407a69","campaigns.js?v=407a69","sheets.js?v=407a69","ops.js?v=407a69","export.js?v=407a69","billing.js?v=407a69","status.js?v=407a69","approve.js?v=407a69","booking.js?v=407a69","search.js?v=407a69","reports.js?v=407a69","users.js?v=407a69","members.js?v=407a69","dues.js?v=407a69","rows.js?v=407a69","remind.js?v=407a69","branches.js?v=407a69","i18n.js?v=407a69","store.js?v=407a69","about.js?v=407a69","boot.js?v=407a69","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
