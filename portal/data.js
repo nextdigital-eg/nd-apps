@@ -8,6 +8,14 @@ window.PORTAL = {
    "brandDark": "#3730a3",
    "brandSoft": "#e0e7ff",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "النشاط",
+    "الاشتراك الشهري",
+    "الرقم الضريبي",
+    "الدورة المحاسبية"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/accountant/?demo=1",
    "what": "عملاء ومحاسبة كل واحد، وإقرارات وفواتير، ومستندات، ومرتبات، ومهام متابعة.",
    "feats": [
@@ -26,6 +34,12 @@ window.PORTAL = {
    "brandDark": "#44403c",
    "brandSoft": "#e7e5e4",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الخدمة",
+    "قيمة الأوردر"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/acservice/?demo=1",
    "what": "عقد صيانة لكل عميل وأجهزته، وأوامر شغل بحالة، وقطع غيار، ومواعيد لكل فني.",
    "feats": [
@@ -44,6 +58,12 @@ window.PORTAL = {
    "brandDark": "#54300c",
    "brandSoft": "#fef9c3",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الجهاز والعطل",
+    "قيمة الأوردر"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/appliances/?demo=1",
    "what": "بيسجل جهاز العميل ورقمه وعطله، ويتابع استلامه للورشة وتسليمه، وقطع الغيار والمواعيد.",
    "feats": [
@@ -62,6 +82,15 @@ window.PORTAL = {
    "brandDark": "#5b21b6",
    "brandSoft": "#ede9fe",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "تاريخ الانتهاء",
+    "وحدة البيع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/attar/?demo=1",
    "what": "خلطات العطارة بوصفاتها، وتشغيلة لكل دفعة، وصلاحية وهالك، وطلبات وموردين.",
    "feats": [
@@ -80,6 +109,15 @@ window.PORTAL = {
    "brandDark": "#92400e",
    "brandSoft": "#fef3c7",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "تاريخ الانتهاء",
+    "وحدة البيع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/bakery/?demo=1",
    "what": "أمر إنتاج للفرن بحالته، وطلبات بوقت استلام، وخامات بتتخصم، وهالك بدليله.",
    "feats": [
@@ -98,6 +136,14 @@ window.PORTAL = {
    "brandDark": "#1e293b",
    "brandSoft": "#e2e8f0",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الخدمة",
+    "قيمة الحساب",
+    "آخر زيارة",
+    "تفضيله"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/barber/?demo=1",
    "what": "مواعيد بحالتها، وزيارات كل عميل وسعره، وباقات، وحضور الفريق، ومصروفات.",
    "feats": [
@@ -116,6 +162,13 @@ window.PORTAL = {
    "brandDark": "#9d174d",
    "brandSoft": "#fce7f3",
    "price": 750,
+   "fields": [
+    "اسم العميلة",
+    "الموبايل",
+    "الخدمة",
+    "قيمة الحساب",
+    "نوع البشرة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/beauty/?demo=1",
    "what": "مواعيد عميلات بحالتها، وزيارات وخدمات بسعرها، وباقات، ومنتجات، وحضور الفريق.",
    "feats": [
@@ -134,6 +187,12 @@ window.PORTAL = {
    "brandDark": "#c2410c",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الصيانة",
+    "قيمة الأوردر"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/bike/?demo=1",
    "what": "أمر شغل لكل دراجة وعميلها، ومتابعة حالتها، وقطع غيار، ومواعيد تسليم.",
    "feats": [
@@ -152,6 +211,13 @@ window.PORTAL = {
    "brandDark": "#991b1b",
    "brandSoft": "#fee2e2",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر الكيلو",
+    "سعر الشراء",
+    "الكمية (كيلو)",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/butcher/?demo=1",
    "what": "بيع اللحوم بالكيلو من الميزان، وسعر النهاردة، ومخزون وتنبيه نواقص.",
    "feats": [
@@ -170,6 +236,15 @@ window.PORTAL = {
    "brandDark": "#5c2109",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "المتاح",
+    "الحد الأدنى",
+    "الأحجام",
+    "تكلفة الوصفة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/cafe/?demo=1",
    "what": "فاتورة على الطاولة أو تيك أواي، وأحجام وإضافات بسعر، وشاشة بار، ووصفة تخصم الخامات.",
    "feats": [
@@ -188,6 +263,14 @@ window.PORTAL = {
    "brandDark": "#115e59",
    "brandSoft": "#ccfbf1",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الخدمة",
+    "قيمة الأوردر",
+    "العنوان",
+    "المساحة (متر)"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/carpets/?demo=1",
    "what": "استلام وتسليم السجاد بحالته، وسعر بالمتر، ومستلزمات الغسيل، وحساب العمال.",
    "feats": [
@@ -206,6 +289,14 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الخدمة",
+    "قيمة الخدمة",
+    "رقم اللوحة",
+    "الموديل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/carwash/?demo=1",
    "what": "تذكرة غسيل بلوحة العربية وموديلها، وقائمة أسعار الخدمات، ومستلزمات، وحساب الفريق.",
    "feats": [
@@ -224,6 +315,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/center/?demo=1",
    "what": "طلبة ومجموعات، وحضور يومي، وشهرية لكل طالب، وتحصيل المتأخرات بواتساب.",
    "feats": [
@@ -242,6 +334,14 @@ window.PORTAL = {
    "brandDark": "#3f3f46",
    "brandSoft": "#e4e4e7",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الخدمة",
+    "قيمة الأوردر",
+    "العنوان",
+    "المساحة/عدد الغرف"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/cleaning/?demo=1",
    "what": "عقود تنظيف متكررة، وأوامر شغل بحالة، وفريق ومواعيد، ومستلزمات.",
    "feats": [
@@ -260,6 +360,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/clinic/?demo=1",
    "what": "مواعيد المرضى بحالتها، وملف لكل مريض، وحساب الكشف والجلسات، وتحصيل.",
    "feats": [
@@ -278,6 +379,16 @@ window.PORTAL = {
    "brandDark": "#9f1239",
    "brandSoft": "#ffe4e6",
    "price": 750,
+   "fields": [
+    "اسم الموديل",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "المقاسات",
+    "الألوان",
+    "الباركود"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/clothes/?demo=1",
    "what": "بيقف على مخزون كل مقاس ولون، بيبيع بالباركود، والمرتجع بيرجع للمخزون لوحده.",
    "feats": [
@@ -296,6 +407,14 @@ window.PORTAL = {
    "brandDark": "#1e40af",
    "brandSoft": "#dbeafe",
    "price": 750,
+   "fields": [
+    "اسم الطالب",
+    "موبايل ولي الأمر",
+    "المجموعة",
+    "الاشتراك الشهري",
+    "الصف/المستوى",
+    "ولي الأمر"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/courses/?demo=1",
    "what": "مجموعات ومحاضرات، وحضور، واشتراك لكل طالب، وشهادات، وحساب المدرسين.",
    "feats": [
@@ -314,6 +433,14 @@ window.PORTAL = {
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
    "price": 750,
+   "fields": [
+    "اسم المريض",
+    "الموبايل",
+    "نوع الحالة",
+    "قيمة الجلسة",
+    "السن",
+    "ملاحظات طبية"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/dental/?demo=1",
    "what": "مواعيد الأسنان بحالتها، وخطة علاج لكل مريض، وروشتة، وتذكير مراجعة، وحضور الفريق.",
    "feats": [
@@ -332,6 +459,13 @@ window.PORTAL = {
    "brandDark": "#1e3a8a",
    "brandSoft": "#dbeafe",
    "price": 750,
+   "fields": [
+    "اسم الجهاز",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/electronics/?demo=1",
    "what": "مخزون أجهزة وقطع، أوامر تركيب بحالة، ومتابعة الأجهزة اللي عند العميل، وكل فني بمواعيده.",
    "feats": [
@@ -350,6 +484,16 @@ window.PORTAL = {
    "brandDark": "#2e0a4f",
    "brandSoft": "#f3e8ff",
    "price": 750,
+   "fields": [
+    "اسم القماش",
+    "سعر المتر",
+    "سعر الشراء",
+    "الأمتار المتاحة",
+    "الحد الأدنى",
+    "الألوان",
+    "العرض (سم)",
+    "الباركود"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fabrics/?demo=1",
    "what": "بيبيع بالمتر ويسجل كل قصّة، ويفرّق بين عينات المحل والأقمشة المتباعة، مع طلبات العملاء.",
    "feats": [
@@ -368,6 +512,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fatura/?demo=1",
    "what": "فواتير بحالتها (غير مدفوعة · جزئي · مدفوعة)، وتحصيل لكل عميل، وطباعة الفاتورة.",
    "feats": [
@@ -386,6 +531,13 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
+   "fields": [
+    "اسم النوع",
+    "سعر الكيلو",
+    "سعر الشراء",
+    "الكمية (كيلو)",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/fish/?demo=1",
    "what": "بيع الأسماك بالكيلو، وسعر النهاردة لكل نوع، ومخزون وتنبيه نواقص.",
    "feats": [
@@ -404,6 +556,14 @@ window.PORTAL = {
    "brandDark": "#be123c",
    "brandSoft": "#ffe4e6",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "وحدة البيع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/florist/?demo=1",
    "what": "بوكيهات ومناسبات لكل عميل، وتوصيل بموعده، وسجل هالك الورد بسببه، وموردين.",
    "feats": [
@@ -422,6 +582,15 @@ window.PORTAL = {
    "brandDark": "#854d0e",
    "brandSoft": "#fef9c3",
    "price": 750,
+   "fields": [
+    "اسم القطعة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الخامة",
+    "المقاس"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/furniture/?demo=1",
    "what": "بيبيع الأثاث مع خاماته، ويتابع التركيب والتسليم، ويسجّل التقسيط لكل عميل.",
    "feats": [
@@ -440,6 +609,15 @@ window.PORTAL = {
    "brandDark": "#641414",
    "brandSoft": "#fee2e2",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "السيريال",
+    "المنصة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/games/?demo=1",
    "what": "مخزون ألعاب وأجهزة بالسيريال والمنصة، وضمان، واستبدال، وصيانة وقطع غيار.",
    "feats": [
@@ -458,6 +636,14 @@ window.PORTAL = {
    "brandDark": "#a21caf",
    "brandSoft": "#fae8ff",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "المناسبة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/gifts/?demo=1",
    "what": "بيبيع الهدايا مع مناسبة كل واحدة والتغليف، ويتابع التوصيل في وقته، ويجهّز مناسبات متكررة.",
    "feats": [
@@ -476,6 +662,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/gym/?demo=1",
    "what": "أعضاء واشتراكاتهم، وحضور يومي، وتنبيه التجديد، وتحصيل المتأخرات.",
    "feats": [
@@ -494,6 +681,14 @@ window.PORTAL = {
    "brandDark": "#451a03",
    "brandSoft": "#fef3c7",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الوحدة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/hardware/?demo=1",
    "what": "بيع بالجملة والقطعة، وقص وتقطيع بحسابه، وجرد للمخزون، وموردين.",
    "feats": [
@@ -512,6 +707,12 @@ window.PORTAL = {
    "brandDark": "#4d7c0f",
    "brandSoft": "#ecfccb",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "العطل / الخدمة",
+    "قيمة الأوردر"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/itservice/?demo=1",
    "what": "تذكرة لكل جهاز ببياناته، وأوامر صيانة بحالة، وقطع غيار، ومواعيد تسليم للعميل.",
    "feats": [
@@ -530,6 +731,15 @@ window.PORTAL = {
    "brandDark": "#155e75",
    "brandSoft": "#cffafe",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "المتاح",
+    "الحد الأدنى",
+    "الأحجام",
+    "تكلفة الكوب"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/juices/?demo=1",
    "what": "طلبات عصير بحجمها وإضافاتها، ووصفة بتخصم الفاكهة، وهالك، ووردية بتتقفل.",
    "feats": [
@@ -548,6 +758,14 @@ window.PORTAL = {
    "brandDark": "#831843",
    "brandSoft": "#fce7f3",
    "price": 750,
+   "fields": [
+    "اسم المريض",
+    "الموبايل",
+    "نوع التحليل",
+    "قيمة التحليل",
+    "السن",
+    "دكتور محوّل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/lab/?demo=1",
    "what": "حالة تحليل لكل عميل بتحليلها وسعرها، وطلبات بحالتها، وزيارات منزلية، وتحاليل وأسعار.",
    "feats": [
@@ -566,6 +784,14 @@ window.PORTAL = {
    "brandDark": "#0e7490",
    "brandSoft": "#cffafe",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الخدمة",
+    "قيمة الأوردر",
+    "العنوان",
+    "نوع العميل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/laundry/?demo=1",
    "what": "تذكرة لكل أوردر بحالته، واستلام وتسليم، وأسعار بالقطعة، ومستلزمات وحساب الفريق.",
    "feats": [
@@ -584,6 +810,14 @@ window.PORTAL = {
    "brandDark": "#111827",
    "brandSoft": "#e5e7eb",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "موضوع القضية",
+    "الأتعاب",
+    "المحكمة",
+    "الخصم"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/law/?demo=1",
    "what": "قضايا لكل عميل بموضوعها ومحكمتها، وجلسات ومواعيد نهائية، وأتعاب، وتوكيلات.",
    "feats": [
@@ -602,6 +836,14 @@ window.PORTAL = {
    "brandDark": "#334155",
    "brandSoft": "#e2e8f0",
    "price": 750,
+   "fields": [
+    "اسم النوع",
+    "سعر المتر",
+    "سعر الشراء",
+    "الأمتار المتاحة",
+    "الحد الأدنى",
+    "النوع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/marble/?demo=1",
    "what": "متر الرخام بسعره ونوعه وسُمكه، وعينات للعميل، وأوامر شغل بحالة، وتركيب مجدول.",
    "feats": [
@@ -620,6 +862,14 @@ window.PORTAL = {
    "brandDark": "#166534",
    "brandSoft": "#dcfce7",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "تاريخ الانتهاء"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/market/?demo=1",
    "what": "بيع بالكيلو من الميزان، وأسعار النهاردة، وصلاحية وتنبيه نواقص.",
    "feats": [
@@ -638,6 +888,15 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "تاريخ الانتهاء",
+    "الوحدة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/medical/?demo=1",
    "what": "مخزون مستلزمات طبية بتشغيلتها وصلاحيتها، وطلبات ومشتريات، وهالك وموردين.",
    "feats": [
@@ -656,6 +915,13 @@ window.PORTAL = {
    "brandDark": "#0f172a",
    "brandSoft": "#e2e8f0",
    "price": 750,
+   "fields": [
+    "اسم الجهاز",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/mobile/?demo=1",
    "what": "بيع أجهزة وإكسسوارات، وسجل صيانة لكل جهاز، وقطع غيار، ومواعيد العملاء.",
    "feats": [
@@ -674,6 +940,14 @@ window.PORTAL = {
    "brandDark": "#475569",
    "brandSoft": "#e2e8f0",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع النقل",
+    "قيمة الأوردر",
+    "من",
+    "إلى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/moving/?demo=1",
    "what": "عرض سعر للنقلة من عنوان لعنوان، وجدول نقل وعربيات، ومصاريف كل نقلة.",
    "feats": [
@@ -692,6 +966,15 @@ window.PORTAL = {
    "brandDark": "#5c2109",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "المتاح",
+    "الحد الأدنى",
+    "الأحجام",
+    "تكلفة الوصفة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/nd/?demo=1",
    "what": "نظام واحد: أوردرات ومخزون وشحن وتحصيل ومرتجعات وعملاء وتقارير على نفس البيانات.",
    "feats": [
@@ -710,6 +993,11 @@ window.PORTAL = {
    "brandDark": "#5b21b6",
    "brandSoft": "#ede9fe",
    "price": 750,
+   "fields": [
+    "اسم الطفل",
+    "موبايل ولي الأمر",
+    "المجموعة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/nursery/?demo=1",
    "what": "أطفال ومجموعات، وحضور يومي، واستلام بيد مين، واشتراك شهري، وملاحظات وأحداث.",
    "feats": [
@@ -728,6 +1016,15 @@ window.PORTAL = {
    "brandDark": "#292524",
    "brandSoft": "#e7e5e4",
    "price": 750,
+   "fields": [
+    "اسم القطعة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الشركة/المشروع",
+    "المقاس"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/officefurniture/?demo=1",
    "what": "مشاريع تجهيز مكاتب بحالة، ومتابعة تركيب وتسليم، وتقسيط على كل مشروع، وخامات المخزن.",
    "feats": [
@@ -746,6 +1043,16 @@ window.PORTAL = {
    "brandDark": "#3730a3",
    "brandSoft": "#e0e7ff",
    "price": 750,
+   "fields": [
+    "اسم الموديل",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "مقاس العين (SPH)",
+    "CYL",
+    "AXIS"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/optician/?demo=1",
    "what": "قياسات النظر لكل عميل (كورة واسطوانة ومحور)، وطلبات عدسات للمعمل، ومواعيد فحص وتسليم.",
    "feats": [
@@ -764,6 +1071,15 @@ window.PORTAL = {
    "brandDark": "#6b2410",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "كود اللون",
+    "الوحدة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/paints/?demo=1",
    "what": "كود لون لكل عبوة، وخلط ألوان بحسابه، وحاسبة كمية الدهان، وطلبات ومشتريات.",
    "feats": [
@@ -782,6 +1098,15 @@ window.PORTAL = {
    "brandDark": "#86198f",
    "brandSoft": "#fae8ff",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الأحجام",
+    "الماركة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/perfume/?demo=1",
    "what": "مخزون عطور بحجمها وماركتها، وتشغيلات، وطلبات، ومرتجع، وجرد وموردين.",
    "feats": [
@@ -800,6 +1125,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/pharmacy/?demo=1",
    "what": "مخزون أصناف بصلاحيتها وباركودها، وبيع سريع، وتنبيه نواقص وأصناف قرب تنتهي.",
    "feats": [
@@ -818,6 +1144,14 @@ window.PORTAL = {
    "brandDark": "#166534",
    "brandSoft": "#dcfce7",
    "price": 750,
+   "fields": [
+    "اسم المريض",
+    "الموبايل",
+    "نوع الحالة",
+    "قيمة الجلسة",
+    "التشخيص",
+    "الدكتور المحوّل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/physio/?demo=1",
    "what": "مواعيد جلسات علاج طبيعي، وخطة لكل مريض، وباقات جلسات، وتمارين، وحضور الفريق.",
    "feats": [
@@ -836,6 +1170,14 @@ window.PORTAL = {
    "brandDark": "#115e59",
    "brandSoft": "#ccfbf1",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الوحدة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/plumbing/?demo=1",
    "what": "بيع أدوات السباكة بالقطعة والجملة، ومرتجع بيرجع للمخزون، وجرد وموردين.",
    "feats": [
@@ -854,6 +1196,13 @@ window.PORTAL = {
    "brandDark": "#14532d",
    "brandSoft": "#dcfce7",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "الكمية",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/poultry/?demo=1",
    "what": "بيع الفراخ والبيض بالكيلو، وسعر النهاردة، ومخزون وتنبيه نواقص.",
    "feats": [
@@ -872,6 +1221,13 @@ window.PORTAL = {
    "brandDark": "#7e22ce",
    "brandSoft": "#f3e8ff",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الطباعة",
+    "قيمة الأوردر",
+    "نوع الشغل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/printing/?demo=1",
    "what": "طلبات طباعة بنوعها ووحدتها، وحساب بالمتر، وتسليم مجدول، وورق وموردين.",
    "feats": [
@@ -890,6 +1246,14 @@ window.PORTAL = {
    "brandDark": "#78350f",
    "brandSoft": "#fef3c7",
    "price": 750,
+   "fields": [
+    "اسم الطالب",
+    "موبايل ولي الأمر",
+    "الحلقة",
+    "الاشتراك الشهري",
+    "ولي الأمر",
+    "المستوى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/quran/?demo=1",
    "what": "حلقات ومستويات، وحضور الطلبة، ومتابعة الحفظ والتقدم، واشتراك شهري، وحساب المحفظين.",
    "feats": [
@@ -908,6 +1272,14 @@ window.PORTAL = {
    "brandDark": "#082f49",
    "brandSoft": "#e0f2fe",
    "price": 750,
+   "fields": [
+    "اسم المريض",
+    "الموبايل",
+    "نوع الأشعة",
+    "قيمة الأشعة",
+    "السن",
+    "دكتور محوّل"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/radiology/?demo=1",
    "what": "حالة أشعة لكل عميل، ومواعيد بحالتها، وقائمة فحوصات بأسعارها، وحضور الفريق.",
    "feats": [
@@ -926,6 +1298,13 @@ window.PORTAL = {
    "brandDark": "#0f3d3a",
    "brandSoft": "#ccfbf1",
    "price": 750,
+   "fields": [
+    "اسم الوحدة",
+    "موبايل المالك",
+    "المساحة",
+    "السعر المطلوب",
+    "النوع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/realestate/?demo=1",
    "what": "وحدات بمساحتها وسعرها، وعملاء وزيارات، وعروض، وعمولة، وحساب السماسرة.",
    "feats": [
@@ -944,6 +1323,14 @@ window.PORTAL = {
    "brandDark": "#9a3412",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "المتاح",
+    "الحد الأدنى",
+    "القسم"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/restaurant/?demo=1",
    "what": "طاولات وأوردرات على مراحل، وشاشة مطبخ للتحضير، ووصفة وتكلفة لكل طبق، وخامات.",
    "feats": [
@@ -962,6 +1349,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/salon/?demo=1",
    "what": "مواعيد بحالتها (محجوز · تم · لم يحضر)، وسعر كل خدمة، وحساب وتحصيل.",
    "feats": [
@@ -980,6 +1368,15 @@ window.PORTAL = {
    "brandDark": "#b45309",
    "brandSoft": "#fef3c7",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "التكلفة",
+    "المتاح",
+    "الحد الأدنى",
+    "إضافات",
+    "تكلفة الساندوتش"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1",
    "what": "طلبات ساندوتش ووجبة بحجمها وإضافاتها، وشاشة تحضير، ووصفة تخصم الخامات، ودليفري.",
    "feats": [
@@ -998,6 +1395,14 @@ window.PORTAL = {
    "brandDark": "#3f6212",
    "brandSoft": "#ecfccb",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "وحدة البيع"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/seeds/?demo=1",
    "what": "مخزون البذور والأسمدة بالوحدة والجملة، وموسم لكل صنف، وطلبات المزارع، وهالك ومشتريات.",
    "feats": [
@@ -1016,6 +1421,16 @@ window.PORTAL = {
    "brandDark": "#9d174d",
    "brandSoft": "#fce7f3",
    "price": 750,
+   "fields": [
+    "اسم الموديل",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "المقاسات",
+    "الألوان",
+    "الباركود"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/shoes/?demo=1",
    "what": "مخزون للمقاسات والألوان، جدول مقاسات جاهز للبيع، ومرتجع بيتسجل ويرجع للمخزون.",
    "feats": [
@@ -1034,6 +1449,15 @@ window.PORTAL = {
    "brandDark": "#0c0a09",
    "brandSoft": "#e7e5e4",
    "price": 750,
+   "fields": [
+    "نوع العربية",
+    "موبايل المالك",
+    "الموديل",
+    "السعر المطلوب",
+    "الموديل (سنة)",
+    "العداد (كم)",
+    "سعر الشراء"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/showroom/?demo=1",
    "what": "كل عربية بموديلها وسعرها وتكلفتها، وعمرها في المعرض، وتخفيضها، واستبدالها وتقسيطها.",
    "feats": [
@@ -1052,6 +1476,15 @@ window.PORTAL = {
    "brandDark": "#a16207",
    "brandSoft": "#fef9c3",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "المقاسات",
+    "الباركود"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sports/?demo=1",
    "what": "مخزون أدوات ومقاسات، وتقسيط على الأجهزة الرياضية، ومرتجعات ومشتريات.",
    "feats": [
@@ -1070,6 +1503,14 @@ window.PORTAL = {
    "brandDark": "#3f6212",
    "brandSoft": "#ecfccb",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "الوحدة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/stationery/?demo=1",
    "what": "مخزون أدوات بالوحدة والباركود، وطلبات طباعة وتصوير، وقوائم مدارس جاهزة، وموردين.",
    "feats": [
@@ -1088,6 +1529,14 @@ window.PORTAL = {
    "brandDark": "#6b21a8",
    "brandSoft": "#f3e8ff",
    "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "سعر الكيلو",
+    "سعر الشراء",
+    "الكمية (كيلو)",
+    "الحد الأدنى",
+    "تاريخ الانتهاء"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sweets/?demo=1",
    "what": "بيع الحلويات بالكيلو، وسعر النهاردة، وصلاحية وتنبيه نواقص.",
    "feats": [
@@ -1106,6 +1555,15 @@ window.PORTAL = {
    "brandDark": "#e11d48",
    "brandSoft": "#ffe4e6",
    "price": 750,
+   "fields": [
+    "اسم اللعبة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "السن المناسب",
+    "الباركود"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/toys/?demo=1",
    "what": "مخزون ألعاب بعمرها المناسب وباركودها، وعروض ومرتجعات، وجرد وموردين.",
    "feats": [
@@ -1124,6 +1582,14 @@ window.PORTAL = {
    "brandDark": "#ea580c",
    "brandSoft": "#ffedd5",
    "price": 750,
+   "fields": [
+    "اسم المتدرب",
+    "الموبايل",
+    "المجموعة",
+    "الاشتراك الشهري",
+    "الوظيفة/النشاط",
+    "المستوى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/training/?demo=1",
    "what": "دورات ومجموعات تدريب، وحضور المتدربين، واشتراك، وشهادة، وحساب المدربين.",
    "feats": [
@@ -1142,6 +1608,13 @@ window.PORTAL = {
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الخدمة",
+    "قيمة الأوردر",
+    "اللغة"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/translation/?demo=1",
    "what": "طلبات ترجمة بلغتها وسعرها، وأوامر شغل بحالتها، وتسليم مجدول، وحساب المترجمين.",
    "feats": [
@@ -1160,6 +1633,13 @@ window.PORTAL = {
    "brandDark": "#155e75",
    "brandSoft": "#cffafe",
    "price": 750,
+   "fields": [
+    "اسم الجهاز",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/usedphones/?demo=1",
    "what": "مخزون مستعمل بسعر شرائه وتكلفته، وسجل صيانة لكل جهاز، ومتابعة الأجهزة اللي في التصليح.",
    "feats": [
@@ -1178,6 +1658,14 @@ window.PORTAL = {
    "brandDark": "#022c22",
    "brandSoft": "#d1fae5",
    "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الحيوان",
+    "قيمة الكشف",
+    "الفصيلة",
+    "السن"
+   ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/vet/?demo=1",
    "what": "حالة لكل حيوان وعمره ونوعه، ومواعيد بحالتها، وتطعيمات، وزيارات، وروشتة.",
    "feats": [
@@ -1196,6 +1684,7 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
+   "fields": [],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/workshop/?demo=1",
    "what": "أمر شغل لكل عربية بحالته من الاستلام للتسليم، وبيتسجل في المبيعات لما يخلص.",
    "feats": [
