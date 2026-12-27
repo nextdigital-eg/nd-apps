@@ -199,3 +199,26 @@ function colCSV() {
     return prev ? prev(a, id, mk, el) : false;
   };
 })();
+
+/* ===== المرتجع لما يتقفل: الكمية ترجع للمخزون ===== */
+function afterStatusChange(mod, rec, newStatus, prevRec) {
+  if (!mod || mod.k !== 'returns') return;
+  var stt = String(newStatus || '');
+  if (!/اتقفل/.test(stt)) return;
+  if (prevRec && /اتقفل/.test(String(prevRec[mod.statusField || 'status'] || ''))) return;  /* مش بيتكرر */
+  var menu = (typeof fnbMenuMod === 'function') ? fnbMenuMod() : null;
+  if (!menu) return;
+  var want = String(rec.item || rec.name || '').replace(/\s+/g, ' ').trim();
+  var qty = num(rec.qty);
+  if (!want || !qty) return;
+  var found = null;
+  mrecs(menu.k).forEach(function (r) {
+    if (found) return;
+    if (String(r[menu.title] || '').replace(/\s+/g, ' ').trim() === want) found = r;
+  });
+  if (!found) { if (typeof toast === 'function') toast('مفيش صنف بالاسم ده في المخزون — الكمية ما رجعتش', true); return; }
+  var qk = st().qty || 'qty';
+  found[qk] = Math.round((num(found[qk]) + qty) * 100) / 100;
+  if (typeof logAct === 'function') logAct('مرتجع رجع للمخزون', want + ' +' + qty);
+  if (typeof toast === 'function') toast('رجع ' + qty + ' ' + (menu.one || '') + ' للمخزون');
+}

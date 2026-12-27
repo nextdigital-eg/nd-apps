@@ -407,7 +407,7 @@ function tabDefs() {
   if (typeof fnbOn === 'function' && fnbOn()) {
     var hide = (D().fnb || {}).hideTabs || ['tables', 'orders', 'kitchen', 'runs', 'delivery'];
     picks = picks.filter(function (m) { return hide.indexOf(m.k) < 0; });
-    picks = picks.slice(0, 2);
+    picks = picks.slice(0, 3);
   }
   var sellTab = { k: 'sell', label: 'بيع', icon: TAB_ICON.sell };
   if (D().sellTab) {
@@ -428,6 +428,7 @@ function tabDefs() {
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
+  if (typeof fnbOn === 'function' && fnbOn() && (D().fnb || {}).reportsTab !== false) out.push({ k: 'reports', label: 'التقارير', icon: TAB_ICON.rep });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return dedupeTabIcons(out);

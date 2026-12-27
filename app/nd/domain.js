@@ -577,7 +577,22 @@ window.DOMAIN = {
   });
   /* النظام الموحّد: نشيل موديولات المجال القديمة اللي بقت جوه الأوردرات */
   D.mods = D.mods.filter(function (m) { return ['tables', 'shifts', 'recipes', 'orders', 'kitchen', 'runs', 'delivery'].indexOf(m.k) < 0; });
-  D.tabs = ['shipments', 'returns', 'raw'];
+  if (!has('customers')) D.mods.push({
+    k: 'customers', t: 'customer', label: 'العملاء', one: 'عميل', title: 'name', nav: true,
+    fields: [
+      { k: 'name', label: 'الاسم', type: 'text', req: true },
+      { k: 'phone', label: 'الموبايل', type: 'text' },
+      { k: 'address', label: 'العنوان', type: 'text' },
+      { k: 'segment', label: 'التصنيف', type: 'select', options: ['جديد', 'متكرر', 'VIP', 'متعثر'] },
+      { k: 'note', label: 'ملاحظة', type: 'text' }
+    ],
+    statuses: [], seed: [
+      { name: 'أحمد سمير', phone: '01001234567', address: 'سموحة — الإسكندرية', segment: 'متكرر' },
+      { name: 'منى عبد الله', phone: '01122334455', address: 'سيدي بشر — الإسكندرية', segment: 'VIP' },
+      { name: 'محمود فتحي', phone: '01233445566', address: 'المنصورة', segment: 'جديد' }
+    ]
+  });
+  D.tabs = ['shipments', 'returns', 'customers'];
   D.fnb = {
     enabled: true, label: 'الأوردرات', short: 'الأوردرات',
     menu: 'items', tables: '', raw: 'raw', waste: 'waste', kdsLabel: 'شاشة التحضير',

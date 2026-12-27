@@ -172,6 +172,7 @@ function onClick(e) {
       if (!nx) break;
       nr[nm.statusField || 'status'] = nx.k;
       nr.statusAt = new Date().toISOString();
+      if (typeof afterStatusChange === 'function') { try { afterStatusChange(nm, nr, nx.k); } catch (eA) { } }
       var sold = maybeRecordSale(nm, nr, nx);
       save(); render(); toast('اتنقل لـ' + nx.label + (sold ? ' — واتسجل في المبيعات' : ''));
       break;
@@ -183,6 +184,7 @@ function onClick(e) {
       pr[pm.statusField || 'status'] = el.dataset.status;
       pr.statusAt = new Date().toISOString();
       var pickS = pm.statuses.filter(function (z) { return z.k === el.dataset.status; })[0];
+      if (typeof afterStatusChange === 'function') { try { afterStatusChange(pm, pr, el.dataset.status, prevStatusRec); } catch (eB) { } }
       var sold2 = maybeRecordSale(pm, pr, pickS);
       carryMaintenance(pm, pr);
       var tookPkg = (typeof pkgAutoDeduct === 'function') ? pkgAutoDeduct(pm, pr, null) : false;
