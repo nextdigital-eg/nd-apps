@@ -53,7 +53,7 @@
     }).join('');
     $('out').hidden = false;
     $('out').setAttribute('data-ready', '1');
-    $('meta').textContent = 'التسلسل معمول لـ ' + o.product + ' — ' + o.store + ' · توصيل ' + o.days + ' · ' + o.ship + ' · استبدال ' + o.policy;
+    $('meta').textContent = o.product + ' · ' + o.store + ' · توصيل ' + o.days + ' · ' + o.ship + ' · استبدال ' + o.policy;
   }
 
   function build() {
