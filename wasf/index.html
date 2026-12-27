@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وصف المنتج اللي بيبيع — اكتب وصف يخلّي العميل يطلب</title>
+<meta name="description" content="اكتب اسم منتجك واختار نوعه، وطلع عنوان ووصف ونقاط ونسخة واتساب وهاشتاجات جاهزة في ثانية.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">وصف المنتج اللي بيبيع</a>
+    <nav><a href="index.html">المولّد</a><a href="how.html">الطريقة</a><a href="buy.html">عن الأداة</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title">اكتب وصف منتجك في دقيقة</h1>
+  <p class="sub">املأ الخانات، واضغط «اكتب الوصف». هتطلعلك ٣ عناوين ووصف كامل ونقاط ونسخة واتساب وهاشتاجات جاهزة للنسخ.</p>
+
+  <section class="card form">
+    <label class="fld">
+      <span>اسم المنتج</span>
+      <input id="f-name" type="text" placeholder="مثال: تيشيرت قطن أوفرسايز" autocomplete="off">
+    </label>
+
+    <div class="two">
+      <label class="fld">
+        <span>نوع المنتج</span>
+        <select id="f-cat">
+          <option value="clothes">ملابس وأحذية</option>
+          <option value="beauty">كوزمتيك وعطور</option>
+          <option value="food">أكل وحلويات ومخبوزات</option>
+          <option value="home">أثاث ومستلزمات بيت</option>
+          <option value="tech">إلكترونيات وموبايلات</option>
+          <option value="service">خدمة (تصليح/تنظيف/تدريب)</option>
+        </select>
+      </label>
+      <label class="fld">
+        <span>بتبيع لمين؟</span>
+        <select id="f-aud">
+          <option value="all">كل الناس</option>
+          <option value="women">ستات</option>
+          <option value="men">رجالة</option>
+          <option value="moms">أمهات وأطفال</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="fld">
+      <span>نبرة الكلام</span>
+      <div class="tones" id="tones">
+        <button type="button" class="tone on" data-tone="friendly">ودود</button>
+        <button type="button" class="tone" data-tone="direct">مباشر</button>
+        <button type="button" class="tone" data-tone="premium">فخم</button>
+      </div>
+    </div>
+
+    <div class="fld">
+      <span>أهم ٣ حاجات فيه <em>(اختياري، بس بتفرق)</em></span>
+      <input id="f-f1" type="text" placeholder="مثال: قطن ١٠٠٪" autocomplete="off">
+      <input id="f-f2" type="text" placeholder="مثال: مقاس مريح" autocomplete="off">
+      <input id="f-f3" type="text" placeholder="مثال: ٦ ألوان" autocomplete="off">
+    </div>
+
+    <button class="btn" type="button" id="btn-gen">اكتب الوصف</button>
+    <p class="hint" id="hint" hidden></p>
+  </section>
+
+  <section id="out" hidden>
+    <div class="row-actions">
+      <button class="btn ghost" type="button" id="btn-again">نسخة تانية</button>
+      <button class="btn ghost" type="button" id="btn-print">طباعة</button>
+      <button class="btn ghost" type="button" id="btn-reset">ابدأ من جديد</button>
+    </div>
+
+    <article class="card blk">
+      <div class="blk-head"><h2>العنوان</h2><button class="mini-btn" type="button" data-copy="title" data-label="انسخ">انسخ</button></div>
+      <ol id="o-title" class="titles"></ol>
+    </article>
+
+    <article class="card blk">
+      <div class="blk-head"><h2>الوصف</h2><button class="mini-btn" type="button" data-copy="desc" data-label="انسخ">انسخ</button></div>
+      <div id="o-desc"></div>
+    </article>
+
+    <article class="card blk">
+      <div class="blk-head"><h2>النقاط</h2><button class="mini-btn" type="button" data-copy="bullets" data-label="انسخ">انسخ</button></div>
+      <ul id="o-bullets" class="bullets"></ul>
+    </article>
+
+    <article class="card blk">
+      <div class="blk-head"><h2>نسخة واتساب</h2><button class="mini-btn" type="button" data-copy="wa" data-label="انسخ">انسخ</button></div>
+      <pre id="o-wa" class="wa"></pre>
+    </article>
+
+    <article class="card blk">
+      <div class="blk-head"><h2>هاشتاجات</h2><button class="mini-btn" type="button" data-copy="tags" data-label="انسخ">انسخ</button></div>
+      <p id="o-tags" class="tags"></p>
+    </article>
+
+    <div class="row-actions">
+      <button class="btn" type="button" data-copy="all" data-label="انسخ الوصف كله">انسخ الوصف كله</button>
+    </div>
+    <p class="foot-note">راجع أي سطر فيه وعد (استبدال/ضمان/ميعاد) وعدّله على سياستك قبل النشر. الأداة بتكتب هيكل، والقرار قرارك.</p>
+  </section>
+
+  <div id="printArea" hidden></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="tiny">وصف المنتج اللي بيبيع — أداة كتابة، بتشتغل على جهازك من غير حساب.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
