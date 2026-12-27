@@ -340,6 +340,21 @@ window.DOMAIN = {
      "label": "الدور"
     }
    ]
+  },
+  {
+   "k": "procs",
+   "t": "part",
+   "label": "الخدمات والأسعار",
+   "one": "خدمة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {"k": "name", "label": "اسم الخدمة", "type": "text", "req": true},
+    {"k": "price", "label": "السعر", "type": "num", "money": true},
+    {"k": "unit", "label": "الوحدة", "type": "text"}
+   ]
   }
  ],
  "tabs": [
