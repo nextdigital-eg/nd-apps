@@ -1,5 +1,5 @@
 /* sandwiches — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'sandwiches-b33053';
+var CACHE = 'sandwiches-d41105';
 var ASSETS = ["./","index.html","style.css?v=6af1a9","manifest.webmanifest","domain.js?v=6af1a9","core.js?v=6af1a9","license.js?v=6af1a9","modules.js?v=6af1a9","views.js?v=6af1a9","risk.js?v=6af1a9","campaigns.js?v=6af1a9","sheets.js?v=6af1a9","ops.js?v=6af1a9","export.js?v=6af1a9","billing.js?v=6af1a9","status.js?v=6af1a9","approve.js?v=6af1a9","booking.js?v=6af1a9","search.js?v=6af1a9","reports.js?v=6af1a9","users.js?v=6af1a9","members.js?v=6af1a9","dues.js?v=6af1a9","rows.js?v=6af1a9","remind.js?v=6af1a9","branches.js?v=6af1a9","i18n.js?v=6af1a9","store.js?v=6af1a9","fnb.js?v=6af1a9","about.js?v=6af1a9","boot.js?v=6af1a9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

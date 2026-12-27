@@ -1,5 +1,5 @@
 /* bakery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bakery-b33053';
+var CACHE = 'bakery-d41105';
 var ASSETS = ["./","index.html","style.css?v=0024eb","manifest.webmanifest","domain.js?v=0024eb","core.js?v=0024eb","license.js?v=0024eb","modules.js?v=0024eb","views.js?v=0024eb","risk.js?v=0024eb","campaigns.js?v=0024eb","sheets.js?v=0024eb","ops.js?v=0024eb","export.js?v=0024eb","billing.js?v=0024eb","status.js?v=0024eb","approve.js?v=0024eb","booking.js?v=0024eb","search.js?v=0024eb","reports.js?v=0024eb","users.js?v=0024eb","members.js?v=0024eb","dues.js?v=0024eb","rows.js?v=0024eb","remind.js?v=0024eb","branches.js?v=0024eb","i18n.js?v=0024eb","store.js?v=0024eb","fnb.js?v=0024eb","about.js?v=0024eb","boot.js?v=0024eb","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

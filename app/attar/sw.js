@@ -1,5 +1,5 @@
 /* attar — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'attar-b33053';
+var CACHE = 'attar-d41105';
 var ASSETS = ["./","index.html","style.css?v=de815c","manifest.webmanifest","domain.js?v=de815c","core.js?v=de815c","license.js?v=de815c","modules.js?v=de815c","views.js?v=de815c","risk.js?v=de815c","campaigns.js?v=de815c","sheets.js?v=de815c","ops.js?v=de815c","export.js?v=de815c","billing.js?v=de815c","status.js?v=de815c","approve.js?v=de815c","booking.js?v=de815c","search.js?v=de815c","reports.js?v=de815c","users.js?v=de815c","members.js?v=de815c","dues.js?v=de815c","rows.js?v=de815c","remind.js?v=de815c","branches.js?v=de815c","i18n.js?v=de815c","store.js?v=de815c","about.js?v=de815c","boot.js?v=de815c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

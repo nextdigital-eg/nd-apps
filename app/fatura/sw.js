@@ -1,5 +1,5 @@
 /* fatura — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fatura-b33053';
+var CACHE = 'fatura-d41105';
 var ASSETS = ["./","index.html","style.css?v=5bcf3e","manifest.webmanifest","domain.js?v=5bcf3e","core.js?v=5bcf3e","license.js?v=5bcf3e","modules.js?v=5bcf3e","views.js?v=5bcf3e","risk.js?v=5bcf3e","campaigns.js?v=5bcf3e","sheets.js?v=5bcf3e","ops.js?v=5bcf3e","export.js?v=5bcf3e","billing.js?v=5bcf3e","status.js?v=5bcf3e","approve.js?v=5bcf3e","booking.js?v=5bcf3e","search.js?v=5bcf3e","reports.js?v=5bcf3e","users.js?v=5bcf3e","members.js?v=5bcf3e","dues.js?v=5bcf3e","rows.js?v=5bcf3e","remind.js?v=5bcf3e","branches.js?v=5bcf3e","i18n.js?v=5bcf3e","store.js?v=5bcf3e","about.js?v=5bcf3e","boot.js?v=5bcf3e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

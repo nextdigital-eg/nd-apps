@@ -1,5 +1,5 @@
 /* medical — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'medical-b33053';
+var CACHE = 'medical-d41105';
 var ASSETS = ["./","index.html","style.css?v=a68c2b","manifest.webmanifest","domain.js?v=a68c2b","core.js?v=a68c2b","license.js?v=a68c2b","modules.js?v=a68c2b","views.js?v=a68c2b","risk.js?v=a68c2b","campaigns.js?v=a68c2b","sheets.js?v=a68c2b","ops.js?v=a68c2b","export.js?v=a68c2b","billing.js?v=a68c2b","status.js?v=a68c2b","approve.js?v=a68c2b","booking.js?v=a68c2b","search.js?v=a68c2b","reports.js?v=a68c2b","users.js?v=a68c2b","members.js?v=a68c2b","dues.js?v=a68c2b","rows.js?v=a68c2b","remind.js?v=a68c2b","branches.js?v=a68c2b","i18n.js?v=a68c2b","store.js?v=a68c2b","about.js?v=a68c2b","boot.js?v=a68c2b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

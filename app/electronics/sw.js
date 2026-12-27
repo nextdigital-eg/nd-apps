@@ -1,5 +1,5 @@
 /* electronics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'electronics-b33053';
+var CACHE = 'electronics-d41105';
 var ASSETS = ["./","index.html","style.css?v=25c532","manifest.webmanifest","domain.js?v=25c532","core.js?v=25c532","license.js?v=25c532","modules.js?v=25c532","views.js?v=25c532","risk.js?v=25c532","campaigns.js?v=25c532","sheets.js?v=25c532","ops.js?v=25c532","export.js?v=25c532","billing.js?v=25c532","status.js?v=25c532","approve.js?v=25c532","booking.js?v=25c532","search.js?v=25c532","reports.js?v=25c532","users.js?v=25c532","members.js?v=25c532","dues.js?v=25c532","rows.js?v=25c532","remind.js?v=25c532","branches.js?v=25c532","i18n.js?v=25c532","store.js?v=25c532","about.js?v=25c532","boot.js?v=25c532","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

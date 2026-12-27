@@ -1,5 +1,5 @@
 /* quran — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'quran-b33053';
+var CACHE = 'quran-d41105';
 var ASSETS = ["./","index.html","style.css?v=e2da80","manifest.webmanifest","domain.js?v=e2da80","core.js?v=e2da80","license.js?v=e2da80","modules.js?v=e2da80","views.js?v=e2da80","risk.js?v=e2da80","campaigns.js?v=e2da80","sheets.js?v=e2da80","ops.js?v=e2da80","export.js?v=e2da80","billing.js?v=e2da80","status.js?v=e2da80","approve.js?v=e2da80","booking.js?v=e2da80","search.js?v=e2da80","reports.js?v=e2da80","users.js?v=e2da80","members.js?v=e2da80","dues.js?v=e2da80","rows.js?v=e2da80","remind.js?v=e2da80","branches.js?v=e2da80","i18n.js?v=e2da80","store.js?v=e2da80","about.js?v=e2da80","boot.js?v=e2da80","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

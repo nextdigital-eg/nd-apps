@@ -1,5 +1,5 @@
 /* moving — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'moving-b33053';
+var CACHE = 'moving-d41105';
 var ASSETS = ["./","index.html","style.css?v=16a156","manifest.webmanifest","domain.js?v=16a156","core.js?v=16a156","license.js?v=16a156","modules.js?v=16a156","views.js?v=16a156","risk.js?v=16a156","campaigns.js?v=16a156","sheets.js?v=16a156","ops.js?v=16a156","export.js?v=16a156","billing.js?v=16a156","status.js?v=16a156","approve.js?v=16a156","booking.js?v=16a156","search.js?v=16a156","reports.js?v=16a156","users.js?v=16a156","members.js?v=16a156","dues.js?v=16a156","rows.js?v=16a156","remind.js?v=16a156","branches.js?v=16a156","i18n.js?v=16a156","store.js?v=16a156","about.js?v=16a156","boot.js?v=16a156","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
