@@ -1,5 +1,5 @@
 /* stationery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'stationery-317d26';
+var CACHE = 'stationery-37046b';
 var ASSETS = ["./","index.html","style.css?v=851726","manifest.webmanifest","domain.js?v=851726","core.js?v=851726","license.js?v=851726","modules.js?v=851726","views.js?v=851726","risk.js?v=851726","campaigns.js?v=851726","sheets.js?v=851726","ops.js?v=851726","export.js?v=851726","billing.js?v=851726","status.js?v=851726","approve.js?v=851726","booking.js?v=851726","search.js?v=851726","reports.js?v=851726","users.js?v=851726","members.js?v=851726","dues.js?v=851726","rows.js?v=851726","remind.js?v=851726","branches.js?v=851726","i18n.js?v=851726","store.js?v=851726","about.js?v=851726","boot.js?v=851726","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

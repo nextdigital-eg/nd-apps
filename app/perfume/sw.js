@@ -1,5 +1,5 @@
 /* perfume — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'perfume-9a16da';
+var CACHE = 'perfume-37046b';
 var ASSETS = ["./","index.html","style.css?v=5cc68d","manifest.webmanifest","domain.js?v=5cc68d","core.js?v=5cc68d","license.js?v=5cc68d","modules.js?v=5cc68d","views.js?v=5cc68d","risk.js?v=5cc68d","campaigns.js?v=5cc68d","sheets.js?v=5cc68d","ops.js?v=5cc68d","export.js?v=5cc68d","billing.js?v=5cc68d","status.js?v=5cc68d","approve.js?v=5cc68d","booking.js?v=5cc68d","search.js?v=5cc68d","reports.js?v=5cc68d","users.js?v=5cc68d","members.js?v=5cc68d","dues.js?v=5cc68d","rows.js?v=5cc68d","remind.js?v=5cc68d","branches.js?v=5cc68d","i18n.js?v=5cc68d","store.js?v=5cc68d","about.js?v=5cc68d","boot.js?v=5cc68d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

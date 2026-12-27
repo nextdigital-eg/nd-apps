@@ -1,5 +1,5 @@
 /* beauty — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'beauty-fba59d';
+var CACHE = 'beauty-37046b';
 var ASSETS = ["./","index.html","style.css?v=1aed00","manifest.webmanifest","domain.js?v=1aed00","core.js?v=1aed00","license.js?v=1aed00","modules.js?v=1aed00","views.js?v=1aed00","risk.js?v=1aed00","campaigns.js?v=1aed00","sheets.js?v=1aed00","ops.js?v=1aed00","export.js?v=1aed00","billing.js?v=1aed00","status.js?v=1aed00","approve.js?v=1aed00","booking.js?v=1aed00","search.js?v=1aed00","reports.js?v=1aed00","users.js?v=1aed00","members.js?v=1aed00","dues.js?v=1aed00","rows.js?v=1aed00","remind.js?v=1aed00","branches.js?v=1aed00","i18n.js?v=1aed00","store.js?v=1aed00","about.js?v=1aed00","boot.js?v=1aed00","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

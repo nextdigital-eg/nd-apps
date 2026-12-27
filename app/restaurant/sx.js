@@ -116,6 +116,10 @@ function sxMenuRow(x) {
   return '<div class="kv"><span class="k" style="flex:1">' + sxE(x.name) + '</span>' +
     '<span class="v">' + sxA(x.qty) + ' · ' + sxM(x.rev) + ' ج.م · هامش ' + sxA(Math.round(x.margin)) + '%</span></div>';
 }
+/* عدّاد موحّد — نفس مقاسات كل التطبيقات (CSS token --kpi-*) */
+function sxStat(k, v) { return '<div class="stat"><div class="k">' + sxE(k) + '</div><div class="v mono">' + v + '</div></div>'; }
+function sxStats(arr) { return '<div class="stat-grid">' + arr.map(function (x) { return sxStat(x[0], x[1]); }).join('') + '</div>'; }
+
 function viewSxMenu() {
   var m = sxMenu();
   var head = '<div class="sec-head"><h2>' + sxE(sxT('menu', 'هندسة المنيو')) + '</h2><span class="hint">آخر ' + sxA(SX.days) + ' يوم</span></div>';
@@ -172,13 +176,15 @@ function viewSxCover() {
   var head = '<div class="sec-head"><h2>' + sxE(sxT('cover', 'متوسط الفاتورة ومتوسط الفرد')) + '</h2><span class="hint">آخر ' + sxA(SX.days) + ' يوم</span></div>';
   if (!c.n) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش فواتير في الفترة دي.</div></div></div>';
   var perHead = c.seats ? c.avg / c.seats : 0;
-  return '<div class="sec">' + head + '<div class="card">' +
-    '<div class="kv"><span class="k">عدد الفواتير</span><span class="v">' + sxA(c.n) + '</span></div>' +
-    '<div class="kv"><span class="k">إجمالي البيع</span><span class="v">' + sxM(c.sum) + ' ج.م</span></div>' +
-    '<div class="kv"><span class="k">متوسط الفاتورة</span><span class="v">' + sxM(c.avg) + ' ج.م</span></div>' +
-    '<div class="kv"><span class="k">أعلى فاتورة</span><span class="v">' + sxM(c.top) + ' ج.م</span></div>' +
-    '<div class="kv" style="border:0"><span class="k">متوسط الفرد (على ' + sxA(c.seats) + ' كرسي)</span><span class="v">' + sxM(perHead) + ' ج.م</span></div>' +
-    '</div></div>';
+  return '<div class="sec">' + head +
+    sxStats([
+      ['متوسط الفاتورة', sxM(c.avg) + ' ج.م'],
+      ['متوسط الفرد', sxM(perHead) + ' ج.م'],
+      ['عدد الفواتير', sxA(c.n)],
+      ['إجمالي البيع', sxM(c.sum) + ' ج.م'],
+      ['أعلى فاتورة', sxM(c.top) + ' ج.م'],
+      ['كراسي الصالة', sxA(c.seats)]
+    ]) + '</div>';
 }
 
 /* ٤) أعلى يوم في الأسبوع */
@@ -256,6 +262,11 @@ function viewSxTables() {
   var u = sxTablesUse();
   var head = '<div class="sec-head"><h2>' + sxE(sxT('tables', 'إشغال الطاولات')) + '</h2><span class="hint">' + sxA(u.used) + ' شغالة من ' + sxA(u.list.length) + '</span></div>';
   if (!u.list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش طاولات مضافة.</div></div></div>';
+  head += sxStats([
+    ['طاولات شغالة', sxA(u.used)],
+    ['طاولات قاعدة', sxA(u.idle)],
+    ['إجمالي الطاولات', sxA(u.list.length)]
+  ]);
   var rows = u.list.map(function (x) {
     return '<div class="kv"><span class="k" style="flex:1">' + sxE(x.name) + (x.zone ? ' · ' + sxE(x.zone) : '') + '</span>' +
       '<span class="v">' + (x.n ? sxA(x.n) + ' طلب' : 'قاعدة') + ' · ' + sxA(x.seats) + ' كرسي</span></div>';
@@ -302,12 +313,13 @@ function viewSxPerOrder() {
   var x = sxPerOrder();
   var head = '<div class="sec-head"><h2>' + sxE(sxT('perorder', 'حجم الطلب')) + '</h2><span class="hint">كل الطلبات</span></div>';
   if (!x.n) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش طلبات مسجّلة.</div></div></div>';
-  return '<div class="sec">' + head + '<div class="card">' +
-    '<div class="kv"><span class="k">عدد الطلبات</span><span class="v">' + sxA(x.n) + '</span></div>' +
-    '<div class="kv"><span class="k">إجمالي الأصناف المطلوبة</span><span class="v">' + sxA(x.total) + '</span></div>' +
-    '<div class="kv"><span class="k">متوسط عدد الأصناف في الطلب</span><span class="v">' + sxA(Math.round(x.avg * 10) / 10) + '</span></div>' +
-    '<div class="kv" style="border:0"><span class="k">أكبر طلب</span><span class="v">' + sxA(x.best) + ' صنف · ' + sxE(x.bestName) + '</span></div>' +
-    '</div></div>';
+  return '<div class="sec">' + head +
+    sxStats([
+      ['متوسط الأصناف في الطلب', sxA(Math.round(x.avg * 10) / 10)],
+      ['عدد الطلبات', sxA(x.n)],
+      ['إجمالي الأصناف', sxA(x.total)],
+      ['أكبر طلب', sxA(x.best) + ' صنف']
+    ]) + '</div>';
 }
 
 /* ٩) الطلبات المعلقة على المطبخ */

@@ -40,6 +40,7 @@ function sxHour(s) {
   if (m) return Number(m[1]);
   return -1;
 }
+function sxE(x) { return (typeof esc === 'function' ? esc(String(x == null ? '' : x)) : String(x == null ? '' : x)); }
 function sxMoney(n) { return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
 
 /* ١) ساعات الذروة */
@@ -57,6 +58,10 @@ function sxPeak() {
   var max = Math.max.apply(null, keys.map(function (k) { return by[k].v; })) || 1;
   return { keys: keys, by: by, top: top, max: max };
 }
+/* عدّاد موحّد — نفس مقاسات كل التطبيقات (CSS token --kpi-*) */
+function sxStat(k, v) { return '<div class="stat"><div class="k">' + sxE(k) + '</div><div class="v mono">' + v + '</div></div>'; }
+function sxStats(arr) { return '<div class="stat-grid">' + arr.map(function (x) { return sxStat(x[0], x[1]); }).join('') + '</div>'; }
+
 function viewSxPeak() {
   var p = sxPeak();
   var head = '<div class="sec-head"><h2>' + esc(sxT('peak', 'ساعات الذروة')) + '</h2><span class="hint">آخر ' + arNum(SX.days) + ' يوم</span></div>';
@@ -81,12 +86,12 @@ function sxAvg() {
 function viewSxAvg() {
   var a = sxAvg();
   return '<div class="sec"><div class="sec-head"><h2>' + esc(sxT('avg', 'متوسط الفاتورة')) + '</h2><span class="hint">آخر ' + arNum(SX.days) + ' يوم</span></div>' +
-    '<div class="card">' +
-    '<div class="kv"><span class="k">عدد الفواتير</span><span class="v">' + arNum(a.n) + '</span></div>' +
-    '<div class="kv"><span class="k">إجمالي البيع</span><span class="v">' + sxMoney(a.sum) + ' ج.م</span></div>' +
-    '<div class="kv"><span class="k">متوسط الفاتورة</span><span class="v">' + sxMoney(a.avg) + ' ج.م</span></div>' +
-    '<div class="kv" style="border:0"><span class="k">أعلى فاتورة</span><span class="v">' + sxMoney(a.top) + ' ج.م</span></div>' +
-    '</div></div>';
+    sxStats([
+      ['متوسط الفاتورة', sxMoney(a.avg) + ' ج.م'],
+      ['أعلى فاتورة', sxMoney(a.top) + ' ج.م'],
+      ['عدد الفواتير', arNum(a.n)],
+      ['إجمالي البيع', sxMoney(a.sum) + ' ج.م']
+    ]) + '</div>';
 }
 
 /* ٣) الأكثر مبيعًا + هامش */
@@ -126,11 +131,11 @@ function viewSxShift() {
     if (s.pay === 'credit') credit += Number(s.total) || 0; else cash += Number(s.total) || 0;
   }
   return '<div class="sec"><div class="sec-head"><h2>' + esc(sxT('shift', 'ملخص وردية النهاردة')) + '</h2><span class="hint">' + today + '</span></div>' +
-    '<div class="card">' +
-    '<div class="kv"><span class="k">عدد الفواتير</span><span class="v">' + arNum(n) + '</span></div>' +
-    '<div class="kv"><span class="k">كاش</span><span class="v">' + sxMoney(cash) + ' ج.م</span></div>' +
-    '<div class="kv" style="border:0"><span class="k">آجل</span><span class="v">' + sxMoney(credit) + ' ج.م</span></div>' +
-    '</div></div>';
+    sxStats([
+      ['كاش', sxMoney(cash) + ' ج.م'],
+      ['آجل', sxMoney(credit) + ' ج.م'],
+      ['عدد الفواتير', arNum(n)]
+    ]) + '</div>';
 }
 
 /* الشاشة الرئيسية للتاب */

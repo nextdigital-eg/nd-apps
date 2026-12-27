@@ -1,5 +1,5 @@
 /* furniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'furniture-adf453';
+var CACHE = 'furniture-37046b';
 var ASSETS = ["./","index.html","style.css?v=663e18","manifest.webmanifest","domain.js?v=663e18","core.js?v=663e18","license.js?v=663e18","modules.js?v=663e18","views.js?v=663e18","risk.js?v=663e18","campaigns.js?v=663e18","sheets.js?v=663e18","ops.js?v=663e18","export.js?v=663e18","billing.js?v=663e18","status.js?v=663e18","approve.js?v=663e18","booking.js?v=663e18","search.js?v=663e18","reports.js?v=663e18","users.js?v=663e18","members.js?v=663e18","dues.js?v=663e18","rows.js?v=663e18","remind.js?v=663e18","branches.js?v=663e18","i18n.js?v=663e18","store.js?v=663e18","about.js?v=663e18","boot.js?v=663e18","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

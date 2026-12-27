@@ -1,5 +1,5 @@
 /* games — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'games-754b19';
+var CACHE = 'games-37046b';
 var ASSETS = ["./","index.html","style.css?v=66816e","manifest.webmanifest","domain.js?v=66816e","core.js?v=66816e","license.js?v=66816e","modules.js?v=66816e","views.js?v=66816e","risk.js?v=66816e","campaigns.js?v=66816e","sheets.js?v=66816e","ops.js?v=66816e","export.js?v=66816e","billing.js?v=66816e","status.js?v=66816e","approve.js?v=66816e","booking.js?v=66816e","search.js?v=66816e","reports.js?v=66816e","users.js?v=66816e","members.js?v=66816e","dues.js?v=66816e","rows.js?v=66816e","remind.js?v=66816e","branches.js?v=66816e","i18n.js?v=66816e","store.js?v=66816e","about.js?v=66816e","boot.js?v=66816e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

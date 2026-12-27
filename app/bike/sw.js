@@ -1,5 +1,5 @@
 /* bike — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bike-24c56f';
+var CACHE = 'bike-37046b';
 var ASSETS = ["./","index.html","style.css?v=efdf28","manifest.webmanifest","domain.js?v=efdf28","core.js?v=efdf28","license.js?v=efdf28","modules.js?v=efdf28","views.js?v=efdf28","risk.js?v=efdf28","campaigns.js?v=efdf28","sheets.js?v=efdf28","ops.js?v=efdf28","export.js?v=efdf28","billing.js?v=efdf28","status.js?v=efdf28","approve.js?v=efdf28","booking.js?v=efdf28","search.js?v=efdf28","reports.js?v=efdf28","users.js?v=efdf28","members.js?v=efdf28","dues.js?v=efdf28","rows.js?v=efdf28","remind.js?v=efdf28","branches.js?v=efdf28","i18n.js?v=efdf28","store.js?v=efdf28","about.js?v=efdf28","boot.js?v=efdf28","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* radiology — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'radiology-016a15';
+var CACHE = 'radiology-37046b';
 var ASSETS = ["./","index.html","style.css?v=9c4e60","manifest.webmanifest","domain.js?v=9c4e60","core.js?v=9c4e60","license.js?v=9c4e60","modules.js?v=9c4e60","views.js?v=9c4e60","risk.js?v=9c4e60","campaigns.js?v=9c4e60","sheets.js?v=9c4e60","ops.js?v=9c4e60","export.js?v=9c4e60","billing.js?v=9c4e60","status.js?v=9c4e60","approve.js?v=9c4e60","booking.js?v=9c4e60","search.js?v=9c4e60","reports.js?v=9c4e60","users.js?v=9c4e60","members.js?v=9c4e60","dues.js?v=9c4e60","rows.js?v=9c4e60","remind.js?v=9c4e60","branches.js?v=9c4e60","i18n.js?v=9c4e60","store.js?v=9c4e60","about.js?v=9c4e60","boot.js?v=9c4e60","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

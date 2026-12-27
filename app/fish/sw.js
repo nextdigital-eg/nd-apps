@@ -1,5 +1,5 @@
 /* fish — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fish-410ea3';
+var CACHE = 'fish-37046b';
 var ASSETS = ["./","index.html","style.css?v=0a2fc9","manifest.webmanifest","domain.js?v=0a2fc9","core.js?v=0a2fc9","license.js?v=0a2fc9","modules.js?v=0a2fc9","views.js?v=0a2fc9","risk.js?v=0a2fc9","campaigns.js?v=0a2fc9","sheets.js?v=0a2fc9","ops.js?v=0a2fc9","export.js?v=0a2fc9","billing.js?v=0a2fc9","status.js?v=0a2fc9","approve.js?v=0a2fc9","booking.js?v=0a2fc9","search.js?v=0a2fc9","reports.js?v=0a2fc9","users.js?v=0a2fc9","members.js?v=0a2fc9","dues.js?v=0a2fc9","rows.js?v=0a2fc9","remind.js?v=0a2fc9","branches.js?v=0a2fc9","i18n.js?v=0a2fc9","store.js?v=0a2fc9","about.js?v=0a2fc9","boot.js?v=0a2fc9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

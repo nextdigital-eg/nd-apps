@@ -9,6 +9,10 @@
   --danger:#b91c1c; --danger-soft:#fee2e2;
   --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
   --tap:44px;
+  /* عدّاد الأرقام: مصدر واحد للمقاسات */
+  --kpi-num:18px; --kpi-num-lh:1.25;
+  --kpi-label:11.5px; --kpi-label-lh:1.35;
+  --kpi-gap:10px; --kpi-gap-in:2px; --kpi-pad:11px 12px; --kpi-radius:14px;
 }
 html[data-theme="dark"]{
   --ink:#e8eef5; --ink2:#c7d3df; --muted:#93a4b5; --line:#26313f;
@@ -62,14 +66,18 @@ body{
 .card.tight{padding:0;overflow:hidden}
 .empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:13px}
 
-/* stats */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);text-align:right}
+/* stats — توكن واحد لكل العدّادات في كل التطبيقات */
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--kpi-gap);align-items:stretch}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--kpi-radius);padding:var(--kpi-pad);
+ box-shadow:var(--shadow);text-align:right;display:flex;flex-direction:column-reverse;justify-content:flex-start;
+ gap:var(--kpi-gap-in);min-width:0}
 .stat-btn{appearance:none;font:inherit;cursor:pointer;width:100%;color:inherit;text-align:right}
-.stat .k{font-size:11.5px;color:var(--muted);font-weight:700}
-.stat .v{font-size:clamp(14px,4.4vw,21px);font-weight:800;letter-spacing:-.3px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat .v small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
-.stat .unit{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.stat .k{font-size:var(--kpi-label);line-height:var(--kpi-label-lh);color:var(--muted);font-weight:700;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{font-size:var(--kpi-num);line-height:var(--kpi-num-lh);font-weight:800;letter-spacing:-.3px;margin:0;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v small{font-size:var(--kpi-label);font-weight:600;color:var(--muted);margin-inline-start:3px}
+.stat .unit{font-size:var(--kpi-label);font-weight:600;color:var(--muted);margin-inline-start:4px}
 
 /* تنبيهات الرئيسية */
 .alert-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -225,7 +233,8 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 @media (min-width:900px){
   .app{max-width:900px}
   .view{padding:20px 22px 28px}
-  .stat-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  :root{--kpi-num:20px}
   .tabbar{max-width:900px}
   .topbar{padding:18px 22px 16px}
 }

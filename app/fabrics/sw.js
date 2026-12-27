@@ -1,5 +1,5 @@
 /* fabrics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fabrics-fa422f';
+var CACHE = 'fabrics-37046b';
 var ASSETS = ["./","index.html","style.css?v=5bcaf9","manifest.webmanifest","domain.js?v=5bcaf9","core.js?v=5bcaf9","license.js?v=5bcaf9","modules.js?v=5bcaf9","views.js?v=5bcaf9","risk.js?v=5bcaf9","campaigns.js?v=5bcaf9","sheets.js?v=5bcaf9","ops.js?v=5bcaf9","export.js?v=5bcaf9","billing.js?v=5bcaf9","status.js?v=5bcaf9","approve.js?v=5bcaf9","booking.js?v=5bcaf9","search.js?v=5bcaf9","reports.js?v=5bcaf9","users.js?v=5bcaf9","members.js?v=5bcaf9","dues.js?v=5bcaf9","rows.js?v=5bcaf9","remind.js?v=5bcaf9","branches.js?v=5bcaf9","i18n.js?v=5bcaf9","store.js?v=5bcaf9","about.js?v=5bcaf9","boot.js?v=5bcaf9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* workshop — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'workshop-6ecfba';
+var CACHE = 'workshop-37046b';
 var ASSETS = ["./","index.html","style.css?v=6ded9c","manifest.webmanifest","domain.js?v=6ded9c","core.js?v=6ded9c","license.js?v=6ded9c","modules.js?v=6ded9c","views.js?v=6ded9c","risk.js?v=6ded9c","campaigns.js?v=6ded9c","sheets.js?v=6ded9c","ops.js?v=6ded9c","export.js?v=6ded9c","billing.js?v=6ded9c","status.js?v=6ded9c","approve.js?v=6ded9c","booking.js?v=6ded9c","search.js?v=6ded9c","reports.js?v=6ded9c","users.js?v=6ded9c","members.js?v=6ded9c","dues.js?v=6ded9c","rows.js?v=6ded9c","remind.js?v=6ded9c","branches.js?v=6ded9c","i18n.js?v=6ded9c","store.js?v=6ded9c","about.js?v=6ded9c","boot.js?v=6ded9c","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","status.html","store-publish.js?v=2","status.html","approve.html","book.html","store.html","qrcode.js?v=1"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
