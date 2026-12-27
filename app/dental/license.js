@@ -15,7 +15,7 @@ function licAr(v) { return String(v == null ? '' : v); }
 var LIC_WA = 'واتساب';
 var LIC_WA_URL = 'https://wa.me/201041665487';
 /* ---------- السعر: المكان الوحيد اللي بيتغير فيه ---------- */
-var PRICE = { once: 750, currency: 'ج.م', note: 'مرة واحدة — مفيش اشتراك شهري' };
+var PRICE = { once: 999, currency: 'ج.م', note: 'مرة واحدة — مفيش اشتراك شهري' };
 function priceLine() { return fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note; }
 function licWaBtn(label) { return '<a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '" target="_blank" rel="noopener">' + (label || 'كلّمنا على واتساب') + '</a>'; }
 
