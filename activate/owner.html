@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إصدار الأكواد — داخلي</title>
+<style>
+  :root{--ink:#1c1a17;--muted:#6b6459;--line:#d9d2c5;--bg:#f7f4ec;--card:#fffdf8;--green:#0f6b52}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic',Tahoma,sans-serif;padding:20px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:520px}
+  h1{font-size:20px;margin:6px 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .lbl{font-size:12.5px;color:var(--muted);margin:12px 0 6px}
+  .lbl:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff}
+  textarea{min-height:78px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
+  button{font:inherit;border:0;border-radius:10px;cursor:pointer;background:#efe9dd;padding:11px 14px;font-size:13px}
+  .go{background:var(--green);color:#fff;font-weight:700}
+  .row{display:flex;gap:8px;margin-top:10px}
+  .out{margin-top:12px;background:#f2eee3;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;overflow:hidden}
+  .note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:10px}
+  a{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة إصدار الأكواد</h1>
+
+  <div class="card">
+    <div class="lbl">كود جهاز العميل</div>
+    <input id="dev" placeholder="مثال: PFGM9HUA أو DV-7GBX-CCB4" spellcheck="false">
+    <div class="lbl">المنتج</div>
+    <select id="prod">
+      <option value="follow">رسائل المتابعة</option>
+      <option value="daftar">دفتر</option>
+      <option value="fatura">فاتورة برو</option>
+      <option value="tilaawa">تلاوة</option>
+      <option value="muqayasa">مقايسة</option>
+    </select>
+    <div class="lbl">تاريخ الانتهاء</div>
+    <input id="exp" type="date">
+    <div class="row"><button class="go" id="mk" type="button">جهّز بيانات الـworkflow</button></div>
+    <div class="out" id="out" hidden></div>
+    <div class="row"><button id="cp" type="button" hidden>انسخ البيانات</button></div>
+    <p class="note">بعد ما تنسخ البيانات، شغّل الـworkflow من <a href="https://github.com/nextdigital-eg/nd-apps-codes/actions" target="_blank" rel="noopener">صفحة الـActions</a> والصقها في الحقول، وهات التوكن الناتج.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">الصق التوكن اللي رجع من الـworkflow</div>
+    <textarea id="tok" placeholder="eyJj..."></textarea>
+    <div class="row"><button class="go" id="msg" type="button">اعمل رسالة العميل</button></div>
+    <div class="out" id="msgOut" hidden></div>
+    <div class="row"><button id="cp2" type="button" hidden>انسخ الرسالة</button></div>
+    <p class="note">العميل بيفتح صفحة التفعيل بتاعة المنتج ويلزق التوكن. الرابط: <span id="link">activate.html?p=follow</span></p>
+  </div>
+</div>
+<script>
+(function () {
+  var NAMES = { follow: 'رسائل المتابعة', daftar: 'دفتر', fatura: 'فاتورة برو', tilaawa: 'تلاوة', muqayasa: 'مقايسة' };
+  var exp = document.getElementById('exp');
+  var d = new Date(); d.setFullYear(d.getFullYear() + 1);
+  exp.value = d.toISOString().slice(0, 10);
+
+  function payloadOf(tok) {
+    try {
+      var b = tok.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      return JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch (e) { return null; }
+  }
+
+  document.getElementById('prod').addEventListener('change', function () {
+    document.getElementById('link').textContent = 'activate.html?p=' + this.value;
+  });
+
+  document.getElementById('mk').onclick = function () {
+    var dev = document.getElementById('dev').value.trim().toUpperCase();
+    var prod = document.getElementById('prod').value;
+    var e = document.getElementById('exp').value;
+    var out = document.getElementById('out');
+    if (!/^[A-Z0-9-]{5,16}$/.test(dev)) { out.hidden = false; out.textContent = 'كود الجهاز مش صح: ' + (dev || '(فاضي)'); return; }
+    if (!e) { out.hidden = false; out.textContent = 'اختار تاريخ الانتهاء'; return; }
+    var secs = Math.floor(new Date(e + 'T23:59:59').getTime() / 1000);
+    out.hidden = false;
+    out.textContent = 'product: ' + prod + '\ndevice:  ' + dev + '\nexp:     ' + secs + '   (' + e + ')';
+    document.getElementById('cp').hidden = false;
+  };
+
+  document.getElementById('cp').onclick = function () {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById('out').textContent);
+    this.textContent = 'اتنسخ'; var b = this; setTimeout(function () { b.textContent = 'انسخ البيانات'; }, 1500);
+  };
+
+  document.getElementById('msg').onclick = function () {
+    var tok = document.getElementById('tok').value.trim();
+    var out = document.getElementById('msgOut');
+    var pl = payloadOf(tok);
+    if (!pl || !pl.d) { out.hidden = false; out.textContent = 'التوكن مش مقروء. تأكد إنك لصقت التوكن كامل.'; return; }
+    var prod = String(pl.p || pl.product || pl.a || '').toLowerCase();
+    var name = NAMES[prod] || prod || 'المنتج';
+    var dev = String(pl.d).toUpperCase();
+    var e = Number(pl.e || 0); if (e > 1e12) e = Math.floor(e / 1000);
+    var expTxt = e ? new Date(e * 1000).toLocaleDateString('ar-EG-u-nu-latn') : 'بدون تاريخ (مرفوض)';
+    out.hidden = false;
+    out.textContent = 'أهلاً، ده كود تفعيل ' + name + ' للجهاز ' + dev + ':\n\n' + tok + '\n\nصالح لحد ' + expTxt + '.\nالخطوات: افتح صفحة التفعيل، الصق الكود، اضغط «فعّل».';
+    document.getElementById('cp2').hidden = false;
+  };
+
+  document.getElementById('cp2').onclick = function () {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById('msgOut').textContent);
+    this.textContent = 'اتنسخ'; var b = this; setTimeout(function () { b.textContent = 'انسخ الرسالة'; }, 1500);
+  };
+})();
+</script>
+</body>
+</html>

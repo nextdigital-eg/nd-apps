@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تفعيل النسخة — نكست ديجيتال</title>
+<style>
+  :root{--ink:#1c1a17;--muted:#6b6459;--line:#d9d2c5;--bg:#f7f4ec;--card:#fffdf8;--green:#0f6b52;--red:#8a3b2e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic',Tahoma,sans-serif;padding:20px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:460px}
+  h1{font-size:21px;margin:6px 0 4px}
+  .sub{color:var(--muted);font-size:13.5px;line-height:1.9;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .lbl{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .code{display:flex;gap:8px;align-items:center}
+  .code code{flex:1;background:#f2eee3;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;font-size:22px;letter-spacing:2px;font-family:monospace}
+  button{font:inherit;border:0;border-radius:10px;cursor:pointer}
+  .copy{background:#efe9dd;color:var(--ink);padding:12px 14px;font-size:13px}
+  .wa{display:block;text-align:center;background:#0f6b52;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:700;font-size:14px;margin-top:12px}
+  input[type=text],input[type=date],select{width:100%;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff;text-overflow:ellipsis}
+  .go{width:100%;background:var(--green);color:#fff;padding:13px;font-size:14px;font-weight:700;margin-top:10px}
+  .msg{min-height:20px;font-size:12.5px;color:var(--red);margin-top:10px}
+  .ok{color:var(--green);font-weight:700}
+  .state{font-size:12.5px;color:var(--muted);margin-top:10px}
+  #licMount{display:none}
+  .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تفعيل النسخة</h1>
+  <p class="sub">ابعت كود الجهاز ده على واتساب ونجهّزلك كود التفعيل. أول ما يوصلك، الصقه تحت واضغط «فعّل».</p>
+
+  <div class="card">
+    <div class="lbl">كود جهازك</div>
+    <div class="code">
+      <code id="dev">—</code>
+      <button class="copy" id="copyDev" type="button">انسخ</button>
+    </div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">ابعت الكود على واتساب</a>
+    <div class="state" id="state"></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">عندك كود التفعيل؟</div>
+    <input type="text" id="codeIn" placeholder="الصق كود التفعيل هنا" autocomplete="off" spellcheck="false">
+    <button class="go" id="go" type="button">فعّل</button>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <p class="foot">نكست ديجيتال · <span dir="ltr" style="unicode-bidi:isolate;font-family:monospace">01041665487</span><br>الكود بيشتغل أوفلاين وبيتخزن على جهازك بس.</p>
+  <div id="licMount"></div>
+</div>
+
+<script src="license-lite.js"></script>
+<script>
+(function () {
+  var WA = '201041665487';
+  var NAMES = { follow: 'رسائل المتابعة', daftar: 'دفتر', fatura: 'فاتورة برو', tilaawa: 'تلاوة', muqayasa: 'مقايسة' };
+  var p = (new URLSearchParams(location.search).get('p') || 'follow').toLowerCase();
+  if (!NAMES[p]) p = 'follow';
+  var name = NAMES[p];
+  document.title = 'تفعيل ' + name + ' — نكست ديجيتال';
+
+  Lic.init({ product: p, trialDays: 7, mount: '#licMount' }).then(function () {
+    var dev = Lic.deviceId();
+    document.getElementById('dev').textContent = dev;
+    var text = 'السلام عليكم، عايز أفعّل ' + name + '. كود الجهاز: ' + dev;
+    document.getElementById('wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+    var st = Lic.state();
+    document.getElementById('state').textContent = st.activated ? 'النسخة مفعّلة على الجهاز ده.' : 'النسخة على التجربة.';
+    if (st.activated) document.getElementById('state').className = 'state ok';
+  });
+
+  document.getElementById('copyDev').onclick = function () {
+    var t = document.getElementById('dev').textContent;
+    navigator.clipboard && navigator.clipboard.writeText(t);
+    this.textContent = 'اتنسخ';
+    var b = this; setTimeout(function () { b.textContent = 'انسخ'; }, 1500);
+  };
+
+  document.getElementById('go').onclick = function () {
+    var msg = document.getElementById('msg');
+    var code = document.getElementById('codeIn').value;
+    msg.className = 'msg';
+    msg.textContent = 'بنفحص الكود…';
+    Lic.activate(code).then(function (r) {
+      if (r.ok) {
+        msg.className = 'msg ok';
+        msg.textContent = 'تم التفعيل. اقفل الصفحة وارجع للتطبيق.';
+        document.getElementById('state').className = 'state ok';
+        document.getElementById('state').textContent = 'النسخة مفعّلة على الجهاز ده.';
+      } else {
+        msg.className = 'msg';
+        msg.textContent = r.err || 'الكود مش صح';
+      }
+    });
+  };
+})();
+</script>
+</body>
+</html>
