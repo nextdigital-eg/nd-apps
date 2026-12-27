@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>نكست ديجيتال — باب واحد لكل التطبيقات</title>
+<link rel="preload" as="image" href="img/system.jpg">
 <style>
-:root{--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8ee;--bg:#f4f7f8;--card:#fff;--brand:#0f766e;--brand-d:#0b5a54;--brand-soft:#ccfbf1;--ok:#15803d;--ok-soft:#dcfce7}
+:root{--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8ee;--bg:#f4f7f8;--card:#fff;--brand:#0f766e;--ok-soft:#dcfce7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;line-height:1.6}
-header{background:linear-gradient(160deg,#0f766e,#134e4a);color:#fff;padding:26px 18px 22px}
-.wrap{max-width:1000px;margin:0 auto}
-h1{margin:0 0 6px;font-size:23px}
-.sub{opacity:.9;font-size:14px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}
-main{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
-.search{display:flex;gap:8px;margin:14px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.nav{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:13px;color:var(--muted)}
+.nav a{text-decoration:none;font-weight:800;color:var(--ink)}
+.nav .back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+.hero{position:relative;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .in{position:relative;z-index:2;padding:44px 0 40px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{margin:0 0 6px;font-size:15px;max-width:640px;opacity:.95}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;margin-bottom:14px}
+main{padding:20px 0 60px}
+.search{display:flex;gap:8px;margin:0 0 16px}
 .search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chips .chip{flex:1 1 auto;text-align:center;min-width:92px}
-.chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:16px}
 .card .s{font-size:13px;color:var(--muted);min-height:38px}
-.card .sec{font-size:11px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:3px 9px;align-self:flex-start}
 .price{font-weight:800;font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.block{flex:1}
 .sheet{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;z-index:50}
@@ -38,78 +39,57 @@ main{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
 .sheet h2{margin:0 0 6px;font-size:18px}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .tiny{font-size:12px;color:var(--muted)}
-footer{max-width:1000px;margin:0 auto;padding:0 14px 30px;font-size:12px;color:var(--muted)}
+footer{padding:0 0 34px;font-size:12px;color:var(--muted)}
+/* بوابة القطاعات */
+.sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scard{position:relative;border-radius:20px;overflow:hidden;min-height:210px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.14)}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.scard:hover img{transform:scale(1.05)}
+.scard .body{position:relative;z-index:2;padding:16px;width:100%;background:linear-gradient(transparent,rgba(2,6,23,.82))}
+.scard h3{margin:0 0 4px;font-size:19px}
+.scard .n{font-size:12.5px;opacity:.92}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>نكست ديجيتال — باب واحد لكل التطبيقات</h1>
-  <div class="sub">اختار قطاعك، شوف التطبيقات اللي فيه، وجرّب أي تطبيق قبل ما تدفع. سعر واحد لكل تطبيق: ٧٥٠ ج.م مرة واحدة.</div>
-  <div class="stats" id="stats"></div>
-</div></header>
-<main>
-  <div class="search"><input id="q" placeholder="دوّر على تطبيق أو نشاط…" aria-label="بحث"></div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
-</main>
-<footer>كل تطبيق شغال من غير إنترنت، والبيانات على جهازك — مفيش سيرفر بيشوف بياناتك.</footer>
+<div class="hero"><img src="img/system.jpg" alt=""><div class="wrap in"><span class="badge">67 تطبيق · 9 قطاع · سعر واحد</span><h1>باب واحد لكل التطبيقات</h1><p>اختار قطاعك، شوف التطبيقات اللي جوه، وجرّب أي واحد قبل ما تدفع. كل تطبيق 750 ج.م مرة واحدة، شغال من غير إنترنت، وبياناتك على جهازك.</p></div></div><main class="wrap"><div class="sectors"><a class="scard" href="sector/system/">
+  <img src="img/system.jpg" alt="النظام المدمج">
+  <div class="body"><h3>النظام المدمج</h3><div class="n">1 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/retail/">
+  <img src="img/retail.jpg" alt="تجارة وتجزئة">
+  <div class="body"><h3>تجارة وتجزئة</h3><div class="n">19 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/food/">
+  <img src="img/food.jpg" alt="أكل وشرب">
+  <div class="body"><h3>أكل وشرب</h3><div class="n">12 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/services/">
+  <img src="img/services.jpg" alt="خدمات وصيانة">
+  <div class="body"><h3>خدمات وصيانة</h3><div class="n">11 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/health/">
+  <img src="img/health.jpg" alt="صحة">
+  <div class="body"><h3>صحة</h3><div class="n">8 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/education/">
+  <img src="img/education.jpg" alt="تعليم وتدريب">
+  <div class="body"><h3>تعليم وتدريب</h3><div class="n">7 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/beauty/">
+  <img src="img/beauty.jpg" alt="جمال وعناية">
+  <div class="body"><h3>جمال وعناية</h3><div class="n">4 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/office/">
+  <img src="img/office.jpg" alt="مهن ومكاتب">
+  <div class="body"><h3>مهن ومكاتب</h3><div class="n">4 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+<a class="scard" href="sector/fitness/">
+  <img src="img/fitness.jpg" alt="لياقة">
+  <div class="body"><h3>لياقة</h3><div class="n">1 تطبيق · جرّب قبل ما تدفع</div></div>
+</a>
+</div></main><footer class="wrap">نكست ديجيتال — تطبيقات إدارة للمحلات. البيانات على جهازك، مفيش سيرفر بيشوفها.</footer>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script src="data.js"></script>
-<script>
-(function(){
-  var P = window.PORTAL, apps = P.apps, sectors = P.sectors;
-  var cur = 'الكل', q = '';
-  var money = function(n){ return Number(n).toLocaleString('en-US') + ' ج.م'; };
-  function chips(){
-    var list = ['الكل'].concat(sectors);
-    document.getElementById('chips').innerHTML = list.map(function(s){
-      return '<button class="chip' + (s===cur?' on':'') + '" data-s="' + s + '">' + s + ' <span style="opacity:.6">' + (s==='الكل'?apps.length:apps.filter(function(a){return a.sector===s;}).length) + '</span></button>';
-    }).join('');
-  }
-  function cards(){
-    var list = apps.filter(function(a){
-      if (cur!=='الكل' && a.sector!==cur) return false;
-      if (!q) return true;
-      return (a.name+' '+a.sub+' '+a.sector).toLowerCase().indexOf(q.toLowerCase())>=0;
-    });
-    document.getElementById('grid').innerHTML = list.length ? list.map(function(a){
-      return '<div class="card" style="border-top:4px solid ' + (a.brand||'#0f766e') + '">' +
-        '<span class="sec">' + a.sector + '</span>' +
-        '<h3>' + a.name + '</h3><div class="s">' + a.sub + '</div>' +
-        '<div class="price">' + (a.price ? money(a.price) + ' — مرة واحدة' : 'السعر لسه بيتحدد') + '</div>' +
-        '<div class="row"><a class="btn block" href="' + a.demo + '" target="_blank" rel="noopener">جرّب التطبيق</a>' +
-        '<button class="btn primary block" data-slug="' + a.slug + '">التفاصيل والطلب</button></div></div>';
-    }).join('') : '<div class="tiny">مفيش تطبيق بالاسم ده.</div>';
-    document.getElementById('stats').innerHTML =
-      '<div class="stat">' + apps.length + ' تطبيق شغال</div>' +
-      '<div class="stat">' + sectors.length + ' ' + (sectors.length >= 3 && sectors.length <= 10 ? 'قطاعات' : 'قطاع') + '</div>' +
-      '<div class="stat">سعر واحد ' + money(P.price) + '</div>';
-  }
-  function openApp(slug){
-    var a = apps.filter(function(x){return x.slug===slug;})[0]; if(!a) return;
-    var msg = 'أهلاً، عايز أستفسر عن تطبيق ' + a.name + ' (' + money(a.price) + ')';
-    document.getElementById('panel').innerHTML =
-      '<h2>' + a.name + '</h2><div class="tiny">' + a.sector + ' · ' + a.sub + '</div>' +
-      '<div class="kv"><span>السعر</span><b>' + (a.price ? money(a.price) + ' — مرة واحدة' : 'لسه بيتحدد') + '</b></div>' +
-      '<div class="kv"><span>التجربة</span><b>مجانًا</b></div>' +
-      '<div class="kv"><span>التشغيل</span><b>من غير إنترنت</b></div>' +
-      '<div class="kv"><span>البيانات</span><b>على جهازك</b></div>' +
-      '<div class="kv"><span>التركيب</span><b>لينك + دليل مصوّر</b></div>' +
-      '<div class="row" style="margin-top:14px">' +
-      '<a class="btn block" href="' + a.demo + '" target="_blank" rel="noopener">افتح التجربة</a>' +
-      '<a class="btn primary block" href="https://wa.me/' + P.wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">اطلب على واتساب</a></div>' +
-      '<div class="row" style="margin-top:8px"><button class="btn block" data-close="1">قفل</button></div>';
-    document.getElementById('sheet').classList.add('on');
-  }
-  document.addEventListener('click', function(e){
-    var c = e.target.closest('.chip');
-    if (c) { cur = c.getAttribute('data-s'); chips(); cards(); return; }
-    var d = e.target.closest('[data-slug]');
-    if (d) { openApp(d.getAttribute('data-slug')); return; }
-    if (e.target.closest('[data-close]') || e.target.id==='sheet') document.getElementById('sheet').classList.remove('on');
-  });
-  document.getElementById('q').addEventListener('input', function(e){ q = e.target.value; cards(); });
-  chips(); cards();
-})();
-</script>
-</body></html>
+
+</body>
+</html>

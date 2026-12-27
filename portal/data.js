@@ -8,8 +8,8 @@ window.PORTAL = {
    "brandDark": "#3730a3",
    "brandSoft": "#e0e7ff",
    "price": 750,
-   "sector": "مهن ومكاتب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/accountant/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/accountant/?demo=1",
+   "sector": "office"
   },
   {
    "slug": "acservice",
@@ -19,8 +19,8 @@ window.PORTAL = {
    "brandDark": "#44403c",
    "brandSoft": "#e7e5e4",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/acservice/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/acservice/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "appliances",
@@ -30,8 +30,8 @@ window.PORTAL = {
    "brandDark": "#54300c",
    "brandSoft": "#fef9c3",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/appliances/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/appliances/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "attar",
@@ -41,8 +41,8 @@ window.PORTAL = {
    "brandDark": "#5b21b6",
    "brandSoft": "#ede9fe",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/attar/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/attar/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "bakery",
@@ -52,8 +52,8 @@ window.PORTAL = {
    "brandDark": "#92400e",
    "brandSoft": "#fef3c7",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/bakery/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/bakery/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "barber",
@@ -63,8 +63,8 @@ window.PORTAL = {
    "brandDark": "#1e293b",
    "brandSoft": "#e2e8f0",
    "price": 750,
-   "sector": "جمال وعناية",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/barber/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/barber/?demo=1",
+   "sector": "beauty"
   },
   {
    "slug": "beauty",
@@ -74,8 +74,8 @@ window.PORTAL = {
    "brandDark": "#9d174d",
    "brandSoft": "#fce7f3",
    "price": 750,
-   "sector": "جمال وعناية",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/beauty/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/beauty/?demo=1",
+   "sector": "beauty"
   },
   {
    "slug": "bike",
@@ -85,8 +85,8 @@ window.PORTAL = {
    "brandDark": "#c2410c",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/bike/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/bike/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "butcher",
@@ -96,8 +96,8 @@ window.PORTAL = {
    "brandDark": "#991b1b",
    "brandSoft": "#fee2e2",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/butcher/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/butcher/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "cafe",
@@ -107,8 +107,8 @@ window.PORTAL = {
    "brandDark": "#5c2109",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/cafe/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/cafe/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "carpets",
@@ -118,8 +118,8 @@ window.PORTAL = {
    "brandDark": "#115e59",
    "brandSoft": "#ccfbf1",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carpets/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carpets/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "carwash",
@@ -129,8 +129,8 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carwash/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carwash/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "center",
@@ -140,8 +140,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/center/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/center/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "cleaning",
@@ -151,8 +151,8 @@ window.PORTAL = {
    "brandDark": "#3f3f46",
    "brandSoft": "#e4e4e7",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/cleaning/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/cleaning/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "clinic",
@@ -162,8 +162,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/clinic/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/clinic/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "clothes",
@@ -173,8 +173,8 @@ window.PORTAL = {
    "brandDark": "#9f1239",
    "brandSoft": "#ffe4e6",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/clothes/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/clothes/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "courses",
@@ -184,8 +184,8 @@ window.PORTAL = {
    "brandDark": "#1e40af",
    "brandSoft": "#dbeafe",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/courses/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/courses/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "dental",
@@ -195,8 +195,8 @@ window.PORTAL = {
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/dental/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/dental/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "electronics",
@@ -206,8 +206,8 @@ window.PORTAL = {
    "brandDark": "#1e3a8a",
    "brandSoft": "#dbeafe",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/electronics/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/electronics/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "fabrics",
@@ -217,8 +217,8 @@ window.PORTAL = {
    "brandDark": "#2e0a4f",
    "brandSoft": "#f3e8ff",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fabrics/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fabrics/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "fatura",
@@ -228,8 +228,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "مهن ومكاتب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fatura/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fatura/?demo=1",
+   "sector": "office"
   },
   {
    "slug": "fish",
@@ -239,8 +239,8 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fish/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/fish/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "florist",
@@ -250,8 +250,8 @@ window.PORTAL = {
    "brandDark": "#be123c",
    "brandSoft": "#ffe4e6",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/florist/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/florist/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "furniture",
@@ -261,8 +261,8 @@ window.PORTAL = {
    "brandDark": "#854d0e",
    "brandSoft": "#fef9c3",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/furniture/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/furniture/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "games",
@@ -272,8 +272,8 @@ window.PORTAL = {
    "brandDark": "#641414",
    "brandSoft": "#fee2e2",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/games/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/games/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "gifts",
@@ -283,8 +283,8 @@ window.PORTAL = {
    "brandDark": "#a21caf",
    "brandSoft": "#fae8ff",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/gifts/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/gifts/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "gym",
@@ -294,8 +294,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "لياقة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/gym/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/gym/?demo=1",
+   "sector": "fitness"
   },
   {
    "slug": "hardware",
@@ -305,8 +305,8 @@ window.PORTAL = {
    "brandDark": "#451a03",
    "brandSoft": "#fef3c7",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/hardware/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/hardware/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "itservice",
@@ -316,8 +316,8 @@ window.PORTAL = {
    "brandDark": "#4d7c0f",
    "brandSoft": "#ecfccb",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/itservice/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/itservice/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "juices",
@@ -327,8 +327,8 @@ window.PORTAL = {
    "brandDark": "#155e75",
    "brandSoft": "#cffafe",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/juices/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/juices/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "lab",
@@ -338,8 +338,8 @@ window.PORTAL = {
    "brandDark": "#831843",
    "brandSoft": "#fce7f3",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/lab/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/lab/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "laundry",
@@ -349,8 +349,8 @@ window.PORTAL = {
    "brandDark": "#0e7490",
    "brandSoft": "#cffafe",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/laundry/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/laundry/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "law",
@@ -360,8 +360,8 @@ window.PORTAL = {
    "brandDark": "#111827",
    "brandSoft": "#e5e7eb",
    "price": 750,
-   "sector": "مهن ومكاتب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/law/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/law/?demo=1",
+   "sector": "office"
   },
   {
    "slug": "marble",
@@ -371,8 +371,8 @@ window.PORTAL = {
    "brandDark": "#334155",
    "brandSoft": "#e2e8f0",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/marble/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/marble/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "market",
@@ -382,8 +382,8 @@ window.PORTAL = {
    "brandDark": "#166534",
    "brandSoft": "#dcfce7",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/market/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/market/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "medical",
@@ -393,8 +393,8 @@ window.PORTAL = {
    "brandDark": "#075985",
    "brandSoft": "#e0f2fe",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/medical/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/medical/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "mobile",
@@ -404,8 +404,8 @@ window.PORTAL = {
    "brandDark": "#0f172a",
    "brandSoft": "#e2e8f0",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/mobile/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/mobile/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "moving",
@@ -415,8 +415,8 @@ window.PORTAL = {
    "brandDark": "#475569",
    "brandSoft": "#e2e8f0",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/moving/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/moving/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "nd",
@@ -426,8 +426,8 @@ window.PORTAL = {
    "brandDark": "#5c2109",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "النظام المدمج",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/nd/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/nd/?demo=1",
+   "sector": "system"
   },
   {
    "slug": "nursery",
@@ -437,8 +437,8 @@ window.PORTAL = {
    "brandDark": "#5b21b6",
    "brandSoft": "#ede9fe",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/nursery/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/nursery/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "officefurniture",
@@ -448,8 +448,8 @@ window.PORTAL = {
    "brandDark": "#292524",
    "brandSoft": "#e7e5e4",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/officefurniture/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/officefurniture/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "optician",
@@ -459,8 +459,8 @@ window.PORTAL = {
    "brandDark": "#3730a3",
    "brandSoft": "#e0e7ff",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/optician/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/optician/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "paints",
@@ -470,8 +470,8 @@ window.PORTAL = {
    "brandDark": "#6b2410",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/paints/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/paints/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "perfume",
@@ -481,8 +481,8 @@ window.PORTAL = {
    "brandDark": "#86198f",
    "brandSoft": "#fae8ff",
    "price": 750,
-   "sector": "جمال وعناية",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/perfume/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/perfume/?demo=1",
+   "sector": "beauty"
   },
   {
    "slug": "pharmacy",
@@ -492,8 +492,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/pharmacy/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/pharmacy/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "physio",
@@ -503,8 +503,8 @@ window.PORTAL = {
    "brandDark": "#166534",
    "brandSoft": "#dcfce7",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/physio/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/physio/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "plumbing",
@@ -514,8 +514,8 @@ window.PORTAL = {
    "brandDark": "#115e59",
    "brandSoft": "#ccfbf1",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/plumbing/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/plumbing/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "poultry",
@@ -525,8 +525,8 @@ window.PORTAL = {
    "brandDark": "#14532d",
    "brandSoft": "#dcfce7",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/poultry/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/poultry/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "printing",
@@ -536,8 +536,8 @@ window.PORTAL = {
    "brandDark": "#7e22ce",
    "brandSoft": "#f3e8ff",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/printing/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/printing/?demo=1",
+   "sector": "services"
   },
   {
    "slug": "quran",
@@ -547,8 +547,8 @@ window.PORTAL = {
    "brandDark": "#78350f",
    "brandSoft": "#fef3c7",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/quran/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/quran/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "radiology",
@@ -558,8 +558,8 @@ window.PORTAL = {
    "brandDark": "#082f49",
    "brandSoft": "#e0f2fe",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/radiology/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/radiology/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "realestate",
@@ -569,8 +569,8 @@ window.PORTAL = {
    "brandDark": "#0f3d3a",
    "brandSoft": "#ccfbf1",
    "price": 750,
-   "sector": "مهن ومكاتب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/realestate/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/realestate/?demo=1",
+   "sector": "office"
   },
   {
    "slug": "restaurant",
@@ -580,8 +580,8 @@ window.PORTAL = {
    "brandDark": "#9a3412",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/restaurant/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/restaurant/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "salon",
@@ -591,8 +591,8 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "جمال وعناية",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/salon/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/salon/?demo=1",
+   "sector": "beauty"
   },
   {
    "slug": "sandwiches",
@@ -602,8 +602,8 @@ window.PORTAL = {
    "brandDark": "#b45309",
    "brandSoft": "#fef3c7",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sandwiches/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "seeds",
@@ -613,8 +613,8 @@ window.PORTAL = {
    "brandDark": "#3f6212",
    "brandSoft": "#ecfccb",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/seeds/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/seeds/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "shoes",
@@ -624,8 +624,8 @@ window.PORTAL = {
    "brandDark": "#9d174d",
    "brandSoft": "#fce7f3",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/shoes/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/shoes/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "showroom",
@@ -635,8 +635,8 @@ window.PORTAL = {
    "brandDark": "#0c0a09",
    "brandSoft": "#e7e5e4",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/showroom/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/showroom/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "sports",
@@ -646,8 +646,8 @@ window.PORTAL = {
    "brandDark": "#a16207",
    "brandSoft": "#fef9c3",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sports/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sports/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "stationery",
@@ -657,8 +657,8 @@ window.PORTAL = {
    "brandDark": "#3f6212",
    "brandSoft": "#ecfccb",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/stationery/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/stationery/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "sweets",
@@ -668,8 +668,8 @@ window.PORTAL = {
    "brandDark": "#6b21a8",
    "brandSoft": "#f3e8ff",
    "price": 750,
-   "sector": "أكل وشرب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sweets/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/sweets/?demo=1",
+   "sector": "food"
   },
   {
    "slug": "toys",
@@ -679,8 +679,8 @@ window.PORTAL = {
    "brandDark": "#e11d48",
    "brandSoft": "#ffe4e6",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/toys/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/toys/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "training",
@@ -690,8 +690,8 @@ window.PORTAL = {
    "brandDark": "#ea580c",
    "brandSoft": "#ffedd5",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/training/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/training/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "translation",
@@ -701,8 +701,8 @@ window.PORTAL = {
    "brandDark": "#0f766e",
    "brandSoft": "#ccfbf1",
    "price": 750,
-   "sector": "تعليم وتدريب",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/translation/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/translation/?demo=1",
+   "sector": "education"
   },
   {
    "slug": "usedphones",
@@ -712,8 +712,8 @@ window.PORTAL = {
    "brandDark": "#155e75",
    "brandSoft": "#cffafe",
    "price": 750,
-   "sector": "تجارة وتجزئة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/usedphones/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/usedphones/?demo=1",
+   "sector": "retail"
   },
   {
    "slug": "vet",
@@ -723,8 +723,8 @@ window.PORTAL = {
    "brandDark": "#022c22",
    "brandSoft": "#d1fae5",
    "price": 750,
-   "sector": "صحة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/vet/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/vet/?demo=1",
+   "sector": "health"
   },
   {
    "slug": "workshop",
@@ -734,20 +734,137 @@ window.PORTAL = {
    "brandDark": "",
    "brandSoft": "",
    "price": 750,
-   "sector": "خدمات وصيانة",
-   "demo": "https://nextdigital-eg.github.io/nd-apps/app/workshop/?demo=1"
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/workshop/?demo=1",
+   "sector": "services"
   }
  ],
  "sectors": [
-  "النظام المدمج",
-  "تجارة وتجزئة",
-  "أكل وشرب",
-  "خدمات وصيانة",
-  "صحة",
-  "تعليم وتدريب",
-  "جمال وعناية",
-  "مهن ومكاتب",
-  "لياقة"
+  {
+   "key": "system",
+   "name": "النظام المدمج",
+   "count": 1,
+   "img": "img/system.jpg",
+   "headline": "نظام واحد بيدير المحل كله",
+   "who": "لصاحب النشاط اللي عايز أوردرات ومخزون وشحن وتحصيل ومرتجعات وتقارير في مكان واحد.",
+   "solves": "بيجمّع الشغل المفرّق في نظام واحد، وكل مجال بيفتحه باسمه ومصطلحاته.",
+   "pal": [
+    "#0f766e",
+    "#134e4a",
+    "#5eead4"
+   ]
+  },
+  {
+   "key": "retail",
+   "name": "تجارة وتجزئة",
+   "count": 19,
+   "img": "img/retail.jpg",
+   "headline": "دكّانك بيتباع صح وهو مقفول",
+   "who": "لأصحاب المحلات اللي بيبيعوا بالقطعة وبالمقاس، وبيشتغلوا على كاش وتقسيط.",
+   "solves": "مخزون بالمقاس واللون، بيع سريع من الموبايل، وتقرير يقولك إيه اللي بيقف على الرف.",
+   "pal": [
+    "#7c3aed",
+    "#4c1d95",
+    "#c4b5fd"
+   ]
+  },
+  {
+   "key": "food",
+   "name": "أكل وشرب",
+   "count": 12,
+   "img": "img/food.jpg",
+   "headline": "من الطلب للفاتورة في ثانية",
+   "who": "للكافيهات والمطاعم والساندوتشات والعصائر والمخابز ومحلات الأكل.",
+   "solves": "طاولة أو تيك أواي، أحجام وإضافات، شاشة تحضير، ووصفة بتخصم الخامات لوحدها.",
+   "pal": [
+    "#b45309",
+    "#7c2d12",
+    "#fcd34d"
+   ]
+  },
+  {
+   "key": "services",
+   "name": "خدمات وصيانة",
+   "count": 11,
+   "img": "img/services.jpg",
+   "headline": "الفني مش ناسي موعد",
+   "who": "لورش الصيانة وشركات التنظيف والغسيل والنقل والطبع.",
+   "solves": "أمر شغل بحالة، عميل بموبايله، ومخزون قطع، وتقرير بالإيراد والمتأخر.",
+   "pal": [
+    "#1d4ed8",
+    "#1e3a8a",
+    "#93c5fd"
+   ]
+  },
+  {
+   "key": "health",
+   "name": "صحة",
+   "count": 8,
+   "img": "img/health.jpg",
+   "headline": "ملف العميل جاهز قبل ما يدخل",
+   "who": "للعيادات والمعامل والصيدليات والمراكز الطبية والبيطري.",
+   "solves": "مواعيد، ملف لكل عميل، تذكير واتساب، ومخزون بأرقام واضحة.",
+   "pal": [
+    "#0e7490",
+    "#164e63",
+    "#a5f3fc"
+   ]
+  },
+  {
+   "key": "education",
+   "name": "تعليم وتدريب",
+   "count": 7,
+   "img": "img/education.jpg",
+   "headline": "حضور وفلوس ومتابعة أهل في شاشة",
+   "who": "للسناتر والكورسات والحضانات وحلقات التحفيظ والتدريب.",
+   "solves": "حضور وغياب، اشتراكات ومتأخرات، وتقرير لكل طالب يتكلم بدل ما تفتكر.",
+   "pal": [
+    "#15803d",
+    "#14532d",
+    "#bbf7d0"
+   ]
+  },
+  {
+   "key": "beauty",
+   "name": "جمال وعناية",
+   "count": 4,
+   "img": "img/beauty.jpg",
+   "headline": "المواعيد مظبوطة والفنّان مش متزاحم",
+   "who": "للحلاقة ومراكز التجميل والصالونات ومحلات العطور.",
+   "solves": "مواعيد بلا تعارض، خدمة بسعرها، وعميلة بتقرير زيارات وواتساب جاهز.",
+   "pal": [
+    "#be185d",
+    "#831843",
+    "#fbcfe8"
+   ]
+  },
+  {
+   "key": "office",
+   "name": "مهن ومكاتب",
+   "count": 4,
+   "img": "img/office.jpg",
+   "headline": "شغلك الورقي في مكان واحد",
+   "who": "للمحاسبين والمحامين والمكاتب العقارية ومكاتب الفواتير.",
+   "solves": "ملفات ومستندات، إقرارات وفواتير، ومتابعة مستحقات من غير دفاتر.",
+   "pal": [
+    "#334155",
+    "#0f172a",
+    "#cbd5e1"
+   ]
+  },
+  {
+   "key": "fitness",
+   "name": "لياقة",
+   "count": 1,
+   "img": "img/fitness.jpg",
+   "headline": "الاشتراك بيخلص وانت عارف",
+   "who": "للجيم ومراكز اللياقة.",
+   "solves": "أعضاء واشتراكات، حضور، وتقرير بالتجديد اللي جاي.",
+   "pal": [
+    "#c2410c",
+    "#7c2d12",
+    "#fdba74"
+   ]
+  }
  ],
  "price": 750,
  "wa": "201041665487"

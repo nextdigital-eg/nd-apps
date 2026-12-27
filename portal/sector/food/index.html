@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أكل وشرب — تطبيقات نكست ديجيتال</title>
+<link rel="preload" as="image" href="img/system.jpg">
+<style>
+:root{--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8ee;--bg:#f4f7f8;--card:#fff;--brand:#0f766e;--ok-soft:#dcfce7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.nav{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:13px;color:var(--muted)}
+.nav a{text-decoration:none;font-weight:800;color:var(--ink)}
+.nav .back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+.hero{position:relative;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .in{position:relative;z-index:2;padding:44px 0 40px}
+.hero h1{margin:0 0 10px;font-size:30px;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{margin:0 0 6px;font-size:15px;max-width:640px;opacity:.95}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;margin-bottom:14px}
+main{padding:20px 0 60px}
+.search{display:flex;gap:8px;margin:0 0 16px}
+.search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px}
+.card .s{font-size:13px;color:var(--muted);min-height:38px}
+.price{font-weight:800;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.block{flex:1}
+.sheet{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;z-index:50}
+.sheet.on{display:flex}
+.sheet .panel{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px;max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:18px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tiny{font-size:12px;color:var(--muted)}
+footer{padding:0 0 34px;font-size:12px;color:var(--muted)}
+/* بوابة القطاعات */
+.sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scard{position:relative;border-radius:20px;overflow:hidden;min-height:210px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.14)}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.scard:hover img{transform:scale(1.05)}
+.scard .body{position:relative;z-index:2;padding:16px;width:100%;background:linear-gradient(transparent,rgba(2,6,23,.82))}
+.scard h3{margin:0 0 4px;font-size:19px}
+.scard .n{font-size:12.5px;opacity:.92}
+.hero{min-height:280px}.hero .in{padding:40px 0}.hero .in{background:rgba(2,6,23,.35);border-radius:22px;padding:26px;backdrop-filter:blur(2px)}.hero h1{font-size:30px}:root{--brand:#b45309}.hero{background:#7c2d12}</style>
+</head>
+<body>
+<div class="wrap nav"><a class="back" href="../../">‹ الباب</a><span>أكل وشرب</span></div><div class="hero"><img src="../../img/food.jpg" alt="أكل وشرب"><div class="wrap in"><span class="badge">12 تطبيق في القطاع</span><h1>من الطلب للفاتورة في ثانية</h1><p><b>لمين:</b> للكافيهات والمطاعم والساندوتشات والعصائر والمخابز ومحلات الأكل.</p><p><b>وبيحل إيه:</b> طاولة أو تيك أواي، أحجام وإضافات، شاشة تحضير، ووصفة بتخصم الخامات لوحدها.</p></div></div><main class="wrap"><div class="search"><input id="q" placeholder="دوّر جوه أكل وشرب…" aria-label="بحث"></div><div class="tiny" style="margin-bottom:10px">عدد التطبيقات: <b id="cnt">12</b></div><div class="grid" id="grid"></div></main><footer class="wrap">السعر 750 ج.م مرة واحدة · تجربة مجانًا · من غير إنترنت · البيانات على جهازك</footer>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<script src="../../data.js"></script>
+<script>window.SECTOR_KEY = "food";</script>
+<script>
+(function(){
+  var P = window.PORTAL, apps = P.apps, KEY = window.SECTOR_KEY || '';
+  var list = apps.filter(function(a){ return !KEY || a.sector === KEY; });
+  var q = '';
+  var money = function(n){ return Number(n).toLocaleString('en-US') + ' ج.م'; };
+  function cards(){
+    var out = list.filter(function(a){
+      if (!q) return true;
+      return (a.name+' '+a.sub).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+    });
+    document.getElementById('grid').innerHTML = out.length ? out.map(function(a){
+      return '<div class="card" style="border-top:4px solid ' + (a.brand||'#0f766e') + '">' +
+        '<h3>' + a.name + '</h3><div class="s">' + a.sub + '</div>' +
+        '<div class="price">' + (a.price ? money(a.price) + ' — مرة واحدة' : 'السعر لسه بيتحدد') + '</div>' +
+        '<div class="row"><a class="btn block" href="' + a.demo + '" target="_blank" rel="noopener">جرّب التطبيق</a>' +
+        '<button class="btn primary block" data-slug="' + a.slug + '">التفاصيل والطلب</button></div></div>';
+    }).join('') : '<div class="tiny">مفيش تطبيق بالاسم ده في القطاع.</div>';
+    document.getElementById('cnt').textContent = list.length;
+  }
+  function openApp(slug){
+    var a = apps.filter(function(x){return x.slug===slug;})[0]; if(!a) return;
+    var msg = 'أهلاً، عايز أستفسر عن تطبيق ' + a.name + (a.price ? ' (' + money(a.price) + ')' : '');
+    document.getElementById('panel').innerHTML =
+      '<h2>' + a.name + '</h2><div class="tiny">' + a.sub + '</div>' +
+      '<div class="kv"><span>السعر</span><b>' + (a.price ? money(a.price) + ' — مرة واحدة' : 'لسه بيتحدد') + '</b></div>' +
+      '<div class="kv"><span>التجربة</span><b>مجانًا</b></div>' +
+      '<div class="kv"><span>التشغيل</span><b>من غير إنترنت</b></div>' +
+      '<div class="kv"><span>البيانات</span><b>على جهازك</b></div>' +
+      '<div class="kv"><span>التركيب</span><b>لينك + دليل مصوّر</b></div>' +
+      '<div class="row" style="margin-top:14px">' +
+      '<a class="btn block" href="' + a.demo + '" target="_blank" rel="noopener">افتح التجربة</a>' +
+      '<a class="btn primary block" href="https://wa.me/' + P.wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">اطلب على واتساب</a></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn block" data-close="1">قفل</button></div>';
+    document.getElementById('sheet').classList.add('on');
+  }
+  document.addEventListener('click', function(e){
+    var d = e.target.closest('[data-slug]');
+    if (d) { openApp(d.getAttribute('data-slug')); return; }
+    if (e.target.closest('[data-close]') || e.target.id === 'sheet') document.getElementById('sheet').classList.remove('on');
+  });
+  var inp = document.getElementById('q');
+  if (inp) inp.addEventListener('input', function(e){ q = e.target.value; cards(); });
+  cards();
+})();
+</script>
+</body>
+</html>
