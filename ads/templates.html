@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40 قالب إعلان + ردود واتساب — الإعلانات اللي بتبيع</title>
+<meta name="description" content="40 قالب إعلان جاهز حسب نوع النشاط و12 قالب رد واتساب، انسخهم واملا الفراغات وانشر النهاردة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">← الدليل</a>
+    <span style="color:#c8d4e0;font-size:13px">40 قالب + 12 رد</span>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:22px">
+  <h1 style="font-size:26px;margin:0 0 6px">القوالب الجاهزة</h1>
+  <p style="color:#33445c;margin:0 0 4px">اختار نشاطك، انسخ القالب، واملا اللي بين الأقواس <b>[زي كده]</b>. كل قالب تحته سطر بيقولك ليه بيشتغل.</p>
+
+  <div class="tpl-filters" id="filters"></div>
+  <div id="list"></div>
+
+  <h2 style="font-size:22px;margin:34px 0 6px;padding-top:18px;border-top:1px solid #e5e3db">12 قالب رد واتساب</h2>
+  <p style="color:#33445c;margin:0 0 14px">الرد السريع الواضح بيقفل أكتر من أي إعلان. عدّل الاسم والسعر والمواعيد قبل ما تستخدمهم.</p>
+  <div id="replies"></div>
+
+  <div class="end" style="margin-top:26px">
+    <h2>عايز الطريقة كاملة؟</h2>
+    <p>القوالب جزء من دليل «الإعلانات اللي بتبيع» — 12 فصل في التصوير والهوك والسعر والقياس وخطة 7 أيام.</p>
+    <div class="cta-row">
+      <a class="btn" href="index.html">اقرا الدليل</a>
+      <a class="btn ghost" href="buy.html">عن الدليل</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p class="tiny">الأسعار والمواعيد في القوالب أمثلة — استبدلها بأرقامك الحقيقية.</p></div>
+</footer>
+
+<script src="templates.js"></script>
+<script>
+(function () {
+  var cats = [{ key: 'all', label: 'كل الأنشطة' }].concat(window.ADS.cats);
+  var state = { cat: 'all' };
+  var f = document.getElementById('filters');
+  var list = document.getElementById('list');
+
+  f.innerHTML = cats.map(function (c) {
+    return '<button data-cat="' + c.key + '"' + (c.key === 'all' ? ' class="on"' : '') + '>' + c.label + '</button>';
+  }).join('');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render() {
+    var items = window.ADS.templates.filter(function (t) { return state.cat === 'all' || t.cat === state.cat; });
+    list.innerHTML = items.map(function (t, i) {
+      var catLabel = (window.ADS.cats.find(function (c) { return c.key === t.cat; }) || {}).label || '';
+      return '<article class="tpl">' +
+        '<div class="cat">' + esc(catLabel) + '</div>' +
+        '<h3>' + esc(t.title) + '</h3>' +
+        '<div class="body" id="tb-' + i + '">' + esc(t.body) + '</div>' +
+        '<div class="tools"><button class="btn sm" data-copy="tb-' + i + '">انسخ القالب</button>' +
+        '<a class="btn sm ghost" href="https://wa.me/?text=' + encodeURIComponent(t.body) + '" target="_blank" rel="noopener">افتح في واتساب</a></div>' +
+        '<p class="why">ليه بيشتغل: ' + esc(t.why) + '</p>' +
+        '</article>';
+    }).join('');
+  }
+
+  var reps = document.getElementById('replies');
+  reps.innerHTML = window.ADS.replies.map(function (r, i) {
+    return '<article class="tpl"><h3>' + esc(r.title) + '</h3>' +
+      '<div class="body" id="rb-' + i + '">' + esc(r.body) + '</div>' +
+      '<div class="tools"><button class="btn sm" data-copy="rb-' + i + '">انسخ الرد</button>' +
+      '<a class="btn sm ghost" href="https://wa.me/?text=' + encodeURIComponent(r.body) + '" target="_blank" rel="noopener">افتح في واتساب</a></div></article>';
+  }).join('');
+
+  f.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    Array.prototype.forEach.call(f.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute('data-copy'));
+    if (!el) return;
+    var txt = el.textContent;
+    function done() {
+      var old = b.textContent;
+      b.textContent = 'اتنسخ ✓'; b.classList.add('copy-ok');
+      setTimeout(function () { b.textContent = old; b.classList.remove('copy-ok'); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+    } else { fallback(txt, done); }
+  });
+
+  function fallback(txt, done) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { alert('انسخ النص يدويًا'); }
+    ta.remove();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
