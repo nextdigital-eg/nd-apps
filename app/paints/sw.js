@@ -1,5 +1,5 @@
 /* paints — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'paints-8a3b1e';
+var CACHE = 'paints-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=55b925","manifest.webmanifest","domain.js?v=55b925","core.js?v=55b925","license.js?v=55b925","modules.js?v=55b925","views.js?v=55b925","risk.js?v=55b925","campaigns.js?v=55b925","sheets.js?v=55b925","ops.js?v=55b925","export.js?v=55b925","billing.js?v=55b925","status.js?v=55b925","approve.js?v=55b925","booking.js?v=55b925","search.js?v=55b925","reports.js?v=55b925","users.js?v=55b925","members.js?v=55b925","dues.js?v=55b925","rows.js?v=55b925","remind.js?v=55b925","branches.js?v=55b925","i18n.js?v=55b925","store.js?v=55b925","sx.js?v=55b925","about.js?v=55b925","boot.js?v=55b925","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

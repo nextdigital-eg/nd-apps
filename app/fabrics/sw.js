@@ -1,5 +1,5 @@
 /* fabrics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fabrics-711243';
+var CACHE = 'fabrics-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=0bf9a4","manifest.webmanifest","domain.js?v=0bf9a4","core.js?v=0bf9a4","license.js?v=0bf9a4","modules.js?v=0bf9a4","views.js?v=0bf9a4","risk.js?v=0bf9a4","campaigns.js?v=0bf9a4","sheets.js?v=0bf9a4","ops.js?v=0bf9a4","export.js?v=0bf9a4","billing.js?v=0bf9a4","status.js?v=0bf9a4","approve.js?v=0bf9a4","booking.js?v=0bf9a4","search.js?v=0bf9a4","reports.js?v=0bf9a4","users.js?v=0bf9a4","members.js?v=0bf9a4","dues.js?v=0bf9a4","rows.js?v=0bf9a4","remind.js?v=0bf9a4","branches.js?v=0bf9a4","i18n.js?v=0bf9a4","store.js?v=0bf9a4","sx.js?v=0bf9a4","about.js?v=0bf9a4","boot.js?v=0bf9a4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

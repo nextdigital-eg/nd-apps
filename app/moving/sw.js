@@ -1,5 +1,5 @@
 /* moving — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'moving-6d19d4';
+var CACHE = 'moving-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=a401c6","manifest.webmanifest","domain.js?v=a401c6","core.js?v=a401c6","license.js?v=a401c6","modules.js?v=a401c6","views.js?v=a401c6","risk.js?v=a401c6","campaigns.js?v=a401c6","sheets.js?v=a401c6","ops.js?v=a401c6","export.js?v=a401c6","billing.js?v=a401c6","status.js?v=a401c6","approve.js?v=a401c6","booking.js?v=a401c6","search.js?v=a401c6","reports.js?v=a401c6","users.js?v=a401c6","members.js?v=a401c6","dues.js?v=a401c6","rows.js?v=a401c6","remind.js?v=a401c6","branches.js?v=a401c6","i18n.js?v=a401c6","store.js?v=a401c6","sx.js?v=a401c6","about.js?v=a401c6","boot.js?v=a401c6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

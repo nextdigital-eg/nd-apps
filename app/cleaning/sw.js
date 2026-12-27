@@ -1,5 +1,5 @@
 /* cleaning — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cleaning-ff2fe4';
+var CACHE = 'cleaning-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=614307","manifest.webmanifest","domain.js?v=614307","core.js?v=614307","license.js?v=614307","modules.js?v=614307","views.js?v=614307","risk.js?v=614307","campaigns.js?v=614307","sheets.js?v=614307","ops.js?v=614307","export.js?v=614307","billing.js?v=614307","status.js?v=614307","approve.js?v=614307","booking.js?v=614307","search.js?v=614307","reports.js?v=614307","users.js?v=614307","members.js?v=614307","dues.js?v=614307","rows.js?v=614307","remind.js?v=614307","branches.js?v=614307","i18n.js?v=614307","store.js?v=614307","sx.js?v=614307","about.js?v=614307","boot.js?v=614307","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

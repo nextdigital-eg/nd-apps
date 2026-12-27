@@ -1,5 +1,5 @@
 /* shoes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'shoes-b7b331';
+var CACHE = 'shoes-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=817cfe","manifest.webmanifest","domain.js?v=817cfe","core.js?v=817cfe","license.js?v=817cfe","modules.js?v=817cfe","views.js?v=817cfe","risk.js?v=817cfe","campaigns.js?v=817cfe","sheets.js?v=817cfe","ops.js?v=817cfe","export.js?v=817cfe","billing.js?v=817cfe","status.js?v=817cfe","approve.js?v=817cfe","booking.js?v=817cfe","search.js?v=817cfe","reports.js?v=817cfe","users.js?v=817cfe","members.js?v=817cfe","dues.js?v=817cfe","rows.js?v=817cfe","remind.js?v=817cfe","branches.js?v=817cfe","i18n.js?v=817cfe","store.js?v=817cfe","sx.js?v=817cfe","about.js?v=817cfe","boot.js?v=817cfe","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

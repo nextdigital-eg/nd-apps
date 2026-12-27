@@ -1,5 +1,5 @@
 /* restaurant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'restaurant-d41105';
+var CACHE = 'restaurant-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=438a1e","manifest.webmanifest","domain.js?v=438a1e","core.js?v=438a1e","license.js?v=438a1e","modules.js?v=438a1e","views.js?v=438a1e","risk.js?v=438a1e","campaigns.js?v=438a1e","sheets.js?v=438a1e","ops.js?v=438a1e","export.js?v=438a1e","billing.js?v=438a1e","status.js?v=438a1e","approve.js?v=438a1e","booking.js?v=438a1e","search.js?v=438a1e","reports.js?v=438a1e","users.js?v=438a1e","members.js?v=438a1e","dues.js?v=438a1e","rows.js?v=438a1e","remind.js?v=438a1e","branches.js?v=438a1e","i18n.js?v=438a1e","store.js?v=438a1e","fnb.js?v=438a1e","sx.js?v=438a1e","about.js?v=438a1e","boot.js?v=438a1e","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

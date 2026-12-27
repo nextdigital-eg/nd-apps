@@ -1,5 +1,5 @@
 /* perfume — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'perfume-b3c7b0';
+var CACHE = 'perfume-4aeed8';
 var ASSETS = ["./","index.html","style.css?v=7a1863","manifest.webmanifest","domain.js?v=7a1863","core.js?v=7a1863","license.js?v=7a1863","modules.js?v=7a1863","views.js?v=7a1863","risk.js?v=7a1863","campaigns.js?v=7a1863","sheets.js?v=7a1863","ops.js?v=7a1863","export.js?v=7a1863","billing.js?v=7a1863","status.js?v=7a1863","approve.js?v=7a1863","booking.js?v=7a1863","search.js?v=7a1863","reports.js?v=7a1863","users.js?v=7a1863","members.js?v=7a1863","dues.js?v=7a1863","rows.js?v=7a1863","remind.js?v=7a1863","branches.js?v=7a1863","i18n.js?v=7a1863","store.js?v=7a1863","sx.js?v=7a1863","about.js?v=7a1863","boot.js?v=7a1863","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
