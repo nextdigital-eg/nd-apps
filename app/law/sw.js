@@ -1,5 +1,5 @@
 /* law — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'law-f9d945';
+var CACHE = 'law-38178b';
 var ASSETS = ["./","index.html","style.css?v=f9d945","manifest.webmanifest","domain.js?v=f9d945","core.js?v=f9d945","license.js?v=f9d945","modules.js?v=f9d945","views.js?v=f9d945","risk.js?v=f9d945","campaigns.js?v=f9d945","sheets.js?v=f9d945","ops.js?v=f9d945","export.js?v=f9d945","billing.js?v=f9d945","status.js?v=f9d945","approve.js?v=f9d945","booking.js?v=f9d945","search.js?v=f9d945","reports.js?v=f9d945","users.js?v=f9d945","members.js?v=f9d945","dues.js?v=f9d945","rows.js?v=f9d945","remind.js?v=f9d945","branches.js?v=f9d945","i18n.js?v=f9d945","store.js?v=f9d945","about.js?v=f9d945","boot.js?v=f9d945","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

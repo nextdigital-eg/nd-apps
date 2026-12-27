@@ -1,5 +1,5 @@
 /* juices — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'juices-f6da4a';
+var CACHE = 'juices-9adb45';
 var ASSETS = ["./","index.html","style.css?v=f6da4a","manifest.webmanifest","domain.js?v=f6da4a","core.js?v=f6da4a","license.js?v=f6da4a","modules.js?v=f6da4a","views.js?v=f6da4a","risk.js?v=f6da4a","campaigns.js?v=f6da4a","sheets.js?v=f6da4a","ops.js?v=f6da4a","export.js?v=f6da4a","billing.js?v=f6da4a","status.js?v=f6da4a","approve.js?v=f6da4a","booking.js?v=f6da4a","search.js?v=f6da4a","reports.js?v=f6da4a","users.js?v=f6da4a","members.js?v=f6da4a","dues.js?v=f6da4a","rows.js?v=f6da4a","remind.js?v=f6da4a","branches.js?v=f6da4a","i18n.js?v=f6da4a","store.js?v=f6da4a","fnb.js?v=f6da4a","about.js?v=f6da4a","boot.js?v=f6da4a","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* toys — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'toys-d8e6d9';
+var CACHE = 'toys-64bc25';
 var ASSETS = ["./","index.html","style.css?v=d8e6d9","manifest.webmanifest","domain.js?v=d8e6d9","core.js?v=d8e6d9","license.js?v=d8e6d9","modules.js?v=d8e6d9","views.js?v=d8e6d9","risk.js?v=d8e6d9","campaigns.js?v=d8e6d9","sheets.js?v=d8e6d9","ops.js?v=d8e6d9","export.js?v=d8e6d9","billing.js?v=d8e6d9","status.js?v=d8e6d9","approve.js?v=d8e6d9","booking.js?v=d8e6d9","search.js?v=d8e6d9","reports.js?v=d8e6d9","users.js?v=d8e6d9","members.js?v=d8e6d9","dues.js?v=d8e6d9","rows.js?v=d8e6d9","remind.js?v=d8e6d9","branches.js?v=d8e6d9","i18n.js?v=d8e6d9","store.js?v=d8e6d9","about.js?v=d8e6d9","boot.js?v=d8e6d9","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

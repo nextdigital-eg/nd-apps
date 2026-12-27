@@ -1,5 +1,5 @@
 /* dental — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'dental-471ad0';
+var CACHE = 'dental-771f57';
 var ASSETS = ["./","index.html","style.css?v=471ad0","manifest.webmanifest","domain.js?v=471ad0","core.js?v=471ad0","license.js?v=471ad0","modules.js?v=471ad0","views.js?v=471ad0","risk.js?v=471ad0","campaigns.js?v=471ad0","sheets.js?v=471ad0","ops.js?v=471ad0","export.js?v=471ad0","billing.js?v=471ad0","status.js?v=471ad0","approve.js?v=471ad0","booking.js?v=471ad0","search.js?v=471ad0","reports.js?v=471ad0","users.js?v=471ad0","members.js?v=471ad0","dues.js?v=471ad0","rows.js?v=471ad0","remind.js?v=471ad0","branches.js?v=471ad0","i18n.js?v=471ad0","store.js?v=471ad0","about.js?v=471ad0","boot.js?v=471ad0","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

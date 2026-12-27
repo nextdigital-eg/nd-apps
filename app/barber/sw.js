@@ -1,5 +1,5 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-e6821d';
+var CACHE = 'barber-b44d81';
 var ASSETS = ["./","index.html","style.css?v=e6821d","manifest.webmanifest","domain.js?v=e6821d","core.js?v=e6821d","license.js?v=e6821d","modules.js?v=e6821d","views.js?v=e6821d","risk.js?v=e6821d","campaigns.js?v=e6821d","sheets.js?v=e6821d","ops.js?v=e6821d","export.js?v=e6821d","billing.js?v=e6821d","status.js?v=e6821d","approve.js?v=e6821d","booking.js?v=e6821d","search.js?v=e6821d","reports.js?v=e6821d","users.js?v=e6821d","members.js?v=e6821d","dues.js?v=e6821d","rows.js?v=e6821d","remind.js?v=e6821d","branches.js?v=e6821d","i18n.js?v=e6821d","store.js?v=e6821d","about.js?v=e6821d","boot.js?v=e6821d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

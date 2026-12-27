@@ -1,5 +1,5 @@
 /* usedphones — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'usedphones-417d65';
+var CACHE = 'usedphones-b2bcef';
 var ASSETS = ["./","index.html","style.css?v=417d65","manifest.webmanifest","domain.js?v=417d65","core.js?v=417d65","license.js?v=417d65","modules.js?v=417d65","views.js?v=417d65","risk.js?v=417d65","campaigns.js?v=417d65","sheets.js?v=417d65","ops.js?v=417d65","export.js?v=417d65","billing.js?v=417d65","status.js?v=417d65","approve.js?v=417d65","booking.js?v=417d65","search.js?v=417d65","reports.js?v=417d65","users.js?v=417d65","members.js?v=417d65","dues.js?v=417d65","rows.js?v=417d65","remind.js?v=417d65","branches.js?v=417d65","i18n.js?v=417d65","store.js?v=417d65","about.js?v=417d65","boot.js?v=417d65","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

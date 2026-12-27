@@ -64,10 +64,14 @@
 <div id="nd-demo-flag" aria-hidden="true">وضع ديمو — البيانات وهمية</div>
 <style>
 #nd-demo-flag{position:fixed;top:0;left:0;right:0;z-index:70;display:none;text-align:center;
- font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;
- padding:7px 10px;background:#0f172a;color:#fff;box-shadow:0 2px 8px rgba(15,23,42,.18)}
-#nd-demo-flag.on{display:block}
-body.nd-demo-on .app{padding-top:34px}
+ font:700 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;
+ padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;background:#0f172a;color:#fff;
+ box-sizing:border-box;min-height:calc(38px + env(safe-area-inset-top,0px));
+ display:none;align-items:center;justify-content:center;
+ box-shadow:0 2px 8px rgba(15,23,42,.18)}
+#nd-demo-flag.on{display:flex}
+body.nd-demo-on .app{padding-top:calc(44px + env(safe-area-inset-top,0px))}
+body.nd-demo-on .toast{top:calc(46px + env(safe-area-inset-top,0px))}
 </style>
 <script>
 (function(){

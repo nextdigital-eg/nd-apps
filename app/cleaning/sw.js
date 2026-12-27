@@ -1,5 +1,5 @@
 /* cleaning — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cleaning-8e7f05';
+var CACHE = 'cleaning-ab05b9';
 var ASSETS = ["./","index.html","style.css?v=8e7f05","manifest.webmanifest","domain.js?v=8e7f05","core.js?v=8e7f05","license.js?v=8e7f05","modules.js?v=8e7f05","views.js?v=8e7f05","risk.js?v=8e7f05","campaigns.js?v=8e7f05","sheets.js?v=8e7f05","ops.js?v=8e7f05","export.js?v=8e7f05","billing.js?v=8e7f05","status.js?v=8e7f05","approve.js?v=8e7f05","booking.js?v=8e7f05","search.js?v=8e7f05","reports.js?v=8e7f05","users.js?v=8e7f05","members.js?v=8e7f05","dues.js?v=8e7f05","rows.js?v=8e7f05","remind.js?v=8e7f05","branches.js?v=8e7f05","i18n.js?v=8e7f05","store.js?v=8e7f05","about.js?v=8e7f05","boot.js?v=8e7f05","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

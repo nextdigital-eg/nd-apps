@@ -1,5 +1,5 @@
 /* poultry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'poultry-dfb802';
+var CACHE = 'poultry-0ccc3c';
 var ASSETS = ["./","index.html","style.css?v=dfb802","manifest.webmanifest","domain.js?v=dfb802","core.js?v=dfb802","license.js?v=dfb802","modules.js?v=dfb802","views.js?v=dfb802","risk.js?v=dfb802","campaigns.js?v=dfb802","sheets.js?v=dfb802","ops.js?v=dfb802","export.js?v=dfb802","billing.js?v=dfb802","status.js?v=dfb802","approve.js?v=dfb802","booking.js?v=dfb802","search.js?v=dfb802","reports.js?v=dfb802","users.js?v=dfb802","members.js?v=dfb802","dues.js?v=dfb802","rows.js?v=dfb802","remind.js?v=dfb802","branches.js?v=dfb802","i18n.js?v=dfb802","store.js?v=dfb802","about.js?v=dfb802","boot.js?v=dfb802","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

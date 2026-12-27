@@ -1,5 +1,5 @@
 /* training — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'training-ba217c';
+var CACHE = 'training-34d1db';
 var ASSETS = ["./","index.html","style.css?v=ba217c","manifest.webmanifest","domain.js?v=ba217c","core.js?v=ba217c","license.js?v=ba217c","modules.js?v=ba217c","views.js?v=ba217c","risk.js?v=ba217c","campaigns.js?v=ba217c","sheets.js?v=ba217c","ops.js?v=ba217c","export.js?v=ba217c","billing.js?v=ba217c","status.js?v=ba217c","approve.js?v=ba217c","booking.js?v=ba217c","search.js?v=ba217c","reports.js?v=ba217c","users.js?v=ba217c","members.js?v=ba217c","dues.js?v=ba217c","rows.js?v=ba217c","remind.js?v=ba217c","branches.js?v=ba217c","i18n.js?v=ba217c","store.js?v=ba217c","about.js?v=ba217c","boot.js?v=ba217c","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

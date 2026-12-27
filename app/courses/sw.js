@@ -1,5 +1,5 @@
 /* courses — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'courses-0a6735';
+var CACHE = 'courses-7d3498';
 var ASSETS = ["./","index.html","style.css?v=0a6735","manifest.webmanifest","domain.js?v=0a6735","core.js?v=0a6735","license.js?v=0a6735","modules.js?v=0a6735","views.js?v=0a6735","risk.js?v=0a6735","campaigns.js?v=0a6735","sheets.js?v=0a6735","ops.js?v=0a6735","export.js?v=0a6735","billing.js?v=0a6735","status.js?v=0a6735","approve.js?v=0a6735","booking.js?v=0a6735","search.js?v=0a6735","reports.js?v=0a6735","users.js?v=0a6735","members.js?v=0a6735","dues.js?v=0a6735","rows.js?v=0a6735","remind.js?v=0a6735","branches.js?v=0a6735","i18n.js?v=0a6735","store.js?v=0a6735","about.js?v=0a6735","boot.js?v=0a6735","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -1,5 +1,5 @@
 /* clinic — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'clinic-4f0b67';
+var CACHE = 'clinic-e5a028';
 var ASSETS = ["./","index.html","style.css?v=4f0b67","manifest.webmanifest","domain.js?v=4f0b67","core.js?v=4f0b67","license.js?v=4f0b67","modules.js?v=4f0b67","views.js?v=4f0b67","risk.js?v=4f0b67","campaigns.js?v=4f0b67","sheets.js?v=4f0b67","ops.js?v=4f0b67","export.js?v=4f0b67","billing.js?v=4f0b67","status.js?v=4f0b67","approve.js?v=4f0b67","booking.js?v=4f0b67","search.js?v=4f0b67","reports.js?v=4f0b67","users.js?v=4f0b67","members.js?v=4f0b67","dues.js?v=4f0b67","rows.js?v=4f0b67","remind.js?v=4f0b67","branches.js?v=4f0b67","i18n.js?v=4f0b67","store.js?v=4f0b67","about.js?v=4f0b67","boot.js?v=4f0b67","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","book.html","store-publish.js?v=2","approve.html","book.html","store.html","qrcode.js?v=1"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

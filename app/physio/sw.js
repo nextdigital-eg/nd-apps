@@ -1,5 +1,5 @@
 /* physio — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'physio-73217f';
+var CACHE = 'physio-c021a4';
 var ASSETS = ["./","index.html","style.css?v=73217f","manifest.webmanifest","domain.js?v=73217f","core.js?v=73217f","license.js?v=73217f","modules.js?v=73217f","views.js?v=73217f","risk.js?v=73217f","campaigns.js?v=73217f","sheets.js?v=73217f","ops.js?v=73217f","export.js?v=73217f","billing.js?v=73217f","status.js?v=73217f","approve.js?v=73217f","booking.js?v=73217f","search.js?v=73217f","reports.js?v=73217f","users.js?v=73217f","members.js?v=73217f","dues.js?v=73217f","rows.js?v=73217f","remind.js?v=73217f","branches.js?v=73217f","i18n.js?v=73217f","store.js?v=73217f","about.js?v=73217f","boot.js?v=73217f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
