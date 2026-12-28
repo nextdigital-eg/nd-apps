@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة برو — أوامر شغل وعملاء وعربيات من الموبايل</title>
+<meta name="description" content="تطبيق ورشة جاهز: أوامر الشغل، العملاء، العربيات، قطع الغيار، والخدمات والأسعار. جرّبه قبل ما تدفع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F172A; --text2:#475569; --line:#E2E8F0; --bg:#F7F9F8; --surface:#fff;
+  --brand:#0F7A5F; --brand-dark:#0B5F49; --brand-soft:#EAF4F0;
+  --r:14px; --tap:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+header.top{display:flex;align-items:center;gap:10px;padding:18px 0}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.brand-name{font-weight:700;font-size:20px}
+h1{font-size:30px;line-height:1.4;font-weight:700;margin:14px 0 8px}
+.lead{color:var(--text2);font-size:17px;margin:0 0 20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);
+  padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);color:var(--brand-dark);border-color:var(--line)}
+section{margin-top:34px}
+h2{font-size:22px;font-weight:700;margin:0 0 6px}
+.sub{color:var(--text2);font-size:15px;margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.sample{display:block;text-decoration:none;color:inherit}
+.sample .name{font-weight:700;font-size:17px;margin:0 0 2px}
+.sample .meta{color:var(--text2);font-size:14px;margin:0 0 8px}
+.sample .open{color:var(--brand-dark);font-weight:700;font-size:15px}
+.facts{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.fact .num{font-size:26px;font-weight:700;line-height:1.3}
+.fact .label{font-size:15px;color:var(--text2)}
+.src{font-size:13px;color:var(--text2);margin-top:6px}
+.src a{color:var(--brand-dark)}
+.price{background:var(--surface);border:1.5px solid var(--brand);border-radius:var(--r);padding:18px}
+.plans{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.plans{grid-template-columns:1fr 1fr}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:14px}
+.plan.best{border-color:var(--brand);background:var(--brand-soft)}
+.plan .amount{font-size:28px;font-weight:700;line-height:1.3}
+.plan .per{font-size:14px;color:var(--text2)}
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:13px;font-weight:700;
+  border-radius:999px;padding:2px 10px;margin-bottom:6px}
+ul.clean{margin:8px 0 0;padding-inline-start:20px}
+ul.clean li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:14px 16px;margin-bottom:10px;position:relative;padding-inline-start:52px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;
+  width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.note{font-size:14px;color:var(--text2)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--text2)}
+footer a{color:var(--brand-dark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="logo" aria-hidden="true">و</span>
+    <span class="brand-name">ورشة برو</span>
+  </header>
+
+  <h1>أوامر الشغل والعملاء والعربيات، من الموبايل</h1>
+  <p class="lead">تطبيق ورشة جاهز: تفتح أمر شغل، تسجّل العميل والعربية، تحدد الخدمة والسعر، وتتابع قطع الغيار. جرّبه بنفسك قبل ما تدفع أي حاجة.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#samples">جرّب الديمو</a>
+    <a class="btn btn-ghost" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A8%D8%B1%D9%88%20%C2%B7%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%88%D8%B1%D8%B4%D8%A9%3A%20%D8%8C%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%3A%20" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+  </div>
+
+  <section id="samples">
+    <h2>جرّب قبل ما تدفع</h2>
+    <p class="sub">الديمو مفتوح على طول، من غير تسجيل. جواه بيانات تجريبية عشان تشوف الشاشات، وانت اللي بتمسحها وتحط بيانات ورشتك.</p>
+
+    <a class="card sample" href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">
+      <p class="name">افتح ديمو ورشة برو</p>
+      <p class="meta">التطبيق نفسه، شغّال دلوقتي</p>
+      <span class="open">افتح الديمو ←</span>
+    </a>
+
+    <div class="card">
+      <p style="margin:0 0 6px"><strong>الشاشات اللي هتشوفها جوه الديمو:</strong></p>
+      <ul class="clean">
+        <li>أوامر الشغل.</li>
+        <li>العملاء.</li>
+        <li>العربيات.</li>
+        <li>قطع الغيار.</li>
+        <li>الخدمات والأسعار.</li>
+      </ul>
+      <div class="src">المصدر: <a href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">ديمو ورشة برو</a> · اتقرأ <span dir="ltr" style="unicode-bidi:isolate">28-12-2026</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>الأرقام</h2>
+    <p class="sub">كل رقم هنا متقرا من التطبيق نفسه يوم 28-12-2026، وجنبه اللينك اللي منه.</p>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="num">5</div>
+        <div class="label">أقسام تشغيلية: أوامر الشغل، العملاء، العربيات، قطع الغيار، الخدمات والأسعار</div>
+        <div class="src">المصدر: <a href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">ديمو ورشة برو</a> · اتقرأ <span dir="ltr" style="unicode-bidi:isolate">28-12-2026</span></div>
+      </div>
+
+      <div class="fact">
+        <div class="num">1</div>
+        <div class="label">نسخة احتياطية تنزّلها على جهازك وترجّعها في أي وقت</div>
+        <div class="src">المصدر: <a href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">شاشة «المزيد» في الديمو</a> · اتقرأ <span dir="ltr" style="unicode-bidi:isolate">28-12-2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>السعر</h2>
+    <p class="sub">سعر إطلاق — دفعة واحدة، ومفيش دفع تلقائي.</p>
+
+    <div class="price">
+      <div class="plans">
+        <div class="plan best" style="grid-column:1/-1">
+          <span class="badge">سعر الإطلاق</span>
+          <div class="amount">1200 جنيه</div>
+          <div class="per">دفعة واحدة</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">
+        بتدفع مرة واحدة، والتطبيق يبقى على جهازك وبياناتك معاك.
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p style="margin:0 0 6px"><strong>إيه اللي جوه:</strong></p>
+      <ul class="clean">
+        <li>الأقسام الخمسة اللي فوق، شغالة من أول يوم.</li>
+        <li>نسخة احتياطية تنزّلها وترجّعها من ملف.</li>
+        <li>بيشتغل على الموبايل من المتصفح، من غير تنزيل من المتجر.</li>
+      </ul>
+      <p style="margin:14px 0 6px"><strong>إيه اللي مش جوه:</strong></p>
+      <ul class="clean">
+        <li>مفيش اشتراك شهري ولا دفع تلقائي — دفعة واحدة.</li>
+        <li>مفيش بوابة دفع جوه التطبيق — بيسجّل المدفوعات، مش بيحصّلها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>إزاي تبدأ</h2>
+    <ol class="steps">
+      <li>افتح الديمو من فوق، ودوس على أوامر الشغل والعملاء والعربيات.</li>
+      <li>لو عاجبك، كلّمنا على واتساب واكتب اسم الورشة ونوع الشغل.</li>
+      <li>تستلم التطبيق على جهازك، وتدخل بيانات عملائك بنفسك.</li>
+    </ol>
+    <div class="cta-row" style="margin-top:14px">
+      <a class="btn btn-primary" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A8%D8%B1%D9%88%20%C2%B7%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%88%D8%B1%D8%B4%D8%A9%3A%20%D8%8C%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%3A%20" target="_blank" rel="noopener">افتح واتساب بالرسالة جاهزة</a>
+      <a class="btn btn-ghost" href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">ديمو التطبيق</a>
+    </div>
+    <p class="note" style="margin-top:10px">الرسالة اللي هتفتح في واتساب مكتوبة مسبقًا: «عايز ورشة برو · اسم الورشة: ، نوع الشغل: ». كمّلها وابعت.</p>
+  </section>
+
+  <footer>
+    <p>آخر تحديث للصفحة: <span dir="ltr" style="unicode-bidi:isolate">28-12-2026</span></p>
+    <p>المصادر: <a href="https://nd-offers.pages.dev/app/workshop/" target="_blank" rel="noopener">ديمو ورشة برو</a> — الأقسام اتقرت منه يوم <span dir="ltr" style="unicode-bidi:isolate">28-12-2026</span></p>
+  </footer>
+
+</div>
+</body>
+</html>
