@@ -362,7 +362,7 @@ function sxReg(keys, key, def) {
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
   var st = sxGroup(all, function (r) { return r.status || 'مسجل'; }, function () { return 1; });
-  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || r.status || '—')]; });
+  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || sxLab(r.status) || '—')]; });
   return '<div class="sec">' + head + sxStats([
     ['عدد السجلات', sxA(all.length)],
     ['أنواع الحالات', sxA(st.length)]
