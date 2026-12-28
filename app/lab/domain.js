@@ -393,7 +393,13 @@ window.DOMAIN = {
    ],
    "priceLabel": "قيمة الفحص"
   },
-  {
+  {"seed": [
+    {"name": "صورة دم كاملة", "price": 80},
+    {"name": "سكر صايم", "price": 40},
+    {"name": "وظائف كبد", "price": 150},
+    {"name": "وظائف كلى", "price": 150},
+    {"name": "تحليل بول", "price": 50}
+   ], 
    "k": "procs",
    "t": "part",
    "label": "الخدمات والأسعار",
