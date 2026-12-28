@@ -1,6 +1,6 @@
 /* center — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'center-4b2257';
-var ASSETS = ["./","index.html","style.css?v=69c313","manifest.webmanifest","domain.js?v=69c313","core.js?v=69c313","license.js?v=69c313","modules.js?v=69c313","views.js?v=69c313","risk.js?v=69c313","campaigns.js?v=69c313","sheets.js?v=69c313","ops.js?v=69c313","export.js?v=69c313","billing.js?v=69c313","status.js?v=69c313","approve.js?v=69c313","booking.js?v=69c313","search.js?v=69c313","reports.js?v=69c313","users.js?v=69c313","members.js?v=69c313","dues.js?v=69c313","rows.js?v=69c313","remind.js?v=69c313","branches.js?v=69c313","i18n.js?v=69c313","store.js?v=69c313","sx.js?v=69c313","about.js?v=69c313","welcome.js?v=7fa8c4","boot.js?v=69c313","center-app.js?v=69c313","center-ext.js?v=69c313","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","book.html","stmt.html","store-publish.js?v=2","approve.html","book.html","store.html"];
+var CACHE = 'center-pro1';
+var ASSETS = ["./","teacher.html","index.html","style.css?v=69c313","manifest.webmanifest","domain.js?v=69c313","core.js?v=69c313","license.js?v=69c313","modules.js?v=69c313","views.js?v=69c313","risk.js?v=69c313","campaigns.js?v=69c313","sheets.js?v=69c313","ops.js?v=69c313","export.js?v=69c313","billing.js?v=69c313","status.js?v=69c313","approve.js?v=69c313","booking.js?v=69c313","search.js?v=69c313","reports.js?v=69c313","users.js?v=69c313","members.js?v=69c313","dues.js?v=69c313","rows.js?v=69c313","remind.js?v=69c313","branches.js?v=69c313","i18n.js?v=69c313","store.js?v=69c313","sx.js?v=69c313","about.js?v=69c313","welcome.js?v=7fa8c4","boot.js?v=pro1","center-app.js?v=69c313","center-ext.js?v=69c313","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","book.html","stmt.html","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/center/') !== 0) return;
+  var scopeRoot = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(scopeRoot) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

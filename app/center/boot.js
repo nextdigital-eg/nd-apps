@@ -953,3 +953,330 @@ function boot() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+
+/* ============================================================
+   Center Pro — إضافات ٢٨ ديسمبر ٢٠٢٦
+   ١) السعر: ٧٥٠ مرة واحدة أو ٤٠٠/شهر (الباقة اللي هيام وافقت عليها)
+   ٢) منصة المدرس: موديول المدرسين + صفحة باسم المدرس (teacher.html)
+   ٣) صندوق الرسايل: كل رسايل النهاردة في شاشة واحدة، ضغطة لكل رسالة
+   الملف ده بيتلزق في آخر boot.js — بيشتغل بعد كل تعريفات المحرّك وقبل boot().
+   ============================================================ */
+(function () {
+  var D0 = window.DOMAIN;
+  if (!D0 || D0.slug !== 'center') return;
+
+  /* ---------- أدوات ---------- */
+  function waUrl(phone, text) {
+    var p = String(phone || '').replace(/[^\d]/g, '');
+    if (!p) return '';
+    if (p.indexOf('00') === 0) p = p.slice(2);
+    if (p.charAt(0) === '0') p = '20' + p.slice(1);
+    if (p.length < 10) return '';
+    return 'https://wa.me/' + p + '?text=' + encodeURIComponent(text || '');
+  }
+  function todayLong() {
+    try { return fullDate(todayISO()); } catch (e) { return todayISO(); }
+  }
+  function centerName() { return (DB.settings || {}).name || D0.name; }
+  function b64u(s) {
+    return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function payloadOf(code) {
+    try {
+      var s = String(code || '').trim().split('.')[0] || '';
+      var b = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  /* ============================================================
+     ١) الأسعار: ٧٥٠ مرة واحدة أو ٤٠٠/شهر
+     ============================================================ */
+  try {
+    PRICE.once = 750;
+    PRICE.monthly = 400;
+    PRICE.currency = 'ج.م';
+    PRICE.note = 'مرة واحدة';
+  } catch (e) { }
+
+  window.priceLine = function () {
+    return money(PRICE.once) + ' مرة واحدة — أو ' + money(PRICE.monthly) + ' / شهر';
+  };
+
+  /* تاريخ انتهاء الاشتراك الشهري: مقروء من الكود الموقّع نفسه */
+  window.licExp = function () {
+    var l = (typeof licStore === 'function') ? licStore() : null;
+    if (!l || !l.code) return '';
+    if (l.exp) return String(l.exp).slice(0, 10);
+    var p = payloadOf(l.code);
+    if (p && p.e) {
+      l.exp = String(p.e).slice(0, 10);
+      try { save({ quiet: true }); } catch (e) { }
+      return l.exp;
+    }
+    return '';
+  };
+  window.licSubDays = function () {
+    var e = window.licExp();
+    if (!e) return null;
+    var d = Math.round((Date.parse(e) - Date.parse(todayISO())) / 86400000);
+    return isFinite(d) ? Math.max(0, d) : null;
+  };
+
+  /* التفعيل: الكود سليم + الاشتراك الشهري (لو فيه تاريخ) لسه ما خلصش */
+  var _licActive = window.licActive;
+  window.licActive = function () {
+    if (typeof _licActive === 'function' && !_licActive()) return false;
+    var e = window.licExp();
+    if (e && e < todayISO()) return false;
+    return true;
+  };
+
+  window.licBlockedMsg = function () {
+    if (typeof licTampered === 'function' && licTampered()) {
+      return 'التجربة اتقفلت لأن تاريخ الجهاز اتغيّر. بياناتك زي ما هي وتقدر تنزّلها. كود التفعيل ' + LIC_WA + '.';
+    }
+    var e = window.licExp();
+    if (e && e < todayISO()) {
+      return 'الاشتراك الشهري خلص يوم ' + e + '. بياناتك كلها بتتفتح وتتصدّر زي ما هي — اللي واقف هو الحفظ الجديد. جدد من ' + LIC_WA + '.';
+    }
+    return 'التجربة خلصت (' + licAr(LIC_TRIAL_DAYS) + ' أيام). بياناتك زي ما هي وتقدر تشوفها وتنزّلها، بس مفيش حفظ جديد. كود التفعيل ' + LIC_WA + '.';
+  };
+
+  window.licTrialBanner = function () {
+    if (window.licActive()) {
+      var d = window.licSubDays();
+      if (d !== null && d <= 5) return 'الاشتراك الشهري باقي فيه ' + arNum(d) + ' يوم. جدد من ' + LIC_WA + '.';
+      return '';
+    }
+    if ((typeof licTampered === 'function' && licTampered()) || licDaysLeft() <= 0) return window.licBlockedMsg();
+    if (licDaysLeft() <= 2) return 'فاضل ' + arNum(licDaysLeft()) + ' يوم في التجربة. كود التفعيل ' + LIC_WA + '.';
+    return '';
+  };
+
+  window.licCard = function () {
+    var l = (typeof licStore === 'function') ? licStore() : null;
+    var active = window.licActive();
+    var d = window.licSubDays();
+    var state = active ? (d !== null ? 'اشتراك شهري — باقي ' + arNum(d) + ' يوم' : 'مفعّل بالكامل') : 'تجربة';
+    var h = '<div class="sec"><div class="sec-head"><h2>التفعيل</h2></div><div class="card">' +
+      '<div class="kv"><span class="k">الحالة</span><span class="v">' + state + '</span></div>' +
+      (active && l && l.c ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono">' + esc(l.c) + '</span></div>' : '') +
+      (active && l && l.n ? '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(l.n) + '</span></div>' : '') +
+      (active ? (d !== null ? '<div class="kv"><span class="k">ينتهي</span><span class="v mono">' + esc(window.licExp()) + '</span></div>' : '')
+        : '<div class="kv"><span class="k">باقي من التجربة</span><span class="v mono">' + arNum(licDaysLeft()) + ' من ' + arNum(LIC_TRIAL_DAYS) + ' أيام</span></div>' +
+          '<div class="hintline">التجربة ' + arNum(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك بعد الدفع ' + LIC_WA + '.</div>') +
+      '<div class="kv"><span class="k">السعر</span><span class="v mono">' + window.priceLine() + '</span></div>' +
+      '<div class="btn-row mt12"><button class="btn primary block" data-a="lic-open" type="button">' + (active ? 'تغيير كود التفعيل' : 'إدخال كود التفعيل') + '</button></div>' +
+      '<div class="btn-row mt8">' + licWaBtn('اطلب كود التفعيل على واتساب ') + '</div></div></div>';
+    return h;
+  };
+
+  /* ============================================================
+     ٢) منصة المدرس — موديول المدرسين + صفحة باسم المدرس
+     ============================================================ */
+  function modByK(k) { return (D0.modules || []).filter(function (m) { return m.k === k; })[0]; }
+
+  if (!modByK('teachers')) {
+    D0.modules.push({
+      k: 'teachers', t: 'staff', label: 'المدرسين', one: 'مدرس', title: 'name', nav: false,
+      fields: [
+        { k: 'name', label: 'اسم المدرس', type: 'text', req: true },
+        { k: 'subject', label: 'المادة', type: 'text' },
+        { k: 'phone', label: 'موبايل المدرس', type: 'tel' },
+        { k: 'share', label: 'نسبة المدرس %', type: 'num' },
+        { k: 'color', label: 'لون الصفحة (مثال #0f766e)', type: 'text' },
+        { k: 'title', label: 'عنوان الصفحة (اختياري)', type: 'text' },
+        { k: 'notes', label: 'ملاحظات', type: 'note' }
+      ]
+    });
+    var gm = modByK('groups');
+    if (gm) {
+      gm.fields = (gm.fields || []).filter(function (f) { return f.k !== 'teacherId'; });
+      gm.fields.push({ k: 'teacherId', label: 'المدرس', type: 'ref', mod: 'teachers' });
+    }
+    D0.seed = D0.seed || {};
+    D0.seed.mods = D0.seed.mods || {};
+    D0.seed.mods.teachers = [
+      { name: 'أ. محمد سيد', subject: 'رياضيات', phone: '01012345678', share: 30, color: '#0f766e' },
+      { name: 'أ. سارة فؤاد', subject: 'إنجليزي', phone: '01112345678', share: 25, color: '#1d4ed8' }
+    ];
+  }
+
+  function teacherGroups(tid) {
+    return mrecs('groups').filter(function (g) { return String(g.teacherId) === String(tid); });
+  }
+  function teacherPayload(t) {
+    var gs = teacherGroups(t.id);
+    return {
+      t: t.name || '', s: t.subject || '', p: t.phone || '',
+      c: (String(t.color || '').charAt(0) === '#' ? t.color : '#0f766e'),
+      h: t.title || '',
+      ctr: centerName(), cp: (DB.settings || {}).phone || '',
+      g: gs.map(function (g) {
+        var n = mrecs('students').filter(function (s) { return String(s.groupId) === String(g.id); }).length;
+        var hall = '';
+        try {
+          var hh = mrecs('halls').filter(function (x) { return String(x.id) === String(g.hallId); })[0];
+          if (hh) hall = hh.name || '';
+        } catch (e) { }
+        return { n: g.name || '', d: g.days || g.dayList || '', w: g.time || (g.from || ''), f: num(g.fee) || 0, c: n, hl: hall };
+      })
+    };
+  }
+  window.teacherLink = function (tid) {
+    var t = mrec(tid);
+    if (!t) return '';
+    var base = (typeof appBase === 'function' ? appBase() : location.href.replace(/[^/]*$/, ''));
+    return base.replace(/\/?$/, '/') + 'teacher.html#d=' + b64u(JSON.stringify(teacherPayload(t)));
+  };
+
+  window.proTeacherSheet = function (tid) {
+    var t = mrec(tid);
+    if (!t) { toast('المدرس مش موجود', true); return; }
+    var link = window.teacherLink(tid);
+    var gs = teacherGroups(tid);
+    var h = sheetHead('صفحة المدرس') +
+      '<div class="note mb8">صفحة باسم المدرس، بلونه، فيها مجموعاته ومواعيدها وشهريتها. اللينك بيتفتح على أي موبايل من غير تسجيل، وبيتحدّث لما تبعت اللينك تاني.</div>' +
+      '<div class="kv"><span class="k">المدرس</span><span class="v">' + esc(t.name || '') + '</span></div>' +
+      (t.subject ? '<div class="kv"><span class="k">المادة</span><span class="v">' + esc(t.subject) + '</span></div>' : '') +
+      '<div class="kv"><span class="k">المجموعات</span><span class="v mono">' + arNum(gs.length) + '</span></div>' +
+      (gs.length ? '<div class="card tight mt8">' + gs.map(function (g) {
+        var n = mrecs('students').filter(function (s) { return String(s.groupId) === String(g.id); }).length;
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(g.name || '') + '</div><div class="l-sub">' +
+          esc(g.days || g.dayList || '') + (g.time || g.from ? ' · ' + esc(g.time || g.from) : '') + ' · ' + arNum(n) + ' طالب</div></div></div>';
+      }).join('') + '</div>' : '<div class="hintline">لسه مفيش مجموعات متسندة للمدرس ده. افتح المجموعة واختار المدرس.</div>') +
+      '<div class="field"><label for="tl">لينك صفحة المدرس</label><textarea id="tl" dir="ltr" style="min-height:70px;font-size:11.5px">' + esc(link) + '</textarea></div>' +
+      '<div class="btn-row"><button class="btn primary block" data-a="pro-teacher-open" data-id="' + attr(tid) + '" type="button">افتح الصفحة</button>' +
+      '<button class="btn block" data-a="pro-teacher-copy" data-id="' + attr(tid) + '" type="button">انسخ اللينك</button></div>' +
+      '<div class="btn-row mt8"><button class="btn block" data-a="pro-teacher-wa" data-id="' + attr(tid) + '" type="button">ابعت اللينك للمدرس على واتساب</button></div>' +
+      '<div class="btn-row mt8"><button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>';
+    openSheet(h, 'صفحة المدرس');
+  };
+
+  /* ============================================================
+     ٣) صندوق الرسايل — كل رسايل النهاردة، ضغطة لكل واحدة
+     ============================================================ */
+  function outStore() { DB.meta = DB.meta || {}; DB.meta.out = DB.meta.out || {}; return DB.meta.out; }
+  function outToday() { var s = outStore(); var k = todayISO(); s[k] = s[k] || {}; return s[k]; }
+  function outMark(key) { var t = outToday(); t[key] = 1; try { save({ quiet: true }); } catch (e) { } }
+
+  window.outItems = function () {
+    var out = [];
+    mrecs('students').forEach(function (s) {
+      var a = (DB.att || []).filter(function (x) {
+        return String(x.recId) === String(s.id) && String(x.date || '').slice(0, 10) === todayISO();
+      })[0];
+      if (!a || a.s !== 'absent') return;
+      out.push({
+        k: 'abs:' + s.id, kind: 'غياب النهاردة', name: s.name || '', phone: s.phone || '',
+        txt: 'حضرتك، ' + (s.name || '') + ' مسجل غياب النهاردة ' + todayLong() + ' في ' + centerName() +
+          '. لو ده مش مظبوط كلمنا. — ' + centerName()
+      });
+    });
+    var dues = [];
+    try { dues = (typeof duesRows === 'function') ? duesRows() : []; } catch (e) { dues = []; }
+    dues.forEach(function (d) {
+      var stmt = '';
+      try { if (window.CENTER_EXT && CENTER_EXT.stmtLink) stmt = CENTER_EXT.stmtLink(d.id, monthOf(todayISO())); } catch (e) { }
+      out.push({
+        k: 'due:' + d.id, kind: 'متأخرات', name: d.name || '', phone: d.phone || '',
+        txt: 'حضرتك، على ' + (d.name || '') + ' متأخرات ' + money(d.due) + ' في ' + centerName() +
+          '. تقدر تدفع في السنتر أو تحوّل، ولو حصل دفع قبل كده ابعتلنا.' + (stmt ? '\nكشف الحساب: ' + stmt : '')
+      });
+    });
+    return out;
+  };
+
+  window.outboxSheet = function () {
+    var items = window.outItems(), sent = outToday();
+    var done = items.filter(function (x) { return sent[x.k]; }).length;
+    var left = items.length - done;
+    var h = sheetHead('صندوق رسايل النهاردة') +
+      '<div class="stat-grid mb8">' +
+      '<div class="stat"><div class="k">رسايل النهاردة</div><div class="v">' + arNum(items.length) + '</div></div>' +
+      '<div class="stat ok"><div class="k">اتبعت</div><div class="v">' + arNum(done) + '</div></div>' +
+      '<div class="stat brand"><div class="k">فاضل</div><div class="v">' + arNum(left) + '</div></div>' +
+      '<div class="stat"><div class="k">التاريخ</div><div class="v" style="font-size:14px">' + esc(todayLong()) + '</div></div>' +
+      '</div>';
+    if (!items.length) {
+      h += '<div class="empty">مفيش رسايل مطلوبة النهاردة: مفيش غياب مسجل، ومفيش متأخرات مفتوحة.</div>';
+    } else {
+      h += '<div class="btn-row mb8"><button class="btn primary block" data-a="pro-out-next" type="button">' + (left ? 'ابعت اللي بعده (' + arNum(left) + ' فاضل)' : 'كل الرسايل اتبعتت') + '</button></div>';
+      h += '<div class="card tight">' + items.map(function (x) {
+        var on = !!sent[x.k];
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div>' +
+          '<div class="l-sub">' + esc(x.kind) + (x.phone ? ' · ' + esc(x.phone) : ' · مفيش رقم') + '</div></div>' +
+          (on ? '<span class="st done">اتبعت</span>'
+            : '<button class="btn sm soft" data-a="pro-out-send" data-k="' + attr(x.k) + '" type="button"' + (x.phone ? '' : ' disabled') + '>ابعت</button>') +
+          '</div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="hintline mt8">الإرسال بيتم من واتسابك إنت: التطبيق بيفتح المحادثة بالرسالة جاهزة وإنت بتدوس إرسال. مفيش رسالة بتتبعت لوحدها من غير رقم واتساب رسمي مدفوع.</div>' +
+      '<div class="btn-row mt8"><button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>';
+    openSheet(h, 'صندوق رسايل النهاردة');
+  };
+
+  window.proOutSend = function (key) {
+    var items = window.outItems();
+    var it = items.filter(function (x) { return x.k === key; })[0];
+    if (!it) { toast('الرسالة دي مش موجودة', true); return; }
+    var u = waUrl(it.phone, it.txt);
+    if (!u) { toast('مفيش رقم صحيح للطالب ده', true); return; }
+    outMark(key);
+    window.open(u, '_blank');
+    window.outboxSheet();
+    toast('اتفتح واتساب — دوس إرسال');
+  };
+  window.proOutNext = function () {
+    var items = window.outItems(), sent = outToday();
+    var next = items.filter(function (x) { return !sent[x.k] && x.phone; })[0];
+    if (!next) { toast('كل الرسايل اتبعتت النهاردة'); return; }
+    window.proOutSend(next.k);
+  };
+
+  /* ============================================================
+     الأزرار والأكشنز
+     ============================================================ */
+  var _more = window.appMoreButtons;
+  window.appMoreButtons = function () {
+    var h = '';
+    try { h = (typeof _more === 'function') ? _more() : ''; } catch (e) { h = ''; }
+    var n = 0;
+    try { var it = window.outItems(), sn = outToday(); n = it.filter(function (x) { return !sn[x.k] && x.phone; }).length; } catch (e) { n = 0; }
+    h += '<div class="btn-row mt8"><button class="btn primary block" data-a="pro-outbox" type="button">صندوق رسايل النهاردة' + (n ? ' (' + arNum(n) + ')' : '') + '</button></div>';
+    h += '<div class="btn-row mt8"><button class="btn block" data-a="mod" data-id="teachers" type="button">المدرسين وصفحة المدرس</button></div>';
+    return h;
+  };
+
+  var _row = window.appRowAction;
+  window.appRowAction = function (m, r) {
+    if (m && m.k === 'teachers') {
+      return { label: 'صفحة المدرس', title: 'صفحة المدرس', run: function () { window.proTeacherSheet(r.id); } };
+    }
+    try { return (typeof _row === 'function') ? _row(m, r) : null; } catch (e) { return null; }
+  };
+
+  var _fnb = window.fnbAct;
+  window.fnbAct = function (a, id, mk, el) {
+    switch (a) {
+      case 'pro-outbox': window.outboxSheet(); return true;
+      case 'pro-out-send': window.proOutSend(el.dataset.k || ''); return true;
+      case 'pro-out-next': window.proOutNext(); return true;
+      case 'pro-teacher-open': { var l1 = window.teacherLink(id); if (l1) window.open(l1, '_blank'); return true; }
+      case 'pro-teacher-copy': { var l2 = window.teacherLink(id); if (l2 && typeof copyText === 'function') { copyText(l2); toast('اللينك اتنسخ'); } return true; }
+      case 'pro-teacher-wa': {
+        var t = mrec('teachers', id); if (!t) return true;
+        var l3 = window.teacherLink(id);
+        var u = waUrl(t.phone, 'صفحتك باسمك على ' + centerName() + ':\n' + l3);
+        if (!u) { toast('مفيش رقم للمدرس', true); return true; }
+        window.open(u, '_blank');
+        return true;
+      }
+    }
+    try { return (typeof _fnb === 'function') ? _fnb(a, id, mk, el) : false; } catch (e) { return false; }
+  };
+})();
