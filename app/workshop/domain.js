@@ -26,6 +26,14 @@ window.DOMAIN = {
     ],
     payments: [ { r: 3, amount: 6500, daysAgo: 8 }, { r: 1, amount: 1000, daysAgo: 4 } ],
     mods: {
+      procs: [
+        { name: 'صيانة دورية', price: 500 },
+        { name: 'تغيير زيت وفلاتر', price: 900 },
+        { name: 'ترصيص وضبط زوايا', price: 350 },
+        { name: 'فحص كمبيوتر', price: 250 },
+        { name: 'سمكرة ودهان', price: 4500 },
+        { name: 'شحن فريون تكييف', price: 900 }
+      ],
         parts: [
         { name: 'فلتر زيت', qty: 8, min: 3, cost: 250, price: 450 },
         { name: 'تيل فرامل', qty: 4, min: 2, cost: 700, price: 1100 },
