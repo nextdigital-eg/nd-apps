@@ -1128,14 +1128,14 @@ else boot();
     };
   }
   window.teacherLink = function (tid) {
-    var t = mrec(tid);
+    var t = mrec('teachers', tid);
     if (!t) return '';
     var base = (typeof appBase === 'function' ? appBase() : location.href.replace(/[^/]*$/, ''));
     return base.replace(/\/?$/, '/') + 'teacher.html#d=' + b64u(JSON.stringify(teacherPayload(t)));
   };
 
   window.proTeacherSheet = function (tid) {
-    var t = mrec(tid);
+    var t = mrec('teachers', tid);
     if (!t) { toast('المدرس مش موجود', true); return; }
     var link = window.teacherLink(tid);
     var gs = teacherGroups(tid);
