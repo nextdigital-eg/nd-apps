@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8" id="themeColor">
+<title>سنتر المعرفة · نسخة المكان</title>
+
+
+
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Cairo";src:url("/fonts/cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("/fonts/cairo-latin.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+</head>
+<body>
+<script>window.CENTER = {"slug":"maarefa","nameAr":"سنتر المعرفة","nameEn":"Maarefa Center","tagAr":"حضانة وسنتر تعليمي — الإسكندرية","tagEn":"Nursery & learning center — الإسكندرية","letter":"س","brand":"#1d4ed8","brand2":"#1d4ed8","phone":"01041665487","addressAr":"الإسكندرية","addressEn":"الإسكندرية, Alexandria","teachers":[{"id":"t1","nameAr":"أ. محمد عبد الله","nameEn":"Mr. Mohamed Abdallah","subjectAr":"رياضيات","subjectEn":"Maths"},{"id":"t2","nameAr":"أ. هدى سامي","nameEn":"Ms. Hoda Sami","subjectAr":"علوم","subjectEn":"Science"},{"id":"t3","nameAr":"أ. كريم فؤاد","nameEn":"Mr. Karim Fouad","subjectAr":"إنجليزي","subjectEn":"English"}],"groups":[{"id":"g1","nameAr":"رياضيات — إعدادي","nameEn":"Maths — prep","teacherId":"t1","days":[0,2],"time":"16:00","duration":90,"fee":400},{"id":"g2","nameAr":"علوم — إعدادي","nameEn":"Science — prep","teacherId":"t2","days":[1,3],"time":"17:30","duration":90,"fee":400},{"id":"g3","nameAr":"إنجليزي — ثانوي","nameEn":"English — secondary","teacherId":"t3","days":[6],"time":"18:00","duration":120,"fee":500}]};</script>
+<div class="demo-contact"><span>واتساب:</span><b dir="ltr">0104 166 5487</b><a href="https://wa.me/201041665487?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" target="_blank" rel="noopener">افتح واتساب</a><span>في نسختك، الرقم ده رقمك انت</span></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" id="logo">س</span>
+      <div class="brandtext">
+        <strong id="centerName">سنتر المعرفة</strong>
+        <small id="centerTag"></small>
+      </div>
+    </div>
+    <div class="topactions">
+      <a class="ghostbtn" id="landingLink" href="../" title="landing">↗</a>
+      <button class="ghostbtn" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+  <main id="view" class="view"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden></div>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/store.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

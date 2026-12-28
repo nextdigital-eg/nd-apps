@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="مطعم النخلة">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(55 .5 .5)"><stop offset="0" stop-color="#836c13"/><stop offset="1" stop-color="#dbbb40"/></linearGradient><pattern id="pt" width="40" height="34" patternUnits="userSpaceOnUse"><path d="M20 3 37 31H3z" fill="none" stroke="#fff" stroke-width="1.8" opacity=".2"/></pattern></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#pt)"/>
+<g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(320,190)"><rect x="-52" y="-8" width="104" height="16" rx="8"/><path d="M-52-8v-14M-26-8v-14M0-8v-14M26-8v-14M52-8v-14" opacity=".7"/><path d="M-52 8v14M-26 8v14M0 8v14M26 8v14M52 8v14" opacity=".7"/></g>
+<g transform="translate(24,24)"><rect width="86" height="38" rx="19" fill="rgba(255,255,255,.92)"/><text x="43" y="26" text-anchor="middle" font-family="Cairo, sans-serif" font-size="20" font-weight="700" fill="#836c13">مطعم</text></g>
+</svg>

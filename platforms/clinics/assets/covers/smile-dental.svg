@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="سمايل دنتال">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(55 .5 .5)"><stop offset="0" stop-color="#5a13d6"/><stop offset="1" stop-color="#a87fee"/></linearGradient><pattern id="pt" width="40" height="34" patternUnits="userSpaceOnUse"><path d="M20 3 37 31H3z" fill="none" stroke="#fff" stroke-width="1.8" opacity=".2"/></pattern></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#pt)"/>
+<g transform="translate(640,0) scale(-1,1)"><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(320,190)"><path d="M-34-40c-22 0-30 22-24 46 6 22 10 40 22 40 10 0 10-22 20-22s10 22 20 22c12 0 16-18 22-40 6-24-2-46-24-46-14 0-18 8-18 8s-4-8-18-8z"/></g></g>
+<g transform="translate(24,24)"><rect width="86" height="38" rx="19" fill="rgba(255,255,255,.92)"/><text x="43" y="26" text-anchor="middle" font-family="Cairo, sans-serif" font-size="20" font-weight="700" fill="#5a13d6">عيادة</text></g>
+</svg>

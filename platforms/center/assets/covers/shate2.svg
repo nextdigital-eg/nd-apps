@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="سنتر الشاطئ">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(46 .5 .5)"><stop offset="0" stop-color="#a813d6"/><stop offset="1" stop-color="#d47fee"/></linearGradient><pattern id="pt" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14q14-12 28 0t28 0" fill="none" stroke="#fff" stroke-width="2" opacity=".2"/></pattern></defs>
+<rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#pt)"/>
+<g transform="translate(640,0) scale(-1,1)"><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M150 160q80-36 160 0v128q-80-36-160 0z" fill="rgba(255,255,255,.14)"/>
+   <path d="M490 160q-80-36-160 0v128q80-36 160 0z" fill="rgba(255,255,255,.14)"/>
+   <path d="M320 158v130"/>
+   <path d="M508 116l72 72-108 38 36-110z" fill="rgba(255,255,255,.2)"/>
+   <path d="M120 316h170M380 322h170" opacity=".5"/>
+ </g></g>
+<g transform="translate(24,24)"><rect width="86" height="38" rx="19" fill="rgba(255,255,255,.92)"/><text x="43" y="26" text-anchor="middle" font-family="Cairo, sans-serif" font-size="20" font-weight="700" fill="#a813d6">سنتر</text></g>
+</svg>
