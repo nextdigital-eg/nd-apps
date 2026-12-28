@@ -85,7 +85,7 @@
     var name = (document.querySelector('.brand-name, header h1, .app-name') || {}).textContent || 'التطبيق';
     wrap.innerHTML =
       '<div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px 18px;box-shadow:0 18px 50px rgba(15,23,42,.28);font-family:system-ui,-apple-system,\'Segoe UI\',sans-serif">' +
-      '<div style="font:800 17px/1.5 system-ui,sans-serif;color:#0f172a;margin-bottom:6px">أهلاً بك في ' + String(name).trim().slice(0, 40) + '</div>' +
+      '<div style="font:800 17px/1.5 system-ui,sans-serif;color:#0f172a;margin-bottom:6px">أهلاً بيك في ' + String(name).trim().slice(0, 40) + '</div>' +
       '<div style="font:400 13.5px/1.7 system-ui,sans-serif;color:#475569;margin-bottom:16px">التطبيق لسه فاضي. تحب تشوفه شغال ببيانات نموذجية الأول، ولا تبدأ ببيانات محلك؟</div>' +
       '<button id="ndw-demo" type="button" style="width:100%;border:0;border-radius:12px;padding:13px;font:800 14px system-ui,sans-serif;color:#fff;background:' + brand + ';cursor:pointer;margin-bottom:9px">شوف ديمو ببيانات نموذجية</button>' +
       '<button id="ndw-start" type="button" style="width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:13px;font:800 14px system-ui,sans-serif;color:#0f172a;background:#fff;cursor:pointer">ابدأ ببياناتي</button>' +
