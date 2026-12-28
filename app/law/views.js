@@ -428,6 +428,7 @@ function tabDefs() {
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
+  if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: TAB_ICON.more });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return dedupeTabIcons(out);
@@ -704,6 +705,8 @@ function viewMore() {
     (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
     (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
+    (typeof sxOn === 'function' && sxOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="sx-tab" type="button">' + esc((sxCfg().terms && sxCfg().terms.title) || 'تقارير') + '</button></div>' : '') +
+    (typeof sxAbout === 'function' && typeof sxOn === 'function' && sxOn() ? sxAbout() : '') +
     (typeof fnbAbout === 'function' && typeof fnbOn === 'function' && fnbOn() ? fnbAbout() : '') +
     (typeof appAbout === 'function' ? appAbout() : '') +
     (typeof window !== 'undefined' && typeof window.storeMoreButton === 'function' ? window.storeMoreButton() : '') +
@@ -781,6 +784,7 @@ function render(keep) {
   else if (UI.tab === 'fnb' && typeof viewFnb === 'function') v.innerHTML = viewFnb();
   else if (UI.tab === 'kds' && typeof viewKds === 'function') v.innerHTML = viewKds();
   else if (UI.tab === 'fnbrec' && typeof fnbRecipesView === 'function') v.innerHTML = fnbRecipesView();
+  else if (UI.tab === 'sx' && typeof viewSx === 'function') v.innerHTML = viewSx();
   else if (UI.tab === 'risk' && typeof viewRisk === 'function') v.innerHTML = viewRisk();
   else if (UI.tab === 'campaigns') v.innerHTML = viewCampaigns();
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
