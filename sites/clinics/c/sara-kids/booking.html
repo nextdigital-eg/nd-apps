@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7A6E">
+<title>عيادة د. سارة فؤاد · احجز موعد</title>
+<style>
+  :root{--ink:#0F172A;--t2:#475569;--t3:#64748B;--line:#E2E8F0;--bg:#F6F7F9;--card:#fff;--brand:#0E7A6E;--brand2:#0B5F56}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Sans Arabic',Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6}
+  header{background:var(--brand);color:#fff;padding:16px}
+  header h1{margin:0;font-size:18px}
+  header .sub{font-size:12.5px;opacity:.9;margin-top:2px}
+  .wrap{max-width:680px;margin:0 auto;padding:14px 16px 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:15px;margin:0 0 10px}
+  .days{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+  .day{flex:none;min-width:74px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 8px;text-align:center;cursor:pointer;font:inherit}
+  .day b{display:block;font-size:14px}
+  .day span{font-size:11.5px;color:var(--t3)}
+  .day[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .day[aria-pressed="true"] span{color:rgba(255,255,255,.85)}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 6px;font:inherit;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+  .slot[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .slot:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+  label{display:block;font-size:12.5px;color:var(--t2);margin:10px 0 4px}
+  input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+  .go{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:14px;margin-top:12px;cursor:pointer}
+  .go:disabled{opacity:.5}
+  .msg{font-size:12.5px;color:var(--brand2);min-height:18px;margin-top:8px}
+  .empty{color:var(--t3);font-size:13.5px}
+  .done{background:#E7F2F0;border:1px solid #BFE0D9;border-radius:12px;padding:14px;font-size:14px;display:none}
+  .done b{display:block;font-size:16px;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 4px;text-align:right;border-bottom:1px solid #F1F5F9}
+  th{color:var(--t3);font-weight:400}
+.hero .cta{flex-wrap:wrap}.hero .cta .btn{flex:1 1 44%;min-width:0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="clinicName">—</h1>
+  <div class="sub" id="clinicMeta"></div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>اختار اليوم</h2>
+    <div class="days" id="days"></div>
+    <h2 style="margin-top:14px">المواعيد المتاحة</h2>
+    <div class="slots" id="slots"></div>
+    <p class="empty" id="slotNote"></p>
+  </div>
+
+  <div class="card" id="formCard" style="display:none">
+    <h2>بياناتك</h2>
+    <label>الاسم</label><input id="name" placeholder="الاسم">
+    <label>الموبايل</label><input id="phone" inputmode="tel" placeholder="01xxxxxxxxx">
+    <label>ملاحظات (اختياري)</label><textarea id="note" rows="2" placeholder="سبب الزيارة، إلخ"></textarea>
+    <button class="go" id="confirm">أكّد الحجز</button>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <div class="done" id="done"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CLINIC = { name: "عيادة د. سارة فؤاد", slug: "sara-kids", wa: "201041665487", price: "", hours: { from: 10, to: 18 }, step: 30 };
+  var KEY = 'clinic.bookings.v1.' + CLINIC.slug;
+
+  function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 500))); } catch (e) {} }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmtTime(h, m) {
+    var suffix = h < 12 ? 'ص' : 'م';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return hh + ':' + pad(m) + ' ' + suffix;
+  }
+  function slotsFor(dateStr) {
+    var out = [];
+    for (var h = CLINIC.hours.from; h < CLINIC.hours.to; h++) {
+      for (var m = 0; m < 60; m += CLINIC.step) out.push({ h: h, m: m, label: fmtTime(h, m), id: pad(h) + ':' + pad(m) });
+    }
+    return out;
+  }
+
+  document.getElementById('clinicName').textContent = CLINIC.name;
+  function fmtH(h){var ap=h<12?'ص':'م';var hh=h%12;if(hh===0)hh=12;return hh+':00 '+ap;}
+  document.getElementById('clinicMeta').textContent = [CLINIC.price, fmtH(CLINIC.hours.from) + ' – ' + fmtH(CLINIC.hours.to)].filter(Boolean).join(' · ');
+
+  var state = { date: null, slot: null };
+  var days = document.getElementById('days');
+  var slotsBox = document.getElementById('slots');
+  var note = document.getElementById('slotNote');
+  var formCard = document.getElementById('formCard');
+  var msg = document.getElementById('msg');
+  var done = document.getElementById('done');
+
+  var DAYNAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var daysList = [];
+  for (var i = 0; i < 14; i++) { var d = new Date(today.getTime() + i * 86400000); daysList.push(d); }
+
+  days.innerHTML = daysList.map(function (d, i) {
+    return '<button class="day" data-day="' + i + '" aria-pressed="false"><b>' + (i === 0 ? 'النهاردة' : DAYNAMES[d.getDay()]) + '</b><span>' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '</span></button>';
+  }).join('');
+
+  days.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-day]');
+    if (!b) return;
+    var idx = +b.getAttribute('data-day');
+    state.date = dayKey(daysList[idx]);
+    state.slot = null;
+    Array.prototype.forEach.call(days.querySelectorAll('.day'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    renderSlots();
+  });
+
+  function renderSlots() {
+    var bookings = read().filter(function (b) { return b.date === state.date; });
+    var taken = {};
+    bookings.forEach(function (b) { taken[b.slot] = true; });
+    var now = new Date();
+    var isToday = state.date === dayKey(now);
+    var list = slotsFor(state.date);
+    slotsBox.innerHTML = list.map(function (s) {
+      var past = isToday && (s.h < now.getHours() || (s.h === now.getHours() && s.m <= now.getMinutes()));
+      var off = past || taken[s.id];
+      return '<button class="slot" data-slot="' + s.id + '" ' + (off ? 'disabled' : '') + ' aria-pressed="false">' + s.label + '</button>';
+    }).join('');
+    var free = list.filter(function (s) { return !taken[s.id]; }).length;
+    note.textContent = free ? '' : 'اليوم ده كامل. اختار يوم تاني.';
+    formCard.style.display = 'none';
+  }
+
+  slotsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-slot]');
+    if (!b || b.disabled) return;
+    state.slot = b.getAttribute('data-slot');
+    Array.prototype.forEach.call(slotsBox.querySelectorAll('.slot'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    formCard.style.display = 'block';
+    msg.textContent = '';
+    document.getElementById('confirm').disabled = false;
+  });
+
+  document.getElementById('confirm').onclick = function () {
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if (!state.date || !state.slot) { msg.textContent = 'اختار اليوم والموعد الأول.'; return; }
+    if (!name) { msg.textContent = 'اكتب اسمك.'; return; }
+    if (!/^01[0-9]{9}$/.test(phone)) { msg.textContent = 'اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01).'; return; }
+    var list = read();
+    if (list.some(function (b) { return b.date === state.date && b.slot === state.slot; })) {
+      msg.textContent = 'الموعد ده اتحجز في نفس اللحظة. اختار موعد تاني.';
+      renderSlots();
+      return;
+    }
+    var rec = { id: 'B' + Date.now().toString(36).toUpperCase(), date: state.date, slot: state.slot, name: name, phone: phone, note: document.getElementById('note').value.trim(), at: new Date().toISOString() };
+    list.unshift(rec);
+    write(list);
+    var label = slotsFor(state.date).filter(function (s) { return s.id === state.slot; })[0];
+    var text = 'حجز موعد — ' + CLINIC.name + '\n' +
+      'اليوم: ' + rec.date.split('-').reverse().join('/') + '\n' +
+      'الموعد: ' + (label ? label.label : rec.slot) + '\n' +
+      'الاسم: ' + rec.name + '\n' +
+      'الموبايل: ' + rec.phone +
+      (rec.note ? '\nملاحظات: ' + rec.note : '') +
+      '\nرقم الحجز: ' + rec.id;
+    window.open('https://wa.me/' + CLINIC.wa + '?text=' + encodeURIComponent(text), '_blank');
+    done.style.display = 'block';
+    done.innerHTML = '<b>تم الحجز ✔</b>اليوم: <span dir="ltr" style="unicode-bidi:isolate">' + rec.date.split('-').reverse().join('-') + '</span>' + ' · الموعد: ' + (label ? label.label : rec.slot) + '<br>رقم الحجز: ' + rec.id + '<br><span style="color:#475569;font-size:13px">الرسالة اتفتحت على واتساب نكست ديجيتال (نسخة تجريبية) — لو مفتحتش، اضغط زرار الواتساب في صفحة العيادة.</span>';
+    document.getElementById('confirm').disabled = true;
+    renderSlots();
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  /* شاشة العيادة: ?owner=1 */
+  if (/(^|[?&])owner=1/.test(location.search)) {
+    var all = read();
+    var todayKey = dayKey(new Date());
+    var todays = all.filter(function (b) { return b.date === todayKey; }).sort(function (a, b) { return a.slot < b.slot ? -1 : 1; });
+    document.getElementById('clinicName').textContent = 'حجوزات النهاردة — ' + CLINIC.name;
+    var upcoming = all.filter(function (b) { return b.date > todayKey; }).sort(function (a, b) { return (a.date + a.slot) < (b.date + b.slot) ? -1 : 1; });
+    function rows(list, withDate) {
+      return list.map(function (b) {
+        return '<tr>' + (withDate ? '<td dir="ltr" style="font-size:12px">' + b.date.split('-').reverse().join('-') + '</td>' : '') +
+          '<td>' + b.slot + '</td><td>' + b.name + '</td><td dir="ltr">' + b.phone + '</td><td>' + (b.note || '—') + '</td></tr>';
+      }).join('');
+    }
+    var head = '<thead><tr>' + (true ? '' : '') + '<th>الموعد</th><th>الاسم</th><th>الموبايل</th><th>ملاحظات</th></tr></thead>';
+    document.querySelector('.wrap').innerHTML =
+      '<div class="card"><h2>النهاردة <span dir="ltr" style="unicode-bidi:isolate">' + todayKey.split('-').reverse().join('-') + '</span> · ' + todays.length + ' حجز</h2>' +
+      (todays.length ? '<table>' + head + '<tbody>' + rows(todays, false) + '</tbody></table>' : '<p class="empty">مفيش حجوزات النهاردة.</p>') + '</div>' +
+      '<div class="card"><h2>الجاي (' + upcoming.length + ')</h2>' +
+      (upcoming.length ? '<table><thead><tr><th>اليوم</th><th>الموعد</th><th>الاسم</th><th>الموبايل</th><th>ملاحظات</th></tr></thead><tbody>' + rows(upcoming, true) + '</tbody></table>' : '<p class="empty">مفيش حجوزات جاية.</p>') +
+      '<p class="empty" style="margin-top:10px">إجمالي المحفوظ على الجهاز: ' + all.length + '</p></div>';
+  } else {
+    document.getElementById('days').querySelector('.day').click();
+  }
+})();
+</script>
+</body>
+</html>

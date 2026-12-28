@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7A6E">
+<title>جيم الميدان · الاشتراكات</title>
+<style>
+  :root{--ink:#0F172A;--t2:#475569;--t3:#64748B;--line:#E2E8F0;--bg:#F6F7F9;--card:#fff;--brand:#0E7A6E;--ok:#0B7A4B;--warn:#B45309;--bad:#B42318}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Sans Arabic',Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6}
+  header{background:var(--brand);color:#fff;padding:16px}
+  header h1{margin:0;font-size:18px}
+  header .sub{font-size:12.5px;opacity:.9;margin-top:2px}
+  .wrap{max-width:680px;margin:0 auto;padding:14px 16px 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:15px;margin:0 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:18px}
+  .stat span{font-size:11.5px;color:var(--t3)}
+  label{display:block;font-size:12.5px;color:var(--t2);margin:10px 0 4px}
+  input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .go{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:13px;margin-top:12px;cursor:pointer}
+  .go.sec{background:#F1F5F9;color:var(--ink)}
+  .msg{font-size:12.5px;color:var(--brand);min-height:18px;margin-top:8px}
+  .m{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #F1F5F9;padding:10px 0}
+  .m .g{flex:1;min-width:0}
+  .m .n{font-weight:700;font-size:14.5px}
+  .m .d{font-size:12.5px;color:var(--t3)}
+  .pill{font-size:11.5px;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .pill.ok{background:#E7F5EE;color:var(--ok)}
+  .pill.warn{background:#FEF3E2;color:var(--warn)}
+  .pill.bad{background:#FDECEA;color:var(--bad)}
+  .acts{display:flex;gap:6px;margin-top:6px}
+  .acts button{font:inherit;font-size:12px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .empty{color:var(--t3);font-size:13.5px}
+.hero .cta{flex-wrap:wrap}.hero .cta .btn{flex:1 1 44%;min-width:0}
+</style>
+</head>
+<body><div style="background:#FFF7ED;border-bottom:1px solid #FED7AA;color:#9A3412;padding:9px 14px;font-size:13px;line-height:1.5;text-align:center">نسخة تجريبية للعرض · البيانات والأسعار للتوضيح بس ومش أسعار البيزنس</div>
+<header>
+  <h1 id="gymName">—</h1>
+  <div class="sub" id="gymMeta"></div>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="sActive">0</b><span>مشترك ساري</span></div>
+    <div class="stat"><b id="sSoon">0</b><span>بينتهي خلال 7 أيام</span></div>
+    <div class="stat"><b id="sMoney">0</b><span>تحصيل الشهر (ج.م)</span></div>
+  </div>
+
+  <div class="card">
+    <h2>إضافة مشترك</h2>
+    <div class="row">
+      <div><label>الاسم</label><input id="name" placeholder="اسم المشترك"></div>
+      <div><label>الموبايل</label><input id="phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div class="row">
+      <div><label>الباقة</label>
+        <select id="plan">
+          <option value="1">شهري</option>
+          <option value="3">3 شهور</option>
+          <option value="12">سنة</option>
+        </select>
+      </div>
+      <div><label>المبلغ المدفوع (ج.م)</label><input id="amount" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <label>تاريخ البداية (يوم-شهر-سنة)</label><input id="start" type="text" inputmode="numeric" placeholder="يوم-شهر-سنة" autocomplete="off">
+    <button class="go" id="add">أضف المشترك</button>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <div class="card">
+    <h2>المشتركين</h2>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var GYM = { name: "جيم الميدان", slug: "midangym", wa: "201041665487", price: 600 };
+  var KEY = 'gym.members.v1.' + GYM.slug;
+  function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 1000))); } catch (e) {} }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addMonths(dateStr, months) {
+    var d = new Date(dateStr + 'T12:00:00');
+    d.setMonth(d.getMonth() + months);
+    return iso(d);
+  }
+  function dmy(iso) { if (!iso) return ''; var p = String(iso).split('-'); return p[2] + '-' + p[1] + '-' + p[0]; }
+  function parseDMY(s) {
+    var m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var d = +m[1], mo = +m[2], y = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return y + '-' + pad(mo) + '-' + pad(d);
+  }
+  function dmy(iso) { if (!iso) return ''; var p = String(iso).split('-'); return p[2] + '-' + p[1] + '-' + p[0]; }
+  function parseDMY(s) {
+    var m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var d = +m[1], mo = +m[2], y = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return y + '-' + pad(mo) + '-' + pad(d);
+  }
+  function daysLeft(end) {
+    var e = new Date(end + 'T12:00:00'), n = new Date(); n.setHours(12, 0, 0, 0);
+    return Math.round((e - n) / 86400000);
+  }
+  function money(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+
+  document.getElementById('gymName').textContent = GYM.name;
+  document.getElementById('gymMeta').textContent = GYM.price ? ('الاشتراك من ' + GYM.price + ' ج.م') : '';
+  var startEl = document.getElementById('start');
+  startEl.value = dmy(iso(new Date()));
+  document.getElementById('amount').placeholder = String(GYM.price || 0);
+
+  function render() {
+    var all = read();
+    var active = all.filter(function (m) { return daysLeft(m.end) >= 0; });
+    var soon = all.filter(function (m) { var d = daysLeft(m.end); return d >= 0 && d <= 7; });
+    var month = iso(new Date()).slice(0, 7);
+    var money2 = all.filter(function (m) { return (m.paidAt || '').slice(0, 7) === month; })
+                    .reduce(function (s2, m) { return s2 + Number(m.amount || 0); }, 0);
+    document.getElementById('sActive').textContent = active.length;
+    document.getElementById('sSoon').textContent = soon.length;
+    document.getElementById('sMoney').textContent = money(money2);
+    var box = document.getElementById('list');
+    if (!all.length) { box.innerHTML = '<p class="empty">لسه مفيش مشتركين.</p>'; return; }
+    box.innerHTML = all.slice().sort(function (a, b) { return (a.end < b.end ? -1 : 1); }).map(function (m, i) {
+      var d = daysLeft(m.end);
+      var cls = d < 0 ? 'bad' : (d <= 7 ? 'warn' : 'ok');
+      var label = d < 0 ? ('منتهي من ' + Math.abs(d) + ' يوم') : ('باقي ' + d + ' يوم');
+      return '<div class="m"><div class="g"><div class="n">' + m.name + '</div>' +
+        '<div class="d">' + (m.plan === 1 ? 'شهري' : m.plan === 3 ? '3 شهور' : 'سنة') + ' · من <span dir="ltr" style="unicode-bidi:isolate">' + dmy(m.start) + '</span> لـ <span dir="ltr" style="unicode-bidi:isolate">' + dmy(m.end) + '</span> · ' + money(m.amount) + ' ج.م</div>' +
+        '<div class="acts"><button data-renew="' + m.id + '">تحديد التجديد</button>' +
+        '<button data-wa="' + m.id + '">تذكير واتساب</button>' +
+        '<button data-del="' + m.id + '">حذف</button></div></div>' +
+        '<span class="pill ' + cls + '">' + label + '</span></div>';
+    }).join('');
+  }
+
+  document.getElementById('list').addEventListener('click', function (e) {
+    var r = e.target.closest('[data-renew]'), w = e.target.closest('[data-wa]'), d = e.target.closest('[data-del]');
+    var all = read();
+    if (r) {
+      var m = all.filter(function (x) { return x.id === r.getAttribute('data-renew'); })[0];
+      if (!m) return;
+      m.start = m.end; m.end = addMonths(m.end, m.plan); m.paidAt = new Date().toISOString();
+      write(all); render(); return;
+    }
+    if (w) {
+      var m2 = all.filter(function (x) { return x.id === w.getAttribute('data-wa'); })[0];
+      if (!m2) return;
+      var dl = daysLeft(m2.end);
+      var txt = 'تذكير اشتراك — ' + GYM.name + '\n' +
+        'الاسم: ' + m2.name + '\n' +
+        'الاشتراك بينتهي: ' + dmy(m2.end).replace(/-/g, '/') + (dl >= 0 ? ' (باقي ' + dl + ' يوم)' : ' (منتهي)') + '\n' +
+        'الباقة: ' + (m2.plan === 1 ? 'شهري' : m2.plan === 3 ? '3 شهور' : 'سنة') +
+        '\nللتجديد كلّمنا.';
+      window.open('https://wa.me/' + (m2.phone || GYM.wa) + '?text=' + encodeURIComponent(txt), '_blank');
+      return;
+    }
+    if (d) {
+      var id = d.getAttribute('data-del');
+      write(read().filter(function (x) { return x.id !== id; })); render();
+    }
+  });
+
+  document.getElementById('add').onclick = function () {
+    var msg = document.getElementById('msg');
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var plan = Number(document.getElementById('plan').value);
+    var amount = Number(document.getElementById('amount').value || GYM.price || 0);
+    var start = parseDMY(startEl.value);
+    if (!start) { msg.textContent = 'التاريخ لازم يكون يوم-شهر-سنة، مثال 28-12-2026.'; return; }
+    if (!name) { msg.textContent = 'اكتب اسم المشترك.'; return; }
+    if (phone && !/^01[0-9]{9}$/.test(phone)) { msg.textContent = 'رقم الموبايل مش صح (11 رقم يبدأ بـ 01).'; return; }
+    var all = read();
+    all.unshift({ id: 'M' + Date.now().toString(36).toUpperCase(), name: name, phone: phone, plan: plan, amount: amount, start: start, end: addMonths(start, plan), paidAt: new Date().toISOString() });
+    write(all); render();
+    document.getElementById('name').value = ''; document.getElementById('phone').value = '';
+    msg.innerHTML = 'اتضاف. الاشتراك بينتهي <span dir="ltr" style="unicode-bidi:isolate">' + dmy(addMonths(start, plan)) + '</span>.';
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
