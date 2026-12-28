@@ -25,7 +25,7 @@ img{max-width:100%;height:auto;display:block}
 .top .sub{color:var(--text-2);font-size:var(--fs-small);margin:2px 0 0;text-align:start}
 .tools{display:flex;gap:10px;margin:8px 0 12px}
 .search{position:relative;flex:1}
-.search input{width:100%;height:var(--tap);border:1.5px solid var(--line);border-radius:var(--r-btn);background:var(--surface);font-family:inherit;font-size:var(--fs-body);color:var(--ink);padding:0 44px 0 14px}
+.search input{width:100%;height:var(--tap);border:1.5px solid var(--line);border-radius:var(--r-btn);background:var(--surface);font-family:inherit;font-size:var(--fs-body);color:var(--ink);padding:0 14px 0 44px}
 .search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,122,110,.16)}
 .search svg{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
 select.sort{height:var(--tap);min-width:112px;border:1.5px solid var(--line);border-radius:var(--r-btn);background:var(--surface);font-family:inherit;font-size:var(--fs-small);font-weight:600;color:var(--ink);padding:0 10px}
@@ -113,6 +113,7 @@ body{padding-bottom:0}
 body{padding-bottom:88px}
 @media(max-width:340px){.cbar .cnum b{font-size:15px}.cbar{gap:8px}.cbar .cacts{gap:6px}}
 .hero .cta{flex-wrap:wrap}.hero .cta .btn{flex:1 1 44%;min-width:0}
+.card .tile{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
 </style>
 </head><body><div class="wrap">
 <div class="top"><div><h1>جيملي</h1><p class="sub">دليل جيمات بصفحة وبيانات واتساب</p></div></div>
@@ -188,4 +189,16 @@ function apply(){var term=(q.value||'').trim().toLowerCase(),shown=0;
 q.addEventListener('input',apply);sort.addEventListener('change',apply);
 chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;active=b.dataset.chip;[].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===b))});apply();});
 })();
-</script><nav class="cbar" aria-label="اطلب عرض"><a class="btn" style="flex:1;text-decoration:none" href="quote.html">اطلب موقع زي ده</a></nav></body></html>
+</script><nav class="cbar" aria-label="اطلب عرض"><a class="btn" style="flex:1;text-decoration:none" href="quote.html">اطلب موقع زي ده</a></nav>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.card').forEach(function(c){
+    var n=(c.getAttribute('data-name')||'').trim();
+    var nm=c.querySelector('.name');
+    if(!n||!nm||nm.querySelector('.tile'))return;
+    var t=document.createElement('span');t.className='tile';t.textContent=n.charAt(0);
+    t.setAttribute('aria-hidden','true');nm.insertBefore(t,nm.firstChild);
+  });
+});
+</script>
+</body></html>
