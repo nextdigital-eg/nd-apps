@@ -5,16 +5,17 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["stock", "low", "expiry", "margin", "bands", "topitems", "types", "cust_customers", "salestop", "salesmonth"],
+  screens: ["stock", "low", "expiry", "margin", "price_items", "topitems", "reg_items", "cust_customers", "reg_customers", "salestop", "salesmonth"],
   src: [],
   terms: {
   "stock": "المخزون وقيمته",
   "low": "أصناف تحت الحد",
   "expiry": "الصلاحية",
   "margin": "هامش الربح",
-  "bands": "شرائح سعر البيع",
+  "price_items": "أسعار الأصناف",
   "topitems": "أعلى الأصناف سعرًا",
-  "types": "تصنيف الأصناف",
+  "reg_items": "سجل الأصناف",
+  "reg_customers": "سجل العملاء",
   "cust_customers": "أعلى العملاء",
   "salestop": "أعلى الأصناف مبيعًا",
   "salesmonth": "بيع آخر ٦ شهور",
@@ -25,9 +26,10 @@ var SX_CONF = {
   "أصناف تحت الحد الأدنى — أصناف تحت الحد",
   "الصلاحية والمنتهي — الصلاحية",
   "هامش الربح لكل صنف — هامش الربح",
-  "شرائح قيمة الحالة — شرائح سعر البيع",
+  "أسعار الأصناف وهامشها — أسعار الأصناف",
   "أعلى الأصناف سعرًا",
-  "توزيع أنواع الحالات — تصنيف الأصناف",
+  "سجل الأصناف وحالاتها — سجل الأصناف",
+  "سجل العملاء وحالاتهم — سجل العملاء",
   "أعلى العملاء صرفًا — أعلى العملاء",
   "أعلى الأصناف مبيعًا",
   "بيع آخر ٦ شهور"
@@ -476,13 +478,14 @@ function viewSx_stock() { return sxStock("stock", "المخزون وقيمته")
 function viewSx_low() { return sxLow("low", "أصناف تحت الحد"); }
 function viewSx_expiry() { return sxExpiry("expiry", "الصلاحية"); }
 function viewSx_margin() { return sxMargin("margin", "هامش الربح"); }
-function viewSx_bands() { return sxBands("bands", "شرائح سعر البيع"); }
+function viewSx_price_items() { return sxPrice(["items"], "price_items", "أسعار الأصناف"); }
 function viewSx_topitems() { return sxTopItems("topitems", "أعلى الأصناف سعرًا"); }
-function viewSx_types() { return sxTypes("types", "تصنيف الأصناف"); }
+function viewSx_reg_items() { return sxReg(["items"], "reg_items", "سجل الأصناف"); }
+function viewSx_reg_customers() { return sxReg(["customers"], "reg_customers", "سجل العملاء"); }
 function viewSx_cust_customers() { return sxCust(["customers"], "cust_customers", "أعلى العملاء"); }
 function viewSx_salestop() { return sxSalesTop("salestop", "أعلى الأصناف مبيعًا"); }
 function viewSx_salesmonth() { return sxSalesMonthly("salesmonth", "بيع آخر ٦ شهور"); }
-var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, expiry: viewSx_expiry, margin: viewSx_margin, bands: viewSx_bands, topitems: viewSx_topitems, types: viewSx_types, cust_customers: viewSx_cust_customers, salestop: viewSx_salestop, salesmonth: viewSx_salesmonth };
+var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, expiry: viewSx_expiry, margin: viewSx_margin, price_items: viewSx_price_items, topitems: viewSx_topitems, reg_items: viewSx_reg_items, reg_customers: viewSx_reg_customers, cust_customers: viewSx_cust_customers, salestop: viewSx_salestop, salesmonth: viewSx_salesmonth };
 
 function viewSx() {
   var c = sxCfg(), parts = [];

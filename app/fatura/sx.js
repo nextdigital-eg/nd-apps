@@ -5,13 +5,13 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "bands", "focus", "monthly", "aging", "attown", "cust_invoices", "reg_customers", "pay"],
+  screens: ["cases", "topcases", "reg_invoices", "pipe_invoices", "monthly", "aging", "attown", "cust_invoices", "reg_customers", "pay"],
   src: [],
   terms: {
   "cases": "الفواتير وقيمتها",
   "topcases": "أعلى الفواتير",
-  "bands": "شرائح قيمة الفاتورة",
-  "focus": "تركيز الإيراد",
+  "reg_invoices": "سجل الفواتير",
+  "pipe_invoices": "مسار الفواتير",
   "monthly": "حركة آخر ٦ شهور",
   "aging": "فواتير قديمة",
   "attown": "المدفوع والمتأخر",
@@ -23,8 +23,8 @@ var SX_CONF = {
   features: [
   "عدد السجلات وقيمتها ومتوسطها — الفواتير وقيمتها",
   "أعلى ٨ سجلات قيمة — أعلى الفواتير",
-  "شرائح القيمة — شرائح قيمة الفاتورة",
-  "تركيز الإيراد",
+  "كل الفواتير وحالاتها — سجل الفواتير",
+  "مسار الفواتير: مدفوعة وجزئية وغير مدفوعة — مسار الفواتير",
   "حركة آخر ٦ شهور",
   "سجلات قديمة محتاجة متابعة — فواتير قديمة",
   "المنتهي والملغي — المدفوع والمتأخر",
@@ -331,7 +331,7 @@ function sxCust(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش عملاء مسجلين.');
-  var list = sxGroup(all, function (r) { return r.cname || r.clinic || r.name || r.customer || r.patient || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.clinic || r.name || r.customer || r.patient || ''; }, sxVal);
   return '<div class="sec">' + head + sxStats([
     ['عدد العملاء', sxA(list.length)],
     ['إجمالي القيمة', sxM(list.reduce(function (a, b) { return a + b.v; }, 0)) + ' ج.م']
@@ -548,15 +548,80 @@ function sxAttOwn(key, def) {
 
 function viewSx_cases() { return sxCases("cases", "الفواتير وقيمتها"); }
 function viewSx_topcases() { return sxTopCases("topcases", "أعلى الفواتير"); }
-function viewSx_bands() { return sxBands("bands", "شرائح قيمة الفاتورة"); }
-function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+/* مسار الفواتير — بالحالات العربية اللي في إعدادات موديول الفواتير */
+function sxInvStatuses() {
+  var ms = [], i;
+  try { ms = (typeof D === 'function' && D() && D().modules) || []; } catch (e) { ms = []; }
+  for (i = 0; i < ms.length; i++) if (ms[i] && ms[i].k === 'invoices' && ms[i].statuses) return ms[i].statuses;
+  return [];
+}
+function sxInvPipe(key, def) {
+  var all = sxMod('invoices'), sts = sxInvStatuses(), i, by = {}, label = {}, tone = {};
+  var head = sxHead(key, def, sxA(all.length) + ' فاتورة');
+  if (!all.length) return sxEmpty(head, 'مفيش فواتير مسجلة.');
+  for (i = 0; i < sts.length; i++) { label[sts[i].k] = sts[i].label || sts[i].k; tone[sts[i].k] = sts[i].tone || ''; }
+  for (i = 0; i < all.length; i++) {
+    var k = String(all[i].status || 'unpaid'), v = sxVal(all[i]);
+    by[k] = by[k] || { c: 0, v: 0 };
+    by[k].c++; by[k].v += v;
+  }
+  var keys = Object.keys(by);
+  var list = keys.map(function (k) {
+    return { n: label[k] || k, v: by[k].v, t: sxM(by[k].v) + ' ج.م · ' + sxA(by[k].c) + ' فاتورة' };
+  }).sort(function (a, b) { return b.v - a.v; });
+  var paid = 0, paidC = 0, openV = 0, openC = 0;
+  for (i = 0; i < keys.length; i++) {
+    if (tone[keys[i]] === 'done') { paid += by[keys[i]].v; paidC += by[keys[i]].c; }
+    else { openV += by[keys[i]].v; openC += by[keys[i]].c; }
+  }
+  return '<div class="sec">' + head + sxStats([
+    ['مدفوعة', sxM(paid) + ' ج.م'],
+    ['عدد المدفوعة', sxA(paidC)],
+    ['مفتوح (متأخر وجزئي)', sxM(openV) + ' ج.م'],
+    ['عدد المفتوح', sxA(openC)]
+  ]) + sxBars(list, 'ج.م') + '</div>';
+}
+
+function viewSx_reg_invoices() { return sxReg(["invoices"], "reg_invoices", "سجل الفواتير"); }
+function viewSx_pipe_invoices() { return sxInvPipe("pipe_invoices", "مسار الفواتير"); }
 function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شهور"); }
 function viewSx_aging() { return sxAging("aging", "فواتير قديمة"); }
-function viewSx_attown() { return sxAttOwn("attown", "المدفوع والمتأخر"); }
+/* المدفوع والمتأخر — مبالغ من حالات موديول الفواتير + متأخر فوق ٣٠ يوم */
+function sxInvPaid(key, def) {
+  var all = sxMod('invoices'), sts = sxInvStatuses(), i, tone = {};
+  var head = sxHead(key, def, sxA(all.length) + ' فاتورة');
+  if (!all.length) return sxEmpty(head, 'مفيش فواتير مسجلة.');
+  for (i = 0; i < sts.length; i++) tone[sts[i].k] = sts[i].tone || '';
+  var paid = 0, part = 0, un = 0, over = 0, overC = 0, partC = 0, unC = 0;
+  for (i = 0; i < all.length; i++) {
+    var r = all[i], v = sxVal(r), k = String(r.status || 'unpaid'), tn = tone[k] || '';
+    if (tn === 'done') { paid += v; }
+    else {
+      if (tn === 'active') { part += v; partC++; } else { un += v; unC++; }
+      var d = sxDays(r.date);
+      if (d != null && d > 30) { over += v; overC++; }
+    }
+  }
+  var list = [
+    { n: 'مدفوعة', v: paid, t: sxM(paid) + ' ج.م' },
+    { n: 'مدفوعة جزئيًا', v: part, t: sxM(part) + ' ج.م · ' + sxA(partC) + ' فاتورة' },
+    { n: 'غير مدفوعة', v: un, t: sxM(un) + ' ج.م · ' + sxA(unC) + ' فاتورة' },
+    { n: 'متأخر فوق ٣٠ يوم', v: over, t: sxM(over) + ' ج.م · ' + sxA(overC) + ' فاتورة' }
+  ];
+  var tot = paid + part + un;
+  return '<div class="sec">' + head + sxStats([
+    ['المتحصل', sxM(paid) + ' ج.م'],
+    ['المتبقي', sxM(part + un) + ' ج.م'],
+    ['متأخر فوق ٣٠ يوم', sxM(over) + ' ج.م'],
+    ['نسبة التحصيل', sxPc(tot ? (paid / tot) * 100 : 0)]
+  ]) + sxBars(list, 'ج.م') + '</div>';
+}
+
+function viewSx_attown() { return sxInvPaid("attown", "المدفوع والمتأخر"); }
 function viewSx_cust_invoices() { return sxCust(["invoices"], "cust_invoices", "أعلى العملاء"); }
 function viewSx_reg_customers() { return sxReg(["customers"], "reg_customers", "سجل العملاء"); }
 function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, bands: viewSx_bands, focus: viewSx_focus, monthly: viewSx_monthly, aging: viewSx_aging, attown: viewSx_attown, cust_invoices: viewSx_cust_invoices, reg_customers: viewSx_reg_customers, pay: viewSx_pay };
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, reg_invoices: viewSx_reg_invoices, pipe_invoices: viewSx_pipe_invoices, monthly: viewSx_monthly, aging: viewSx_aging, attown: viewSx_attown, cust_invoices: viewSx_cust_invoices, reg_customers: viewSx_reg_customers, pay: viewSx_pay };
 
 function viewSx() {
   var c = sxCfg(), parts = [];
