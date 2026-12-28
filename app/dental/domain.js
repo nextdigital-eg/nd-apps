@@ -121,6 +121,8 @@ window.DOMAIN = {
   "sales": [],
   "att": [],
   "mods": {
+   "procs": [{"name": "كشف وتشخيص", "price": 200}, {"name": "حشو ضرس", "price": 800}, {"name": "علاج عصب", "price": 2500}, {"name": "تنظيف جير", "price": 600}, {"name": "خلع", "price": 450}, {"name": "تاج زيركون", "price": 4500}],
+   
    "appts": [
     {
      "r": 0,

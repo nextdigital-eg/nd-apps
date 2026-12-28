@@ -5,31 +5,31 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "top", "types", "monthly", "aging", "bands", "att_appts", "pipe_treatments", "price_procs", "focus"],
+  screens: ["cases", "top", "price_procs", "monthly", "aging", "bands", "att_appts", "pipe_treatments", "cust_treatments_appts", "focus"],
   src: ["treatments", "appts"],
   terms: {
   "cases": "الحالات وقيمتها",
   "top": "أعلى الحالات قيمة",
-  "types": "أنواع الحالات",
+  "price_procs": "قايمة الإجراءات والأسعار",
   "monthly": "حركة آخر ٦ شهور",
   "aging": "حالات محتاجة متابعة",
   "bands": "شرائح قيمة الحالة",
   "att_appts": "المواعيد: حضور وغياب",
   "pipe_treatments": "جلسات العلاج",
-  "price_procs": "قايمة الإجراءات والأسعار",
+  "cust_treatments_appts": "أعلى المرضى صرفًا",
   "focus": "تركيز الإيراد",
   "title": "تقارير عيادة برو"
 },
   features: [
   "عدد الحالات وقيمتها ومتوسطها — الحالات وقيمتها",
   "أعلى ٨ حالات قيمة — أعلى الحالات قيمة",
-  "توزيع أنواع الحالات — أنواع الحالات",
+  "الأسعار والتغطية — قايمة الإجراءات والأسعار",
   "حركة آخر ٦ شهور",
   "حالات قديمة محتاجة متابعة — حالات محتاجة متابعة",
   "شرائح قيمة الحالة",
   "المواعيد: حضور وغياب ونسبة الغياب — المواعيد: حضور وغياب",
   "مسار الطلبات وقيمة المفتوح — جلسات العلاج",
-  "الأسعار والتغطية — قايمة الإجراءات والأسعار",
+  "أعلى العملاء صرفًا — أعلى المرضى صرفًا",
   "تركيز الإيراد في أعلى ٣ — تركيز الإيراد"
 ]
 };
@@ -106,7 +106,7 @@ function sxGroup(list, keyFn, valFn) {
   return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
 }
 function sxTypeKey() {
-  var rs = sxSrc(), keys = ['case', 'diagnosis', 'test', 'animal', 'type', 'kind', 'unit', 'supplier'], i, j;
+  var rs = sxSrc(), keys = ['activity', 'subject', 'specialty', 'group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
   for (i = 0; i < keys.length; i++) {
     for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
   }
@@ -474,15 +474,15 @@ function sxTopItems(key, def) {
 
 function viewSx_cases() { return sxCases("cases", "الحالات وقيمتها"); }
 function viewSx_top() { return sxTopCases("top", "أعلى الحالات قيمة"); }
-function viewSx_types() { return sxTypes("types", "أنواع الحالات"); }
+function viewSx_price_procs() { return sxPrice(["procs"], "price_procs", "قايمة الإجراءات والأسعار"); }
 function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شهور"); }
 function viewSx_aging() { return sxAging("aging", "حالات محتاجة متابعة"); }
 function viewSx_bands() { return sxBands("bands", "شرائح قيمة الحالة"); }
 function viewSx_att_appts() { return sxAtt(["appts"], "att_appts", "المواعيد: حضور وغياب"); }
 function viewSx_pipe_treatments() { return sxPipe(["treatments"], "pipe_treatments", "جلسات العلاج"); }
-function viewSx_price_procs() { return sxPrice(["procs"], "price_procs", "قايمة الإجراءات والأسعار"); }
+function viewSx_cust_treatments_appts() { return sxCust(["treatments", "appts"], "cust_treatments_appts", "أعلى المرضى صرفًا"); }
 function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
-var SX_VIEWS = { cases: viewSx_cases, top: viewSx_top, types: viewSx_types, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, att_appts: viewSx_att_appts, pipe_treatments: viewSx_pipe_treatments, price_procs: viewSx_price_procs, focus: viewSx_focus };
+var SX_VIEWS = { cases: viewSx_cases, top: viewSx_top, price_procs: viewSx_price_procs, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, att_appts: viewSx_att_appts, pipe_treatments: viewSx_pipe_treatments, cust_treatments_appts: viewSx_cust_treatments_appts, focus: viewSx_focus };
 
 function viewSx() {
   var c = sxCfg(), parts = [];

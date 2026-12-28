@@ -90,6 +90,7 @@ window.DOMAIN = {
   "records": [
    {
     "name": "جهاز ضغط رقمي",
+     "unit": "علبة",
     "price": 1400,
     "cost": 1050,
     "qty": 6,
@@ -98,6 +99,7 @@ window.DOMAIN = {
    },
    {
     "name": "جهاز سكر",
+     "unit": "شريط",
     "price": 650,
     "cost": 480,
     "qty": 8,
@@ -106,6 +108,7 @@ window.DOMAIN = {
    },
    {
     "name": "ترمومتر رقمي",
+     "unit": "جهاز",
     "price": 220,
     "cost": 130,
     "qty": 20,
@@ -114,6 +117,7 @@ window.DOMAIN = {
    },
    {
     "name": "كمامة طبية ٥٠",
+     "unit": "كرتونة",
     "price": 120,
     "cost": 70,
     "qty": 40,
@@ -122,6 +126,7 @@ window.DOMAIN = {
    },
    {
     "name": "قفازات لاتكس ١٠٠",
+     "unit": "علبة",
     "price": 180,
     "cost": 110,
     "qty": 25,
@@ -130,6 +135,7 @@ window.DOMAIN = {
    },
    {
     "name": "شاش طبي",
+     "unit": "شريط",
     "price": 45,
     "cost": 22,
     "qty": 60,
@@ -138,6 +144,7 @@ window.DOMAIN = {
    },
    {
     "name": "كرسي متحرك",
+     "unit": "جهاز",
     "price": 4500,
     "cost": 3400,
     "qty": 2,
@@ -146,6 +153,7 @@ window.DOMAIN = {
    },
    {
     "name": "عكاز طبي",
+     "unit": "كرتونة",
     "price": 750,
     "cost": 520,
     "qty": 5,
@@ -154,6 +162,7 @@ window.DOMAIN = {
    },
    {
     "name": "محلول معالجة جفاف",
+     "unit": "علبة",
     "price": 35,
     "cost": 18,
     "qty": 0,

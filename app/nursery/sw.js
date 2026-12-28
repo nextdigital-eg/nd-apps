@@ -1,5 +1,5 @@
 /* nursery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'nursery-4aeed8';
+var CACHE = 'nursery-7c2e64';
 var ASSETS = ["./","index.html","style.css?v=e6bd98","manifest.webmanifest","domain.js?v=e6bd98","core.js?v=e6bd98","license.js?v=e6bd98","modules.js?v=e6bd98","views.js?v=e6bd98","risk.js?v=e6bd98","campaigns.js?v=e6bd98","sheets.js?v=e6bd98","ops.js?v=e6bd98","export.js?v=e6bd98","billing.js?v=e6bd98","status.js?v=e6bd98","approve.js?v=e6bd98","booking.js?v=e6bd98","search.js?v=e6bd98","reports.js?v=e6bd98","users.js?v=e6bd98","members.js?v=e6bd98","dues.js?v=e6bd98","rows.js?v=e6bd98","remind.js?v=e6bd98","branches.js?v=e6bd98","i18n.js?v=e6bd98","store.js?v=e6bd98","sx.js?v=e6bd98","about.js?v=e6bd98","boot.js?v=e6bd98","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

@@ -5,12 +5,12 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "types", "capacity_groups", "monthly", "aging", "pay", "bands", "focus", "reg_students"],
+  screens: ["cases", "topcases", "price_groups", "capacity_groups", "monthly", "aging", "pay", "bands", "focus", "reg_students"],
   src: [],
   terms: {
   "cases": "الطلبة وقيمتهم",
   "topcases": "أعلى الطلبة اشتراكًا",
-  "types": "توزيع الطلبة على المجموعات",
+  "price_groups": "أسعار المجموعات",
   "capacity_groups": "المجموعات والامتلاء",
   "monthly": "اشتراكات آخر ٦ شهور",
   "aging": "طلبة محتاجين متابعة",
@@ -23,7 +23,7 @@ var SX_CONF = {
   features: [
   "عدد الطلبة وقيمتهم ومتوسطها — الطلبة وقيمتهم",
   "أعلى ٨ طلبة قيمة — أعلى الطلبة اشتراكًا",
-  "التوزيع على المجموعات — توزيع الطلبة على المجموعات",
+  "الأسعار والتغطية — أسعار المجموعات",
   "المجموعات والامتلاء",
   "حركة آخر ٦ شهور — اشتراكات آخر ٦ شهور",
   "طلبة قديمين محتاجين متابعة — طلبة محتاجين متابعة",
@@ -106,7 +106,7 @@ function sxGroup(list, keyFn, valFn) {
   return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
 }
 function sxTypeKey() {
-  var rs = sxSrc(), keys = ['group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
+  var rs = sxSrc(), keys = ['activity', 'subject', 'specialty', 'group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
   for (i = 0; i < keys.length; i++) {
     for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
   }
@@ -527,7 +527,7 @@ function sxPay(key, def) {
 
 function viewSx_cases() { return sxCases("cases", "الطلبة وقيمتهم"); }
 function viewSx_topcases() { return sxTopCases("topcases", "أعلى الطلبة اشتراكًا"); }
-function viewSx_types() { return sxTypes("types", "توزيع الطلبة على المجموعات"); }
+function viewSx_price_groups() { return sxPrice(["groups"], "price_groups", "أسعار المجموعات"); }
 function viewSx_capacity_groups() { return sxCapacity(["groups"], "capacity_groups", "المجموعات والامتلاء"); }
 function viewSx_monthly() { return sxMonthly("monthly", "اشتراكات آخر ٦ شهور"); }
 function viewSx_aging() { return sxAging("aging", "طلبة محتاجين متابعة"); }
@@ -535,7 +535,7 @@ function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); 
 function viewSx_bands() { return sxBands("bands", "شرائح قيمة الاشتراك"); }
 function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
 function viewSx_reg_students() { return sxReg(["students"], "reg_students", "سجل الطلبة وحالاتهم"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, types: viewSx_types, capacity_groups: viewSx_capacity_groups, monthly: viewSx_monthly, aging: viewSx_aging, pay: viewSx_pay, bands: viewSx_bands, focus: viewSx_focus, reg_students: viewSx_reg_students };
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, price_groups: viewSx_price_groups, capacity_groups: viewSx_capacity_groups, monthly: viewSx_monthly, aging: viewSx_aging, pay: viewSx_pay, bands: viewSx_bands, focus: viewSx_focus, reg_students: viewSx_reg_students };
 
 function viewSx() {
   var c = sxCfg(), parts = [];

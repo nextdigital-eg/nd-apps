@@ -26,6 +26,12 @@ window.DOMAIN = {
     ],
     payments: [ { r: 3, amount: 6500, daysAgo: 8 }, { r: 1, amount: 1000, daysAgo: 4 } ],
     mods: {
+        parts: [
+        { name: 'فلتر زيت', qty: 8, min: 3, cost: 250, price: 450 },
+        { name: 'تيل فرامل', qty: 4, min: 2, cost: 700, price: 1100 },
+        { name: 'بوجيهات', qty: 12, min: 4, cost: 90, price: 180 },
+        { name: 'زيت موتور', qty: 6, min: 2, cost: 650, price: 900 }
+        ],
       customers: [
         { name: 'محمد سيد', phone: '01012345678' },
         { name: 'هدى فؤاد', phone: '01112345678' },

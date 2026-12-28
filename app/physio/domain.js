@@ -121,6 +121,8 @@ window.DOMAIN = {
   "sales": [],
   "att": [],
   "mods": {
+   "procs": [{"name": "جلسة كهرباء", "price": 300}, {"name": "علاج يدوي", "price": 350}, {"name": "تقييم أول", "price": 200}, {"name": "جلسة مائية", "price": 400}, {"name": "برنامج منزلي", "price": 250}],
+   
    "appts": [
     {
      "r": 0,

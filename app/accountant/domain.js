@@ -149,6 +149,7 @@ window.DOMAIN = {
   "att": [],
   "sales": [],
   "mods": {
+   "procs": [{"name": "إقرار ضريبي", "price": 1500}, {"name": "محاسبة شهرية", "price": 2500}, {"name": "تأسيس شركة", "price": 6000}, {"name": "مراجعة سنوية", "price": 4000}],
    "declarations": [
     {
      "r": 0,
