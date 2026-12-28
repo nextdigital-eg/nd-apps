@@ -19,15 +19,25 @@ window.DOMAIN = {
       { name: 'هبة مصطفى', guardian: 'مصطفى كامل', phone: '01287654321', fee: 300, daysAgo: 5, status: 'hold' }
     ],
     payments: [
-      { r: 0, amount: 900, daysAgo: 22, note: '٣ شهور' },
+      { r: 0, amount: 300, daysAgo: 22 },
       { r: 1, amount: 300, daysAgo: 15 },
       { r: 2, amount: 350, daysAgo: 8 },
-      { r: 3, amount: 150, daysAgo: 3 }
+      { r: 3, amount: 150, daysAgo: 3 },
+      { r: 4, amount: 200, daysAgo: 6 },
+      { r: 5, amount: 100, daysAgo: 2 }
     ],
     att: [
-      { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 },
-      { r: 0, daysAgo: 1 }, { r: 1, daysAgo: 1 }, { r: 3, daysAgo: 2 },
-      { r: 0, daysAgo: 8 }, { r: 4, daysAgo: 6 }
+      { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 }, { r: 4, daysAgo: 0 },
+      { r: 0, daysAgo: 1 }, { r: 1, daysAgo: 1 }, { r: 3, daysAgo: 1 }, { r: 5, daysAgo: 1 },
+      { r: 0, daysAgo: 2 }, { r: 2, daysAgo: 2 }, { r: 3, daysAgo: 2 }, { r: 4, daysAgo: 2 },
+      { r: 0, daysAgo: 4 }, { r: 1, daysAgo: 4 }, { r: 2, daysAgo: 4 },
+      { r: 0, daysAgo: 6 }, { r: 4, daysAgo: 6 }, { r: 5, daysAgo: 6 },
+      { r: 1, daysAgo: 8 }, { r: 2, daysAgo: 8 }, { r: 3, daysAgo: 8 },
+      { r: 0, daysAgo: 11 }, { r: 4, daysAgo: 11 },
+      { r: 1, daysAgo: 13 }, { r: 2, daysAgo: 13 }, { r: 5, daysAgo: 13 },
+      { r: 0, daysAgo: 16 }, { r: 3, daysAgo: 16 },
+      { r: 1, daysAgo: 19 }, { r: 4, daysAgo: 19 },
+      { r: 0, daysAgo: 22 }, { r: 2, daysAgo: 22 }
     ],
     mods: {
       groups: [

@@ -5,7 +5,7 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "monthly", "aging", "bands", "focus", "expiry", "pay", "reg_students", "reg_groups"],
+  screens: ["cases", "topcases", "monthly", "aging", "bands", "focus", "expiry", "pay", "reg_students", "reg_groups", "att_students", "pay_students"],
   src: [],
   terms: {
   "cases": "السجلات وقيمتها",
@@ -18,6 +18,8 @@ var SX_CONF = {
   "pay": "التحصيل والمتبقي",
   "reg_students": "سجل الطلبة",
   "reg_groups": "سجل المجموعات",
+  "att_students": "حضور الطلبة",
+  "pay_students": "دفعات الطلبة",
   "title": "تقارير سنتر برو"
 },
   features: [
@@ -30,7 +32,9 @@ var SX_CONF = {
   "الصلاحية",
   "التحصيل والمتبقي",
   "سجل الطلبة",
-  "سجل المجموعات"
+  "سجل المجموعات",
+  "حضور الطلبة",
+  "دفعات الطلبة"
 ]
 };
 
@@ -556,7 +560,63 @@ function viewSx_expiry() { return sxExpiry("expiry", "الصلاحية"); }
 function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
 function viewSx_reg_students() { return sxReg(["students"], "reg_students", "سجل الطلبة"); }
 function viewSx_reg_groups() { return sxReg(["groups"], "reg_groups", "سجل المجموعات"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, focus: viewSx_focus, expiry: viewSx_expiry, pay: viewSx_pay, reg_students: viewSx_reg_students, reg_groups: viewSx_reg_groups };
+
+/* ٢٥) حضور الطلبة — سجل الحضور مربوط بموديول الطلبة */
+function viewSx_att_students() {
+  var rs = sxMod('students'), att = [], i, cnt = {}, last = {};
+  try { att = (typeof DB !== 'undefined' && DB && Array.isArray(DB.att)) ? DB.att : []; } catch (e) { att = []; }
+  var head = sxHead('att_students', 'حضور الطلبة', sxA(att.length) + ' تسجيل حضور');
+  if (!rs.length) return sxEmpty(head, 'مفيش طلبة مسجلين.');
+  for (i = 0; i < att.length; i++) {
+    var id = att[i].recId || '', d = String(att[i].date || '').slice(0, 10);
+    if (!id) continue;
+    cnt[id] = (cnt[id] || 0) + 1;
+    if (!last[id] || d > last[id]) last[id] = d;
+  }
+  var present = 0, absent = 0, total = 0;
+  var list = rs.map(function (r) {
+    var c = cnt[r.id] || 0;
+    total += c;
+    if (c > 0) present++; else absent++;
+    return { n: sxName(r), v: c, t: sxA(c) + ' يوم · آخر حضور ' + (last[r.id] || '—') };
+  }).sort(function (a, b) { return b.v - a.v; });
+  return '<div class="sec">' + head + sxStats([
+    ['تسجيلات الحضور', sxA(total)],
+    ['طلبة حضروا', sxA(present)],
+    ['طلبة غايبين', sxA(absent)],
+    ['متوسط الحضور', sxA(rs.length ? Math.round(total / rs.length) : 0) + ' يوم']
+  ]) + sxBars(list.slice(0, 8), 'يوم') + '</div>';
+}
+
+/* ٢٦) دفعات الطلبة — الدفعات مربوطة بموديول الطلبة */
+function viewSx_pay_students() {
+  var rs = sxMod('students'), pays = [], i, paid = {}, cntp = {};
+  try { pays = (typeof DB !== 'undefined' && DB && Array.isArray(DB.payments)) ? DB.payments : []; } catch (e) { pays = []; }
+  var head = sxHead('pay_students', 'دفعات الطلبة', sxA(pays.length) + ' دفعة');
+  if (!rs.length) return sxEmpty(head, 'مفيش طلبة مسجلين.');
+  for (i = 0; i < pays.length; i++) {
+    var id = pays[i].recId || '';
+    if (!id) continue;
+    paid[id] = (paid[id] || 0) + sxN(pays[i].amount);
+    cntp[id] = (cntp[id] || 0) + 1;
+  }
+  var due = 0, got = 0, late = 0;
+  var list = rs.map(function (r) {
+    var fee = sxVal(r), p = paid[r.id] || 0;
+    due += fee; got += p;
+    if (p < fee) late++;
+    return { n: sxName(r), v: p, t: sxM(p) + ' من ' + sxM(fee) + ' ج.م · ' + sxA(cntp[r.id] || 0) + ' دفعة' };
+  }).sort(function (a, b) { return b.v - a.v; });
+  var pc = due ? (got / due) * 100 : 0;
+  return '<div class="sec">' + head + sxStats([
+    ['المستحق', sxM(due) + ' ج.م'],
+    ['المتحصل', sxM(got) + ' ج.م'],
+    ['طلبة متأخرة', sxA(late)],
+    ['نسبة التحصيل', sxPc(pc)]
+  ]) + sxBars(list.slice(0, 8), 'ج.م') + '</div>';
+}
+
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, focus: viewSx_focus, expiry: viewSx_expiry, pay: viewSx_pay, reg_students: viewSx_reg_students, reg_groups: viewSx_reg_groups, att_students: viewSx_att_students, pay_students: viewSx_pay_students };
 
 function viewSx() {
   var c = sxCfg(), parts = [];
