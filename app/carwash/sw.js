@@ -1,5 +1,5 @@
 /* carwash — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'carwash-4aeed8';
+var CACHE = 'carwash-662804';
 var ASSETS = ["./","index.html","style.css?v=25eb23","manifest.webmanifest","domain.js?v=25eb23","core.js?v=25eb23","license.js?v=25eb23","modules.js?v=25eb23","views.js?v=25eb23","risk.js?v=25eb23","campaigns.js?v=25eb23","sheets.js?v=25eb23","ops.js?v=25eb23","export.js?v=25eb23","billing.js?v=25eb23","status.js?v=25eb23","approve.js?v=25eb23","booking.js?v=25eb23","search.js?v=25eb23","reports.js?v=25eb23","users.js?v=25eb23","members.js?v=25eb23","dues.js?v=25eb23","rows.js?v=25eb23","remind.js?v=25eb23","branches.js?v=25eb23","i18n.js?v=25eb23","store.js?v=25eb23","sx.js?v=25eb23","about.js?v=25eb23","welcome.js?v=7fa8c4","boot.js?v=25eb23","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

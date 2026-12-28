@@ -5,32 +5,32 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "attown", "bands", "focus", "monthly", "aging", "price_services", "reg_clients", "staff_staff"],
+  screens: ["cases", "topcases", "monthly", "aging", "bands", "focus", "att_appts", "reg_appts", "price_services", "reg_services"],
   src: [],
   terms: {
-  "cases": "المواعيد وقيمتها",
-  "topcases": "أعلى العملاء",
-  "attown": "المواعيد: تم وإلغاء",
-  "bands": "شرائح قيمة الخدمة",
-  "focus": "تركيز الإيراد",
+  "cases": "السجلات وقيمتها",
+  "topcases": "أعلى السجلات قيمة",
   "monthly": "حركة آخر ٦ شهور",
-  "aging": "عملاء محتاجين متابعة",
-  "price_services": "قايمة الخدمات",
-  "reg_clients": "سجل العملاء",
-  "staff_staff": "فريق الصالون",
+  "aging": "سجلات محتاجة متابعة",
+  "bands": "شرائح القيمة",
+  "focus": "تركيز الإيراد",
+  "att_appts": "مواعيد المواعيد",
+  "reg_appts": "سجل المواعيد",
+  "price_services": "أسعار الخدمات",
+  "reg_services": "سجل الخدمات",
   "title": "تقارير صالون برو"
 },
   features: [
-  "عدد السجلات وقيمتها ومتوسطها — المواعيد وقيمتها",
-  "أعلى ٨ سجلات قيمة — أعلى العملاء",
-  "المنتهي والملغي — المواعيد: تم وإلغاء",
-  "شرائح القيمة — شرائح قيمة الخدمة",
-  "تركيز الإيراد",
+  "السجلات وقيمتها",
+  "أعلى السجلات قيمة",
   "حركة آخر ٦ شهور",
-  "سجلات قديمة محتاجة متابعة — عملاء محتاجين متابعة",
-  "الأسعار والتغطية — قايمة الخدمات",
-  "السجل وحالاته — سجل العملاء",
-  "أداء الفريق — فريق الصالون"
+  "سجلات محتاجة متابعة",
+  "شرائح القيمة",
+  "تركيز الإيراد",
+  "مواعيد المواعيد",
+  "سجل المواعيد",
+  "أسعار الخدمات",
+  "سجل الخدمات"
 ]
 };
 
@@ -106,7 +106,7 @@ function sxGroup(list, keyFn, valFn) {
   return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
 }
 function sxTypeKey() {
-  var rs = sxSrc(), keys = ['activity', 'subject', 'specialty', 'group', 'course', 'halaqa', 'service', 'case', 'diagnosis', 'test', 'animal', 'type', 'kind', 'unit', 'supplier'], i, j;
+  var rs = sxSrc(), keys = ['group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
   for (i = 0; i < keys.length; i++) {
     for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
   }
@@ -546,17 +546,17 @@ function sxAttOwn(key, def) {
     '<div class="card"><div class="tiny muted">لسه ' + sxA(open) + ' سجل مفتوح · ' + (pc >= 20 ? 'نسبة الإلغاء عالية — راجع المواعيد.' : 'النسبة تحت السيطرة.') + '</div></div></div>';
 }
 
-function viewSx_cases() { return sxCases("cases", "المواعيد وقيمتها"); }
-function viewSx_topcases() { return sxTopCases("topcases", "أعلى العملاء"); }
-function viewSx_attown() { return sxAttOwn("attown", "المواعيد: تم وإلغاء"); }
-function viewSx_bands() { return sxBands("bands", "شرائح قيمة الخدمة"); }
-function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+function viewSx_cases() { return sxCases("cases", "السجلات وقيمتها"); }
+function viewSx_topcases() { return sxTopCases("topcases", "أعلى السجلات قيمة"); }
 function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شهور"); }
-function viewSx_aging() { return sxAging("aging", "عملاء محتاجين متابعة"); }
-function viewSx_price_services() { return sxPrice(["services"], "price_services", "قايمة الخدمات"); }
-function viewSx_reg_clients() { return sxReg(["clients"], "reg_clients", "سجل العملاء"); }
-function viewSx_staff_staff() { return sxStaff(["staff"], "staff_staff", "فريق الصالون"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, attown: viewSx_attown, bands: viewSx_bands, focus: viewSx_focus, monthly: viewSx_monthly, aging: viewSx_aging, price_services: viewSx_price_services, reg_clients: viewSx_reg_clients, staff_staff: viewSx_staff_staff };
+function viewSx_aging() { return sxAging("aging", "سجلات محتاجة متابعة"); }
+function viewSx_bands() { return sxBands("bands", "شرائح القيمة"); }
+function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+function viewSx_att_appts() { return sxAtt(["appts"], "att_appts", "مواعيد المواعيد"); }
+function viewSx_reg_appts() { return sxReg(["appts"], "reg_appts", "سجل المواعيد"); }
+function viewSx_price_services() { return sxPrice(["services"], "price_services", "أسعار الخدمات"); }
+function viewSx_reg_services() { return sxReg(["services"], "reg_services", "سجل الخدمات"); }
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, focus: viewSx_focus, att_appts: viewSx_att_appts, reg_appts: viewSx_reg_appts, price_services: viewSx_price_services, reg_services: viewSx_reg_services };
 
 function viewSx() {
   var c = sxCfg(), parts = [];

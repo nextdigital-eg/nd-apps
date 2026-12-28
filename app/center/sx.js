@@ -5,32 +5,32 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "price_groups", "capacity_groups", "monthly", "aging", "pay", "bands", "focus", "reg_students"],
+  screens: ["cases", "topcases", "monthly", "aging", "bands", "focus", "expiry", "pay", "reg_students", "reg_groups"],
   src: [],
   terms: {
-  "cases": "الطلبة وقيمتهم",
-  "topcases": "أعلى الطلبة اشتراكًا",
-  "price_groups": "أسعار المجموعات",
-  "capacity_groups": "المجموعات والامتلاء",
-  "monthly": "اشتراكات آخر ٦ شهور",
-  "aging": "طلبة محتاجين متابعة",
-  "pay": "التحصيل والمتبقي",
-  "bands": "شرائح قيمة الاشتراك",
+  "cases": "السجلات وقيمتها",
+  "topcases": "أعلى السجلات قيمة",
+  "monthly": "حركة آخر ٦ شهور",
+  "aging": "سجلات محتاجة متابعة",
+  "bands": "شرائح القيمة",
   "focus": "تركيز الإيراد",
-  "reg_students": "سجل الطلبة وحالاتهم",
+  "expiry": "الصلاحية",
+  "pay": "التحصيل والمتبقي",
+  "reg_students": "سجل الطلبة",
+  "reg_groups": "سجل المجموعات",
   "title": "تقارير سنتر برو"
 },
   features: [
-  "عدد الطلبة وقيمتهم ومتوسطها — الطلبة وقيمتهم",
-  "أعلى ٨ طلبة قيمة — أعلى الطلبة اشتراكًا",
-  "الأسعار والتغطية — أسعار المجموعات",
-  "المجموعات والامتلاء",
-  "حركة آخر ٦ شهور — اشتراكات آخر ٦ شهور",
-  "طلبة قديمين محتاجين متابعة — طلبة محتاجين متابعة",
-  "التحصيل والمتبقي ونسبة السداد — التحصيل والمتبقي",
-  "شرائح قيمة الاشتراك",
+  "السجلات وقيمتها",
+  "أعلى السجلات قيمة",
+  "حركة آخر ٦ شهور",
+  "سجلات محتاجة متابعة",
+  "شرائح القيمة",
   "تركيز الإيراد",
-  "السجل وحالاته — سجل الطلبة وحالاتهم"
+  "الصلاحية",
+  "التحصيل والمتبقي",
+  "سجل الطلبة",
+  "سجل المجموعات"
 ]
 };
 
@@ -106,7 +106,7 @@ function sxGroup(list, keyFn, valFn) {
   return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
 }
 function sxTypeKey() {
-  var rs = sxSrc(), keys = ['activity', 'subject', 'specialty', 'group', 'course', 'halaqa', 'service', 'case', 'diagnosis', 'test', 'animal', 'type', 'kind', 'unit', 'supplier'], i, j;
+  var rs = sxSrc(), keys = ['group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
   for (i = 0; i < keys.length; i++) {
     for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
   }
@@ -525,17 +525,38 @@ function sxPay(key, def) {
     }), 'ج.م') + '</div>';
 }
 
-function viewSx_cases() { return sxCases("cases", "الطلبة وقيمتهم"); }
-function viewSx_topcases() { return sxTopCases("topcases", "أعلى الطلبة اشتراكًا"); }
-function viewSx_price_groups() { return sxPrice(["groups"], "price_groups", "أسعار المجموعات"); }
-function viewSx_capacity_groups() { return sxCapacity(["groups"], "capacity_groups", "المجموعات والامتلاء"); }
-function viewSx_monthly() { return sxMonthly("monthly", "اشتراكات آخر ٦ شهور"); }
-function viewSx_aging() { return sxAging("aging", "طلبة محتاجين متابعة"); }
-function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
-function viewSx_bands() { return sxBands("bands", "شرائح قيمة الاشتراك"); }
+/* ٢٤) حضور وغياب من حالات سجلات التطبيق نفسه */
+function sxAttOwn(key, def) {
+  var rs = sxRecs(), head = sxHead(key, def, sxA(rs.length) + ' سجل');
+  if (!rs.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
+  var done = 0, no = 0, open = 0, i, st;
+  for (i = 0; i < rs.length; i++) {
+    st = String(rs[i].status || '');
+    if (/no.?show|cancel|ملغي|غاب|expired|مرفوض|منتهي/i.test(st)) no++;
+    else if (/done|paid|حضر|خلص|تم|مكتمل|active|اتدفع|ساري/i.test(st)) done++;
+    else open++;
+  }
+  var pc = rs.length ? (no / rs.length) * 100 : 0;
+  return '<div class="sec">' + head + sxStats([
+    ['كل السجلات', sxA(rs.length)],
+    ['خلص / مدفوع', sxA(done)],
+    ['ملغي / غاب', sxA(no)],
+    ['نسبة الإلغاء', sxPc(pc)]
+  ]) + sxBars(sxGroup(rs, function (r) { return r.status || 'من غير حالة'; }).slice(0, 6), 'سجل') +
+    '<div class="card"><div class="tiny muted">لسه ' + sxA(open) + ' سجل مفتوح · ' + (pc >= 20 ? 'نسبة الإلغاء عالية — راجع المواعيد.' : 'النسبة تحت السيطرة.') + '</div></div></div>';
+}
+
+function viewSx_cases() { return sxCases("cases", "السجلات وقيمتها"); }
+function viewSx_topcases() { return sxTopCases("topcases", "أعلى السجلات قيمة"); }
+function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شهور"); }
+function viewSx_aging() { return sxAging("aging", "سجلات محتاجة متابعة"); }
+function viewSx_bands() { return sxBands("bands", "شرائح القيمة"); }
 function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
-function viewSx_reg_students() { return sxReg(["students"], "reg_students", "سجل الطلبة وحالاتهم"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, price_groups: viewSx_price_groups, capacity_groups: viewSx_capacity_groups, monthly: viewSx_monthly, aging: viewSx_aging, pay: viewSx_pay, bands: viewSx_bands, focus: viewSx_focus, reg_students: viewSx_reg_students };
+function viewSx_expiry() { return sxExpiry("expiry", "الصلاحية"); }
+function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
+function viewSx_reg_students() { return sxReg(["students"], "reg_students", "سجل الطلبة"); }
+function viewSx_reg_groups() { return sxReg(["groups"], "reg_groups", "سجل المجموعات"); }
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, focus: viewSx_focus, expiry: viewSx_expiry, pay: viewSx_pay, reg_students: viewSx_reg_students, reg_groups: viewSx_reg_groups };
 
 function viewSx() {
   var c = sxCfg(), parts = [];

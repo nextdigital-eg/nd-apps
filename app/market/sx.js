@@ -1,278 +1,572 @@
 /* ============================================================
-   sx.js — تقارير الماركت (بقالة/سوبرماركت)
-   ١) قرب انتهاء الصلاحية: أصناف عليها تاريخ، مرتبة بالأقرب.
-   ٢) أصناف واقفة: عليها مخزون ومباعتش في ٣٠ يوم — فلوس نايمة على الرف.
-   ٣) نواقص وطلبية: كل صنف وصل الحد الأدنى + كمية الطلب المقترحة وتكلفتها.
-   ٤) هامش الصنف: أعلى ١٠ أصناف بالهامش (سعر − تكلفة) وبنسبته.
-   كل الحسابات من بيانات التطبيق نفسه — مفيش سيرفر ومفيش إنترنت.
+   sx.js — تقارير ماركت برو (محسوبة من حالات ومواعيد وموديولات التطبيق)
    ============================================================ */
 
 var SX = { days: 30 };
-
 var SX_CONF = {
   enabled: true,
-  screens: ['exp', 'dead', 'low', 'margin', 'stockval', 'avg', 'pay', 'week', 'toprev', 'weak'],
+  screens: ["stock", "low", "margin", "topitems", "salestop", "bands", "expiry", "pay", "attown", "focus"],
+  src: [],
   terms: {
-    title: 'تقارير الماركت',
-    exp: 'قرب انتهاء الصلاحية',
-    dead: 'أصناف واقفة',
-    low: 'نواقص وطلبية',
-    margin: 'هامش الصنف',
-    stockval: 'فلوس المخزون',
-    avg: 'متوسط الفاتورة',
-    pay: 'كاش مقابل آجل',
-    week: 'أعلى يوم في الأسبوع',
-    toprev: 'أعلى أصناف بالإيراد',
-    weak: 'أصناف هامشها ضعيف'
-  },
+  "stock": "المخزون وقيمته",
+  "low": "أصناف تحت الحد",
+  "margin": "هامش الربح",
+  "topitems": "أعلى الأصناف سعرًا",
+  "salestop": "أعلى الأصناف مبيعًا",
+  "bands": "شرائح سعر البيع",
+  "expiry": "الصلاحية",
+  "pay": "التحصيل والمتبقي",
+  "attown": "الحالة: تم أو ملغي",
+  "focus": "تركيز الإيراد",
+  "title": "تقارير ماركت برو"
+},
   features: [
-    'قرب انتهاء الصلاحية: كل صنف عليه تاريخ، مرتب بالأقرب، وبكام في المخزون',
-    'أصناف واقفة: عليها مخزون ومباعتش في ٣٠ يوم — فلوس نايمة على الرف',
-    'نواقص وطلبية: الأصناف اللي وصلت الحد الأدنى + كمية الطلب المقترحة وتكلفتها',
-    'هامش الصنف: أعلى ١٠ أصناف بالهامش (سعر − تكلفة) وبنسبته',
-    'فلوس المخزون: قيمة البضاعة بالتكلفة وبسعر البيع والربح المتوقع',
-    'متوسط الفاتورة: متوسط قيمة الفاتورة ومتوسط عدد الأصناف فيها',
-    'كاش مقابل آجل: كام من البيع كاش وكام آجل ونسبته',
-    'أعلى يوم في الأسبوع: الإيراد وعدد الفواتير لكل يوم',
-    'أعلى أصناف بالإيراد: الأصناف اللي بتجيب فلوس فعلًا مش بالهامش',
-    'أصناف هامشها ضعيف: هامش أقل من ١٥٪ وقيمة اللي واقف منها في المخزون'
-  ]
+  "المخزون وقيمته",
+  "أصناف تحت الحد",
+  "هامش الربح",
+  "أعلى الأصناف سعرًا",
+  "أعلى الأصناف مبيعًا",
+  "شرائح سعر البيع",
+  "الصلاحية",
+  "التحصيل والمتبقي",
+  "الحالة: تم أو ملغي",
+  "تركيز الإيراد"
+]
 };
 
 function sxCfg() { var d = (typeof D === 'function' ? D() : {}) || {}; return d.sx || SX_CONF; }
 function sxOn() { return !!sxCfg().enabled; }
 function sxT(k, def) { var c = sxCfg().terms || {}; return c[k] || def; }
-function sxMoney(n) { return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
-function sxRecs() {
-  if (typeof recs === 'function') { try { return recs() || []; } catch (e) {} }
-  var db = (typeof DB !== 'undefined' ? DB : {}) || {};
-  return (db.data && db.data.items) || [];
-}
-function sxDaysTo(iso) {
-  if (!iso) return null;
-  var d = new Date(iso + 'T00:00:00');
-  if (isNaN(d)) return null;
-  return Math.round((d - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / 86400000);
-}
-function sxSoldQty(recId, days) {
-  var db = (typeof DB !== 'undefined' ? DB : {}) || {};
-  var list = Array.isArray(db.sales) ? db.sales : [];
-  var from = new Date(); from.setDate(from.getDate() - days);
-  var lim = from.toISOString().slice(0, 10), q = 0;
-  for (var i = 0; i < list.length; i++) {
-    if (list[i].recId === recId && String(list[i].date) >= lim) q += Number(list[i].qty) || 0;
-  }
-  return q;
-}
-
-/* ١) قرب انتهاء الصلاحية */
-function viewSxExp() {
-  var rows = sxRecs().filter(function (r) { return r.exp; });
-  var list = rows.map(function (r) { return { name: r.name || '', d: sxDaysTo(r.exp), qty: Number(r.qty) || 0, exp: r.exp }; })
-    .filter(function (x) { return x.d !== null && x.d <= 45; })
-    .sort(function (a, b) { return a.d - b.d; });
-  var head = '<div class="sec-head"><h2>' + esc(sxT('exp', 'قرب انتهاء الصلاحية')) + '</h2><span class="hint">أقرب ٤٥ يوم</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش صنف قرب ينتهي.</div></div></div>';
-  return '<div class="sec">' + head + '<div class="card">' + list.slice(0, 12).map(function (x) {
-    var tag = x.d < 0 ? 'منتهي' : (x.d === 0 ? 'ينتهي النهاردة' : 'باقي ' + arNum(x.d) + ' يوم');
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.name) + ' · ' + arNum(x.qty) + ' في المخزون</span><span class="v">' + tag + '</span></div>';
-  }).join('') + '</div></div>';
-}
-
-/* ٢) أصناف واقفة */
-function viewSxDead() {
-  var rows = sxRecs().filter(function (r) { return (Number(r.qty) || 0) > 0; });
-  var list = rows.map(function (r) { return { name: r.name || '', qty: Number(r.qty) || 0, sold: sxSoldQty(r.id, SX.days) }; })
-    .filter(function (x) { return x.sold === 0; })
-    .sort(function (a, b) { return b.qty - a.qty; });
-  var head = '<div class="sec-head"><h2>' + esc(sxT('dead', 'أصناف واقفة')) + '</h2><span class="hint">مباعتش في ' + arNum(SX.days) + ' يوم</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">كل الأصناف اتحركت في الفترة دي.</div></div></div>';
-  return '<div class="sec">' + head + '<div class="card">' + list.slice(0, 12).map(function (x) {
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.name) + '</span><span class="v">' + arNum(x.qty) + ' في المخزون · ٠ مبيع</span></div>';
-  }).join('') + '<div class="kv" style="border:0"><span class="k">إجمالي الأصناف الواقفة</span><span class="v">' + arNum(list.length) + '</span></div></div></div>';
-}
-
-/* ٣) نواقص وطلبية */
-function viewSxLow() {
-  var rows = sxRecs();
-  var list = rows.filter(function (r) {
-    var q = Number(r.qty) || 0, m = Number(r.min) || 0;
-    return m > 0 && q <= m;
-  }).map(function (r) {
-    var q = Number(r.qty) || 0, m = Number(r.min) || 0, want = Math.max(m * 2 - q, m);
-    return { name: r.name || '', qty: q, min: m, want: want, cost: want * (Number(r.cost) || 0) };
-  });
-  var head = '<div class="sec-head"><h2>' + esc(sxT('low', 'نواقص وطلبية')) + '</h2><span class="hint">' + arNum(list.length) + ' صنف</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش نواقص — كله فوق الحد الأدنى.</div></div></div>';
-  var total = list.reduce(function (s, x) { return s + x.cost; }, 0);
-  return '<div class="sec">' + head + '<div class="card">' + list.slice(0, 12).map(function (x) {
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.name) + '</span><span class="v">اطلب ' + arNum(x.want) + ' · ' + sxMoney(x.cost) + ' ج.م</span></div>';
-  }).join('') + '<div class="kv" style="border:0"><span class="k">تكلفة الطلبية كلها</span><span class="v">' + sxMoney(total) + ' ج.م</span></div></div></div>';
-}
-
-/* ٤) هامش الصنف */
-function viewSxMargin() {
-  var rows = sxRecs().filter(function (r) { return (Number(r.price) || 0) > 0; });
-  var list = rows.map(function (r) {
-    var p = Number(r.price) || 0, c = Number(r.cost) || 0;
-    return { name: r.name || '', p: p, m: p - c, pct: p ? Math.round(((p - c) / p) * 100) : 0 };
-  }).sort(function (a, b) { return b.pct - a.pct; });
-  var head = '<div class="sec-head"><h2>' + esc(sxT('margin', 'هامش الصنف')) + '</h2><span class="hint">أعلى ١٠</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش أسعار مسجلة.</div></div></div>';
-  return '<div class="sec">' + head + '<div class="card">' + list.slice(0, 10).map(function (x) {
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.name) + '</span><span class="v">' + arNum(x.pct) + '% · ' + sxMoney(x.m) + ' ج.م</span></div>';
-  }).join('') + '</div></div>';
-}
-
-
-/* ---------- عدّاد موحّد (نفس .stat في كل التطبيقات) ---------- */
-function sxStat(k, v) { return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v mono">' + v + '</div></div>'; }
+function sxE(x) { return (typeof esc === 'function' ? esc(String(x == null ? '' : x)) : String(x == null ? '' : x)); }
+function sxN(x) { var n = Number(x); if (isFinite(n)) return n; return (typeof num === 'function' ? (Number(num(x)) || 0) : 0); }
+function sxM(n) { n = sxN(n); return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
+function sxA(n) { return (typeof arNum === 'function' ? arNum(n) : String(n)); }
+function sxPc(n) { return sxA(Math.round(sxN(n))) + '%'; }
+function sxStat(k, v) { return '<div class="stat"><div class="k">' + sxE(k) + '</div><div class="v mono">' + v + '</div></div>'; }
 function sxStats(arr) { return '<div class="stat-grid">' + arr.map(function (x) { return sxStat(x[0], x[1]); }).join('') + '</div>'; }
-
-function sxSales(days) {
-  var db = (typeof DB !== 'undefined' ? DB : {}) || {};
-  var list = Array.isArray(db.sales) ? db.sales : [];
-  var d = days || 30;
-  var from = new Date(); from.setDate(from.getDate() - d);
-  var lim = from.toISOString().slice(0, 10);
-  return list.filter(function (s) { return s && String(s.date || '') >= lim; });
+function sxHead(k, def, hint) { return '<div class="sec-head"><h2>' + sxE(sxT(k, def)) + '</h2>' + (hint ? '<span class="hint">' + sxE(hint) + '</span>' : '') + '</div>'; }
+function sxEmpty(head, msg) { return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">' + sxE(msg) + '</div></div></div>'; }
+function sxRecs() { try { return (typeof recs === 'function' ? recs() : []) || []; } catch (e) { return []; } }
+function sxMod(k) { try { return (typeof mrecs === 'function' ? mrecs(k) : []) || []; } catch (e) { return []; } }
+function sxSrc() {
+  var rs = sxRecs(), i, any = 0, keys, all = [], j, k;
+  for (i = 0; i < rs.length; i++) if (sxVal(rs[i]) > 0) { any = 1; break; }
+  if (any) return rs;
+  keys = sxCfg().src || [];
+  for (j = 0; j < keys.length; j++) { k = sxMod(keys[j]); for (i = 0; i < k.length; i++) all.push(k[i]); }
+  return all.length ? all : rs;
 }
-
-/* ٥) فلوس المخزون */
-function viewSxStockValue() {
-  var rs = sxRecs(), cost = 0, sell = 0, n = 0, i, q, c, p;
-  for (i = 0; i < rs.length; i++) {
-    q = Number(rs[i].qty) || 0;
-    if (!q) continue;
-    n++;
-    c = Number(rs[i].cost) || 0; p = Number(rs[i].price) || 0;
-    cost += c * q; sell += p * q;
-  }
-  var head = '<div class="sec-head"><h2>' + esc(sxT('stockval', 'فلوس المخزون')) + '</h2><span class="hint">' + arNum(n) + ' صنف عليه كمية</span></div>';
-  if (!n) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش كميات في المخزون.</div></div></div>';
-  return '<div class="sec">' + head + sxStats([
-    ['قيمة المخزون بالتكلفة', sxMoney(cost) + ' ج.م'],
-    ['قيمته بسعر البيع', sxMoney(sell) + ' ج.م'],
-    ['الربح المتوقع لو اتباع', sxMoney(sell - cost) + ' ج.م'],
-    ['أصناف عليها كمية', arNum(n)]
-  ]) + '</div>';
+function sxSales() { try { return (typeof DB !== 'undefined' && DB && Array.isArray(DB.sales)) ? DB.sales : []; } catch (e) { return []; } }
+function sxVal(r) {
+  r = r || {};
+  var ks = ['total', 'fee', 'price', 'value', 'amount', 'cost'], i, v;
+  for (i = 0; i < ks.length; i++) { v = sxN(r[ks[i]]); if (v) return v; }
+  return 0;
 }
-
-/* ٦) متوسط الفاتورة */
-function viewSxAvg() {
-  var rows = sxSales(30), n = rows.length, sum = 0, items = 0, top = 0, i, v, q;
-  for (i = 0; i < n; i++) {
-    v = Number(rows[i].total) || 0; q = Number(rows[i].qty) || 0;
-    sum += v; items += q; if (v > top) top = v;
-  }
-  var head = '<div class="sec-head"><h2>' + esc(sxT('avg', 'متوسط الفاتورة')) + '</h2><span class="hint">آخر ٣٠ يوم</span></div>';
-  if (!n) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش فواتير في الفترة دي.</div></div></div>';
-  return '<div class="sec">' + head + sxStats([
-    ['متوسط الفاتورة', sxMoney(sum / n) + ' ج.م'],
-    ['أعلى فاتورة', sxMoney(top) + ' ج.م'],
-    ['عدد الفواتير', arNum(n)],
-    ['متوسط الأصناف في الفاتورة', arNum(Math.round((items / n) * 10) / 10)]
-  ]) + '</div>';
+function sxName(r) {
+  r = r || {};
+  return String(r.name || r.cname || r.clinic || r.customer || r.supplier || r.title || r.patient || r.item || 'سجل');
 }
-
-/* ٧) كاش مقابل آجل */
-function viewSxPay() {
-  var rows = sxSales(30), cash = 0, credit = 0, nc = 0, ncr = 0, i, v;
-  for (i = 0; i < rows.length; i++) {
-    v = Number(rows[i].total) || 0;
-    if (rows[i].pay === 'credit') { credit += v; ncr++; } else { cash += v; nc++; }
-  }
-  var tot = cash + credit;
-  var head = '<div class="sec-head"><h2>' + esc(sxT('pay', 'كاش مقابل آجل')) + '</h2><span class="hint">آخر ٣٠ يوم</span></div>';
-  if (!tot) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش مبيعات في الفترة دي.</div></div></div>';
-  return '<div class="sec">' + head + sxStats([
-    ['كاش', sxMoney(cash) + ' ج.م'],
-    ['آجل', sxMoney(credit) + ' ج.م'],
-    ['نسبة الآجل', arNum(Math.round((credit / tot) * 100)) + '%'],
-    ['فواتير كاش / آجل', arNum(nc) + ' / ' + arNum(ncr)]
-  ]) + '</div>';
-}
-
-/* ٨) أعلى يوم في الأسبوع */
-var SX_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-function viewSxWeek() {
-  var rows = sxSales(30), by = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0], i, d, v;
-  for (i = 0; i < rows.length; i++) {
-    d = new Date(String(rows[i].date || '') + 'T00:00:00');
-    if (isNaN(d.getTime())) continue;
-    v = Number(rows[i].total) || 0;
-    by[d.getDay()] += v; cnt[d.getDay()]++;
-  }
-  var top = 0, sum = 0;
-  for (i = 0; i < 7; i++) { sum += by[i]; if (by[i] > by[top]) top = i; }
-  var head = '<div class="sec-head"><h2>' + esc(sxT('week', 'أعلى يوم في الأسبوع')) + '</h2><span class="hint">آخر ٣٠ يوم</span></div>';
-  if (!sum) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش مبيعات في الفترة دي.</div></div></div>';
-  var max = Math.max.apply(null, by) || 1;
-  var bars = by.map(function (v, i2) {
-    var pc = Math.round((v / max) * 100);
-    return '<div class="kv"' + (i2 === top ? ' style="font-weight:800"' : '') + '><span class="k" style="flex:1">' + SX_DAYS[i2] + '</span>' +
-      '<span class="v">' + sxMoney(v) + ' ج.م · ' + arNum(cnt[i2]) + ' فاتورة</span></div>' +
-      '<div style="height:6px;background:#eee;border-radius:4px;margin:2px 0 8px"><div style="height:6px;width:' + pc + '%;background:var(--brand);border-radius:4px"></div></div>';
-  }).join('');
-  return '<div class="sec">' + head + '<div class="card">' + bars +
-    '<div class="kv" style="border:0"><span class="k">أعلى يوم</span><span class="v">' + SX_DAYS[top] + ' · ' + sxMoney(by[top]) + ' ج.م</span></div></div></div>';
-}
-
-/* ٩) أعلى أصناف بالإيراد */
-function viewSxTopRev() {
-  var rows = sxSales(30), by = {}, i, k, r;
-  for (i = 0; i < rows.length; i++) {
-    r = rows[i];
-    k = String(r.recName || r.name || '').trim() || ('#' + (r.recId || ''));
-    by[k] = by[k] || { n: k, q: 0, v: 0 };
-    by[k].q += Number(r.qty) || 0;
-    by[k].v += Number(r.total) || 0;
-  }
-  var list = Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 10);
-  var head = '<div class="sec-head"><h2>' + esc(sxT('toprev', 'أعلى أصناف بالإيراد')) + '</h2><span class="hint">آخر ٣٠ يوم</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">مفيش مبيعات في الفترة دي.</div></div></div>';
-  var max = list[0].v || 1;
-  return '<div class="sec">' + head + '<div class="card">' + list.map(function (x) {
+function sxBars(list, unit) {
+  if (!list.length) return '';
+  var max = 0, i;
+  for (i = 0; i < list.length; i++) if (list[i].v > max) max = list[i].v;
+  if (!max) max = 1;
+  return '<div class="card">' + list.map(function (x) {
     var pc = Math.max(2, Math.round((x.v / max) * 100));
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.n) + '</span><span class="v">' + sxMoney(x.v) + ' ج.م · ' + arNum(x.q) + ' وحدة</span></div>' +
+    return '<div class="kv"><span class="k" style="flex:1">' + sxE(x.n) + '</span><span class="v">' + (x.t || (sxM(x.v) + ' ' + unit)) + '</span></div>' +
       '<div style="height:6px;background:#eee;border-radius:4px;margin:2px 0 8px"><div style="height:6px;width:' + pc + '%;background:var(--brand);border-radius:4px"></div></div>';
-  }).join('') + '</div></div>';
+  }).join('') + '</div>';
+}
+function sxKv(rows) {
+  if (!rows.length) return '';
+  return '<div class="card">' + rows.map(function (x) {
+    return '<div class="kv"><span class="k" style="flex:1">' + sxE(x[0]) + '</span><span class="v">' + sxE(x[1]) + '</span></div>';
+  }).join('') + '</div>';
+}
+function sxDays(d) {
+  if (!d) return null;
+  var t = new Date(String(d).length <= 10 ? String(d) + 'T12:00:00' : d).getTime();
+  if (!isFinite(t)) return null;
+  return Math.floor((Date.now() - t) / 86400000);
+}
+function sxDate(d) {
+  if (!d) return '';
+  var s = String(d);
+  return s.length > 10 ? s.slice(0, 10) : s;
+}
+function sxGroup(list, keyFn, valFn) {
+  var by = {}, i, k, v;
+  for (i = 0; i < list.length; i++) {
+    k = String(keyFn(list[i]) || '').trim() || 'غير محدد';
+    v = valFn ? valFn(list[i]) : 0;
+    by[k] = by[k] || { n: k, c: 0, v: 0 };
+    by[k].c++; by[k].v += v;
+  }
+  return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
+}
+function sxTypeKey() {
+  var rs = sxSrc(), keys = ['group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
+  for (i = 0; i < keys.length; i++) {
+    for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
+  }
+  return '';
+}
+function sxFinal(st) { return /خلص|اتسلّم|اتدفع|وصل|تم |حضر|جاهز|اتصور/.test(String(st || '')); }
+function sxOpen(st) { return !sxFinal(st); }
+
+/* ١) الحالات وقيمتها */
+function sxCases(key, def) {
+  var rs = sxSrc(), n = rs.length, tot = 0, i, mx = 0;
+  for (i = 0; i < n; i++) { tot += sxVal(rs[i]); if (sxVal(rs[i]) > mx) mx = sxVal(rs[i]); }
+  var head = sxHead(key, def, sxA(n) + ' حالة');
+  if (!n) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  return '<div class="sec">' + head + sxStats([
+    ['عدد الحالات', sxA(n)],
+    ['إجمالي القيمة', sxM(tot) + ' ج.م'],
+    ['متوسط الحالة', sxM(tot / n) + ' ج.م'],
+    ['أعلى حالة', sxM(mx) + ' ج.م']
+  ]) + '</div>';
 }
 
-/* ١٠) أصناف هامشها ضعيف */
-function viewSxWeak() {
-  var rs = sxRecs(), list = [], i, p, c, q;
-  for (i = 0; i < rs.length; i++) {
-    p = Number(rs[i].price) || 0; c = Number(rs[i].cost) || 0; q = Number(rs[i].qty) || 0;
-    if (!p) continue;
-    var pct = Math.round(((p - c) / p) * 100);
-    if (pct < 15) list.push({ name: rs[i].name || '', pct: pct, val: c * q, q: q });
-  }
-  list.sort(function (a, b) { return a.pct - b.pct; });
-  var val = list.reduce(function (a, b) { return a + b.val; }, 0);
-  var head = '<div class="sec-head"><h2>' + esc(sxT('weak', 'أصناف هامشها ضعيف')) + '</h2><span class="hint">هامش أقل من ١٥٪</span></div>';
-  if (!list.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">تمام — كل الأصناف هامشها ١٥٪ أو أكتر.</div></div></div>';
-  return '<div class="sec">' + head + sxStats([
-    ['عدد الأصناف', arNum(list.length)],
-    ['فلوس واقفة فيها بالتكلفة', sxMoney(val) + ' ج.م']
-  ]) + '<div class="card">' + list.map(function (x) {
-    return '<div class="kv"><span class="k" style="flex:1">' + esc(x.name) + '</span><span class="v">هامش ' + arNum(x.pct) + '% · متاح ' + arNum(x.q) + '</span></div>';
-  }).join('') + '</div></div>';
+/* ٢) أعلى الحالات قيمة */
+function sxTopCases(key, def) {
+  var rs = sxSrc(), head = sxHead(key, def, sxA(rs.length) + ' حالة');
+  if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  var list = rs.slice().sort(function (a, b) { return sxVal(b) - sxVal(a); }).slice(0, 8).map(function (r) {
+    var d = sxDays(r.since || r.date);
+    return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م' + (d == null ? '' : ' · قبل ' + sxA(d) + ' يوم') };
+  });
+  return '<div class="sec">' + head + sxBars(list, 'ج.م') + '</div>';
 }
+
+/* ٣) أنواع الحالات */
+function sxTypes(key, def) {
+  var rs = sxSrc(), f = sxTypeKey(), head = sxHead(key, def, f ? '' : 'مفيش تصنيف');
+  if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  if (!f) return sxEmpty(head, 'مفيش تصنيف مسجل للحالات.');
+  var list = sxGroup(rs, function (r) { return r[f]; }, sxVal);
+  return '<div class="sec">' + head + sxBars(list.slice(0, 10), 'ج.م') +
+    '<div class="card"><div class="tiny muted">التصنيف من خانة «' + sxE(f) + '» في كل حالة.</div></div></div>';
+}
+
+/* ٤) حركة آخر ٦ شهور */
+function sxMonthly(key, def) {
+  var rs = sxSrc(), now = new Date(), out = [], i, m, rs2, cnt, val, d;
+  for (i = 5; i >= 0; i--) {
+    var st = new Date(now.getFullYear(), now.getMonth() - i, 1), en = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+    cnt = 0; val = 0;
+    for (m = 0; m < rs.length; m++) {
+      d = rs[m].since || rs[m].date || rs[m].at;
+      if (!d) continue;
+      var t = new Date(String(d).length <= 10 ? String(d) + 'T12:00:00' : d).getTime();
+      if (t >= st.getTime() && t < en.getTime()) { cnt++; val += sxVal(rs[m]); }
+    }
+    out.push({ n: String(st.getMonth() + 1) + '/' + String(st.getFullYear()).slice(2), v: val, t: sxA(cnt) + ' حالة · ' + sxM(val) + ' ج.م' });
+  }
+  var head = sxHead(key, def, 'آخر ٦ شهور');
+  if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  return '<div class="sec">' + head + sxBars(out, 'ج.م') + '</div>';
+}
+
+/* ٥) حالات قديمة محتاجة متابعة */
+function sxAging(key, def) {
+  var rs = sxSrc(), b = [0, 0, 0, 0], i, d, old = [];
+  for (i = 0; i < rs.length; i++) {
+    d = sxDays(rs[i].since || rs[i].date);
+    if (d == null) continue;
+    if (d <= 30) b[0]++; else if (d <= 60) b[1]++; else if (d <= 90) b[2]++; else b[3]++;
+    if (d > 60) old.push({ n: sxName(rs[i]), v: d, t: 'قبل ' + sxA(d) + ' يوم' });
+  }
+  var head = sxHead(key, def, sxA(old.length) + ' حالة قديمة');
+  if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  old.sort(function (a, c) { return c.v - a.v; });
+  return '<div class="sec">' + head + sxStats([
+    ['آخر ٣٠ يوم', sxA(b[0])],
+    ['٣١ – ٦٠ يوم', sxA(b[1])],
+    ['٦١ – ٩٠ يوم', sxA(b[2])],
+    ['أكتر من ٩٠ يوم', sxA(b[3])]
+  ]) + sxBars(old.slice(0, 6), 'يوم') + '</div>';
+}
+
+/* ٦) شرائح قيمة الحالة */
+function sxBands(key, def) {
+  var rs = sxSrc(), lim = [300, 800, 2000, 1e12], nm = ['أقل من ٣٠٠', '٣٠٠ – ٨٠٠', '٨٠٠ – ٢٠٠٠', 'أكتر من ٢٠٠٠'];
+  var cnt = [0, 0, 0, 0], val = [0, 0, 0, 0], i, j, v;
+  for (i = 0; i < rs.length; i++) {
+    v = sxVal(rs[i]);
+    for (j = 0; j < lim.length; j++) if (v < lim[j]) { cnt[j]++; val[j] += v; break; }
+  }
+  var head = sxHead(key, def, sxA(rs.length) + ' حالة');
+  if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  var list = nm.map(function (n, ix) { return { n: n + ' ج.م', v: cnt[ix], t: sxA(cnt[ix]) + ' حالة · ' + sxM(val[ix]) + ' ج.م' }; });
+  return '<div class="sec">' + head + sxBars(list, 'حالة') + '</div>';
+}
+
+/* ٧) تركيز الإيراد */
+function sxFocus(key, def) {
+  var rs = sxSrc(), by = {}, i, k, tot = 0;
+  for (i = 0; i < rs.length; i++) {
+    k = sxName(rs[i]);
+    by[k] = (by[k] || 0) + sxVal(rs[i]);
+    tot += sxVal(rs[i]);
+  }
+  var list = Object.keys(by).map(function (x) { return { n: x, v: by[x] }; }).sort(function (a, b) { return b.v - a.v; });
+  var head = sxHead(key, def, 'أعلى ٣');
+  if (!list.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
+  var top3 = list.slice(0, 3).reduce(function (a, b) { return a + b.v; }, 0);
+  var pc = tot ? (top3 / tot) * 100 : 0;
+  return '<div class="sec">' + head + sxStats([
+    ['أعلى ٣ حالات', sxM(top3) + ' ج.م'],
+    ['نسبتهم من الإيراد', sxPc(pc)],
+    ['إجمالي الإيراد', sxM(tot) + ' ج.م'],
+    ['عدد الحالات', sxA(list.length)]
+  ]) + '<div class="card"><div class="tiny muted">' + (pc >= 60 ? 'الإيراد مركّز في كام حالة — خد بالك.' : 'التوزيع صحي — مفيش حالة ماسكة أغلب الشغل.') + '</div></div></div>';
+}
+
+/* ٨) الحضور والغياب (من حالات المواعيد) */
+function sxAtt(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' ميعاد');
+  if (!all.length) return sxEmpty(head, 'مفيش مواعيد مسجلة.');
+  var done = 0, no = 0, wait = 0;
+  for (i = 0; i < all.length; i++) {
+    if (/غاب|ملغي|رفض|no.?show/i.test(String(all[i].status || ''))) no++;
+    else if (sxFinal(all[i].status)) done++;
+    else wait++;
+  }
+  var pc = all.length ? (no / all.length) * 100 : 0;
+  var st = sxGroup(all, function (r) { return r.status || 'من غير حالة'; });
+  return '<div class="sec">' + head + sxStats([
+    ['كل المواعيد', sxA(all.length)],
+    ['حضر / خلص', sxA(done)],
+    ['غاب / ملغي', sxA(no)],
+    ['نسبة الغياب', sxPc(pc)]
+  ]) + sxBars(st.slice(0, 6), 'ميعاد') +
+    '<div class="card"><div class="tiny muted">' + (pc >= 20 ? 'نسبة الغياب عالية — محتاج تأكيد بالمواعيد قبل الميعاد.' : 'نسبة الغياب تحت السيطرة.') + ' · لسه ' + sxA(wait) + ' ميعاد مفتوح.</div></div></div>';
+}
+
+/* ٩) مسار الطلبات */
+function sxPipe(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' سجل');
+  if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
+  var open = 0, openV = 0, doneV = 0, i2;
+  for (i2 = 0; i2 < all.length; i2++) {
+    if (sxOpen(all[i2].status)) { open++; openV += sxVal(all[i2]); } else doneV += sxVal(all[i2]);
+  }
+  var st = sxGroup(all, function (r) { return r.status || 'من غير حالة'; }, sxVal);
+  return '<div class="sec">' + head + sxStats([
+    ['مفتوح', sxA(open)],
+    ['قيمة المفتوح', sxM(openV) + ' ج.م'],
+    ['خلص / اتسلّم', sxM(doneV) + ' ج.م'],
+    ['إجمالي السجلات', sxA(all.length)]
+  ]) + sxBars(st.slice(0, 8), 'ج.م') + '</div>';
+}
+
+/* ١٠) المستحق والمتأخر */
+function sxDue(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' استحقاق');
+  if (!all.length) return sxEmpty(head, 'مفيش استحقاقات مسجلة.');
+  var late = [], soon = [], far = 0, nod = 0, i2, r, dt, d;
+  for (i2 = 0; i2 < all.length; i2++) {
+    r = all[i2];
+    dt = r.exp || r.next || r.due || r.until || '';
+    if (!dt) { nod++; continue; }
+    d = sxDays(dt);
+    if (d == null) { nod++; continue; }
+    d = -d;
+    if (d < 0) late.push({ n: sxName(r), v: 1, t: 'متأخر ' + sxA(-d) + ' يوم' });
+    else if (d <= 30) soon.push({ n: sxName(r), v: 1, t: 'بعد ' + sxA(d) + ' يوم' });
+    else far++;
+  }
+  return '<div class="sec">' + head + sxStats([
+    ['متأخر', sxA(late.length)],
+    ['خلال ٣٠ يوم', sxA(soon.length)],
+    ['بعيد', sxA(far)],
+    ['من غير تاريخ', sxA(nod)]
+  ]) + sxBars(late.concat(soon).slice(0, 8), 'استحقاق') + '</div>';
+}
+
+/* ١١) الأسعار والتغطية */
+function sxPrice(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' بند');
+  if (!all.length) return sxEmpty(head, 'مفيش بنود مسجلة.');
+  var vals = all.map(sxVal).filter(function (x) { return x > 0; }).sort(function (a, b) { return a - b; });
+  var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+  var list = all.slice().sort(function (a, b) { return sxVal(b) - sxVal(a); }).slice(0, 8).map(function (r) {
+    return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م' };
+  });
+  return '<div class="sec">' + head + sxStats([
+    ['عدد البنود', sxA(all.length)],
+    ['أقل سعر', sxM(vals[0] || 0) + ' ج.م'],
+    ['أعلى سعر', sxM(vals[vals.length - 1] || 0) + ' ج.م'],
+    ['متوسط السعر', sxM(vals.length ? sum / vals.length : 0) + ' ج.م']
+  ]) + sxBars(list, 'ج.م') + '</div>';
+}
+
+/* ١٢) السجل والحالات */
+function sxReg(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' سجل');
+  if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
+  var st = sxGroup(all, function (r) { return r.status || 'مسجل'; });
+  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || r.status || '—')]; });
+  return '<div class="sec">' + head + sxStats([
+    ['عدد السجلات', sxA(all.length)],
+    ['أنواع الحالات', sxA(st.length)]
+  ]) + sxBars(st.slice(0, 6), 'سجل') + sxKv(rows) + '</div>';
+}
+
+/* ١٣) أعلى العملاء */
+function sxCust(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' سجل');
+  if (!all.length) return sxEmpty(head, 'مفيش عملاء مسجلين.');
+  var list = sxGroup(all, function (r) { return r.cname || r.clinic || r.name || r.customer || r.patient || ''; }, sxVal);
+  return '<div class="sec">' + head + sxStats([
+    ['عدد العملاء', sxA(list.length)],
+    ['إجمالي القيمة', sxM(list.reduce(function (a, b) { return a + b.v; }, 0)) + ' ج.م']
+  ]) + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' مرة' }; }), 'ج.م') + '</div>';
+}
+
+/* ١٤) أداء الفريق */
+function sxStaff(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' سجل');
+  if (!all.length) return sxEmpty(head, 'مفيش سجلات للفريق.');
+  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.staff || r.role || ''; }, sxVal);
+  return '<div class="sec">' + head + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' حالة' }; }), 'ج.م') + '</div>';
+}
+
+/* ١٥) أعلى الأصناف مبيعًا */
+function sxSalesTop(key, def) {
+  var sl = sxSales(), head = sxHead(key, def, sxA(sl.length) + ' حركة بيع');
+  if (!sl.length) return sxEmpty(head, 'مفيش مبيعات مسجلة.');
+  var list = sxGroup(sl, function (r) { return r.recName || r.name || ''; }, function (r) { return sxN(r.total); });
+  var tot = sl.reduce(function (a, b) { return a + sxN(b.total); }, 0);
+  return '<div class="sec">' + head + sxStats([
+    ['عدد الحركات', sxA(sl.length)],
+    ['إجمالي البيع', sxM(tot) + ' ج.م'],
+    ['عدد الأصناف', sxA(list.length)]
+  ]) + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' مرة' }; }), 'ج.م') + '</div>';
+}
+
+/* ١٦) بيع آخر ٦ شهور */
+function sxSalesMonthly(key, def) {
+  var sl = sxSales(), head = sxHead(key, def, 'آخر ٦ شهور');
+  if (!sl.length) return sxEmpty(head, 'مفيش مبيعات مسجلة.');
+  var now = new Date(), out = [], i, j, cnt, val;
+  for (i = 5; i >= 0; i--) {
+    var st = new Date(now.getFullYear(), now.getMonth() - i, 1), en = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+    cnt = 0; val = 0;
+    for (j = 0; j < sl.length; j++) {
+      var d = sl[j].at || sl[j].date;
+      if (!d) continue;
+      var t = new Date(String(d).length <= 10 ? String(d) + 'T12:00:00' : d).getTime();
+      if (t >= st.getTime() && t < en.getTime()) { cnt++; val += sxN(sl[j].total); }
+    }
+    out.push({ n: String(st.getMonth() + 1) + '/' + String(st.getFullYear()).slice(2), v: val, t: sxA(cnt) + ' حركة · ' + sxM(val) + ' ج.م' });
+  }
+  return '<div class="sec">' + head + sxBars(out, 'ج.م') + '</div>';
+}
+
+/* ١٧) المخزون وقيمته */
+function sxStock(key, def) {
+  var rs = sxRecs(), qty = 0, sale = 0, cost = 0, i, r;
+  for (i = 0; i < rs.length; i++) {
+    r = rs[i];
+    var q = sxN(r.qty || r.stock || r.count), p = sxN(r.price), c = sxN(r.cost);
+    qty += q; sale += q * p; cost += q * c;
+  }
+  var head = sxHead(key, def, sxA(rs.length) + ' صنف');
+  if (!rs.length) return sxEmpty(head, 'مفيش أصناف مسجلة.');
+  var gain = sale - cost;
+  return '<div class="sec">' + head + sxStats([
+    ['عدد الأصناف', sxA(rs.length)],
+    ['إجمالي الكمية', sxA(qty)],
+    ['قيمة المخزون بيع', sxM(sale) + ' ج.م'],
+    ['الربح المتوقع', sxM(gain) + ' ج.م']
+  ]) + sxKv([['تكلفة المخزون', sxM(cost) + ' ج.م'], ['نسبة الربح المتوقعة', sxPc(sale ? (gain / sale) * 100 : 0)]]) + '</div>';
+}
+
+/* ١٨) أصناف تحت الحد */
+function sxLow(key, def) {
+  var rs = sxRecs(), out = [], i, r, q, m;
+  for (i = 0; i < rs.length; i++) {
+    r = rs[i]; q = sxN(r.qty || r.stock); m = sxN(r.min || r.reorder);
+    if (m && q <= m) out.push({ n: sxName(r), v: m - q + 1, t: 'باقي ' + sxA(q) + ' · الحد ' + sxA(m) });
+  }
+  var head = sxHead(key, def, sxA(out.length) + ' صنف');
+  if (!rs.length) return sxEmpty(head, 'مفيش أصناف مسجلة.');
+  if (!out.length) return '<div class="sec">' + head + '<div class="card"><div class="tiny muted">كل الأصناف فوق الحد الأدنى.</div></div></div>';
+  out.sort(function (a, b) { return b.v - a.v; });
+  return '<div class="sec">' + head + sxBars(out.slice(0, 10), 'صنف') + '</div>';
+}
+
+/* ١٩) الصلاحية */
+function sxExpiry(key, def) {
+  var rs = sxRecs(), all = rs.slice(), i, j, mods = ['batches'], extra;
+  for (i = 0; i < mods.length; i++) {
+    extra = sxMod(mods[i]);
+    for (j = 0; j < extra.length; j++) all.push(extra[j]);
+  }
+  var head = sxHead(key, def, sxA(all.length) + ' صنف');
+  if (!all.length) return sxEmpty(head, 'مفيش أصناف مسجلة.');
+  var expired = [], soon = [], ok = 0, nod = 0, d;
+  for (i = 0; i < all.length; i++) {
+    var dt = all[i].exp || all[i].expiry || '';
+    if (!dt) { nod++; continue; }
+    d = sxDays(dt);
+    if (d == null) { nod++; continue; }
+    if (d > 0) expired.push({ n: sxName(all[i]), v: 1, t: 'منتهي قبل ' + sxA(d) + ' يوم' });
+    else if (-d <= 90) soon.push({ n: sxName(all[i]), v: 1, t: 'بعد ' + sxA(-d) + ' يوم · ' + sxDate(dt) });
+    else ok++;
+  }
+  return '<div class="sec">' + head + sxStats([
+    ['منتهي', sxA(expired.length)],
+    ['خلال ٩٠ يوم', sxA(soon.length)],
+    ['سليم', sxA(ok)],
+    ['من غير تاريخ', sxA(nod)]
+  ]) + sxBars(expired.concat(soon).slice(0, 8), 'صنف') + '</div>';
+}
+
+/* ٢٠) هامش الربح */
+function sxMargin(key, def) {
+  var rs = sxRecs(), out = [], i, r, p, c;
+  for (i = 0; i < rs.length; i++) {
+    r = rs[i]; p = sxN(r.price); c = sxN(r.cost);
+    if (!p) continue;
+    out.push({ n: sxName(r), v: p - c, t: sxM(p - c) + ' ج.م · ' + sxPc(((p - c) / p) * 100) });
+  }
+  var head = sxHead(key, def, sxA(out.length) + ' صنف');
+  if (!rs.length) return sxEmpty(head, 'مفيش أصناف مسجلة.');
+  if (!out.length) return sxEmpty(head, 'مفيش أسعار شراء مسجلة.');
+  var tp = 0, tc = 0;
+  for (i = 0; i < rs.length; i++) { tp += sxN(rs[i].price); tc += sxN(rs[i].cost); }
+  out.sort(function (a, b) { return b.v - a.v; });
+  return '<div class="sec">' + head + sxStats([
+    ['متوسط هامش الصنف', sxM(out.reduce(function (a, b) { return a + b.v; }, 0) / out.length) + ' ج.م'],
+    ['إجمالي البيع', sxM(tp) + ' ج.م'],
+    ['إجمالي التكلفة', sxM(tc) + ' ج.م'],
+    ['نسبة الهامش', sxPc(tp ? ((tp - tc) / tp) * 100 : 0)]
+  ]) + sxBars(out.slice(0, 8), 'ج.م') + '</div>';
+}
+
+/* ٢١) أعلى الأصناف سعرًا */
+function sxTopItems(key, def) {
+  var rs = sxRecs(), head = sxHead(key, def, sxA(rs.length) + ' صنف');
+  if (!rs.length) return sxEmpty(head, 'مفيش أصناف مسجلة.');
+  var list = rs.slice().sort(function (a, b) { return sxVal(b) - sxVal(a); }).slice(0, 8).map(function (r) {
+    return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م · ' + sxA(sxN(r.qty || r.stock)) + ' في المخزن' };
+  });
+  return '<div class="sec">' + head + sxBars(list, 'ج.م') + '</div>';
+}
+
+/* ٢٢) سعة المجموعات والامتلاء */
+function sxCapacity(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var st = sxRecs(), head = sxHead(key, def, sxA(all.length) + ' مجموعة');
+  if (!all.length) return sxEmpty(head, 'مفيش مجموعات مسجلة.');
+  var flds = ['group', 'course', 'halaqa', 'class'], f = '', k;
+  for (i = 0; i < flds.length; i++) { for (j = 0; j < st.length; j++) if (st[j] && st[j][flds[i]]) { f = flds[i]; break; } if (f) break; }
+  var by = {}, nm, cap = 0, tot = 0;
+  for (i = 0; i < all.length; i++) {
+    nm = sxName(all[i]);
+    by[nm] = { n: nm, c: 0, cap: sxN(all[i].capacity), v: 0 };
+    cap += sxN(all[i].capacity);
+  }
+  for (i = 0; i < st.length; i++) {
+    if (!f) break;
+    k = String(st[i][f] || '').trim();
+    if (k && by[k]) by[k].c++;
+  }
+  var list = Object.keys(by).map(function (x) { return by[x]; });
+  for (i = 0; i < list.length; i++) { list[i].v = list[i].cap ? (list[i].c / list[i].cap) * 100 : list[i].c; tot += list[i].c; }
+  list.sort(function (a, b) { return b.v - a.v; });
+  return '<div class="sec">' + head + sxStats([
+    ['عدد المجموعات', sxA(all.length)],
+    ['المسجلين', sxA(tot)],
+    ['السعة', sxA(cap)],
+    ['نسبة الامتلاء', sxPc(cap ? (tot / cap) * 100 : 0)]
+  ]) + sxBars(list.slice(0, 10).map(function (x) {
+    return { n: x.n, v: x.v, t: sxA(x.c) + (x.cap ? ' من ' + sxA(x.cap) : ' مسجل') + (x.cap ? ' · ' + sxPc(x.v) : '') };
+  }), '') + '</div>';
+}
+
+/* ٢٣) التحصيل والمتبقي */
+function sxPay(key, def) {
+  var rs = sxRecs(), due = 0, paid = 0, pays = [], i;
+  for (i = 0; i < rs.length; i++) due += sxVal(rs[i]);
+  try { pays = (typeof DB !== 'undefined' && DB && Array.isArray(DB.payments)) ? DB.payments : []; } catch (e) { pays = []; }
+  for (i = 0; i < pays.length; i++) paid += sxN(pays[i].amount);
+  var head = sxHead(key, def, sxA(pays.length) + ' دفعة');
+  if (!rs.length) return sxEmpty(head, 'مفيش مستحقات مسجلة.');
+  var left = due - paid, pc = due ? (paid / due) * 100 : 0;
+  return '<div class="sec">' + head + sxStats([
+    ['إجمالي المستحق', sxM(due) + ' ج.م'],
+    ['المتحصل', sxM(paid) + ' ج.م'],
+    ['المتبقي', sxM(left > 0 ? left : 0) + ' ج.م'],
+    ['نسبة التحصيل', sxPc(pc)]
+  ]) + '<div class="card"><div style="height:8px;background:#eee;border-radius:4px"><div style="height:8px;width:' + Math.max(1, Math.min(100, Math.round(pc))) + '%;background:var(--brand);border-radius:4px"></div></div>' +
+    '<div class="tiny muted mt8">' + (pc >= 85 ? 'التحصيل كويس.' : 'في متبقي محتاج متابعة مع أولياء الأمور.') + '</div></div>' +
+    sxBars(rs.slice().sort(function (a, b) { return sxVal(b) - sxVal(a); }).slice(0, 6).map(function (r) {
+      return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م' };
+    }), 'ج.م') + '</div>';
+}
+
+/* ٢٤) حضور وغياب من حالات سجلات التطبيق نفسه */
+function sxAttOwn(key, def) {
+  var rs = sxRecs(), head = sxHead(key, def, sxA(rs.length) + ' سجل');
+  if (!rs.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
+  var done = 0, no = 0, open = 0, i, st;
+  for (i = 0; i < rs.length; i++) {
+    st = String(rs[i].status || '');
+    if (/no.?show|cancel|ملغي|غاب|expired|مرفوض|منتهي/i.test(st)) no++;
+    else if (/done|paid|حضر|خلص|تم|مكتمل|active|اتدفع|ساري/i.test(st)) done++;
+    else open++;
+  }
+  var pc = rs.length ? (no / rs.length) * 100 : 0;
+  return '<div class="sec">' + head + sxStats([
+    ['كل السجلات', sxA(rs.length)],
+    ['خلص / مدفوع', sxA(done)],
+    ['ملغي / غاب', sxA(no)],
+    ['نسبة الإلغاء', sxPc(pc)]
+  ]) + sxBars(sxGroup(rs, function (r) { return r.status || 'من غير حالة'; }).slice(0, 6), 'سجل') +
+    '<div class="card"><div class="tiny muted">لسه ' + sxA(open) + ' سجل مفتوح · ' + (pc >= 20 ? 'نسبة الإلغاء عالية — راجع المواعيد.' : 'النسبة تحت السيطرة.') + '</div></div></div>';
+}
+
+function viewSx_stock() { return sxStock("stock", "المخزون وقيمته"); }
+function viewSx_low() { return sxLow("low", "أصناف تحت الحد"); }
+function viewSx_margin() { return sxMargin("margin", "هامش الربح"); }
+function viewSx_topitems() { return sxTopItems("topitems", "أعلى الأصناف سعرًا"); }
+function viewSx_salestop() { return sxSalesTop("salestop", "أعلى الأصناف مبيعًا"); }
+function viewSx_bands() { return sxBands("bands", "شرائح سعر البيع"); }
+function viewSx_expiry() { return sxExpiry("expiry", "الصلاحية"); }
+function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
+function viewSx_attown() { return sxAttOwn("attown", "الحالة: تم أو ملغي"); }
+function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, margin: viewSx_margin, topitems: viewSx_topitems, salestop: viewSx_salestop, bands: viewSx_bands, expiry: viewSx_expiry, pay: viewSx_pay, attown: viewSx_attown, focus: viewSx_focus };
 
 function viewSx() {
   var c = sxCfg(), parts = [];
-  var map = { exp: viewSxExp, dead: viewSxDead, low: viewSxLow, margin: viewSxMargin,
-    stockval: viewSxStockValue, avg: viewSxAvg, pay: viewSxPay, week: viewSxWeek, toprev: viewSxTopRev, weak: viewSxWeak };
-  (c.screens || ['exp', 'dead', 'low', 'margin', 'stockval', 'avg', 'pay', 'week', 'toprev', 'weak']).forEach(function (k) { if (map[k]) parts.push(map[k]()); });
-  return '<div class="sec"><div class="sec-head"><h2>' + esc(sxT('title', 'تقارير الماركت')) + '</h2>' +
-    '<span class="hint">من أصناف التطبيق</span></div>' +
+  (c.screens || []).forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });
+  return '<div class="sec"><div class="sec-head"><h2>' + sxE(sxT('title', 'تقارير')) + '</h2><span class="hint">من بيانات التطبيق</span></div>' +
     '<div class="btn-row mt8"><button class="btn" data-a="sx-refresh" type="button">تحديث الأرقام</button></div></div>' + parts.join('');
 }
-
 function sxAbout() {
   var f = sxCfg().features || [];
   if (!f.length) return '';
   return '<div class="sec"><div class="sec-head"><h2>الجديد في التحديث</h2><span class="hint">مزايا شغالة على الجهاز</span></div>' +
-    '<div class="card">' + f.map(function (x) { return '<div class="kv"><span class="k" style="flex:1">' + esc(x) + '</span><span class="v">✓</span></div>'; }).join('') + '</div></div>';
+    '<div class="card">' + f.map(function (x) { return '<div class="kv"><span class="k" style="flex:1">' + sxE(x) + '</span><span class="v">✓</span></div>'; }).join('') + '</div></div>';
 }

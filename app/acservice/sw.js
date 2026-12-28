@@ -1,5 +1,5 @@
 /* acservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'acservice-4aeed8';
+var CACHE = 'acservice-98fa61';
 var ASSETS = ["./","index.html","style.css?v=769c7d","manifest.webmanifest","domain.js?v=769c7d","core.js?v=769c7d","license.js?v=769c7d","modules.js?v=769c7d","views.js?v=769c7d","risk.js?v=769c7d","campaigns.js?v=769c7d","sheets.js?v=769c7d","ops.js?v=769c7d","export.js?v=769c7d","billing.js?v=769c7d","status.js?v=769c7d","approve.js?v=769c7d","booking.js?v=769c7d","search.js?v=769c7d","reports.js?v=769c7d","users.js?v=769c7d","members.js?v=769c7d","dues.js?v=769c7d","rows.js?v=769c7d","remind.js?v=769c7d","branches.js?v=769c7d","i18n.js?v=769c7d","store.js?v=769c7d","sx.js?v=769c7d","about.js?v=769c7d","welcome.js?v=7fa8c4","boot.js?v=769c7d","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

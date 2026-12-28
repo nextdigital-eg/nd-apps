@@ -1,5 +1,5 @@
 /* mobile — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'mobile-4aeed8';
+var CACHE = 'mobile-e28bbf';
 var ASSETS = ["./","index.html","style.css?v=b99e34","manifest.webmanifest","domain.js?v=b99e34","core.js?v=b99e34","license.js?v=b99e34","modules.js?v=b99e34","views.js?v=b99e34","risk.js?v=b99e34","campaigns.js?v=b99e34","sheets.js?v=b99e34","ops.js?v=b99e34","export.js?v=b99e34","billing.js?v=b99e34","status.js?v=b99e34","approve.js?v=b99e34","booking.js?v=b99e34","search.js?v=b99e34","reports.js?v=b99e34","users.js?v=b99e34","members.js?v=b99e34","dues.js?v=b99e34","rows.js?v=b99e34","remind.js?v=b99e34","branches.js?v=b99e34","i18n.js?v=b99e34","store.js?v=b99e34","sx.js?v=b99e34","about.js?v=b99e34","welcome.js?v=7fa8c4","boot.js?v=b99e34","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

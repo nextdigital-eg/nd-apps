@@ -1,5 +1,5 @@
 /* florist — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'florist-4aeed8';
+var CACHE = 'florist-0e6f03';
 var ASSETS = ["./","index.html","style.css?v=aec16b","manifest.webmanifest","domain.js?v=aec16b","core.js?v=aec16b","license.js?v=aec16b","modules.js?v=aec16b","views.js?v=aec16b","risk.js?v=aec16b","campaigns.js?v=aec16b","sheets.js?v=aec16b","ops.js?v=aec16b","export.js?v=aec16b","billing.js?v=aec16b","status.js?v=aec16b","approve.js?v=aec16b","booking.js?v=aec16b","search.js?v=aec16b","reports.js?v=aec16b","users.js?v=aec16b","members.js?v=aec16b","dues.js?v=aec16b","rows.js?v=aec16b","remind.js?v=aec16b","branches.js?v=aec16b","i18n.js?v=aec16b","store.js?v=aec16b","sx.js?v=aec16b","about.js?v=aec16b","welcome.js?v=7fa8c4","boot.js?v=aec16b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

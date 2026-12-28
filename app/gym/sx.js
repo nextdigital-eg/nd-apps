@@ -5,32 +5,32 @@
 var SX = { days: 30 };
 var SX_CONF = {
   enabled: true,
-  screens: ["cases", "topcases", "bands", "focus", "monthly", "aging", "due_subs", "price_plans", "reg_subs", "pay"],
+  screens: ["cases", "topcases", "monthly", "aging", "bands", "focus", "price_plans", "reg_plans", "reg_members", "reg_subs"],
   src: [],
   terms: {
-  "cases": "الاشتراكات وقيمتها",
-  "topcases": "أعلى الاشتراكات",
-  "bands": "شرائح قيمة الاشتراك",
-  "focus": "تركيز الإيراد",
+  "cases": "السجلات وقيمتها",
+  "topcases": "أعلى السجلات قيمة",
   "monthly": "حركة آخر ٦ شهور",
-  "aging": "أعضاء محتاجين متابعة",
-  "due_subs": "اشتراكات على وشك الانتهاء",
-  "price_plans": "أسعار الباقات",
+  "aging": "سجلات محتاجة متابعة",
+  "bands": "شرائح القيمة",
+  "focus": "تركيز الإيراد",
+  "price_plans": "أسعار الخطط",
+  "reg_plans": "سجل الخطط",
+  "reg_members": "سجل الأعضاء",
   "reg_subs": "سجل الاشتراكات",
-  "pay": "التحصيل والمتبقي",
   "title": "تقارير جيم برو"
 },
   features: [
-  "عدد السجلات وقيمتها ومتوسطها — الاشتراكات وقيمتها",
-  "أعلى ٨ سجلات قيمة — أعلى الاشتراكات",
-  "شرائح القيمة — شرائح قيمة الاشتراك",
-  "تركيز الإيراد",
+  "السجلات وقيمتها",
+  "أعلى السجلات قيمة",
   "حركة آخر ٦ شهور",
-  "سجلات قديمة محتاجة متابعة — أعضاء محتاجين متابعة",
-  "المستحق والمتأخر — اشتراكات على وشك الانتهاء",
-  "الأسعار والتغطية — أسعار الباقات",
-  "السجل وحالاته — سجل الاشتراكات",
-  "التحصيل والمتبقي ونسبة السداد — التحصيل والمتبقي"
+  "سجلات محتاجة متابعة",
+  "شرائح القيمة",
+  "تركيز الإيراد",
+  "أسعار الخطط",
+  "سجل الخطط",
+  "سجل الأعضاء",
+  "سجل الاشتراكات"
 ]
 };
 
@@ -106,7 +106,7 @@ function sxGroup(list, keyFn, valFn) {
   return Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.v - a.v || b.c - a.c; });
 }
 function sxTypeKey() {
-  var rs = sxSrc(), keys = ['activity', 'subject', 'specialty', 'group', 'course', 'halaqa', 'service', 'case', 'diagnosis', 'test', 'animal', 'type', 'kind', 'unit', 'supplier'], i, j;
+  var rs = sxSrc(), keys = ['group', 'course', 'halaqa', 'service', 'case', 'type', 'kind', 'unit', 'supplier'], i, j;
   for (i = 0; i < keys.length; i++) {
     for (j = 0; j < rs.length; j++) if (rs[j] && rs[j][keys[i]]) return keys[i];
   }
@@ -546,17 +546,17 @@ function sxAttOwn(key, def) {
     '<div class="card"><div class="tiny muted">لسه ' + sxA(open) + ' سجل مفتوح · ' + (pc >= 20 ? 'نسبة الإلغاء عالية — راجع المواعيد.' : 'النسبة تحت السيطرة.') + '</div></div></div>';
 }
 
-function viewSx_cases() { return sxCases("cases", "الاشتراكات وقيمتها"); }
-function viewSx_topcases() { return sxTopCases("topcases", "أعلى الاشتراكات"); }
-function viewSx_bands() { return sxBands("bands", "شرائح قيمة الاشتراك"); }
-function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+function viewSx_cases() { return sxCases("cases", "السجلات وقيمتها"); }
+function viewSx_topcases() { return sxTopCases("topcases", "أعلى السجلات قيمة"); }
 function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شهور"); }
-function viewSx_aging() { return sxAging("aging", "أعضاء محتاجين متابعة"); }
-function viewSx_due_subs() { return sxDue(["subs"], "due_subs", "اشتراكات على وشك الانتهاء"); }
-function viewSx_price_plans() { return sxPrice(["plans"], "price_plans", "أسعار الباقات"); }
+function viewSx_aging() { return sxAging("aging", "سجلات محتاجة متابعة"); }
+function viewSx_bands() { return sxBands("bands", "شرائح القيمة"); }
+function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
+function viewSx_price_plans() { return sxPrice(["plans"], "price_plans", "أسعار الخطط"); }
+function viewSx_reg_plans() { return sxReg(["plans"], "reg_plans", "سجل الخطط"); }
+function viewSx_reg_members() { return sxReg(["members"], "reg_members", "سجل الأعضاء"); }
 function viewSx_reg_subs() { return sxReg(["subs"], "reg_subs", "سجل الاشتراكات"); }
-function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); }
-var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, bands: viewSx_bands, focus: viewSx_focus, monthly: viewSx_monthly, aging: viewSx_aging, due_subs: viewSx_due_subs, price_plans: viewSx_price_plans, reg_subs: viewSx_reg_subs, pay: viewSx_pay };
+var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, focus: viewSx_focus, price_plans: viewSx_price_plans, reg_plans: viewSx_reg_plans, reg_members: viewSx_reg_members, reg_subs: viewSx_reg_subs };
 
 function viewSx() {
   var c = sxCfg(), parts = [];
