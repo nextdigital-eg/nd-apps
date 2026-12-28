@@ -237,7 +237,7 @@ function sxAtt(keys, key, def) {
     else wait++;
   }
   var pc = all.length ? (no / all.length) * 100 : 0;
-  var st = sxGroup(all, function (r) { return r.status || 'من غير حالة'; });
+  var st = sxGroup(all, function (r) { return r.status || 'من غير حالة'; }, function () { return 1; });
   return '<div class="sec">' + head + sxStats([
     ['كل المواعيد', sxA(all.length)],
     ['حضر / خلص', sxA(done)],
@@ -317,7 +317,7 @@ function sxReg(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
-  var st = sxGroup(all, function (r) { return r.status || 'مسجل'; });
+  var st = sxGroup(all, function (r) { return r.status || 'مسجل'; }, function () { return 1; });
   var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || r.status || '—')]; });
   return '<div class="sec">' + head + sxStats([
     ['عدد السجلات', sxA(all.length)],
@@ -542,7 +542,7 @@ function sxAttOwn(key, def) {
     ['خلص / مدفوع', sxA(done)],
     ['ملغي / غاب', sxA(no)],
     ['نسبة الإلغاء', sxPc(pc)]
-  ]) + sxBars(sxGroup(rs, function (r) { return r.status || 'من غير حالة'; }).slice(0, 6), 'سجل') +
+  ]) + sxBars(sxGroup(rs, function (r) { return r.status || 'من غير حالة'; }, function () { return 1; }).slice(0, 6), 'سجل') +
     '<div class="card"><div class="tiny muted">لسه ' + sxA(open) + ' سجل مفتوح · ' + (pc >= 20 ? 'نسبة الإلغاء عالية — راجع المواعيد.' : 'النسبة تحت السيطرة.') + '</div></div></div>';
 }
 
