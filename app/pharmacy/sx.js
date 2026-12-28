@@ -370,12 +370,21 @@ function sxReg(keys, key, def) {
 }
 
 /* ١٣) أعلى العملاء */
+/* اسم صاحب السجل الأساسي لو الموديول بيشاور عليه بـr (ترتيب السجل) */
+function sxRefName(r) {
+  try {
+    var base = sxRecs(), i = (r && r.r != null) ? Number(r.r) : -1;
+    if (i >= 0 && base[i]) return String(base[i][(typeof titleKey === 'function' ? titleKey() : 'name')] || base[i].name || '');
+  } catch (e) { }
+  return '';
+}
+
 function sxCust(keys, key, def) {
   var all = [], i, j, rs;
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش عملاء مسجلين.');
-  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.client || r.clinic || r.name || r.customer || r.patient || r.student || r.guest || r.buyer || r.supplier || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.client || r.clinic || r.name || r.customer || r.patient || r.student || r.guest || r.buyer || r.supplier || sxRefName(r); }, sxVal);
   return '<div class="sec">' + head + sxStats([
     ['عدد العملاء', sxA(list.length)],
     ['إجمالي القيمة', sxM(list.reduce(function (a, b) { return a + b.v; }, 0)) + ' ج.م']
@@ -388,7 +397,7 @@ function sxStaff(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات للفريق.');
-  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.staff || r.engineer || r.barber || r.lawyer || r.translator || r.trainer || r.teacher || r.specialist || r.driver || r.agent || r.role || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.ref || r.sheikh || r.mohafez || r.staff || r.engineer || r.barber || r.lawyer || r.translator || r.trainer || r.teacher || r.specialist || r.driver || r.agent || r.role || 'من غير مسؤول'; }, sxVal);
   return '<div class="sec">' + head + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' حالة' }; }), 'ج.م') + '</div>';
 }
 

@@ -16,7 +16,7 @@ var SX_CONF = {
   "bands": "شرائح قيمة الحالة",
   "att_appts": "المواعيد: حضور وغياب",
   "pipe_treatments": "جلسات العلاج",
-  "cust_treatments_appts": "أعلى المرضى صرفًا",
+  "cust_treatments_appts": "أعلى البنود صرفًا",
   "focus": "تركيز الإيراد",
   "title": "تقارير عيادة برو"
 },
@@ -29,7 +29,7 @@ var SX_CONF = {
   "شرائح قيمة الحالة",
   "المواعيد: حضور وغياب ونسبة الغياب — المواعيد: حضور وغياب",
   "مسار الطلبات وقيمة المفتوح — جلسات العلاج",
-  "أعلى العملاء صرفًا — أعلى المرضى صرفًا",
+  "أعلى البنود صرفًا في المواعيد والجلسات — أعلى البنود صرفًا",
   "تركيز الإيراد في أعلى ٣ — تركيز الإيراد"
 ]
 };
@@ -368,12 +368,21 @@ function sxReg(keys, key, def) {
 }
 
 /* ١٣) أعلى العملاء */
+/* اسم صاحب السجل الأساسي لو الموديول بيشاور عليه بـr (ترتيب السجل) */
+function sxRefName(r) {
+  try {
+    var base = sxRecs(), i = (r && r.r != null) ? Number(r.r) : -1;
+    if (i >= 0 && base[i]) return String(base[i][(typeof titleKey === 'function' ? titleKey() : 'name')] || base[i].name || '');
+  } catch (e) { }
+  return '';
+}
+
 function sxCust(keys, key, def) {
   var all = [], i, j, rs;
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش عملاء مسجلين.');
-  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.client || r.clinic || r.name || r.customer || r.patient || r.student || r.guest || r.buyer || r.supplier || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.client || r.clinic || r.name || r.customer || r.patient || r.student || r.guest || r.buyer || r.supplier || sxRefName(r); }, sxVal);
   return '<div class="sec">' + head + sxStats([
     ['عدد العملاء', sxA(list.length)],
     ['إجمالي القيمة', sxM(list.reduce(function (a, b) { return a + b.v; }, 0)) + ' ج.م']
@@ -386,7 +395,7 @@ function sxStaff(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات للفريق.');
-  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.staff || r.engineer || r.barber || r.lawyer || r.translator || r.trainer || r.teacher || r.specialist || r.driver || r.agent || r.role || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.ref || r.sheikh || r.mohafez || r.staff || r.engineer || r.barber || r.lawyer || r.translator || r.trainer || r.teacher || r.specialist || r.driver || r.agent || r.role || 'من غير مسؤول'; }, sxVal);
   return '<div class="sec">' + head + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' حالة' }; }), 'ج.م') + '</div>';
 }
 
@@ -522,7 +531,22 @@ function viewSx_aging() { return sxAging("aging", "حالات محتاجة مت�
 function viewSx_bands() { return sxBands("bands", "شرائح قيمة الحالة"); }
 function viewSx_att_appts() { return sxAtt(["appts"], "att_appts", "المواعيد: حضور وغياب"); }
 function viewSx_pipe_treatments() { return sxPipe(["treatments"], "pipe_treatments", "جلسات العلاج"); }
-function viewSx_cust_treatments_appts() { return sxCust(["treatments", "appts"], "cust_treatments_appts", "أعلى المرضى صرفًا"); }
+/* أعلى البنود صرفًا — تجميع على عنوان البند (المواعيد والجلسات) */
+function sxTopTitles(keys, key, def) {
+  var all = [], i, j, rs;
+  for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
+  var head = sxHead(key, def, sxA(all.length) + ' بند');
+  if (!all.length) return sxEmpty(head, 'مفيش بنود مسجلة.');
+  var list = sxGroup(all, function (r) { return r.title || r.test || r.exam || r.service || ''; }, sxVal);
+  var tot = list.reduce(function (a, b) { return a + b.v; }, 0);
+  return '<div class="sec">' + head + sxStats([
+    ['عدد البنود', sxA(list.length)],
+    ['إجمالي القيمة', sxM(tot) + ' ج.م'],
+    ['أعلى بند', sxM(list.length ? list[0].v : 0) + ' ج.م']
+  ]) + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' مرة' }; }), 'ج.م') + '</div>';
+}
+
+function viewSx_cust_treatments_appts() { return sxTopTitles(["treatments", "appts"], "cust_treatments_appts", "أعلى البنود صرفًا"); }
 function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); }
 var SX_VIEWS = { cases: viewSx_cases, top: viewSx_top, price_procs: viewSx_price_procs, monthly: viewSx_monthly, aging: viewSx_aging, bands: viewSx_bands, att_appts: viewSx_att_appts, pipe_treatments: viewSx_pipe_treatments, cust_treatments_appts: viewSx_cust_treatments_appts, focus: viewSx_focus };
 

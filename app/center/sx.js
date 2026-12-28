@@ -95,10 +95,42 @@ function sxDate(d) {
   var s = String(d);
   return s.length > 10 ? s.slice(0, 10) : s;
 }
+/* حالة الموديول: الاسم العربي والتصنيف من إعدادات الموديولات */
+function sxStatusMeta(k) {
+  var ms = [], i, j, sts;
+  try { ms = (typeof D === 'function' && D() && D().modules) || []; } catch (e) { ms = []; }
+  for (i = 0; i < ms.length; i++) {
+    sts = ms[i] && ms[i].statuses;
+    if (!sts) continue;
+    for (j = 0; j < sts.length; j++) if (sts[j] && sts[j].k === k) return sts[j];
+  }
+  return null;
+}
+function sxLab(k) {
+  var m = sxStatusMeta(k);
+  if (m) return m.label || k;
+  var F = { booked: 'محجوز', done: 'تم', noshow: 'غاب', cancel: 'ملغي', cancelled: 'ملغي', working: 'شغال',
+    ready: 'جاهز', delivered: 'اتسلّم', inspect: 'فحص', received: 'مستلم', active: 'نشط', hold: 'موقوف',
+    frozen: 'موقوف', expired: 'منتهي', paid: 'مدفوع', partial: 'مدفوع جزئيًا', unpaid: 'غير مدفوع',
+    open: 'مفتوح', closed: 'مغلق', new: 'جديد' };
+  return F[String(k || '')] || k;
+}
+function sxTone(k) { var m = sxStatusMeta(k); return m ? (m.tone || '') : ''; }
+function sxCls(st) {
+  var s = String(st || ''), tn = sxTone(s);
+  if (tn === 'done') return 'done';
+  if (tn === 'cancel') return 'cancel';
+  if (tn) return 'open';
+  if (/غاب|ملغي|رفض|no.?show|expired|مرفوض|منتهي/i.test(s)) return 'cancel';
+  if (/خلص|اتسلّم|اتدفع|وصل|تم |حضر|جاهز|اتصور|done|paid|closed/i.test(s)) return 'done';
+  return 'open';
+}
+
 function sxGroup(list, keyFn, valFn) {
   var by = {}, i, k, v;
   for (i = 0; i < list.length; i++) {
-    k = String(keyFn(list[i]) || '').trim() || 'غير محدد';
+    k = String(keyFn(list[i]) || '').trim();
+    k = sxLab(k) || 'غير محدد';
     v = valFn ? valFn(list[i]) : 0;
     by[k] = by[k] || { n: k, c: 0, v: 0 };
     by[k].c++; by[k].v += v;
@@ -112,7 +144,7 @@ function sxTypeKey() {
   }
   return '';
 }
-function sxFinal(st) { return /خلص|اتسلّم|اتدفع|وصل|تم |حضر|جاهز|اتصور/.test(String(st || '')); }
+function sxFinal(st) { return sxCls(st) === 'done'; }
 function sxOpen(st) { return !sxFinal(st); }
 
 /* ١) الحالات وقيمتها */
@@ -170,10 +202,20 @@ function sxMonthly(key, def) {
 }
 
 /* ٥) حالات قديمة محتاجة متابعة */
+/* تاريخ الإنشاء من الـid (uid = بادئة-<timestamp base36><عشوائي>) */
+function sxIdDays(id) {
+  var m = String(id || '').split('-')[1] || '';
+  if (m.length < 8) return null;
+  var t = parseInt(m.slice(0, 8), 36);
+  if (!isFinite(t) || t < 1000000000000) return null;
+  return Math.floor((Date.now() - t) / 86400000);
+}
+
 function sxAging(key, def) {
   var rs = sxSrc(), b = [0, 0, 0, 0], i, d, old = [];
   for (i = 0; i < rs.length; i++) {
     d = sxDays(rs[i].since || rs[i].date);
+    if (d == null) d = sxIdDays(rs[i].id);
     if (d == null) continue;
     if (d <= 30) b[0]++; else if (d <= 60) b[1]++; else if (d <= 90) b[2]++; else b[3]++;
     if (d > 60) old.push({ n: sxName(rs[i]), v: d, t: 'قبل ' + sxA(d) + ' يوم' });
@@ -232,7 +274,7 @@ function sxAtt(keys, key, def) {
   if (!all.length) return sxEmpty(head, 'مفيش مواعيد مسجلة.');
   var done = 0, no = 0, wait = 0;
   for (i = 0; i < all.length; i++) {
-    if (/غاب|ملغي|رفض|no.?show/i.test(String(all[i].status || ''))) no++;
+    if (sxCls(all[i].status) === 'cancel') no++;
     else if (sxFinal(all[i].status)) done++;
     else wait++;
   }
@@ -318,7 +360,7 @@ function sxReg(keys, key, def) {
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
   var st = sxGroup(all, function (r) { return r.status || 'مسجل'; }, function () { return 1; });
-  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || r.status || '—')]; });
+  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || sxLab(r.status) || '—')]; });
   return '<div class="sec">' + head + sxStats([
     ['عدد السجلات', sxA(all.length)],
     ['أنواع الحالات', sxA(st.length)]
@@ -326,12 +368,21 @@ function sxReg(keys, key, def) {
 }
 
 /* ١٣) أعلى العملاء */
+/* اسم صاحب السجل الأساسي لو الموديول بيشاور عليه بـr (ترتيب السجل) */
+function sxRefName(r) {
+  try {
+    var base = sxRecs(), i = (r && r.r != null) ? Number(r.r) : -1;
+    if (i >= 0 && base[i]) return String(base[i][(typeof titleKey === 'function' ? titleKey() : 'name')] || base[i].name || '');
+  } catch (e) { }
+  return '';
+}
+
 function sxCust(keys, key, def) {
   var all = [], i, j, rs;
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش عملاء مسجلين.');
-  var list = sxGroup(all, function (r) { return r.cname || r.clinic || r.name || r.customer || r.patient || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.cust || r.cname || r.client || r.clinic || r.name || r.customer || r.patient || r.student || r.guest || r.buyer || r.supplier || sxRefName(r); }, sxVal);
   return '<div class="sec">' + head + sxStats([
     ['عدد العملاء', sxA(list.length)],
     ['إجمالي القيمة', sxM(list.reduce(function (a, b) { return a + b.v; }, 0)) + ' ج.م']
@@ -344,7 +395,7 @@ function sxStaff(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات للفريق.');
-  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.staff || r.role || ''; }, sxVal);
+  var list = sxGroup(all, function (r) { return r.doctor || r.therapist || r.tech || r.nurse || r.ref || r.sheikh || r.mohafez || r.staff || r.engineer || r.barber || r.lawyer || r.translator || r.trainer || r.teacher || r.specialist || r.driver || r.agent || r.role || 'من غير مسؤول'; }, sxVal);
   return '<div class="sec">' + head + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' حالة' }; }), 'ج.م') + '</div>';
 }
 
