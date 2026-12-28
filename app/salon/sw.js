@@ -1,5 +1,5 @@
 /* salon — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'salon-5576c5';
+var CACHE = 'salon-081b15';
 var ASSETS = ["./","index.html","style.css?v=a5c712","manifest.webmanifest","domain.js?v=a5c712","core.js?v=a5c712","license.js?v=a5c712","modules.js?v=a5c712","views.js?v=a5c712","risk.js?v=a5c712","campaigns.js?v=a5c712","sheets.js?v=a5c712","ops.js?v=a5c712","export.js?v=a5c712","billing.js?v=a5c712","status.js?v=a5c712","approve.js?v=a5c712","booking.js?v=a5c712","search.js?v=a5c712","reports.js?v=a5c712","users.js?v=a5c712","members.js?v=a5c712","dues.js?v=a5c712","rows.js?v=a5c712","remind.js?v=a5c712","branches.js?v=a5c712","i18n.js?v=a5c712","store.js?v=a5c712","sx.js?v=a5c712","about.js?v=a5c712","welcome.js?v=7fa8c4","boot.js?v=a5c712","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html","qrcode.js?v=1"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

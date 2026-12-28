@@ -1,5 +1,5 @@
 /* lab — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'lab-4618ab';
+var CACHE = 'lab-c18cad';
 var ASSETS = ["./","index.html","style.css?v=3cc549","manifest.webmanifest","domain.js?v=3cc549","core.js?v=3cc549","license.js?v=3cc549","modules.js?v=3cc549","views.js?v=3cc549","risk.js?v=3cc549","campaigns.js?v=3cc549","sheets.js?v=3cc549","ops.js?v=3cc549","export.js?v=3cc549","billing.js?v=3cc549","status.js?v=3cc549","approve.js?v=3cc549","booking.js?v=3cc549","search.js?v=3cc549","reports.js?v=3cc549","users.js?v=3cc549","members.js?v=3cc549","dues.js?v=3cc549","rows.js?v=3cc549","remind.js?v=3cc549","branches.js?v=3cc549","i18n.js?v=3cc549","store.js?v=3cc549","sx.js?v=3cc549","about.js?v=3cc549","welcome.js?v=7fa8c4","boot.js?v=3cc549","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

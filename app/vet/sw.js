@@ -1,5 +1,5 @@
 /* vet — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'vet-d4908d';
+var CACHE = 'vet-a595ed';
 var ASSETS = ["./","index.html","style.css?v=af54ff","manifest.webmanifest","domain.js?v=af54ff","core.js?v=af54ff","license.js?v=af54ff","modules.js?v=af54ff","views.js?v=af54ff","risk.js?v=af54ff","campaigns.js?v=af54ff","sheets.js?v=af54ff","ops.js?v=af54ff","export.js?v=af54ff","billing.js?v=af54ff","status.js?v=af54ff","approve.js?v=af54ff","booking.js?v=af54ff","search.js?v=af54ff","reports.js?v=af54ff","users.js?v=af54ff","members.js?v=af54ff","dues.js?v=af54ff","rows.js?v=af54ff","remind.js?v=af54ff","branches.js?v=af54ff","i18n.js?v=af54ff","store.js?v=af54ff","sx.js?v=af54ff","about.js?v=af54ff","welcome.js?v=7fa8c4","boot.js?v=af54ff","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

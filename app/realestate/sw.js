@@ -1,5 +1,5 @@
 /* realestate — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'realestate-eb953f';
+var CACHE = 'realestate-da119c';
 var ASSETS = ["./","index.html","style.css?v=dbd1ca","manifest.webmanifest","domain.js?v=dbd1ca","core.js?v=dbd1ca","license.js?v=dbd1ca","modules.js?v=dbd1ca","views.js?v=dbd1ca","risk.js?v=dbd1ca","campaigns.js?v=dbd1ca","sheets.js?v=dbd1ca","ops.js?v=dbd1ca","export.js?v=dbd1ca","billing.js?v=dbd1ca","status.js?v=dbd1ca","approve.js?v=dbd1ca","booking.js?v=dbd1ca","search.js?v=dbd1ca","reports.js?v=dbd1ca","users.js?v=dbd1ca","members.js?v=dbd1ca","dues.js?v=dbd1ca","rows.js?v=dbd1ca","remind.js?v=dbd1ca","branches.js?v=dbd1ca","i18n.js?v=dbd1ca","store.js?v=dbd1ca","sx.js?v=dbd1ca","about.js?v=dbd1ca","welcome.js?v=7fa8c4","boot.js?v=dbd1ca","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
