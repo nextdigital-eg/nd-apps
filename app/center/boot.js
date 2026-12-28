@@ -1109,6 +1109,19 @@ else boot();
   function teacherGroups(tid) {
     return mrecs('groups').filter(function (g) { return String(g.teacherId) === String(tid); });
   }
+  var DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function dayNamesOf(g) {
+    var src = String((g && (g.dayList || g.days)) || '');
+    if (!/[0-9\u0660-\u0669]/.test(src)) return src;
+    var out = [];
+    src.replace(/[\u0660-\u0669]/g, function (c) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+      .split(/[^0-9]+/).forEach(function (x) {
+        if (x === '') return;
+        var n = Number(x);
+        if (n >= 0 && n <= 6 && out.indexOf(DAY_NAMES[n]) < 0) out.push(DAY_NAMES[n]);
+      });
+    return out.length ? out.join('، ') : src;
+  }
   function teacherPayload(t) {
     var gs = teacherGroups(t.id);
     return {
@@ -1123,7 +1136,7 @@ else boot();
           var hh = mrecs('halls').filter(function (x) { return String(x.id) === String(g.hallId); })[0];
           if (hh) hall = hh.name || '';
         } catch (e) { }
-        return { n: g.name || '', d: g.days || g.dayList || '', w: g.time || (g.from || ''), f: num(g.fee) || 0, c: n, hl: hall };
+        return { n: g.name || '', d: dayNamesOf(g), w: g.time || (g.from || ''), f: num(g.fee) || 0, c: n, hl: hall };
       })
     };
   }
