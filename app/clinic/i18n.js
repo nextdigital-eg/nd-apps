@@ -442,3 +442,33 @@ function translateDOM(root) {
   }
 }
 I18N_EN['مرضى ومواعيد وجلسات علاج'] = 'Patients, appointments and treatment sessions';
+
+/* --- نصوص «المزيد» والتقارير --- */
+var I18N_MORE2 = {
+  'التجربة 7 أيام من أول فتح للتطبيق. كود التفعيل بيوصلك بعد الدفع واتساب.': '7-day trial from first launch. Your activation code arrives on WhatsApp after payment.',
+  '750 ج.م مرة واحدة — مفيش اشتراك شهري': 'EGP 750 one-time — no monthly subscription',
+  '750 ج.م مرة واحدة': 'EGP 750 one-time',
+  'الإصدار 3.6 · محرّك 2': 'Version 3.6 · engine 2',
+  'متجر على واتساب': 'Store on WhatsApp',
+  'الإجراءات في المتجر': 'Procedures in the store',
+  'رقم الطلبات': 'Order count',
+  'غيّر وحدة أي صنف': 'Change any item unit',
+  'كشف': 'Visit',
+  'عدد الحالات وقيمتها ومتوسطها — الحالات وقيمتها': 'Cases, value and average — cases and value',
+  'الحالات وقيمتها': 'Cases and value',
+  'الأسعار والتغطية — قايمة الإجراءات والأسعار': 'Prices and coverage — procedures and prices',
+  'قايمة الإجراءات والأسعار': 'Procedures and prices',
+  'حركة آخر ٦ شهور': 'Last 6 months',
+  'حالات قديمة محتاجة متابعة — حالات محتاجة متابعة': 'Old cases to follow up — cases to follow up',
+  'حالات محتاجة متابعة': 'Cases to follow up',
+  'المواعيد: حضور وغياب ونسبة الغياب — المواعيد: حضور وغياب': 'Appointments: attendance and no-show rate — attendance',
+  'المواعيد: حضور وغياب': 'Appointments: attendance',
+  'مسار الطلبات وقيمة المفتوح — جلسات العلاج': 'Order pipeline and open value — treatment sessions',
+  'أعلى البنود صرفًا في المواعيد والجلسات — أعلى البنود صرفًا': 'Most-used items in appointments and sessions — most-used items',
+  'أعلى البنود صرفًا': 'Most-used items',
+  'تركيز الإيراد في أعلى ٣ — تركيز الإيراد': 'Revenue concentration in top 3 — revenue concentration',
+  'تركيز الإيراد': 'Revenue concentration',
+  'Excel بيفتح في إكسل وGoogle Sheets. PDF تقرير جاهز للطباعة أو الإرسال.': 'Excel opens in Excel and Google Sheets. PDF is a print-ready report.',
+  'تذكير المستحق': 'Payment reminder'
+};
+for (var _i18m in I18N_MORE2) { if (!I18N_EN[_i18m]) I18N_EN[_i18m] = I18N_MORE2[_i18m]; }
