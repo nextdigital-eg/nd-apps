@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تطبيق فاتورة برو — مصانع نكست ديجيتال</title>
-<meta name="description" content="فاتورة برو: فواتير وعروض أسعار وإيصالات بالعربي مع ض.ق.م ١٤٪، طباعة A4 وPDF، تذكير واتساب للعميل، وتقارير ضريبة وأعمار ديون. ٧٥٠ جنيه مرة واحدة.">
+<meta name="description" content="فاتورة برو: فواتير وعروض أسعار وإيصالات بالعربي مع ض.ق.م ١٤٪، طباعة A4 وPDF، تذكير واتساب للعميل، وتقارير ضريبة وأعمار ديون. <span data-nd-price="fatura">٧٥٠</span> جنيه مرة واحدة.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -76,7 +76,7 @@
     <h3>الفاتورة بتنفع للضريبة؟</h3>
     <p>التطبيق بيحسب ض.ق.م ويطلع تقرير ضريبة شهري. مش مربوط بمنظومة الفاتورة الإلكترونية — لو محتاج ربط رسمي كلّمنا ونشوفه.</p>
     <h3>السعر إيه بالظبط؟</h3>
-    <p>٧٥٠ جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
+    <p><span data-nd-price="fatura">٧٥٠</span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
   </div>
 
   <div class="actions" style="margin-bottom:26px">
@@ -95,5 +95,7 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="prices.js"></script>
+<script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=ND_ar(ND_price(el.getAttribute("data-nd-price")));});}catch(e){}</script>
 </body>
 </html>
