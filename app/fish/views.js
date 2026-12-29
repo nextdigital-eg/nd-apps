@@ -679,6 +679,11 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _fb = (typeof fbStats === 'function') ? fbStats() : {items:0,min:0,max:0};
+  h += '<div class="sec"><div class="sec-head"><h2>لوحة أسعار اليوم</h2><span class="hint">' + arNum(_fb.items) + '</span></div><div class="card">' +
+    '<div class="kv"><span class="k">أصناف على اللوحة</span><span class="v mono">' + arNum(_fb.items) + '</span></div>' +
+    '<div class="kv"><span class="k">من ' + money(_fb.min) + ' لـ' + money(_fb.max) + '</span><span class="v mono">' + arNum(_fb.soldout) + ' خلص</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="fb-sheet" type="button">افتح لوحة الأسعار</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
