@@ -246,7 +246,7 @@
       (list.length ? '<details class="sp-det"><summary>غيّر وحدة أي صنف</summary>' + rows + '</details>' : '') +
       (isServiced() && window.Services ? '<div class="btn-row mt12"><button class="btn block" data-sv-add type="button">ضيف / عدّل الخدمات والأسعار</button></div>' : '') +
       '<div class="btn-row mt12"><button class="btn block" data-sp-publish type="button">انشر المتجر</button></div>' +
-      '<div class="hintline mt8">بينزل ملف فيه أصنافك وأسعارك ووحداتها. مفيش نشر تلقائي ومفيش إرسال — إنت اللي تبعته.</div>' +
+      '<div class="hintline mt8">' + ((typeof enNow === 'function' && enNow()) ? 'Downloads a file with your items, prices and units. Nothing is published or sent automatically — you send it yourself.' : 'بينزل ملف فيه أصنافك وأسعارك ووحداتها. مفيش نشر تلقائي ومفيش إرسال — إنت اللي تبعته.') + '</div>' +
       (ok ? '' : '<div class="hintline mt8" style="color:#b45309">ناقص: ' + esc(check(f).join(' · ')) + '</div>') +
       '</div></div>';
   }

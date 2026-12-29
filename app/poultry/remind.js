@@ -134,7 +134,7 @@ function remindSheet() {
           (x.phone ? '<button class="btn sm soft" data-a="remind-wa" data-kind="' + attr(k) + '" data-i="' + i + '" type="button">واتساب</button>' : '<span class="st noshow">مفيش رقم</span>') + '</div>';
       }).join('') + '</div></div>';
   }).join('');
-  openSheet(sheetHead('تذكير المستحق') +
+  openSheet(sheetHead((typeof enNow === 'function' && enNow()) ? 'Payment reminders' : 'تذكير المستحق') +
     '<div class="note mb8">كل اللي مستحق النهاردة في مكان واحد: مواعيد · اشتراكات قربت تخلص · صيانة · متأخرات. الواتساب بيفتح برسالة جاهزة والإرسال بضغطة منك.</div>' +
     (items.length ? body : '<div class="empty">مفيش حاجة مستحقة النهاردة</div>') +
     '<div class="hintline mt8">الشاشة دي بتجمع كل المستحق في يومك. مفيش إرسال من غير ما تدوس — والرسالة بتفتح في واتساب جاهزة.</div>', 'تذكير المستحق');
@@ -214,5 +214,5 @@ function pkgMoreButtons() {
 function remindMoreButton() {
   var n = remindCount();
   if (!n) return '';
-  return '<div class="btn-row mt8"><button class="btn block" data-a="remind-open" type="button">تذكير المستحق (' + arNum(n) + ')</button></div>';
+  return '<div class="btn-row mt8"><button class="btn block" data-a="remind-open" type="button">' + ((typeof enNow === 'function' && enNow()) ? ('Payment reminders (' + n + ')') : ('تذكير المستحق (' + arNum(n) + ')')) + '</button></div>';
 }
