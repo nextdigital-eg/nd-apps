@@ -683,7 +683,7 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>تقرير اليوم للأهل</h2><span class="hint">' + arNum(_nd.kids) + '</span></div><div class="card">' +
     '<div class="kv"><span class="k">تقارير النهاردة</span><span class="v mono">' + arNum(_nd.kids) + '</span></div>' +
     '<div class="kv"><span class="k">فيهم حادثة</span><span class="v mono">' + arNum(_nd.inc) + '</span></div>' +
-    '<div class="btn-row mt12"><button class="btn primary block" data-a="nd-sheet" type="button">افتح تقرير اليوم</button></div></div></div>';
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="nrs-daily" type="button">افتح تقرير اليوم</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
