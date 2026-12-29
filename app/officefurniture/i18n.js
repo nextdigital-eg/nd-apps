@@ -263,6 +263,14 @@ var I18N_MORE = {
 };
 for (var _i18k in I18N_MORE) { if (!I18N_EN[_i18k]) I18N_EN[_i18k] = I18N_MORE[_i18k]; }
 
+/* --- اسم ووصف التطبيق بالإنجليزي --- */
+var I18N_APP = {
+  'أثاث مكتبي برو': 'Office Furniture Pro',
+  'أثاث مكتبي برو — أثاث مكتبي ومخزون وتحصيل من الموبايل': 'Office Furniture Pro — Office furniture, stock and collections',
+  'أثاث مكتبي ومخزون وتحصيل': 'Office furniture, stock and collections'
+};
+for (var _i18a in I18N_APP) { I18N_EN[_i18a] = I18N_APP[_i18a]; }
+
 function langNow() { return ((DB.settings || {}).lang === 'en') ? 'en' : 'ar'; }
 function t(ar) {
   if (langNow() !== 'en') return ar;

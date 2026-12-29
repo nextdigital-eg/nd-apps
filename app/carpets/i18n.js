@@ -263,6 +263,14 @@ var I18N_MORE = {
 };
 for (var _i18k in I18N_MORE) { if (!I18N_EN[_i18k]) I18N_EN[_i18k] = I18N_MORE[_i18k]; }
 
+/* --- اسم ووصف التطبيق بالإنجليزي --- */
+var I18N_APP = {
+  'غسيل سجاد برو': 'Carpet Cleaning Pro',
+  'غسيل سجاد برو — أوردرات غسيل سجاد وتحصيل من الموبايل': 'Carpet Cleaning Pro — Pickup, cleaning and delivery of carpets',
+  'أوردرات غسيل سجاد وتحصيل': 'Pickup, cleaning and delivery of carpets'
+};
+for (var _i18a in I18N_APP) { I18N_EN[_i18a] = I18N_APP[_i18a]; }
+
 function langNow() { return ((DB.settings || {}).lang === 'en') ? 'en' : 'ar'; }
 function t(ar) {
   if (langNow() !== 'en') return ar;
