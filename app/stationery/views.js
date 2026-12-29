@@ -679,6 +679,11 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _ss = (typeof ssStats === 'function') ? ssStats() : {orders:0,qty:0,late:0};
+  h += '<div class="sec"><div class="sec-head"><h2>طلبيات المدارس</h2><span class="hint">' + arNum(_ss.orders) + '</span></div><div class="card">' +
+    '<div class="kv"><span class="k">طلبيات</span><span class="v mono">' + arNum(_ss.orders) + '</span></div>' +
+    '<div class="kv"><span class="k">إجمالي النسخ</span><span class="v mono">' + arNum(_ss.qty) + '</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="ss-sheet" type="button">افتح طلبيات المدارس</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
