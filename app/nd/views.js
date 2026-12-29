@@ -765,7 +765,7 @@ function render(keep) {
     var d = new Date();
     var _lg = (typeof themeCfg === 'function' ? themeCfg().logo : '');
     $('#topbar').innerHTML = '<div class="row-between"><div>' + (_lg ? '<img class="brand-logo" src="' + attr(_lg) + '" alt="">' : '') + '<h1>' + esc(s.name || D().name) + '</h1>' +
-      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(DAYS[d.getDay()]) + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + '</div></div>';
+      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(dayName(d.getDay())) + ' ' + (typeof enNow === 'function' && enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + '</div></div>';
   }
   /* التاب بار بيتبني من الموديولات */
   var tabs = tabDefs(), cur = UI.rec ? '' : (UI.tab.indexOf('mod:') === 0 ? UI.tab : UI.tab);
