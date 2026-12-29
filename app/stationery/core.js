@@ -5,6 +5,11 @@
 'use strict';
 var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function enNow() { return (typeof langNow === 'function') && langNow() === 'en'; }
+function monthName(i) { return enNow() ? (MONTHS_EN[i] || '') : (MONTHS[i] || ''); }
+function dayName(i) { return enNow() ? (DAYS_EN[i] || '') : (DAYS[i] || ''); }
 var APP_VER = 2, APP_REL = '3.6', BUILD_ID = 'dev';
 var DB = null;
 var UI = { tab: 'home', q: '', filter: 'all', rec: null, mod: '', month: '', locked: false, campSeg: null, campShow: false, more: '' };
@@ -136,11 +141,11 @@ function fmtNum(v) {
 function money(v) {
   /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
   var n = Math.round(num(v));
-  return fmtNum(n) + '\u00a0ج.م';
+  return fmtNum(n) + (enNow() ? '\u00a0EGP' : '\u00a0ج.م');
 }
 function todayISO(d) { var x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
 function monthOf(iso) { return String(iso || '').slice(0, 7); }
-function monthLabel(m) { var p = String(m).split('-'); return (MONTHS[Number(p[1]) - 1] || '') + ' ' + arNum(p[0]); }
+function monthLabel(m) { var p = String(m).split('-'); return (monthName(Number(p[1]) - 1) || '') + ' ' + arNum(p[0]); }
 function initials(n) { return String(n || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join(''); }
 function shiftISO(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return todayISO(d); }
 function shiftMonth(m, n) { var p = String(m).split('-').map(Number); var d = new Date(p[0], p[1] - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
@@ -148,18 +153,18 @@ function fullDate(iso) {
   if (!iso) return '';
   var d = new Date(String(iso).slice(0, 10) + 'T12:00:00');
   if (isNaN(d.getTime())) return String(iso);
-  return arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + arNum(d.getFullYear());
+  return (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + ' ' + (enNow() ? d.getFullYear() : arNum(d.getFullYear()));
 }
 function longDate(iso) {
   if (!iso) return '';
   var d = new Date(iso + 'T12:00:00');
-  return DAYS[d.getDay()] + ' ' + fullDate(iso);
+  return dayName(d.getDay()) + ' ' + fullDate(iso);
 }
 function dateBtn(iso) {
   if (!iso) return '';
   var d = new Date(String(iso).slice(0, 10) + 'T12:00:00');
   if (isNaN(d.getTime())) return String(iso);
-  var s = DAYS[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()];
+  var s = dayName(d.getDay()) + ' ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth());
   if (d.getFullYear() !== new Date().getFullYear()) s += ' ' + arNum(d.getFullYear());
   return s;
 }
@@ -170,14 +175,14 @@ function prettyDate(iso) {
   if (iso === shiftISO(t, -1)) return 'امبارح';
   if (iso === shiftISO(t, 1)) return 'بكرة';
   var d = new Date(iso + 'T12:00:00');
-  return DAYS[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()];
+  return dayName(d.getDay()) + ' ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth());
 }
 /* تاريخ ووقت بصيغة عربية من ISO — بيتحوّل لوقت الجهاز (مش UTC زي ما هو) */
 function arDateTime(iso) {
   if (!iso) return '';
   var d = new Date(iso);
   if (isNaN(d.getTime())) return String(iso);
-  return DAYS[d.getDay()] + '، ' + arNum(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + arNum(d.getFullYear()) +
+  return DAYS[d.getDay()] + '، ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + ' ' + (enNow() ? d.getFullYear() : arNum(d.getFullYear())) +
     ' في ' + (function () { var h = d.getHours(), m = d.getMinutes(); return arNum(pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m)) + ' ' + (h < 12 ? 'ص' : 'م'); })();
 }
 function fmtTime(t) {
