@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تطبيق مزرعة فراخ برو — مصانع نكست ديجيتال</title>
-<meta name="description" content="مزرعة فراخ برو: فراخ وبيض ومخزون وحسابات من الموبايل. تطبيق جاهز بـ٧٥٠ جنيه مرة واحدة، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
+<meta name="description" content="مزرعة فراخ برو: فراخ وبيض ومخزون وحسابات من الموبايل. تطبيق جاهز بـ<span data-nd-price="poultry">٧٥٠</span> جنيه مرة واحدة، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -65,7 +65,7 @@
     <h3>الكود بيشتغل على كام جهاز؟</h3>
     <p>جهاز واحد. لو غيّرت الموبايل أو التابلت، كلّمنا على واتساب ونظبطها.</p>
     <h3>السعر إيه بالظبط؟</h3>
-    <p>٧٥٠ جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
+    <p><span data-nd-price="poultry">٧٥٠</span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
   </div>
 
   <div class="actions" style="margin-bottom:26px">
@@ -83,5 +83,7 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="prices.js"></script>
+<script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=ND_ar(ND_price(el.getAttribute("data-nd-price")));});}catch(e){}</script>
 </body>
 </html>
