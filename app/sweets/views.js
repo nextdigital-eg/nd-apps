@@ -679,6 +679,11 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _sm = (typeof smStats === 'function') ? smStats() : {items:0,avg:0,weak:0};
+  h += '<div class="sec"><div class="sec-head"><h2>هامش الربح</h2><span class="hint">' + arNum(_sm.avg) + '٪</span></div><div class="card">' +
+    '<div class="kv"><span class="k">متوسط الهامش</span><span class="v mono">' + arNum(_sm.avg) + '٪</span></div>' +
+    '<div class="kv"><span class="k">أصناف هامشها ضعيف</span><span class="v mono">' + arNum(_sm.weak) + '</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="sm-sheet" type="button">افتح هوامش الربح</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
