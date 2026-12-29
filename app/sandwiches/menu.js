@@ -40,8 +40,8 @@ function mnRows() {
     return {
       id: r.id, name: String(r.name || '—'), parts: parts,
       cost: num(r.cost), price: num(r.price), profit: num(r.price) - num(r.cost),
-      missing: missing, short: short,
-      ok: missing.length === 0 && short.length === 0
+      untracked: missing, short: short,
+      ok: short.length === 0
     };
   }).sort(function (a, b) { return (a.ok === b.ok) ? 0 : (a.ok ? -1 : 1); });
 }
@@ -68,8 +68,8 @@ function mnSheet() {
     '<div class="kv"><span class="k">مش متاح لنقص خامة</span><span class="v mono">' + arNum(st.blocked) + '</span></div></div>';
   rows.forEach(function (r) {
     var why = [];
-    if (r.missing.length) why.push('مش في المخزن: ' + r.missing.join(' · '));
-    if (r.short.length) why.push('خلص: ' + r.short.join(' · '));
+    if (r.short.length) why.push('خلص من المخزن: ' + r.short.join(' · '));
+    if (r.untracked.length) why.push('مش متابَع في الخامات: ' + r.untracked.join(' · '));
     h += '<div class="card mt6"><div class="list-row"><div class="l-main"><div class="l-title">' + esc(r.name) + '</div>' +
       '<div class="l-sub">' + esc(r.parts.join(' + ')) + '</div>' +
       '<div class="l-sub">' + money(r.price) + ' · ربح ' + money(r.profit) + '</div>' +
