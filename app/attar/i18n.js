@@ -415,6 +415,7 @@ function langSet(l) {
   DB.settings.lang = l === 'en' ? 'en' : 'ar';
   save({ quiet: true });
   applyLang();
+  if (typeof i18nWatch === 'function') { try { i18nWatch(); } catch (e) {} }
   render();
 }
 
@@ -471,3 +472,45 @@ var I18N_MORE2 = {
   'تذكير المستحق': 'Payment reminder'
 };
 for (var _i18m in I18N_MORE2) { if (!I18N_EN[_i18m]) I18N_EN[_i18m] = I18N_MORE2[_i18m]; }
+
+/* مراقبة الـDOM: أي نص بيترسم بعد render بيتترجم برضه (المتجر، الكروت المتأخرة) */
+function i18nWatch() {
+  if (typeof MutationObserver === 'undefined' || typeof document === 'undefined' || !document.body) return;
+  if (window.__i18nMO) return;
+  var mo = new MutationObserver(function (muts) {
+    if (typeof langNow !== 'function' || langNow() !== 'en') return;
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === 'childList') {
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var nd = m.addedNodes[j];
+          if (nd.nodeType === 1) { try { translateDOM(nd); } catch (e) {} }
+          else if (nd.nodeType === 3 && nd.parentElement) { try { translateDOM(nd.parentElement); } catch (e) {} }
+        }
+      } else if (m.type === 'characterData' && m.target.parentElement) {
+        try { translateDOM(m.target.parentElement); } catch (e) {}
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.__i18nMO = mo;
+}
+
+var I18N_UNITS = {
+  'كيلو': 'Kg',
+  'علبة': 'Box',
+  'كوباية': 'Cup',
+  'طبق': 'Plate',
+  'ساعة': 'Hour',
+  'متر': 'Meter',
+  'لتر': 'Litre',
+  'قطعة': 'Piece',
+  'كرتونة': 'Carton',
+  'شيكارة': 'Sack',
+  'رزمة': 'Ream',
+  'زجاجة': 'Bottle',
+  'كيس': 'Bag',
+  'دستة': 'Dozen',
+  'متر مربع': 'Sq metre'
+};
+for (var _i18u in I18N_UNITS) { if (!I18N_EN[_i18u]) I18N_EN[_i18u] = I18N_UNITS[_i18u]; }

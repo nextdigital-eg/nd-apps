@@ -72,13 +72,13 @@ function licGate(a) {
   return false;
 }
 function licBlockedMsg() {
-  if (licTampered()) return 'التجربة اتقفلت لأن تاريخ الجهاز اتغيّر. بياناتك زي ما هي وتقدر تنزّلها. كود التفعيل بيوصلك بعد الدفع ' + LIC_WA + '.';
-  return 'التجربة خلصت (' + licAr(LIC_TRIAL_DAYS) + ' أيام). بياناتك زي ما هي وتقدر تشوفها وتنزّلها، بس مفيش حفظ جديد. كود التفعيل ' + LIC_WA + '.';
+  if (licTampered()) return (typeof enNow === 'function' && enNow() ? 'Trial locked because the device date changed. Your data is intact and can still be exported. Your activation code arrives on WhatsApp after payment.' : 'التجربة اتقفلت لأن تاريخ الجهاز اتغيّر. بياناتك زي ما هي وتقدر تنزّلها. كود التفعيل بيوصلك بعد الدفع ' + LIC_WA + '.');
+  return (typeof enNow === 'function' && enNow() ? ('Trial ended after ' + LIC_TRIAL_DAYS + ' days. Your data is intact: you can view and export it, but no new saves. Activation code is on WhatsApp.') : ('التجربة خلصت (' + licAr(LIC_TRIAL_DAYS) + ' أيام). بياناتك زي ما هي وتقدر تشوفها وتنزّلها، بس مفيش حفظ جديد. كود التفعيل ' + LIC_WA + '.'));
 }
 function licTrialBanner() {
   if (licActive()) return '';
   if (licTampered() || licDaysLeft() <= 0) return licBlockedMsg();
-  if (licDaysLeft() <= 2) return 'فاضل ' + licAr(licDaysLeft()) + ' يوم في التجربة. كود التفعيل ' + LIC_WA + '.';
+  if (licDaysLeft() <= 2) return (typeof enNow === 'function' && enNow() ? (licDaysLeft() + ' days left in your trial. Activation code is on WhatsApp.') : ('فاضل ' + licAr(licDaysLeft()) + ' يوم في التجربة. كود التفعيل ' + LIC_WA + '.'));
   return '';
 }
 

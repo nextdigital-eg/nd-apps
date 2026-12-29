@@ -742,7 +742,7 @@ function viewMore() {
     (hasSales() ? '<div class="kv"><span class="k">مبيعات</span><span class="v mono">' + arNum(DB.sales.length) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn block danger" data-a="wipe" type="button">ابدأ من الأول (مسح كل البيانات)</button></div></div></div>';
   /* فوتر المزيد: اسم التطبيق ورقم النسخة بس — مفيش أي معرّف بناء داخلي قدام العميل */
-  h += '<div class="hintline center">' + esc(D().name) + ' · نسخة ' + arNum(APP_VER) + '</div>' +
+  h += '<div class="hintline center">' + esc((typeof t === 'function' ? t(D().name) : D().name)) + ((typeof enNow === 'function' && enNow()) ? ' · v' : ' · نسخة ') + ((typeof enNow === 'function' && enNow()) ? APP_VER : arNum(APP_VER)) + '</div>' +
     '<div class="hintline center">البيانات على جهازك</div>';
   return h;
 }
