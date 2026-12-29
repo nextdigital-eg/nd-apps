@@ -802,5 +802,5 @@ function render(keep) {
 function appVersionLine() {
   /* واجهة العميل: الإصدار والمحرّك بس — مفيش hash بناء ولا أي رقم داخلي */
   var v = (typeof APP_VER !== 'undefined') ? APP_VER : '';
-  return 'الإصدار ' + (typeof APP_REL !== 'undefined' ? APP_REL : '3.7') + (v ? ' · محرّك ' + v : '');
+  return (typeof enNow === 'function' && enNow() ? 'Version ' : 'الإصدار ') + (typeof APP_REL !== 'undefined' ? APP_REL : '3.7') + (v ? ((typeof enNow === 'function' && enNow()) ? ' · engine ' : ' · محرّك ') + v : '');
 }
