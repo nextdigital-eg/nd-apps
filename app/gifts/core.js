@@ -182,7 +182,7 @@ function arDateTime(iso) {
   if (!iso) return '';
   var d = new Date(iso);
   if (isNaN(d.getTime())) return String(iso);
-  return DAYS[d.getDay()] + '، ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + ' ' + (enNow() ? d.getFullYear() : arNum(d.getFullYear())) +
+  return dayName(d.getDay()) + (enNow() ? ', ' : '، ') + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + ' ' + (enNow() ? d.getFullYear() : arNum(d.getFullYear())) +
     ' في ' + (function () { var h = d.getHours(), m = d.getMinutes(); return arNum(pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m)) + ' ' + (h < 12 ? 'ص' : 'م'); })();
 }
 function fmtTime(t) {
