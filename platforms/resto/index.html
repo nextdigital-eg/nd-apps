@@ -5,10 +5,10 @@
 <title>مائدة · موقع وأداة طلبات للمطاعم والكافيهات</title>
 <meta name="description" content="موقع وأداة طلبات للمطاعم والكافيهات">
 <meta name="theme-color" content="#0E7A6E">
-<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<style>@font-face{font-family:"Cairo";src:url("/fonts/cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"Cairo";src:url("/fonts/cairo-latin.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+<link rel="preload" href="../../fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../platforms/resto/assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Cairo";src:url("../../fonts/cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";src:url("../../fonts/cairo-latin.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--font:"Cairo",system-ui,sans-serif;--ink:#0F172A;--text-2:#475569;--text-3:#64748B;--line:#E2E8F0;--surface:#fff;--bg:#F6F7F9;--brand:#0E7A6E;--brand-ink:#0B5F56;--accent:#FF7F50;--r-card:14px;--r-btn:12px;--tap:48px;--pad-x:16px;--fs-h1:28px;--fs-h2:22px;--fs-h3:18px;--fs-body:16px;--fs-small:14px;--shadow-1:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06)}
 @media(min-width:390px){:root{--pad-x:20px;--fs-h1:32px;--fs-body:17px}}
 *{box-sizing:border-box}
@@ -118,78 +118,78 @@ body{padding-bottom:88px}
 @media(max-width:340px){.cbar .cnum b{font-size:15px}.cbar{gap:8px}.cbar .cacts{gap:6px}}
 </style>
 </head><body><div class="wrap">
-<div class="top"><img class="mark" src="/assets/resto-mark.svg" alt="" width="48" height="48"><div><h1>مائدة</h1><p class="sub">موقع وأداة طلبات للمطاعم والكافيهات</p></div></div>
+<div class="top"><img class="mark" src="../../platforms/resto/assets/resto-mark.svg" alt="" width="48" height="48"><div><h1>مائدة</h1><p class="sub">موقع وأداة طلبات للمطاعم والكافيهات</p></div></div>
 
 <div class="tools"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="q" type="search" placeholder="دوّر بالاسم أو المنطقة" aria-label="بحث"></div>
 <select class="sort" id="sort" aria-label="ترتيب"><option value="name">الاسم</option><option value="price">الأرخص</option></select></div>
 <div class="chips" id="chips"><button class="chip" type="button" data-chip="" aria-pressed="true">الكل</button><button class="chip" type="button" data-chip="مطعم" aria-pressed="false">مطعم</button><button class="chip" type="button" data-chip="كافيه" aria-pressed="false">كافيه</button></div>
 <p class="count" id="count">17 مكان</p>
 <div class="list" id="list"><a class="card" href="c/baharyfish/" data-name="مطعم بحري للأسماك الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/baharyfish.svg" alt="مطعم بحري للأسماك" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/baharyfish.svg" alt="مطعم بحري للأسماك" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم بحري للأسماك</h3><p class="tag">مطعم · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/borgcafe/" data-name="كافيه البرج سيدي جابر، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/borgcafe.svg" alt="كافيه البرج" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/borgcafe.svg" alt="كافيه البرج" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه البرج</h3><p class="tag">كافيه · سيدي جابر</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/chefrest/" data-name="مطعم الشيف سموحة، الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/chefrest.svg" alt="مطعم الشيف" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/chefrest.svg" alt="مطعم الشيف" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم الشيف</h3><p class="tag">مطعم · سموحة</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/dawwarcafe/" data-name="كافيه الدوار جليم وسموحة، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/dawwarcafe.svg" alt="كافيه الدوار" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/dawwarcafe.svg" alt="كافيه الدوار" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه الدوار</h3><p class="tag">كافيه · جليم وسموحة</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/fanouscafe/" data-name="كافيه الفانوس كفر عبده، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/fanouscafe.svg" alt="كافيه الفانوس" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/fanouscafe.svg" alt="كافيه الفانوس" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه الفانوس</h3><p class="tag">كافيه · كفر عبده</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/hadiqarest/" data-name="مطعم الحديقة سموحة، الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/hadiqarest.svg" alt="مطعم الحديقة" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/hadiqarest.svg" alt="مطعم الحديقة" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم الحديقة</h3><p class="tag">مطعم · سموحة · زهران</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/mawgcafe/" data-name="كافيه الموج سموحة، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/mawgcafe.svg" alt="كافيه الموج" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/mawgcafe.svg" alt="كافيه الموج" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه الموج</h3><p class="tag">كافيه · سموحة</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/minarest/" data-name="مطعم المينا الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/minarest.svg" alt="مطعم المينا" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/minarest.svg" alt="مطعم المينا" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم المينا</h3><p class="tag">مطعم · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/nakhlarest/" data-name="مطعم النخلة محطة الرمل، الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/nakhlarest.svg" alt="مطعم النخلة" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/nakhlarest.svg" alt="مطعم النخلة" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم النخلة</h3><p class="tag">مشويات شرقية · محطة الرمل</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 12:00 م – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/negmacafe/" data-name="كافيه النجمة الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/negmacafe.svg" alt="كافيه النجمة" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/negmacafe.svg" alt="كافيه النجمة" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه النجمة</h3><p class="tag">كافيه · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/pianocoffee/" data-name="كافيه بيانو سابا باشا، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/pianocoffee.svg" alt="كافيه بيانو" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/pianocoffee.svg" alt="كافيه بيانو" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه بيانو</h3><p class="tag">كافيه · سابا باشا</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/raseefcafe/" data-name="كافيه الرصيف سيدي جابر، الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/raseefcafe.svg" alt="كافيه الرصيف" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/raseefcafe.svg" alt="كافيه الرصيف" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه الرصيف</h3><p class="tag">قهوة وحلويات · سيدي جابر</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/safarest/" data-name="مطعم الصفا سموحة، الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/safarest.svg" alt="مطعم الصفا" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/safarest.svg" alt="مطعم الصفا" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم الصفا</h3><p class="tag">مطعم · سموحة</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/samarcafe/" data-name="كافيه سمر الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/samarcafe.svg" alt="كافيه سمر" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/samarcafe.svg" alt="كافيه سمر" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه سمر</h3><p class="tag">كافيه · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/toutrest/" data-name="مطعم التوت سموحة، الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/toutrest.svg" alt="مطعم التوت" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/toutrest.svg" alt="مطعم التوت" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم التوت</h3><p class="tag">مطعم · سموحة</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/wahacafe/" data-name="كافيه الواحة الإسكندرية" data-chips="كافيه" data-price="49">
-<img class="cover" src="/assets/covers/wahacafe.svg" alt="كافيه الواحة" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/wahacafe.svg" alt="كافيه الواحة" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">كافيه الواحة</h3><p class="tag">كافيه · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a>
 <a class="card" href="c/yasminrest/" data-name="مطعم الياسمين الإسكندرية" data-chips="مطعم" data-price="49">
-<img class="cover" src="/assets/covers/yasminrest.svg" alt="مطعم الياسمين" width="640" height="360" loading="lazy">
+<img class="cover" src="../../platforms/resto/assets/covers/yasminrest.svg" alt="مطعم الياسمين" width="640" height="360" loading="lazy">
 <div class="body"><h3 class="name">مطعم الياسمين</h3><p class="tag">مطعم · الإسكندرية</p>
 <div class="meta"><span class="pill">الأصناف من 49 ج.م</span><span class="pill ghost">يوميًا 9:00 ص – 1:00 ص</span></div><span class="go">افتح الصفحة ‹</span></div></a></div>
 <div class="empty" id="empty" hidden><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><b>مفيش نتيجة بالاسم ده</b><span>جرّب كلمة أقصر أو اختار «الكل».</span></div>
