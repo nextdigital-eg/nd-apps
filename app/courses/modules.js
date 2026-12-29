@@ -30,8 +30,22 @@ function normMod(m) {
   o.nav = o.nav !== false;
   return o;
 }
+var MOD_LANG = null;
+function trMods(list, lang) {
+  if (lang !== 'en') return list;
+  return list.map(function (m) {
+    var c = {};
+    for (var k in m) c[k] = m[k];
+    if (c.label && typeof t === 'function') c.label = t(c.label);
+    if (c.one && typeof t === 'function') c.one = t(c.one);
+    if (c.title && typeof t === 'function') c.title = t(c.title);
+    if (c.sub && typeof t === 'function') c.sub = t(c.sub);
+    return c;
+  });
+}
 function MODS() {
-  if (MOD_CACHE) return MOD_CACHE;
+  var _lang = (typeof langNow === 'function') ? langNow() : 'ar';
+  if (MOD_CACHE && MOD_LANG === _lang) return MOD_CACHE;
   var d = D(), out = [];
   if (Array.isArray(d.modules) && d.modules.length) {
     out = d.modules.map(normMod);
@@ -47,7 +61,9 @@ function MODS() {
       statuses: [], seed: d.seed && d.seed.records
     })];
   }
+  out = trMods(out, _lang);
   MOD_CACHE = out;
+  MOD_LANG = _lang;
   return out;
 }
 function modOf(k) { return MODS().filter(function (m) { return m.k === k; })[0] || MODS()[0]; }
