@@ -515,3 +515,14 @@ var I18N_UNITS = {
   'متر مربع': 'Sq metre'
 };
 for (var _i18u in I18N_UNITS) { if (!I18N_EN[_i18u]) I18N_EN[_i18u] = I18N_UNITS[_i18u]; }
+
+var I18N_SX = {
+  'أعلى ٨ سجلات قيمة — أعلى العملاء': 'Top 8 records by value — top customers',
+  'أعلى ٨ سجلات قيمة — أعلى العميلات': 'Top 8 records by value — top clients',
+  'أعلى ٨ طلبة قيمة — أعلى الطلبة اشتراكًا': 'Top 8 students by value — top subscribers',
+  'أعلى ٨ حالات قيمة — أعلى الحالات قيمة': 'Top 8 cases by value — highest-value cases',
+  'أعلى ٨ سجلات قيمة — أعلى الفواتير': 'Top 8 records by value — top invoices',
+  'أعلى ٨ سجلات قيمة — أعلى القضايا': 'Top 8 records by value — top cases',
+  'أعلى ٨ سجلات قيمة — أغلى الوحدات': 'Top 8 records by value — priciest units'
+};
+for (var _i18s in I18N_SX) { if (!I18N_EN[_i18s]) I18N_EN[_i18s] = I18N_SX[_i18s]; }
