@@ -9,10 +9,19 @@ function csRows() {
   var items = (typeof mrecs === 'function' ? mrecs('items') : []) || [];
   var byName = {};
   items.forEach(function (it) { byName[String(it.name || '').trim()] = it; });
+  function findItem(n) {
+    var s = String(n || '').trim();
+    if (!s) return {};
+    if (byName[s]) return byName[s];
+    var k;
+    for (k in byName) { if (k && (k.indexOf(s) === 0 || s.indexOf(k) === 0)) return byName[k]; }
+    for (k in byName) { if (k && (k.indexOf(s) >= 0 || s.indexOf(k) >= 0)) return byName[k]; }
+    return {};
+  }
   return list.map(function (r) {
     var sys = num(r.sys), counted = num(r.counted);
     var diff = counted - sys;
-    var match = byName[String(r.name || '').trim()] || {};
+    var match = findItem(r.name);
     var cost = num(match.cost);
     return {
       id: r.id, name: String(r.name || '—'), size: String(r.size || ''),
