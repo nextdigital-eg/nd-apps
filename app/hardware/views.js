@@ -679,6 +679,11 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _hw = (typeof hwStats === 'function') ? hwStats() : {rows:0,loss:0,pct:0};
+  h += '<div class="sec"><div class="sec-head"><h2>الهالك والقصاصات</h2><span class="hint">' + arNum(_hw.pct) + '٪</span></div><div class="card">' +
+    '<div class="kv"><span class="k">قيمة الهالك</span><span class="v mono">' + money(_hw.loss) + '</span></div>' +
+    '<div class="kv"><span class="k">نسبته من المشتريات</span><span class="v mono">' + arNum(_hw.pct) + '٪</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="hw-sheet" type="button">افتح كشف الهالك</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';

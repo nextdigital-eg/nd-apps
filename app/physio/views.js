@@ -679,6 +679,11 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _pp = (typeof ppStats === 'function') ? ppStats() : {packs:0,ending:0,sessions:0};
+  h += '<div class="sec"><div class="sec-head"><h2>متابعة الباقات</h2><span class="hint">' + arNum(_pp.ending) + '</span></div><div class="card">' +
+    '<div class="kv"><span class="k">باقات شغالة</span><span class="v mono">' + arNum(_pp.packs) + '</span></div>' +
+    '<div class="kv"><span class="k">جلسات متبقية</span><span class="v mono">' + arNum(_pp.sessions) + '</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="pp-sheet" type="button">افتح متابعة الباقات</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';

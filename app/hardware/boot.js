@@ -86,6 +86,8 @@ function onClick(e) {
   var a = el.dataset.a, id = el.dataset.id || '', mk = el.dataset.mod || '';
   if (typeof licGate === 'function' && !licGate(a)) return;
   if (a === 'sx-tab') { UI.tab = 'sx'; UI.rec = null; UI.mod = ''; render(); return true; }
+  if (a === 'hw-sheet') { hwSheet(); return true; }
+  if (a === 'hw-print') { hwPrint(); return true; }
   if (a === 'sx-refresh') { render(); return true; }
   if (typeof fnbAct === 'function' && fnbAct(a, id, mk, el)) return;
   switch (a) {
