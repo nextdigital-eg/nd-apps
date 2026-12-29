@@ -441,3 +441,4 @@ function translateDOM(root) {
     if (p2 && I18N_EN[p2.trim()]) inputs[i].setAttribute('placeholder', I18N_EN[p2.trim()]);
   }
 }
+I18N_EN['فواتير وعروض أسعار ومتابعة التحصيل'] = 'Invoices, quotes and collections';

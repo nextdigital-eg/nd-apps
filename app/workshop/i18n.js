@@ -441,3 +441,4 @@ function translateDOM(root) {
     if (p2 && I18N_EN[p2.trim()]) inputs[i].setAttribute('placeholder', I18N_EN[p2.trim()]);
   }
 }
+I18N_EN['أوامر شغل وعربيات وقطع'] = 'Work orders, parts and labour, customer status link and receipts. Works offline.';

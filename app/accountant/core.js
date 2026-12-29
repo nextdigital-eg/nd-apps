@@ -171,9 +171,9 @@ function dateBtn(iso) {
 function prettyDate(iso) {
   if (!iso) return '';
   var t = todayISO();
-  if (iso === t) return 'النهاردة';
-  if (iso === shiftISO(t, -1)) return 'امبارح';
-  if (iso === shiftISO(t, 1)) return 'بكرة';
+  if (iso === t) return enNow() ? 'Today' : 'النهاردة';
+  if (iso === shiftISO(t, -1)) return enNow() ? 'Yesterday' : 'امبارح';
+  if (iso === shiftISO(t, 1)) return enNow() ? 'Tomorrow' : 'بكرة';
   var d = new Date(iso + 'T12:00:00');
   return dayName(d.getDay()) + ' ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth());
 }
@@ -183,12 +183,12 @@ function arDateTime(iso) {
   var d = new Date(iso);
   if (isNaN(d.getTime())) return String(iso);
   return dayName(d.getDay()) + (enNow() ? ', ' : '، ') + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + ' ' + (enNow() ? d.getFullYear() : arNum(d.getFullYear())) +
-    ' في ' + (function () { var h = d.getHours(), m = d.getMinutes(); return arNum(pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m)) + ' ' + (h < 12 ? 'ص' : 'م'); })();
+    (enNow() ? ' at ' : ' في ') + (function () { var h = d.getHours(), m = d.getMinutes(); return (enNow() ? pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m) : arNum(pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(m))) + ' ' + (enNow() ? (h < 12 ? 'AM' : 'PM') : (h < 12 ? 'ص' : 'م')); })();
 }
 function fmtTime(t) {
   var p = String(t || '0:0').split(':').map(Number);
   var h = p[0], m = p[1] || 0;
-  var ap = h < 12 ? 'ص' : 'م';
+  var ap = enNow() ? (h < 12 ? 'AM' : 'PM') : (h < 12 ? 'ص' : 'م');
   var hh = h % 12; if (hh === 0) hh = 12;
   return arNum(hh + ':' + pad(m) + ' ' + ap);
 }
