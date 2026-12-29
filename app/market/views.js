@@ -680,6 +680,12 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  if (D().stock && D().stock.enabled) {
+    var _ro = reorderRows();
+    h += '<div class="sec"><div class="sec-head"><h2>قايمة إعادة الطلب</h2><span class="hint">' + arNum(_ro.length) + '</span></div><div class="card">' +
+      '<div class="kv"><span class="k">أصناف وصلت للحد الأدنى</span><span class="v mono">' + arNum(_ro.length) + '</span></div>' +
+      '<div class="btn-row mt12"><button class="btn primary block" data-a="reorder" type="button">افتح القايمة وابعت للمورد</button></div></div></div>';
+  }
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
