@@ -763,3 +763,28 @@ var I18N_LABELS = {
   'اسم الخدمة ': 'Service name'
 };
 for (var _i18l in I18N_LABELS) { if (!I18N_EN[_i18l]) I18N_EN[_i18l] = I18N_LABELS[_i18l]; }
+var I18N_TAG = {'ملفات المرضى، مواعيد اليوم، خطة العلاج والأسنان، الدفعات، وتذكير المتابعة كل ٦ شهور.': 'Patients, appointments and treatment sessions'};
+for (var _i18g in I18N_TAG) { if (!I18N_EN[_i18g]) I18N_EN[_i18g] = I18N_TAG[_i18g]; }
+
+var I18N_EXTRA = {
+  'ميعاد': 'Appointment',
+  'حلاق': 'Barber',
+  'أمر': 'Order',
+  'تركيب': 'Installation',
+  'قسط': 'Instalment',
+  'خامة': 'Material',
+  'إجراء': 'Procedure',
+  'زيارة': 'Visit',
+  'فاتورة': 'Invoice',
+  'عقد': 'Contract',
+  'تذكرة': 'Ticket',
+  'طلبية': 'Order',
+  'متوقع': 'Expected',
+  'معدود': 'Counted',
+  'نقدية البداية': 'Opening cash',
+  'المتوقع = نقدية البداية + الكاش اللي اتقبض في الوردية. الفرق بيتسجل، ومش بيتصلح لوحده.': 'Expected = opening cash + cash collected during the shift. Any difference is recorded, never auto-corrected.',
+  'المتأخرات والتحصيل': 'Overdue and collection',
+  'قص + دقن': 'Cut and beard',
+  'مفيش تسجيل النهاردة': 'Nothing logged today'
+};
+for (var _i18e in I18N_EXTRA) { if (!I18N_EN[_i18e]) I18N_EN[_i18e] = I18N_EXTRA[_i18e]; }
