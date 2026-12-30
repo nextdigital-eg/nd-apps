@@ -27,13 +27,6 @@
 
 <main class="wrap">
 
-  <div class="paybar" style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:0 0 12px">
-    <p style="margin:0 0 4px;font-weight:800;color:#0d1b3e">الدفع: فودافون كاش على محفظة 01023329497</p>
-<p style="margin:0 0 6px;font-weight:800;color:#0d1b3e">الطلب والكلام: واتساب 01041665487</p>
-    <p style="margin:0 0 6px;color:#334155">دفعت قبل 6 المغرب؟ كود التفعيل يوصلك نفس اليوم. بعد 6؟ الصبح.</p>
-    <p style="margin:0;color:#334155">بياناتك على جهازك — مفيش سيرفر بيشوفها.</p>
-  </div>
-
   <div class="cat-chips" id="catChips" role="tablist" aria-label="قطاعات الأنشطة">
     <button class="cat-chip on" data-sec="all" type="button">الكل <b>67</b></button>
     <button class="cat-chip" data-sec="food" type="button">مطاعم وكافيهات <b>12</b></button>
@@ -45,14 +38,22 @@
     <button class="cat-chip" data-sec="office" type="button">مكاتب وشركات <b>4</b></button>
     <button class="cat-chip" data-sec="fitness" type="button">رياضة وجيم <b>1</b></button>
     <button class="cat-chip" data-sec="system" type="button">أنظمة متكاملة <b>1</b></button>
-    </div>
+  </div>
+
+  <div class="paybar" style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin:0 0 12px">
+    <p style="margin:0 0 4px;font-weight:800;color:#0d1b3e">الدفع: فودافون كاش على محفظة 01023329497</p>
+<p style="margin:0 0 6px;font-weight:800;color:#0d1b3e">الطلب والكلام: واتساب 01041665487</p>
+    <p style="margin:0 0 6px;color:#334155">دفعت قبل 6 المغرب؟ كود التفعيل يوصلك نفس اليوم. بعد 6؟ الصبح.</p>
+    <p style="margin:0;color:#334155">بياناتك على جهازك — مفيش سيرفر بيشوفها.</p>
+  </div>
+
     <div class="cat-search">
     <input id="q" type="search" placeholder="دوّر على نشاطك… مثال: صيدلية" aria-label="بحث في التطبيقات">
     <p class="note" id="cnt">67 تطبيق</p>
   </div>
 
   <div class="cat-grid" id="grid">
-  <article class="cat-card" data-n="صيانة تكييف برو">
+  <article class="cat-card" data-sector="services" data-n="صيانة تكييف برو">
     <div class="cat-top"><span class="cat-n">1</span><h3 class="cat-name">صيانة تكييف برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="acservice">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -61,7 +62,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AA%D9%83%D9%8A%D9%8A%D9%81%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="صيانة أجهزة برو">
+  <article class="cat-card" data-sector="retail" data-n="صيانة أجهزة برو">
     <div class="cat-top"><span class="cat-n">2</span><h3 class="cat-name">صيانة أجهزة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="appliances">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -70,7 +71,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عطارة برو">
+  <article class="cat-card" data-sector="food" data-n="عطارة برو">
     <div class="cat-top"><span class="cat-n">3</span><h3 class="cat-name">عطارة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="attar">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -79,7 +80,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مخبز برو">
+  <article class="cat-card" data-sector="food" data-n="مخبز برو">
     <div class="cat-top"><span class="cat-n">4</span><h3 class="cat-name">مخبز برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="bakery">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -88,7 +89,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%AE%D8%A8%D8%B2%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="حلاق برو">
+  <article class="cat-card" data-sector="beauty" data-n="حلاق برو">
     <div class="cat-top"><span class="cat-n">5</span><h3 class="cat-name">حلاق برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="barber">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -97,7 +98,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AD%D9%84%D8%A7%D9%82%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مركز تجميل برو">
+  <article class="cat-card" data-sector="beauty" data-n="مركز تجميل برو">
     <div class="cat-top"><span class="cat-n">6</span><h3 class="cat-name">مركز تجميل برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="beauty">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -106,7 +107,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%AA%D8%AC%D9%85%D9%8A%D9%84%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="صيانة دراجات برو">
+  <article class="cat-card" data-sector="services" data-n="صيانة دراجات برو">
     <div class="cat-top"><span class="cat-n">7</span><h3 class="cat-name">صيانة دراجات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="bike">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -115,7 +116,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%AF%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="جزارة برو">
+  <article class="cat-card" data-sector="food" data-n="جزارة برو">
     <div class="cat-top"><span class="cat-n">8</span><h3 class="cat-name">جزارة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="butcher">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -124,7 +125,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AC%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="كافيه برو">
+  <article class="cat-card" data-sector="food" data-n="كافيه برو">
     <div class="cat-top"><span class="cat-n">9</span><h3 class="cat-name">كافيه برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="cafe">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -133,7 +134,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="غسيل سجاد برو">
+  <article class="cat-card" data-sector="services" data-n="غسيل سجاد برو">
     <div class="cat-top"><span class="cat-n">10</span><h3 class="cat-name">غسيل سجاد برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="carpets">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -142,7 +143,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%BA%D8%B3%D9%8A%D9%84%20%D8%B3%D8%AC%D8%A7%D8%AF%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مغسلة سيارات برو">
+  <article class="cat-card" data-sector="services" data-n="مغسلة سيارات برو">
     <div class="cat-top"><span class="cat-n">11</span><h3 class="cat-name">مغسلة سيارات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="carwash">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -151,7 +152,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%BA%D8%B3%D9%84%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="شركة تنظيف برو">
+  <article class="cat-card" data-sector="services" data-n="شركة تنظيف برو">
     <div class="cat-top"><span class="cat-n">12</span><h3 class="cat-name">شركة تنظيف برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="cleaning">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -160,7 +161,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ملابس برو">
+  <article class="cat-card" data-sector="retail" data-n="ملابس برو">
     <div class="cat-top"><span class="cat-n">13</span><h3 class="cat-name">ملابس برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="clothes">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -169,7 +170,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="كورسات برو">
+  <article class="cat-card" data-sector="education" data-n="كورسات برو">
     <div class="cat-top"><span class="cat-n">14</span><h3 class="cat-name">كورسات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="courses">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -178,7 +179,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أسنان برو">
+  <article class="cat-card" data-sector="health" data-n="أسنان برو">
     <div class="cat-top"><span class="cat-n">15</span><h3 class="cat-name">أسنان برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="dental">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -187,7 +188,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%B3%D9%86%D8%A7%D9%86%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A9%D9%A9%D9%A9%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أجهزة كهربائية برو">
+  <article class="cat-card" data-sector="retail" data-n="أجهزة كهربائية برو">
     <div class="cat-top"><span class="cat-n">16</span><h3 class="cat-name">أجهزة كهربائية برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="electronics">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -196,7 +197,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أقمشة برو">
+  <article class="cat-card" data-sector="retail" data-n="أقمشة برو">
     <div class="cat-top"><span class="cat-n">17</span><h3 class="cat-name">أقمشة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="fabrics">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -205,7 +206,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D9%82%D9%85%D8%B4%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أسماك برو">
+  <article class="cat-card" data-sector="food" data-n="أسماك برو">
     <div class="cat-top"><span class="cat-n">18</span><h3 class="cat-name">أسماك برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="fish">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -214,7 +215,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%B3%D9%85%D8%A7%D9%83%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="زهور برو">
+  <article class="cat-card" data-sector="retail" data-n="زهور برو">
     <div class="cat-top"><span class="cat-n">19</span><h3 class="cat-name">زهور برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="florist">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -223,7 +224,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B2%D9%87%D9%88%D8%B1%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أثاث برو">
+  <article class="cat-card" data-sector="retail" data-n="أثاث برو">
     <div class="cat-top"><span class="cat-n">20</span><h3 class="cat-name">أثاث برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="furniture">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -232,7 +233,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%AB%D8%A7%D8%AB%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ألعاب فيديو برو">
+  <article class="cat-card" data-sector="education" data-n="ألعاب فيديو برو">
     <div class="cat-top"><span class="cat-n">21</span><h3 class="cat-name">ألعاب فيديو برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="games">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -241,7 +242,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="هدايا برو">
+  <article class="cat-card" data-sector="retail" data-n="هدايا برو">
     <div class="cat-top"><span class="cat-n">22</span><h3 class="cat-name">هدايا برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="gifts">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -250,7 +251,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%87%D8%AF%D8%A7%D9%8A%D8%A7%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="حدايد برو">
+  <article class="cat-card" data-sector="retail" data-n="حدايد برو">
     <div class="cat-top"><span class="cat-n">23</span><h3 class="cat-name">حدايد برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="hardware">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -259,7 +260,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AD%D8%AF%D8%A7%D9%8A%D8%AF%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="صيانة كمبيوتر برو">
+  <article class="cat-card" data-sector="services" data-n="صيانة كمبيوتر برو">
     <div class="cat-top"><span class="cat-n">24</span><h3 class="cat-name">صيانة كمبيوتر برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="itservice">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -268,7 +269,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عصائر برو">
+  <article class="cat-card" data-sector="food" data-n="عصائر برو">
     <div class="cat-top"><span class="cat-n">25</span><h3 class="cat-name">عصائر برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="juices">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -277,7 +278,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D8%B5%D8%A7%D8%A6%D8%B1%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="معمل تحاليل برو">
+  <article class="cat-card" data-sector="health" data-n="معمل تحاليل برو">
     <div class="cat-top"><span class="cat-n">26</span><h3 class="cat-name">معمل تحاليل برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="lab">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -286,7 +287,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B9%D9%85%D9%84%20%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مغسلة برو">
+  <article class="cat-card" data-sector="services" data-n="مغسلة برو">
     <div class="cat-top"><span class="cat-n">27</span><h3 class="cat-name">مغسلة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="laundry">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -295,7 +296,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%BA%D8%B3%D9%84%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="محاماة برو">
+  <article class="cat-card" data-sector="office" data-n="محاماة برو">
     <div class="cat-top"><span class="cat-n">28</span><h3 class="cat-name">محاماة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="law">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -304,7 +305,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="رخام وجرانيت برو">
+  <article class="cat-card" data-sector="retail" data-n="رخام وجرانيت برو">
     <div class="cat-top"><span class="cat-n">29</span><h3 class="cat-name">رخام وجرانيت برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="marble">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -313,7 +314,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B1%D8%AE%D8%A7%D9%85%20%D9%88%D8%AC%D8%B1%D8%A7%D9%86%D9%8A%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ماركت برو">
+  <article class="cat-card" data-sector="food" data-n="ماركت برو">
     <div class="cat-top"><span class="cat-n">30</span><h3 class="cat-name">ماركت برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="market">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -322,7 +323,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مستلزمات طبية برو">
+  <article class="cat-card" data-sector="health" data-n="مستلزمات طبية برو">
     <div class="cat-top"><span class="cat-n">31</span><h3 class="cat-name">مستلزمات طبية برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="medical">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -331,7 +332,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%B7%D8%A8%D9%8A%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="موبايلات برو">
+  <article class="cat-card" data-sector="retail" data-n="موبايلات برو">
     <div class="cat-top"><span class="cat-n">32</span><h3 class="cat-name">موبايلات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="mobile">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -340,7 +341,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="شركة نقل برو">
+  <article class="cat-card" data-sector="services" data-n="شركة نقل برو">
     <div class="cat-top"><span class="cat-n">33</span><h3 class="cat-name">شركة نقل برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="moving">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -349,7 +350,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B4%D8%B1%D9%83%D8%A9%20%D9%86%D9%82%D9%84%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="حضانة برو">
+  <article class="cat-card" data-sector="education" data-n="حضانة برو">
     <div class="cat-top"><span class="cat-n">34</span><h3 class="cat-name">حضانة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="nursery">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -358,7 +359,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AD%D8%B6%D8%A7%D9%86%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A3%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أثاث مكتبي برو">
+  <article class="cat-card" data-sector="retail" data-n="أثاث مكتبي برو">
     <div class="cat-top"><span class="cat-n">35</span><h3 class="cat-name">أثاث مكتبي برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="officefurniture">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -367,7 +368,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%AB%D8%A7%D8%AB%20%D9%85%D9%83%D8%AA%D8%A8%D9%8A%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="نظارات برو">
+  <article class="cat-card" data-sector="retail" data-n="نظارات برو">
     <div class="cat-top"><span class="cat-n">36</span><h3 class="cat-name">نظارات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="optician">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -376,7 +377,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="دهانات وورق حائط برو">
+  <article class="cat-card" data-sector="retail" data-n="دهانات وورق حائط برو">
     <div class="cat-top"><span class="cat-n">37</span><h3 class="cat-name">دهانات وورق حائط برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="paints">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -385,7 +386,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D9%88%D8%B1%D9%82%20%D8%AD%D8%A7%D8%A6%D8%B7%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عطور برو">
+  <article class="cat-card" data-sector="beauty" data-n="عطور برو">
     <div class="cat-top"><span class="cat-n">38</span><h3 class="cat-name">عطور برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="perfume">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -394,7 +395,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D8%B7%D9%88%D8%B1%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="علاج طبيعي برو">
+  <article class="cat-card" data-sector="health" data-n="علاج طبيعي برو">
     <div class="cat-top"><span class="cat-n">39</span><h3 class="cat-name">علاج طبيعي برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="physio">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -403,7 +404,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D9%84%D8%A7%D8%AC%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مستلزمات سباكة برو">
+  <article class="cat-card" data-sector="services" data-n="مستلزمات سباكة برو">
     <div class="cat-top"><span class="cat-n">40</span><h3 class="cat-name">مستلزمات سباكة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="plumbing">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -412,7 +413,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%B3%D8%A8%D8%A7%D9%83%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مزرعة فراخ برو">
+  <article class="cat-card" data-sector="food" data-n="مزرعة فراخ برو">
     <div class="cat-top"><span class="cat-n">41</span><h3 class="cat-name">مزرعة فراخ برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="poultry">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -421,7 +422,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B2%D8%B1%D8%B9%D8%A9%20%D9%81%D8%B1%D8%A7%D8%AE%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مطبعة برو">
+  <article class="cat-card" data-sector="services" data-n="مطبعة برو">
     <div class="cat-top"><span class="cat-n">42</span><h3 class="cat-name">مطبعة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="printing">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -430,7 +431,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B7%D8%A8%D8%B9%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مركز تحفيظ برو">
+  <article class="cat-card" data-sector="education" data-n="مركز تحفيظ برو">
     <div class="cat-top"><span class="cat-n">43</span><h3 class="cat-name">مركز تحفيظ برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="quran">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -439,7 +440,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%AA%D8%AD%D9%81%D9%8A%D8%B8%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مركز أشعة برو">
+  <article class="cat-card" data-sector="health" data-n="مركز أشعة برو">
     <div class="cat-top"><span class="cat-n">44</span><h3 class="cat-name">مركز أشعة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="radiology">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -448,7 +449,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A3%D8%B4%D8%B9%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عقارات برو">
+  <article class="cat-card" data-sector="office" data-n="عقارات برو">
     <div class="cat-top"><span class="cat-n">45</span><h3 class="cat-name">عقارات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="realestate">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -457,7 +458,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مطعم برو">
+  <article class="cat-card" data-sector="food" data-n="مطعم برو">
     <div class="cat-top"><span class="cat-n">46</span><h3 class="cat-name">مطعم برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="restaurant">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -466,7 +467,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ساندوتشات برو">
+  <article class="cat-card" data-sector="food" data-n="ساندوتشات برو">
     <div class="cat-top"><span class="cat-n">47</span><h3 class="cat-name">ساندوتشات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="sandwiches">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -475,7 +476,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="بذور وأسمدة برو">
+  <article class="cat-card" data-sector="food" data-n="بذور وأسمدة برو">
     <div class="cat-top"><span class="cat-n">48</span><h3 class="cat-name">بذور وأسمدة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="seeds">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -484,7 +485,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A8%D8%B0%D9%88%D8%B1%20%D9%88%D8%A3%D8%B3%D9%85%D8%AF%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أحذية وحقائب برو">
+  <article class="cat-card" data-sector="retail" data-n="أحذية وحقائب برو">
     <div class="cat-top"><span class="cat-n">49</span><h3 class="cat-name">أحذية وحقائب برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="shoes">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -493,7 +494,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%AD%D8%B0%D9%8A%D8%A9%20%D9%88%D8%AD%D9%82%D8%A7%D8%A6%D8%A8%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="معرض سيارات برو">
+  <article class="cat-card" data-sector="retail" data-n="معرض سيارات برو">
     <div class="cat-top"><span class="cat-n">50</span><h3 class="cat-name">معرض سيارات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="showroom">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -502,7 +503,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="أدوات رياضية برو">
+  <article class="cat-card" data-sector="retail" data-n="أدوات رياضية برو">
     <div class="cat-top"><span class="cat-n">51</span><h3 class="cat-name">أدوات رياضية برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="sports">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -511,7 +512,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مكتبة برو">
+  <article class="cat-card" data-sector="retail" data-n="مكتبة برو">
     <div class="cat-top"><span class="cat-n">52</span><h3 class="cat-name">مكتبة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="stationery">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -520,7 +521,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="حلويات برو">
+  <article class="cat-card" data-sector="food" data-n="حلويات برو">
     <div class="cat-top"><span class="cat-n">53</span><h3 class="cat-name">حلويات برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="sweets">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -529,7 +530,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ألعاب أطفال برو">
+  <article class="cat-card" data-sector="retail" data-n="ألعاب أطفال برو">
     <div class="cat-top"><span class="cat-n">54</span><h3 class="cat-name">ألعاب أطفال برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="toys">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -538,7 +539,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مركز تدريب برو">
+  <article class="cat-card" data-sector="education" data-n="مركز تدريب برو">
     <div class="cat-top"><span class="cat-n">55</span><h3 class="cat-name">مركز تدريب برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="training">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -547,7 +548,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مكتب ترجمة برو">
+  <article class="cat-card" data-sector="education" data-n="مكتب ترجمة برو">
     <div class="cat-top"><span class="cat-n">56</span><h3 class="cat-name">مكتب ترجمة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="translation">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -556,7 +557,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%AA%D8%B1%D8%AC%D9%85%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="موبايلات مستعملة برو">
+  <article class="cat-card" data-sector="retail" data-n="موبايلات مستعملة برو">
     <div class="cat-top"><span class="cat-n">57</span><h3 class="cat-name">موبايلات مستعملة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="usedphones">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -565,7 +566,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عيادة بيطرية برو">
+  <article class="cat-card" data-sector="health" data-n="عيادة بيطرية برو">
     <div class="cat-top"><span class="cat-n">58</span><h3 class="cat-name">عيادة بيطرية برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="vet">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -574,7 +575,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="مركز تعليمي برو">
+  <article class="cat-card" data-sector="education" data-n="مركز تعليمي برو">
     <div class="cat-top"><span class="cat-n">59</span><h3 class="cat-name">مركز تعليمي برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="center">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -583,7 +584,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="عيادة برو">
+  <article class="cat-card" data-sector="health" data-n="عيادة برو">
     <div class="cat-top"><span class="cat-n">60</span><h3 class="cat-name">عيادة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="clinic">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -592,7 +593,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="جيم برو">
+  <article class="cat-card" data-sector="fitness" data-n="جيم برو">
     <div class="cat-top"><span class="cat-n">61</span><h3 class="cat-name">جيم برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="gym">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -601,7 +602,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%AC%D9%8A%D9%85%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="صيدلية برو">
+  <article class="cat-card" data-sector="health" data-n="صيدلية برو">
     <div class="cat-top"><span class="cat-n">62</span><h3 class="cat-name">صيدلية برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="pharmacy">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -610,7 +611,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="صالون برو">
+  <article class="cat-card" data-sector="beauty" data-n="صالون برو">
     <div class="cat-top"><span class="cat-n">63</span><h3 class="cat-name">صالون برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="salon">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -619,7 +620,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="ورشة برو">
+  <article class="cat-card" data-sector="services" data-n="ورشة برو">
     <div class="cat-top"><span class="cat-n">64</span><h3 class="cat-name">ورشة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="workshop">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -629,7 +630,7 @@
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
 
-  <article class="cat-card" data-n="محاسب برو">
+  <article class="cat-card" data-sector="office" data-n="محاسب برو">
     <div class="cat-top"><span class="cat-n">65</span><h3 class="cat-name">محاسب برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="accountant">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -638,7 +639,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="فاتورة برو">
+  <article class="cat-card" data-sector="office" data-n="فاتورة برو">
     <div class="cat-top"><span class="cat-n">67</span><h3 class="cat-name">فاتورة برو</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="fatura">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -647,7 +648,7 @@
     </div>
     <a class="cat-wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A:%20%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">عايز واحد زي ده</a>
   </article>
-  <article class="cat-card" data-n="تطبيق نظام المحل">
+  <article class="cat-card" data-sector="system" data-n="تطبيق نظام المحل">
     <div class="cat-top"><span class="cat-n">67</span><h3 class="cat-name">تطبيق نظام المحل</h3><span class="cat-ok">شغال</span></div>
     <div class="cat-price-row"><span class="cat-price" data-nd-price="nd">٧٥٠</span> جنيه <span class="cat-once">مرة واحدة</span></div>
     <div class="cat-links">
@@ -673,17 +674,30 @@
 </footer>
 
 <script>
-var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.cat-card')),cnt=document.getElementById('cnt');
-q.addEventListener('input',function(){
-  var v=q.value.trim();
+var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.cat-card')),cnt=document.getElementById('cnt'),chips=document.getElementById('catChips');
+var state={sec:'all',v:''};
+function catApply(){
   var n=0;
   cards.forEach(function(c){
-    var ok=!v||c.getAttribute('data-n').indexOf(v)>-1;
+    var okS=state.sec==='all'||c.getAttribute('data-sector')===state.sec;
+    var okQ=!state.v||c.getAttribute('data-n').indexOf(state.v)>-1;
+    var ok=okS&&okQ;
     c.style.display=ok?'':'none';
     if(ok)n++;
   });
   cnt.textContent=n+' تطبيق';
+  if(chips)[].forEach.call(chips.querySelectorAll('.cat-chip'),function(b){
+    var on=b.getAttribute('data-sec')===state.sec;
+    b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+  });
+}
+q.addEventListener('input',function(){ state.v=q.value.trim(); catApply(); });
+if(chips)chips.addEventListener('click',function(e){
+  var b=e.target.closest('.cat-chip'); if(!b)return;
+  state.sec=b.getAttribute('data-sec'); catApply();
+  try{history.replaceState(null,'',state.sec==='all'?location.pathname:'?sec='+state.sec);}catch(err){}
 });
+(function(){var s=new URLSearchParams(location.search).get('sec'); if(s){state.sec=s; catApply();}})();
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
@@ -699,34 +713,6 @@ q.addEventListener('input',function(){
  wa.href='https://wa.me/201041665487?text='+encodeURIComponent('عايز واحد زي: '+nm.trim()+' — '+ND_ar(ND_price(slug))+' جنيه');
 });}catch(e){}</script>
 
-<script>
-(function(){
-  var chips = document.getElementById('catChips');
-  if (!chips) return;
-  var cards = [].slice.call(document.querySelectorAll('.cat-card'));
-  var countEl = document.querySelector('.cat-count') || document.querySelector('.today');
-  function apply(sec){
-    var shown = 0;
-    cards.forEach(function(c){
-      var ok = (sec === 'all' || c.getAttribute('data-sector') === sec);
-      c.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    [].forEach.call(chips.querySelectorAll('.cat-chip'), function(b){
-      b.classList.toggle('on', b.getAttribute('data-sec') === sec);
-    });
-    if (countEl) countEl.textContent = shown + ' تطبيق';
-  }
-  chips.addEventListener('click', function(e){
-    var b = e.target.closest('.cat-chip');
-    if (!b) return;
-    apply(b.getAttribute('data-sec'));
-    try { history.replaceState(null, '', b.getAttribute('data-sec') === 'all' ? location.pathname : '?sec=' + b.getAttribute('data-sec')); } catch (err) {}
-  });
-  var q = new URLSearchParams(location.search).get('sec');
-  if (q) apply(q);
-})();
-</script>
 
 </body>
 </html>
