@@ -1,5 +1,5 @@
 /* clothes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'clothes-stocktake2-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2';
+var CACHE = 'clothes-stocktake2-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=b07a6b","campaigns.js?v=b07a6b","sheets.js?v=w4","ops.js?v=w6","export.js?v=b07a6b","billing.js?v=b07a6b","status.js?v=b07a6b","approve.js?v=b07a6b","booking.js?v=b07a6b","search.js?v=b07a6b","reports.js?v=b07a6b","users.js?v=b07a6b","members.js?v=b07a6b","dues.js?v=b07a6b","rows.js?v=b07a6b","remind.js?v=b07a6b","branches.js?v=b07a6b","i18n.js?v=w5","store.js?v=b07a6b","sx.js?v=b07a6b","about.js?v=b07a6b","welcome.js?v=b07a6b","stocktake.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/clothes/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

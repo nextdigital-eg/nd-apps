@@ -1,5 +1,5 @@
 /* electronics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'electronics-workshop1-e1-i1-w1-w2-w3-w4-w5-w6-w7-h1-h2-h3-lic1-sp2';
+var CACHE = 'electronics-workshop1-e1-i1-w1-w2-w3-w4-w5-w6-w7-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=1cf090","campaigns.js?v=1cf090","sheets.js?v=w4","ops.js?v=w6","export.js?v=1cf090","billing.js?v=1cf090","status.js?v=1cf090","approve.js?v=1cf090","booking.js?v=1cf090","search.js?v=1cf090","reports.js?v=1cf090","users.js?v=1cf090","members.js?v=1cf090","dues.js?v=1cf090","rows.js?v=1cf090","remind.js?v=1cf090","branches.js?v=1cf090","i18n.js?v=w5","store.js?v=1cf090","sx.js?v=1cf090","about.js?v=1cf090","welcome.js?v=7fa8c4","workshop.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/electronics/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

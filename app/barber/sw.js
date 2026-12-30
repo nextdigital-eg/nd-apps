@@ -1,5 +1,5 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-queue1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2';
+var CACHE = 'barber-queue1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=dc2","risk.js?v=c200a4","campaigns.js?v=c200a4","sheets.js?v=w4","ops.js?v=dc1","export.js?v=c200a4","billing.js?v=c200a4","status.js?v=c200a4","approve.js?v=c200a4","booking.js?v=c200a4","search.js?v=c200a4","reports.js?v=c200a4","users.js?v=c200a4","members.js?v=c200a4","dues.js?v=c200a4","rows.js?v=c200a4","remind.js?v=c200a4","branches.js?v=c200a4","i18n.js?v=dc1","store.js?v=c200a4","sx.js?v=c200a4","about.js?v=c200a4","welcome.js?v=7fa8c4","queue.js?v=1","boot.js?v=dc1","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/barber/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

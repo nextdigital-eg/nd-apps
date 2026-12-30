@@ -1,5 +1,5 @@
 /* cafe — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'cafe-bill1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2';
+var CACHE = 'cafe-bill1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=edda3d","campaigns.js?v=edda3d","sheets.js?v=w4","ops.js?v=w6","export.js?v=edda3d","billing.js?v=edda3d","status.js?v=edda3d","approve.js?v=edda3d","booking.js?v=edda3d","search.js?v=edda3d","reports.js?v=edda3d","users.js?v=edda3d","members.js?v=edda3d","dues.js?v=edda3d","rows.js?v=edda3d","remind.js?v=edda3d","branches.js?v=edda3d","i18n.js?v=w5","store.js?v=edda3d","sx.js?v=edda3d","fnb.js?v=w4","about.js?v=edda3d","welcome.js?v=7fa8c4","bill.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/cafe/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

@@ -1,5 +1,5 @@
 /* acservice — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'acservice-98fa61-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2';
+var CACHE = 'acservice-98fa61-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=dc2","risk.js?v=769c7d","campaigns.js?v=769c7d","sheets.js?v=w4","ops.js?v=dc1","export.js?v=769c7d","billing.js?v=769c7d","status.js?v=769c7d","approve.js?v=769c7d","booking.js?v=769c7d","search.js?v=769c7d","reports.js?v=769c7d","users.js?v=769c7d","members.js?v=769c7d","dues.js?v=769c7d","rows.js?v=769c7d","remind.js?v=769c7d","branches.js?v=769c7d","i18n.js?v=dc1","store.js?v=769c7d","sx.js?v=769c7d","about.js?v=769c7d","welcome.js?v=7fa8c4","boot.js?v=dc1","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/acservice/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

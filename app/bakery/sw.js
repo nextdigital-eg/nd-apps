@@ -1,5 +1,5 @@
 /* bakery — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'bakery-plan1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2';
+var CACHE = 'bakery-plan1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=ccc928","campaigns.js?v=ccc928","sheets.js?v=w4","ops.js?v=w6","export.js?v=ccc928","billing.js?v=ccc928","status.js?v=ccc928","approve.js?v=ccc928","booking.js?v=ccc928","search.js?v=ccc928","reports.js?v=ccc928","users.js?v=ccc928","members.js?v=ccc928","dues.js?v=ccc928","rows.js?v=ccc928","remind.js?v=ccc928","branches.js?v=ccc928","i18n.js?v=w5","store.js?v=ccc928","fnb.js?v=w4","sx.js?v=ccc928","about.js?v=ccc928","welcome.js?v=7fa8c4","plan.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/bakery/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

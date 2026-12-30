@@ -1,5 +1,5 @@
 /* fish — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'fish-board1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2';
+var CACHE = 'fish-board1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=e048af","campaigns.js?v=e048af","sheets.js?v=w4","ops.js?v=w6","export.js?v=e048af","billing.js?v=e048af","status.js?v=e048af","approve.js?v=e048af","booking.js?v=e048af","search.js?v=e048af","reports.js?v=e048af","users.js?v=e048af","members.js?v=e048af","dues.js?v=e048af","rows.js?v=e048af","remind.js?v=e048af","branches.js?v=e048af","i18n.js?v=w5","store.js?v=e048af","sx.js?v=e048af","about.js?v=e048af","welcome.js?v=7fa8c4","board.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/fish/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

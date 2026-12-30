@@ -1,5 +1,5 @@
 /* gym — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'gym-f4e0bc-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2';
+var CACHE = 'gym-f4e0bc-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-dc1-dc2-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=dc2","risk.js?v=bf3f48","campaigns.js?v=bf3f48","sheets.js?v=w4","ops.js?v=dc1","export.js?v=bf3f48","billing.js?v=bf3f48","status.js?v=bf3f48","approve.js?v=bf3f48","booking.js?v=bf3f48","search.js?v=bf3f48","reports.js?v=bf3f48","users.js?v=bf3f48","members.js?v=bf3f48","dues.js?v=bf3f48","rows.js?v=bf3f48","remind.js?v=bf3f48","branches.js?v=bf3f48","i18n.js?v=dc1","store.js?v=bf3f48","sx.js?v=bf3f48","about.js?v=bf3f48","welcome.js?v=7fa8c4","boot.js?v=dc1","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/gym/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */

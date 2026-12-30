@@ -1,5 +1,5 @@
 /* shoes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'shoes-901-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2';
+var CACHE = 'shoes-901-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic1-sp2-off1';
 var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic1","modules.js?v=w6","views.js?v=h3","risk.js?v=817cfe","campaigns.js?v=817cfe","sheets.js?v=w4","ops.js?v=w6","export.js?v=817cfe","billing.js?v=817cfe","status.js?v=817cfe","approve.js?v=817cfe","booking.js?v=817cfe","search.js?v=817cfe","reports.js?v=817cfe","users.js?v=817cfe","members.js?v=817cfe","dues.js?v=817cfe","rows.js?v=817cfe","remind.js?v=817cfe","branches.js?v=817cfe","i18n.js?v=w5","store.js?v=817cfe","sx.js?v=817cfe","about.js?v=817cfe","welcome.js?v=7fa8c4","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.indexOf('/app/shoes/') !== 0) return;
+  var _base = new URL('./', self.location).pathname;
+  if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
        لازم تروح لملفها، وإلا كل اللينكات بتفتح التطبيق. */
