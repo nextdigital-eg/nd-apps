@@ -127,7 +127,7 @@ function dayText(date) {
 function invRecLines(m, r) {
   var out = [];
   (m.fields || []).forEach(function (f) {
-    if (f.money && num(r[f.k]) > 0) out.push({ name: f.label, qty: 1, price: num(r[f.k]) });
+    if ((f.money || /^(fee|total|price|amount|cost)$/i.test(f.k)) && num(r[f.k]) > 0) out.push({ name: f.label, qty: 1, price: num(r[f.k]) });
   });
   return out;
 }

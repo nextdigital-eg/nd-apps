@@ -516,7 +516,7 @@ function viewModRec(m, id) {
       '</div></div></div>';
   }
   var acts = '';
-  var _mf = (m.fields || []).filter(function (f) { return f.money && num(r[f.k]) > 0; })[0];
+  var _mf = (m.fields || []).filter(function (f) { return (f.money || /^(fee|total|price|amount|cost)$/i.test(f.k)) && num(r[f.k]) > 0; })[0];
   if (_mf && !(m.fields || []).some(function (f) { return f.type === 'items'; })) {
     acts += (r.inv && r.inv.no)
       ? '<button class="btn block" data-a="inv-rec-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
