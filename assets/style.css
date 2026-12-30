@@ -148,7 +148,7 @@ footer p{font-size:13.5px;margin:6px 0}
 .cat-n{font-size:12px;color:#aab0c2;font-weight:700;min-width:20px}
 .cat-name{flex:1;margin:0;font-size:15.5px;font-weight:900;color:var(--navy);line-height:1.35}
 .cat-ok{font-size:11px;font-weight:700;color:var(--ok);background:#e7f5ec;border:1px solid #bfe3cd;border-radius:999px;padding:2px 8px}
-.cat-links{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cat-links{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
 .btn.sm{flex:1 1 0;padding:8px 8px;font-size:13px;border-radius:10px}
 .cat-wa{display:block;text-align:center;text-decoration:none;background:var(--wa);color:#fff;font-weight:700;
   font-size:13px;border-radius:10px;padding:8px}
@@ -194,3 +194,7 @@ footer p{font-size:13.5px;margin:6px 0}
 .cat-chip b{font-weight:800;opacity:.6;margin-inline-start:4px}
 .cat-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .cat-chip.on b{opacity:.85}
+
+/* كارت الكتالوج: زرار واحد بس، بعرض الكارت */
+.cat-card .cat-links .btn{flex:1 1 100%;text-align:center;padding:11px 10px;font-size:14px;border-radius:11px}
+.cat-card .cat-links{margin-bottom:0}
