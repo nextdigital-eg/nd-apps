@@ -874,7 +874,7 @@ function onChange(e) {
   if (el.dataset.a === 'shift-count-input') {
     var exp = shiftExpected(), c = num(el.value);
     var d = document.getElementById('shift-diff');
-    if (d) d.innerHTML = 'الفرق: <b>' + (el.value === '' ? '—' : (Math.round((c - exp) * 100) / 100 === 0 ? 'مطابق' : money(c - exp))) + '</b>';
+    if (d) d.innerHTML = 'الفرق: <b>' + (el.value === '' ? '—' : (Math.round((c - exp) * 100) / 100 === 0 ? 'مطابق' : ((c - exp) > 0 ? '<span style="color:#0f766e">زيادة ' : '<span style="color:#b91c1c">عجز ') + money(Math.abs(c - exp)) + '</span>')) + '</b>';
   }
 }
 var _searchRender = debounce(function () { render(true); }, 140);
