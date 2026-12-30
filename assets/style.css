@@ -198,3 +198,9 @@ footer p{font-size:13.5px;margin:6px 0}
 /* كارت الكتالوج: زرار واحد بس، بعرض الكارت */
 .cat-card .cat-links .btn{flex:1 1 100%;text-align:center;padding:11px 10px;font-size:14px;border-radius:11px}
 .cat-card .cat-links{margin-bottom:0}
+
+/* جرّبه في ٥ دقايق */
+.try-steps{margin:0;padding-inline-start:20px;line-height:1.9;font-size:15px}
+.try-steps li{margin-bottom:10px}
+.try-steps .exp{color:#64748b;font-size:13.5px}
+.try-steps a{color:#0f6b52;font-weight:700}
