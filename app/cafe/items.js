@@ -1,0 +1,190 @@
+/* ===== الأصناف — منيو الكافيه: قائمة وإضافة وتعديل ومسح =====
+   ملف إضافة مستقل (زي welcome.js وbill.js) بيشتغل مع المحرّك من غير تعديل ملفاته:
+   تاب «الأصناف» + شاشتها + زرار في «المزيد»، وموصولة بالبحث والتصدير.
+   الأصناف بتتخزن في DB.data.items — وهي نفسها اللي شاشة البيع والصالة بتقرا منها. */
+(function () {
+  'use strict';
+
+  function items() {
+    if (!Array.isArray(DB.data.items)) DB.data.items = [];
+    return DB.data.items;
+  }
+  function byId(id) {
+    var l = items(), i;
+    for (i = 0; i < l.length; i++) { if (l[i].id === id) return l[i]; }
+    return null;
+  }
+  function fields() {
+    var f = (D() && D().record && D().record.fields) || [];
+    if (f.length) return f;
+    return [
+      { k: 'name', label: 'اسم الصنف', type: 'text', req: true },
+      { k: 'price', label: 'سعر البيع', type: 'num', money: true },
+      { k: 'cost', label: 'التكلفة', type: 'num', money: true },
+      { k: 'qty', label: 'المتاح', type: 'num' }
+    ];
+  }
+  function isNumField(f) { return f.type === 'num' || f.money === true; }
+  function isLow(r) { return r.min !== '' && r.min != null && num(r.qty) <= num(r.min); }
+  function bitsOf(r) {
+    var b = [money(r.price || 0)];
+    if (r.cost !== '' && r.cost != null) b.push('تكلفة ' + money(r.cost));
+    if (r.qty !== '' && r.qty != null) b.push('متاح ' + num(r.qty));
+    return b.join(' · ');
+  }
+  function label() { return (D().record || {}).label || 'الأصناف'; }
+
+  function rowHTML(r) {
+    return '<div class="list-row">' +
+      '<div class="l-main"><div class="l-title">' + esc(r.name || '—') + '</div>' +
+      '<div class="l-sub">' + esc(bitsOf(r)) + '</div></div>' +
+      (isLow(r) ? '<span class="st noshow">قرب يخلص</span>' : '') +
+      '<button class="btn sm" data-a="it-edit" data-id="' + attr(r.id) + '" type="button">تعديل</button>' +
+      '</div>';
+  }
+
+  window.viewItems = function () {
+    var l = items();
+    var h = '<div class="sec"><div class="sec-head"><h2>' + esc(label()) + '</h2><span class="hint">' + arNum(l.length) + '</span></div>';
+    h += '<div class="btn-row mb8"><button class="btn primary block" data-a="it-new" type="button">+ صنف جديد</button></div>';
+    h += '<div class="card tight">' + (l.length ? l.map(rowHTML).join('') :
+      '<div class="empty">لسه مفيش أصناف — ضيف أول صنف من الزرار اللي فوق</div>') + '</div></div>';
+    h += '<div class="hintline">دي منيو الكافيه: الأصناف اللي بتظهر في البيع والصالة. السعر والتكلفة اللي هنا هما اللي بيتحسبوا في التقارير.</div>';
+    return h;
+  };
+
+  /* ---------- نموذج الصنف ---------- */
+  function formHTML(r) {
+    var body = fields().map(function (f) {
+      var v = r && r[f.k] != null ? r[f.k] : '';
+      return '<div class="field"><label for="it-f-' + attr(f.k) + '">' + esc(f.label) + (f.req ? ' *' : '') + '</label>' +
+        '<input id="it-f-' + attr(f.k) + '" data-itf="' + attr(f.k) + '" type="text"' +
+        (isNumField(f) ? ' inputmode="decimal" autocomplete="off"' : '') +
+        ' value="' + attr(v) + '"></div>';
+    }).join('');
+    return sheetHead(r ? 'تعديل ' + (r.name || 'صنف') : 'صنف جديد') + body +
+      '<div class="btn-row mt12"><button class="btn primary block" data-a="it-save" data-id="' + attr(r ? r.id : '') + '" type="button">حفظ</button>' +
+      '<button class="btn block" data-a="it-close" type="button">إلغاء</button></div>';
+  }
+  function openForm(r) { openSheet(formHTML(r), r ? 'تعديل صنف' : 'صنف جديد'); }
+
+  function readForm() {
+    var out = {}, err = '';
+    fields().forEach(function (f) {
+      var el = document.querySelector('[data-itf="' + f.k + '"]');
+      if (!el) return;
+      var raw = String(el.value || '').trim();
+      if (isNumField(f)) { out[f.k] = raw === '' ? 0 : num(raw); return; }
+      out[f.k] = raw;
+      if (f.req && !raw) err = err || ('اكتب ' + f.label);
+    });
+    return { v: out, err: err };
+  }
+
+  function saveItem(id) {
+    var g = readForm();
+    if (g.err) { toast(g.err, true); return; }
+    var r = id ? byId(id) : null;
+    if (!r) {
+      r = { id: uid('rc'), since: todayISO() };
+      items().push(r);
+    }
+    fields().forEach(function (f) { if (g.v[f.k] !== undefined) r[f.k] = g.v[f.k]; });
+    r.updatedAt = new Date().toISOString();
+    save();
+    closeSheet();
+    render();
+    toast(id ? 'الصنف اتعدّل' : 'الصنف اتضاف');
+  }
+
+  function askDelete(id) {
+    var r = byId(id);
+    if (!r) return;
+    openSheet(sheetHead('مسح ' + (r.name || 'الصنف')) +
+      '<div class="note mb8">المبيعات القديمة بتفضل زي ما هي في التقارير حتى بعد المسح.</div>' +
+      '<div class="btn-row"><button class="btn danger block" data-a="it-del" data-id="' + attr(id) + '" type="button">امسح</button>' +
+      '<button class="btn block" data-a="it-close" type="button">إلغاء</button></div>', 'مسح صنف');
+  }
+  function delItem(id) {
+    if (!byId(id)) return;
+    DB.data.items = items().filter(function (x) { return x.id !== id; });
+    save();
+    closeSheet();
+    render();
+    toast('الصنف اتمسح');
+  }
+
+  /* ---------- التاب + المزيد ---------- */
+  var _tabs = window.tabDefs;
+  if (typeof _tabs === 'function') {
+    window.tabDefs = function () {
+      var t = _tabs(), i;
+      for (i = 0; i < t.length; i++) { if (t[i].k === 'items') return t; }
+      t.splice(t.length > 1 ? 1 : t.length, 0, { k: 'items', label: label(), icon: TAB_ICON.list });
+      return t;
+    };
+  }
+  var _render = window.render;
+  if (typeof _render === 'function') {
+    window.render = function () {
+      var r = _render.apply(this, arguments);
+      if (UI.tab === 'items' && !UI.rec) {
+        var v = document.getElementById('view');
+        if (v) v.innerHTML = window.viewItems();
+      }
+      return r;
+    };
+  }
+  window.appMoreButtons = function () {
+    return '<div class="btn-row mt8"><button class="btn block" data-a="it-open" type="button">' +
+      esc(label()) + ' (' + arNum(items().length) + ')</button></div>';
+  };
+
+  /* ---------- البحث ---------- */
+  var _search = window.searchAll;
+  if (typeof _search === 'function') {
+    window.searchAll = function (q, limit) {
+      var out = _search(q, limit) || [], s = String(q || '').trim().toLowerCase(), lim = limit || 40;
+      if (s.length >= 2) {
+        items().forEach(function (r) {
+          if (out.length >= lim) return;
+          if (String(r.name || '').toLowerCase().indexOf(s) < 0) return;
+          out.push({ mod: 'items', id: r.id, label: label(), title: r.name, sub: bitsOf(r) });
+        });
+      }
+      return out;
+    };
+  }
+
+  /* ---------- التصدير ---------- */
+  var _sheets = window.exportSheets;
+  if (typeof _sheets === 'function') {
+    window.exportSheets = function () {
+      var out = _sheets() || [];
+      var fs = fields();
+      var rows = [fs.map(function (f) { return f.label; })].concat(items().map(function (r) {
+        return fs.map(function (f) { return r[f.k] == null ? '' : r[f.k]; });
+      }));
+      out.splice(out.length > 1 ? 1 : out.length, 0, { name: label(), rows: rows });
+      return out;
+    };
+  }
+
+  /* ---------- الأفعال ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
+    if (!el) return;
+    var a = el.getAttribute('data-a');
+    if (a === 'it-open') { e.preventDefault(); e.stopPropagation(); UI.rec = null; UI.tab = 'items'; render(); return; }
+    if (a === 'it-new') { e.preventDefault(); e.stopPropagation(); openForm(null); return; }
+    if (a === 'it-edit') { e.preventDefault(); e.stopPropagation(); openForm(byId(el.getAttribute('data-id'))); return; }
+    if (a === 'it-del') { e.preventDefault(); e.stopPropagation(); delItem(el.getAttribute('data-id')); return; }
+    if (a === 'it-save') { e.preventDefault(); e.stopPropagation(); saveItem(el.getAttribute('data-id') || ''); return; }
+    if (a === 'it-close') { e.preventDefault(); e.stopPropagation(); closeSheet(); return; }
+    if (a === 'open-rec' && el.getAttribute('data-mod') === 'items') {
+      e.preventDefault(); e.stopPropagation(); closeSheet();
+      openForm(byId(el.getAttribute('data-id')));
+      return;
+    }
+  }, true);
+})();
