@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_appts": "سجل المواعيد",
   "price_services": "أسعار الخدمات",
   "reg_services": "سجل الخدمات",
-  "title": "تقارير صالون برو"
+  "title": "تقارير"
 },
   features: [
   "السجلات وقيمتها",

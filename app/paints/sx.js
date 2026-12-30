@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_orders": "سجل طلبات المقاولين",
   "pipe_purchases": "مسار التوريد",
   "reg_purchases": "سجل التوريد",
-  "title": "تقارير دهانات وورق حائط برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_plans": "سجل الخطط",
   "reg_members": "سجل الأعضاء",
   "reg_subs": "سجل الاشتراكات",
-  "title": "تقارير جيم برو"
+  "title": "تقارير"
 },
   features: [
   "السجلات وقيمتها",

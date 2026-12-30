@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_jobs": "سجل أوامر الطباعة",
   "att_deliveries": "مواعيد تسليم الشغل",
   "reg_deliveries": "سجل تسليم الشغل",
-  "title": "تقارير مطبعة برو"
+  "title": "تقارير"
 },
   features: [
   "السجلات وقيمتها",

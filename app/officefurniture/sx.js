@@ -18,7 +18,7 @@ var SX_CONF = {
   "att_install": "التركيب",
   "due_installments": "الأقساط",
   "reg_suppliers": "الموردين",
-  "title": "تقارير أثاث مكتبي برو"
+  "title": "تقارير"
 },
   features: [
   "قيمة المخزون والربح المتوقع — المخزون وقيمته",

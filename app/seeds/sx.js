@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_orders": "سجل طلبات المزارعين",
   "pipe_purchases": "مسار توريد",
   "reg_purchases": "سجل توريد",
-  "title": "تقارير بذور وأسمدة برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

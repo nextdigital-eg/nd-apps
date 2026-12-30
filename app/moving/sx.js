@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_shipments": "سجل أوردرات النقل",
   "pipe_quotes": "مسار عروض السعر",
   "reg_quotes": "سجل عروض السعر",
-  "title": "تقارير شركة نقل برو"
+  "title": "تقارير"
 },
   features: [
   "السجلات وقيمتها",

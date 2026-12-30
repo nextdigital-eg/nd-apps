@@ -18,7 +18,7 @@ var SX_CONF = {
   "pipe_tradein_purchases_repairs": "استبدال وتوريد وصيانة",
   "cust_tradein_repairs": "أعلى العملاء",
   "reg_warranty": "سجل الضمانات",
-  "title": "تقارير ألعاب فيديو برو"
+  "title": "تقارير"
 },
   features: [
   "قيمة المخزون والربح المتوقع — المخزون وقيمته",

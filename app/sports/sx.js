@@ -18,7 +18,7 @@ var SX_CONF = {
   "pipe_purchases": "التوريد",
   "pipe_returns": "المرتجع",
   "reg_stocktake": "الجرد",
-  "title": "تقارير رياضة برو"
+  "title": "تقارير"
 },
   features: [
   "قيمة المخزون والربح المتوقع — المخزون وقيمته",

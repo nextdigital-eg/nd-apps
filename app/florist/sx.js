@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_orders": "سجل طلبات ومناسبات",
   "att_deliveries": "مواعيد توصيل الطلبات",
   "reg_deliveries": "سجل توصيل الطلبات",
-  "title": "تقارير زهور برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

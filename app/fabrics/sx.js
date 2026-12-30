@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_orders": "سجل طلبات التفصيل",
   "pipe_purchases": "مسار توريد الأتواب",
   "reg_purchases": "سجل توريد الأتواب",
-  "title": "تقارير أقمشة برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_returns": "سجل المرتجع والاستبدال",
   "pipe_purchases": "مسار توريد",
   "reg_purchases": "سجل توريد",
-  "title": "تقارير أحذية وحقائب برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

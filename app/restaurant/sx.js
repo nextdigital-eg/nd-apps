@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_orders": "سجل الطلبات",
   "pipe_kitchen": "مسار شاشة المطبخ",
   "reg_kitchen": "سجل شاشة المطبخ",
-  "title": "تقارير مطعم برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",

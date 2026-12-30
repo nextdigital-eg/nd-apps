@@ -18,7 +18,7 @@ var SX_CONF = {
   "reg_purchases": "سجل توريد اللعب",
   "pipe_returns": "مسار المرتجع",
   "reg_returns": "سجل المرتجع",
-  "title": "تقارير ألعاب أطفال برو"
+  "title": "تقارير"
 },
   features: [
   "المخزون وقيمته",
