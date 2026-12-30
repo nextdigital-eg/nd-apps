@@ -804,8 +804,19 @@ function sysbar(msg, kind, action, sticky) {
   }
   el.className = 'sysbar' + (kind ? ' ' + kind : '');
   el.hidden = false;
-  /* طول الشريط كمتغير: الهيدر بيلزق تحته بدل ما يتدفن */
-  try { document.documentElement.style.setProperty('--sysbar-h', Math.round(el.getBoundingClientRect().height) + 'px'); } catch (e1) { }
+  /* طول الشريط كمتغير: الهيدر بيلزق تحته بدل ما يتدفن.
+     بنقيس بعد الرسم كذا مرة + ResizeObserver، لأن أول قياس بيكون قبل ما النص يلف. */
+  var syncBarH = function () {
+    try {
+      var h = Math.round(el.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--sysbar-h', h + 'px');
+    } catch (e1) { }
+  };
+  syncBarH();
+  try { requestAnimationFrame(syncBarH); } catch (e2) { }
+  setTimeout(syncBarH, 150);
+  setTimeout(syncBarH, 700);
+  try { if (typeof ResizeObserver === 'function' && !el.__roH) { el.__roH = new ResizeObserver(syncBarH); el.__roH.observe(el); } } catch (e3) { }
   el.innerHTML = '<span>' + esc(msg) + '</span>' + (action ? '<button type="button" class="sysbar-btn" data-a="' + attr(action.a) + '">' + esc(action.label) + '</button>' : '');
 }
 
