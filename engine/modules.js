@@ -1,0 +1,616 @@
+/* ================== وحدة الموديولات ==================
+   كل مجال = مجموعة موديولات (job · appt · contract · asset · part · staff · customer ...).
+   الشكل (من مهندس المجالات):
+     { k, t, label, one, title, sub, date, price, priceLabel, charge,
+       statuses:[{k,label,tone}], fields:[{k,label,type,req,money,options,mod,multi}],
+       nav:true|false, seed:[] }
+   توافق: لو مفيش modules، بنحوّل record القديم لموديول واحد — كل التطبيقات القديمة شغالة زي ما هي.
+*/
+var MOD_CACHE = null;
+function normStatus(s) {
+  if (typeof s === 'string') return { k: s, label: s, tone: 'active' };
+  return { k: String(s.k), label: String(s.label || s.k), tone: String(s.tone || 'active') };
+}
+function normMod(m) {
+  var o = Object.assign({}, m);
+  o.k = String(o.k || o.key || 'items');
+  o.t = o.t || 'record';
+  o.label = o.label || o.one || o.k;
+  o.one = o.one || o.label;
+  o.fields = (o.fields || []).map(function (f) { return Object.assign({}, f); });
+  o.title = o.title || ((o.fields[0] || {}).k) || 'name';
+  o.statuses = (o.statuses || []).map(normStatus);
+  if (!o.statusField) o.statusField = o.statuses.length ? 'status' : '';
+  if (o.statuses.length && !o.fields.some(function (f) { return f.k === 'status'; })) {
+    o.fields.push({ k: 'status', label: 'الحالة', type: 'status', req: false });
+  }
+  o.date = o.date || ((o.fields.filter(function (f) { return f.type === 'date'; })[0] || {}).k) || '';
+  /* سعر اختياري: موديول بيعلن سعر (priceLabel أو charge) ومفيهوش حقل فلوس →
+     نضيف حقل «السعر» اختياري عشان السجل يبقى فيه مبلغ يتطبع في الإيصال. */
+  if (!o.fields.some(function (f) { return f.money; }) && (m.priceLabel || m.charge) &&
+      o.t !== 'recur' && o.t !== 'sched' && !o.fields.some(function (f) { return f.k === 'price'; })) {
+    o.fields.push({ k: 'price', label: m.priceLabel || 'القيمة', type: 'num', money: true, req: false });
+  }
+  o.price = o.price || ((o.fields.filter(function (f) { return f.money; })[0] || {}).k) || '';
+  o.priceLabel = o.priceLabel || 'القيمة';
+  o.nav = o.nav !== false;
+  return o;
+}
+var MOD_LANG = null;
+function trMods(list, lang) {
+  if (lang !== 'en') return list;
+  return list.map(function (m) {
+    var c = {};
+    for (var k in m) c[k] = m[k];
+    if (c.label && typeof t === 'function') c.label = t(c.label);
+    if (c.one && typeof t === 'function') c.one = t(c.one);
+    if (c.title && typeof t === 'function') c.title = t(c.title);
+    if (c.sub && typeof t === 'function') c.sub = t(c.sub);
+    return c;
+  });
+}
+function MODS() {
+  var _lang = (typeof langNow === 'function') ? langNow() : 'ar';
+  if (MOD_CACHE && MOD_LANG === _lang) return MOD_CACHE;
+  var d = D(), out = [];
+  if (Array.isArray(d.modules) && d.modules.length) {
+    out = d.modules.map(normMod);
+  } else if (Array.isArray(d.mods) && d.mods.length) {
+    /* توافق: بعض الملفات بتكتب mods بدل modules */
+    out = d.mods.map(normMod);
+  } else {
+    var r = d.record || { key: 'items', label: 'السجلات', one: 'سجل', fields: [] };
+    out = [normMod({
+      k: r.key, t: 'record', label: r.label, one: r.one, title: r.title, sub: r.sub,
+      fields: r.fields, nav: true,
+      price: (d.stock && d.stock.enabled) ? (d.stock.price || 'price') : ((r.fields || []).filter(function (f) { return f.money; })[0] || {}).k,
+      statuses: [], seed: d.seed && d.seed.records
+    })];
+  }
+  out = trMods(out, _lang);
+  MOD_CACHE = out;
+  MOD_LANG = _lang;
+  return out;
+}
+function modOf(k) { return MODS().filter(function (m) { return m.k === k; })[0] || MODS()[0]; }
+function navMods() { return MODS().filter(function (m) { return m.nav; }); }
+function mrecs(k) {
+  if (!Array.isArray(DB.data[k])) {
+    /* توافق: بيانات مكتوبة بمفتاح m_<k> بتترحّل مرة واحدة لمكانها */
+    var alt = DB['m_' + k];
+    if (Array.isArray(alt)) { DB.data[k] = alt; try { delete DB['m_' + k]; } catch (e) { } }
+    else DB.data[k] = [];
+  }
+  return DB.data[k];
+}
+function mrec(k, id) { return mrecs(k).filter(function (x) { return x.id === id; })[0] || { id: id }; }
+function mfields(m) { return m.fields || []; }
+function mtitle(m, r) {
+  if (!r) return 'بدون اسم';
+  var v = r[m.title];
+  if (v === undefined || v === null || String(v).trim() === '') {
+    /* احتياطي: أول حقل نصي فيه قيمة، وبعده رقم المستند — عشان مايطلعش سطر «بدون اسم» */
+    var fs2 = m.fields || [];
+    for (var i = 0; i < fs2.length; i++) {
+      var f = fs2[i], x = r[f.k];
+      if ((f.type === 'text' || f.type === 'tel' || !f.type) && x !== undefined && x !== null && String(x).trim() !== '') { v = x; break; }
+    }
+    if (v === undefined || v === null || String(v).trim() === '') v = r.no || ('#' + String(r.id || '').slice(-4));
+  }
+  return String(v);
+}
+function statusOf(m, r) {
+  if (!m.statuses.length) return null;
+  var k = r && r[m.statusField || 'status'];
+  var s = m.statuses.filter(function (x) { return x.k === k; })[0];
+  return s || m.statuses[0];
+}
+function nextStatus(m, r) {
+  var cur = statusOf(m, r);
+  if (!cur) return null;
+  var i = m.statuses.indexOf(cur);
+  return m.statuses[i + 1] || null;
+}
+function statusBadge(m, r) {
+  var s = statusOf(m, r);
+  if (!s) return '';
+  return '<span class="st tone-' + attr(s.tone) + '">' + esc(s.label) + '</span>';
+}
+function refMod(f) { return f && f.mod ? MODS().filter(function (m) { return m.k === f.mod; })[0] : null; }
+function refLabel(f, id) {
+  var m = refMod(f);
+  if (!m || !id) return '';
+  var r = mrec(m.k, id);
+  return r && r.id ? mtitle(m, r) : '';
+}
+function refOptions(f, sel) {
+  var m = refMod(f);
+  if (!m) return '';
+  var list = mrecs(m.k).slice().sort(function (a, b) { return String(mtitle(m, a)).localeCompare(String(mtitle(m, b)), 'ar'); });
+  return '<option value="">— اختار —</option>' + list.map(function (r) {
+    return '<option value="' + attr(r.id) + '"' + (String(sel) === String(r.id) ? ' selected' : '') + '>' + esc(mtitle(m, r)) + '</option>';
+  }).join('');
+}
+/* كل السجلات في أي موديول بتشاور على السجل ده */
+function linkedTo(modK, id) {
+  var out = [];
+  MODS().forEach(function (m) {
+    (m.fields || []).forEach(function (f) {
+      if (f.type !== 'ref' || f.mod !== modK) return;
+      mrecs(m.k).forEach(function (r) {
+        var v = r[f.k];
+        if (f.multi && Array.isArray(v)) { if (v.indexOf(id) >= 0) out.push({ mod: m, field: f, rec: r }); }
+        else if (String(v) === String(id)) out.push({ mod: m, field: f, rec: r });
+      });
+    });
+  });
+  return out;
+}
+/* الموديول اللي بيمثل العملاء (للحملات والمستحقات) */
+function customerMod() {
+  var d = D();
+  if (d.customerModule) return MODS().filter(function (m) { return m.k === d.customerModule; })[0] || null;
+  return MODS().filter(function (m) { return m.t === 'customer'; })[0] || null;
+}
+
+/* ---------- الاسم اللي بيتعرض في القوائم ---------- */
+function rowTitle(m, r) { return mtitle(m, r); }
+function rowSub(m, r) {
+  var parts = [];
+  if (m.t === 'appt' && r[m.date]) {
+    parts.push(prettyDate(String(r[m.date]).slice(0, 10)) + (r.time ? ' · ' + fmtTime(r.time) : ''));
+  }
+  if (m.sub && r[m.sub]) parts.push(String(r[m.sub]));
+  (m.fields || []).forEach(function (f) {
+    if (parts.length >= 2) return;
+    if (f.type === 'ref') { var v = refLabel(f, r[f.k]); if (v) parts.push(v); }
+    else if (f.type === 'tel' && r[f.k]) parts.push(String(r[f.k]));
+  });
+  if (m.price && num(r[m.price])) parts.push(m.priceLabel + ' ' + money(r[m.price]));
+  return parts.join(' · ') || '—';
+}
+
+/* ---------- عرض قائمة ---------- */
+var LIST_LIMIT = 60;
+function viewModList(m) {
+  var q = UI.q.trim().toLowerCase(), st = UI.filter;
+  /* فلتر من موديول تاني مالوش وجود هنا → اعتبره «الكل» بدل ما القايمة تطلع فاضية */
+  if (st && st !== 'all' && !(m.statuses || []).some(function (x) { return x.k === st; })) st = 'all';
+  var all = mrecs(m.k);
+  var list = all.filter(function (r) {
+    if (typeof branchMatch === 'function' && !branchMatch(r)) return false;
+    if (st && st !== 'all') {
+      var s = statusOf(m, r);
+      if (!s || s.k !== st) return false;
+    }
+    if (!q) return true;
+    var hay = (m.fields || []).map(function (f) {
+      var v = r[f.k];
+      if (f.type === 'ref') return refLabel(f, v);
+      return v == null ? '' : String(v);
+    }).join(' ');
+    return hay.toLowerCase().indexOf(q) >= 0;
+  });
+  if (m.t === 'appt') {
+    /* المواعيد: النهاردة واللي جاي الأول، وبعدهم اللي فات */
+    var t0 = todayISO();
+    list.sort(function (a, b) {
+      var da = String(a[m.date] || ''), db2 = String(b[m.date] || '');
+      var fa = da >= t0 ? 0 : 1, fb = db2 >= t0 ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      if (da !== db2) return fa === 0 ? da.localeCompare(db2) : db2.localeCompare(da);
+      return String(a.time || '').localeCompare(String(b.time || ''));
+    });
+  } else {
+    list.sort(function (a, b) {
+      if (m.date) { var da2 = String(a[m.date] || ''), db3 = String(b[m.date] || ''); if (da2 !== db3) return db3.localeCompare(da2); }
+      return String(rowTitle(m, a)).localeCompare(String(rowTitle(m, b)), 'ar');
+    });
+  }
+  var h = '';
+  if (MODS().length > 1) {
+    h += '<div class="chips mod-chips">' + MODS().map(function (x) {
+      return '<button class="chip' + (x.k === m.k ? ' on' : '') + '" data-a="mod" data-id="' + attr(x.k) + '" type="button">' + esc(x.label) + '</button>';
+    }).join('') + '</div>';
+  }
+  if (typeof branchChips === 'function') h += branchChips();
+  h += '<div class="searchbar"><input type="search" id="rq" placeholder="دوّر" value="' + attr(UI.q) + '" data-a="rec-q" aria-label="بحث في ' + attr(m.label) + '"></div>';
+  if (m.statuses.length) {
+    h += '<div class="chips">' +
+      '<button class="chip' + (UI.filter === 'all' || !UI.filter ? ' on' : '') + '" data-a="filter" data-id="all" type="button">الكل ' + arNum(all.length) + '</button>' +
+      m.statuses.map(function (s) {
+        var c = all.filter(function (r) { var x = statusOf(m, r); return x && x.k === s.k; }).length;
+        return '<button class="chip' + (UI.filter === s.k ? ' on' : '') + '" data-a="filter" data-id="' + attr(s.k) + '" type="button">' + esc(s.label) + ' ' + arNum(c) + '</button>';
+      }).join('') + '</div>';
+  }
+  h += '<div class="btn-row mb8"><button class="btn primary block" data-a="new-rec" data-id="' + attr(m.k) + '" type="button">+ ' + esc(m.one) + '</button></div>';
+  var shown = list.slice(0, LIST_LIMIT);
+  var isMain = m.k === ((D().record || {}).key);
+  h += '<div class="card tight">' + (shown.length ? shown.map(function (r) {
+    var sub = isMain ? subOf(r) : rowSub(m, r);
+    var badge = m.statuses.length ? statusBadge(m, r) : (isMain ? badgeOf(r) : '');
+    /* التطبيق يقدر يضيف زر في الصف (زي «كشف حساب ولي الأمر» في السنتر) */
+    var extra = '';
+    try {
+      if (typeof window !== 'undefined' && typeof window.appRowAction === 'function') {
+        var act = window.appRowAction(m, r);
+        if (act && act.label) extra = '<button class="btn sm soft" data-a="app-row-act" data-mod="' + attr(m.k) + '" data-id="' + attr(r.id) + '" type="button">' + esc(act.label) + '</button>';
+      }
+    } catch (e9) { extra = ''; }
+    return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '">' +
+      '<div class="avatar" aria-hidden="true">' + esc(String(rowTitle(m, r)).trim().charAt(0)) + '</div>' +
+      '<div class="l-main"><div class="l-title">' + esc(rowTitle(m, r)) + '</div><div class="l-sub">' + esc(sub) + '</div></div>' +
+      extra + badge + '</div>';
+  }).join('') : '<div class="empty">' + (q || (UI.filter && UI.filter !== 'all') ? 'مفيش نتايج' : 'لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق') + '</div>') + '</div>';
+  if (list.length > shown.length) {
+    h += '<div class="btn-row mt8"><button class="btn block" data-a="more-rows" type="button">اعرض الباقي (' + arNum(list.length - shown.length) + ')</button></div>';
+  }
+  /* تصدير وطباعة القايمة المفلترة زي ما هي على الشاشة */
+  try { window.__lastList = list; } catch (e0) {}
+  h += '<div class="btn-row mt8"><button class="btn sm soft" data-a="list-csv" data-mod="' + attr(m.k) + '" type="button">Excel/CSV</button>' +
+    '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة A4</button></div>';
+  /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
+     عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
+  h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
+    esc(m.label) + ' ' + arNum(all.length) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') + '</div>';
+  return h;
+}
+
+/* ---------- مخطط الأسنان (FDI) ----------
+   شبكة ٣٢ سن: فك علوي ١٨→١١ | ٢١→٢٨، وفك سفلي ٤٨→٤١ | ٣١→٣٨.
+   حالة كل سن بتتحسب من جلسات العلاج المرتبطة بيه — مش بتتخزن لوحدها. */
+var FDI_UPPER = ['18', '17', '16', '15', '14', '13', '12', '11', '21', '22', '23', '24', '25', '26', '27', '28'];
+var FDI_LOWER = ['48', '47', '46', '45', '44', '43', '42', '41', '31', '32', '33', '34', '35', '36', '37', '38'];
+function toothMod() {
+  return MODS().filter(function (m) {
+    return mfields(m).some(function (f) { return f.k === 'tooth'; });
+  })[0] || null;
+}
+function toothJobs(patientId, tooth) {
+  var m = toothMod();
+  if (!m) return [];
+  var refF = mfields(m).filter(function (f) { return f.type === 'ref'; })[0];
+  return mrecs(m.k).filter(function (x) {
+    if (String(x.tooth) !== String(tooth)) return false;
+    return refF ? String(x[refF.k]) === String(patientId) : true;
+  });
+}
+function toothState(patientId, tooth) {
+  var list = toothJobs(patientId, tooth);
+  if (!list.length) return '';
+  var m = toothMod();
+  var open = list.some(function (x) {
+    var s = statusOf(m, x);
+    return !s || (s.tone !== 'done' && s.tone !== 'cancel');
+  });
+  return open ? 'hold' : 'done';
+}
+function toothChartHTML(patientId) {
+  if (!D().toothChart || !toothMod()) return '';
+  function row(list, label) {
+    return '<div class="teeth-row-label">' + esc(label) + '</div><div class="teeth">' +
+      list.map(function (t) {
+        var st = toothState(patientId, t);
+        return '<button class="tooth' + (st ? ' on tone-' + st : '') + '" data-a="tooth" data-tooth="' + t + '" data-id="' + attr(patientId) + '" type="button" aria-label="سن ' + t + '">' +
+          '<span class="tn mono">' + arNum(t) + '</span>' + (st ? '<i class="td"></i>' : '') + '</button>';
+      }).join('') + '</div>';
+  }
+  return '<div class="sec"><div class="sec-head"><h2>مخطط الأسنان</h2><span class="hint">دوس على أي سن</span></div>' +
+    '<div class="card">' + row(FDI_UPPER, 'الفك العلوي') + '<div class="teeth-gap"></div>' + row(FDI_LOWER, 'الفك السفلي') + '</div></div>';
+}
+
+/* ---------- أفعال المجال (تسليم/ضمان · زيارة عقد · صرف قطعة · طباعة أمر شغل) ---------- */
+function hasField(m, k) { return mfields(m).some(function (f) { return f.k === k; }); }
+function jobActions(m) {
+  if (m.t !== 'job') return [];
+  var out = [];
+  if (hasField(m, 'delivered')) out.push({ a: 'deliver', label: 'تسليم + بدء ضمان' });
+  if (hasField(m, 'parts') && partMod()) out.push({ a: 'issue-part', label: 'صرف قطعة من المخزن' });
+  out.push({ a: 'print-job', label: 'طباعة أمر الشغل' });
+  return out;
+}
+function contractActions(m) {
+  if (m.t !== 'contract') return [];
+  var out = [];
+  if (hasField(m, 'lastVisit') || hasField(m, 'nextVisit')) out.push({ a: 'contract-visit', label: 'تسجيل زيارة عقد' });
+  return out;
+}
+function modActions(m) { return jobActions(m).concat(contractActions(m)); }
+
+function deliverJob(m, id) {
+  var r = mrec(m.k, id);
+  if (!r || !r.id) return { ok: false, err: 'السجل مش موجود' };
+  var months = num(r.warrantyMonths != null ? r.warrantyMonths : (m.warrantyMonths != null ? m.warrantyMonths : (D().warrantyMonths || 12)));
+  var t = todayISO();
+  r.delivered = t;
+  if (hasField(m, 'warrantyEnd')) {
+    var d = new Date(t + 'T12:00:00');
+    d.setMonth(d.getMonth() + Math.max(0, months));
+    r.warrantyEnd = todayISO(d);
+  }
+  if (m.statuses.length) {
+    var done = m.statuses.filter(function (x) { return x.tone === 'done'; })[0] || m.statuses[m.statuses.length - 1];
+    r[m.statusField || 'status'] = done.k;
+  }
+  save();
+  return { ok: true, months: months, until: r.warrantyEnd || '' };
+}
+function contractVisit(m, id) {
+  var r = mrec(m.k, id);
+  if (!r || !r.id) return { ok: false, err: 'السجل مش موجود' };
+  var every = num(m.visitEvery != null ? m.visitEvery : (r.visitEvery != null ? r.visitEvery : (D().visitEvery || 30)));
+  var t = todayISO();
+  r.lastVisit = t;
+  if (hasField(m, 'nextVisit')) {
+    var d = new Date(t + 'T12:00:00');
+    d.setDate(d.getDate() + Math.max(1, every));
+    r.nextVisit = todayISO(d);
+  }
+  r.visits = num(r.visits) + 1;
+  save();
+  return { ok: true, next: r.nextVisit || '', count: r.visits };
+}
+/* صرف قطعة: بنخصم من مخزون موديول القطع ونسجلها على أمر الشغل */
+function partMod() {
+  return MODS().filter(function (m) { return m.t === 'part'; })[0] || null;
+}
+function issuePartSheet(m, id) {
+  var pm = partMod();
+  if (!pm) { toast('مفيش موديول قطع في التطبيق', true); return; }
+  var qk = (pm.stock && pm.stock.qty) || 'qty';
+  openSheet(sheetHead('صرف قطعة') +
+    '<div class="note mb8">القطعة بتتخصم من المخزون وبتتسجل على أمر الشغل.</div>' +
+    '<div class="field"><label for="ip-part">القطعة</label><select id="ip-part">' +
+    mrecs(pm.k).map(function (r) {
+      return '<option value="' + attr(r.id) + '">' + esc(mtitle(pm, r)) + ' — المتاح ' + arNum(num(r[qk])) + '</option>';
+    }).join('') + '</select></div>' +
+    '<div class="field"><label for="ip-qty">الكمية</label><input id="ip-qty" inputmode="numeric" value="1"></div>' +
+    '<div id="ip-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="issue-part-save" data-id="' + attr(id) + '" data-mod="' + attr(m.k) + '" type="button">اصرف</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'صرف قطعة');
+}
+function issuePart(m, jobId, partId, qty) {
+  var pm = partMod();
+  if (!pm) return { ok: false, err: 'مفيش موديول قطع' };
+  var qk = (pm.stock && pm.stock.qty) || 'qty';
+  var p = mrec(pm.k, partId);
+  if (!p || !p.id) return { ok: false, err: 'القطعة مش موجودة' };
+  var q = num(qty);
+  if (q <= 0) return { ok: false, err: 'الكمية لازم تكون أكبر من صفر' };
+  if (q > num(p[qk])) return { ok: false, err: 'المتاح ' + arNum(num(p[qk])) + ' بس' };
+  var job = mrec(m.k, jobId);
+  p[qk] = Math.round((num(p[qk]) - q) * 100) / 100;
+  var list = Array.isArray(job.parts) ? job.parts : [];
+  var price = num(p[(pm.price) || 'price']);
+  list.push({ partId: p.id, name: mtitle(pm, p), qty: q, price: price, at: todayISO() });
+  job.parts = list;
+  job.partsCost = Math.round(sum(list, function (x) { return num(x.price) * num(x.qty); }) * 100) / 100;
+  save();
+  return { ok: true, left: p[qk], cost: job.partsCost };
+}
+function jobPrintHTML(m, id) {
+  var r = mrec(m.k, id), s = DB.settings || {};
+  var rows = mfields(m).filter(function (f) { return f.type !== 'status' && f.type !== 'ref'; }).map(function (f) {
+    var v = r[f.k];
+    if (v == null || v === '') return '';
+    return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(f.money ? money(v) : (f.type === 'date' ? fullDate(v) : String(v))) + '</span></div>';
+  }).join('');
+  var parts = Array.isArray(r.parts) && r.parts.length
+    ? '<hr><div><b>القطع المستخدمة</b></div>' + r.parts.map(function (x) { return '<div>' + esc(x.name) + ' × ' + arNum(x.qty) + ' — ' + money(num(x.price) * num(x.qty)) + '</div>'; }).join('')
+    : '';
+  return '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
+    '<div>' + esc(s.address || '') + (s.phone ? ' · ' + esc(s.phone) : '') + '</div><hr>' +
+    '<div><b>أمر شغل</b> ' + esc(String(r.id).slice(-6)) + ' · ' + esc(fullDate(todayISO())) + '</div>' +
+    '<div>' + esc(mtitle(m, r)) + '</div><hr>' + rows + parts +
+    '<hr><div>توقيع الاستلام: ....................</div></div>';
+}
+
+/* ---------- مواعيد: منع تعارض + تسجيل البيع لما الموعد يتم ---------- */
+function apptConflict(m, rec, id) {
+  if (m.t !== 'appt' || !rec || !rec.date || !rec.time) return null;
+  var stf = rec.staffId || rec.staff || '';
+  var clash = mrecs(m.k).filter(function (x) {
+    if (x.id === id) return false;
+    if (String(x.date) !== String(rec.date) || String(x.time) !== String(rec.time)) return false;
+    var sx = x[m.statusField || 'status'];
+    var sObj = m.statuses.filter(function (z) { return z.k === sx; })[0];
+    if (sObj && (sObj.tone === 'cancel' || sObj.tone === 'done')) return false;
+    if (stf) return String(x.staffId || x.staff || '') === String(stf);
+    return true;
+  })[0];
+  return clash ? mtitle(m, clash) : null;
+}
+/* لما موعد يبقى «تم» وليه سعر — بيتسجل في المبيعات عشان التقارير تتحسب صح */
+function maybeRecordSale(m, rec, status) {
+  var eligible = m.t === 'appt' || m.saleOnDone;
+  if (!eligible || !status || status.tone !== 'done' || !m.price) return false;
+  var price = num(rec[m.price]);
+  if (price <= 0) return false;
+  var already = DB.sales.filter(function (x) { return x.recId === rec.id && (x.src === 'appt' || x.src === 'job'); })[0];
+  if (already) return false;
+  DB.sales.push({
+    id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: rec.id,
+    recName: mtitle(m, rec), qty: 1, price: price, cost: 0, total: price, pay: 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''), src: (m.t === 'appt' ? 'appt' : 'job')
+  });
+  return true;
+}
+
+/* ---------- مؤشرات المجال على الرئيسية ---------- */
+function domainIndicators() {
+  var out = [];
+  MODS().forEach(function (m) {
+    var list = mrecs(m.k);
+    if (!list.length) return;
+    /* وعود تسليم النهاردة: أي حقل تاريخ اسمه delivered/date بقيمته النهاردة */
+    if (hasField(m, 'delivered')) {
+      var n = list.filter(function (r) { return String(r.delivered || '').slice(0, 10) === todayISO(); }).length;
+      if (n) out.push({ t: 'وعد تسليم النهاردة', n: n, mod: m.k, tone: 'booked' });
+    }
+    /* مواعيد النهاردة */
+    if (m.t === 'appt') {
+      var tAppt = list.filter(function (r) {
+        if (String(r.date || '') !== todayISO()) return false;
+        var so = m.statuses.filter(function (z) { return z.k === r[m.statusField || 'status']; })[0];
+        return !so || (so.tone !== 'cancel' && so.tone !== 'done');
+      }).length;
+      if (tAppt) out.push({ t: 'مواعيد النهاردة', n: tAppt, mod: m.k, tone: 'active' });
+    }
+    /* عقود مستحقة: nextVisit خلال ٧ أيام أو فات */
+    if (hasField(m, 'nextVisit')) {
+      var due = list.filter(function (r) { var d = daysTo(r.nextVisit); return d !== null && d <= 7; }).length;
+      if (due) out.push({ t: 'عقود مستحقة', n: due, mod: m.k, tone: 'noshow' });
+    }
+  });
+  return out;
+}
+
+/* ---------- عرض سجل ---------- */
+function viewModRec(m, id) {
+  /* سجل قديم/مستورد: بنود موجودة وحقول الفلوس فاضية → نحسبها بنفس دالة المحرّك */
+  try { var _r0 = mrec(m.k, id); if (_r0 && typeof fillComputedRec === 'function') fillComputedRec(_r0, m); } catch (e4) {}
+  var r = mrec(m.k, id);
+  var h = '<div class="card">';
+  (m.fields || []).forEach(function (f) {
+    var v = r[f.k];
+    var shown;
+    if (v && typeof v === 'object') return;   /* قيم مركبة بتتعرض في قسم لوحدها */
+    if (f.type === 'ref') shown = refLabel(f, v) || '—';
+    else if (f.money) shown = v == null || v === '' ? '—' : money(v);
+    else if (f.type === 'date') shown = v ? fullDate(v) : '—';
+    else if (f.type === 'time') shown = v ? fmtTime(v) : '—';
+    else if (f.type === 'num') shown = v == null || v === '' ? '—' : arNum(v);
+    else if (f.type === 'status') return;
+    else if (f.type === 'select' && (v === 'true' || v === 'false')) shown = v === 'true' ? 'أيوه' : 'لأ';
+    else shown = v == null || v === '' ? '—' : String(v);
+    h += '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v' + (f.type === 'num' || f.money || f.type === 'tel' ? ' mono' : '') + '">' + esc(shown) + '</span></div>';
+  });
+  /* الإجمالي المحسوب: سعر × كمية — بيظهر بس لو الاتنين متسجلين */
+  var _qk = ((m.fields || []).filter(function (f) { return f.k === 'qty'; })[0] || {}).k;
+  if (m.price && _qk && num(r[m.price]) > 0 && num(r[_qk]) > 0) {
+    h += '<div class="kv"><span class="k">الإجمالي (' + esc(arNum(num(r[_qk]))) + ' × ' + esc(money(num(r[m.price]))) + ')</span><span class="v mono">' + esc(money(Math.round(num(r[m.price]) * num(r[_qk]) * 100) / 100)) + '</span></div>';
+  }
+  h += '</div>';
+  if (hasPay() && m.k === (typeof chargeOwnerKey === 'function' ? chargeOwnerKey() : (D().record || {}).key)) {
+    var tt = totals(r);
+    h += '<div class="card mt8"><div class="kv"><span class="k">إجمالي المستحق عليه</span><span class="v mono">' + money(tt.charge) + '</span></div>' +
+      '<div class="kv"><span class="k">دفع</span><span class="v mono">' + money(tt.paid) + '</span></div>' +
+      '<div class="kv"><span class="k">الباقي</span><span class="v mono">' + money(tt.due) + '</span></div></div>';
+  }
+  if (typeof itemsBlockHTML === 'function') { var ib = itemsBlockHTML(r, m); if (ib) h += ib; }
+  if (typeof invoiceDoneHTML === 'function') { var vd = invoiceDoneHTML(r, m); if (vd) h += vd; }
+  if (typeof approveBlockHTML === 'function') { var ab = approveBlockHTML(r, m); if (ab) h += ab; }
+  if (typeof statusOn === 'function' && statusOn() && (statusCfg() || {}).mod === m.k) {
+    h += '<div class="btn-row mt8"><button class="btn block" data-a="status-link" data-id="' + attr(r.id) + '" type="button">لينك الحالة للعميل</button></div>';
+  }
+  if (m.statuses.length) {
+    var nx = nextStatus(m, r);
+    h += '<div class="sec"><div class="sec-head"><h2>الحالة</h2>' + statusBadge(m, r) + '</div><div class="card">' +
+      '<div class="status-track">' + m.statuses.map(function (s) {
+        var cur = statusOf(m, r);
+        var i = m.statuses.indexOf(s), ci = m.statuses.indexOf(cur);
+        return '<span class="status-dot' + (i <= ci ? ' on' : '') + ' tone-' + attr(s.tone) + '">' + esc(s.label) + '</span>';
+      }).join('') + '</div>' +
+      '<div class="btn-row mt12">' +
+      (nx ? '<button class="btn primary block" data-a="status-next" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">التالي: ' + esc(nx.label) + '</button>' : '') +
+      '<button class="btn block" data-a="status-set" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">تغيير الحالة</button>' +
+      '</div></div></div>';
+  }
+  var acts = '';
+  var _mf = (m.fields || []).filter(function (f) { return (f.money || /^(fee|total|price|amount|cost)$/i.test(f.k)) && num(r[f.k]) > 0; })[0];
+  if (_mf && !(m.fields || []).some(function (f) { return f.type === 'items'; })) {
+    acts += (r.inv && r.inv.no)
+      ? '<button class="btn block" data-a="inv-rec-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
+      : '<button class="btn ok block" data-a="inv-rec-make" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار فاتورة</button>';
+  }
+
+  if (hasPay() && m.k === (D().record && D().record.key)) acts += '<button class="btn primary block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تسجيل دفعة</button>';
+  if (typeof waTplSheet === 'function' && waRecPhone(m, r)) {
+    acts += '<button class="btn block" data-a="wa-tpl-open" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">رسالة واتساب</button>';
+  }
+  var hasItems = (m.fields || []).some(function (f) { return f.type === 'items'; });
+  if (hasItems) {
+    acts += (r.inv && r.inv.no)
+      ? '<button class="btn block" data-a="invoice-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
+      : '<button class="btn ok block" data-a="make-invoice" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار فاتورة</button>';
+  } else if (hasSales() && m.k === (D().record && D().record.key)) {
+    acts += '<button class="btn ok block" data-a="sell" data-id="' + attr(r.id) + '" type="button">بيع</button>';
+  }
+  if (hasAtt() && m.k === (D().record && D().record.key)) acts += '<button class="btn soft block" data-a="att-toggle" data-id="' + attr(r.id) + '" type="button">' + (isHere(r.id) ? 'إلغاء حضور النهاردة' : 'تسجيل حضور النهاردة') + '</button>';
+  var telF = (m.fields || []).filter(function (f) { return f.type === 'tel'; })[0];
+  if (telF && r[telF.k]) acts += '<button class="btn block" data-a="rec-wa" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">واتساب</button>';
+  acts += '<button class="btn block" data-a="edit-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">تعديل</button>';
+  modActions(m).forEach(function (x) {
+    acts += '<button class="btn block soft" data-a="' + attr(x.a) + '" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">' + esc(x.label) + '</button>';
+  });
+  h += '<div class="card mt8"><div class="btn-row">' + acts + '</div></div>';
+  if (Array.isArray(r.parts) && r.parts.length) {
+    h += '<div class="sec"><div class="sec-head"><h2>القطع المستخدمة</h2><span class="hint">' + arNum(r.parts.length) + '</span></div><div class="card tight">' +
+      r.parts.map(function (x) {
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div><div class="l-sub">' + arNum(x.qty) + ' × ' + money(x.price) + ' · ' + esc(prettyDate(x.at)) + '</div></div><span class="mono">' + money(num(x.price) * num(x.qty)) + '</span></div>';
+      }).join('') + '</div></div>';
+  }
+  /* روابط: سجلات موديولات تانية بتشاور على ده */
+  var links = linkedTo(m.k, id);
+  if (links.length) {
+    var byMod = {};
+    links.forEach(function (l) { (byMod[l.mod.k] = byMod[l.mod.k] || { mod: l.mod, rows: [] }).rows.push(l); });
+    Object.keys(byMod).forEach(function (k) {
+      var g = byMod[k];
+      h += '<div class="sec"><div class="sec-head"><h2>' + esc(g.mod.label) + '</h2><span class="hint">' + arNum(g.rows.length) + '</span></div><div class="card tight">' +
+        g.rows.slice(0, 20).map(function (l) {
+          return '<div class="list-row" data-a="open-rec" data-id="' + attr(l.rec.id) + '" data-mod="' + attr(g.mod.k) + '"><div class="l-main"><div class="l-title">' + esc(rowTitle(g.mod, l.rec)) + '</div><div class="l-sub">' + esc(rowSub(g.mod, l.rec)) + '</div></div>' + statusBadge(g.mod, l.rec) + '</div>';
+        }).join('') + '</div></div>';
+    });
+  }
+  /* مخطط الأسنان في ملف المريض */
+  if (m.k === (D().record || {}).key && D().toothChart) h += toothChartHTML(r.id);
+  /* الحضور للطالب */
+  if (hasAtt() && m.k === (D().record && D().record.key)) {
+    var as = attSummary(r.id);
+    h += '<div class="sec"><div class="sec-head"><h2>الحضور</h2><span class="hint">' + arNum(as.present + as.absent) + '</span></div><div class="card">' +
+      '<div class="kv"><span class="k">مرات الحضور</span><span class="v mono">' + arNum(as.present) + '</span></div>' +
+      '<div class="kv"><span class="k">مرات الغياب</span><span class="v mono">' + arNum(as.absent) + '</span></div></div></div>';
+  }
+  /* الدفعات والمبيعات للعميل */
+  if (m.k === (D().record && D().record.key)) {
+    if (hasPay()) {
+      var pays = paysOf(r.id);
+      h += '<div class="sec"><div class="sec-head"><h2>الدفعات</h2><span class="hint">' + arNum(pays.length) + '</span></div><div class="card tight">' +
+        (pays.length ? pays.slice(0, 30).map(function (p) {
+          return '<div class="list-row"><div class="l-main"><div class="l-title">' + money(p.amount) + '</div><div class="l-sub">' + esc(fullDate(p.date)) + (p.note ? ' · ' + esc(p.note) : '') + '</div></div></div>';
+        }).join('') : '<div class="empty">مفيش دفعات</div>') + '</div></div>';
+    }
+    if (hasSales()) {
+      var ss = salesOf(r.id);
+      h += '<div class="sec"><div class="sec-head"><h2>المبيعات</h2><span class="hint">' + arNum(ss.length) + '</span></div><div class="card tight">' +
+        (ss.length ? ss.slice(0, 30).map(function (s) {
+          return '<div class="list-row"><div class="l-main"><div class="l-title">' + money(s.total) + '</div><div class="l-sub">' + esc(prettyDate(s.date)) + ' · ' + arNum(s.qty) + ' × ' + money(s.price) + ' · ' + (s.pay === 'credit' ? 'آجل' : 'كاش') + '</div></div>' +
+            '<button class="btn sm" data-a="receipt" data-id="' + attr(s.id) + '" type="button">إيصال</button></div>';
+        }).join('') : '<div class="empty">مفيش مبيعات</div>') + '</div></div>';
+    }
+  }
+  return h;
+}
+
+/* ============================================================
+   تذكير الصيانة بيتكتب على العميل كمان
+   ------------------------------------------------------------
+   أمر شغل فيه «تذكير الصيانة الجاية» + مربوط بعميل → التاريخ بيتنقل
+   لسجل العميل، فالتذكير في الرئيسية بيفضل شغال حتى بعد ما الأمر يتقفل.
+   ============================================================ */
+function carryMaintenance(mod, r) {
+  if (!mod || !r) return false;
+  var nf = (mod.fields || []).filter(function (f) { return f.k === 'nextService'; })[0];
+  if (!nf || !r.nextService) return false;
+  var refF = (mod.fields || []).filter(function (f) {
+    if (f.type !== 'ref' || !f.mod) return false;
+    var cm = MODS().filter(function (x) { return x.k === f.mod; })[0];
+    return cm && (cm.fields || []).some(function (x) { return x.k === 'nextService'; });
+  })[0];
+  if (!refF) return false;
+  var cust = mrec(refF.mod, r[refF.k]);
+  if (!cust || !cust.id) return false;
+  var cur = cust.nextService ? String(cust.nextService) : '';
+  if (String(r.nextService) > cur) { cust.nextService = r.nextService; return true; }
+  return false;
+}
