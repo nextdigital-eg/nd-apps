@@ -880,3 +880,19 @@ var I18N_SXT = {
   'المواعيد: حضور وغياب — المواعيد': 'Appointments: attendance — appointments'
 };
 for (var _i18x in I18N_SXT) { if (!I18N_EN[_i18x]) I18N_EN[_i18x] = I18N_SXT[_i18x]; }
+
+var I18N_STATUS = {
+  'حضر': 'Attended',
+  'بيتعمل': 'In progress',
+  'خلص': 'Done',
+  'غاب': 'No-show',
+  'مستني': 'Waiting',
+  'اتأجل': 'Postponed',
+  'مؤكد': 'Confirmed',
+  'مكتمل': 'Complete',
+  'جاري': 'In progress',
+  'مرفوض': 'Rejected',
+  'معتمد': 'Approved',
+  'قيد الانتظار': 'Pending'
+};
+for (var _i18st in I18N_STATUS) { if (!I18N_EN[_i18st]) I18N_EN[_i18st] = I18N_STATUS[_i18st]; }

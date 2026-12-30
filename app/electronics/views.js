@@ -708,7 +708,7 @@ function viewMore() {
     '<div class="kv"><span class="k">آخر نسخة احتياطية</span><span class="v">' + esc(backupInfo().txt) + '</span></div>' +
     '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
     (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
-    (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
+    (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">' + ((typeof enNow === 'function' && enNow()) ? ('Overdue and collection (' + money(duesTotal()) + ')') : ('المتأخرات والتحصيل (' + money(duesTotal()) + ')')) + '</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
     (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
     (typeof sxOn === 'function' && sxOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="sx-tab" type="button">' + esc((sxCfg().terms && sxCfg().terms.title) || 'تقارير') + '</button></div>' : '') +
