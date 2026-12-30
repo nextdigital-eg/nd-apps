@@ -686,6 +686,13 @@ function catApply(){
     if(ok)n++;
   });
   cnt.textContent=n+' تطبيق';
+  var k=0;
+  cards.forEach(function(c){
+    var num=c.querySelector('.cat-n'); if(!num)return;
+    if(num.getAttribute('data-n0')===null) num.setAttribute('data-n0',num.textContent.trim());
+    if(c.style.display==='none') return;
+    k++; num.textContent=k;
+  });
   if(chips)[].forEach.call(chips.querySelectorAll('.cat-chip'),function(b){
     var on=b.getAttribute('data-sec')===state.sec;
     b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
