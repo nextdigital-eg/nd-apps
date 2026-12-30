@@ -235,9 +235,9 @@ function exAllowed() {
 }
 function exBlocked() {
   try {
-    if (typeof toast === 'function') { toast('التصدير بعد التفعيل — البيانات بتفضل على جهازك.'); return; }
+    if (typeof toast === 'function') { toast('التصدير بيفتح بعد التفعيل — بياناتك بتفضل على جهازك ومفيش حاجة ضايعة'); return; }
   } catch (e) { }
-  try { alert('التصدير بعد التفعيل.'); } catch (e) { }
+  try { alert('التصدير بيفتح بعد التفعيل — بياناتك بتفضل على جهازك ومفيش حاجة ضايعة'); } catch (e) { }
 }
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search);
 /* الديمو بيحمل اسم نشاط محايد — اسم المنتج بتاعنا مش بيظهر جوه الديمو */
