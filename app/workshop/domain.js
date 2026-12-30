@@ -8,11 +8,12 @@ window.DOMAIN = {
   brandDark: '#92400e',
   brandSoft: '#fef3c7',
   units: { one: 'أمر شغل', two: 'أمرين', many: 'أوامر' },
-  record: { key: 'jobs', label: 'أوامر الشغل', one: 'أمر شغل', title: 'title' },
+  record: { key: 'jobs', label: 'أوامر الشغل', one: 'أمر شغل', title: 'customerName', sub: 'title' },
   seed: {
  "records": [
   {
    "title": "صيانة دورية — تويوتا كورولا",
+   "customerName": "أحمد ياسر",
    "customerId": {
     "ref": 0
    },
@@ -35,6 +36,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
+   "customerName": "سارة شريف",
    "customerId": {
     "ref": 1
    },
@@ -62,6 +64,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — نيسان صني",
+   "customerName": "محمود فتحي",
    "customerId": {
     "ref": 2
    },
@@ -94,6 +97,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — فيات تيبو",
+   "customerName": "هبة عبد الله",
    "customerId": {
     "ref": 3
    },
@@ -113,6 +117,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — شيفروليه أوبترا",
+   "customerName": "خالد ياسر",
    "customerId": {
     "ref": 4
    },
@@ -140,6 +145,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — كيا سيراتو",
+   "customerName": "داليا شريف",
    "customerId": {
     "ref": 5
    },
@@ -172,6 +178,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — ميتسوبيشي لانسر",
+   "customerName": "كريم فتحي",
    "customerId": {
     "ref": 6
    },
@@ -194,6 +201,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — سكودا أوكتافيا",
+   "customerName": "شيماء عبد الله",
    "customerId": {
     "ref": 7
    },
@@ -218,6 +226,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — رينو لوجان",
+   "customerName": "طارق ياسر",
    "customerId": {
     "ref": 8
    },
@@ -250,6 +259,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — بيجو ٣٠١",
+   "customerName": "نادية شريف",
    "customerId": {
     "ref": 9
    },
@@ -272,6 +282,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — تويوتا كورولا",
+   "customerName": "حسام فتحي",
    "customerId": {
     "ref": 10
    },
@@ -299,6 +310,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
+   "customerName": "إيمان عبد الله",
    "customerId": {
     "ref": 11
    },
@@ -328,6 +340,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — نيسان صني",
+   "customerName": "إسلام ياسر",
    "customerId": {
     "ref": 12
    },
@@ -350,6 +363,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — فيات تيبو",
+   "customerName": "سلمى شريف",
    "customerId": {
     "ref": 13
    },
@@ -377,6 +391,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — شيفروليه أوبترا",
+   "customerName": "شريف فتحي",
    "customerId": {
     "ref": 14
    },
@@ -409,6 +424,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — كيا سيراتو",
+   "customerName": "مي عبد الله",
    "customerId": {
     "ref": 15
    },
@@ -428,6 +444,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — ميتسوبيشي لانسر",
+   "customerName": "عادل ياسر",
    "customerId": {
     "ref": 16
    },
@@ -455,6 +472,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — سكودا أوكتافيا",
+   "customerName": "غادة شريف",
    "customerId": {
     "ref": 17
    },
@@ -487,6 +505,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — رينو لوجان",
+   "customerName": "هشام فتحي",
    "customerId": {
     "ref": 18
    },
@@ -509,6 +528,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — بيجو ٣٠١",
+   "customerName": "نسمة عبد الله",
    "customerId": {
     "ref": 19
    },
@@ -533,6 +553,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — تويوتا كورولا",
+   "customerName": "أنور ياسر",
    "customerId": {
     "ref": 20
    },
@@ -565,6 +586,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
+   "customerName": "أسماء شريف",
    "customerId": {
     "ref": 21
    },
@@ -587,6 +609,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
+   "customerName": "أحمد ياسر",
    "customerId": {
     "ref": 0
    },
@@ -614,6 +637,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — هيونداي إلنترا",
+   "customerName": "سارة شريف",
    "customerId": {
     "ref": 1
    },
@@ -643,6 +667,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — نيسان صني",
+   "customerName": "محمود فتحي",
    "customerId": {
     "ref": 2
    },
@@ -665,6 +690,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — فيات تيبو",
+   "customerName": "هبة عبد الله",
    "customerId": {
     "ref": 3
    },
@@ -692,6 +718,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — شيفروليه أوبترا",
+   "customerName": "خالد ياسر",
    "customerId": {
     "ref": 4
    },
@@ -724,6 +751,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — كيا سيراتو",
+   "customerName": "داليا شريف",
    "customerId": {
     "ref": 5
    },
@@ -743,6 +771,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — ميتسوبيشي لانسر",
+   "customerName": "كريم فتحي",
    "customerId": {
     "ref": 6
    },
@@ -770,6 +799,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — سكودا أوكتافيا",
+   "customerName": "شيماء عبد الله",
    "customerId": {
     "ref": 7
    },
@@ -802,6 +832,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — رينو لوجان",
+   "customerName": "طارق ياسر",
    "customerId": {
     "ref": 8
    },
@@ -824,6 +855,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — بيجو ٣٠١",
+   "customerName": "نادية شريف",
    "customerId": {
     "ref": 9
    },
@@ -848,6 +880,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
+   "customerName": "حسام فتحي",
    "customerId": {
     "ref": 10
    },
@@ -880,6 +913,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — هيونداي إلنترا",
+   "customerName": "إيمان عبد الله",
    "customerId": {
     "ref": 11
    },
@@ -902,6 +936,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — نيسان صني",
+   "customerName": "إسلام ياسر",
    "customerId": {
     "ref": 12
    },
@@ -929,6 +964,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — فيات تيبو",
+   "customerName": "سلمى شريف",
    "customerId": {
     "ref": 13
    },
@@ -958,6 +994,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — شيفروليه أوبترا",
+   "customerName": "شريف فتحي",
    "customerId": {
     "ref": 14
    },
@@ -980,6 +1017,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — كيا سيراتو",
+   "customerName": "مي عبد الله",
    "customerId": {
     "ref": 15
    },
@@ -1007,6 +1045,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — ميتسوبيشي لانسر",
+   "customerName": "عادل ياسر",
    "customerId": {
     "ref": 16
    },
@@ -1039,6 +1078,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — سكودا أوكتافيا",
+   "customerName": "غادة شريف",
    "customerId": {
     "ref": 17
    },
@@ -1058,6 +1098,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — رينو لوجان",
+   "customerName": "هشام فتحي",
    "customerId": {
     "ref": 18
    },
@@ -1085,6 +1126,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — بيجو ٣٠١",
+   "customerName": "نسمة عبد الله",
    "customerId": {
     "ref": 19
    },
@@ -1117,6 +1159,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
+   "customerName": "أنور ياسر",
    "customerId": {
     "ref": 20
    },
@@ -1441,7 +1484,7 @@ window.DOMAIN = {
     },
     {
       k: 'jobs', t: 'job', label: 'أوامر الشغل', one: 'أمر شغل',
-      title: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
+      title: 'customerName', sub: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
       docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'WO-',
       saleOnDone: true, nav: true,
       statuses: [
