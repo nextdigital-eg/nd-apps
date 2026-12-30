@@ -820,6 +820,7 @@ function sysbar(msg, kind, action, sticky) {
   if (!msg) {
     if (SYSB.sticky) return;              /* تنبيه مهم مايتشالش بحفظ عادي */
     if (el) { el.hidden = true; el.innerHTML = ''; }
+    try { document.documentElement.style.setProperty('--sysbar-h', '0px'); } catch (e0) { }
     return;
   }
   SYSB = { msg: msg, sticky: !!sticky };
@@ -832,6 +833,8 @@ function sysbar(msg, kind, action, sticky) {
   }
   el.className = 'sysbar' + (kind ? ' ' + kind : '');
   el.hidden = false;
+  /* طول الشريط كمتغير: الهيدر بيلزق تحته بدل ما يتدفن */
+  try { document.documentElement.style.setProperty('--sysbar-h', Math.round(el.getBoundingClientRect().height) + 'px'); } catch (e1) { }
   el.innerHTML = '<span>' + esc(msg) + '</span>' + (action ? '<button type="button" class="sysbar-btn" data-a="' + attr(action.a) + '">' + esc(action.label) + '</button>' : '');
 }
 
