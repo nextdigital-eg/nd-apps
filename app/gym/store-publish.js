@@ -86,6 +86,8 @@
     try { return JSON.parse(localStorage.getItem(UNITS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
   function setUnit(id, u) {
+    /* بعد انتهاء التجربة: مفيش أي كتابة — حتى تفضيلات الوحدة */
+    if (typeof licCanWrite === 'function' && !licCanWrite()) return;
     var m = units(); m[id] = u;
     try { localStorage.setItem(UNITS_KEY, JSON.stringify(m)); } catch (e) {}
   }
