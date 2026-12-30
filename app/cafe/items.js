@@ -121,6 +121,8 @@
       var t = _tabs(), i;
       for (i = 0; i < t.length; i++) { if (t[i].k === 'items') return t; }
       t.splice(t.length > 1 ? 1 : t.length, 0, { k: 'items', label: label(), icon: TAB_ICON.list });
+      /* ٧ تابات على موبايل ٣٦٠ بتقصّ الأسماء الطويلة — الاسم القصير في الشريط، والكامل في عنوان الشاشة */
+      t.forEach(function (x) { if (x.label && x.label.length > 9) x.label = x.k === 'sx' ? 'التقارير' : x.label.slice(0, 9); });
       return t;
     };
   }
