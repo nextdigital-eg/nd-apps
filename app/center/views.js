@@ -36,7 +36,7 @@ function subOf(r) {
     try { if (typeof maskVal === 'function' && typeof exAllowed === 'function' && !exAllowed()) ph = maskVal(ph); } catch (e0) { }
     parts.push(ph);
   }
-  if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
+  if (subKey() && subKey() !== 'phone' && r[subKey()]) parts.push(String(r[subKey()]));
   if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
   return parts.join(' · ') || '—';
