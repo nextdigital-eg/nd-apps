@@ -48,7 +48,7 @@
     'كيكة شوكولاتة': 'img/choc_cake.webp'
   };
   function applyDemoImgs() {
-    if (!DB.demo) return;
+    if (!window.DB || !DB.data || !DB.demo) return;
     var changed = false;
     items().forEach(function (r) {
       if (r.img) return;
@@ -301,6 +301,15 @@
     });
   }, false);
 
-  /* صور الديمو بتتزرع مرة واحدة على الأصناف النموذجية */
-  try { injectCSS(); applyDemoImgs(); } catch (e) { }
+  /* صور الديمو بتتزرع بعد ما التطبيق يفتح (الملف بيتحمّل قبل boot) */
+  function bootImgs() {
+    try {
+      injectCSS();
+      if (!window.DB || !DB.data) return;
+      applyDemoImgs();
+      if (typeof render === 'function') render();
+    } catch (e) { }
+  }
+  if (document.readyState === 'complete') setTimeout(bootImgs, 250);
+  else window.addEventListener('load', function () { setTimeout(bootImgs, 250); });
 })();
