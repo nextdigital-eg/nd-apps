@@ -479,7 +479,8 @@ function viewHome() {
   if (typeof domainIndicators === 'function') {
     domainIndicators().forEach(function (x) { alerts.push({ t: x.t, n: x.n, tab: 'mod:' + x.mod, tone: x.tone }); });
   }
-  if (hasShift() && !shiftOpen()) alerts.push({ t: 'الوردية مقفولة', n: 0, act: 'shift-open', tone: 'noshow' });
+  /* وقت انتهاء التجربة مفيش حفط أصلاً، فمانعرضش تنبيه الوردية جنب بانر التفعيل (مكرر) */
+  if (hasShift() && !shiftOpen() && !(typeof licCanWrite === 'function' && !licCanWrite())) alerts.push({ t: 'الوردية مقفولة', n: 0, act: 'shift-open', tone: 'noshow' });
   if (alerts.length) {
     h += '<div class="alert-row">' + alerts.map(function (a) {
       var inner = '<span class="st ' + a.tone + '">' + esc(a.t) + '</span>' + (a.n ? '<b class="mono">' + arNum(a.n) + '</b>' : '');

@@ -795,11 +795,12 @@ function toast(msg, bad) {
   el.textContent = msg;
   el.className = 'toast' + (bad ? ' bad' : '');
   el.hidden = false;
-  /* التنبيه مايتدفنش تحت شريط الحالة: ننزّله تحت الشريط لو ظاهر */
+  /* التنبيه تحت خالص فوق التاب بار: مايتدفنش تحت البانر ولا يغطي اسم التطبيق */
   try {
-    el.style.top = '';
-    var sb = document.getElementById('sysbar');
-    if (sb && !sb.hidden && sb.offsetHeight) el.style.top = Math.round(sb.getBoundingClientRect().bottom + 8) + 'px';
+    var tb = document.getElementById('tabbar') || document.querySelector('.tabbar');
+    var off = (tb && tb.offsetHeight) ? Math.round(tb.getBoundingClientRect().height) + 12 : 14;
+    el.style.top = 'auto';
+    el.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + off + 'px)';
   } catch (e) { }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { el.hidden = true; }, bad ? 4200 : 2600);
