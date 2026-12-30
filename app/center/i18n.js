@@ -788,3 +788,19 @@ var I18N_EXTRA = {
   'مفيش تسجيل النهاردة': 'Nothing logged today'
 };
 for (var _i18e in I18N_EXTRA) { if (!I18N_EN[_i18e]) I18N_EN[_i18e] = I18N_EXTRA[_i18e]; }
+
+var I18N_TABS = {
+  'Appointments': 'Visits',
+  'Treatment sessions': 'Sessions',
+  'Procedures': 'Prices',
+  'Instalments': 'Dues',
+  'Deliveries': 'Delivery',
+  'Custom orders': 'Orders',
+  'Workshop materials': 'Materials',
+  'Subscriptions': 'Plans',
+  'Attendance': 'Attendance'
+};
+function trTab(s) {
+  var e = (typeof t === 'function') ? t(s) : s;
+  return I18N_TABS[e] || e;
+}
