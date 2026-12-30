@@ -431,7 +431,14 @@ function translateDOM(root) {
     var raw = node.nodeValue;
     if (!raw) return;
     var key = raw.trim();
-    if (!key || !I18N_EN[key]) return;
+    if (!key) return;
+    if (!I18N_EN[key]) {
+      if (typeof i18nWords === 'function' && /[\u0600-\u06FF]/.test(key)) {
+        var w2 = i18nWords(key);
+        if (w2 !== key) node.nodeValue = w2;
+      }
+      return;
+    }
     var parent = node.parentElement;
     if (parent && (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.hasAttribute('data-no-tr'))) return;
     node.nodeValue = raw.replace(key, I18N_EN[key]);
@@ -896,3 +903,59 @@ var I18N_STATUS = {
   'قيد الانتظار': 'Pending'
 };
 for (var _i18st in I18N_STATUS) { if (!I18N_EN[_i18st]) I18N_EN[_i18st] = I18N_STATUS[_i18st]; }
+
+/* طبقة احتياطية: نصوص مركّبة (أرقام + كلمات) بتتترجم بالكلمة */
+var I18N_WORDS = {
+  'متوقع': 'Expected',
+  'معدود': 'Counted',
+  'قصات': 'cuts',
+  'قصّة': 'cut',
+  'ميعاد': 'appointment',
+  'مواعيد': 'appointments',
+  'زيارة': 'visit',
+  'زيارات': 'visits',
+  'قطعة': 'piece',
+  'قطع': 'pieces',
+  'كيلو': 'kg',
+  'علبة': 'box',
+  'جلسة': 'session',
+  'جلسات': 'sessions',
+  'أمر': 'order',
+  'أوامر': 'orders',
+  'تركيب': 'installation',
+  'قسط': 'instalment',
+  'أقساط': 'instalments',
+  'حضر': 'attended',
+  'غاب': 'no-show',
+  'مستني': 'waiting',
+  'بيتعمل': 'in progress',
+  'خلص': 'done',
+  'النهاردة': 'today',
+  'امبارح': 'yesterday',
+  'بكرة': 'tomorrow',
+  'الشهر': 'month',
+  'الأسبوع': 'week',
+  'عميل': 'customer',
+  'عميلة': 'client',
+  'مريض': 'patient',
+  'طالب': 'student',
+  'عضو': 'member',
+  'خامة': 'material',
+  'مورد': 'supplier',
+  'فاتورة': 'invoice',
+  'مرتجع': 'return',
+  'شحنة': 'shipment',
+  'صافي': 'net',
+  'إجمالي': 'total',
+  'متبقي': 'balance',
+  'مدفوع': 'paid',
+  'خصم': 'discount'
+};
+function i18nWords(s) {
+  if (typeof langNow !== 'function' || langNow() !== 'en') return s;
+  var out = s;
+  for (var k in I18N_WORDS) {
+    if (out.indexOf(k) >= 0) out = out.split(k).join(I18N_WORDS[k]);
+  }
+  return out;
+}
