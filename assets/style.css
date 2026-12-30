@@ -56,6 +56,8 @@ h2.sec{font-size:20px;margin:26px 0 4px;font-weight:900;color:var(--navy)}
 .btn.gold{background:var(--navy);color:#fff}
 .btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
 .btn.wa{background:var(--wa);color:#fff}
+.btn.buy{background:var(--navy);color:#fff;font-size:16px;padding:14px 12px;border-radius:14px;box-shadow:0 6px 18px rgba(11,26,54,.18)}
+.btn.buy:hover{filter:brightness(1.08)}
 .btn.small{flex:0 0 auto;padding:8px 14px;font-size:13.5px}
 /* products list */
 .prod{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;
