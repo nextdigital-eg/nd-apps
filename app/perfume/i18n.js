@@ -951,6 +951,8 @@ var I18N_WORDS = {
   'مدفوع': 'paid',
   'خصم': 'discount'
 };
+var I18N_W7 = {'أوردر': 'order', 'أوردرات': 'orders', 'غرفة': 'room', 'غرف': 'rooms', 'متر': 'm', 'أمتار': 'metres', 'التسليم': 'Due', 'فدان': 'feddan', 'باقي': 'left', 'يوم': 'day', 'حصاد': 'harvest', 'زرع': 'planted', 'بيتجهز': 'preparing', 'قيمة': 'value', 'شغل': 'work', 'مساحة': 'area', 'الأساس': 'Base'};
+for (var _w7 in I18N_W7) { if (!I18N_WORDS[_w7]) I18N_WORDS[_w7] = I18N_W7[_w7]; }
 function i18nWords(s) {
   if (typeof langNow !== 'function' || langNow() !== 'en') return s;
   var out = s;
