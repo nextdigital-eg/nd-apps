@@ -63,7 +63,10 @@ var LIC_WRITE_ACTIONS = {
   'add-pay': 1, 'save-pay': 1, 'save-sale': 1, 'att-toggle': 1, 'att-set': 1,
   'shift-open': 1, 'shift-do-open': 1, 'shift-close': 1, 'shift-do-close': 1,
   'camp-cust-save': 1, 'camp-visit': 1, 'camp-del': 1, 'camp-tpl-save': 1, 'camp-open': 1,
-  'save-shop': 1, 'day-prices-save': 1
+  'save-shop': 1, 'day-prices-save': 1,
+  'branch-toggle': 1,
+  'users-toggle': 1,
+  'wipe': 1,
 };
 function licGate(a) {
   if (!LIC_WRITE_ACTIONS[a]) return true;
