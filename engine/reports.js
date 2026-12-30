@@ -273,6 +273,7 @@ function listRowsOf(m, list) {
   return [head].concat(rows);
 }
 function exportListCSV(m, list) {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   var rows = listRowsOf(m, list || mrecs(m.k));
   return download('csv-' + D().slug + '-' + m.k + '-' + todayISO() + '.csv', csvText(rows), 'text/csv;charset=utf-8');
 }
