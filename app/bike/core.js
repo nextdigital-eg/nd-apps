@@ -811,6 +811,7 @@ function openSheet(html, label) {
   w.hidden = false;
   document.body.style.overflow = 'hidden';
   SHEET.open = true;
+  if (typeof translateDOM === 'function') { try { translateDOM(w); } catch (e) {} }
   var sc = $('.sheet');
   if (sc) {
     sc.scrollTop = 0;
