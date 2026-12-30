@@ -155,16 +155,16 @@ function customerMod() {
 
 /* ---------- الاسم اللي بيتعرض في القوائم ---------- */
 function rowTitle(m, r) { return mtitle(m, r); }
-function rowSub(m, r) {
+function rowSub(m, r, isList) {
   var parts = [];
   if (m.t === 'appt' && r[m.date]) {
     parts.push(prettyDate(String(r[m.date]).slice(0, 10)) + (r.time ? ' · ' + fmtTime(r.time) : ''));
   }
-  if (m.sub && r[m.sub]) parts.push(String(r[m.sub]));
+  if (m.sub && r[m.sub]) parts.push(isList && typeof maskVal === 'function' ? maskVal(String(r[m.sub])) : String(r[m.sub]));
   (m.fields || []).forEach(function (f) {
     if (parts.length >= 2) return;
     if (f.type === 'ref') { var v = refLabel(f, r[f.k]); if (v) parts.push(v); }
-    else if (f.type === 'tel' && r[f.k]) parts.push(String(r[f.k]));
+    else if (f.type === 'tel' && r[f.k]) parts.push(isList && typeof maskVal === 'function' ? maskVal(String(r[f.k])) : String(r[f.k]));
   });
   if (m.price && num(r[m.price])) parts.push(m.priceLabel + ' ' + money(r[m.price]));
   return parts.join(' · ') || '—';

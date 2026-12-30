@@ -233,6 +233,15 @@ function exAllowed() {
   try { if (typeof licActive === 'function' && !licActive()) return false; } catch (e) { }
   return true;
 }
+/* تقنيع أرقام العملاء في القوايم وقت الديمو/التجربة — على مستوى القيمة نفسها */
+function maskVal(v) {
+  var s = String(v == null ? '' : v);
+  try { if (typeof exAllowed === 'function' && exAllowed()) return s; } catch (e) { }
+  var d = s.replace(/\D/g, '');
+  if (d.length < 7) return s.replace(/[\u0660-\u0669\d]/g, '*');
+  var head = d.slice(0, 3), tail = d.slice(-2);
+  return s.replace(/[\u0660-\u0669\d]/g, function (ch, i) { return i < 3 ? ch : (i >= s.length - 2 ? ch : '*'); }) + '';
+}
 function exBlocked() {
   try {
     if (typeof toast === 'function') { toast('التصدير بيفتح بعد التفعيل — بياناتك بتفضل على جهازك ومفيش حاجة ضايعة'); return; }

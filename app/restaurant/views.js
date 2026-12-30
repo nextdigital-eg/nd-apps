@@ -463,7 +463,7 @@ function attSectionHTML(m) {
   var list = mrecs(m.k);
   return '<div class="sec"><div class="sec-head"><h2>' + esc((D().attendance || {}).label || 'حضور النهاردة') + '</h2><span class="hint">' + attCountLine(m) + '</span></div><div class="card tight">' +
     (list.length ? list.slice(0, 40).map(function (r) {
-      return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(typeof rowTitle === 'function' ? rowTitle(m, r) : recTitle(r)) + '</div><div class="l-sub">' + esc(typeof rowSub === 'function' ? rowSub(m, r) : subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
+      return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(typeof rowTitle === 'function' ? rowTitle(m, r) : recTitle(r)) + '</div><div class="l-sub">' + esc(typeof rowSub === 'function' ? rowSub(m, r, true) : subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
 function viewHome() {
