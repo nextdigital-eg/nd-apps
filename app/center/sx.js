@@ -360,7 +360,12 @@ function sxReg(keys, key, def) {
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
   var st = sxGroup(all, function (r) { return r.status || 'مسجل'; }, function () { return 1; });
-  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || sxLab(r.status) || '—')]; });
+  var rows = all.slice(0, 8).map(function (r) {
+    /* الرقم يتقنع في القوايم وقت الديمو/التجربة — مش إخفاء في الواجهة بل قيمة مقنعة */
+    var ph = r.phone;
+    try { if (ph && typeof maskVal === 'function' && typeof exAllowed === 'function' && !exAllowed()) ph = maskVal(String(ph)); } catch (e0) { }
+    return [sxName(r), String(r.role || ph || sxLab(r.status) || '—')];
+  });
   return '<div class="sec">' + head + sxStats([
     ['عدد السجلات', sxA(all.length)],
     ['أنواع الحالات', sxA(st.length)]

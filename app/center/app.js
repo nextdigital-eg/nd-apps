@@ -258,7 +258,10 @@ function exportStudentsCSV() {
   var head = ['الاسم', 'ولي الأمر', 'الموبايل', 'المجموعة', 'الشهرية', 'ملاحظات'];
   var lines = [head.join(',')];
   DB.students.forEach(function (s) {
-    lines.push([s.name, s.guardian || '', s.phone || '', group(s.groupId).name, feeOf(s), s.notes || ''].map(csvCell).join(','));
+    /* نفس التقنيع اللي في الواجهة — تصدير رقم كامل أسوأ من عرضه */
+    var ph = String(s.phone || '');
+    try { if (typeof maskVal === 'function' && typeof exAllowed === 'function' && !exAllowed()) ph = maskVal(ph); } catch (e0) { }
+    lines.push([s.name, s.guardian || '', ph, group(s.groupId).name, feeOf(s), s.notes || ''].map(csvCell).join(','));
   });
   if (download('طلبة-سنتر-برو-' + todayISO() + '.csv', '\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8')) {
     toast('ملف الطلبة نزل');
