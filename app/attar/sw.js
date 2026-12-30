@@ -1,6 +1,6 @@
 /* attar — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'attar-expiry1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-lic2-sp2-off1';
-var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic2","../../prices.js?v=1","modules.js?v=w6","views.js?v=h3","risk.js?v=54ab65","campaigns.js?v=54ab65","sheets.js?v=w4","ops.js?v=w6","export.js?v=54ab65","billing.js?v=54ab65","status.js?v=54ab65","approve.js?v=54ab65","booking.js?v=54ab65","search.js?v=54ab65","reports.js?v=54ab65","users.js?v=54ab65","members.js?v=54ab65","dues.js?v=54ab65","rows.js?v=54ab65","remind.js?v=54ab65","branches.js?v=54ab65","i18n.js?v=w5","store.js?v=54ab65","sx.js?v=54ab65","about.js?v=54ab65","welcome.js?v=7fa8c4","expiry.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
+var CACHE = 'attar-expiry1-e1-i1-w1-w2-w3-w4-w5-w6-h1-h2-h3-eng1-sp2-off1';
+var ASSETS = ["./","index.html","style.css?v=h2","manifest.webmanifest","domain.js?v=h1","core.js?v=c7i1","license.js?v=lic2","../../prices.js?v=1","../../engine/risk.js?v=e1","../../engine/rows.js?v=e1","../../engine/search.js?v=e1","modules.js?v=w6","views.js?v=h3","campaigns.js?v=54ab65","sheets.js?v=w4","ops.js?v=w6","export.js?v=54ab65","billing.js?v=54ab65","status.js?v=54ab65","approve.js?v=54ab65","booking.js?v=54ab65","reports.js?v=54ab65","users.js?v=54ab65","members.js?v=54ab65","dues.js?v=54ab65","remind.js?v=54ab65","branches.js?v=54ab65","i18n.js?v=w5","store.js?v=54ab65","sx.js?v=54ab65","about.js?v=54ab65","welcome.js?v=7fa8c4","expiry.js?v=1","boot.js?v=w5","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=sp2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(ASSETS.map(function (u) {
@@ -22,6 +22,11 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   var _base = new URL('./', self.location).pathname;
+  var _eng = new URL('../../engine/', self.location).pathname;
+  if (url.pathname.indexOf(_eng) === 0) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || fetch(req).then(function (r) { return r; }); }));
+    return;
+  }
   if (url.pathname.indexOf(_base) !== 0) return;
   if (req.mode === 'navigate') {
     /* الصفحة الرئيسية بس هي اللي بترجع الـapp shell — أي صفحة تانية (زي status.html)
