@@ -510,7 +510,8 @@ function viewHome() {
       var n = mrecs(m.k).length;
       var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
-        '<div class="k">' + esc(m.label) + '</div><div class="v mono">' + statNum(n) + '</div>' +
+        '<div class="k"><svg class="sti mi" viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg><span class="kl">' + esc(m.label) + '</span></div>' +
+        '<div class="v mono">' + statNum(n) + (open ? '<span class="trend">' + statNum(open) + ' مفتوح</span>' : '') + '</div>' +
         '</button>';
     }).join('') + '</div>';
     h += attSectionHTML(attModule());
@@ -544,7 +545,7 @@ function statTrend(delta) {
   var up = n > 0;
   return '<span class="trend ' + (up ? 'up' : 'down') + '">' +
     '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + (up ? 'M5 1.4 9 8H1z' : 'M5 8.6 1 2h8z') + '"/></svg>' +
-    statNum(Math.abs(n)) + '</span>';
+    (up ? '+' : '\u2212') + statNum(Math.abs(n)) + '</span>';
 }
 function statBox(icon, label, valueHTML, delta) {
   return '<div class="stat"><div class="k">' + statIcon(icon) + '<span class="kl">' + esc(label) + '</span></div>' +

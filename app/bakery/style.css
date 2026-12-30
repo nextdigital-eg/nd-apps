@@ -345,3 +345,5 @@ body.en .sec-head h2 { font-size: 15px; }
 .stat .trend.up{color:#15803d}
 .stat .trend.down{color:#b91c1c}
 .tools-sec{margin-top:18px}
+
+.stat .sti.mi{fill:currentColor;stroke:none;opacity:.6}
