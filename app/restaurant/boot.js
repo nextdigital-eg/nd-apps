@@ -677,7 +677,7 @@ function onClick(e) {
     }
     case 'wa-tpl-open': { var wm = modOf(mk || UI.mod || MODS()[0].k); waTplSheet(wm, id); break; }
     case 'wa-tpl': { var wm2 = modOf(mk || UI.mod || MODS()[0].k); var wr = waTplSend(el.dataset.k, wm2, id); if (!wr.ok) toast(wr.err, true); break; }
-    case 'rep-kind': UI.rKind = b.dataset.k || 'month'; render(); break;
+    case 'rep-kind': UI.rKind = el.dataset.k || 'month'; render(); break;
     case 'exp-add': expSheet(); break;
     case 'exp-save': {
       var el2 = document.getElementById('ex-l'), ea = document.getElementById('ex-a'), ed = document.getElementById('ex-d');
