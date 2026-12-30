@@ -184,7 +184,7 @@ window.DOMAIN = {
    "packages": [
     {
      "r": 1,
-     "plan": "٦ جلسات ليزر",
+     "plan": "6 جلسات ليزر",
      "left": 2,
      "price": 3600,
      "everyMonths": 1,
@@ -193,7 +193,7 @@ window.DOMAIN = {
     },
     {
      "r": 3,
-     "plan": "٤ تنظيف بشرة",
+     "plan": "4 تنظيف بشرة",
      "left": 0,
      "price": 1500,
      "everyMonths": 1,
@@ -340,15 +340,15 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "باقات قربت تخلص",
    "soonDays": 14,
-   "hint": "٦ جلسات ليزر/تنظيف",
+   "hint": "6 جلسات ليزر/تنظيف",
    "fields": [
     {
      "k": "plan",
      "label": "الباقة",
      "type": "select",
      "options": [
-      "٦ جلسات ليزر",
-      "٤ تنظيف بشرة",
+      "6 جلسات ليزر",
+      "4 تنظيف بشرة",
       "باقة عروس"
      ]
     },

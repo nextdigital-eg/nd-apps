@@ -82,7 +82,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بلاستيك أبيض ٩ لتر",
+    "name": "بلاستيك أبيض 9 لتر",
     "price": 480,
     "cost": 380,
     "qty": 20,
@@ -103,7 +103,7 @@ window.DOMAIN = {
     "min": 3
    },
    {
-    "name": "معجون سيلر ١٠ كيلو",
+    "name": "معجون سيلر 10 كيلو",
     "price": 320,
     "cost": 240,
     "qty": 15,
@@ -117,7 +117,7 @@ window.DOMAIN = {
     "min": 12
    },
    {
-    "name": "فرشاة ٤ بوصة",
+    "name": "فرشاة 4 بوصة",
     "price": 60,
     "cost": 30,
     "qty": 35,
@@ -138,7 +138,7 @@ window.DOMAIN = {
     "min": 15
    },
    {
-    "name": "تنر ١ لتر",
+    "name": "تنر 1 لتر",
     "price": 120,
     "cost": 85,
     "qty": 0,
@@ -197,14 +197,14 @@ window.DOMAIN = {
     {
      "name": "بيج دافئ",
      "code": "B-221",
-     "formula": "٣ أبيض + ١ عاجي + رشة أصفر",
+     "formula": "3 أبيض + 1 عاجي + رشة أصفر",
      "base": "مطفي",
      "daysAgo": 3
     },
     {
      "name": "رمادي فاتح",
      "code": "G-108",
-     "formula": "٢ أبيض + ١ رمادي",
+     "formula": "2 أبيض + 1 رمادي",
      "base": "لامع",
      "daysAgo": 5
     }
@@ -213,7 +213,7 @@ window.DOMAIN = {
     {
      "cname": "م. أشرف",
      "cphone": "01011224422",
-     "items": "٤ بستلة بيج دافئ + ٢ أساس",
+     "items": "4 بستلة بيج دافئ + 2 أساس",
      "area": 120,
      "site": "شقة سموحة",
      "status": "اتجهز",
@@ -223,7 +223,7 @@ window.DOMAIN = {
    ],
    "calc": [
     {
-     "name": "شقة ١٢٠ متر",
+     "name": "شقة 120 متر",
      "area": 120,
      "coats": 2,
      "liters": 60,
@@ -233,7 +233,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "دهانات الجزيرة",
-     "items": "٢٠ بستلة أساس + ألوان",
+     "items": "20 بستلة أساس + ألوان",
      "total": 26000,
      "status": "وصل",
      "daysAgo": 6
@@ -243,7 +243,7 @@ window.DOMAIN = {
     {
      "name": "دهانات الجزيرة",
      "phone": "01000330066",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     }
    ]
   }

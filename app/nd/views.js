@@ -527,22 +527,48 @@ function viewHome() {
   }
   return h;
 }
+var STAT_ICON = {
+  box: 'M3 7.5 12 3l9 4.5v9L12 21 3 16.5z M3 7.5 12 12l9-4.5 M12 12v9',
+  cash: 'M3 6.5h18v11H3z M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
+  alert: 'M12 3.5 21.5 20H2.5z M12 9.5v4.2 M12 16.6h.01',
+  credit: 'M3 6.5h18v11H3z M3 10.5h18',
+  people: 'M9 11.2a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2z M3 20.5c0-3 2.7-5 6-5s6 2 6 5 M17.5 20.5c0-2-1.1-3.5-3-4.2',
+  cal: 'M4 6.5h16v14H4z M8 3.5v5 M16 3.5v5 M4 10.5h16'
+};
+function statIcon(k) {
+  return '<svg class="sti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="' + (STAT_ICON[k] || STAT_ICON.box) + '"/></svg>';
+}
+function statTrend(delta) {
+  if (delta === null || delta === undefined) return '';
+  var n = Math.round(num(delta) * 100) / 100;
+  if (!isFinite(n) || n === 0) return '';
+  var up = n > 0;
+  return '<span class="trend ' + (up ? 'up' : 'down') + '">' +
+    '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + (up ? 'M5 1.4 9 8H1z' : 'M5 8.6 1 2h8z') + '"/></svg>' +
+    statNum(Math.abs(n)) + '</span>';
+}
+function statBox(icon, label, valueHTML, delta) {
+  return '<div class="stat"><div class="k">' + statIcon(icon) + '<span class="kl">' + esc(label) + '</span></div>' +
+    '<div class="v mono">' + valueHTML + statTrend(delta) + '</div></div>';
+}
 function viewHomeSingle(m) {
   var d = dayStats(todayISO());
+  var _yest = (function () { try { var d2 = new Date(); d2.setDate(d2.getDate() - 1); return dayStats(todayISO(d2)); } catch (e) { return { sales: 0, collected: 0 }; } })();
   var h = '<div class="stat-grid">' +
-    '<div class="stat"><div class="k">' + esc(D().record.label || m.label) + '</div><div class="v mono">' + statNum(mrecs(m.k).length) + '</div></div>' +
+    statBox('box', D().record.label || m.label, statNum(mrecs(m.k).length), null) +
     (hasStock()
-      ? '<div class="stat"><div class="k">مبيعات النهاردة</div><div class="v mono">' + statNum(d.sales) + " ج.م" + '</div></div>' +
-        '<div class="stat"><div class="k">نواقص</div><div class="v mono">' + statNum(lowList().length) + '</div></div>' +
-        '<div class="stat"><div class="k">إجمالي الآجل</div><div class="v mono">' + statNum(debtTotal() + " ج.م") + '</div></div>'
-      : '<div class="stat"><div class="k">محصّل النهاردة</div><div class="v mono">' + statNum(d.collected) + " ج.م" + '</div></div>' +
-        '<div class="stat"><div class="k">المستحق</div><div class="v mono">' + statNum(debtTotal() + " ج.م") + '</div></div>' +
-        (hasAtt() ? '<div class="stat"><div class="k">حضور النهاردة</div><div class="v mono">' + statNum(d.att) + '</div></div>'
-                  : '<div class="stat"><div class="k">دفعات الشهر</div><div class="v mono">' + statNum(monthStats(monthOf(todayISO())).payCount) + '</div></div>')) +
+      ? statBox('cash', 'مبيعات النهاردة', statNum(d.sales) + " ج.م", num(d.sales) - num(_yest.sales)) +
+        statBox('alert', 'نواقص', statNum(lowList().length), null) +
+        statBox('credit', 'إجمالي الآجل', statNum(debtTotal()) + " ج.م", null)
+      : statBox('cash', 'محصّل النهاردة', statNum(d.collected) + " ج.م", num(d.collected) - num(_yest.collected)) +
+        statBox('credit', 'المستحق', statNum(debtTotal()) + " ج.م", null) +
+        (hasAtt() ? statBox('people', 'حضور النهاردة', statNum(d.att), null)
+                  : statBox('cal', 'دفعات الشهر', statNum(monthStats(monthOf(todayISO())).payCount), null))) +
     '</div>';
-  h += '<div class="btn-row mb8"><button class="btn primary block" data-a="new-rec" data-id="' + attr(m.k) + '" type="button">+ ' + esc(m.one || 'سجل جديد') + '</button>' +
+  var _tools = '<div class="sec tools-sec"><div class="sec-head"><h2>أدوات سريعة</h2></div><div class="card"><div class="btn-row">' +
+    '<button class="btn primary block" data-a="new-rec" data-id="' + attr(m.k) + '" type="button">+ ' + esc(m.one || 'سجل جديد') + '</button>' +
     '<button class="btn soft block" data-a="mod" data-id="' + attr(m.k) + '" type="button">' + esc(m.label) + '</button>' +
-    (hasDailyPrice() ? '<button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button>' : '') + '</div>';
+    (hasDailyPrice() ? '<button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button>' : '') + '</div></div></div>';
   if (hasShift()) {
     var sh = shiftOpen();
     h += '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
@@ -557,7 +583,7 @@ function viewHomeSingle(m) {
   }
   h += attSectionHTML(m);
   if (hasStock()) {
-    var low2 = lowList().slice(0, 5), near2 = nearExpList().slice(0, 5);
+    var low2 = lowList().slice(0, 8), near2 = nearExpList().slice(0, 8);
     h += '<div class="sec"><div class="sec-head"><h2>ناقص</h2><span class="hint">' + arNum(lowList().length) + '</span></div><div class="card tight">' +
       (low2.length ? low2.map(function (r) {
         return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-main"><div class="l-title">' + esc(recTitle(r)) + '</div><div class="l-sub">' + esc(subOf(r)) + '</div></div><span class="st booked">ناقص</span></div>';
@@ -575,6 +601,7 @@ function viewHomeSingle(m) {
           '<span class="st noshow">' + money(x.t.due) + '</span><button class="btn sm" data-a="debt-wa" data-id="' + attr(x.r.id) + '" type="button">واتساب</button></div>';
       }).join('') : '<div class="empty">مفيش حد عليه مستحق</div>') + '</div></div>';
   }
+  h += _tools;
   return h;
 }
 

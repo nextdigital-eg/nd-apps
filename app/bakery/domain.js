@@ -242,7 +242,7 @@ window.DOMAIN = {
     {
      "cname": "أ. منال حسن",
      "cphone": "01011223344",
-     "items": "٣ تورتة + ٥٠ قطعة حلو",
+     "items": "3 تورتة + 50 قطعة حلو",
      "occasion": "فرح",
      "address": "سموحة",
      "due": "2026-12-28",
@@ -253,7 +253,7 @@ window.DOMAIN = {
     {
      "cname": "مدرسة النور",
      "cphone": "01223344556",
-     "items": "١٠٠ كرواسون",
+     "items": "100 كرواسون",
      "occasion": "إفطار مدرسة",
      "address": "المنتزه",
      "due": "2026-12-27",
@@ -306,8 +306,8 @@ window.DOMAIN = {
    ],
    "deliveries": [
     {
-     "items": "٣ تورتة",
-     "address": "سموحة — فيلا ١٢",
+     "items": "3 تورتة",
+     "address": "سموحة — فيلا 12",
      "time": "18:00",
      "status": "مؤكد",
      "daysAgo": 0

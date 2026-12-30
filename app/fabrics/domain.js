@@ -231,7 +231,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "توب الشام",
-     "items": "٥ أتواب كتان + ٣ شيفون",
+     "items": "5 أتواب كتان + 3 شيفون",
      "total": 14000,
      "status": "وصل",
      "daysAgo": 6
@@ -241,7 +241,7 @@ window.DOMAIN = {
     {
      "name": "توب الشام",
      "phone": "01000334477",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     },
     {
      "name": "مصنع الدلتا",

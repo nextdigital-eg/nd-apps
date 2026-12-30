@@ -223,7 +223,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "توزيع الأحذية",
-     "items": "٤٠ زوج سنيكرز",
+     "items": "40 زوج سنيكرز",
      "total": 28000,
      "status": "وصل",
      "daysAgo": 4
@@ -233,7 +233,7 @@ window.DOMAIN = {
     {
      "name": "توزيع الأحذية",
      "phone": "01000335566",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     }
    ],
    "stocktake": [

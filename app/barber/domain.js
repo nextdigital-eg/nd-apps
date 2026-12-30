@@ -173,7 +173,7 @@ window.DOMAIN = {
    "packages": [
     {
      "r": 1,
-     "plan": "٤ قصات",
+     "plan": "4 قصات",
      "left": 1,
      "price": 300,
      "everyMonths": 2,
@@ -316,15 +316,15 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "باقات قربت تخلص",
    "soonDays": 14,
-   "hint": "٥ قصات مقدمًا — أرخص للعميل وثابت لك",
+   "hint": "5 قصات مقدمًا — أرخص للعميل وثابت لك",
    "fields": [
     {
      "k": "plan",
      "label": "الباقة",
      "type": "select",
      "options": [
-      "٤ قصات",
-      "٨ قصات",
+      "4 قصات",
+      "8 قصات",
       "قص + دقن شهري"
      ]
     },

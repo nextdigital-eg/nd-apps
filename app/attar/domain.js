@@ -107,7 +107,7 @@ window.DOMAIN = {
     "inDays": 400
    },
    {
-    "name": "حبة البركة ٢٥٠ جم",
+    "name": "حبة البركة 250 جم",
     "price": 90,
     "cost": 55,
     "qty": 20,
@@ -115,7 +115,7 @@ window.DOMAIN = {
     "inDays": 300
    },
    {
-    "name": "يانسون ٢٥٠ جم",
+    "name": "يانسون 250 جم",
     "price": 70,
     "cost": 42,
     "qty": 18,
@@ -123,7 +123,7 @@ window.DOMAIN = {
     "inDays": 300
    },
    {
-    "name": "كراوية ٢٥٠ جم",
+    "name": "كراوية 250 جم",
     "price": 65,
     "cost": 38,
     "qty": 14,
@@ -139,7 +139,7 @@ window.DOMAIN = {
     "inDays": 240
    },
    {
-    "name": "بابونج ١٠٠ جم",
+    "name": "بابونج 100 جم",
     "price": 55,
     "cost": 30,
     "qty": 22,
@@ -163,7 +163,7 @@ window.DOMAIN = {
     "inDays": 700
    },
    {
-    "name": "زيت جوز هند ٢٥٠ مل",
+    "name": "زيت جوز هند 250 مل",
     "price": 190,
     "cost": 130,
     "qty": 0,
@@ -293,14 +293,14 @@ window.DOMAIN = {
    "orders": [
     {
      "supplier": "مشتل الوادي",
-     "items": "١٠ كجم زنجبيل + ٥ كجم قرفة",
+     "items": "10 كجم زنجبيل + 5 كجم قرفة",
      "total": 2400,
      "status": "وصل",
      "daysAgo": 2
     },
     {
      "supplier": "مناحل النيل",
-     "items": "٢٠ برطمان عسل",
+     "items": "20 برطمان عسل",
      "total": 6000,
      "status": "اتأكد",
      "daysAgo": 1

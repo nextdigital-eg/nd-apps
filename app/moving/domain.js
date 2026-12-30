@@ -94,7 +94,7 @@ window.DOMAIN = {
    {
     "name": "مصطفى عادل",
     "phone": "01099887766",
-    "service": "نقل شقة ٣ غرف",
+    "service": "نقل شقة 3 غرف",
     "total": 3200
    },
    {
@@ -128,7 +128,7 @@ window.DOMAIN = {
      "from": "سموحة",
      "to": "القاهرة — مدينة نصر",
      "rooms": 3,
-     "truck": "جامبو ١",
+     "truck": "جامبو 1",
      "driver": "عم صابر",
      "crew": 4,
      "status": "في الطريق",
@@ -141,7 +141,7 @@ window.DOMAIN = {
      "from": "سيدي بشر",
      "to": "المنتزه",
      "rooms": 6,
-     "truck": "جامبو ٢",
+     "truck": "جامبو 2",
      "driver": "عم رجب",
      "crew": 6,
      "status": "تحميل",
@@ -164,7 +164,7 @@ window.DOMAIN = {
    ],
    "schedule": [
     {
-     "truck": "جامبو ١",
+     "truck": "جامبو 1",
      "driver": "عم صابر",
      "route": "سموحة → القاهرة",
      "time": "06:00",
@@ -174,14 +174,14 @@ window.DOMAIN = {
    ],
    "fleet": [
     {
-     "name": "جامبو ١",
-     "plate": "أ ب ج ٤٥٦",
+     "name": "جامبو 1",
+     "plate": "أ ب ج 456",
      "driver": "صابر",
      "capacity": 8
     },
     {
-     "name": "جامبو ٢",
-     "plate": "د هـ و ٧٨٩",
+     "name": "جامبو 2",
+     "plate": "د هـ و 789",
      "driver": "رجب",
      "capacity": 10
     }
@@ -189,13 +189,13 @@ window.DOMAIN = {
    "expenses": [
     {
      "name": "سولار",
-     "truck": "جامبو ١",
+     "truck": "جامبو 1",
      "cost": 1200,
      "daysAgo": 0
     },
     {
      "name": "رسوم طريق",
-     "truck": "جامبو ١",
+     "truck": "جامبو 1",
      "cost": 150,
      "daysAgo": 0
     }

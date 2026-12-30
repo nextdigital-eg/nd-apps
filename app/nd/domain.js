@@ -133,7 +133,7 @@ window.DOMAIN = {
     "min": 6
    },
    {
-    "name": "مياه ٦٠٠ مل",
+    "name": "مياه 600 مل",
     "price": 10,
     "cost": 5,
     "qty": 50,
@@ -203,31 +203,31 @@ window.DOMAIN = {
   "mods": {
    "tables": [
     {
-     "name": "طاولة ١",
+     "name": "طاولة 1",
      "seats": 4,
      "zone": "داخلي",
      "status": "مشغولة"
     },
     {
-     "name": "طاولة ٢",
+     "name": "طاولة 2",
      "seats": 2,
      "zone": "داخلي",
      "status": "فاضية"
     },
     {
-     "name": "طاولة ٣",
+     "name": "طاولة 3",
      "seats": 4,
      "zone": "خارجي",
      "status": "محجوزة"
     },
     {
-     "name": "طاولة ٤",
+     "name": "طاولة 4",
      "seats": 6,
      "zone": "خارجي",
      "status": "فاضية"
     },
     {
-     "name": "روف ١",
+     "name": "روف 1",
      "seats": 4,
      "zone": "روف",
      "status": "مشغولة"
@@ -235,10 +235,10 @@ window.DOMAIN = {
    ],
    "orders": [
     {
-     "cname": "طاولة ١",
+     "cname": "طاولة 1",
      "cphone": "",
-     "table": "طاولة ١",
-     "items": "٢ لاتيه + كرواسون",
+     "table": "طاولة 1",
+     "items": "2 لاتيه + كرواسون",
      "guests": 3,
      "waiter": "حسن",
      "status": "اتقدم",
@@ -246,10 +246,10 @@ window.DOMAIN = {
      "daysAgo": 0
     },
     {
-     "cname": "روف ١",
+     "cname": "روف 1",
      "cphone": "",
-     "table": "روف ١",
-     "items": "٤ قهوة تركي + ٢ تشيز كيك",
+     "table": "روف 1",
+     "items": "4 قهوة تركي + 2 تشيز كيك",
      "guests": 4,
      "waiter": "منى",
      "status": "مفتوح",
@@ -286,13 +286,13 @@ window.DOMAIN = {
    "recipes": [
     {
      "name": "لاتيه",
-     "parts": "١٨ جم بن + ٢٥٠ مل لبن",
+     "parts": "18 جم بن + 250 مل لبن",
      "cost": 9,
      "price": 60
     },
     {
      "name": "كابتشينو",
-     "parts": "١٨ جم بن + ١٨٠ مل لبن + رغوة",
+     "parts": "18 جم بن + 180 مل لبن + رغوة",
      "cost": 8,
      "price": 55
     },

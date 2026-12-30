@@ -218,7 +218,7 @@ window.DOMAIN = {
    "delivery": [
     {
      "items": "بوكس هدايا",
-     "address": "سموحة — عمارة ٣",
+     "address": "سموحة — عمارة 3",
      "rider": "محمد",
      "time": "17:00",
      "status": "مؤكد",
@@ -254,7 +254,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "توريد الهدايا",
-     "items": "١٠٠ بوكس + شمع",
+     "items": "100 بوكس + شمع",
      "total": 12000,
      "status": "وصل",
      "daysAgo": 8

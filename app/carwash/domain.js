@@ -123,7 +123,7 @@ window.DOMAIN = {
    "tickets": [
     {
      "r": 0,
-     "plate": "أ ب ج ١٢٣",
+     "plate": "أ ب ج 123",
      "model": "تويوتا كورولا",
      "package": "غسيل كامل",
      "worker": "محمد",
@@ -133,7 +133,7 @@ window.DOMAIN = {
     },
     {
      "r": 1,
-     "plate": "د هـ و ٤٥٦",
+     "plate": "د هـ و 456",
      "model": "هيونداي إلنترا",
      "package": "تلميع",
      "worker": "حسن",
@@ -143,7 +143,7 @@ window.DOMAIN = {
     },
     {
      "r": 2,
-     "plate": "س ص ع ٧٨٩",
+     "plate": "س ص ع 789",
      "model": "نيسان صني",
      "package": "غسيل خارجي",
      "worker": "محمد",
@@ -155,7 +155,7 @@ window.DOMAIN = {
    "appts": [
     {
      "r": 3,
-     "plate": "ط ي ك ٢٢٢",
+     "plate": "ط ي ك 222",
      "package": "غسيل + تلميع",
      "time": "15:00",
      "status": "مؤكد",

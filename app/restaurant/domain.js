@@ -139,7 +139,7 @@ window.DOMAIN = {
     "min": 8
    },
    {
-    "name": "مياه ٦٠٠ مل",
+    "name": "مياه 600 مل",
     "price": 10,
     "cost": 5,
     "qty": 60,
@@ -209,25 +209,25 @@ window.DOMAIN = {
   "mods": {
    "tables": [
     {
-     "name": "طاولة ١",
+     "name": "طاولة 1",
      "seats": 4,
      "zone": "داخلي",
      "status": "مشغولة"
     },
     {
-     "name": "طاولة ٢",
+     "name": "طاولة 2",
      "seats": 4,
      "zone": "داخلي",
      "status": "فاضية"
     },
     {
-     "name": "طاولة ٣",
+     "name": "طاولة 3",
      "seats": 6,
      "zone": "خارجي",
      "status": "محجوزة"
     },
     {
-     "name": "طاولة ٤",
+     "name": "طاولة 4",
      "seats": 2,
      "zone": "خارجي",
      "status": "فاضية"
@@ -235,9 +235,9 @@ window.DOMAIN = {
    ],
    "orders": [
     {
-     "cname": "طاولة ١",
-     "table": "طاولة ١",
-     "items": "٢ مشاوي مشكل + سلطة",
+     "cname": "طاولة 1",
+     "table": "طاولة 1",
+     "items": "2 مشاوي مشكل + سلطة",
      "type": "صالة",
      "status": "في المطبخ",
      "price": 640,
@@ -248,7 +248,7 @@ window.DOMAIN = {
      "cphone": "01011229988",
      "items": "فراخ مشوية + رز + كولا",
      "type": "دليفري",
-     "address": "سيدي بشر — عمارة ٩",
+     "address": "سيدي بشر — عمارة 9",
      "status": "مفتوح",
      "price": 320,
      "daysAgo": 0
@@ -256,8 +256,8 @@ window.DOMAIN = {
    ],
    "kitchen": [
     {
-     "items": "٢ مشاوي مشكل",
-     "table": "طاولة ١",
+     "items": "2 مشاوي مشكل",
+     "table": "طاولة 1",
      "chef": "شيف عمرو",
      "status": "تحت التحضير",
      "daysAgo": 0

@@ -191,7 +191,7 @@ window.DOMAIN = {
    "seed": [
     {
      "r": 0,
-     "device": "تكييف شارب ١.٥ حصان",
+     "device": "تكييف شارب 1.5 حصان",
      "issue": "مش ببرد",
      "tech": "محمد فني",
      "price": 450,
@@ -203,7 +203,7 @@ window.DOMAIN = {
     },
     {
      "r": 1,
-     "device": "تكييف كاريير ٢.٢٥",
+     "device": "تكييف كاريير 2.25",
      "issue": "تركيب وحدة جديدة",
      "tech": "أحمد فني",
      "price": 900,
@@ -215,7 +215,7 @@ window.DOMAIN = {
     },
     {
      "r": 3,
-     "device": "تكييف LG ٣ حصان",
+     "device": "تكييف LG 3 حصان",
      "issue": "تغيير كباس",
      "tech": "محمد فني",
      "price": 2200,
@@ -226,7 +226,7 @@ window.DOMAIN = {
     },
     {
      "r": 4,
-     "device": "تكييف شارب ١.٥",
+     "device": "تكييف شارب 1.5",
      "issue": "تنظيف وصيانة",
      "tech": "أحمد فني",
      "price": 300,
@@ -263,7 +263,7 @@ window.DOMAIN = {
      "brand": "شارب",
      "model": "AH-X12",
      "serial": "SH-88231",
-     "btu": "١.٥",
+     "btu": "1.5",
      "gasType": "R410",
      "installDate": "2024-06-12"
     },
@@ -272,7 +272,7 @@ window.DOMAIN = {
      "brand": "LG",
      "model": "S4-Q12",
      "serial": "LG-55210",
-     "btu": "٣",
+     "btu": "3",
      "gasType": "R32",
      "installDate": "2023-05-02"
     },
@@ -281,7 +281,7 @@ window.DOMAIN = {
      "brand": "كاريير",
      "model": "42QHC",
      "serial": "CR-11902",
-     "btu": "٢.٢٥",
+     "btu": "2.25",
      "gasType": "R410",
      "installDate": "2025-07-20"
     }
@@ -323,7 +323,7 @@ window.DOMAIN = {
    "kpiLabel": "قيمة قطع الغيار",
    "seed": [
     {
-     "name": "كباس ١.٥ حصان",
+     "name": "كباس 1.5 حصان",
      "qty": 3,
      "min": 2,
      "cost": 1400,

@@ -186,7 +186,7 @@ window.DOMAIN = {
    "progress": [
     {
      "r": 0,
-     "name": "سورة الملك ١-١٠",
+     "name": "سورة الملك 1-10",
      "review": "جزء تبارك",
      "grade": "ممتاز",
      "daysAgo": 1

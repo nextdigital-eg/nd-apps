@@ -119,7 +119,7 @@ window.DOMAIN = {
     "r": 0,
     "amount": 4500,
     "daysAgo": 20,
-    "note": "تسوية ٣ شهور"
+    "note": "تسوية 3 شهور"
    },
    {
     "r": 1,
@@ -154,7 +154,7 @@ window.DOMAIN = {
     {
      "r": 0,
      "kind": "قيمة مضافة",
-     "period": "نوفمبر ٢٠٢٦",
+     "period": "نوفمبر 2026",
      "price": 0,
      "everyMonths": 1,
      "inDays": 4,
@@ -163,7 +163,7 @@ window.DOMAIN = {
     {
      "r": 1,
      "kind": "مرتبات",
-     "period": "ديسمبر ٢٠٢٦",
+     "period": "ديسمبر 2026",
      "price": 0,
      "everyMonths": 1,
      "inDays": -2,
@@ -306,7 +306,7 @@ window.DOMAIN = {
     },
     {
      "k": "vat",
-     "label": "ضريبة ١٤٪",
+     "label": "ضريبة 14٪",
      "type": "num"
     }
    ],

@@ -97,7 +97,7 @@ window.DOMAIN = {
     "inDays": 200
    },
    {
-    "name": "مكرونة ٤٠٠ جم",
+    "name": "مكرونة 400 جم",
     "price": 18,
     "cost": 13,
     "qty": 80,
@@ -105,7 +105,7 @@ window.DOMAIN = {
     "inDays": 240
    },
    {
-    "name": "شاي العروسة ٢٥٠ جم",
+    "name": "شاي العروسة 250 جم",
     "price": 78,
     "cost": 66,
     "qty": 16,
@@ -121,7 +121,7 @@ window.DOMAIN = {
     "inDays": 9
    },
    {
-    "name": "بيض طبق ٣٠",
+    "name": "بيض طبق 30",
     "price": 170,
     "cost": 152,
     "qty": 8,
@@ -129,7 +129,7 @@ window.DOMAIN = {
     "inDays": 20
    },
    {
-    "name": "جبنة رومي ٢٥٠ جم",
+    "name": "جبنة رومي 250 جم",
     "price": 125,
     "cost": 98,
     "qty": 5,
@@ -137,7 +137,7 @@ window.DOMAIN = {
     "inDays": 60
    },
    {
-    "name": "صابون سائل ١ لتر",
+    "name": "صابون سائل 1 لتر",
     "price": 55,
     "cost": 42,
     "qty": 14,
@@ -145,7 +145,7 @@ window.DOMAIN = {
     "inDays": 500
    },
    {
-    "name": "مياه ١.٥ لتر",
+    "name": "مياه 1.5 لتر",
     "price": 8,
     "cost": 5,
     "qty": 0,

@@ -191,7 +191,7 @@ window.DOMAIN = {
     {
      "r": 1,
      "name": "مضاد قيء",
-     "dose": "٠.٥ مل مرتين",
+     "dose": "0.5 مل مرتين",
      "days": 3,
      "daysAgo": 0
     }

@@ -335,3 +335,13 @@ body.en #topbar .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-
 body.en #topbar .pill { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
 body.en .tab span { font-size: 9px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 62px; }
 body.en .sec-head h2 { font-size: 15px; }
+
+/* صندوق المؤشر: أيقونة + مؤشر اتجاه */
+.stat .k{display:flex;align-items:center;gap:6px}
+.stat .k .kl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat .sti{width:15px;height:15px;flex:0 0 auto;opacity:.75}
+.stat .trend{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800;margin-inline-start:6px;vertical-align:middle}
+.stat .trend svg{width:8px;height:8px;fill:currentColor}
+.stat .trend.up{color:#15803d}
+.stat .trend.down{color:#b91c1c}
+.tools-sec{margin-top:18px}

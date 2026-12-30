@@ -70,7 +70,7 @@ window.DOMAIN = {
    {
     "name": "أحمد سمير",
     "phone": "01011223344",
-    "service": "تنظيف شقة ٣ غرف",
+    "service": "تنظيف شقة 3 غرف",
     "total": 1200
    },
    {
@@ -124,7 +124,7 @@ window.DOMAIN = {
    "jobs": [
     {
      "r": 0,
-     "address": "فيلا ١٢ — سموحة",
+     "address": "فيلا 12 — سموحة",
      "kind": "بعد تشطيب",
      "team": "فريق أ",
      "rooms": 6,
@@ -144,7 +144,7 @@ window.DOMAIN = {
     },
     {
      "r": 2,
-     "address": "شقة ٧ — العجمي",
+     "address": "شقة 7 — العجمي",
      "kind": "منزل",
      "team": "فريق أ",
      "rooms": 3,

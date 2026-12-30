@@ -200,7 +200,7 @@ window.DOMAIN = {
      "price": 250,
      "dueIn": 0,
      "status": "شغال",
-     "os": "ويندوز ١١",
+     "os": "ويندوز 11",
      "backup": "نعم",
      "daysAgo": 1
     },
@@ -212,7 +212,7 @@ window.DOMAIN = {
      "price": 200,
      "dueIn": 1,
      "status": "جديد",
-     "os": "ويندوز ١٠",
+     "os": "ويندوز 10",
      "backup": "لا",
      "daysAgo": 0
     },
@@ -225,7 +225,7 @@ window.DOMAIN = {
      "status": "اتسلّم",
      "deliveredAgo": 2,
      "warrantyDays": 30,
-     "os": "ويندوز ١١",
+     "os": "ويندوز 11",
      "backup": "نعم",
      "daysAgo": 6
     }
@@ -273,7 +273,7 @@ window.DOMAIN = {
    "kpiLabel": "قيمة قطع الغيار",
    "seed": [
     {
-     "name": "هارد SSD ٢٥٦",
+     "name": "هارد SSD 256",
      "qty": 5,
      "min": 2,
      "cost": 900,
@@ -281,7 +281,7 @@ window.DOMAIN = {
      "supplier": "مورد الإلكترونيات"
     },
     {
-     "name": "رام ٨ جيجا",
+     "name": "رام 8 جيجا",
      "qty": 3,
      "min": 2,
      "cost": 600,

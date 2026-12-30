@@ -77,14 +77,14 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "دمبل ٥ كيلو",
+    "name": "دمبل 5 كيلو",
     "price": 450,
     "cost": 320,
     "qty": 12,
     "min": 4
    },
    {
-    "name": "دمبل ١٠ كيلو",
+    "name": "دمبل 10 كيلو",
     "price": 800,
     "cost": 600,
     "qty": 8,
@@ -192,7 +192,7 @@ window.DOMAIN = {
     {
      "r": 0,
      "item": "مشاية كهربائية",
-     "plan": "٤ أقساط",
+     "plan": "4 أقساط",
      "price": 3500,
      "everyMonths": 1,
      "inDays": 3,
@@ -202,7 +202,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "تجهيزات الجيم",
-     "items": "٣ مشايات + ٢ أوربتراك",
+     "items": "3 مشايات + 2 أوربتراك",
      "total": 95000,
      "status": "وصل",
      "daysAgo": 6
@@ -224,13 +224,13 @@ window.DOMAIN = {
     {
      "name": "تجهيزات الجيم",
      "phone": "01000337722",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     }
    ],
    "stocktake": [
     {
-     "name": "دمبل ٥ كجم",
-     "size": "٥",
+     "name": "دمبل 5 كجم",
+     "size": "5",
      "sys": 10,
      "counted": 9,
      "daysAgo": 2
@@ -260,7 +260,7 @@ window.DOMAIN = {
      "options": [
       "كاش",
       "قسطين",
-      "٤ أقساط"
+      "4 أقساط"
      ]
     }
    ],

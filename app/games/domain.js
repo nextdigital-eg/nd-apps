@@ -197,7 +197,7 @@ window.DOMAIN = {
    "warranty": [
     {
      "r": 0,
-     "device": "بلايستيشن ٥",
+     "device": "بلايستيشن 5",
      "serial": "PS5-88112",
      "until": "2027-02-01",
      "agent": "سوني مصر",
@@ -218,8 +218,8 @@ window.DOMAIN = {
     {
      "cname": "أ. يوسف",
      "cphone": "01011225533",
-     "old": "بلايستيشن ٤",
-     "new": "بلايستيشن ٥",
+     "old": "بلايستيشن 4",
+     "new": "بلايستيشن 5",
      "condition": "جيدة",
      "status": "اتفقنا",
      "price": 6000,
@@ -229,7 +229,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "موزع الألعاب",
-     "items": "٥ بلايستيشن ٥ + ١٠ ألعاب",
+     "items": "5 بلايستيشن 5 + 10 ألعاب",
      "total": 180000,
      "status": "وصل",
      "daysAgo": 7
@@ -239,7 +239,7 @@ window.DOMAIN = {
     {
      "cname": "أ. كريم",
      "cphone": "01122336644",
-     "device": "بلايستيشن ٤",
+     "device": "بلايستيشن 4",
      "serial": "PS4-1120",
      "fault": "بيتسخن ويقفل",
      "tech": "مصطفى",
@@ -251,7 +251,7 @@ window.DOMAIN = {
    "parts": [
     {
      "name": "مروحة PS4",
-     "fits": "بلايستيشن ٤",
+     "fits": "بلايستيشن 4",
      "qty": 3,
      "min": 2,
      "cost": 220,

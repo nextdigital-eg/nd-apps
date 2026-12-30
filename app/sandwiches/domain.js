@@ -126,7 +126,7 @@ window.DOMAIN = {
     "min": 10
    },
    {
-    "name": "مياه ٦٠٠ مل",
+    "name": "مياه 600 مل",
     "price": 10,
     "cost": 5,
     "qty": 80,
@@ -192,9 +192,9 @@ window.DOMAIN = {
     {
      "cname": "أ. عمرو",
      "cphone": "01011223311",
-     "items": "٢ شاورما + بطاطس",
+     "items": "2 شاورما + بطاطس",
      "type": "دليفري",
-     "address": "سموحة — شقة ٣",
+     "address": "سموحة — شقة 3",
      "addons": "جبنة زيادة",
      "status": "بيتجهز",
      "price": 175,
@@ -213,8 +213,8 @@ window.DOMAIN = {
    ],
    "delivery": [
     {
-     "items": "٢ شاورما + بطاطس",
-     "address": "سموحة — شقة ٣",
+     "items": "2 شاورما + بطاطس",
+     "address": "سموحة — شقة 3",
      "rider": "محمد",
      "time": "13:30",
      "status": "مؤكد",

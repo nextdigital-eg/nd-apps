@@ -84,7 +84,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "شاكوش ٥٠٠ جم",
+    "name": "شاكوش 500 جم",
     "price": 180,
     "cost": 120,
     "qty": 12,
@@ -98,14 +98,14 @@ window.DOMAIN = {
     "min": 4
    },
    {
-    "name": "مسامير ٥ سم كيلو",
+    "name": "مسامير 5 سم كيلو",
     "price": 90,
     "cost": 62,
     "qty": 25,
     "min": 8
    },
    {
-    "name": "سلك كهرباء ٢ مم",
+    "name": "سلك كهرباء 2 مم",
     "price": 340,
     "cost": 270,
     "qty": 8,
@@ -206,7 +206,7 @@ window.DOMAIN = {
     {
      "cname": "مقاولات النصر",
      "cphone": "01011223300",
-     "items": "٢ طن حديد ١٢ + ٥٠ كيس أسمنت",
+     "items": "2 طن حديد 12 + 50 كيس أسمنت",
      "site": "برج سموحة",
      "discount": 8,
      "status": "اتجهز",
@@ -216,7 +216,7 @@ window.DOMAIN = {
     {
      "cname": "م. سامي",
      "cphone": "01122334411",
-     "items": "٢٠ متر مواسير + محابس",
+     "items": "20 متر مواسير + محابس",
      "site": "فيلا العجمي",
      "discount": 5,
      "status": "جديد",
@@ -227,7 +227,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "حديد الدلتا",
-     "items": "١٠ طن حديد",
+     "items": "10 طن حديد",
      "total": 380000,
      "status": "وصل",
      "daysAgo": 5
@@ -235,7 +235,7 @@ window.DOMAIN = {
    ],
    "cuts": [
     {
-     "name": "حديد ١٢",
+     "name": "حديد 12",
      "reason": "قصاصات",
      "qty": 40,
      "cost": 1600,
@@ -254,7 +254,7 @@ window.DOMAIN = {
     {
      "name": "حديد الدلتا",
      "phone": "01000339944",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     },
     {
      "name": "أسمنت النيل",

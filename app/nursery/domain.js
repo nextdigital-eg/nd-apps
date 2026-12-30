@@ -170,7 +170,7 @@ window.DOMAIN = {
      "r": 0,
      "by": "والدته — أ. منى",
      "relation": "أم",
-     "card": "بطاقة ١٢",
+     "card": "بطاقة 12",
      "time": "14:30",
      "daysAgo": 0
     },
@@ -178,7 +178,7 @@ window.DOMAIN = {
      "r": 2,
      "by": "عمه — م. أشرف",
      "relation": "عم",
-     "card": "بطاقة ٧",
+     "card": "بطاقة 7",
      "time": "15:00",
      "daysAgo": 0
     }

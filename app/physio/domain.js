@@ -161,7 +161,7 @@ window.DOMAIN = {
      "problem": "خشونة ركبة",
      "sessions": 10,
      "therapist": "أ. رانيا",
-     "progress": "٤ جلسات — تحسن بسيط",
+     "progress": "4 جلسات — تحسن بسيط",
      "status": "تحت التنفيذ",
      "price": 3000,
      "daysAgo": 3
@@ -180,7 +180,7 @@ window.DOMAIN = {
    "packages": [
     {
      "r": 2,
-     "plan": "١٠ جلسات",
+     "plan": "10 جلسات",
      "left": 2,
      "price": 2500,
      "everyMonths": 1,
@@ -191,12 +191,12 @@ window.DOMAIN = {
    "exercises": [
     {
      "name": "تمديد الركبة",
-     "reps": "٣ × ١٠",
+     "reps": "3 × 10",
      "note": "مرتين يوميًا"
     },
     {
      "name": "رفع الساق مستقيمة",
-     "reps": "٢ × ١٢",
+     "reps": "2 × 12",
      "note": "على السرير"
     }
    ],
@@ -333,8 +333,8 @@ window.DOMAIN = {
      "label": "الباقة",
      "type": "select",
      "options": [
-      "١٠ جلسات",
-      "٦ جلسات",
+      "10 جلسات",
+      "6 جلسات",
       "جلسة شهرية"
      ]
     },

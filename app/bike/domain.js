@@ -189,26 +189,26 @@ window.DOMAIN = {
    "seed": [
     {
      "r": 0,
-     "device": "دراجة هوندا ١٥٠",
+     "device": "دراجة هوندا 150",
      "issue": "تغيير زيت وفلتر",
      "tech": "رضا",
      "price": 150,
      "dueIn": 0,
      "status": "شغال",
-     "plate": "أ ب ج ١٢٣",
+     "plate": "أ ب ج 123",
      "km": 18500,
      "daysAgo": 0
     },
     {
      "r": 2,
-     "device": "دراجة حوا ١٢٥",
+     "device": "دراجة حوا 125",
      "issue": "ضبط فرامل",
      "tech": "رضا",
      "price": 100,
      "status": "اتسلّم",
      "deliveredAgo": 1,
      "warrantyDays": 15,
-     "plate": "د هـ و ٤٥٦",
+     "plate": "د هـ و 456",
      "km": 9200,
      "daysAgo": 2
     },
@@ -220,7 +220,7 @@ window.DOMAIN = {
      "price": 650,
      "dueIn": 2,
      "status": "مستني قطع",
-     "plate": "ز ح ط ٧٨٩",
+     "plate": "ز ح ط 789",
      "km": 6100,
      "daysAgo": 3
     }
@@ -238,7 +238,7 @@ window.DOMAIN = {
      "r": 0,
      "brand": "هوندا",
      "model": "CB 150",
-     "plate": "أ ب ج ١٢٣",
+     "plate": "أ ب ج 123",
      "km": 18500,
      "serial": "HN-88120"
     },
@@ -246,7 +246,7 @@ window.DOMAIN = {
      "r": 3,
      "brand": "بنلي",
      "model": "Scooter 125",
-     "plate": "ز ح ط ٧٨٩",
+     "plate": "ز ح ط 789",
      "km": 6100,
      "serial": "BN-44120"
     }

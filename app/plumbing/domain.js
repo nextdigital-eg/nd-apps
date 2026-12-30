@@ -83,14 +83,14 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "مواسير بلاستيك ٢ بوصة",
+    "name": "مواسير بلاستيك 2 بوصة",
     "price": 120,
     "cost": 80,
     "qty": 40,
     "min": 12
    },
    {
-    "name": "كوع ٢ بوصة",
+    "name": "كوع 2 بوصة",
     "price": 25,
     "cost": 12,
     "qty": 80,
@@ -198,7 +198,7 @@ window.DOMAIN = {
     {
      "cname": "سباك المحطة",
      "cphone": "01011225544",
-     "items": "٢٠ متر مواسير PPR + ١٠ كوع",
+     "items": "20 متر مواسير PPR + 10 كوع",
      "site": "عمارة المنتزه",
      "discount": 10,
      "status": "اتجهز",
@@ -210,7 +210,7 @@ window.DOMAIN = {
     {
      "cname": "سباك المحطة",
      "cphone": "01011225544",
-     "item": "كوع ١ بوصة",
+     "item": "كوع 1 بوصة",
      "reason": "زيادة شغل",
      "qty": 4,
      "status": "اتبدل",
@@ -221,7 +221,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "مواسير النيل",
-     "items": "١٠٠ متر مواسير",
+     "items": "100 متر مواسير",
      "total": 14000,
      "status": "وصل",
      "daysAgo": 4
@@ -229,7 +229,7 @@ window.DOMAIN = {
    ],
    "stocktake": [
     {
-     "name": "مواسير ١ بوصة",
+     "name": "مواسير 1 بوصة",
      "sys": 60,
      "counted": 55,
      "daysAgo": 2
