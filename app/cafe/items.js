@@ -170,6 +170,23 @@
     };
   }
 
+
+  /* ---------- الرئيسية: مبيعات النهاردة + الأصناف ---------- */
+  var _home = window.viewHome;
+  if (typeof _home === 'function') {
+    window.viewHome = function () {
+      var h = _home.apply(this, arguments);
+      try {
+        var d = dayStats(todayISO());
+        var box = '<div class="stat-grid">' +
+          '<div class="stat"><div class="k">مبيعات النهاردة</div><div class="v mono">' + money(d.sales) + '</div></div>' +
+          '<button class="stat stat-btn" data-a="it-open" type="button"><div class="k">' + esc(label()) + '</div><div class="v mono">' + statNum(items().length) + '</div></button>' +
+          '</div>';
+        return box + h;
+      } catch (e) { return h; }
+    };
+  }
+
   /* ---------- الأفعال ---------- */
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
