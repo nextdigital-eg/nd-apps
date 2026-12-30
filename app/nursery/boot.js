@@ -85,6 +85,13 @@ function onClick(e) {
   if (!el) return;
   var a = el.dataset.a, id = el.dataset.id || '', mk = el.dataset.mod || '';
   if (typeof licGate === 'function' && !licGate(a)) return;
+  if (a === 'inv-rec-make') {
+    var _im = modOf(mk || UI.mod), _ir = invFromRec(_im, id);
+    if (!_ir.ok) { toast(_ir.err, true); return true; }
+    render(); invRecPrint(_im, id); toast('فاتورة ' + _ir.no + ' اتصدرت');
+    return true;
+  }
+  if (a === 'inv-rec-print') { invRecPrint(modOf(mk || UI.mod), id); return true; }
   if (a === 'sx-tab') { UI.tab = 'sx'; UI.rec = null; UI.mod = ''; render(); return true; }
   if (a === 'nrs-daily') { ndSheet(); return true; }
   if (a === 'nrs-print') { ndPrint(); return true; }

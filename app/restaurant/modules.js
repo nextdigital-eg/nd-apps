@@ -516,6 +516,13 @@ function viewModRec(m, id) {
       '</div></div></div>';
   }
   var acts = '';
+  var _mf = (m.fields || []).filter(function (f) { return f.money && num(r[f.k]) > 0; })[0];
+  if (_mf && !(m.fields || []).some(function (f) { return f.type === 'items'; })) {
+    acts += (r.inv && r.inv.no)
+      ? '<button class="btn block" data-a="inv-rec-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
+      : '<button class="btn ok block" data-a="inv-rec-make" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار فاتورة</button>';
+  }
+
   if (hasPay() && m.k === (D().record && D().record.key)) acts += '<button class="btn primary block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تسجيل دفعة</button>';
   if (typeof waTplSheet === 'function' && waRecPhone(m, r)) {
     acts += '<button class="btn block" data-a="wa-tpl-open" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">رسالة واتساب</button>';

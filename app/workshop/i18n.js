@@ -412,6 +412,16 @@ var I18N_PAY = {
   "تحصيل": "collected"
 };
 for (var _ipay in I18N_PAY) { if (!I18N_EN[_ipay]) I18N_EN[_ipay] = I18N_PAY[_ipay]; }
+var I18N_INV = {
+  "إصدار فاتورة": "Issue invoice",
+  "طباعة الفاتورة": "Print invoice",
+  "فاتورة رقم": "Invoice no.",
+  "مفيش فاتورة للسجل ده": "No invoice for this record",
+  "مفيش مبلغ مسجل في السجل": "No amount recorded",
+  "اتصدرت": "issued"
+};
+for (var _iinv in I18N_INV) { if (!I18N_EN[_iinv]) I18N_EN[_iinv] = I18N_INV[_iinv]; }
+
 
 
 function langNow() { return ((DB.settings || {}).lang === 'en') ? 'en' : 'ar'; }

@@ -122,3 +122,41 @@ function dayText(date) {
   lines.push('— ' + D().name + ' · البيانات على جهازك');
   return lines.join('\n');
 }
+
+/* ---------- فاتورة من سجل خدمة (رسوم/إجمالي) ---------- */
+function invRecLines(m, r) {
+  var out = [];
+  (m.fields || []).forEach(function (f) {
+    if (f.money && num(r[f.k]) > 0) out.push({ name: f.label, qty: 1, price: num(r[f.k]) });
+  });
+  return out;
+}
+function invFromRec(m, id) {
+  var r = mrec(m.k, id);
+  if (!r || !r.id) return { ok: false, err: 'السجل مش موجود' };
+  if (r.inv && r.inv.no) return { ok: true, no: r.inv.no, again: true };
+  var lines = invRecLines(m, r);
+  if (!lines.length) return { ok: false, err: 'مفيش مبلغ مسجل في السجل' };
+  var total = lines.reduce(function (s, l) { return s + l.price * l.qty; }, 0);
+  r.inv = { no: invSeqNext(), total: Math.round(total * 100) / 100, at: new Date().toISOString(), lines: lines };
+  save();
+  return { ok: true, no: r.inv.no, total: r.inv.total };
+}
+function invRecHTML(m, r) {
+  var s = DB.settings || {};
+  var inv = (r && r.inv) ? r.inv : { no: '—', total: 0, lines: [], at: new Date().toISOString() };
+  var lines = inv.lines || [];
+  return '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
+    '<div>' + esc(s.address || '') + (s.phone ? ' · ' + esc(s.phone) : '') + '</div><hr>' +
+    '<div><b>فاتورة رقم: ' + esc(inv.no) + '</b></div>' +
+    '<div>التاريخ: ' + esc(fullDate(String(inv.at || todayISO()).slice(0, 10))) + '</div>' +
+    '<div>' + esc(mtitle(m, r)) + '</div><hr>' +
+    lines.map(function (l) { return '<div>' + esc(l.name) + ' — ' + money(l.price * l.qty) + '</div>'; }).join('') +
+    '<hr><div><b>الإجمالي: ' + money(inv.total) + '</b></div>' +
+    '<hr><div>شكرًا لتعاملكم معانا</div></div>';
+}
+function invRecPrint(m, id) {
+  var r = mrec(m.k, id);
+  if (!r || !r.inv) { toast('مفيش فاتورة للسجل ده', true); return; }
+  printHTML(invRecHTML(m, r));
+}
