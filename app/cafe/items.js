@@ -47,12 +47,23 @@
     'ساندويتش جبنة': 'img/sandwich.webp',
     'كيكة شوكولاتة': 'img/choc_cake.webp'
   };
+  /* مفتاح مطبَّع: بيتجاهل فروق الهمزات والتاء المربوطة والأرقام العربي-هندي */
+  function normKey(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0649/g, '\u064a')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0640\s]/g, '')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .toLowerCase();
+  }
   function applyDemoImgs() {
     if (!window.DB || !DB.data || !DB.demo) return;
-    var changed = false;
+    var map = {}, changed = false;
+    Object.keys(DEMO_IMGS).forEach(function (k) { map[normKey(k)] = DEMO_IMGS[k]; });
     items().forEach(function (r) {
       if (r.img) return;
-      var p = DEMO_IMGS[String(r.name || '').trim()];
+      var p = map[normKey(r.name)];
       if (p) { r.img = p; changed = true; }
     });
     if (changed && typeof save === 'function') save({ quiet: true });
