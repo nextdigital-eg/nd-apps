@@ -487,10 +487,10 @@ function fnbMenuSheet(billId) {
 function fnbAddSheet(billId, itemId) {
   var menu = fnbMenuMod(), r = mrec(menu.k, itemId);
   if (!r) return;
-  var sizes = fnbSizes(), extras = fnbExtras();
+  var sizes = fnbSizes(), extras = fnbExtras(), midSize = Math.floor(sizes.length / 2);
   openSheet(sheetHead('أضف ' + fnbItemName(r)) +
     (sizes.length ? '<div class="field"><label>الحجم</label><div class="btn-row">' + sizes.map(function (s, i) {
-      return '<button class="btn block' + (i === 0 ? ' primary' : '') + '" data-a="fnb-size" data-id="' + attr(s.k) + '" type="button">' + esc(s.label) +
+      return '<button class="btn block' + (i === midSize ? ' primary' : '') + '" data-a="fnb-size" data-id="' + attr(s.k) + '" type="button">' + esc(s.label) +
         (num(s.d) ? ' ' + (num(s.d) > 0 ? '+' : '−') + money(Math.abs(num(s.d))) : '') + '</button>';
     }).join('') + '</div></div>' : '') +
     (extras.length ? '<div class="field"><label>إضافات</label>' + extras.map(function (e) {
