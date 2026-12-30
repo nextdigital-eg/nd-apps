@@ -74,7 +74,12 @@ var LIC_WRITE_ACTIONS = {
 function licGate(a) {
   if (!LIC_WRITE_ACTIONS[a]) return true;
   if (licCanWrite()) return true;
-  if (typeof toast === 'function') toast(licBlockedMsg(), true);
+  var bar = (typeof licTrialBanner === 'function') ? licTrialBanner() : '';
+  if (bar) {
+    /* البانر فوق شايل الرسالة كاملة — التنبيه سطر قصير يوجّه له، مش نسخة تانية منها */
+    if (typeof toast === 'function') toast('الحفظ مقفول بعد التجربة — كود التفعيل فوق', true);
+    try { var sb = document.getElementById('sysbar'); if (sb && sb.scrollIntoView) sb.scrollIntoView({ block: 'nearest' }); } catch (e) { }
+  } else if (typeof toast === 'function') toast(licBlockedMsg(), true);
   return false;
 }
 function licBlockedMsg() {

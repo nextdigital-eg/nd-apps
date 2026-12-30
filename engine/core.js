@@ -804,6 +804,12 @@ function toast(msg, bad) {
   el.textContent = msg;
   el.className = 'toast' + (bad ? ' bad' : '');
   el.hidden = false;
+  /* التنبيه مايتدفنش تحت شريط الحالة: ننزّله تحت الشريط لو ظاهر */
+  try {
+    el.style.top = '';
+    var sb = document.getElementById('sysbar');
+    if (sb && !sb.hidden && sb.offsetHeight) el.style.top = Math.round(sb.getBoundingClientRect().bottom + 8) + 'px';
+  } catch (e) { }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { el.hidden = true; }, bad ? 4200 : 2600);
 }
