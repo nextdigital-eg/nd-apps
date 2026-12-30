@@ -570,9 +570,10 @@ function viewHomeSingle(m) {
     '<button class="btn primary block" data-a="new-rec" data-id="' + attr(m.k) + '" type="button">+ ' + esc(m.one || 'سجل جديد') + '</button>' +
     '<button class="btn soft block" data-a="mod" data-id="' + attr(m.k) + '" type="button">' + esc(m.label) + '</button>' +
     (hasDailyPrice() ? '<button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button>' : '') + '</div></div></div>';
+  var _shift = '';
   if (hasShift()) {
     var sh = shiftOpen();
-    h += '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
+    _shift = '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
       (sh
         ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(String(sh.at).slice(11, 16))) + '</span></div>' +
           '<div class="kv"><span class="k">نقدية البداية</span><span class="v mono">' + money(sh.opening) + '</span></div>' +
@@ -602,6 +603,7 @@ function viewHomeSingle(m) {
           '<span class="st noshow">' + money(x.t.due) + '</span><button class="btn sm" data-a="debt-wa" data-id="' + attr(x.r.id) + '" type="button">واتساب</button></div>';
       }).join('') : '<div class="empty">مفيش حد عليه مستحق</div>') + '</div></div>';
   }
+  h += _shift;
   h += _tools;
   return h;
 }
