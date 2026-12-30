@@ -17,6 +17,10 @@
   .plat-price{display:block;font-weight:800;font-size:16px;color:#0f6b52}
   .plat-price::after{content:" جنيه";font-weight:400;font-size:12px;color:#64748b}
   .plat-go{display:block;margin-top:6px;font-size:12.5px;color:#1d4ed8;font-weight:700}
+  .plat-per{font-size:12px;color:#64748b;font-weight:600}
+  .plat-count{display:inline-block;background:#0d1b3e;color:#fff;border-radius:999px;font-size:13px;padding:1px 9px;vertical-align:middle;margin-inline-start:6px}
+  .plat-hint{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:13.5px;line-height:1.8}
+  .plat-hint.on{display:block}
 </style>
 </head>
 <body>
@@ -33,23 +37,24 @@
 <div class="strip">
   <div class="wrap">
     <span class="stat"><b>63</b> تطبيق — من <b>750</b> جنيه، مرة واحدة</span>
-    <span class="stat">مفيش اشتراك شهري</span>
+    <span class="stat">التطبيقات مرة واحدة — مفيش اشتراك</span>
   </div>
 </div>
 
 <main class="wrap">
 
   <section class="plat-sec">
-    <h2 class="plat-h">منصات كاملة</h2>
-    <p class="plat-sub">٧ منصات متخصصة، كل واحدة على صفحتها بسعرها — مش من ضمن الـ٦٣ تطبيق العام اللي تحت.</p>
+    <h2 class="plat-h">منصات كاملة <span class="plat-count">8</span></h2>
+    <p class="plat-sub">٨ منصات متخصصة، كل واحدة على صفحتها بسعرها — مش من ضمن الـ٦٣ تطبيق العام اللي تحت.</p>
     <div class="plat-grid">
-      <a class="plat-card" href="nursery/"><b>حضانة برو</b><span class="plat-desc">حضور · تقرير يومي للأهل · مصروفات</span><span class="plat-price" data-nd-plat="nursery">٣٥٠٠</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="dental-app/"><b>أسنان برو</b><span class="plat-desc">مواعيد · خطط علاج · روشتات</span><span class="plat-price" data-nd-plat="dental">٩٩٩</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="workshop-app/"><b>ورشة برو</b><span class="plat-desc">أوامر شغل · عملاء · عربيات</span><span class="plat-price" data-nd-plat="workshop">١٢٠٠</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="center-app/"><b>سنتر برو</b><span class="plat-desc">طلبة · مجموعات · حضور</span><span class="plat-price" data-nd-plat="center">١٩٩</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="harfouta/"><b>حرفوتة</b><span class="plat-desc">عالم تعليمي لطفلك من ٢ لـ١٢ سنة</span><span class="plat-price" data-nd-plat="harfouta">٢٥٠٠</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="experts-app/"><b>مصنع الخبراء</b><span class="plat-desc">فريق خبراء بيشتغل على مشروعك</span><span class="plat-price" data-nd-plat="experts">١٩٩</span><span class="plat-go">شوف المنصة ←</span></a>
-      <a class="plat-card" href="cod-app/"><b>COD Pro</b><span class="plat-desc">أوردرات الدفع عند الاستلام</span><span class="plat-price" data-nd-plat="cod">٩٥٠</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="nursery/"><b>حضانة برو</b><span class="plat-desc">حضور · تقرير يومي للأهل · مصروفات</span><span class="plat-price" data-nd-plat="nursery">3500</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="dental-app/"><b>أسنان برو</b><span class="plat-desc">مواعيد · خطط علاج · روشتات</span><span class="plat-price" data-nd-plat="dental">999</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="workshop-app/"><b>ورشة برو</b><span class="plat-desc">أوامر شغل · عملاء · عربيات</span><span class="plat-price" data-nd-plat="workshop">1200</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="center-app/"><b>سنتر برو</b><span class="plat-desc">طلبة · مجموعات · حضور</span><span class="plat-price" data-nd-plat="center">199</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="harfouta/"><b>حرفوتة</b><span class="plat-desc">عالم تعليمي لطفلك من ٢ لـ١٢ سنة</span><span class="plat-price" data-nd-plat="harfouta">2500</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="experts-app/"><b>مصنع الخبراء</b><span class="plat-desc">فريق خبراء بيشتغل على مشروعك</span><span class="plat-price" data-nd-plat="experts">199</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="cod-app/"><b>COD Pro</b><span class="plat-desc">أوردرات الدفع عند الاستلام</span><span class="plat-price" data-nd-plat="cod">950</span><span class="plat-go">شوف المنصة ←</span></a>
+      <a class="plat-card" href="wajeb/"><b>واجب</b><span class="plat-desc">مذاكرة على منهج الوزارة · من الأول الابتدائي للثالث الثانوي</span><span class="plat-price" data-nd-plat="wajeb">79</span><span class="plat-per">/شهر</span><span class="plat-go">شوف المنصة ←</span></a>
     </div>
   </section>
 
@@ -76,6 +81,7 @@
     <div class="cat-search">
     <input id="q" type="search" placeholder="دوّر على نشاطك… مثال: صيدلية" aria-label="بحث في التطبيقات">
     <p class="note" id="cnt">63 تطبيق</p>
+    <p class="plat-hint" id="platHint"></p>
   </div>
 
   <div class="cat-grid" id="grid">
@@ -550,6 +556,19 @@ function catApply(){
     if(ok)n++;
   });
   cnt.textContent=n+' تطبيق';
+  var hint=document.getElementById('platHint');
+  if(hint){
+    var q=(state.v||'').trim();
+    var hit=[];
+    if(q){[].forEach.call(document.querySelectorAll('.plat-card'),function(pc){
+      var nm=(pc.querySelector('b')||{}).textContent||'';
+      if(nm.indexOf(q)>-1)hit.push({n:nm,h:pc.getAttribute('href')});
+    });}
+    if(hit.length&&n===0){
+      hint.innerHTML='مفيش نتيجة هنا — بس فيه منصة كاملة اسمها <b>'+hit[0].n+'</b> فوق: <a href="'+hit[0].h+'">افتح صفحتها ←</a>';
+      hint.className='plat-hint on';
+    } else { hint.className='plat-hint'; hint.innerHTML=''; }
+  }
   var k=0;
   cards.forEach(function(c){
     var num=c.querySelector('.cat-n'); if(!num)return;
@@ -575,7 +594,7 @@ if(chips)chips.addEventListener('click',function(e){
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="prices.js"></script>
 <script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=String(ND_price(el.getAttribute("data-nd-price")));});}catch(e){}
-try{document.querySelectorAll("[data-nd-plat]").forEach(function(el){var v=ND_plat(el.getAttribute("data-nd-plat"));if(v!=null)el.textContent=ND_ar(v);});}catch(e){}</script>
+try{document.querySelectorAll("[data-nd-plat]").forEach(function(el){var v=ND_plat(el.getAttribute("data-nd-plat"));if(v!=null)el.textContent=String(v);});}catch(e){}</script>
 
 
 
