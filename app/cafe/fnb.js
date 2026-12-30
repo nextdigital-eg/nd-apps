@@ -745,3 +745,64 @@ function fnbAbout() {
     }).join('') + '</div></div>';
 }
 
+/* ===== الرئيسية: «آخر الحركة» الحقيقية + الوردية ===== */
+function fnbDropSec(h, title) {
+  var tag = '<h2>' + title + '</h2>';
+  var i = h.indexOf(tag);
+  if (i < 0) return h;
+  var start = h.lastIndexOf('<div class="sec">', i);
+  if (start < 0) return h;
+  var j = start, depth = 0;
+  while (j < h.length) {
+    var o = h.indexOf('<div', j), c = h.indexOf('</div>', j);
+    if (c < 0) break;
+    if (o >= 0 && o < c) { depth++; j = o + 4; }
+    else { depth--; j = c + 6; if (depth === 0) return h.slice(0, start) + h.slice(j); }
+  }
+  return h;
+}
+function fnbPayLabel(p) {
+  var m = { cash: 'كاش', card: 'فيزا', wallet: 'محفظة', insta: 'إنستا' };
+  return m[p] || 'كاش';
+}
+function fnbRecentHTML() {
+  var list = (DB.sales || []).slice().sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); }).slice(0, 6);
+  var today = todayISO();
+  return '<div class="sec"><div class="sec-head"><h2>آخر الحركة</h2>' +
+    (list.length ? '<span class="hint">' + fmtNum(list.length) + '</span>' : '') + '</div><div class="card tight">' +
+    (list.length ? list.map(function (s) {
+      var t = String(s.at || '');
+      var when = t.length >= 16 ? fmtTime(t.slice(11, 16)) : '';
+      var bits = [when, fnbPayLabel(s.pay)];
+      if (s.table) bits.push(s.table);
+      if (s.date && s.date !== today) bits.push(prettyDate(s.date));
+      return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(s.recName || 'بيع') + '</div>' +
+        '<div class="l-sub">' + esc(bits.filter(Boolean).join(' · ')) + '</div></div>' +
+        '<span class="st done">' + money(s.total) + '</span></div>';
+    }).join('') : '<div class="empty">لسه مفيش حركة</div>') + '</div></div>';
+}
+function fnbShiftHTML() {
+  if (typeof hasShift !== 'function' || !hasShift()) return '';
+  var sh = (typeof shiftOpen === 'function') ? shiftOpen() : null;
+  return '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
+    (sh
+      ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(String(sh.at || '').slice(11, 16))) + '</span></div>' +
+        '<div class="kv"><span class="k">نقدية البداية</span><span class="v mono">' + money(sh.opening) + '</span></div>' +
+        '<div class="kv"><span class="k">كاش متوقع دلوقتي</span><span class="v mono">' + money(shiftExpected()) + '</span></div>' +
+        '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-close" type="button">تقفيل الوردية</button></div>'
+      : '<div class="hintline">افتح وردية عشان البرنامج يحسب الكاش المتوقع ويقارنه بالمعدود وقت التقفيل.</div>' +
+        '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-open" type="button">فتح وردية</button></div>') +
+    '</div></div>';
+}
+(function () {
+  var _v = window.viewHome;
+  if (typeof _v !== 'function') return;
+  window.viewHome = function () {
+    var out = _v.apply(this, arguments);
+    try {
+      out = fnbDropSec(out, 'آخر الحركة');
+      out += fnbShiftHTML() + fnbRecentHTML();
+    } catch (e) { }
+    return out;
+  };
+})();
