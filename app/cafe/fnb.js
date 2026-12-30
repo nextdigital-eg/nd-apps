@@ -398,8 +398,8 @@ function viewFnbBill(bill) {
       if (sz) bits.push(sz.label);
       if (ex.length) bits.push(ex.join(' + '));
       var _it = mrec((fnbMenuMod() || {}).k, l.itemId);
-      return '<div class="list-row">' + (typeof window.itemThumb === 'function' ? window.itemThumb(_it || { name: l.name }) : '') + '<div class="l-main"><div class="l-title">' + esc(l.name) + ' — ' + money(fnbLineTotal(l)) + '</div>' +
-        '<div class="l-sub">' + arNum(l.qty) + ' × ' + money(fnbLineUnit(l)) + (bits.length ? ' · ' + esc(bits.join(' · ')) : '') +
+      return '<div class="list-row">' + (typeof window.itemThumb === 'function' ? window.itemThumb(_it || { name: l.name }) : '') + '<div class="l-main"><div class="l-title">' + esc(l.name) + '</div>' +
+        '<div class="l-sub">' + arNum(l.qty) + ' × ' + money(fnbLineUnit(l)) + (l.qty > 1 ? ' = ' + money(fnbLineTotal(l)) : '') + (bits.length ? ' · ' + esc(bits.join(' · ')) : '') +
         (l.kds ? ' · ' + esc(fnbKdsLabel(l.kds)) : '') + '</div></div>' +
         '<button class="btn sm" data-a="fnb-qty" data-id="' + attr(bill.id + '|' + l.id + '|1') + '" type="button">+</button>' +
         '<button class="btn sm soft" data-a="fnb-qty" data-id="' + attr(bill.id + '|' + l.id + '|-1') + '" type="button">−</button>' +
