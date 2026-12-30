@@ -224,7 +224,7 @@ function fnbClose(bill, pay) {
     var sale = {
       id: uid('sl'), at: new Date().toISOString(), date: todayISO(),
       recId: l.itemId, recName: l.name + (l.size ? ' (' + (fnbSizeOf(l.size) || {}).label + ')' : '') + (l.extras && l.extras.length ? ' + ' + l.extras.map(function (k) { return (fnbExtraOf(k) || {}).label || k; }).join(' + ') : ''),
-      qty: qty, price: unit, cost: cost, total: fnbR2(unit * qty), pay: pay || 'cash',
+      qty: qty, price: unit, cost: cost, total: fnbR2(unit * qty), pay: pay || 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''),
       src: 'fnb', billId: bill.id, table: bill.tableName || '', shift: sh ? sh.id : ''
     };
     DB.sales.push(sale);

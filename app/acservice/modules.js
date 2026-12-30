@@ -430,7 +430,7 @@ function maybeRecordSale(m, rec, status) {
   if (already) return false;
   DB.sales.push({
     id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: rec.id,
-    recName: mtitle(m, rec), qty: 1, price: price, cost: 0, total: price, pay: 'cash', src: (m.t === 'appt' ? 'appt' : 'job')
+    recName: mtitle(m, rec), qty: 1, price: price, cost: 0, total: price, pay: 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''), src: (m.t === 'appt' ? 'appt' : 'job')
   });
   return true;
 }

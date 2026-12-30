@@ -110,7 +110,7 @@ function receiptHTML(saleId) {
   var stt = DB.settings || {};
   return '<div class="receipt"><h2>' + esc(stt.name || D().name) + '</h2>' +
     '<div>' + esc(stt.address || '') + (stt.phone ? ' · ' + esc(stt.phone) : '') + '</div><hr>' +
-    '<div>إيصال: ' + esc(String(s.id).slice(-6)) + '</div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
+    '<div><b>فاتورة رقم: ' + esc(invSeqOf(s)) + '</b></div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
     '<div>' + esc(s.recName) + '</div><hr>' +
     '<div>' + arNum(s.qty) + ' × ' + money(s.price) + '</div><hr><div><b>الإجمالي: ' + money(s.total) + '</b></div>' +
     '<div>' + payLabel(s.pay) + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';

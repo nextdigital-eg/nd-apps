@@ -31,6 +31,29 @@ function payLabel(p) {
   if (p === 'instapay') return 'مدفوع إنستاباي';
   return 'مدفوع كاش';
 }
+/* ---------- ترقيم الفواتير التسلسلي ----------
+   الرقم بيتحفظ في DB.meta.noNext فمش بيرجع لأول رقم بعد إعادة التحميل،
+   وبيتحسب من آخر رقم مستخدم في المبيعات كمان (لو البيانات اتسترجعت). */
+function invSeqNext() {
+  var c = (typeof billCfg === 'function') ? billCfg() : { prefix: 'INV-', pad: 4, start: 1 };
+  DB.meta = DB.meta || {};
+  DB.meta.noNext = DB.meta.noNext || {};
+  var key = '__invseq';
+  var stored = DB.meta.noNext[key] != null ? num(DB.meta.noNext[key]) : 0;
+  var max = 0;
+  (DB.sales || []).forEach(function (s) {
+    var d = String(s.no || '').replace(/[^0-9]/g, '');
+    if (d) max = Math.max(max, num(d));
+  });
+  var n = Math.max(stored, max + 1, num(c.start) || 1);
+  DB.meta.noNext[key] = n + 1;
+  var pad = num(c.pad) || 4, s2 = String(n);
+  while (s2.length < pad) s2 = '0' + s2;
+  return (c.prefix || 'INV-') + s2;
+}
+function invSeqOf(s) {
+  return (s && s.no) ? String(s.no) : '—';
+}
 function shiftCashSales(sh) {
   return sum(DB.sales.filter(function (s) { return s.shift === sh.id && s.pay === 'cash'; }), function (s) { return s.total; });
 }

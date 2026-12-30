@@ -311,7 +311,7 @@ function onClick(e) {
       if (!pr.ok) { showErr('sale-msg', pr.err); return; }
       if (q.value > qtyOf(r)) { showErr('sale-msg', 'المتاح ' + arNum(qtyOf(r)) + ' بس'); return; }
       var pay = $('#f-pay').value, sh2 = shiftOpen();
-      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round(q.value * pr.value * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '' };
+      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round(q.value * pr.value * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext() };
       DB.sales.push(sale);
       r[st().qty || 'qty'] = Math.round((qtyOf(r) - q.value) * 100) / 100;
       save(); closeSheet(); render();
