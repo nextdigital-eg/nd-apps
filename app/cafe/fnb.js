@@ -472,16 +472,19 @@ function fnbMenuSheet(billId) {
       return '<div class="list-row" data-a="fnb-pick" data-id="' + attr(billId + '|' + r.id) + '">' +
         '<div class="l-main"><div class="l-title">' + esc(fnbItemName(r)) + '</div><div class="l-sub">' + money(fnbItemPrice(r)) + '</div></div>' +
         '<span class="btn sm primary" aria-hidden="true">أضف</span></div>';
-    }).join('') : '<div class="empty">مفيش صنف بالاسم ده</div>') + '</div>' +
+    }).join('') : '<div class="empty">' + (mrecs(menu.k).length ? 'مفيش صنف بالاسم ده' : 'لسه مفيش أصناف — ضيفهم من تاب «الأصناف»') + '</div>') + '</div>' +
     '<div class="btn-row mt8"><button class="btn block" data-a="close-sheet" type="button">قفل</button></div>', 'أضف صنف');
 }
 function fnbAddSheet(billId, itemId) {
   var menu = fnbMenuMod(), r = mrec(menu.k, itemId);
   if (!r) return;
   var sizes = fnbSizes(), extras = fnbExtras();
+  /* الحجم الافتراضي = الحجم اللي مش بيغيّر السعر (وسط)، مش أول حجم في القايمة */
+  var defSizeIdx = 0;
+  for (var si = 0; si < sizes.length; si++) { if (!num(sizes[si].d)) { defSizeIdx = si; break; } }
   openSheet(sheetHead('أضف ' + fnbItemName(r)) +
     (sizes.length ? '<div class="field"><label>الحجم</label><div class="btn-row">' + sizes.map(function (s, i) {
-      return '<button class="btn block' + (i === 0 ? ' primary' : '') + '" data-a="fnb-size" data-id="' + attr(s.k) + '" type="button">' + esc(s.label) +
+      return '<button class="btn block' + (i === defSizeIdx ? ' primary' : '') + '" data-a="fnb-size" data-id="' + attr(s.k) + '" type="button">' + esc(s.label) +
         (num(s.d) ? ' ' + (num(s.d) > 0 ? '+' : '−') + money(Math.abs(num(s.d))) : '') + '</button>';
     }).join('') + '</div></div>' : '') +
     (extras.length ? '<div class="field"><label>إضافات</label>' + extras.map(function (e) {
@@ -735,3 +738,4 @@ function fnbAbout() {
       return '<div class="kv"><span class="k" style="flex:1">' + esc(x) + '</span><span class="v">✓</span></div>';
     }).join('') + '</div></div>';
 }
+
