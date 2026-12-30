@@ -2,7 +2,7 @@
    الترحيل من `workshop.db.v1`: العملاء والعربيات وأوامر الشغل وبنودها. */
 window.DOMAIN = {
   slug: 'workshop',
-  name: 'ورشة برو',
+  name: 'ورشة برو', "demoName": "ورشة ديمو",
   sub: 'أوامر شغل وعربيات وقطع',
   brand: '#b45309',
   brandDark: '#92400e',
