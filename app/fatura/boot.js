@@ -254,7 +254,7 @@ function onClick(e) {
       if (!am.ok) { showErr('pay-msg', am.err); return; }
       if (am.value > t.due) { showErr('pay-msg', 'المستحق ' + money(t.due) + ' بس'); return; }
       var sh = shiftOpen();
-      DB.payments.push({ id: uid('py'), recId: id, amount: am.value, date: $('#f-date').value || todayISO(), note: ($('#f-note').value || '').trim(), shift: sh ? sh.id : '' });
+      DB.payments.push({ id: uid('py'), recId: id, amount: am.value, date: $('#f-date').value || todayISO(), note: ($('#f-note').value || '').trim(), pay: ($('#f-pm') ? $('#f-pm').value : 'cash'), shift: sh ? sh.id : '' });
       save(); closeSheet(); render(); toast('الدفعة اتسجلت');
       break;
     }

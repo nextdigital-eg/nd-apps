@@ -48,6 +48,7 @@ function paySheet(id) {
     '<div class="note mb8">' + esc(recTitle(r)) + ' — المستحق ' + money(t.due) + '</div>' +
     '<div class="field"><label for="f-amount">المبلغ</label><input id="f-amount" inputmode="decimal" value=""></div>' +
     '<div class="field"><label for="f-date">التاريخ</label><input id="f-date" type="date" value="' + todayISO() + '"></div>' +
+    '<div class="field"><label for="f-pm">الدفع</label><select id="f-pm"><option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>' +
     '<div class="field"><label for="f-note">ملاحظة (اختياري)</label><input id="f-note" value=""></div>' +
     '<div id="pay-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="save-pay" data-id="' + attr(id) + '" type="button">حفظ الدفعة</button>' +
@@ -71,7 +72,7 @@ function saleSheet(id, pre) {
     '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(pre.qty != null ? pre.qty : 1) + '"></div>' +
     '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice) + '"></div></div>' +
     '<div id="sale-total" class="total-box"><span>الإجمالي</span><b class="mono">—</b></div>' +
-    '<div class="field"><label for="f-pay">الدفع</label><select id="f-pay"><option value="cash">كاش</option><option value="credit">على الحساب</option></select></div>' +
+    '<div class="field"><label for="f-pay">الدفع</label><select id="f-pay"><option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option><option value="credit">على الحساب</option></select></div>' +
     '<div id="sale-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="save-sale" data-id="' + attr(id) + '" type="button">تم البيع</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'بيع');
@@ -112,7 +113,7 @@ function receiptHTML(saleId) {
     '<div>إيصال: ' + esc(String(s.id).slice(-6)) + '</div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
     '<div>' + esc(s.recName) + '</div><hr>' +
     '<div>' + arNum(s.qty) + ' × ' + money(s.price) + '</div><hr><div><b>الإجمالي: ' + money(s.total) + '</b></div>' +
-    '<div>' + (s.pay === 'credit' ? 'على الحساب' : 'مدفوع كاش') + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
+    '<div>' + payLabel(s.pay) + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
 }
 function toothSheet(patientId, tooth) {
   var m = toothMod();
@@ -156,6 +157,9 @@ function shiftCloseSheet() {
   var exp = shiftExpected();
   return openSheet(sheetHead('تقفيل الوردية') +
     '<div class="kv"><span class="k">المتوقع في الدرج</span><span class="v mono">' + money(exp) + '</span></div>' +
+    '<div class="card tight mt12"><div class="kv"><span class="k">كاش في الدرج (متوقع)</span><span class="v mono">' + money(exp) + '</span></div>' +
+    '<div class="kv"><span class="k">محفظة (فودافون كاش)</span><span class="v mono">' + money(shiftMethodTotal('wallet')) + '</span></div>' +
+    '<div class="kv"><span class="k">إنستاباي</span><span class="v mono">' + money(shiftMethodTotal('instapay')) + '</span></div></div>' +
     '<div class="field mt12"><label for="f-count">عدّ الدرج واكتب المبلغ</label><input id="f-count" inputmode="decimal" value=""></div>' +
     '<div id="shift-diff" class="hintline"></div>' +
     '<div id="shift-msg" class="hintline" role="alert" aria-live="polite"></div>' +

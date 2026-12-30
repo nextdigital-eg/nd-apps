@@ -418,6 +418,23 @@ var I18N_C7 = {
   "المتصفح منع فتح نافذة الطباعة": "The browser blocked the print window"
 };
 for (var _i18c7 in I18N_C7) { if (!I18N_EN[_i18c7]) I18N_EN[_i18c7] = I18N_C7[_i18c7]; }
+var I18N_PAY = {
+  "فودافون كاش": "Vodafone Cash",
+  "إنستاباي": "InstaPay",
+  "محفظة (فودافون كاش)": "Wallet (Vodafone Cash)",
+  "كاش في الدرج (متوقع)": "Cash in drawer (expected)",
+  "محفظة": "Wallet",
+  "الدفع": "Payment",
+  "مدفوع فودافون كاش": "Paid by Vodafone Cash",
+  "مدفوع إنستاباي": "Paid by InstaPay",
+  "مدفوع كاش": "Paid in cash",
+  "على الحساب": "On account",
+  "تحصيل كاش": "Cash collected",
+  "مبيعات": "sales",
+  "تحصيل": "collected"
+};
+for (var _ipay in I18N_PAY) { if (!I18N_EN[_ipay]) I18N_EN[_ipay] = I18N_PAY[_ipay]; }
+
 
 
 function langNow() { return ((DB.settings || {}).lang === 'en') ? 'en' : 'ar'; }

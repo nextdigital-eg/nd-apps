@@ -14,11 +14,29 @@ function shiftStart(opening) {
   save();
   return { ok: true, shift: sh };
 }
+function shiftSalesBy(sh, m) {
+  return sum(DB.sales.filter(function (s) { return s.shift === sh.id && s.pay === m; }), function (s) { return s.total; });
+}
+function shiftPaysBy(sh, m) {
+  return sum(DB.payments.filter(function (p) { return p.shift === sh.id && p.pay === m; }), function (p) { return p.amount; });
+}
+function shiftMethodTotal(m) {
+  var sh = shiftOpen();
+  if (!sh) return 0;
+  return Math.round((shiftSalesBy(sh, m) + shiftPaysBy(sh, m)) * 100) / 100;
+}
+function payLabel(p) {
+  if (p === 'credit') return 'على الحساب';
+  if (p === 'wallet') return 'مدفوع فودافون كاش';
+  if (p === 'instapay') return 'مدفوع إنستاباي';
+  return 'مدفوع كاش';
+}
 function shiftCashSales(sh) {
   return sum(DB.sales.filter(function (s) { return s.shift === sh.id && s.pay === 'cash'; }), function (s) { return s.total; });
 }
 function shiftPayments(sh) {
-  return sum(DB.payments.filter(function (p) { return p.shift === sh.id; }), function (p) { return p.amount; });
+  /* الدرج بياخد الكاش بس — المحفظة والإنستاباي بيتحسبوا في خاناتهم */
+  return sum(DB.payments.filter(function (p) { return p.shift === sh.id && p.pay !== 'wallet' && p.pay !== 'instapay'; }), function (p) { return p.amount; });
 }
 function shiftExpected(sh) {
   sh = sh || shiftOpen();
@@ -37,6 +55,10 @@ function shiftClose(counted) {
   sh.salesCount = DB.sales.filter(function (s) { return s.shift === sh.id; }).length;
   sh.cashSales = Math.round(shiftCashSales(sh) * 100) / 100;
   sh.payments = Math.round(shiftPayments(sh) * 100) / 100;
+  sh.walletSales = Math.round(shiftSalesBy(sh, 'wallet') * 100) / 100;
+  sh.instapaySales = Math.round(shiftSalesBy(sh, 'instapay') * 100) / 100;
+  sh.walletPays = Math.round(shiftPaysBy(sh, 'wallet') * 100) / 100;
+  sh.instapayPays = Math.round(shiftPaysBy(sh, 'instapay') * 100) / 100;
   save();
   return { ok: true, shift: sh };
 }
@@ -47,7 +69,9 @@ function shiftText(sh) {
   lines.push('التاريخ: ' + fullDate(sh.date));
   lines.push('نقدية البداية: ' + money(sh.opening));
   lines.push('كاش مبيعات: ' + money(sh.cashSales || 0) + ' (' + arNum(sh.salesCount || 0) + ' فاتورة)');
-  lines.push('تحصيل: ' + money(sh.payments || 0));
+  lines.push('تحصيل كاش: ' + money(sh.payments || 0));
+  lines.push('محفظة (فودافون كاش): ' + money(sh.walletSales || 0) + ' مبيعات + ' + money(sh.walletPays || 0) + ' تحصيل');
+  lines.push('إنستاباي: ' + money(sh.instapaySales || 0) + ' مبيعات + ' + money(sh.instapayPays || 0) + ' تحصيل');
   lines.push('المتوقع: ' + money(sh.expected));
   lines.push('المعدود: ' + money(sh.counted));
   lines.push('الفرق: ' + (num(sh.diff) === 0 ? 'مطابق' : money(sh.diff)));
