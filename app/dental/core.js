@@ -225,6 +225,11 @@ function debounce(fn, ms) {
 /* ---------- تعريف المجال ---------- */
 function D() { return window.DOMAIN || {}; }
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search);
+/* الديمو بيحمل اسم نشاط محايد — اسم المنتج بتاعنا مش بيظهر جوه الديمو */
+if (DEMO) { try {
+  if (window.DOMAIN) DOMAIN.name = DOMAIN.demoName || 'ديمو';
+  document.title = (window.DOMAIN && DOMAIN.name) || 'ديمو';
+} catch (e0) { } }
 function KEY() { return 'factory.' + D().slug + '.v1' + (DEMO ? '.demo' : ''); }
 function SNAPS() { var k = KEY(); return [k + '.s1', k + '.s2']; }
 function recs() { if (!DB.data[D().record.key]) DB.data[D().record.key] = []; return DB.data[D().record.key]; }
