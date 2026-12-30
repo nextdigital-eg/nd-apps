@@ -70,7 +70,6 @@ var LIC_WRITE_ACTIONS = {
   'save-shop': 1, 'day-prices-save': 1,
   'branch-toggle': 1,
   'users-toggle': 1,
-  'wipe': 1,
 };
 function licGate(a) {
   if (!LIC_WRITE_ACTIONS[a]) return true;
@@ -79,13 +78,13 @@ function licGate(a) {
   return false;
 }
 function licBlockedMsg() {
-  if (licTampered()) return (typeof enNow === 'function' && enNow() ? 'Trial locked because the device date changed. Your data is intact and can still be exported. Your activation code arrives on WhatsApp after payment.' : 'التجربة اتقفلت لأن تاريخ الجهاز اتغيّر. بياناتك زي ما هي وتقدر تنزّلها. كود التفعيل بيوصلك بعد الدفع ' + LIC_WA + '.');
-  return (typeof enNow === 'function' && enNow() ? ('Trial ended after ' + LIC_TRIAL_DAYS + ' days. Your data is intact: you can view and export it, but no new saves. Activation code is on WhatsApp.') : ('التجربة خلصت (' + licAr(LIC_TRIAL_DAYS) + ' أيام). بياناتك زي ما هي وتقدر تشوفها وتنزّلها، بس مفيش حفظ جديد. كود التفعيل ' + LIC_WA + '.'));
+  if (licTampered()) return (typeof enNow === 'function' && enNow() ? 'Trial locked because the device date changed. Your data is intact and can still be exported. Your activation code arrives on WhatsApp after payment.' : 'التجربة اتقفلت لأن تاريخ الجهاز اتغيّر. بياناتك زي ما هي وتقدر تنزّلها. كود التفعيل بيوصلك على واتساب بعد الدفع.');
+  return (typeof enNow === 'function' && enNow() ? ('Trial ended after ' + LIC_TRIAL_DAYS + ' days. Your data is intact: you can view and export it, but no new saves. Activation code is on WhatsApp.') : ('التجربة خلصت (' + licAr(LIC_TRIAL_DAYS) + ' أيام). بياناتك زي ما هي وتقدر تشوفها وتنزّلها، بس مفيش حفظ جديد. كود التفعيل بيوصلك على واتساب بعد الدفع.'));
 }
 function licTrialBanner() {
   if (licActive()) return '';
   if (licTampered() || licDaysLeft() <= 0) return licBlockedMsg();
-  if (licDaysLeft() <= 2) return (typeof enNow === 'function' && enNow() ? (licDaysLeft() + ' days left in your trial. Activation code is on WhatsApp.') : ('فاضل ' + licAr(licDaysLeft()) + ' يوم في التجربة. كود التفعيل ' + LIC_WA + '.'));
+  if (licDaysLeft() <= 2) return (typeof enNow === 'function' && enNow() ? (licDaysLeft() + ' days left in your trial. Activation code is on WhatsApp.') : ('فاضل ' + licAr(licDaysLeft()) + ' يوم في التجربة. كود التفعيل بيوصلك على واتساب بعد الدفع.'));
   return '';
 }
 
@@ -301,7 +300,7 @@ function licCard() {
       ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono">' + esc(l.c) + '</span></div>' +
         (l.n ? '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(l.n) + '</span></div>' : '')
       : '<div class="kv"><span class="k">' + ((typeof enNow === 'function' && enNow()) ? 'Trial remaining' : 'باقي من التجربة') + '</span><span class="v mono">' + ((typeof enNow === 'function' && enNow()) ? (licDaysLeft() + ' of ' + LIC_TRIAL_DAYS + ' days') : (licAr(licDaysLeft()) + ' من ' + licAr(LIC_TRIAL_DAYS) + ' أيام')) + '</span></div>' +
-        '<div class="hintline">' + ((typeof enNow === 'function' && enNow()) ? (LIC_TRIAL_DAYS + '-day trial from first launch. Your activation code arrives on WhatsApp after payment.') : ('التجربة ' + licAr(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك بعد الدفع ' + LIC_WA + '.')) + '</div>') +
+        '<div class="hintline">' + ((typeof enNow === 'function' && enNow()) ? (LIC_TRIAL_DAYS + '-day trial from first launch. Your activation code arrives on WhatsApp after payment.') : ('التجربة ' + licAr(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك على واتساب بعد الدفع.')) + '</div>') +
     '<div class="kv"><span class="k">السعر</span><span class="v mono">' + priceLine() + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="lic-open" type="button">' + (active ? 'تغيير كود التفعيل' : 'إدخال كود التفعيل') + '</button></div>' +
     '<div class="btn-row mt8">' + licWaBtn('اطلب كود التفعيل على واتساب ') + '</div></div></div>';
