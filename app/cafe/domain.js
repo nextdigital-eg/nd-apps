@@ -435,7 +435,7 @@ window.DOMAIN = {
   {
    "k": "raw",
    "t": "stock",
-   "label": "خامات البار",
+   "label": "خامات",
    "one": "خامة",
    "unit": "كجم",
    "home": true,
