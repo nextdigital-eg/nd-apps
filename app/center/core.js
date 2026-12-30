@@ -224,6 +224,21 @@ function debounce(fn, ms) {
 
 /* ---------- تعريف المجال ---------- */
 function D() { return window.DOMAIN || {}; }
+
+/* ---------- حارس التصدير ----------
+   في الديمو أو في التجربة قبل التفعيل: مفيش تصدير ولا كشوف أرقام.
+   الداتا بتتخزن على جهاز صاحب المحل، بس مش بتطلع منه قبل ما يفعّل. */
+function exAllowed() {
+  try { if (typeof DEMO !== 'undefined' && DEMO) return false; } catch (e) { }
+  try { if (typeof licActive === 'function' && !licActive()) return false; } catch (e) { }
+  return true;
+}
+function exBlocked() {
+  try {
+    if (typeof toast === 'function') { toast('التصدير بعد التفعيل — البيانات بتفضل على جهازك.'); return; }
+  } catch (e) { }
+  try { alert('التصدير بعد التفعيل.'); } catch (e) { }
+}
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search);
 /* الديمو بيحمل اسم نشاط محايد — اسم المنتج بتاعنا مش بيظهر جوه الديمو */
 if (DEMO) { try {

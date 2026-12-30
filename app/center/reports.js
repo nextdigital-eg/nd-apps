@@ -183,7 +183,7 @@ function viewReportsSmart() {
   h += '<div class="stat-grid">' +
     '<div class="stat"><div class="k">مبيعات</div><div class="v mono">' + fmtNum(s.revenue) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">تحصيل</div><div class="v mono">' + fmtNum(s.collected) + ' ج.م</div></div>' +
-    '<div class="stat"><div class="k">مصروف</div><div class="v mono">' + fmtNum(s.cost + s.exp) + ' ج.م</div></div>' +
+    '<div class="stat"><div class="k">مصروف (تكلفة + مصروفات)</div><div class="v mono">' + fmtNum(s.cost + s.exp) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">صافي</div><div class="v mono">' + fmtNum(s.net) + ' ج.م</div></div>' +
     '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + fmtNum(s.count) + '</div></div>' +
     '</div>';
@@ -197,7 +197,7 @@ function viewReportsSmart() {
   h += '<div class="sec"><div class="sec-head"><h2>حركة ' + esc(s.rng.short) + '</h2></div><div class="card"><canvas id="rep-chart" class="rep-chart" height="140"></canvas></div></div>';
 
   if (s.topCust.length) {
-    h += '<div class="sec"><div class="sec-head"><h2>أعلى 5 عملاء</h2></div><div class="card tight">' +
+    h += '<div class="sec"><div class="sec-head"><h2>أعلى 5 ' + ((D().record && D().record.label) ? String(D().record.label).replace(/^ال/, '') : 'عملاء') + '</h2></div><div class="card tight">' +
       s.topCust.map(function (x) {
         return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + fmtNum(x.v) + ' ج.م</span></div>';
       }).join('') + '</div></div>';
@@ -273,6 +273,7 @@ function listRowsOf(m, list) {
   return [head].concat(rows);
 }
 function exportListCSV(m, list) {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   var rows = listRowsOf(m, list || mrecs(m.k));
   return download('csv-' + D().slug + '-' + m.k + '-' + todayISO() + '.csv', csvText(rows), 'text/csv;charset=utf-8');
 }
@@ -297,3 +298,4 @@ function backupInfo() {
     : (days === 1 ? 'امبارح' : 'من ' + fmtNum(days) + ' يوم');
   return { days: days, txt: txt, need: days >= 7, at: at };
 }
+

@@ -171,6 +171,7 @@ function modSheet(m) {
   return { name: m.label || m.one, rows: rows };
 }
 function exportSheets() {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   var out = [];
   var s = DB.settings || {};
   out.push({
@@ -228,6 +229,7 @@ function exportSheets() {
   return out;
 }
 function exportXLSX() {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   try {
     var bytes = xlsxBytes(exportSheets());
     var ok = download('بيانات-' + D().slug + '-' + todayISO() + '.xlsx',
@@ -379,6 +381,7 @@ function reportPages() {
   return pages;
 }
 function exportPDF() {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   try {
     if (document.fonts && document.fonts.ready) { /* ننتظر الخطوط لو مش جاهزة */ }
     var pages = reportPages();
@@ -399,6 +402,7 @@ function csvText(rows) {
   }).join('\r\n');
 }
 function exportCSV() {
+  if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   var m = MODS()[0];
   var rows = [mfields(m).map(function (f) { return f.label; })];
   mrecs(m.k).forEach(function (r) {
