@@ -34,8 +34,70 @@
   }
   function label() { return (D().record || {}).label || 'الأصناف'; }
 
+  /* ---------- صور الأصناف ---------- */
+  var DEMO_IMGS = {
+    'قهوة تركي': 'img/turkish.webp',
+    'كابتشينو': 'img/cappuccino.webp',
+    'لاتيه': 'img/latte.webp',
+    'شاي بالنعناع': 'img/minttea.webp',
+    'عصير مانجو': 'img/mango.webp',
+    'كرواسون': 'img/croissant.webp',
+    'تشيز كيك': 'img/cheesecake.webp',
+    'مياه 600 مل': 'img/water.webp',
+    'ساندويتش جبنة': 'img/sandwich.webp',
+    'كيكة شوكولاتة': 'img/choc_cake.webp'
+  };
+  function applyDemoImgs() {
+    if (!DB.demo) return;
+    var changed = false;
+    items().forEach(function (r) {
+      if (r.img) return;
+      var p = DEMO_IMGS[String(r.name || '').trim()];
+      if (p) { r.img = p; changed = true; }
+    });
+    if (changed && typeof save === 'function') save({ quiet: true });
+  }
+  function hueOf(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  /* مصغّرة الصنف: صورة لو موجودة، وإلا مربع بلون وأول حرف — مش أيقونة */
+  window.itemThumb = function (r, big) {
+    var cls = 'it-thumb' + (big ? ' it-thumb-lg' : '');
+    if (r && r.img) return '<span class="' + cls + '"><img src="' + attr(r.img) + '" alt="" loading="lazy"></span>';
+    var ch = String((r && r.name) || '?').trim().charAt(0) || '?';
+    var h = hueOf(r && r.name);
+    return '<span class="' + cls + ' it-letter" style="background:hsl(' + h + ',70%,91%);color:hsl(' + h + ',52%,34%)">' + esc(ch) + '</span>';
+  };
+  var CSS = '.it-thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--brand-soft)}' +
+    '.it-thumb img{width:100%;height:100%;object-fit:cover;display:block}' +
+    '.it-letter{font:800 17px/1 system-ui,sans-serif}' +
+    '.it-photo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
+    '.it-photo .it-thumb{width:64px;height:64px;border-radius:14px;font-size:24px}';
+  function injectCSS() {
+    if (document.getElementById('it-css')) return;
+    var s = document.createElement('style'); s.id = 'it-css'; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+  var PENDING = { set: false, val: '' };
+  function resizeToDataURL(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var max = 360, w = im.width, h = im.height;
+        if (w >= h && w > max) { h = Math.round(h * max / w); w = max; }
+        else if (h > w && h > max) { w = Math.round(w * max / h); h = max; }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        cb(c.toDataURL('image/jpeg', 0.62));
+      };
+      im.onerror = function () { toast('الصورة مش مقروءة', true); };
+      im.src = fr.result;
+    };
+    fr.onerror = function () { toast('مش قادر أقرا الصورة', true); };
+    fr.readAsDataURL(file);
+  }
+
   function rowHTML(r) {
-    return '<div class="list-row">' +
+    return '<div class="list-row">' + window.itemThumb(r) +
       '<div class="l-main"><div class="l-title">' + esc(r.name || '—') + '</div>' +
       '<div class="l-sub">' + esc(bitsOf(r)) + '</div></div>' +
       (isLow(r) ? '<span class="st noshow">قرب يخلص</span>' : '') +
@@ -62,11 +124,17 @@
         (isNumField(f) ? ' inputmode="decimal" autocomplete="off"' : '') +
         ' value="' + attr(v) + '"></div>';
     }).join('');
-    return sheetHead(r ? 'تعديل ' + (r.name || 'صنف') : 'صنف جديد') + body +
+    var photo = '<div class="field"><label>صورة الصنف (اختياري)</label><div class="it-photo">' +
+      '<span id="it-photo-prev">' + window.itemThumb(r, true) + '</span>' +
+      '<input id="it-photo-file" type="file" accept="image/*" class="sr">' +
+      '<button class="btn sm" data-a="it-photo-pick" type="button">اختار صورة</button>' +
+      (r && r.img ? '<button class="btn sm danger" data-a="it-photo-clear" type="button">امسح الصورة</button>' : '') +
+      '</div><div class="hintline">صورة واحدة، بتتصغّر لوحدها وبتتحفظ جوّه التطبيق.</div></div>';
+    return sheetHead(r ? 'تعديل ' + (r.name || 'صنف') : 'صنف جديد') + photo + body +
       '<div class="btn-row mt12"><button class="btn primary block" data-a="it-save" data-id="' + attr(r ? r.id : '') + '" type="button">حفظ</button>' +
       '<button class="btn block" data-a="it-close" type="button">إلغاء</button></div>';
   }
-  function openForm(r) { openSheet(formHTML(r), r ? 'تعديل صنف' : 'صنف جديد'); }
+  function openForm(r) { injectCSS(); PENDING = { set: false, val: '' }; openSheet(formHTML(r), r ? 'تعديل صنف' : 'صنف جديد'); }
 
   function readForm() {
     var out = {}, err = '';
@@ -90,6 +158,7 @@
       items().push(r);
     }
     fields().forEach(function (f) { if (g.v[f.k] !== undefined) r[f.k] = g.v[f.k]; });
+    if (PENDING.set) r.img = PENDING.val;
     r.updatedAt = new Date().toISOString();
     save();
     closeSheet();
@@ -203,6 +272,14 @@
     if (a === 'it-edit') { e.preventDefault(); e.stopPropagation(); openForm(byId(el.getAttribute('data-id'))); return; }
     if (a === 'it-del') { e.preventDefault(); e.stopPropagation(); delItem(el.getAttribute('data-id')); return; }
     if (a === 'it-save') { e.preventDefault(); e.stopPropagation(); saveItem(el.getAttribute('data-id') || ''); return; }
+    if (a === 'it-photo-pick') { e.preventDefault(); e.stopPropagation(); var fi = document.getElementById('it-photo-file'); if (fi) fi.click(); return; }
+    if (a === 'it-photo-clear') {
+      e.preventDefault(); e.stopPropagation();
+      PENDING = { set: true, val: '' };
+      var pv = document.getElementById('it-photo-prev');
+      if (pv) pv.innerHTML = window.itemThumb({ name: (document.querySelector('[data-itf="name"]') || {}).value || '' }, true);
+      return;
+    }
     if (a === 'it-close') { e.preventDefault(); e.stopPropagation(); closeSheet(); return; }
     if (a === 'open-rec' && el.getAttribute('data-mod') === 'items') {
       e.preventDefault(); e.stopPropagation(); closeSheet();
@@ -210,4 +287,20 @@
       return;
     }
   }, true);
+
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || el.id !== 'it-photo-file') return;
+    var f = el.files && el.files[0];
+    if (!f) return;
+    resizeToDataURL(f, function (data) {
+      PENDING = { set: true, val: data };
+      var pv = document.getElementById('it-photo-prev');
+      if (pv) pv.innerHTML = window.itemThumb({ img: data, name: 'صورة' }, true);
+      toast('الصورة اتظبطت — دوس حفظ');
+    });
+  }, false);
+
+  /* صور الديمو بتتزرع مرة واحدة على الأصناف النموذجية */
+  try { injectCSS(); applyDemoImgs(); } catch (e) { }
 })();
