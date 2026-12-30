@@ -507,7 +507,7 @@ function sxMargin(key, def) {
   out.sort(function (a, b) { return b.v - a.v; });
   return '<div class="sec">' + head + sxStats([
     ['متوسط هامش الصنف', sxM(out.reduce(function (a, b) { return a + b.v; }, 0) / out.length) + ' ج.م'],
-    ['إجمالي البيع', sxM(tp) + ' ج.م'],
+    ['قيمة المنيو بسعر البيع', sxM(tp) + ' ج.م'],
     ['إجمالي التكلفة', sxM(tc) + ' ج.م'],
     ['نسبة الهامش', sxPc(tp ? ((tp - tc) / tp) * 100 : 0)]
   ]) + sxBars(out.slice(0, 8), 'ج.م') + '</div>';
