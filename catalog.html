@@ -695,6 +695,7 @@ q.addEventListener('input',function(){ state.v=q.value.trim(); catApply(); });
 if(chips)chips.addEventListener('click',function(e){
   var b=e.target.closest('.cat-chip'); if(!b)return;
   state.sec=b.getAttribute('data-sec'); catApply();
+  var g=document.querySelector('.cat-grid'); if(g&&state.sec!=='all'){var y=g.getBoundingClientRect().top+scrollY-70; if(scrollY<y) scrollTo({top:y,behavior:'smooth'});}
   try{history.replaceState(null,'',state.sec==='all'?location.pathname:'?sec='+state.sec);}catch(err){}
 });
 (function(){var s=new URLSearchParams(location.search).get('sec'); if(s){state.sec=s; catApply();}})();
