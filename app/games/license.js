@@ -4,7 +4,13 @@
      فيه الكود + أول ١٦ حرف من بصمة الجهاز + المنتج + تاريخ الانتهاء.
    - التوكن بيتحقق منه أوفلاين بنفس المفتاح العام، فالعميل الدافع بيكمّل من غير نت.
    - لو السيرفر مش متظبط (LIC_API فاضي) التطبيق بيعتمد على توقيع الكود بس. */
-var LIC_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExn-g-TYcv7sNEQna_y5RYfxXUHJ5LGN7QTAKkquV3fclwZlpyrqDJHRYcQiv8ssJFyY25JrL4agSPhrWnmSPYg';
+/* مفتاحين: القديم (كل كود اتباع قبله لازم يفضل شغال) + مفتاح الشركة الجديد (2026-12-30).
+   التحقق بيجرّب الاتنين — أي كود موقّع بأي واحد فيهم بيتقبل. */
+var LIC_PUBS = [
+  'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExn-g-TYcv7sNEQna_y5RYfxXUHJ5LGN7QTAKkquV3fclwZlpyrqDJHRYcQiv8ssJFyY25JrL4agSPhrWnmSPYg',
+  'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeWSJi8KHeMRNJg1vVzk-tdtxp8HcvK42A826eNe-DDHN0kBuLgUwCd7sVVOL6MeEqzOgAkVQ7qWhCnETfJF06Q'
+];
+var LIC_PUB = LIC_PUBS[0];
 /* مفيش سيرفر افتراضي: التفعيل بيتحقق منه أوفلاين بالتوقيع بس.
    الاستضافة المجانية محجوبة في مصر، وأي نداء شبكة مش لازم أصلًا. لو حبيت تفعّل سيرفر
    اختياري (زي فحص الإلغاء) حطّه في DOMAIN.licApi — والفشل مش بيمنع الفتح. */
@@ -124,9 +130,10 @@ function licB64uToBytes(s) {
   for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-function licKey() {
-  return crypto.subtle.importKey('spki', licB64uToBytes(LIC_PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+function licKeyAt(pub) {
+  return crypto.subtle.importKey('spki', licB64uToBytes(pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
 }
+function licKey() { return licKeyAt(LIC_PUBS[0]); }
 function licVerifySigned(token) {
   /* token = b64u(payload).b64u(sig) — بيرجع {ok, payload} */
   var raw = String(token || '').replace(/\s+/g, '');
@@ -135,9 +142,15 @@ function licVerifySigned(token) {
   var pb, sig, payload;
   try { pb = licB64uToBytes(parts[0]); sig = licB64uToBytes(parts[1]); } catch (e) { return Promise.resolve({ ok: false, err: 'مش مقروء' }); }
   try { payload = JSON.parse(new TextDecoder().decode(pb)); } catch (e) { return Promise.resolve({ ok: false, err: 'مش مقروء' }); }
-  return licKey()
-    .then(function (key) { return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, pb); })
-    .then(function (ok) { return ok ? { ok: true, payload: payload } : { ok: false, err: 'توقيع غلط' }; })
+  /* بنجرّب كل مفتاح في القايمة — القديم والجديد */
+  return Promise.all(LIC_PUBS.map(function (pub) {
+    return licKeyAt(pub)
+      .then(function (key) { return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, pb); })
+      .catch(function () { return false; });
+  }))
+    .then(function (results) {
+      return results.some(Boolean) ? { ok: true, payload: payload } : { ok: false, err: 'توقيع غلط' };
+    })
     .catch(function () { return { ok: false, err: 'مش قادر أتحقق في المتصفح ده' }; });
 }
 function licVerify(code) {
