@@ -389,6 +389,7 @@ window.DOMAIN = {
   "daily": [
    {
     "r": 0,
+    "childName": "هبة عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -397,6 +398,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "childName": "خالد ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -405,6 +407,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "childName": "داليا شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -413,6 +416,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "childName": "كريم فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -421,6 +425,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "childName": "شيماء عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -429,6 +434,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "childName": "طارق ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -437,6 +443,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "childName": "نادية شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -445,6 +452,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "childName": "حسام فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -453,6 +461,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "childName": "إيمان عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -461,6 +470,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "childName": "إسلام ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -469,6 +479,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "childName": "سلمى شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -477,6 +488,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "childName": "شريف فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -485,6 +497,7 @@ window.DOMAIN = {
    },
    {
     "r": 12,
+    "childName": "مي عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -493,6 +506,7 @@ window.DOMAIN = {
    },
    {
     "r": 13,
+    "childName": "عادل ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -501,6 +515,7 @@ window.DOMAIN = {
    },
    {
     "r": 14,
+    "childName": "غادة شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -509,6 +524,7 @@ window.DOMAIN = {
    },
    {
     "r": 15,
+    "childName": "هشام فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -517,6 +533,7 @@ window.DOMAIN = {
    },
    {
     "r": 16,
+    "childName": "نسمة عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -525,6 +542,7 @@ window.DOMAIN = {
    },
    {
     "r": 17,
+    "childName": "أنور ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -533,6 +551,7 @@ window.DOMAIN = {
    },
    {
     "r": 18,
+    "childName": "أسماء شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -541,6 +560,7 @@ window.DOMAIN = {
    },
    {
     "r": 19,
+    "childName": "فؤاد فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -549,6 +569,7 @@ window.DOMAIN = {
    },
    {
     "r": 20,
+    "childName": "سمر عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
@@ -557,6 +578,7 @@ window.DOMAIN = {
    },
    {
     "r": 21,
+    "childName": "صلاح ياسر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
@@ -565,6 +587,7 @@ window.DOMAIN = {
    },
    {
     "r": 22,
+    "childName": "شيرين شريف",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
@@ -573,6 +596,7 @@ window.DOMAIN = {
    },
    {
     "r": 23,
+    "childName": "سعيد فتحي",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
@@ -581,6 +605,7 @@ window.DOMAIN = {
    },
    {
     "r": 0,
+    "childName": "هبة عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
@@ -589,6 +614,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "childName": "خالد ياسر",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
@@ -597,6 +623,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "childName": "داليا شريف",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
@@ -605,6 +632,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "childName": "كريم فتحي",
     "meal": "أكل نص",
     "sleep": "مش نام",
     "mood": "تعبان شوية",
@@ -613,6 +641,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "childName": "شيماء عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
@@ -621,6 +650,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "childName": "طارق ياسر",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
@@ -629,6 +659,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "childName": "نادية شريف",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
@@ -637,6 +668,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "childName": "حسام فتحي",
     "meal": "أكل نص",
     "sleep": "مش نام",
     "mood": "تعبان شوية",
@@ -645,6 +677,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "childName": "إيمان عبد الله",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
@@ -653,6 +686,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "childName": "إسلام ياسر",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
@@ -663,6 +697,7 @@ window.DOMAIN = {
   "pickup": [
    {
     "r": 0,
+    "childName": "هبة عبد الله",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 5",
@@ -671,6 +706,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "childName": "خالد ياسر",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 6",
@@ -679,6 +715,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "childName": "داليا شريف",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 7",
@@ -687,6 +724,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "childName": "كريم فتحي",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 8",
@@ -695,6 +733,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "childName": "شيماء عبد الله",
     "by": "جده — م. سيد",
     "relation": "جد",
     "card": "بطاقة 9",
@@ -703,6 +742,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "childName": "طارق ياسر",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 10",
@@ -711,6 +751,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "childName": "نادية شريف",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 11",
@@ -719,6 +760,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "childName": "حسام فتحي",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 12",
@@ -727,6 +769,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "childName": "إيمان عبد الله",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 13",
@@ -735,6 +778,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "childName": "إسلام ياسر",
     "by": "جده — م. سيد",
     "relation": "جد",
     "card": "بطاقة 14",
@@ -743,6 +787,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "childName": "سلمى شريف",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 15",
@@ -751,6 +796,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "childName": "شريف فتحي",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 16",
@@ -759,6 +805,7 @@ window.DOMAIN = {
    },
    {
     "r": 12,
+    "childName": "مي عبد الله",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 17",
@@ -767,6 +814,7 @@ window.DOMAIN = {
    },
    {
     "r": 13,
+    "childName": "عادل ياسر",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 18",
@@ -777,6 +825,7 @@ window.DOMAIN = {
   "fees": [
    {
     "r": 0,
+    "childName": "هبة عبد الله",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -785,6 +834,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "childName": "خالد ياسر",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -793,6 +843,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "childName": "داليا شريف",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -801,6 +852,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "childName": "كريم فتحي",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -809,6 +861,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "childName": "شيماء عبد الله",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -817,6 +870,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "childName": "طارق ياسر",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -825,6 +879,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "childName": "نادية شريف",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -833,6 +888,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "childName": "حسام فتحي",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -841,6 +897,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "childName": "إيمان عبد الله",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -849,6 +906,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "childName": "إسلام ياسر",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -857,6 +915,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "childName": "سلمى شريف",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -865,6 +924,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "childName": "شريف فتحي",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
