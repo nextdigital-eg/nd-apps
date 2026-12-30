@@ -214,6 +214,13 @@ window.DOMAIN = {
      "k": "issue",
      "label": "ملاحظات الفحص",
      "type": "text"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
     }
    ],
    "wa": "أهلاً {name}، جهازك عند {shop}: {status}. التسليم {due}. القيمة {price}. والضمان بعد التسليم ٣ شهور.",
@@ -260,7 +267,8 @@ window.DOMAIN = {
      "daysAgo": 4
     }
    ],
-   "deviceLabel": "الجهاز"
+   "deviceLabel": "الجهاز",
+   "price": "price"
   },
   {
    "k": "parts",
@@ -286,7 +294,17 @@ window.DOMAIN = {
      "price": 650,
      "supplier": "مورد الشاشات"
     }
-   ]
+   ],
+   "fields": [
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
+    }
+   ],
+   "price": "price"
   },
   {
    "k": "appts",
@@ -305,6 +323,13 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
     }
    ],
    "seed": [
@@ -316,7 +341,8 @@ window.DOMAIN = {
      "service": "استلام الجهاز بعد الفحص",
      "status": "مؤكد"
     }
-   ]
+   ],
+   "price": "price"
   },
   {
    "k": "staff",
@@ -331,7 +357,17 @@ window.DOMAIN = {
      "role": "فني فحص وصيانة",
      "pct": 15
     }
-   ]
+   ],
+   "fields": [
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
+    }
+   ],
+   "price": "price"
   }
  ]
 };

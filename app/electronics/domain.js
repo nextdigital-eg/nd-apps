@@ -249,9 +249,17 @@ window.DOMAIN = {
      "k": "phone",
      "label": "موبايل العميل",
      "type": "tel"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
     }
    ],
-   "deviceLabel": "الجهاز"
+   "deviceLabel": "الجهاز",
+   "price": "price"
   },
   {
    "k": "installs",
@@ -290,8 +298,16 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
     }
-   ]
+   ],
+   "price": "price"
   },
   {
    "k": "parts",
@@ -317,7 +333,17 @@ window.DOMAIN = {
      "price": 450,
      "supplier": "قطع غيار الشاشات"
     }
-   ]
+   ],
+   "fields": [
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
+    }
+   ],
+   "price": "price"
   },
   {
    "k": "units",
@@ -345,8 +371,16 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
     }
-   ]
+   ],
+   "price": "price"
   },
   {
    "k": "staff",
@@ -361,7 +395,17 @@ window.DOMAIN = {
      "role": "فني إلكترونيات",
      "pct": 15
     }
-   ]
+   ],
+   "fields": [
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true,
+     "req": false
+    }
+   ],
+   "price": "price"
   }
  ]
 };
