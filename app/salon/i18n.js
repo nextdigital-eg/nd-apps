@@ -412,6 +412,19 @@ var I18N_PAY = {
   "تحصيل": "collected"
 };
 for (var _ipay in I18N_PAY) { if (!I18N_EN[_ipay]) I18N_EN[_ipay] = I18N_PAY[_ipay]; }
+var I18N_DC = {
+  "تقفيل اليوم": "Close the day",
+  "اقفل يومي": "Close my day",
+  "كاش": "Cash",
+  "فودافون كاش": "Vodafone Cash",
+  "إنستاباي": "InstaPay",
+  "عدد العمليات": "Transactions",
+  "آخر التقفيلات": "Recent day closes",
+  "اتقفل النهاردة قبل كده — الحفظ هيحدّث نفس السجل.": "Already closed today — saving updates the same record.",
+  "تحصيل النهاردة مقسوم بطريقة الدفع. لما تقفل، بيتحفظ كسجل بتاريخه.": "Today's collections split by payment method. Closing saves it as a dated record."
+};
+for (var _idc in I18N_DC) { if (!I18N_EN[_idc]) I18N_EN[_idc] = I18N_DC[_idc]; }
+
 var I18N_INV = {
   "إصدار فاتورة": "Issue invoice",
   "طباعة الفاتورة": "Print invoice",

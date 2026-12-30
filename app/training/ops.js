@@ -160,3 +160,55 @@ function invRecPrint(m, id) {
   if (!r || !r.inv) { toast('مفيش فاتورة للسجل ده', true); return; }
   printHTML(invRecHTML(m, r));
 }
+
+/* ---------- تقفيل اليوم (للتطبيقات اللي ملهاش وردية) ----------
+   بيجمع تحصيل النهاردة مقسوم كاش · محفظة · إنستاباي، وبيتحفظ كسجل بتاريخه. */
+function dayCloseTotals(date) {
+  var d = String(date || todayISO()).slice(0, 10);
+  var out = { cash: 0, wallet: 0, instapay: 0, count: 0, total: 0 };
+  function add(m, v) { out[m] += num(v); out.count++; out.total += num(v); }
+  (DB.payments || []).forEach(function (p) {
+    if (String(p.date || '').slice(0, 10) !== d) return;
+    add(p.pay === 'wallet' ? 'wallet' : (p.pay === 'instapay' ? 'instapay' : 'cash'), p.amount);
+  });
+  (DB.sales || []).forEach(function (s) {
+    if (String(s.date || '').slice(0, 10) !== d) return;
+    if (s.pay === 'credit') return;
+    add(s.pay === 'wallet' ? 'wallet' : (s.pay === 'instapay' ? 'instapay' : 'cash'), s.total);
+  });
+  out.cash = Math.round(out.cash * 100) / 100;
+  out.wallet = Math.round(out.wallet * 100) / 100;
+  out.instapay = Math.round(out.instapay * 100) / 100;
+  out.total = Math.round(out.total * 100) / 100;
+  return out;
+}
+function dayCloses() { if (!Array.isArray(DB.dayCloses)) DB.dayCloses = []; return DB.dayCloses; }
+function dayCloseOf(d) { return dayCloses().filter(function (x) { return x.date === String(d).slice(0, 10); })[0] || null; }
+function dayCloseSave() {
+  var d = todayISO(), t = dayCloseTotals(d), rec = dayCloseOf(d);
+  if (!rec) { rec = { id: uid('dc'), date: d }; dayCloses().push(rec); }
+  rec.cash = t.cash; rec.wallet = t.wallet; rec.instapay = t.instapay;
+  rec.count = t.count; rec.total = t.total; rec.at = new Date().toISOString();
+  save();
+  return rec;
+}
+function dayCloseSheet() {
+  var d = todayISO(), t = dayCloseTotals(d), prev = dayCloseOf(d);
+  var hist = dayCloses().slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 6);
+  openSheet(sheetHead('تقفيل اليوم') +
+    '<div class="note mb8">تحصيل النهاردة مقسوم بطريقة الدفع. لما تقفل، بيتحفظ كسجل بتاريخه.</div>' +
+    '<div class="card"><div class="kv"><span class="k">كاش</span><span class="v mono">' + money(t.cash) + '</span></div>' +
+    '<div class="kv"><span class="k">فودافون كاش</span><span class="v mono">' + money(t.wallet) + '</span></div>' +
+    '<div class="kv"><span class="k">إنستاباي</span><span class="v mono">' + money(t.instapay) + '</span></div>' +
+    '<div class="kv"><span class="k">عدد العمليات</span><span class="v mono">' + arNum(t.count) + '</span></div>' +
+    '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(t.total) + '</b></span></div></div>' +
+    (prev ? '<div class="hintline mt8">اتقفل النهاردة قبل كده — الحفظ هيحدّث نفس السجل.</div>' : '') +
+    (hist.length ? '<div class="sec"><div class="sec-head"><h2>آخر التقفيلات</h2></div><div class="card tight">' +
+      hist.map(function (x) {
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(fullDate(x.date)) + '</div>' +
+          '<div class="l-sub">كاش ' + money(x.cash) + ' · محفظة ' + money(x.wallet) + ' · إنستاباي ' + money(x.instapay) + '</div></div>' +
+          '<span class="mono">' + money(x.total) + '</span></div>';
+      }).join('') + '</div></div>' : '') +
+    '<div class="btn-row"><button class="btn primary block" data-a="day-close-save" type="button">اقفل يومي</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', 'تقفيل اليوم');
+}

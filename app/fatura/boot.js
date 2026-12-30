@@ -92,6 +92,13 @@ function onClick(e) {
     return true;
   }
   if (a === 'inv-rec-print') { invRecPrint(modOf(mk || UI.mod), id); return true; }
+  if (a === 'day-close') { dayCloseSheet(); return true; }
+  if (a === 'day-close-save') {
+    var _dc = dayCloseSave();
+    closeSheet(); render();
+    toast('اتقفل يوم ' + fullDate(_dc.date) + ' — ' + money(_dc.total));
+    return true;
+  }
   if (a === 'sx-tab') { UI.tab = 'sx'; UI.rec = null; UI.mod = ''; render(); return true; }
   if (a === 'stmts') { stmtListSheet(); return true; }
   if (a === 'stmt') { stmtSheet(id); return true; }

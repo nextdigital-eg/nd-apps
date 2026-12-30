@@ -568,7 +568,8 @@ function viewHomeSingle(m) {
   var _tools = '<div class="sec tools-sec"><div class="sec-head"><h2>أدوات سريعة</h2></div><div class="card"><div class="btn-row">' +
     '<button class="btn primary block" data-a="new-rec" data-id="' + attr(m.k) + '" type="button">+ ' + esc(m.one || 'سجل جديد') + '</button>' +
     '<button class="btn soft block" data-a="mod" data-id="' + attr(m.k) + '" type="button">' + esc(m.label) + '</button>' +
-    (hasDailyPrice() ? '<button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button>' : '') + '</div></div></div>';
+    (hasDailyPrice() ? '<button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button>' : '') +
+    (hasShift() ? '' : '<button class="btn ok block" data-a="day-close" type="button">اقفل يومي</button>') + '</div></div></div>';
   var _shift = '';
   if (hasShift()) {
     var sh = shiftOpen();
