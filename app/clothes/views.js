@@ -444,7 +444,7 @@ function attModule() {
 function attCountLine(m) {
   var all = attTodayAll(), n = mrecs(m.k).length, c = { present: 0, late: 0, absent: 0 };
   all.forEach(function (a) { var k = a.s || 'present'; if (c[k] != null) c[k]++; });
-  if (!all.length) return 'مفيش تسجيل النهاردة من ' + arNum(n);
+  if (!all.length) return (typeof enNow === 'function' && enNow()) ? ('Nothing logged today since ' + n) : ('مفيش تسجيل النهاردة من ' + arNum(n));
   var bits = [];
   if (c.present) bits.push(fmtNum(c.present) + ' حاضر');
   if (c.late) bits.push(fmtNum(c.late) + ' متأخر');
