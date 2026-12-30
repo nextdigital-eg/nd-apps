@@ -538,7 +538,7 @@ function onClick(e) {
       openSheet(sheetHead('تقفيل الوردية') +
         '<div class="kv"><span class="k">المتوقع</span><span class="v mono">' + money(sh3.expected) + '</span></div>' +
         '<div class="kv"><span class="k">المعدود</span><span class="v mono">' + money(sh3.counted) + '</span></div>' +
-        '<div class="kv"><span class="k">الفرق</span><span class="v mono">' + (num(sh3.diff) === 0 ? 'مطابق' : money(sh3.diff)) + '</span></div>' +
+        '<div class="kv"><span class="k">الفرق</span><span class="v mono" style="color:' + (num(sh3.diff) > 0 ? '#0f766e' : (num(sh3.diff) < 0 ? '#b91c1c' : '')) + '">' + (num(sh3.diff) === 0 ? 'مطابق' : ((num(sh3.diff) > 0 ? 'زيادة ' : 'عجز ') + money(Math.abs(num(sh3.diff))))) + '</span></div>' +
         '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-wa" data-id="' + attr(sh3.id) + '" type="button">ابعت التقفيل على واتساب</button>' +
         '<button class="btn block" data-a="close-sheet" type="button">تم</button></div>', 'تقفيل الوردية');
       break;
@@ -874,7 +874,7 @@ function onChange(e) {
   if (el.dataset.a === 'shift-count-input') {
     var exp = shiftExpected(), c = num(el.value);
     var d = document.getElementById('shift-diff');
-    if (d) d.innerHTML = 'الفرق: <b>' + (el.value === '' ? '—' : (Math.round((c - exp) * 100) / 100 === 0 ? 'مطابق' : ((c - exp) > 0 ? '<span style="color:#0f766e">زيادة ' : '<span style="color:#b91c1c">عجز ') + money(Math.abs(c - exp)) + '</span>')) + '</b>';
+    if (d) d.innerHTML = 'الفرق: <b>' + (el.value === '' ? '—' : (Math.round((c - exp) * 100) / 100 === 0 ? 'مطابق' : money(c - exp))) + '</b>';
   }
 }
 var _searchRender = debounce(function () { render(true); }, 140);
