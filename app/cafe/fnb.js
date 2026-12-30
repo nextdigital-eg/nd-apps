@@ -449,12 +449,19 @@ function fnbRecipesView() {
 /* ============================================================
    الشيتات (النوافذ)
    ============================================================ */
+function fnbNormPickup(v) {
+  v = String(v || '').trim().replace(/[\u0660-\u0669]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).replace(/\s+/g, '');
+  var m = v.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return fnbDefaultPickup();
+  var h = Math.min(23, parseInt(m[1], 10)), mi = Math.min(59, parseInt(m[2], 10));
+  return pad(h) + ':' + pad(mi);
+}
 function fnbNewBillSheet(tableId) {
   var tm = fnbTablesMod();
   var t = tm && tableId ? mrec(tm.k, tableId) : null;
   openSheet(sheetHead(t ? fnbT('bill') + ' ' + mtitle(tm, t) : fnbT('newOrder')) +
     '<div class="field"><label for="fb-g">عدد الأفراد</label><input id="fb-g" inputmode="numeric" value="' + (t ? attr(num(t.seats) || 1) : '1') + '"></div>' +
-    (t ? '' : '<div class="field"><label for="fb-p">وقت الاستلام</label><input id="fb-p" type="time" value="' + attr(fnbDefaultPickup()) + '"></div>') +
+    (t ? '' : '<div class="field"><label for="fb-p">وقت الاستلام (٢٤ ساعة)</label><input id="fb-p" type="text" inputmode="numeric" dir="ltr" placeholder="14:30" value="' + attr(fnbDefaultPickup()) + '"></div>') +
     '<div class="field"><label for="fb-w">الويتر (اختياري)</label><input id="fb-w" value=""></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="fnb-new-do" data-id="' + attr(tableId || '') + '" type="button">افتح الفاتورة</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'فاتورة جديدة');
@@ -588,7 +595,7 @@ function fnbAct(a, id, mk, el) {
       var g = num(($('#fb-g') || {}).value) || 1, w = (($('#fb-w') || {}).value || '').trim();
       var tmm = fnbTablesMod(), tname = '';
       if (parts[0] && tmm) { var tr = mrec(tmm.k, parts[0]); tname = tr ? mtitle(tmm, tr) : ''; }
-      var pk = ($('#fb-p') || {}).value || '';
+      var pk = fnbNormPickup(($('#fb-p') || {}).value);
       var b = fnbNewBill({ tableId: parts[0] || '', tableName: tname, guests: g, waiter: w, pickup: pk });
       /* الطاولة تتعلّم إنها مشغولة */
       if (tmm && parts[0] && tmm.statuses && tmm.statuses.length) {
