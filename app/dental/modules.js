@@ -228,6 +228,8 @@ function viewModList(m) {
   var isMain = m.k === ((D().record || {}).key);
   h += '<div class="card tight">' + (shown.length ? shown.map(function (r) {
     var sub = isMain ? subOf(r) : rowSub(m, r);
+    /* تقنيع أي رقم موبايل ظاهر في القايمة وقت الديمو/التجربة */
+    try { if (typeof maskVal === 'function' && !exAllowed()) sub = String(sub).replace(/(01\d{9}|\u0660\u0661[\u0660-\u0669]{9})/g, function (x) { return maskVal(x); }); } catch (e0) { }
     var badge = m.statuses.length ? statusBadge(m, r) : (isMain ? badgeOf(r) : '');
     /* التطبيق يقدر يضيف زر في الصف (زي «كشف حساب ولي الأمر» في السنتر) */
     var extra = '';
