@@ -1,5 +1,5 @@
 /* clothes — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'clothes-stocktake2';
+var CACHE = 'clothes-stocktake2-e1';
 var ASSETS = ["./","index.html","style.css?v=b07a6b","manifest.webmanifest","domain.js?v=b07a6b","core.js?v=b07a6b","license.js?v=b07a6b","modules.js?v=b07a6b","views.js?v=b07a6b","risk.js?v=b07a6b","campaigns.js?v=b07a6b","sheets.js?v=b07a6b","ops.js?v=b07a6b","export.js?v=b07a6b","billing.js?v=b07a6b","status.js?v=b07a6b","approve.js?v=b07a6b","booking.js?v=b07a6b","search.js?v=b07a6b","reports.js?v=b07a6b","users.js?v=b07a6b","members.js?v=b07a6b","dues.js?v=b07a6b","rows.js?v=b07a6b","remind.js?v=b07a6b","branches.js?v=b07a6b","i18n.js?v=b07a6b","store.js?v=b07a6b","sx.js?v=b07a6b","about.js?v=b07a6b","welcome.js?v=b07a6b","stocktake.js?v=1","boot.js?v=b07a6b","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

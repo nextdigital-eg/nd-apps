@@ -1,5 +1,5 @@
 /* officefurniture — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'officefurniture-4aeed8';
+var CACHE = 'officefurniture-4aeed8-e1';
 var ASSETS = ["./","index.html","style.css?v=1965b2","manifest.webmanifest","domain.js?v=1965b2","core.js?v=1965b2","license.js?v=1965b2","modules.js?v=1965b2","views.js?v=1965b2","risk.js?v=1965b2","campaigns.js?v=1965b2","sheets.js?v=1965b2","ops.js?v=1965b2","export.js?v=1965b2","billing.js?v=1965b2","status.js?v=1965b2","approve.js?v=1965b2","booking.js?v=1965b2","search.js?v=1965b2","reports.js?v=1965b2","users.js?v=1965b2","members.js?v=1965b2","dues.js?v=1965b2","rows.js?v=1965b2","remind.js?v=1965b2","branches.js?v=1965b2","i18n.js?v=1965b2","store.js?v=1965b2","sx.js?v=1965b2","about.js?v=1965b2","welcome.js?v=1965b2","boot.js?v=1965b2","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

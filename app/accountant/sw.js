@@ -1,5 +1,5 @@
 /* accountant — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'accountant-pay1';
+var CACHE = 'accountant-pay1-e1';
 var ASSETS = ["./","index.html","style.css?v=eb2faa","manifest.webmanifest","domain.js?v=eb2faa","core.js?v=eb2faa","license.js?v=eb2faa","modules.js?v=eb2faa","views.js?v=eb2faa","risk.js?v=eb2faa","campaigns.js?v=eb2faa","sheets.js?v=eb2faa","ops.js?v=eb2faa","export.js?v=eb2faa","billing.js?v=eb2faa","status.js?v=eb2faa","approve.js?v=eb2faa","booking.js?v=eb2faa","search.js?v=eb2faa","reports.js?v=eb2faa","users.js?v=eb2faa","members.js?v=eb2faa","dues.js?v=eb2faa","rows.js?v=eb2faa","remind.js?v=eb2faa","branches.js?v=eb2faa","i18n.js?v=eb2faa","store.js?v=eb2faa","sx.js?v=eb2faa","about.js?v=eb2faa","welcome.js?v=7fa8c4","payroll.js?v=1","boot.js?v=eb2faa","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

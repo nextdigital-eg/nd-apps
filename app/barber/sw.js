@@ -1,5 +1,5 @@
 /* barber — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'barber-queue1';
+var CACHE = 'barber-queue1-e1';
 var ASSETS = ["./","index.html","style.css?v=c200a4","manifest.webmanifest","domain.js?v=c200a4","core.js?v=c200a4","license.js?v=c200a4","modules.js?v=c200a4","views.js?v=c200a4","risk.js?v=c200a4","campaigns.js?v=c200a4","sheets.js?v=c200a4","ops.js?v=c200a4","export.js?v=c200a4","billing.js?v=c200a4","status.js?v=c200a4","approve.js?v=c200a4","booking.js?v=c200a4","search.js?v=c200a4","reports.js?v=c200a4","users.js?v=c200a4","members.js?v=c200a4","dues.js?v=c200a4","rows.js?v=c200a4","remind.js?v=c200a4","branches.js?v=c200a4","i18n.js?v=c200a4","store.js?v=c200a4","sx.js?v=c200a4","about.js?v=c200a4","welcome.js?v=7fa8c4","queue.js?v=1","boot.js?v=c200a4","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

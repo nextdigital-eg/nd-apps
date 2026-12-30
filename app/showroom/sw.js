@@ -1,5 +1,5 @@
 /* showroom — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'showroom-4aeed8';
+var CACHE = 'showroom-4aeed8-e1';
 var ASSETS = ["./","index.html","style.css?v=a303dc","manifest.webmanifest","domain.js?v=a303dc","core.js?v=a303dc","license.js?v=a303dc","modules.js?v=a303dc","views.js?v=a303dc","risk.js?v=a303dc","campaigns.js?v=a303dc","sheets.js?v=a303dc","ops.js?v=a303dc","export.js?v=a303dc","billing.js?v=a303dc","status.js?v=a303dc","approve.js?v=a303dc","booking.js?v=a303dc","search.js?v=a303dc","reports.js?v=a303dc","users.js?v=a303dc","members.js?v=a303dc","dues.js?v=a303dc","rows.js?v=a303dc","remind.js?v=a303dc","branches.js?v=a303dc","i18n.js?v=a303dc","store.js?v=a303dc","sx.js?v=a303dc","about.js?v=a303dc","welcome.js?v=a303dc","boot.js?v=a303dc","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

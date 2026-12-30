@@ -1,5 +1,5 @@
 /* plumbing — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'plumbing-4aeed8';
+var CACHE = 'plumbing-4aeed8-e1';
 var ASSETS = ["./","index.html","style.css?v=3e8be6","manifest.webmanifest","domain.js?v=3e8be6","core.js?v=3e8be6","license.js?v=3e8be6","modules.js?v=3e8be6","views.js?v=3e8be6","risk.js?v=3e8be6","campaigns.js?v=3e8be6","sheets.js?v=3e8be6","ops.js?v=3e8be6","export.js?v=3e8be6","billing.js?v=3e8be6","status.js?v=3e8be6","approve.js?v=3e8be6","booking.js?v=3e8be6","search.js?v=3e8be6","reports.js?v=3e8be6","users.js?v=3e8be6","members.js?v=3e8be6","dues.js?v=3e8be6","rows.js?v=3e8be6","remind.js?v=3e8be6","branches.js?v=3e8be6","i18n.js?v=3e8be6","store.js?v=3e8be6","sx.js?v=3e8be6","about.js?v=3e8be6","welcome.js?v=3e8be6","boot.js?v=3e8be6","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

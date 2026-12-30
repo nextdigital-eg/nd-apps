@@ -1,5 +1,5 @@
 /* laundry — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'laundry-route1';
+var CACHE = 'laundry-route1-e1';
 var ASSETS = ["./","index.html","style.css?v=5c658f","manifest.webmanifest","domain.js?v=5c658f","core.js?v=5c658f","license.js?v=5c658f","modules.js?v=5c658f","views.js?v=5c658f","risk.js?v=5c658f","campaigns.js?v=5c658f","sheets.js?v=5c658f","ops.js?v=5c658f","export.js?v=5c658f","billing.js?v=5c658f","status.js?v=5c658f","approve.js?v=5c658f","booking.js?v=5c658f","search.js?v=5c658f","reports.js?v=5c658f","users.js?v=5c658f","members.js?v=5c658f","dues.js?v=5c658f","rows.js?v=5c658f","remind.js?v=5c658f","branches.js?v=5c658f","i18n.js?v=5c658f","store.js?v=5c658f","sx.js?v=5c658f","about.js?v=5c658f","welcome.js?v=7fa8c4","route.js?v=1","boot.js?v=5c658f","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

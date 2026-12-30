@@ -1,5 +1,5 @@
 /* electronics — أوفلاين حقيقي. بيتبني أوتوماتيك مع كل نشر. */
-var CACHE = 'electronics-workshop1';
+var CACHE = 'electronics-workshop1-e1';
 var ASSETS = ["./","index.html","style.css?v=1cf090","manifest.webmanifest","domain.js?v=1cf090","core.js?v=1cf090","license.js?v=1cf090","modules.js?v=1cf090","views.js?v=1cf090","risk.js?v=1cf090","campaigns.js?v=1cf090","sheets.js?v=1cf090","ops.js?v=1cf090","export.js?v=1cf090","billing.js?v=1cf090","status.js?v=1cf090","approve.js?v=1cf090","booking.js?v=1cf090","search.js?v=1cf090","reports.js?v=1cf090","users.js?v=1cf090","members.js?v=1cf090","dues.js?v=1cf090","rows.js?v=1cf090","remind.js?v=1cf090","branches.js?v=1cf090","i18n.js?v=1cf090","store.js?v=1cf090","sx.js?v=1cf090","about.js?v=1cf090","welcome.js?v=7fa8c4","workshop.js?v=1","boot.js?v=1cf090","icon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","store-publish.js?v=2","approve.html","book.html","store.html"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
