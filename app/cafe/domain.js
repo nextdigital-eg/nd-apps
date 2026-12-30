@@ -140,7 +140,7 @@ window.DOMAIN = {
     "min": 24
    },
    {
-    "name": "مشروب طاقة",
+    "name": "ساندويتش جبنة",
     "price": 45,
     "cost": 30,
     "qty": 0,
@@ -552,3 +552,4 @@ window.DOMAIN = {
     if (!have.cost) raw.fields.push({ k: 'cost', label: 'تكلفة الوحدة', type: 'num', money: true });
   }
 })();
+
