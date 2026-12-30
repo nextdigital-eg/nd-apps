@@ -258,6 +258,8 @@ window.DOMAIN = {
   "appts": [
    {
     "r": 0,
+    "patientName": "أحمد ياسر",
+    "date": "2026-12-28",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -268,6 +270,8 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "patientName": "سارة شريف",
+    "date": "2026-12-29",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -278,6 +282,8 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "patientName": "محمود فتحي",
+    "date": "2026-12-30",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -288,6 +294,8 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "patientName": "هبة عبد الله",
+    "date": "2026-12-31",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
     "duration": 30,
@@ -298,6 +306,8 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "patientName": "خالد ياسر",
+    "date": "2027-01-01",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
     "duration": 45,
@@ -308,6 +318,8 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "patientName": "داليا شريف",
+    "date": "2027-01-02",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
     "duration": 60,
@@ -318,6 +330,8 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "patientName": "كريم فتحي",
+    "date": "2027-01-03",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -328,6 +342,8 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "patientName": "شيماء عبد الله",
+    "date": "2026-12-28",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -338,6 +354,8 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "patientName": "طارق ياسر",
+    "date": "2026-12-29",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -348,6 +366,8 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "patientName": "نادية شريف",
+    "date": "2026-12-30",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
     "duration": 30,
@@ -358,6 +378,8 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "patientName": "حسام فتحي",
+    "date": "2026-12-31",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
     "duration": 45,
@@ -368,6 +390,8 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "patientName": "إيمان عبد الله",
+    "date": "2027-01-01",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
     "duration": 60,
@@ -378,6 +402,8 @@ window.DOMAIN = {
    },
    {
     "r": 12,
+    "patientName": "إسلام ياسر",
+    "date": "2027-01-02",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -388,6 +414,8 @@ window.DOMAIN = {
    },
    {
     "r": 13,
+    "patientName": "سلمى شريف",
+    "date": "2027-01-03",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -398,6 +426,8 @@ window.DOMAIN = {
    },
    {
     "r": 14,
+    "patientName": "شريف فتحي",
+    "date": "2026-12-28",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -408,6 +438,8 @@ window.DOMAIN = {
    },
    {
     "r": 15,
+    "patientName": "مي عبد الله",
+    "date": "2026-12-29",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
     "duration": 30,
@@ -418,6 +450,8 @@ window.DOMAIN = {
    },
    {
     "r": 16,
+    "patientName": "عادل ياسر",
+    "date": "2026-12-30",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
     "duration": 45,
@@ -428,6 +462,8 @@ window.DOMAIN = {
    },
    {
     "r": 17,
+    "patientName": "غادة شريف",
+    "date": "2026-12-31",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
     "duration": 60,
@@ -438,6 +474,8 @@ window.DOMAIN = {
    },
    {
     "r": 18,
+    "patientName": "هشام فتحي",
+    "date": "2027-01-01",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -448,6 +486,8 @@ window.DOMAIN = {
    },
    {
     "r": 19,
+    "patientName": "نسمة عبد الله",
+    "date": "2027-01-02",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -458,6 +498,8 @@ window.DOMAIN = {
    },
    {
     "r": 20,
+    "patientName": "أنور ياسر",
+    "date": "2027-01-03",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -468,6 +510,8 @@ window.DOMAIN = {
    },
    {
     "r": 21,
+    "patientName": "أسماء شريف",
+    "date": "2026-12-28",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
     "duration": 30,
@@ -478,6 +522,8 @@ window.DOMAIN = {
    },
    {
     "r": 0,
+    "patientName": "أحمد ياسر",
+    "date": "2026-12-29",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
     "duration": 45,
@@ -488,6 +534,8 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "patientName": "سارة شريف",
+    "date": "2026-12-30",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
     "duration": 60,
@@ -498,6 +546,8 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "patientName": "محمود فتحي",
+    "date": "2026-12-31",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -508,6 +558,8 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "patientName": "هبة عبد الله",
+    "date": "2027-01-01",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -518,6 +570,8 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "patientName": "خالد ياسر",
+    "date": "2027-01-02",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -528,6 +582,8 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "patientName": "داليا شريف",
+    "date": "2027-01-03",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
     "duration": 30,
@@ -538,6 +594,8 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "patientName": "كريم فتحي",
+    "date": "2026-12-28",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
     "duration": 45,
@@ -548,6 +606,8 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "patientName": "شيماء عبد الله",
+    "date": "2026-12-29",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
     "duration": 60,
@@ -558,6 +618,8 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "patientName": "طارق ياسر",
+    "date": "2026-12-30",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
     "duration": 30,
@@ -568,6 +630,8 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "patientName": "نادية شريف",
+    "date": "2026-12-31",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
     "duration": 45,
@@ -578,6 +642,8 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "patientName": "حسام فتحي",
+    "date": "2027-01-01",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
     "duration": 60,
@@ -590,6 +656,7 @@ window.DOMAIN = {
   "plans": [
    {
     "r": 0,
+    "patientName": "أحمد ياسر",
     "treatment": "حشو عصب + تاج",
     "teeth": "ضرس ٦ سفلي",
     "doctor": "د. هالة منصور",
@@ -600,6 +667,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "patientName": "سارة شريف",
     "treatment": "تقويم أسنان",
     "teeth": "الفك العلوي",
     "doctor": "د. كريم فؤاد",
@@ -610,6 +678,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "patientName": "محمود فتحي",
     "treatment": "زراعة ضرس",
     "teeth": "ضرس ٧ علوي",
     "doctor": "د. شيماء عادل",
@@ -620,6 +689,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "patientName": "هبة عبد الله",
     "treatment": "تنظيف جير",
     "teeth": "الفك السفلي",
     "doctor": "د. هالة منصور",
@@ -630,6 +700,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "patientName": "خالد ياسر",
     "treatment": "تاج زيركون",
     "teeth": "ضرس ٥ سفلي",
     "doctor": "د. كريم فؤاد",
@@ -640,6 +711,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "patientName": "داليا شريف",
     "treatment": "تبييض أسنان",
     "teeth": "الأسنان الأمامية",
     "doctor": "د. شيماء عادل",
@@ -650,6 +722,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "patientName": "كريم فتحي",
     "treatment": "علاج لثة",
     "teeth": "اللثة العلوية",
     "doctor": "د. هالة منصور",
@@ -660,6 +733,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "patientName": "شيماء عبد الله",
     "treatment": "حشو تجميلي",
     "teeth": "ضرس ٤ سفلي",
     "doctor": "د. كريم فؤاد",
@@ -670,6 +744,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "patientName": "طارق ياسر",
     "treatment": "جسر ٣ وحدات",
     "teeth": "الفك السفلي",
     "doctor": "د. شيماء عادل",
@@ -680,6 +755,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "patientName": "نادية شريف",
     "treatment": "خلع ضرس عقل",
     "teeth": "ضرس ٨ سفلي",
     "doctor": "د. هالة منصور",
@@ -690,6 +766,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "patientName": "حسام فتحي",
     "treatment": "تركيبة متحركة",
     "teeth": "الفك العلوي",
     "doctor": "د. كريم فؤاد",
@@ -700,6 +777,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "patientName": "إيمان عبد الله",
     "treatment": "حشو عصب",
     "teeth": "ضرس ٦ علوي",
     "doctor": "د. شيماء عادل",
@@ -710,6 +788,7 @@ window.DOMAIN = {
    },
    {
     "r": 12,
+    "patientName": "إسلام ياسر",
     "treatment": "حشو عصب + تاج",
     "teeth": "ضرس ٦ سفلي",
     "doctor": "د. هالة منصور",
@@ -720,6 +799,7 @@ window.DOMAIN = {
    },
    {
     "r": 13,
+    "patientName": "سلمى شريف",
     "treatment": "تقويم أسنان",
     "teeth": "الفك العلوي",
     "doctor": "د. كريم فؤاد",
@@ -730,6 +810,7 @@ window.DOMAIN = {
    },
    {
     "r": 14,
+    "patientName": "شريف فتحي",
     "treatment": "زراعة ضرس",
     "teeth": "ضرس ٧ علوي",
     "doctor": "د. شيماء عادل",
@@ -740,6 +821,7 @@ window.DOMAIN = {
    },
    {
     "r": 15,
+    "patientName": "مي عبد الله",
     "treatment": "تنظيف جير",
     "teeth": "الفك السفلي",
     "doctor": "د. هالة منصور",
@@ -750,6 +832,7 @@ window.DOMAIN = {
    },
    {
     "r": 16,
+    "patientName": "عادل ياسر",
     "treatment": "تاج زيركون",
     "teeth": "ضرس ٥ سفلي",
     "doctor": "د. كريم فؤاد",
@@ -760,6 +843,7 @@ window.DOMAIN = {
    },
    {
     "r": 17,
+    "patientName": "غادة شريف",
     "treatment": "تبييض أسنان",
     "teeth": "الأسنان الأمامية",
     "doctor": "د. شيماء عادل",
@@ -770,6 +854,7 @@ window.DOMAIN = {
    },
    {
     "r": 18,
+    "patientName": "هشام فتحي",
     "treatment": "علاج لثة",
     "teeth": "اللثة العلوية",
     "doctor": "د. هالة منصور",
@@ -780,6 +865,7 @@ window.DOMAIN = {
    },
    {
     "r": 19,
+    "patientName": "نسمة عبد الله",
     "treatment": "حشو تجميلي",
     "teeth": "ضرس ٤ سفلي",
     "doctor": "د. كريم فؤاد",
@@ -790,6 +876,7 @@ window.DOMAIN = {
    },
    {
     "r": 20,
+    "patientName": "أنور ياسر",
     "treatment": "جسر ٣ وحدات",
     "teeth": "الفك السفلي",
     "doctor": "د. شيماء عادل",
@@ -800,6 +887,7 @@ window.DOMAIN = {
    },
    {
     "r": 21,
+    "patientName": "أسماء شريف",
     "treatment": "خلع ضرس عقل",
     "teeth": "ضرس ٨ سفلي",
     "doctor": "د. هالة منصور",
@@ -812,6 +900,7 @@ window.DOMAIN = {
   "rx": [
    {
     "r": 0,
+    "patientName": "أحمد ياسر",
     "name": "أوجمنتين ١ جم",
     "dose": "قرص كل ١٢ ساعة",
     "days": 5,
@@ -820,6 +909,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
+    "patientName": "سارة شريف",
     "name": "بروفين ٤٠٠",
     "dose": "قرص عند الألم",
     "days": 3,
@@ -828,6 +918,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
+    "patientName": "محمود فتحي",
     "name": "كيتوفان",
     "dose": "قرص كل ٨ ساعات",
     "days": 4,
@@ -836,6 +927,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
+    "patientName": "هبة عبد الله",
     "name": "فلاجيل ٥٠٠",
     "dose": "قرص كل ٨ ساعات",
     "days": 7,
@@ -844,6 +936,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
+    "patientName": "خالد ياسر",
     "name": "زيثروماكس ٥٠٠",
     "dose": "قرص يوميًا",
     "days": 3,
@@ -852,6 +945,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
+    "patientName": "داليا شريف",
     "name": "بنادول إكسترا",
     "dose": "قرص عند اللزوم",
     "days": 5,
@@ -860,6 +954,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
+    "patientName": "كريم فتحي",
     "name": "موتيليوم",
     "dose": "قرص قبل الأكل",
     "days": 3,
@@ -868,6 +963,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
+    "patientName": "شيماء عبد الله",
     "name": "ديكلوفيناك جيل",
     "dose": "دهان مرتين يوميًا",
     "days": 7,
@@ -876,6 +972,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
+    "patientName": "طارق ياسر",
     "name": "أوجمنتين ١ جم",
     "dose": "قرص كل ١٢ ساعة",
     "days": 5,
@@ -884,6 +981,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
+    "patientName": "نادية شريف",
     "name": "بروفين ٤٠٠",
     "dose": "قرص عند الألم",
     "days": 3,
@@ -892,6 +990,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
+    "patientName": "حسام فتحي",
     "name": "كيتوفان",
     "dose": "قرص كل ٨ ساعات",
     "days": 4,
@@ -900,6 +999,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
+    "patientName": "إيمان عبد الله",
     "name": "فلاجيل ٥٠٠",
     "dose": "قرص كل ٨ ساعات",
     "days": 7,
@@ -908,6 +1008,7 @@ window.DOMAIN = {
    },
    {
     "r": 12,
+    "patientName": "إسلام ياسر",
     "name": "زيثروماكس ٥٠٠",
     "dose": "قرص يوميًا",
     "days": 3,
@@ -916,6 +1017,7 @@ window.DOMAIN = {
    },
    {
     "r": 13,
+    "patientName": "سلمى شريف",
     "name": "بنادول إكسترا",
     "dose": "قرص عند اللزوم",
     "days": 5,
@@ -924,6 +1026,7 @@ window.DOMAIN = {
    },
    {
     "r": 14,
+    "patientName": "شريف فتحي",
     "name": "موتيليوم",
     "dose": "قرص قبل الأكل",
     "days": 3,
@@ -932,6 +1035,7 @@ window.DOMAIN = {
    },
    {
     "r": 15,
+    "patientName": "مي عبد الله",
     "name": "ديكلوفيناك جيل",
     "dose": "دهان مرتين يوميًا",
     "days": 7,
@@ -940,6 +1044,7 @@ window.DOMAIN = {
    },
    {
     "r": 16,
+    "patientName": "عادل ياسر",
     "name": "أوجمنتين ١ جم",
     "dose": "قرص كل ١٢ ساعة",
     "days": 5,
@@ -948,6 +1053,7 @@ window.DOMAIN = {
    },
    {
     "r": 17,
+    "patientName": "غادة شريف",
     "name": "بروفين ٤٠٠",
     "dose": "قرص عند الألم",
     "days": 3,
@@ -956,6 +1062,7 @@ window.DOMAIN = {
    },
    {
     "r": 18,
+    "patientName": "هشام فتحي",
     "name": "كيتوفان",
     "dose": "قرص كل ٨ ساعات",
     "days": 4,
@@ -964,6 +1071,7 @@ window.DOMAIN = {
    },
    {
     "r": 19,
+    "patientName": "نسمة عبد الله",
     "name": "فلاجيل ٥٠٠",
     "dose": "قرص كل ٨ ساعات",
     "days": 7,
@@ -972,6 +1080,7 @@ window.DOMAIN = {
    },
    {
     "r": 20,
+    "patientName": "أنور ياسر",
     "name": "زيثروماكس ٥٠٠",
     "dose": "قرص يوميًا",
     "days": 3,
@@ -980,6 +1089,7 @@ window.DOMAIN = {
    },
    {
     "r": 21,
+    "patientName": "أسماء شريف",
     "name": "بنادول إكسترا",
     "dose": "قرص عند اللزوم",
     "days": 5,
@@ -1080,9 +1190,12 @@ window.DOMAIN = {
  "mods": [
   {
    "k": "appts",
-   "t": "sched",
+   "t": "appt",
+   "date": "date",
    "label": "المواعيد",
    "one": "ميعاد",
+   "title": "patientName",
+   "sub": "doctor",
    "home": true,
    "homeTitle": "مواعيد النهاردة",
    "hint": "بالوقت — ومنع التعارض",
@@ -1104,6 +1217,14 @@ window.DOMAIN = {
     }
    ],
    "fields": [
+    {
+     "k": "patientName",
+     "label": "المريض"
+    },
+    {
+     "k": "time",
+     "label": "الميعاد"
+    },
     {
      "k": "doctor",
      "label": "الدكتور"
@@ -1130,6 +1251,8 @@ window.DOMAIN = {
    "t": "flow",
    "label": "خطط العلاج",
    "one": "خطة",
+   "title": "patientName",
+   "sub": "treatment",
    "home": true,
    "homeTitle": "خطط بانتظار موافقة",
    "hint": "عرض سعر ← موافقة ← تنفيذ",
