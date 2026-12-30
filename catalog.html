@@ -34,7 +34,19 @@
     <p style="margin:0;color:#334155">بياناتك على جهازك — مفيش سيرفر بيشوفها.</p>
   </div>
 
-  <div class="cat-search">
+  <div class="cat-chips" id="catChips" role="tablist" aria-label="قطاعات الأنشطة">
+    <button class="cat-chip on" data-sec="all" type="button">الكل <b>67</b></button>
+    <button class="cat-chip" data-sec="food" type="button">مطاعم وكافيهات <b>12</b></button>
+    <button class="cat-chip" data-sec="retail" type="button">تجزئة ومحلات <b>19</b></button>
+    <button class="cat-chip" data-sec="health" type="button">عيادات وصحة <b>8</b></button>
+    <button class="cat-chip" data-sec="services" type="button">خدمات وصيانة <b>11</b></button>
+    <button class="cat-chip" data-sec="education" type="button">تعليم وحضانات <b>7</b></button>
+    <button class="cat-chip" data-sec="beauty" type="button">تجميل وعناية <b>4</b></button>
+    <button class="cat-chip" data-sec="office" type="button">مكاتب وشركات <b>4</b></button>
+    <button class="cat-chip" data-sec="fitness" type="button">رياضة وجيم <b>1</b></button>
+    <button class="cat-chip" data-sec="system" type="button">أنظمة متكاملة <b>1</b></button>
+    </div>
+    <div class="cat-search">
     <input id="q" type="search" placeholder="دوّر على نشاطك… مثال: صيدلية" aria-label="بحث في التطبيقات">
     <p class="note" id="cnt">67 تطبيق</p>
   </div>
@@ -686,5 +698,35 @@ q.addEventListener('input',function(){
  var wa=c.querySelector('.cat-wa'); if(!wa||!nm) return;
  wa.href='https://wa.me/201041665487?text='+encodeURIComponent('عايز واحد زي: '+nm.trim()+' — '+ND_ar(ND_price(slug))+' جنيه');
 });}catch(e){}</script>
+
+<script>
+(function(){
+  var chips = document.getElementById('catChips');
+  if (!chips) return;
+  var cards = [].slice.call(document.querySelectorAll('.cat-card'));
+  var countEl = document.querySelector('.cat-count') || document.querySelector('.today');
+  function apply(sec){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (sec === 'all' || c.getAttribute('data-sector') === sec);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    [].forEach.call(chips.querySelectorAll('.cat-chip'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-sec') === sec);
+    });
+    if (countEl) countEl.textContent = shown + ' تطبيق';
+  }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.cat-chip');
+    if (!b) return;
+    apply(b.getAttribute('data-sec'));
+    try { history.replaceState(null, '', b.getAttribute('data-sec') === 'all' ? location.pathname : '?sec=' + b.getAttribute('data-sec')); } catch (err) {}
+  });
+  var q = new URLSearchParams(location.search).get('sec');
+  if (q) apply(q);
+})();
+</script>
+
 </body>
 </html>
