@@ -25,6 +25,12 @@ function normMod(m) {
     o.fields.push({ k: 'status', label: 'الحالة', type: 'status', req: false });
   }
   o.date = o.date || ((o.fields.filter(function (f) { return f.type === 'date'; })[0] || {}).k) || '';
+  /* سعر اختياري: موديول بيعلن سعر (priceLabel أو charge) ومفيهوش حقل فلوس →
+     نضيف حقل «السعر» اختياري عشان السجل يبقى فيه مبلغ يتطبع في الإيصال. */
+  if (!o.fields.some(function (f) { return f.money; }) && (m.priceLabel || m.charge) &&
+      o.t !== 'recur' && o.t !== 'sched' && !o.fields.some(function (f) { return f.k === 'price'; })) {
+    o.fields.push({ k: 'price', label: m.priceLabel || 'القيمة', type: 'num', money: true, req: false });
+  }
   o.price = o.price || ((o.fields.filter(function (f) { return f.money; })[0] || {}).k) || '';
   o.priceLabel = o.priceLabel || 'القيمة';
   o.nav = o.nav !== false;
@@ -478,6 +484,11 @@ function viewModRec(m, id) {
     else shown = v == null || v === '' ? '—' : String(v);
     h += '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v' + (f.type === 'num' || f.money || f.type === 'tel' ? ' mono' : '') + '">' + esc(shown) + '</span></div>';
   });
+  /* الإجمالي المحسوب: سعر × كمية — بيظهر بس لو الاتنين متسجلين */
+  var _qk = ((m.fields || []).filter(function (f) { return f.k === 'qty'; })[0] || {}).k;
+  if (m.price && _qk && num(r[m.price]) > 0 && num(r[_qk]) > 0) {
+    h += '<div class="kv"><span class="k">الإجمالي (' + esc(arNum(num(r[_qk]))) + ' × ' + esc(money(num(r[m.price]))) + ')</span><span class="v mono">' + esc(money(Math.round(num(r[m.price]) * num(r[_qk]) * 100) / 100)) + '</span></div>';
+  }
   h += '</div>';
   if (hasPay() && m.k === (typeof chargeOwnerKey === 'function' ? chargeOwnerKey() : (D().record || {}).key)) {
     var tt = totals(r);
