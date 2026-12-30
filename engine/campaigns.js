@@ -159,7 +159,7 @@ function campRowHTML(c, segKey) {
   var ok = campPhone(c.phone), sent = campLogOf(c.id);
   return '<div class="camp-row">' +
     '<div class="camp-info"><div class="camp-name">' + esc(c.name || 'من غير اسم') + '</div>' +
-    '<div class="camp-meta mono">' + (ok ? esc(ok) : '<span class="bad">رقم غير صالح</span>') + '</div>' +
+    '<div class="camp-meta mono">' + (ok ? esc((typeof maskVal === 'function' && typeof exAllowed === 'function' && !exAllowed()) ? maskVal(ok) : ok) : '<span class="bad">رقم غير صالح</span>') + '</div>' +
     '<div class="camp-meta">' + (c.last ? 'آخر زيارة ' + esc(fullDate(c.last)) : 'مفيش زيارات') +
     (c.due > 0 ? ' · عليه <b class="mono">' + money(c.due) + '</b>' : '') +
     (sent ? ' · <span class="camp-sent">اتبعتله ' + esc(campDayMonth(sent.date)) + '</span>' : '') + '</div></div>' +
