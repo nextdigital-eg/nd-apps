@@ -396,6 +396,29 @@ var I18N_TERMS = {
   'تقارير شركة تنظيف برو': 'Cleaning Co. Pro reports'
 };
 for (var _i18t in I18N_TERMS) { if (!I18N_EN[_i18t]) I18N_EN[_i18t] = I18N_TERMS[_i18t]; }
+var I18N_C7 = {
+  "تشغيل النهاردة": "Today's run",
+  "أوردرات مفتوحة": "Open jobs",
+  "فرق": "Teams",
+  "قيمة الشغل": "Work value",
+  "غرف": "Rooms",
+  "افتح تشغيل النهاردة": "Open today's run",
+  "طباعة خطة اليوم": "Print the day plan",
+  "مفيش شغل مفتوح.": "No open work.",
+  "مفيش شغل مفتوح": "No open work",
+  "ابعت للفريق شغل النهاردة": "Message the team today's work",
+  "غرفة": "room",
+  "شغل النهاردة": "Today's work",
+  "إجمالي": "Total",
+  "العنوان": "Address",
+  "نوع التنظيف": "Cleaning type",
+  "عدد الغرف": "Rooms",
+  "تمام": "OK",
+  "من غير فريق": "No team",
+  "المتصفح منع فتح نافذة الطباعة": "The browser blocked the print window"
+};
+for (var _i18c7 in I18N_C7) { if (!I18N_EN[_i18c7]) I18N_EN[_i18c7] = I18N_C7[_i18c7]; }
+
 
 function langNow() { return ((DB.settings || {}).lang === 'en') ? 'en' : 'ar'; }
 function t(ar) {

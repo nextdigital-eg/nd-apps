@@ -679,6 +679,13 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
+  var _cr = (typeof crStats === 'function') ? crStats() : {jobs:0,teams:0,rooms:0,value:0};
+  h += '<div class="sec"><div class="sec-head"><h2>تشغيل النهاردة</h2><span class="hint">' + arNum(_cr.jobs) + '</span></div><div class="card">' +
+    '<div class="kv"><span class="k">أوردرات مفتوحة</span><span class="v mono">' + arNum(_cr.jobs) + '</span></div>' +
+    '<div class="kv"><span class="k">فرق</span><span class="v mono">' + arNum(_cr.teams) + '</span></div>' +
+    '<div class="kv"><span class="k">غرف</span><span class="v mono">' + arNum(_cr.rooms) + '</span></div>' +
+    '<div class="kv"><span class="k">قيمة الشغل</span><span class="v mono">' + money(_cr.value) + '</span></div>' +
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="cr-sheet" type="button">افتح تشغيل النهاردة</button></div></div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';
