@@ -63,12 +63,29 @@
     return n;
   }
 
+/* اشتراكات بتنتهي: لأي تطبيق عنده تاريخ انتهاء في السجل الرئيسي (جيم مثلاً) */
+  function subsEnding() {
+    var m = (typeof D === 'function') ? (D().record || {}) : {};
+    var f = (m.fields || []).filter(function (x) { return /^(end|expiry|renewal|until|endDate|expiryDate)$/.test(x.k); })[0];
+    if (!f || !m.key) return null;
+    var soon = 0, done = 0;
+    mrecs(m.key).forEach(function (r) {
+      var d = daysTo(r[f.k]);
+      if (d === null) return;
+      if (d < 0) done++; else if (d <= 7) soon++;
+    });
+    return { soon: soon, done: done, key: m.key };
+  }
+
   function domainIndicatorsExtra() {
     var out = [];
     var c = apptConflicts();
     if (c.length) out.push({ t: 'مواعيد متعارضة', n: c.length, mod: c[0].mod, tone: 'noshow' });
     var ns = noShowRate(30);
     if (ns.total >= 5 && ns.pct >= 15) out.push({ t: 'نسبة اللي مبيجيش (٣٠ يوم)', n: ns.pct + '%', mod: (apptMods()[0] || {}).k, tone: 'booked' });
+    var se = subsEnding();
+    if (se && se.soon) out.push({ t: 'اشتراكات بتنتهي (٧ أيام)', n: se.soon, mod: se.key, tone: 'booked' });
+    if (se && se.done) out.push({ t: 'اشتراكات خلصت', n: se.done, mod: se.key, tone: 'noshow' });
     var left = todayLeft();
     if (left) out.push({ t: 'مواعيد فاضلة النهاردة', n: left, mod: (apptMods()[0] || {}).k, tone: 'active' });
     return out;
