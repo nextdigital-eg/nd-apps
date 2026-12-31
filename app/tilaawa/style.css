@@ -328,3 +328,12 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 .fnb-tbl-s{font-size:11px;color:var(--muted)}
 .fnb-chk{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .fnb-chk:last-child{border-bottom:0}
+
+/* topbar-fit: اسم المحل بياخد مساحته */
+.topbar .row-between > div:first-child{flex:1 1 auto;min-width:0}
+.topbar h1{font-size:clamp(15px,4.6vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.topbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.topbar .row-gap{gap:6px;flex:0 0 auto}
+.topbar .row-gap .back{width:34px;height:34px;min-width:34px}
+.topbar .pill{font-size:11px;padding:4px 8px;white-space:nowrap}
+@media (max-width:430px){.topbar{padding:14px 14px 12px}.topbar .pill{display:none}}

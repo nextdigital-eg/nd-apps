@@ -545,6 +545,7 @@ function viewModRec(m, id) {
   if (hasAtt() && m.k === (D().record && D().record.key)) acts += '<button class="btn soft block" data-a="att-toggle" data-id="' + attr(r.id) + '" type="button">' + (isHere(r.id) ? 'إلغاء حضور النهاردة' : 'تسجيل حضور النهاردة') + '</button>';
   var telF = (m.fields || []).filter(function (f) { return f.type === 'tel'; })[0];
   if (telF && r[telF.k]) acts += '<button class="btn block" data-a="rec-wa" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">واتساب</button>';
+  if (st().exp && m.k === (D().record && D().record.key)) acts += '<button class="btn ok block" data-a="recv-batch" data-id="' + attr(r.id) + '" type="button">استلام تشغيلة</button>';
   acts += '<button class="btn block" data-a="edit-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">تعديل</button>';
   modActions(m).forEach(function (x) {
     acts += '<button class="btn block soft" data-a="' + attr(x.a) + '" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">' + esc(x.label) + '</button>';

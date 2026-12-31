@@ -172,6 +172,17 @@ window.DOMAIN = {
    "inDays": 365,
    "barcode": "622001071271",
    "batch": "B-2026-210"
+  },
+  {
+   "name": "عصير مانجو ١ لتر",
+   "barcode": "622001099114",
+   "price": 28,
+   "cost": 20,
+   "qty": 5,
+   "min": 3,
+   "inDays": -8,
+   "supplier": "جهينة",
+   "batch": "B-2025-311"
   }
  ],
  "payments": [

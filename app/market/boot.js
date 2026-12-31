@@ -603,6 +603,9 @@ function onClick(e) {
     case 'export-pdf': exportPDF(); break;
     case 'export-csv': exportCSV(); break;
     case 'edit-shop': shopSheet(); break;
+    case 'recv-batch': recvSheet(mrec(D().record.key, id)); break;
+    case 'recv-save': { var rv = recvDo(id); if (!rv.ok) { toast(rv.err, true); break; } closeSheet(); toast('اتسجلت التشغيلة: +' + arNum(rv.qty)); render(); break; }
+    case 'exp-open': openSheet(sheetHead('تنبيه الصلاحية') + expSheetHTML() + '<div class="btn-row mt12"><button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>', 'تنبيه الصلاحية'); break;
     case 'search-open': searchSheet(); break;
     case 'scan-barcode': {
       if (typeof ndScanBarcode !== 'function') { toast('الماسح مش متاح', true); break; }

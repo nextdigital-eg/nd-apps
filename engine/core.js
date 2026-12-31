@@ -687,7 +687,67 @@ function qtyOf(r) { return num(r[st().qty || 'qty']); }
 function isLow(r) { return hasStock() && qtyOf(r) <= num(r[st().min || 'min']); }
 function expOf(r) { var k = st().exp; return k && r[k] ? daysTo(r[k]) : null; }
 function isExpired(r) { var d = expOf(r); return d !== null && d < 0; }
-function isNearExp(r) { var d = expOf(r); return d !== null && d >= 0 && d <= 60; }
+function isNearExp(r) { var d = expOf(r); return d !== null && d >= 0 && d <= 60; }/* تنبيه الصلاحية — بيظهر أول ما التطبيق يفتح */
+function expiredList() { return recs().filter(isExpired).sort(function (a, b) { return String(a[st().exp]).localeCompare(String(b[st().exp])); }); }
+function expAlertHTML() {
+  var ex = expiredList().length, nr = nearExpList().length;
+  if (!ex && !nr) return '';
+  var bits = [];
+  if (ex) bits.push('<b>' + arNum(ex) + '</b> منتهي الصلاحية');
+  if (nr) bits.push('<b>' + arNum(nr) + '</b> قرب ينتهي');
+  return '<button class="exp-alert" data-a="exp-open" type="button"><span>⚠</span><span>' + bits.join(' · ') + ' — اعرضهم</span></button>';
+}
+/* استلام تشغيلة: بيزود المخزون ويسجّل التشغيلة والصلاحية */
+function recvSheet(r) {
+  var k = st() || {};
+  var expv = String(r[k.exp] || '').slice(0, 10);
+  var html = sheetHead('استلام تشغيلة — ' + recTitle(r)) +
+    '<div class="fld"><label for="rv-qty">الكمية المستلمة</label><input class="inp" id="rv-qty" type="number" inputmode="numeric" value="1"></div>' +
+    '<div class="fld"><label for="rv-batch">رقم التشغيلة</label><input class="inp" id="rv-batch" type="text" value="' + attr(r.batch || '') + '"></div>' +
+    '<div class="fld"><label for="rv-exp">الصلاحية</label><input class="inp" id="rv-exp" type="date" value="' + attr(expv) + '"></div>' +
+    '<div class="fld"><label for="rv-sup">المورد</label><input class="inp" id="rv-sup" type="text" value="' + attr(r.supplier || '') + '"></div>' +
+    '<div class="hint mt8">المخزون الحالي: ' + arNum(qtyOf(r)) + ' · هيزيد بالكمية اللي بتكتبها</div>' +
+    '<div class="btn-row mt12"><button class="btn ok block" data-a="recv-save" data-id="' + attr(r.id) + '" type="button">سجّل التشغيلة</button>' +
+    '<button class="btn soft block" data-a="close-sheet" type="button">إلغاء</button></div>';
+  openSheet(html, 'استلام تشغيلة');
+}
+function recvDo(id) {
+  var k = st() || {};
+  var r = mrec((D().record || {}).key, id);
+  if (!r || !r.id) return { ok: false, err: 'الصنف مش موجود' };
+  var qEl = document.getElementById('rv-qty');
+  var qty = num(qEl ? qEl.value : 0);
+  if (!(qty > 0)) return { ok: false, err: 'الكمية لازم تكون أكبر من صفر' };
+  var exp = (document.getElementById('rv-exp') || {}).value || '';
+  var batch = (document.getElementById('rv-batch') || {}).value || '';
+  var sup = (document.getElementById('rv-sup') || {}).value || '';
+  var qk = k.qty || 'qty';
+  r[qk] = num(r[qk]) + qty;
+  if (exp) { var cur = String(r[k.exp] || '').slice(0, 10); if (!cur || exp < cur) r[k.exp] = exp; }
+  if (batch) r.batch = batch;
+  if (sup) r.supplier = sup;
+  if (!Array.isArray(r.batches)) r.batches = [];
+  r.batches.push({ at: todayISO(), qty: qty, batch: batch, exp: exp });
+  save();
+  return { ok: true, qty: qty, exp: exp };
+}
+function expSheetHTML() {
+  var ex = expiredList(), nr = nearExpList();
+  var key = (D().record || {}).key || '';
+  function rows(list, tone, label) {
+    return list.map(function (r) {
+      return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(key) + '">' +
+        '<div class="l-main"><div class="l-title">' + esc(recTitle(r)) + '</div>' +
+        '<div class="l-sub">' + label + ' ' + esc(fullDate(r[st().exp])) + ' · متاح ' + arNum(qtyOf(r)) + '</div></div>' +
+        '<span class="st ' + tone + '">' + label + '</span></div>';
+    }).join('');
+  }
+  var h = '';
+  if (ex.length) h += '<div class="sec"><div class="sec-head"><h2>منتهي — متباعش</h2><span class="hint">' + arNum(ex.length) + '</span></div><div class="card tight">' + rows(ex, 'late', 'منتهي') + '</div></div>';
+  if (nr.length) h += '<div class="sec"><div class="sec-head"><h2>قرب ينتهي (' + arNum(60) + ' يوم)</h2><span class="hint">' + arNum(nr.length) + '</span></div><div class="card tight">' + rows(nr, 'booked', 'قرب ينتهي') + '</div></div>';
+  if (!h) h = '<div class="empty">مفيش حاجة قرب تنتهي</div>';
+  return h;
+}
 function lowList() { return recs().filter(isLow); }
 function nearExpList() { return recs().filter(isNearExp).sort(function (a, b) { return String(a[st().exp]).localeCompare(String(b[st().exp])); }); }
 function stockValue() { return sum(recs(), function (r) { return qtyOf(r) * num(r[st().cost || 'cost']); }); }
