@@ -70,16 +70,33 @@
   }
   function hueOf(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
   /* مصغّرة الصنف: صورة لو موجودة، وإلا مربع بلون وأول حرف — مش أيقونة */
+  /* أول حرف بشكل محايد بلون الهيدر: الحرف الأول من «إسبريسو» كان بيطلع «!»
+     (ألف بهمزة تحت) والناس بتقراه علامة خطأ — فبنشيل الهمزة والقصر. */
+  function itLetter(nm) {
+    var ch = String(nm || '').trim().charAt(0) || '?';
+    return ch.replace(/[\u0623\u0625\u0622]/, '\u0627').replace(/\u0629/, '\u0647').replace(/\u0649/, '\u064a');
+  }
   window.itemThumb = function (r, big) {
     var cls = 'it-thumb' + (big ? ' it-thumb-lg' : '');
-    if (r && r.img) return '<span class="' + cls + '"><img src="' + attr(r.img) + '" alt="" loading="lazy"></span>';
-    var ch = String((r && r.name) || '?').trim().charAt(0) || '?';
-    var h = hueOf(r && r.name);
-    return '<span class="' + cls + ' it-letter" style="background:hsl(' + h + ',70%,91%);color:hsl(' + h + ',52%,34%)">' + esc(ch) + '</span>';
+    var nm = String((r && r.name) || '');
+    if (r && r.img) return '<span class="' + cls + '" data-n="' + attr(nm) + '"><img src="' + attr(r.img) + '" alt="" loading="lazy"></span>';
+    return '<span class="' + cls + ' it-letter">' + esc(itLetter(nm)) + '</span>';
   };
+  /* صورة بايظة = حرف محايد، مش مربع فاضي بعلامة تحذير */
+  document.addEventListener('error', function (e) {
+    var im = e.target;
+    if (!im || im.tagName !== 'IMG') return;
+    var host = im.parentNode;
+    if (!host || !host.classList || !host.classList.contains('it-thumb')) return;
+    var nm = host.getAttribute('data-n') || '';
+    var sp = document.createElement('span');
+    sp.className = host.className + ' it-letter';
+    sp.textContent = itLetter(nm);
+    if (host.parentNode) host.parentNode.replaceChild(sp, host);
+  }, true);
   var CSS = '.it-thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--brand-soft)}' +
     '.it-thumb img{width:100%;height:100%;object-fit:cover;display:block}' +
-    '.it-letter{font:800 17px/1 system-ui,sans-serif}' +
+    '.it-letter{font:800 17px/1 system-ui,sans-serif;background:var(--brand);color:#fff}' +
     '.it-photo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
     '.it-photo .it-thumb{width:64px;height:64px;border-radius:14px;font-size:24px}';
   function injectCSS() {
