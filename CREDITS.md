@@ -32,3 +32,9 @@
 
 ## ٨) مسارات الأصول في صفحات عرض المنصات
 صفحات `platforms/*/c/*/index.html` كانت بتشاور على أصول بمسار مطلق من جذر الدومين (`/assets/...` و`/fonts/...`)، واللي بيرجع 404 على GitHub Pages لأن الموقع مشروع تحت `/nd-apps/`. اتصلح ٢٩ ديسمبر ٢٠٢٦: ٩١٨ مسار في ١١٨ ملف اتحوّلوا لمسارات نسبية صح، والصور والشعارات وخط Cairo بقوا بيتحمّلوا فعلاً (فحص لايف: صفر صورة مكسورة، Cairo loaded).
+
+## ٨) صور أطباق تطبيق زوزو كيتشن (٣١ ديسمبر ٢٠٢٦)
+صور فوتوغرافية برخصة حرة من ويكيميديا كومنز، مقصوصة مربّعة ومصغّرة عندنا. **مفيش صورة لأي طبق مالقالوش صورة مناسبة** — الطبق بيظهر من غير صورة.
+- `app/zozo-kitchen/img/molokhia.jpg` — «Molokheya Egypt, 2012» — Habib M'henni — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Molokheya_Egypt,_2012.JPG
+- `app/zozo-kitchen/img/omali.jpg` — «Umm Ali» — Miansari66 — CC0 — https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG
+- `app/zozo-kitchen/img/mahshi.jpg` — «Speca te mbushura me mish» (فلفل محشي) — Violetamyftari — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Speca_te_mbushura_me_mish.JPG
