@@ -12,11 +12,11 @@ window.DOMAIN = {
   record: { key: 'items', label: 'الأصناف', one: 'صنف', title: 'name' },
   seed: {
     records: [
-      { name: 'بنادول 24 قرص', price: 45, cost: 32, qty: 40, min: 10, inDays: 420, supplier: 'ابن سينا' },
-      { name: 'أوجمنتين 1 جم', price: 120, cost: 95, qty: 18, min: 6, inDays: 300, supplier: 'النهدي' },
-      { name: 'فولتارين جل', price: 65, cost: 48, qty: 4, min: 8, inDays: 210, supplier: 'ابن سينا' },
-      { name: 'كونجستال', price: 30, cost: 22, qty: 60, min: 15, inDays: 25, supplier: 'سيدلي' },
-      { name: 'فيتامين د 5000', price: 180, cost: 140, qty: 9, min: 5, inDays: 500, supplier: 'النهدي' }
+      { name: 'بنادول 24 قرص', price: 45, cost: 32, qty: 40, min: 10, inDays: 420, supplier: 'ابن سينا', batch: 'B-2026-101', alt: 'بنادول إكسترا' },
+      { name: 'أوجمنتين 1 جم', price: 120, cost: 95, qty: 18, min: 6, inDays: 300, supplier: 'النهدي', batch: 'B-2026-102' },
+      { name: 'فولتارين جل', price: 65, cost: 48, qty: 4, min: 8, inDays: 210, supplier: 'ابن سينا', batch: 'B-2026-103', alt: 'فولتارين أقراص' },
+      { name: 'كونجستال', price: 30, cost: 22, qty: 60, min: 15, inDays: 25, supplier: 'سيدلي', batch: 'B-2026-104', alt: 'كونجستال أطفال' },
+      { name: 'فيتامين د 5000', price: 180, cost: 140, qty: 9, min: 5, inDays: 500, supplier: 'النهدي', batch: 'B-2026-105', alt: 'فيتامين د 1000' }
     ],
     payments: [ { r: 0, amount: 45, daysAgo: 3 }, { r: 3, amount: 30, daysAgo: 1 } ],
     mods: {

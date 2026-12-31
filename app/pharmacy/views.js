@@ -30,8 +30,16 @@ function badgeOf(r) {
 }
 function subOf(r) {
   var parts = [];
+  /* الصيدلية: تشغيلة وصلاحية وبديل — دي الحاجات اللي بتخص الصيدلي */
+  if (hasStock() && isStockMod()) {
+    parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
+    if (r.batch) parts.push('تشغيلة ' + String(r.batch));
+    var exp = r[st().exp || 'exp'];
+    if (exp) parts.push('صلاحية ' + (typeof prettyDate === 'function' ? prettyDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
+    if (r.alt) parts.push('بديل: ' + String(r.alt));
+    return parts.join(' · ');
+  }
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
-  if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
   return parts.join(' · ') || '—';
 }
