@@ -7,6 +7,9 @@
     if (c) return c;
     /* في تطبيقات العافية السجل الرئيسي نفسه هو المرضى (مش جوه MODS).
        السجل الرئيسي بيستخدم key مش k — لازم نطبّعه وإلا mrecs بترجع فاضي. */
+    /* لو السجل الرئيسي فيه كمية/مخزون يبقى ده مش تطبيق مرضى — الباك مالوش لازمة */
+    var qk = (st() || {}).qty || 'qty';
+    if (main.key && (main.fields || []).some(function (f) { return f.k === qk; })) return null;
     if (main.key) return { k: main.key, t: main.t || 'customer', label: main.label, one: main.one, title: main.title || 'name', fields: main.fields || [] };
     return null;
   }
