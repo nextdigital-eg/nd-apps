@@ -74,7 +74,7 @@
     var s = stockPackStats();
     var out = [];
     if (s.overCount) out.push({ t: 'فلوس واقفة في المخزون', n: s.overCount, mod: (packStockMod() || {}).k, tone: 'booked' });
-    if (s.expLoss > 0) out.push({ t: 'خسارة صلاحية متوقعة', n: Math.round(s.expLoss), mod: (packStockMod() || {}).k, tone: 'noshow' });
+    if (s.expLoss > 0) out.push({ t: 'خسارة صلاحية متوقعة', n: money(Math.round(s.expLoss)), mod: (packStockMod() || {}).k, tone: 'noshow' });
     return out;
   }
 
