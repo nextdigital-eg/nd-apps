@@ -74,6 +74,7 @@ var LIC_WRITE_ACTIONS = {
   'shift-open': 1, 'shift-do-open': 1, 'shift-close': 1, 'shift-do-close': 1,
   'camp-cust-save': 1, 'camp-visit': 1, 'camp-del': 1, 'camp-tpl-save': 1, 'camp-open': 1,
   'save-shop': 1, 'day-prices-save': 1,
+  'make-invoice': 1, 'inv-rec-make': 1,
   'branch-toggle': 1,
   'users-toggle': 1,
 };
@@ -355,3 +356,110 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (e) { }
   }, 2000);
 });
+
+/* ---------- القفل الكامل بعد التجربة (موديل هيام — ٣٠ ديسمبر) ----------
+   بعد ٧ أيام التطبيق كله بيتقفل: المنيو والشاشات والكتابة — مش الحفظ بس.
+   شاشة القفل بتحمل رقم صاحب المحل من DB.settings.phone (مش رقمنا)، والتفعيل
+   بيتعمل من الشاشة نفسها، لأن بعد القفل مفيش طريق تاني للتفعيل.
+   الديمو مبيتقفلش أبدًا. */
+function licShopPhone() {
+  try { return String((DB.settings || {}).phone || '').replace(/\D/g, ''); } catch (e) { return ''; }
+}
+function licShopName() {
+  try { return String((DB.settings || {}).name || (D() || {}).name || ''); } catch (e) { return ''; }
+}
+function licFullLocked() {
+  if (typeof DEMO !== 'undefined' && DEMO) return false;
+  if (licActive()) return false;
+  return licDaysLeft() <= 0;
+}
+function licLockMarkup() {
+  var ph = licShopPhone();
+  var shop = licShopName();
+  var wa = ph ? ('https://wa.me/20' + ph.replace(/^0+/, '')) : '';
+  var card = 'max-width:430px;width:100%;background:#fffdf8;border:1px solid #d9d2c5;border-radius:18px;padding:22px;text-align:right';
+  var h = '<div class="lic-lock-all" dir="rtl" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#efe9dd;font-family:\'Noto Sans Arabic\',Tahoma,sans-serif;padding:16px;overflow:auto">' +
+    '<div style="' + card + '">' +
+    '<h2 style="margin:0 0 6px;font-size:20px;font-weight:800">التجربة خلصت</h2>' +
+    '<p style="margin:0 0 14px;font-size:13.5px;line-height:1.95;color:#6b6459">التطبيق اتقفل بعد ' + licAr(LIC_TRIAL_DAYS) + ' أيام تجربة. بياناتك كلها محفوظة زي ما هي — مفيش حاجة اتمسحت.</p>' +
+    (shop ? '<div style="font-size:13.5px;font-weight:700;margin:0 0 4px">' + esc(shop) + '</div>' : '') +
+    (ph
+      ? '<div style="font-size:13px;color:#6b6459;margin:0 0 10px">صاحب المحل: <span dir="ltr" style="font-weight:700;color:#1c1a17">' + esc(ph) + '</span></div>' +
+        '<div style="display:flex;gap:8px;margin:0 0 14px"><a href="tel:' + esc(ph) + '" style="flex:1;text-align:center;text-decoration:none;background:#f1ece1;color:#1c1a17;border-radius:11px;padding:11px;font-size:13px;font-weight:700">اتصل بالمحل</a>' +
+        '<a href="' + wa + '" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:#0f6b52;color:#fff;border-radius:11px;padding:11px;font-size:13px;font-weight:700">واتساب المحل</a></div>'
+      : '<div style="font-size:12.5px;color:#8a3b2e;margin:0 0 12px">رقم المحل مش متسجّل في التطبيق.</div>') +
+    '<div style="border-top:1px solid #e7e0d3;padding-top:12px">' +
+    '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">كود الجهاز</div>' +
+    '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">' +
+    '<code id="liclock-dev" dir="ltr" style="flex:1;background:#f7f4ec;border:1px solid #d9d2c5;border-radius:10px;padding:11px;text-align:center;font-size:18px;letter-spacing:2px">' + esc(licDevice()) + '</code>' +
+    '<button type="button" id="liclock-copy" style="border:0;border-radius:10px;padding:11px 13px;background:#f1ece1;font:inherit;font-size:13px;cursor:pointer">انسخ</button></div>' +
+    '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">معاك كود تفعيل؟ الصقه هنا</div>' +
+    '<input id="liclock-code" dir="ltr" placeholder="..." style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #d9d2c5;border-radius:10px;font:inherit;font-size:13px;margin-bottom:10px">' +
+    '<button type="button" id="liclock-go" style="width:100%;border:0;border-radius:11px;padding:13px;background:#0f6b52;color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer">فعّل التطبيق</button>' +
+    '<p id="liclock-msg" role="alert" aria-live="polite" style="min-height:20px;margin:9px 0 0;font-size:12.5px;color:#8a3b2e"></p>' +
+    '</div>' +
+    '<div style="border-top:1px solid #e7e0d3;margin-top:10px;padding-top:10px;font-size:12px;color:#6b6459">' +
+    'بياناتك ملكك: <button type="button" data-a="backup" style="border:0;background:none;color:#0f6b52;font:inherit;font-weight:700;cursor:pointer;padding:0">نزّل نسخة احتياطية</button>' +
+    '</div>' +
+    '</div></div>';
+  return h;
+}
+function licLockActivate() {
+  var el = document.getElementById('liclock-code');
+  var msg = document.getElementById('liclock-msg');
+  var code = String((el && el.value) || '').trim();
+  var say = function (t) { if (msg) msg.textContent = t; };
+  if (!code) { say('الصق الكود الأول'); return; }
+  say('بنفحص الكود…');
+  licVerify(code).then(function (r) {
+    if (!r.ok) { say(r.err || 'الكود مش مظبوط'); return; }
+    licServerActivate(code, r.payload).then(function (sv) {
+      if (!sv.ok) { say(sv.err || 'مش قادر أفعّل دلوقتي'); return; }
+      licApply(code, r.payload);
+      licCheckToken().then(function (tokOk) {
+        if (!tokOk) {
+          DB.meta.lic = null; try { save(); } catch (e) { }
+          say('التفعيل مش مطابق للكود أو الجهاز.');
+          return;
+        }
+        licUnlockScreen();
+        try { if (typeof render === 'function') render(); } catch (e) { }
+        try { if (typeof toast === 'function') toast('اتفعّل — كود العميل ' + r.payload.c); } catch (e) { }
+      });
+    });
+  });
+}
+function licUnlockScreen() {
+  var d = document.querySelector('.lic-lock-all');
+  if (d && d.parentNode) d.parentNode.removeChild(d);
+  try { document.body.style.overflow = ''; } catch (e) { }
+}
+function licShowFullLock() {
+  if (typeof document === 'undefined' || !document.body) return false;
+  if (!licFullLocked()) return false;
+  if (document.querySelector('.lic-lock-all')) return true;
+  var wrap = document.createElement('div');
+  wrap.innerHTML = licLockMarkup();
+  var node = wrap.firstChild;
+  document.body.appendChild(node);
+  var go = document.getElementById('liclock-go'); if (go) go.onclick = licLockActivate;
+  var cp = document.getElementById('liclock-copy');
+  if (cp) cp.onclick = function () {
+    var dv = licDevice();
+    var done = function () { try { if (typeof toast === 'function') toast('اتنسخ كود الجهاز: ' + dv); } catch (e) { } };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dv).then(done).catch(done);
+      else done();
+    } catch (e) { done(); }
+  };
+  try { document.body.style.overflow = 'hidden'; } catch (e) { }
+  return true;
+}
+(function () {
+  function go() { try { licShowFullLock(); } catch (e) { } }
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 500); setTimeout(go, 2500); });
+    else { setTimeout(go, 500); setTimeout(go, 2500); }
+    document.addEventListener('click', function () { if (document.querySelector('.lic-lock-all')) return; setTimeout(go, 60); }, true);
+  } catch (e) { }
+})();
