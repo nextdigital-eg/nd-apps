@@ -14,6 +14,7 @@ window.DOMAIN = {
     records: [
       { title: 'منة إبراهيم — قص وتصفيف', time: '11:00', price: 250, daysAgo: 0, status: 'booked' },
       { title: 'سارة فؤاد — صبغة كاملة', time: '13:30', price: 700, daysAgo: 0, status: 'booked' },
+      { title: 'دينا سمير — بروتين', time: '13:30', price: 900, daysAgo: 0, status: 'booked' },
       { title: 'هبة سامي — ماني كير', time: '16:00', price: 180, daysAgo: 1, status: 'done' },
       { title: 'نورهان عادل — بروتين', time: '12:00', price: 1200, daysAgo: 3, status: 'done' },
       { title: 'مي محمود — تسريح', time: '18:00', price: 300, daysAgo: 5, status: 'noshow' }
