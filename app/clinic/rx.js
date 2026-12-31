@@ -243,8 +243,12 @@
         try {
           if (m && m.k === 'patients') {
             /* المحرّك أصلًا بيعرض سجلات المريض المرتبطة (ومنها الروشتات) — فبنضيف الزرار بس،
-               من غير ما نكرر القائمة مرتين */
-            html += '<div class="btn-row mt8"><button class="btn primary block" data-a="rx-new" data-id="' + attr(id) + '" type="button">+ روشتة جديدة للمريض ده</button></div>';
+               وبنحطه جنب قسم الروشتات نفسه، مش آخر الصفحة بعد المبيعات */
+            var btn = '<div class="btn-row mb8"><button class="btn primary block" data-a="rx-new" data-id="' + attr(id) + '" type="button">+ روشتة جديدة للمريض ده</button></div>';
+            var anchor = '<div class="sec-head"><h2>الروشتات</h2>';
+            var at = html.indexOf(anchor);
+            if (at >= 0) html = html.slice(0, at) + btn + html.slice(at);
+            else html += btn;
           }
         } catch (e) { }
         return html;
