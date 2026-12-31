@@ -702,9 +702,11 @@ function recvSheet(r) {
   var k = st() || {};
   var expv = String(r[k.exp] || '').slice(0, 10);
   var html = sheetHead('استلام تشغيلة — ' + recTitle(r)) +
-    '<div class="fld"><label for="rv-qty">الكمية المستلمة</label><input class="inp" id="rv-qty" type="number" inputmode="numeric" value="1"></div>' +
+    '<div class="fld"><label for="rv-qty">الكمية المستلمة</label><input class="inp" id="rv-qty" type="number" inputmode="numeric" step="1" value="1"></div>' +
+    '<div class="hint" id="rv-qty-txt">الكمية الافتراضية ١ — غيّرها بالكمية اللي وصلت فعلًا</div>' +
     '<div class="fld"><label for="rv-batch">رقم التشغيلة</label><input class="inp" id="rv-batch" type="text" value="' + attr(r.batch || '') + '"></div>' +
-    '<div class="fld"><label for="rv-exp">الصلاحية</label><input class="inp" id="rv-exp" type="date" value="' + attr(expv) + '"></div>' +
+    '<div class="fld"><label for="rv-exp">الصلاحية</label><input class="inp" id="rv-exp" type="date" lang="ar-EG" value="' + attr(expv) + '"></div>' +
+    '<div class="hint" id="rv-exp-txt">' + (expv ? 'الصلاحية: ' + fullDate(expv) : 'من غير صلاحية — اكتب التاريخ') + '</div>' +
     '<div class="fld"><label for="rv-sup">المورد</label><input class="inp" id="rv-sup" type="text" value="' + attr(r.supplier || '') + '"></div>' +
     '<div class="hint mt8">المخزون الحالي: ' + arNum(qtyOf(r)) + ' · هيزيد بالكمية اللي بتكتبها</div>' +
     '<div class="btn-row mt12"><button class="btn ok block" data-a="recv-save" data-id="' + attr(r.id) + '" type="button">سجّل التشغيلة</button>' +

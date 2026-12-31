@@ -898,6 +898,8 @@ var _sellRender = debounce(function () {
   if (box) { box.focus(); try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) { } }
 }, 140);
 function onInput(e) {
+  if (e.target && e.target.id === 'rv-exp') { var _t = document.getElementById('rv-exp-txt'); if (_t) _t.textContent = e.target.value ? ('الصلاحية: ' + fullDate(e.target.value)) : 'من غير صلاحية — اكتب التاريخ'; }
+  if (e.target && e.target.id === 'rv-qty') { var _q = document.getElementById('rv-qty-txt'); if (_q) _q.textContent = num(e.target.value) > 0 ? ('هيزيد المخزون ' + arNum(num(e.target.value))) : 'الكمية الافتراضية ١ — غيّرها بالكمية اللي وصلت فعلًا'; }
   var it = e.target.closest && e.target.closest('#items-body input');
   if (it) {
     var ri = Number(it.dataset.i), cls = it.className || '';
