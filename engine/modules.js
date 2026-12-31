@@ -208,6 +208,19 @@ function rowSub(m, r, isList) {
       });
     }
   }
+  /* مفيش أي معلومة في الصف؟ بنعرض أول حقلين فيهم قيمة بدل «—» */
+  if (!parts.length && r) {
+    var shown = 0, skip = { name: 1, status: 1 };
+    if (m.statusField) skip[m.statusField] = 1;
+    (m.fields || []).forEach(function (f) {
+      if (shown >= 2 || !f || skip[f.k]) return;
+      var v = r[f.k];
+      if (v === undefined || v === null || v === '') return;
+      if (f.type === 'num' || f.type === 'money') parts.push((f.label ? f.label + ' ' : '') + fmtNum(v));
+      else parts.push(String(v));
+      shown++;
+    });
+  }
   return parts.join(' · ') || '—';
 }
 
