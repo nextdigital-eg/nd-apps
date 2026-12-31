@@ -28,7 +28,7 @@ window.DOMAIN = {
      "price": 450
     }
    ],
-   "daysAgo": 0,
+   "daysAgo": 7,
    "ago": {
     "promised": 4
    },
