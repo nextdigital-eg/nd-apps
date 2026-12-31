@@ -45,7 +45,13 @@ function invSeqNext() {
     var d = String(s.no || '').replace(/[^0-9]/g, '');
     if (d) max = Math.max(max, num(d));
   });
-  var n = Math.max(stored, max + 1, num(c.start) || 1);
+  /* رقم الفاتورة مينزلش أبدًا: بنحفظ أعلى رقم على الجهاز نفسه (بره البيانات)
+     عشان الاستعادة أو المسح ما يخلّوش رقم قديم يتكرر على فاتورة جديدة */
+  var devKey = 'nd.seq.' + ((typeof D === 'function' && D().slug) || 'app');
+  var devMax = 0;
+  try { devMax = num(localStorage.getItem(devKey)) || 0; } catch (e9) { devMax = 0; }
+  var n = Math.max(stored, max + 1, devMax + 1, num(c.start) || 1);
+  try { localStorage.setItem(devKey, String(n)); } catch (e8) { }
   DB.meta.noNext[key] = n + 1;
   var pad = num(c.pad) || 4, s2 = String(n);
   while (s2.length < pad) s2 = '0' + s2;
