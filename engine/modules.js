@@ -331,15 +331,41 @@ function toothState(patientId, tooth) {
   });
   return open ? 'hold' : 'done';
 }
+/* التخصص: أسنان (افتراضي) · عيون · جلدية · عام — نفس التطبيق يخدم أي عيادة */
+function specOf() {
+  var v = (DB.settings && DB.settings.specialty) || (D().specialty) || 'dental';
+  return /^(dental|eye|skin|general)$/.test(String(v)) ? String(v) : 'dental';
+}
+function specLabel() {
+  var v = specOf();
+  return v === 'eye' ? 'العيون' : v === 'skin' ? 'الجلدية' : v === 'general' ? 'عام' : 'الأسنان';
+}
+/* اسم الوحدة اللي بنعلّم عليها: سن · عين · منطقة */
+function specUnit() {
+  var v = specOf();
+  return v === 'eye' ? 'عين' : v === 'skin' ? 'منطقة' : 'سن';
+}
 function toothChartHTML(patientId) {
   if (!D().toothChart || !toothMod()) return '';
+  var spec = specOf();
+  if (spec === 'general') return '';
+  function cell(val, label, extra) {
+    var st = toothState(patientId, val);
+    return '<button class="tooth' + (st ? ' on tone-' + st : '') + (extra ? ' wide' : '') + '" data-a="tooth" data-tooth="' + attr(val) + '" data-id="' + attr(patientId) + '" type="button" aria-label="' + esc(label) + '">' +
+      (extra ? '<span class="tn">' + esc(label) + '</span>' : '<span class="tn mono">' + esc(label) + '</span>') + (st ? '<i class="td"></i>' : '') + '</button>';
+  }
+  if (spec === 'eye') {
+    return '<div class="sec"><div class="sec-head"><h2>مخطط العيون</h2><span class="hint">دوس على العين</span></div>' +
+      '<div class="card"><div class="teeth">' + cell('R', 'العين اليمين', true) + cell('L', 'العين الشمال', true) + '</div></div></div>';
+  }
+  if (spec === 'skin') {
+    var zones = [['face', 'الوجه'], ['chest', 'الصدر'], ['back', 'الظهر'], ['arms', 'الذراعين'], ['legs', 'الساقين'], ['scalp', 'فروة الرأس']];
+    return '<div class="sec"><div class="sec-head"><h2>مخطط المناطق</h2><span class="hint">دوس على المنطقة</span></div>' +
+      '<div class="card"><div class="teeth">' + zones.map(function (z) { return cell(z[0], z[1], true); }).join('') + '</div></div></div>';
+  }
   function row(list, label) {
     return '<div class="teeth-row-label">' + esc(label) + '</div><div class="teeth">' +
-      list.map(function (t) {
-        var st = toothState(patientId, t);
-        return '<button class="tooth' + (st ? ' on tone-' + st : '') + '" data-a="tooth" data-tooth="' + t + '" data-id="' + attr(patientId) + '" type="button" aria-label="سن ' + t + '">' +
-          '<span class="tn mono">' + arNum(t) + '</span>' + (st ? '<i class="td"></i>' : '') + '</button>';
-      }).join('') + '</div>';
+      list.map(function (t) { return cell(t, String(t), false); }).join('') + '</div>';
   }
   return '<div class="sec"><div class="sec-head"><h2>مخطط الأسنان</h2><span class="hint">دوس على أي سن</span></div>' +
     '<div class="card">' + row(FDI_UPPER, 'الفك العلوي') + '<div class="teeth-gap"></div>' + row(FDI_LOWER, 'الفك السفلي') + '</div></div>';

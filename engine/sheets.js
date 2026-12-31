@@ -83,6 +83,10 @@ function shopSheet() {
     '<div class="field"><label for="f-sname">الاسم</label><input id="f-sname" value="' + attr(s.name || '') + '"></div>' +
     '<div class="field"><label for="f-sphone">الموبايل</label><input id="f-sphone" inputmode="numeric" dir="ltr" value="' + attr(s.phone || '') + '"></div>' +
     '<div class="field"><label for="f-saddr">العنوان</label><input id="f-saddr" value="' + attr(s.address || '') + '"></div>' +
+    (D().toothChart ? '<div class="field"><label for="f-spec">التخصص</label><select id="f-spec">' +
+      [['dental', 'أسنان'], ['eye', 'عيون'], ['skin', 'جلدية'], ['general', 'عام']].map(function (o) {
+        return '<option value="' + o[0] + '"' + ((s.specialty || 'dental') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') + '</select><div class="note">بيغيّر المخطط والكلام: الأسنان ليها خريطة سنين، والعيون ليها عينين، والجلدية مناطق.</div></div>' : '') +
     '<div class="btn-row"><button class="btn primary block" data-a="save-shop" type="button">حفظ</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'بيانات ' + D().name);
 }
@@ -119,16 +123,18 @@ function toothSheet(patientId, tooth) {
   var m = toothMod();
   if (!m) { toast('مفيش موديول جلسات', true); return; }
   var list = toothJobs(patientId, tooth);
+  var unit = (typeof specUnit === 'function') ? specUnit() : 'سن';
+  var tname = (typeof specOf === 'function' && specOf() === 'eye') ? (String(tooth) === 'L' ? 'العين الشمال' : 'العين اليمين') : (typeof specOf === 'function' && specOf() === 'skin' ? ({ face: 'الوجه', chest: 'الصدر', back: 'الظهر', arms: 'الذراعين', legs: 'الساقين', scalp: 'فروة الرأس' }[String(tooth)] || String(tooth)) : String(tooth));
   var refF = mfields(m).filter(function (f) { return f.type === 'ref'; })[0];
-  openSheet(sheetHead('سن ' + tooth) +
+  openSheet(sheetHead(unit + ' ' + tname) +
     (list.length
       ? '<div class="card tight mb8">' + list.map(function (x) {
         return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(mtitle(m, x)) + '</div>' +
           '<div class="l-sub">' + esc(x[m.date] || '') + (x[m.price] ? ' · ' + money(x[m.price]) : '') + '</div></div>' + statusBadge(m, x) + '</div>';
       }).join('') + '</div>'
-      : '<div class="note mb8">مفيش علاج مسجل على السن ده.</div>') +
-    '<div class="btn-row"><button class="btn primary block" data-a="tooth-add" data-tooth="' + attr(tooth) + '" data-id="' + attr(patientId) + '" type="button">+ بند علاج للسن ' + esc(tooth) + '</button>' +
-    '<button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', 'سن ' + tooth);
+      : '<div class="note mb8">' + 'مفيش علاج مسجل على ' + (unit === 'عين' ? 'العين دي' : (unit === 'منطقة' ? 'المنطقة دي' : 'السن ده')) + '</div>') +
+    '<div class="btn-row"><button class="btn primary block" data-a="tooth-add" data-tooth="' + attr(tooth) + '" data-id="' + attr(patientId) + '" type="button">+ بند علاج لـ' + esc(unit) + ' ' + esc(tname) + '</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', unit + ' ' + tname);
 }
 
 function dayPricesSheet() {

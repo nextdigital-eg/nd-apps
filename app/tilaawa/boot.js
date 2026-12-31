@@ -239,7 +239,7 @@ function onClick(e) {
       var refF2 = mfields(tm).filter(function (f) { return f.type === 'ref'; })[0];
       var pre = { tooth: el.dataset.tooth || '', date: todayISO() };
       if (refF2) pre[refF2.k] = id;
-      pre[tm.title] = 'علاج سن ' + (el.dataset.tooth || '');
+      pre[tm.title] = 'علاج ' + ((typeof specUnit === 'function' ? specUnit() : 'سن')) + ' ' + (el.dataset.tooth || '');
       recSheet(tm, pre);
       break;
     }
@@ -739,6 +739,7 @@ function onClick(e) {
       DB.settings.name = ($('#f-sname').value || '').trim() || D().name;
       DB.settings.phone = ($('#f-sphone').value || '').trim();
       DB.settings.address = ($('#f-saddr').value || '').trim();
+      if (D().toothChart && $('#f-spec')) DB.settings.specialty = ($('#f-spec').value || 'dental');
       save(); closeSheet(); render(); toast('اتحفظ');
       break;
     }
