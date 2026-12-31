@@ -878,6 +878,11 @@ window.fnbAct = zAct;
   function check() {
     var d = zImportParse();
     if (!d) return;
+    /* طلب وارد = صاحب المطبخ بيستورد، مش أول تشغيل — نقفل شاشة الترحيب الأول */
+    try {
+      var w = document.getElementById('nd-welcome');
+      if (w) { w.hidden = true; w.style.display = 'none'; w.setAttribute('aria-hidden', 'true'); }
+    } catch (e0) { }
     try { if (typeof UI !== 'undefined') { UI.tab = 'home'; UI.rec = null; } } catch (e) { }
     zSeed();
     zImportSheet(d);
