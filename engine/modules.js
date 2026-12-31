@@ -469,20 +469,48 @@ function issuePart(m, jobId, partId, qty) {
   save();
   return { ok: true, left: p[qk], cost: job.partsCost };
 }
+/* رقم أمر شغل متسلسل على الجهاز — زيه زي رقم الفاتورة، ما بيرجعش لورا */
+function woNextNo() {
+  DB.meta = DB.meta || {};
+  var devKey = 'nd.woseq.' + ((typeof D === 'function' && D().slug) || 'app');
+  var dev = 0;
+  try { dev = num(localStorage.getItem(devKey)) || 0; } catch (e0) { dev = 0; }
+  var n = Math.max(num(DB.meta.__woseq) || 1, dev + 1);
+  try { localStorage.setItem(devKey, String(n)); } catch (e1) { }
+  DB.meta.__woseq = n + 1;
+  var s2 = String(n);
+  while (s2.length < 4) s2 = '0' + s2;
+  return 'WO-' + s2;
+}
 function jobPrintHTML(m, id) {
   var r = mrec(m.k, id), s = DB.settings || {};
-  var rows = mfields(m).filter(function (f) { return f.type !== 'status' && f.type !== 'ref'; }).map(function (f) {
+  if (!r) return '';
+  /* مستند مالي: رقم متسلسل · بنود · إجمالي · حالة دفع */
+  if (!r.woNo) { r.woNo = woNextNo(); if (typeof save === 'function') save(); }
+  var priceK = m.price || 'price';
+  var labor = num(r[priceK]);
+  var parts = Array.isArray(r.parts) ? r.parts : [];
+  var partsTotal = parts.reduce(function (a, x) { return a + num(x.price) * num(x.qty); }, 0);
+  var total = Math.round((labor + partsTotal) * 100) / 100;
+  var paid = (typeof paidFor === 'function') ? paidFor(r.id) : 0;
+  var due = Math.round((total - paid) * 100) / 100;
+  var payState = paid <= 0 ? 'غير مدفوع (آجل)' : (due > 0.5 ? 'مدفوع جزئي · الباقي ' + money(due) : 'مدفوع');
+  var rows = mfields(m).filter(function (f) { return f.type !== 'status' && f.type !== 'ref' && f.type !== 'items' && f.k !== priceK && f.k !== 'parts'; }).map(function (f) {
     var v = r[f.k];
     if (v == null || v === '') return '';
     return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(f.money ? money(v) : (f.type === 'date' ? fullDate(v) : String(v))) + '</span></div>';
   }).join('');
-  var parts = Array.isArray(r.parts) && r.parts.length
-    ? '<hr><div><b>القطع المستخدمة</b></div>' + r.parts.map(function (x) { return '<div>' + esc(x.name) + ' × ' + arNum(x.qty) + ' — ' + money(num(x.price) * num(x.qty)) + '</div>'; }).join('')
-    : '';
+  var itemsHTML = '<table class="tbl"><thead><tr><th>#</th><th>البند</th><th class="n">كمية</th><th class="n">سعر</th><th class="n">إجمالي</th></tr></thead><tbody>' +
+    (labor > 0 ? '<tr><td>1</td><td>' + esc(mtitle(m, r)) + '</td><td class="n">1</td><td class="n">' + money(labor) + '</td><td class="n">' + money(labor) + '</td></tr>' : '') +
+    parts.map(function (x, i) {
+      return '<tr><td>' + (labor > 0 ? i + 2 : i + 1) + '</td><td>' + esc(x.name) + '</td><td class="n">' + arNum(x.qty) + '</td><td class="n">' + money(x.price) + '</td><td class="n">' + money(num(x.price) * num(x.qty)) + '</td></tr>';
+    }).join('') + '</tbody></table>';
   return '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
     '<div>' + esc(s.address || '') + (s.phone ? ' · ' + esc(s.phone) : '') + '</div><hr>' +
-    '<div><b>أمر شغل</b> ' + esc(String(r.id).slice(-6)) + ' · ' + esc(fullDate(todayISO())) + '</div>' +
-    '<div>' + esc(mtitle(m, r)) + '</div><hr>' + rows + parts +
+    '<div><b>أمر شغل</b> ' + esc(r.woNo) + ' · ' + esc(fullDate(todayISO())) + '</div>' +
+    '<div>' + esc(mtitle(m, r)) + '</div><hr>' + rows + '<hr>' + itemsHTML +
+    '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v"><b>' + money(total) + '</b></span></div>' +
+    '<div class="kv"><span class="k">حالة الدفع</span><span class="v"><b>' + esc(payState) + '</b></span></div>' +
     '<hr><div>توقيع الاستلام: ....................</div></div>';
 }
 
@@ -511,7 +539,8 @@ function maybeRecordSale(m, rec, status) {
   if (already) return false;
   DB.sales.push({
     id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: rec.id,
-    recName: mtitle(m, rec), qty: 1, price: price, cost: 0, total: price, pay: 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''), src: (m.t === 'appt' ? 'appt' : 'job')
+    recName: mtitle(m, rec), qty: 1, price: price, cost: 0, total: price, pay: 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''), src: (m.t === 'appt' ? 'appt' : 'job'),
+    shift: ((typeof shiftOpen === 'function' && shiftOpen()) ? shiftOpen().id : '')
   });
   return true;
 }
