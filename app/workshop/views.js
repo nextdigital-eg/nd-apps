@@ -30,6 +30,19 @@ function badgeOf(r) {
 }
 function subOf(r) {
   var parts = [];
+  /* أمر الشغل: الشغل والعربية وعدد القطع وموعد التسليم — دي الحاجة اللي بتخص الورشة */
+  if (r && r.title) {
+    parts.push(String(r.title));
+    if (Array.isArray(r.items) && r.items.length) parts.push(arNum(r.items.length) + (r.items.length === 1 ? ' قطعة' : ' قطع'));
+    var pr = r.promised || r.promisedDate;
+    if (pr) {
+      var d0 = String(pr).slice(0, 10);
+      var t0 = (typeof todayISO === 'function') ? todayISO() : '';
+      var word = d0 === t0 ? 'النهاردة' : (typeof prettyDate === 'function' ? prettyDate(d0) : d0);
+      parts.push('التسليم ' + word);
+    }
+    return parts.join(' · ');
+  }
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
   if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
