@@ -207,7 +207,7 @@ window.DOMAIN = {
    ],
    "payroll": [
     {
-     "name": "محمد سيد",
+     "name": "أحمد سمير",
      "gross": 9000,
      "tax": 450,
      "net": 8550,

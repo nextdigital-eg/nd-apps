@@ -549,7 +549,7 @@ window.DOMAIN = {
       { k: 'مرتجعة', label: 'مرتجعة', tone: 'cancel' }
     ],
     seed: [
-      { customer: 'أحمد سمير', phone: '01001234567', address: 'سموحة — الإسكندرية', courier: 'بوسطة', cod: 750, collected: 0, status: 'مشحونة', daysAgo: 2 },
+      { customer: 'عادل شريف', phone: '01001234567', address: 'سموحة — الإسكندرية', courier: 'بوسطة', cod: 750, collected: 0, status: 'مشحونة', daysAgo: 2 },
       { customer: 'منى عبد الله', phone: '01122334455', address: 'سيدي بشر — الإسكندرية', courier: 'أرامكس', cod: 1450, collected: 1450, status: 'اتسلّمت', daysAgo: 5 },
       { customer: 'محمود فتحي', phone: '01233445566', address: 'المنصورة — الدقهلية', courier: 'بوسطة', cod: 750, collected: 0, status: 'جاهزة', daysAgo: 0 }
     ]

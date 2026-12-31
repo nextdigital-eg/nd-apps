@@ -69,7 +69,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "يوسف أحمد",
+    "name": "مي شعبان",
     "phone": "01011223344",
     "service": "حلاقة شعر",
     "fee": 100
@@ -81,7 +81,7 @@ window.DOMAIN = {
     "fee": 140
    },
    {
-    "name": "عمر سامي",
+    "name": "لبنى عمر",
     "phone": "01155667788",
     "service": "حلاقة شعر",
     "fee": 100
@@ -99,7 +99,7 @@ window.DOMAIN = {
     "fee": 140
    },
    {
-    "name": "سلمى عادل",
+    "name": "أسماء طارق",
     "phone": "01233445566",
     "service": "صبغة",
     "fee": 400
@@ -198,7 +198,7 @@ window.DOMAIN = {
      "share": 50
     },
     {
-     "name": "أحمد سيد",
+     "name": "دعاء جابر",
      "phone": "01188776622",
      "share": 40
     }

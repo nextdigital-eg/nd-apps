@@ -13,11 +13,11 @@ window.DOMAIN = {
   record: { key: 'patients', label: 'المرضى', one: 'مريض', title: 'name' },
   seed: {
     records: [
-      { name: 'محمد سيد', phone: '01012345678', age: 34, daysAgo: 120 },
-      { name: 'فاطمة علي', phone: '01112345678', age: 28, daysAgo: 80 },
+      { name: 'جمال شريف', phone: '01012345678', age: 34, daysAgo: 120 },
+      { name: 'محمد صبري', phone: '01112345678', age: 28, daysAgo: 80 },
       { name: 'حسن إبراهيم', phone: '01212345678', age: 45, daysAgo: 40 },
-      { name: 'نادية فؤاد', phone: '01512345678', age: 31, daysAgo: 14 },
-      { name: 'عمر خالد', phone: '01098765432', age: 52, daysAgo: 3 }
+      { name: 'خالد مصطفى', phone: '01512345678', age: 31, daysAgo: 14 },
+      { name: 'يوسف فتحي', phone: '01098765432', age: 52, daysAgo: 3 }
     ],
     payments: [ { r: 0, amount: 400, daysAgo: 20 }, { r: 2, amount: 250, daysAgo: 6 } ],
     mods: {
