@@ -215,6 +215,8 @@ function fnbDeductBom(itemId, qty) {
 function fnbClose(bill, pay) {
   if (!bill) return null;
   var sh = (typeof shiftOpen === 'function') ? shiftOpen() : null;
+  /* رقم الفاتورة بيتاخد مرة واحدة للطلب كله — مش سطر سطر */
+  var invNo = (typeof invSeqNext === 'function' ? invSeqNext() : '');
   var menu = fnbMenuMod();
   var ids = [];
   bill.lines.forEach(function (l) {
@@ -224,7 +226,7 @@ function fnbClose(bill, pay) {
     var sale = {
       id: uid('sl'), at: new Date().toISOString(), date: todayISO(),
       recId: l.itemId, recName: l.name + (l.size ? ' (' + (fnbSizeOf(l.size) || {}).label + ')' : '') + (l.extras && l.extras.length ? ' + ' + l.extras.map(function (k) { return (fnbExtraOf(k) || {}).label || k; }).join(' + ') : ''),
-      qty: qty, price: unit, cost: cost, total: fnbR2(unit * qty), pay: pay || 'cash', no: (typeof invSeqNext === 'function' ? invSeqNext() : ''),
+      qty: qty, price: unit, cost: cost, total: fnbR2(unit * qty), pay: pay || 'cash', no: invNo,
       src: 'fnb', billId: bill.id, table: bill.tableName || '', shift: sh ? sh.id : ''
     };
     DB.sales.push(sale);
@@ -238,6 +240,7 @@ function fnbClose(bill, pay) {
     l.kds = 'served';
   });
   bill.status = 'closed';
+  bill.invNo = invNo;
   bill.closedAt = new Date().toISOString();
   bill.pay = pay || 'cash';
   bill.total = fnbBillTotal(bill);
@@ -310,14 +313,14 @@ function fnbBillHTML(bill) {
   var s = DB.settings || {};
   var h = '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
     '<div>' + esc(s.address || '') + (s.phone ? ' · ' + esc(s.phone) : '') + '</div><hr>' +
-    '<div>فاتورة ' + arNum(bill.no) + (bill.tableName ? ' · ' + esc(bill.tableName) : '') + '</div>' +
+    '<div>فاتورة ' + esc(String(bill.invNo || bill.no || '')) + (bill.tableName ? ' · ' + esc(bill.tableName) : '') + '</div>' +
     '<div>التاريخ: ' + esc(fullDate(todayISO(bill.openedAt))) + ' · ' + esc(fnbClock(bill.openedAt)) + '</div><hr>';
   (bill.lines || []).forEach(function (l) {
     var sz = fnbSizeOf(l.size), ex = (l.extras || []).map(function (k) { return (fnbExtraOf(k) || {}).label || k; });
     h += '<div>' + arNum(l.qty) + ' × ' + esc(l.name) + (sz ? ' ' + esc(sz.label) : '') + (ex.length ? ' + ' + esc(ex.join(' + ')) : '') + ' — ' + money(fnbLineTotal(l)) + '</div>';
   });
   h += '<hr><div><b>الإجمالي: ' + money(fnbBillTotal(bill)) + '</b></div>' +
-    '<div>' + (bill.pay === 'credit' ? 'على الحساب' : 'مدفوع كاش') + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
+    '<div>' + (bill.pay === 'credit' ? 'على الحساب' : (bill.pay ? fnbPayLabel(bill.pay) : 'غير مدفوع بعد')) + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
   return h;
 }
 function fnbClock(iso) {
@@ -662,7 +665,7 @@ function fnbAct(a, id, mk, el) {
       var res = fnbClose(bp, pay);
       save(); closeSheet(); FNB.bill = ''; UI.tab = 'fnb'; render();
       openSheet(sheetHead('اتقفلت — ' + money(res.total)) +
-        '<div class="note mb8">اتسجلت في المبيعات' + (pay === 'credit' ? ' على الحساب' : ' كاش') + '، والخامات اتخصمت.</div>' +
+        '<div class="note mb8">اتسجلت في المبيعات' + (pay === 'credit' ? ' على الحساب' : ' ' + fnbPayLabel(pay)) + '، والخامات اتخصمت.</div>' +
         '<div class="btn-row"><button class="btn primary block" data-a="fnb-print" data-id="' + attr(bp.id) + '" type="button">اطبع الفاتورة</button>' +
         '<button class="btn block" data-a="close-sheet" type="button">تم</button></div>', 'تم');
       return true;

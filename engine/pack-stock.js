@@ -75,7 +75,8 @@
     var out = [];
     /* الفلوس مش العدد: الكارت عنوانه فلوس فلازم رقم فلوس، والعدد بيتكتب في الوصف */
     if (s.overCount) out.push({ t: 'فلوس واقفة في المخزون (' + arNum(s.overCount) + ' صنف)', n: money(Math.round(s.overValue || 0)), mod: (packStockMod() || {}).k, tone: 'booked' });
-    if (s.expLoss > 0) out.push({ t: 'خسارة صلاحية متوقعة', n: money(Math.round(s.expLoss)), mod: (packStockMod() || {}).k, tone: 'noshow' });
+    /* الصياغة بيع مش محاسبة: «قربت تنتهي — راجعها» بدل «خسارة متوقعة» */
+    if (s.expLoss > 0) out.push({ t: 'بضاعة قربت تنتهي — راجعها', n: money(Math.round(s.expLoss)), mod: (packStockMod() || {}).k, tone: 'booked' });
     return out;
   }
 

@@ -18,18 +18,20 @@
       var k = d.getDay();
       sum[k] = (sum[k] || 0) + num(s.total); cnt[k] = (cnt[k] || 0) + 1;
     });
-    var best = null, bestAvg = 0;
+    /* «أقوى يوم» = أعلى مبيعات في اليوم، مش أعلى متوسط فاتورة —
+       المتوسط بيرفع يوم فاضي فيه فاتورة كبيرة فوق يوم كامل شغّال */
+    var best = null, bestSum = 0;
     Object.keys(sum).forEach(function (k) {
-      var a = sum[k] / cnt[k];
-      if (a > bestAvg) { bestAvg = a; best = Number(k); }
+      if (sum[k] > bestSum) { bestSum = sum[k]; best = Number(k); }
     });
-    return best === null ? null : { day: DAYS[best], avg: Math.round(bestAvg) };
+    return best === null ? null : { day: DAYS[best], total: Math.round(bestSum) };
   }
   function peakHour() {
     var v = sales(), h = {};
     v.forEach(function (s) {
-      var t = String(s.at || '');
-      var m = t.match(/T(\d{2}):/);
+      /* الساعة المحلية مش UTC */
+      var hm = (typeof isoHM === 'function') ? isoHM(s.at) : '';
+      var m = hm.match(/^(\d{2}):/);
       if (m) h[m[1]] = (h[m[1]] || 0) + 1;
     });
     var best = null, n = 0;
@@ -46,7 +48,7 @@
     var a = avgTicket();
     if (a) out.push({ t: 'متوسط الفاتورة', n: money(a), mod: (D().record || {}).key, tone: 'active' });
     var b = bestWeekday();
-    if (b) out.push({ t: 'أقوى يوم: ' + b.day, n: money(b.avg), mod: (D().record || {}).key, tone: 'booked' });
+    if (b) out.push({ t: 'أقوى يوم: ' + b.day, n: money(b.total), mod: (D().record || {}).key, tone: 'booked' });
     var p = peakHour();
     if (p) out.push({ t: 'وقت الذروة ' + fmtHour(p.hour), n: p.n + ' طلب', mod: (D().record || {}).key, tone: 'active' });
     return out;
