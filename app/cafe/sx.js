@@ -399,11 +399,19 @@ function sxStaff(keys, key, def) {
   return '<div class="sec">' + head + sxBars(list.slice(0, 8).map(function (x) { return { n: x.n, v: x.v, t: sxM(x.v) + ' ج.م · ' + sxA(x.c) + ' حالة' }; }), 'ج.م') + '</div>';
 }
 
+/* اسم الصنف من غير المقاس: «لاتيه كبير» و«لاتيه» صنف واحد في التقرير */
+function sxBaseName(n) {
+  var s = String(n == null ? '' : n).trim();
+  var out = s.replace(/\s*[·\-–—]\s*(كبير|وسط|صغير|لارج|سمول|دوبل|سنجل|Large|Medium|Small)\s*$/i, '')
+               .replace(/\s+(كبير|وسط|صغير|لارج|سمول|دوبل|سنجل)\s*$/, '');
+  return out.trim() || s;
+}
+
 /* ١٥) أعلى الأصناف مبيعًا */
 function sxSalesTop(key, def) {
   var sl = sxSales(), head = sxHead(key, def, sxA(sl.length) + ' حركة بيع');
   if (!sl.length) return sxEmpty(head, 'مفيش مبيعات مسجلة.');
-  var list = sxGroup(sl, function (r) { return r.recName || r.name || ''; }, function (r) { return sxN(r.total); });
+  var list = sxGroup(sl, function (r) { return sxBaseName(r.recName || r.name || ''); }, function (r) { return sxN(r.total); });
   var tot = sl.reduce(function (a, b) { return a + sxN(b.total); }, 0);
   return '<div class="sec">' + head + sxStats([
     ['عدد الحركات', sxA(sl.length)],

@@ -742,6 +742,8 @@ function attRec(id) { return DB.att.filter(function (a) { return a.recId === id 
 function attSt(id) { var a = attRec(id); return a ? (a.s || 'present') : ''; }
 function qtyOf(r) { return num(r[st().qty || 'qty']); }
 function isLow(r) { return hasStock() && qtyOf(r) <= num(r[st().min || 'min']); }
+/* خلص خالص ≠ قرب يخلص: الكمية صفر ليها تسمية مختلفة */
+function isOut(r) { return hasStock() && qtyOf(r) === 0; }
 function expOf(r) { var k = st().exp; return k && r[k] ? daysTo(r[k]) : null; }
 function isExpired(r) { var d = expOf(r); return d !== null && d < 0; }
 function isNearExp(r) { var d = expOf(r); return d !== null && d >= 0 && d <= 60; }/* تنبيه الصلاحية — بيظهر أول ما التطبيق يفتح */

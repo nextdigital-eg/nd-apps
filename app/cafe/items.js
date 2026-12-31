@@ -111,7 +111,7 @@
     return '<div class="list-row">' + window.itemThumb(r) +
       '<div class="l-main"><div class="l-title">' + esc(r.name || '—') + '</div>' +
       '<div class="l-sub">' + esc(bitsOf(r)) + '</div></div>' +
-      (isLow(r) ? '<span class="st noshow">قرب يخلص</span>' : '') +
+      (isOut(r) ? '<span class="st noshow">خلص</span>' : (isLow(r) ? '<span class="st noshow">قرب يخلص</span>' : '')) +
       '<button class="btn sm" data-a="it-edit" data-id="' + attr(r.id) + '" type="button">تعديل</button>' +
       '</div>';
   }

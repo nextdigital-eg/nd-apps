@@ -191,6 +191,23 @@ function rowSub(m, r, isList) {
     else if (f.type === 'tel' && r[f.k]) parts.push(isList && typeof maskVal === 'function' ? maskVal(String(r[f.k])) : String(r[f.k]));
   });
   if (m.price && num(r[m.price])) parts.push(m.priceLabel + ' ' + money(r[m.price]));
+  /* حقول فلوس في السجل نفسه (تكلفة/سعر) — الصف مكانه «—» قبل كده */
+  if (parts.length < 2 && r) {
+    if (num(r.cost) && num(r.price)) {
+      parts.push('تكلفة ' + money(r.cost));
+      var _mg = num(r.price) - num(r.cost);
+      parts.push('هامش ' + money(_mg));
+    } else {
+      ['cost', 'price', 'amount', 'total', 'fee'].forEach(function (k) {
+        if (parts.length >= 2) return;
+        if (r[k] !== undefined && r[k] !== '' && num(r[k])) {
+          var lab = '';
+          (m.fields || []).forEach(function (f) { if (f.k === k) lab = f.label || ''; });
+          parts.push((lab || k) + ' ' + money(r[k]));
+        }
+      });
+    }
+  }
   return parts.join(' · ') || '—';
 }
 
