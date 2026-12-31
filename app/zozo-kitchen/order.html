@@ -27,6 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tah
 .thumb{aspect-ratio:4/3;background:linear-gradient(135deg,var(--brand-soft),#fff);display:flex;align-items:center;justify-content:center;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .ph{font-size:30px;opacity:.35}
+.thumb.ph2{background:linear-gradient(135deg,#fce7f3,#f1f5f9)}.thumb .ini{font:800 34px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#9d174d;opacity:.45}
 .thumb .off{position:absolute;inset:0;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--bad)}
 .ibody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
 .iname{font-size:14px;font-weight:800;line-height:1.35}
@@ -151,7 +152,9 @@ function card(it,idx){
     '</div></div></div>';
 }
 function thumb(it){
-  return '<div class="thumb">'+(it.img? '<img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy">' : '<span class="ph">🍲</span>')+'</div>';
+  if(it.img) return '<div class="thumb"><img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy"></div>';
+  var ch=(String(it.n||'').trim().charAt(0)||'ز');
+  return '<div class="thumb ph2"><span class="ini">'+esc(ch)+'</span></div>';
 }
 function b64u(o){
   var u=new TextEncoder().encode(JSON.stringify(o)), s='';
