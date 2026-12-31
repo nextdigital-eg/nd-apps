@@ -887,7 +887,7 @@ window.fnbAct = zAct;
     } catch (e0) { }
     try { if (typeof UI !== 'undefined') { UI.tab = 'home'; UI.rec = null; } } catch (e) { }
     zSeed();
-    zImportSheet(d);
+    setTimeout(function () { zImportSheet(d); }, 1400);
   }
   if (document.readyState === 'complete') setTimeout(check, 500);
   else window.addEventListener('load', function () { setTimeout(check, 500); });
