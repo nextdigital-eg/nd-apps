@@ -100,7 +100,8 @@
     }
     var price = num(r[m.price] || r.price);
     var partsCost = 0;
-    if (Array.isArray(r.parts)) partsCost = r.parts.reduce(function (s, x) { return s + num(x.price) * num(x.qty); }, 0);
+    var arr = Array.isArray(r.parts) ? r.parts : (Array.isArray(r.items) ? r.items : []);
+    if (arr.length) partsCost = arr.reduce(function (s, x) { return s + num(x.price) * num(x.qty); }, 0);
     if (partsCost > 0 && price > 0) bits.push('القطع ' + money(partsCost) + ' من ' + money(price) + ' (' + arNum(Math.round((partsCost / price) * 100)) + '%)');
     if (!bits.length) return '';
     return '<div class="sec"><div class="sec-head"><h2>حساب الأمر</h2></div><div class="card tight">' +

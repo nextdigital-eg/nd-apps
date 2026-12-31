@@ -25,7 +25,12 @@ window.DOMAIN = {
     {
      "name": "فلتر زيت",
      "qty": 1,
-     "price": 450
+     "price": 250
+    },
+    {
+     "name": "طقم فرامل",
+     "qty": 1,
+     "price": 1200
     }
    ],
    "daysAgo": 7,
@@ -195,7 +200,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 12,
    "ago": {
-    "promised": 3
+    "promised": -3
    },
    "status": "inspect"
   },
@@ -357,7 +362,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 3,
    "ago": {
-    "promised": 2
+    "promised": -2
    },
    "status": "working"
   },
@@ -385,7 +390,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 5,
    "ago": {
-    "promised": 3
+    "promised": -3
    },
    "status": "ready"
   },
@@ -522,7 +527,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 15,
    "ago": {
-    "promised": 1
+    "promised": -1
    },
    "status": "inspect"
   },
@@ -580,7 +585,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 19,
    "ago": {
-    "promised": 3
+    "promised": -3
    },
    "status": "working"
   },
@@ -712,7 +717,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 8,
    "ago": {
-    "promised": 1
+    "promised": -1
    },
    "status": "ready"
   },
@@ -745,7 +750,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 10,
    "ago": {
-    "promised": 2
+    "promised": -2
    },
    "status": "inspect"
   },
@@ -907,7 +912,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 1,
    "ago": {
-    "promised": 1
+    "promised": -1
    },
    "status": "working"
   },
@@ -930,7 +935,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 3,
    "ago": {
-    "promised": 2
+    "promised": -2
    },
    "status": "ready"
   },
@@ -958,7 +963,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 5,
    "ago": {
-    "promised": 3
+    "promised": -3
    },
    "status": "inspect"
   },
@@ -1120,7 +1125,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 17,
    "ago": {
-    "promised": 2
+    "promised": -2
    },
    "status": "working"
   },
@@ -1153,7 +1158,7 @@ window.DOMAIN = {
    ],
    "daysAgo": 19,
    "ago": {
-    "promised": 3
+    "promised": -3
    },
    "status": "ready"
   },
