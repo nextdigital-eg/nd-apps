@@ -13,7 +13,7 @@ window.DOMAIN = {
  "records": [
   {
    "title": "صيانة دورية — تويوتا كورولا",
-   "customerName": "أحمد ياسر",
+   "customerName": "شيماء شريف",
    "customerId": {
     "ref": 0
    },
@@ -36,7 +36,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
-   "customerName": "سارة شريف",
+   "customerName": "كريم أنور",
    "customerId": {
     "ref": 1
    },
@@ -64,7 +64,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — نيسان صني",
-   "customerName": "محمود فتحي",
+   "customerName": "سلمى إبراهيم",
    "customerId": {
     "ref": 2
    },
@@ -97,7 +97,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — فيات تيبو",
-   "customerName": "هبة عبد الله",
+   "customerName": "إسلام مصطفى",
    "customerId": {
     "ref": 3
    },
@@ -117,7 +117,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — شيفروليه أوبترا",
-   "customerName": "خالد ياسر",
+   "customerName": "نسمة عمر",
    "customerId": {
     "ref": 4
    },
@@ -145,7 +145,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — كيا سيراتو",
-   "customerName": "داليا شريف",
+   "customerName": "هشام صلاح",
    "customerId": {
     "ref": 5
    },
@@ -178,7 +178,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — ميتسوبيشي لانسر",
-   "customerName": "كريم فتحي",
+   "customerName": "شيرين سعيد",
    "customerId": {
     "ref": 6
    },
@@ -201,7 +201,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — سكودا أوكتافيا",
-   "customerName": "شيماء عبد الله",
+   "customerName": "صلاح فتحي",
    "customerId": {
     "ref": 7
    },
@@ -226,7 +226,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — رينو لوجان",
-   "customerName": "طارق ياسر",
+   "customerName": "داليا رمضان",
    "customerId": {
     "ref": 8
    },
@@ -259,7 +259,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — بيجو ٣٠١",
-   "customerName": "نادية شريف",
+   "customerName": "أحمد زكي",
    "customerId": {
     "ref": 9
    },
@@ -282,7 +282,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — تويوتا كورولا",
-   "customerName": "حسام فتحي",
+   "customerName": "إيمان عادل",
    "customerId": {
     "ref": 10
    },
@@ -310,7 +310,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
-   "customerName": "إيمان عبد الله",
+   "customerName": "كريم طارق",
    "customerId": {
     "ref": 11
    },
@@ -340,7 +340,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — نيسان صني",
-   "customerName": "إسلام ياسر",
+   "customerName": "غادة رضا",
    "customerId": {
     "ref": 12
    },
@@ -363,7 +363,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — فيات تيبو",
-   "customerName": "سلمى شريف",
+   "customerName": "إسلام حمدي",
    "customerId": {
     "ref": 13
    },
@@ -391,7 +391,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — شيفروليه أوبترا",
-   "customerName": "شريف فتحي",
+   "customerName": "سمر عبد الله",
    "customerId": {
     "ref": 14
    },
@@ -424,7 +424,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — كيا سيراتو",
-   "customerName": "مي عبد الله",
+   "customerName": "هشام فتحي",
    "customerId": {
     "ref": 15
    },
@@ -444,7 +444,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — ميتسوبيشي لانسر",
-   "customerName": "عادل ياسر",
+   "customerName": "هبة عبد الرحمن",
    "customerId": {
     "ref": 16
    },
@@ -472,7 +472,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — سكودا أوكتافيا",
-   "customerName": "غادة شريف",
+   "customerName": "صلاح منصور",
    "customerId": {
     "ref": 17
    },
@@ -505,7 +505,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — رينو لوجان",
-   "customerName": "هشام فتحي",
+   "customerName": "نادية جابر",
    "customerId": {
     "ref": 18
    },
@@ -528,7 +528,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — بيجو ٣٠١",
-   "customerName": "نسمة عبد الله",
+   "customerName": "أحمد كامل",
    "customerId": {
     "ref": 19
    },
@@ -553,7 +553,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — تويوتا كورولا",
-   "customerName": "أنور ياسر",
+   "customerName": "مي شعبان",
    "customerId": {
     "ref": 20
    },
@@ -586,7 +586,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — هيونداي إلنترا",
-   "customerName": "أسماء شريف",
+   "customerName": "كريم ياسر",
    "customerId": {
     "ref": 21
    },
@@ -609,7 +609,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
-   "customerName": "أحمد ياسر",
+   "customerName": "شيماء شريف",
    "customerId": {
     "ref": 0
    },
@@ -637,7 +637,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — هيونداي إلنترا",
-   "customerName": "سارة شريف",
+   "customerName": "كريم أنور",
    "customerId": {
     "ref": 1
    },
@@ -667,7 +667,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — نيسان صني",
-   "customerName": "محمود فتحي",
+   "customerName": "سلمى إبراهيم",
    "customerId": {
     "ref": 2
    },
@@ -690,7 +690,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — فيات تيبو",
-   "customerName": "هبة عبد الله",
+   "customerName": "إسلام مصطفى",
    "customerId": {
     "ref": 3
    },
@@ -718,7 +718,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — شيفروليه أوبترا",
-   "customerName": "خالد ياسر",
+   "customerName": "نسمة عمر",
    "customerId": {
     "ref": 4
    },
@@ -751,7 +751,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — كيا سيراتو",
-   "customerName": "داليا شريف",
+   "customerName": "هشام صلاح",
    "customerId": {
     "ref": 5
    },
@@ -771,7 +771,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — ميتسوبيشي لانسر",
-   "customerName": "كريم فتحي",
+   "customerName": "شيرين سعيد",
    "customerId": {
     "ref": 6
    },
@@ -799,7 +799,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — سكودا أوكتافيا",
-   "customerName": "شيماء عبد الله",
+   "customerName": "صلاح فتحي",
    "customerId": {
     "ref": 7
    },
@@ -832,7 +832,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — رينو لوجان",
-   "customerName": "طارق ياسر",
+   "customerName": "داليا رمضان",
    "customerId": {
     "ref": 8
    },
@@ -855,7 +855,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — بيجو ٣٠١",
-   "customerName": "نادية شريف",
+   "customerName": "أحمد زكي",
    "customerId": {
     "ref": 9
    },
@@ -880,7 +880,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
-   "customerName": "حسام فتحي",
+   "customerName": "إيمان عادل",
    "customerId": {
     "ref": 10
    },
@@ -913,7 +913,7 @@ window.DOMAIN = {
   },
   {
    "title": "سمكرة ودهان — هيونداي إلنترا",
-   "customerName": "إيمان عبد الله",
+   "customerName": "كريم طارق",
    "customerId": {
     "ref": 11
    },
@@ -936,7 +936,7 @@ window.DOMAIN = {
   },
   {
    "title": "ترصيص وضبط زوايا — نيسان صني",
-   "customerName": "إسلام ياسر",
+   "customerName": "غادة رضا",
    "customerId": {
     "ref": 12
    },
@@ -964,7 +964,7 @@ window.DOMAIN = {
   },
   {
    "title": "فحص كمبيوتر — فيات تيبو",
-   "customerName": "سلمى شريف",
+   "customerName": "إسلام حمدي",
    "customerId": {
     "ref": 13
    },
@@ -994,7 +994,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير زيت وفلاتر — شيفروليه أوبترا",
-   "customerName": "شريف فتحي",
+   "customerName": "سمر عبد الله",
    "customerId": {
     "ref": 14
    },
@@ -1017,7 +1017,7 @@ window.DOMAIN = {
   },
   {
    "title": "صوت في العفشة — كيا سيراتو",
-   "customerName": "مي عبد الله",
+   "customerName": "هشام فتحي",
    "customerId": {
     "ref": 15
    },
@@ -1045,7 +1045,7 @@ window.DOMAIN = {
   },
   {
    "title": "بطارية بتنام — ميتسوبيشي لانسر",
-   "customerName": "عادل ياسر",
+   "customerName": "هبة عبد الرحمن",
    "customerId": {
     "ref": 16
    },
@@ -1078,7 +1078,7 @@ window.DOMAIN = {
   },
   {
    "title": "تسريب مياه — سكودا أوكتافيا",
-   "customerName": "غادة شريف",
+   "customerName": "صلاح منصور",
    "customerId": {
     "ref": 17
    },
@@ -1098,7 +1098,7 @@ window.DOMAIN = {
   },
   {
    "title": "صيانة دورية — رينو لوجان",
-   "customerName": "هشام فتحي",
+   "customerName": "نادية جابر",
    "customerId": {
     "ref": 18
    },
@@ -1126,7 +1126,7 @@ window.DOMAIN = {
   },
   {
    "title": "تغيير فرامل — بيجو ٣٠١",
-   "customerName": "نسمة عبد الله",
+   "customerName": "أحمد كامل",
    "customerId": {
     "ref": 19
    },
@@ -1159,7 +1159,7 @@ window.DOMAIN = {
   },
   {
    "title": "تكييف مش بيبرّد — تويوتا كورولا",
-   "customerName": "أنور ياسر",
+   "customerName": "مي شعبان",
    "customerId": {
     "ref": 20
    },
@@ -1278,92 +1278,114 @@ window.DOMAIN = {
   ],
   "customers": [
    {
-    "name": "أحمد ياسر",
-    "phone": "01020000000"
+    "name": "شيماء شريف",
+    "phone": "01020000000",
+    "car": "تويوتا كورولا"
    },
    {
-    "name": "سارة شريف",
-    "phone": "01120137731"
+    "name": "كريم أنور",
+    "phone": "01120137731",
+    "car": "هيونداي إلنترا"
    },
    {
-    "name": "محمود فتحي",
-    "phone": "01220275462"
+    "name": "سلمى إبراهيم",
+    "phone": "01220275462",
+    "car": "نيسان صني"
    },
    {
-    "name": "هبة عبد الله",
-    "phone": "01520413193"
+    "name": "إسلام مصطفى",
+    "phone": "01520413193",
+    "car": "فيات تيبو"
    },
    {
-    "name": "خالد ياسر",
-    "phone": "01020550924"
+    "name": "نسمة عمر",
+    "phone": "01020550924",
+    "car": "شيفروليه أوبترا"
    },
    {
-    "name": "داليا شريف",
-    "phone": "01120688655"
+    "name": "هشام صلاح",
+    "phone": "01120688655",
+    "car": "كيا سيراتو"
    },
    {
-    "name": "كريم فتحي",
-    "phone": "01220826386"
+    "name": "شيرين سعيد",
+    "phone": "01220826386",
+    "car": "ميتسوبيشي لانسر"
    },
    {
-    "name": "شيماء عبد الله",
-    "phone": "01520964117"
+    "name": "صلاح فتحي",
+    "phone": "01520964117",
+    "car": "سكودا أوكتافيا"
    },
    {
-    "name": "طارق ياسر",
-    "phone": "01021101848"
+    "name": "داليا رمضان",
+    "phone": "01021101848",
+    "car": "رينو لوجان"
    },
    {
-    "name": "نادية شريف",
-    "phone": "01121239579"
+    "name": "أحمد زكي",
+    "phone": "01121239579",
+    "car": "بيجو ٣٠١"
    },
    {
-    "name": "حسام فتحي",
-    "phone": "01221377310"
+    "name": "إيمان عادل",
+    "phone": "01221377310",
+    "car": "تويوتا كورولا"
    },
    {
-    "name": "إيمان عبد الله",
-    "phone": "01521515041"
+    "name": "كريم طارق",
+    "phone": "01521515041",
+    "car": "هيونداي إلنترا"
    },
    {
-    "name": "إسلام ياسر",
-    "phone": "01021652772"
+    "name": "غادة رضا",
+    "phone": "01021652772",
+    "car": "نيسان صني"
    },
    {
-    "name": "سلمى شريف",
-    "phone": "01121790503"
+    "name": "إسلام حمدي",
+    "phone": "01121790503",
+    "car": "فيات تيبو"
    },
    {
-    "name": "شريف فتحي",
-    "phone": "01221928234"
-   },
-   {
-    "name": "مي عبد الله",
-    "phone": "01522065965"
-   },
-   {
-    "name": "عادل ياسر",
-    "phone": "01022203696"
-   },
-   {
-    "name": "غادة شريف",
-    "phone": "01122341427"
+    "name": "سمر عبد الله",
+    "phone": "01221928234",
+    "car": "شيفروليه أوبترا"
    },
    {
     "name": "هشام فتحي",
-    "phone": "01222479158"
+    "phone": "01522065965",
+    "car": "كيا سيراتو"
    },
    {
-    "name": "نسمة عبد الله",
-    "phone": "01522616889"
+    "name": "هبة عبد الرحمن",
+    "phone": "01022203696",
+    "car": "ميتسوبيشي لانسر"
    },
    {
-    "name": "أنور ياسر",
-    "phone": "01022754620"
+    "name": "صلاح منصور",
+    "phone": "01122341427",
+    "car": "سكودا أوكتافيا"
    },
    {
-    "name": "أسماء شريف",
-    "phone": "01122892351"
+    "name": "نادية جابر",
+    "phone": "01222479158",
+    "car": "رينو لوجان"
+   },
+   {
+    "name": "أحمد كامل",
+    "phone": "01522616889",
+    "car": "بيجو ٣٠١"
+   },
+   {
+    "name": "مي شعبان",
+    "phone": "01022754620",
+    "car": "تويوتا كورولا"
+   },
+   {
+    "name": "كريم ياسر",
+    "phone": "01122892351",
+    "car": "هيونداي إلنترا"
    }
   ],
   "cars": [
@@ -1483,7 +1505,7 @@ window.DOMAIN = {
       ]
     },
     {
-      k: 'jobs', t: 'job', label: 'أوامر الشغل', one: 'أمر شغل',
+      k: 'jobs', t: 'job', label: 'أوامر الشغل', tab: 'أوامر', short: 'أوامر', one: 'أمر شغل',
       title: 'customerName', sub: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
       docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'WO-',
       saleOnDone: true, nav: true,
@@ -1519,7 +1541,7 @@ window.DOMAIN = {
     },
     {
       k: 'customers', t: 'customer', label: 'العملاء', one: 'عميل',
-      title: 'name', date: 'since', nav: true,
+      title: 'name', sub: 'car', date: 'since', nav: true,
       fields: [
         { k: 'name', label: 'الاسم', type: 'text', req: true },
         { k: 'phone', label: 'الموبايل', type: 'tel' },
