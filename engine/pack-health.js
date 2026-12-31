@@ -5,26 +5,56 @@
     var mods = (typeof MODS === 'function') ? MODS() : [];
     var c = mods.filter(function (m) { return m.t === 'customer'; })[0];
     if (c) return c;
-    if (main.key && (main.t === 'customer' || main.t === 'patient')) return main;
+    /* في تطبيقات العافية السجل الرئيسي نفسه هو المرضى (مش جوه MODS).
+       السجل الرئيسي بيستخدم key مش k — لازم نطبّعه وإلا mrecs بترجع فاضي. */
+    if (main.key) return { k: main.key, t: main.t || 'customer', label: main.label, one: main.one, title: main.title || 'name', fields: main.fields || [] };
     return null;
   }
   function nameKey(m) { return m.title || 'name'; }
 
-  /* كل الحركات المالية للسجل = زيارات */
+  /* الزيارات: مبيعات + دفعات + مواعيد/جلسات مربوطة بالمريض (أي مصدر متاح) */
+  function refFieldsTo(cm) {
+    var out = [];
+    var mods = (typeof MODS === 'function') ? MODS() : [];
+    mods.forEach(function (m) {
+      (m.fields || []).forEach(function (f) {
+        if (f.type === 'ref' && f.mod === cm.k) out.push({ m: m, f: f });
+      });
+    });
+    return out;
+  }
   function visitsOf(id) {
-    return (DB.sales || []).filter(function (s) { return s.recId === id; });
+    var cm = custMod();
+    var out = [];
+    (DB.sales || []).forEach(function (s) {
+      if (s.recId === id) out.push({ date: String(s.date || '').slice(0, 10), total: num(s.total), src: 'sale' });
+    });
+    (DB.payments || []).forEach(function (p) {
+      if (p.recId === id) out.push({ date: String(p.date || '').slice(0, 10), total: num(p.amount), src: 'pay' });
+    });
+    if (cm) {
+      refFieldsTo(cm).forEach(function (rf) {
+        mrecs(rf.m.k).forEach(function (r) {
+          if (String(r[rf.f.k] || '') !== String(id)) return;
+          var d = String(r[rf.m.date || 'date'] || r.date || r.since || '').slice(0, 10);
+          if (d) out.push({ date: d, total: 0, src: rf.m.k });
+        });
+      });
+    }
+    return out.filter(function (x) { return x.date; });
   }
   function lastVisit(id) {
     var v = visitsOf(id);
     if (!v.length) return null;
-    var dates = v.map(function (s) { return String(s.date || '').slice(0, 10); }).filter(Boolean).sort();
+    var dates = v.map(function (s) { return s.date; }).filter(Boolean).sort();
     return dates[dates.length - 1] || null;
   }
   function patientStats(id) {
     var v = visitsOf(id);
     var total = v.reduce(function (a, s) { return a + num(s.total); }, 0);
+    var dates = {}; v.forEach(function (x) { dates[x.date] = 1; });
     var last = lastVisit(id);
-    return { n: v.length, total: total, last: last, days: last ? Math.abs(daysTo(last)) : null };
+    return { n: Object.keys(dates).length, total: total, last: last, days: last ? Math.abs(daysTo(last)) : null };
   }
 
   /* مرضى ما رجعوش: عندهم زيارة واحدة أو أكتر، وآخر زيارة أقدم من N يوم */
@@ -73,7 +103,7 @@
     window.patientStats = patientStats;
     window.lapsedPatients = lapsedPatients;
     window.avgVisit = avgVisit;
-    window.domainIndicatorsExtra = domainIndicatorsExtra;
-    window.domainRecExtra = domainRecExtra;
+    window.ND_PACKS = window.ND_PACKS || [];
+    window.ND_PACKS.push({ indicators: domainIndicatorsExtra, rec: domainRecExtra });
   }
 })();

@@ -114,7 +114,7 @@
     window.lateJobs = lateJobs;
     window.waitingParts = waitingParts;
     window.avgCycleDays = avgCycleDays;
-    window.domainIndicatorsExtra = domainIndicatorsExtra;
-    window.domainRecExtra = domainRecExtra;
+    window.ND_PACKS = window.ND_PACKS || [];
+    window.ND_PACKS.push({ indicators: domainIndicatorsExtra, rec: domainRecExtra });
   }
 })();

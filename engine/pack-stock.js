@@ -88,7 +88,7 @@
   if (typeof window !== 'undefined') {
     window.stockPackStats = stockPackStats;
     window.stockPackCard = stockPackCard;
-    window.domainIndicatorsExtra = domainIndicatorsExtra;
-    window.domainRecExtra = domainRecExtra;
+    window.ND_PACKS = window.ND_PACKS || [];
+    window.ND_PACKS.push({ indicators: domainIndicatorsExtra, rec: domainRecExtra });
   }
 })();

@@ -202,6 +202,24 @@ window.DOMAIN = {
  ],
  "payments": [
   {
+   "r": 3,
+   "amount": 450,
+   "daysAgo": 95,
+   "note": "زيارة قديمة — خلع"
+  },
+  {
+   "r": 4,
+   "amount": 600,
+   "daysAgo": 130,
+   "note": "زيارة قديمة — تنظيف جير"
+  },
+  {
+   "r": 6,
+   "amount": 2500,
+   "daysAgo": 75,
+   "note": "زيارة قديمة — علاج عصب"
+  },
+  {
    "r": 0,
    "amount": 300,
    "daysAgo": 2,
@@ -256,6 +274,30 @@ window.DOMAIN = {
    }
   ],
   "appts": [
+   {
+    "r": 3,
+    "patientName": "دينا ياسر",
+    "date": "2026-10-02",
+    "doctor": "د. هالة منصور",
+    "reason": "كشف وتشخيص",
+    "duration": 30,
+    "price": 200,
+    "time": "11:00",
+    "status": "تم",
+    "daysAgo": 90
+   },
+   {
+    "r": 4,
+    "patientName": "سلمى منير",
+    "date": "2026-09-12",
+    "doctor": "د. كريم فؤاد",
+    "reason": "تنظيف جير",
+    "duration": 45,
+    "price": 600,
+    "time": "12:30",
+    "status": "تم",
+    "daysAgo": 110
+   },
    {
     "r": 0,
     "patientName": "جنى سعيد",
