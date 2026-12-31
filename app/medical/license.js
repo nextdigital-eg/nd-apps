@@ -380,6 +380,19 @@ function licProductUrl() {
   return slug ? ('https://nextdigital-eg.github.io/nd-apps/app-' + slug + '.html')
               : 'https://nextdigital-eg.github.io/nd-apps/catalog.html';
 }
+/* كود الجهاز في ٤ خانات منفصلة — الشرطة بين الخانات بدل ما تتكتب، فالفراغات بقت
+   مقصودة وشكلها مفهوم (شكل أكواد التفعيل). النسخ بياخد الكود كامل بشرطاته. */
+function licDevBoxes() {
+  var parts = String(licDevice() || '').split('-');
+  var st = 'flex:1;background:#f7f4ec;border:1px solid #d9d2c5;border-radius:10px;padding:11px 2px;text-align:center;' +
+    'font-size:16px;direction:ltr;unicode-bidi:plaintext;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace';
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    if (i) out.push('<span style="color:#b8ae9c;font-size:14px">-</span>');
+    out.push('<span style="' + st + '">' + esc(parts[i]) + '</span>');
+  }
+  return out.join('');
+}
 function licLockMarkup() {
   var ph = licShopPhone();
   var shop = licShopName();
@@ -398,7 +411,7 @@ function licLockMarkup() {
     '<div style="border-top:1px solid #e7e0d3;padding-top:12px">' +
     '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">كود الجهاز</div>' +
     '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">' +
-    '<code id="liclock-dev" dir="ltr" style="flex:1;background:#f7f4ec;border:1px solid #d9d2c5;border-radius:10px;padding:11px;text-align:center;font-size:18px;letter-spacing:1px;direction:ltr;unicode-bidi:plaintext;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace">' + esc(licDevice()) + '</code>' +
+    '<div id="liclock-dev" dir="ltr" style="flex:1;display:flex;gap:5px">' + licDevBoxes() + '</div>' +
     '<button type="button" id="liclock-copy" style="border:0;border-radius:10px;padding:11px 13px;background:#f1ece1;font:inherit;font-size:13px;cursor:pointer">انسخ</button></div>' +
     '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">معاك كود تفعيل؟ الصقه هنا</div>' +
     '<input id="liclock-code" dir="ltr" placeholder="..." style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #d9d2c5;border-radius:10px;font:inherit;font-size:13px;margin-bottom:10px">' +
