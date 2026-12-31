@@ -297,9 +297,11 @@ function zSeed() {
    الطلب بيوصل واتساب برقم كود، والكود بيفتح التطبيق ويستورد الطلب
    ============================================================ */
 function zOrderPage() { return 'order.html'; }
+var ZZ_HASH0 = String(location.hash || '');
 function zImportParse() {
   try {
-    var h = String(location.hash || '');
+    var h = String(location.hash || '') || ZZ_HASH0;
+    if (h.indexOf('z=') < 0) { try { h = sessionStorage.getItem('zimp') || ''; sessionStorage.removeItem('zimp'); } catch (e0) { } }
     if (h.indexOf('z=') < 0) return null;
     var raw = decodeURIComponent(h.split('z=')[1].split('&')[0]).replace(/-/g, '+').replace(/_/g, '/');
     while (raw.length % 4) raw += '=';
