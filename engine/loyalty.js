@@ -103,7 +103,7 @@
     if (!c) { toast('الكرت مش موجود', true); return; }
     var t = cfg().target, dots = '';
     for (var i = 0; i < t; i++) {
-      dots += '<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;margin:3px;font-size:12px;font-weight:800;' +
+      dots += '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:11.5px;font-weight:800;' +
         (i < c.stamps ? 'background:var(--brand);color:#fff' : 'background:var(--brand-soft);color:var(--brand-d)') + '">' + (i < c.stamps ? '✓' : arNum(i + 1)) + '</span>';
     }
     var body = '<div class="card"><div class="kv"><span class="k">العميل</span><span class="v">' + esc(c.name) + '</span></div>' +
@@ -112,8 +112,8 @@
       '<div class="kv"><span class="k">الرصيد</span><span class="v mono">' + arNum(c.stamps) + ' من ' + arNum(t) + '</span></div>' +
       (c.rewards ? '<div class="kv"><span class="k">مكافآت اتاخدت</span><span class="v mono">' + arNum(c.rewards) + '</span></div>' : '') +
       '</div>' +
-      '<div class="card mt8"><div style="text-align:center">' + dots + '</div></div>' +
-      '<div class="card mt8" style="text-align:center">' + (qr(cardURL(c.code), 5) || '<div class="hintline bad">تعذر توليد الكود</div>') +
+      '<div class="card mt8"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center">' + dots + '</div></div>' +
+      '<div class="card mt8" style="text-align:center">' + (qr(cardURL(c.code), 4) || '<div class="hintline bad">تعذر توليد الكود</div>') +
       '<div class="hintline mt8">العميل يفتح اللينك ده على موبايله ويوري الكود للمحل.</div></div>' +
       '<div class="btn-row mt12">' +
       (c.ready
@@ -202,7 +202,7 @@
         '<div style="font-size:17px;font-weight:800;margin-bottom:4px">' + esc(c.name) + '</div>' +
         '<div class="hintline">' + (c.ready ? 'كرتك كامل — المكافأة: ' + esc(cfg().reward) : arNum(c.stamps) + ' من ' + arNum(t) + ' · الباقي ' + arNum(Math.max(0, t - c.stamps))) + '</div>' +
         '<div style="margin:10px 0">' + dots + '</div>' +
-        '<div style="margin:10px auto;max-width:260px">' + (qr(cardURL(c.code), 5) || '') + '</div>' +
+        '<div style="margin:10px auto;max-width:240px">' + (qr(cardURL(c.code), 4) || '') + '</div>' +
         '<div class="mono" dir="ltr" style="font-size:13px">' + esc(c.code) + '</div>' +
         '<div class="hintline mt8">ورّي الكود ده للمحل عشان يحسبلك ' + (cfg().kind === 'points' ? 'نقطة' : 'ختم') + '.</div></div>'
         : '<div class="empty">الكرت مش موجود على الجهاز ده.</div>') + '</div>';
