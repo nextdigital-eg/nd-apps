@@ -342,7 +342,8 @@ function fnbTableCard(t) {
   var tm = fnbTablesMod();
   var bill = fnbBillForTable(t.id);
   var stt = bill ? 'مشغولة' : String(t[tm.statusField || 'status'] || 'فاضية');
-  var cls = bill ? 'on' : /محجوز/.test(stt) ? 'res' : /مقفول/.test(stt) ? 'off' : 'free';
+  /* اللون من الحالة نفسها: طاولة حالتها «مشغولة» من غير فاتورة مفتوحة لازم تبان مشغولة */
+  var cls = (bill || /مشغول/.test(stt)) ? 'on' : /محجوز/.test(stt) ? 'res' : /مقفول/.test(stt) ? 'off' : 'free';
   var full = String(mtitle(tm, t) || '');
   /* رقم الطاولة هو البطل: «طاولة 7» بتتقري «7» كبير و«طاولة» صغيرة تحته */
   var mnum = full.match(/^(.*?)(\d+)\s*$/);
