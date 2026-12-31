@@ -268,6 +268,18 @@ function hashStr(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 
 /* أيقونة الموديول: مفتاح → نوع → كلمة في الاسم */
 function modIcon(m) {
   if (!m) return ICON_RESERVE[0];
+  /* أيقونة الجلسات بتتبع التخصص: سن · عين · جسم · ملف — عشان العيادة العامة ما تلبسش سن */
+  try {
+    if (typeof toothMod === 'function' && typeof specOf === 'function') {
+      var tm0 = toothMod();
+      if (tm0 && m.k === tm0.k) {
+        var sp0 = specOf();
+        if (sp0 === 'eye') return 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6M12 15a3 3 0 100-6 3 3 0 000 6';
+        if (sp0 === 'skin') return 'M12 3a5 5 0 015 5c0 3-2 4-2 7a3 3 0 01-6 0c0-3-2-4-2-7a5 5 0 015-5M9 9h.01M14 11h.01';
+        if (sp0 === 'general') return 'M6 3h9l4 4v14H6zM9 8h6M9 12h6M9 16h4';
+      }
+    }
+  } catch (eSpec) { }
   if (MOD_ICON[m.k]) return MOD_ICON[m.k];
   var probe = String(m.k || '') + ' ' + String(m.label || '');
   for (var i = 0; i < ICON_BY_WORD.length; i++) if (ICON_BY_WORD[i][0].test(probe)) { var v = MOD_ICON[ICON_BY_WORD[i][1]]; if (v) return v; }
