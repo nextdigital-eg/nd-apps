@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "seeds",
  "name": "بذور وأسمدة برو",
+ demoName: 'بذور الخير',
  "sub": "بذور وأسمدة ومخزون من الموبايل",
  "brand": "#4d7c0f",
  "brandDark": "#3f6212",

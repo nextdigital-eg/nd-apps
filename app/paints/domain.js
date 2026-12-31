@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "paints",
  "name": "دهانات وورق حائط برو",
+ demoName: 'دهانات الألوان',
  "sub": "دهانات وورق حائط ومخزون من الموبايل",
  "brand": "#7c2d12",
  "brandDark": "#6b2410",

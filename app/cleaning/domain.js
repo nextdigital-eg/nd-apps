@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "cleaning",
  "name": "شركة تنظيف برو",
+ demoName: 'شركة النظافة الذهبية',
  "sub": "أوردرات تنظيف وعمالة وتحصيل من الموبايل",
  "brand": "#52525b",
  "brandDark": "#3f3f46",

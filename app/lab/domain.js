@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "lab",
  "name": "معمل تحاليل برو",
+ demoName: 'معمل التحاليل',
  "sub": "مرضى وتحاليل وتحصيل من الموبايل",
  "brand": "#9d174d",
  "brandDark": "#831843",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "mobile",
  "name": "موبايلات برو",
+ demoName: 'موبايلات المصرية',
  "sub": "أجهزة وإكسسوارات ومخزون من الموبايل",
  "brand": "#1e293b",
  "brandDark": "#0f172a",

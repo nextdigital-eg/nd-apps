@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "hardware",
  "name": "حدايد برو",
+ demoName: 'أدوات البناء',
  "sub": "أدوات وحدايد ومخزون من الموبايل",
  "brand": "#78350f",
  "brandDark": "#451a03",

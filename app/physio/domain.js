@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "physio",
  "name": "علاج طبيعي برو",
+ demoName: 'مركز العلاج الطبيعي',
  "sub": "مرضى وجلسات وحسابات من الموبايل",
  "brand": "#15803d",
  "brandDark": "#166534",

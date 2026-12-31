@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "courses",
  "name": "كورسات برو",
+ demoName: 'أكاديمية التفوق',
  "sub": "طلبة وحضور واشتراك شهري من الموبايل",
  "brand": "#1d4ed8",
  "brandDark": "#1e40af",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "law",
  "name": "محاماة برو",
+ demoName: 'مكتب العدالة',
  "sub": "قضايا وعملاء وأتعاب من الموبايل",
  "brand": "#1f2937",
  "brandDark": "#111827",

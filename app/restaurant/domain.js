@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "restaurant",
  "name": "مطعم برو",
+ demoName: 'مطعم البحر',
  "sub": "أصناف ومبيعات يومية من الموبايل",
  "brand": "#c2410c",
  "brandDark": "#9a3412",

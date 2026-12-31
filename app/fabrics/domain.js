@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "fabrics",
  "name": "أقمشة برو",
+ demoName: 'أقمشة الحرير',
  "sub": "أقمشة بالمتر ومخزون وبيع من الموبايل",
  "brand": "#3b0764",
  "brandDark": "#2e0a4f",

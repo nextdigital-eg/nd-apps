@@ -3,6 +3,7 @@
 window.DOMAIN = {
   slug: 'salon',
   name: 'صالون برو',
+  demoName: 'صالون السيدة',
   sub: 'مواعيد وخدمات وفنّانين',
   brand: '#0f766e',
   brandDark: '#0b5a54',

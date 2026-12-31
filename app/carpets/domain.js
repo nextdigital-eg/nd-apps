@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "carpets",
  "name": "غسيل سجاد برو",
+ demoName: 'سجاد الشرق',
  "sub": "أوردرات غسيل سجاد وتحصيل من الموبايل",
  "brand": "#0f766e",
  "brandDark": "#115e59",

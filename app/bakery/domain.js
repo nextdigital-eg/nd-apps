@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "bakery",
  "name": "مخبز برو",
+ demoName: 'مخبز الحرمين',
  "sub": "أصناف وبيع ومخزون من الموبايل",
  "brand": "#b45309",
  "brandDark": "#92400e",

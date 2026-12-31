@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "realestate",
  "name": "عقارات برو",
+ demoName: 'عقارات الإسكندرية',
  "sub": "وحدات وعملاء وعمولة من الموبايل",
  "brand": "#134e4a",
  "brandDark": "#0f3d3a",

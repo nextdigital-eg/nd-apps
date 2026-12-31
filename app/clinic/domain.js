@@ -4,6 +4,7 @@
 window.DOMAIN = {
   slug: 'clinic',
   name: 'عيادة برو',
+  demoName: 'عيادة الشفاء',
   sub: 'مرضى ومواعيد وجلسات علاج',
   brand: '#0e7490',
   brandDark: '#155e75',

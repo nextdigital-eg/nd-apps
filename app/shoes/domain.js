@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "shoes",
  "name": "أحذية وحقائب برو",
+ demoName: 'أحذية الخطوة',
  "sub": "أحذية وحقائب ومخزون وبيع من الموبايل",
  "brand": "#be185d",
  "brandDark": "#9d174d",

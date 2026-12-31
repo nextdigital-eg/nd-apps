@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "optician",
  "name": "نظارات برو",
+ demoName: 'نظارات الرؤية',
  "sub": "نظارات وعدسات ومخزون من الموبايل",
  "brand": "#4338ca",
  "brandDark": "#3730a3",

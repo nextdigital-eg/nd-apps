@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "officefurniture",
  "name": "أثاث مكتبي برو",
+ demoName: 'أثاث المكاتب',
  "sub": "أثاث مكتبي ومخزون وتحصيل من الموبايل",
  "brand": "#44403c",
  "brandDark": "#292524",

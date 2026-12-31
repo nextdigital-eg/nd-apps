@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "butcher",
  "name": "جزارة برو",
+ demoName: 'جزارة الأصالة',
  "sub": "لحوم بالكيلو ومخزون وحسابات من الموبايل",
  "brand": "#b91c1c",
  "brandDark": "#991b1b",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "usedphones",
  "name": "موبايلات مستعملة برو",
+ demoName: 'موبايلات مستعملة',
  "sub": "موبايلات مستعملة ومخزون وبيع من الموبايل",
  "brand": "#0e7490",
  "brandDark": "#155e75",

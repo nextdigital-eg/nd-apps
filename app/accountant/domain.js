@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "accountant",
  "name": "محاسب برو",
+ demoName: 'مكتب النور للمحاسبة',
  "sub": "عملاء واشتراك شهري وتحصيل من الموبايل",
  "brand": "#4338ca",
  "brandDark": "#3730a3",

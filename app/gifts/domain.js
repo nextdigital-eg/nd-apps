@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "gifts",
  "name": "هدايا برو",
+ demoName: 'هدايا المناسبات',
  "sub": "هدايا وألعاب ومخزون من الموبايل",
  "brand": "#c026d3",
  "brandDark": "#a21caf",

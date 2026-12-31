@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "printing",
  "name": "مطبعة برو",
+ demoName: 'مطبعة الإتقان',
  "sub": "أوردرات طباعة وتسليم وتحصيل من الموبايل",
  "brand": "#9333ea",
  "brandDark": "#7e22ce",

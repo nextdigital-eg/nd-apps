@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "toys",
  "name": "ألعاب أطفال برو",
+ demoName: 'ألعاب الأطفال',
  "sub": "ألعاب أطفال ومخزون وبيع من الموبايل",
  "brand": "#f43f5e",
  "brandDark": "#e11d48",

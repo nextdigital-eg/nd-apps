@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "poultry",
  "name": "مزرعة فراخ برو",
+ demoName: 'دواجن الفلاح',
  "sub": "فراخ وبيض ومخزون وحسابات من الموبايل",
  "brand": "#166534",
  "brandDark": "#14532d",

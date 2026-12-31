@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "stationery",
  "name": "مكتبة برو",
+ demoName: 'مكتبة القلم',
  "sub": "أدوات مكتبية ومخزون وبيع من الموبايل",
  "brand": "#4d7c0f",
  "brandDark": "#3f6212",

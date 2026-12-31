@@ -3,6 +3,7 @@
 window.DOMAIN = {
   slug: 'pharmacy',
   name: 'صيدلية برو',
+  demoName: 'صيدلية الشفاء',
   sub: 'أصناف وصلاحية ومخزون ومبيعات',
   brand: '#0f766e',
   brandDark: '#0b5a54',

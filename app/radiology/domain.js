@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "radiology",
  "name": "مركز أشعة برو",
+ demoName: 'مركز الأشعة',
  "sub": "حالات وأشعة وتحصيل من الموبايل",
  "brand": "#0c4a6e",
  "brandDark": "#082f49",

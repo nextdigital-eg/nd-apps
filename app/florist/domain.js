@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "florist",
  "name": "زهور برو",
+ demoName: 'ورد الجنة',
  "sub": "ورد وبوكيهات ومخزون من الموبايل",
  "brand": "#e11d48",
  "brandDark": "#be123c",

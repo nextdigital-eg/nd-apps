@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "training",
  "name": "مركز تدريب برو",
+ demoName: 'مركز التدريب',
  "sub": "متدربين وحضور واشتراك شهري من الموبايل",
  "brand": "#f97316",
  "brandDark": "#ea580c",

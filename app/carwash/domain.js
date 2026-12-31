@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "carwash",
  "name": "مغسلة سيارات برو",
+ demoName: 'مغسلة اللمعة',
  "sub": "غسيل وتلميع وتحصيل من الموبايل",
  "brand": "#0369a1",
  "brandDark": "#075985",

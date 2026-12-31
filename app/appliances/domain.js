@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "appliances",
  "name": "صيانة أجهزة برو",
+ demoName: 'أجهزة البركة',
  "sub": "أوردرات صيانة أجهزة منزلية وتحصيل",
  "brand": "#713f12",
  "brandDark": "#54300c",

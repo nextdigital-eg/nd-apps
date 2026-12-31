@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "attar",
  "name": "عطارة برو",
+ demoName: 'عطارة ابن سينا',
  "sub": "أعشاب ومستلزمات طبيعية ومخزون من الموبايل",
  "brand": "#6d28d9",
  "brandDark": "#5b21b6",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "beauty",
  "name": "مركز تجميل برو",
+ demoName: 'صالون لمسة جمال',
  "sub": "عميلات وزيارات وحساب شهري من الموبايل",
  "brand": "#db2777",
  "brandDark": "#9d174d",

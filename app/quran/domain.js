@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "quran",
  "name": "مركز تحفيظ برو",
+ demoName: 'كتّاب النور',
  "sub": "طلبة وحضور واشتراك شهري من الموبايل",
  "brand": "#92400e",
  "brandDark": "#78350f",

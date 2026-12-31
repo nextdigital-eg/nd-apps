@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "bike",
  "name": "صيانة دراجات برو",
+ demoName: 'دراجات الشارع',
  "sub": "أوردرات صيانة دراجات وتحصيل من الموبايل",
  "brand": "#ea580c",
  "brandDark": "#c2410c",

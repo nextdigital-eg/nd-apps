@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "translation",
  "name": "مكتب ترجمة برو",
+ demoName: 'مكتب الترجمة',
  "sub": "أوردرات ترجمة وتسليم وتحصيل من الموبايل",
  "brand": "#0d9488",
  "brandDark": "#0f766e",

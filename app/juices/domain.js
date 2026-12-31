@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "juices",
  "name": "عصائر برو",
+ demoName: 'عصائر فريش',
  "sub": "عصائر طازة ومخزون ومبيعات من الموبايل",
  "brand": "#0e7490",
  "brandDark": "#155e75",

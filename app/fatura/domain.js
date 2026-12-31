@@ -4,6 +4,7 @@
 window.DOMAIN = {
   slug: 'fatura',
   name: 'فاتورة برو',
+  demoName: 'مكتب الفواتير',
   sub: 'فواتير وعروض أسعار ومتابعة التحصيل',
   brand: '#0f766e',
   brandDark: '#115e59',

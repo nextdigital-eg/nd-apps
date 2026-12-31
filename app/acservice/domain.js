@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "acservice",
  "name": "صيانة تكييف برو",
+ demoName: 'تكييف الأمانة',
  "sub": "أوردرات صيانة وقطع غيار وحسابات",
  "brand": "#57534e",
  "brandDark": "#44403c",

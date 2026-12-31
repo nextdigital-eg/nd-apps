@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "barber",
  "name": "حلاق برو",
+ demoName: 'حلاق الأناقة',
  "sub": "عميل دائم وحضور وحساب شهري من الموبايل",
  "brand": "#334155",
  "brandDark": "#1e293b",

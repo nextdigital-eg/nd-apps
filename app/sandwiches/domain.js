@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "sandwiches",
  "name": "ساندوتشات برو",
+ demoName: 'سندوتشات الشارع',
  "sub": "ساندوتشات ووجبات سريعة ومخزون",
  "brand": "#d97706",
  "brandDark": "#b45309",

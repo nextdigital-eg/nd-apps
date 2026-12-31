@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "electronics",
  "name": "أجهزة كهربائية برو",
+ demoName: 'إلكترونيات الدلتا',
  "sub": "أجهزة منزلية ومخزون وبيع من الموبايل",
  "brand": "#1e40af",
  "brandDark": "#1e3a8a",

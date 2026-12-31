@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "sports",
  "name": "أدوات رياضية برو",
+ demoName: 'رياضة الجسد',
  "sub": "أدوات وملابس رياضية ومخزون من الموبايل",
  "brand": "#ca8a04",
  "brandDark": "#a16207",

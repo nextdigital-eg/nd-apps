@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "itservice",
  "name": "صيانة كمبيوتر برو",
+ demoName: 'صيانة الكمبيوتر',
  "sub": "أجهزة وأوردرات صيانة وحسابات",
  "brand": "#65a30d",
  "brandDark": "#4d7c0f",

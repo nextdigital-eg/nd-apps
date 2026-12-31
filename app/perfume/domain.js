@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "perfume",
  "name": "عطور برو",
+ demoName: 'عطور الشرق',
  "sub": "عطور ومستحضرات ومخزون من الموبايل",
  "brand": "#a21caf",
  "brandDark": "#86198f",

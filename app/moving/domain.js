@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "moving",
  "name": "شركة نقل برو",
+ demoName: 'نقل الأمانة',
  "sub": "أوردرات نقل أثاث وتحصيل من الموبايل",
  "brand": "#64748b",
  "brandDark": "#475569",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "sweets",
  "name": "حلويات برو",
+ demoName: 'حلويات الشرق',
  "sub": "حلويات شرقية وغربية ومخزون من الموبايل",
  "brand": "#7e22ce",
  "brandDark": "#6b21a8",

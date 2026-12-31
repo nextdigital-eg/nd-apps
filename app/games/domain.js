@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "games",
  "name": "ألعاب فيديو برو",
+ demoName: 'ألعاب السلام',
  "sub": "ألعاب وأجهزة ومخزون من الموبايل",
  "brand": "#7f1d1d",
  "brandDark": "#641414",

@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "market",
  "name": "ماركت برو",
+ demoName: 'سوبرماركت البركة',
  "sub": "بقالة ومخزون وبيع من الموبايل",
  "brand": "#15803d",
  "brandDark": "#166534",

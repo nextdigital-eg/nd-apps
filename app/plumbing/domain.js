@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "plumbing",
  "name": "مستلزمات سباكة برو",
+ demoName: 'سباكة الإسكندرية',
  "sub": "أدوات سباكة ومخزون وبيع من الموبايل",
  "brand": "#0f766e",
  "brandDark": "#115e59",

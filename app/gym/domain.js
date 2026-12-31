@@ -3,6 +3,7 @@
 window.DOMAIN = {
   slug: 'gym',
   name: 'جيم برو',
+  demoName: 'جيم الأبطال',
   sub: 'أعضاء واشتراكات وحضور',
   brand: '#0f766e',
   brandDark: '#0b5a54',

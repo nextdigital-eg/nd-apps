@@ -1,6 +1,7 @@
 window.DOMAIN = {
  "slug": "showroom",
  "name": "معرض سيارات برو",
+ demoName: 'معرض السيارات',
  "sub": "عربيات وعملاء وتحصيل من الموبايل",
  "brand": "#1c1917",
  "brandDark": "#0c0a09",
