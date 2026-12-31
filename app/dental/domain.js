@@ -53,7 +53,7 @@ window.DOMAIN = {
  },
  "attendance": {
   "enabled": true,
-  "label": "جلسات النهاردة"
+  "label": "جلسات محتاجة تسجيل"
  },
  "payments": {
   "enabled": true,
