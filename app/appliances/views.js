@@ -618,7 +618,7 @@ function viewHomeSingle(m) {
     var sh = shiftOpen();
     _shift = '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
       (sh
-        ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(String(sh.at).slice(11, 16))) + '</span></div>' +
+        ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(isoHM(sh.at))) + '</span></div>' +
           '<div class="kv"><span class="k">نقدية البداية</span><span class="v mono">' + money(sh.opening) + '</span></div>' +
           '<div class="kv"><span class="k">كاش متوقع دلوقتي</span><span class="v mono">' + money(shiftExpected()) + '</span></div>' +
           '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-close" type="button">تقفيل الوردية</button></div>'

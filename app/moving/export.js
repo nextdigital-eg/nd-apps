@@ -214,7 +214,7 @@ function exportSheets() {
   if ((DB.shifts || []).length) {
     out.push({
       name: 'الورديات', rows: [['التاريخ', 'البداية', 'نقدية البداية', 'كاش مبيعات', 'تحصيل', 'المتوقع', 'المعدود', 'الفرق']].concat(DB.shifts.map(function (x) {
-        return [x.date || '', String(x.at || '').slice(11, 16), num(x.opening), num(x.cashSales), num(x.payments), num(x.expected), num(x.counted), num(x.diff)];
+        return [x.date || '', isoHM(x.at || ''), num(x.opening), num(x.cashSales), num(x.payments), num(x.expected), num(x.counted), num(x.diff)];
       }))
     });
   }

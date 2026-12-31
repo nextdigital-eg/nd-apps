@@ -106,7 +106,7 @@ function onClick(e) {
   if (a === 'sx-refresh') { render(); return true; }
   if (typeof fnbAct === 'function' && fnbAct(a, id, mk, el)) return;
   /* حارس التصدير: قبل التفعيل مفيش تصدير بالجملة — الطباعة الفردية والمسح والاستعادة مسموحين */
-  if (typeof exAllowed === 'function' && !exAllowed() && ['export-csv', 'export-xlsx', 'export-pdf', 'export-sheets', 'list-csv', 'list-print', 'camp-csv', 'print-a4', 'print-report', 'backup'].indexOf(a) > -1) { exBlocked(); return; }
+  if (typeof exAllowed === 'function' && !exAllowed() && ['export-csv', 'export-xlsx', 'export-pdf', 'export-sheets', 'list-csv', 'list-print', 'camp-csv', 'print-a4', 'print-report'].indexOf(a) > -1) { exBlocked(); return; }
   switch (a) {
     case 'tab': {
       UI.tab = el.dataset.tab; UI.rec = null; UI.mod = ''; UI.q = ''; UI.filter = 'all';

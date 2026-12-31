@@ -178,6 +178,13 @@ function prettyDate(iso) {
   var d = new Date(iso + 'T12:00:00');
   return dayName(d.getDay()) + ' ' + (enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth());
 }
+/* ساعة من ISO بالتوقيت المحلي — بدل String(x).slice(11,16) اللي بياخد ساعة UTC */
+function isoHM(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso).slice(11, 16);
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
 /* تاريخ ووقت بصيغة عربية من ISO — بيتحوّل لوقت الجهاز (مش UTC زي ما هو) */
 function arDateTime(iso) {
   if (!iso) return '';

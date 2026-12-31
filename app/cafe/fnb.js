@@ -772,7 +772,7 @@ function fnbRecentHTML() {
     (list.length ? '<span class="hint">' + fmtNum(list.length) + '</span>' : '') + '</div><div class="card tight">' +
     (list.length ? list.map(function (s) {
       var t = String(s.at || '');
-      var when = t.length >= 16 ? fmtTime(t.slice(11, 16)) : '';
+      var when = t.length >= 16 ? fmtTime(isoHM(t)) : '';
       var bits = [when, fnbPayLabel(s.pay)];
       if (s.table) bits.push(s.table);
       if (s.date && s.date !== today) bits.push(prettyDate(s.date));
@@ -786,7 +786,7 @@ function fnbShiftHTML() {
   var sh = (typeof shiftOpen === 'function') ? shiftOpen() : null;
   return '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">' + (sh ? 'مفتوحة' : 'مقفولة') + '</span></div><div class="card">' +
     (sh
-      ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(String(sh.at || '').slice(11, 16))) + '</span></div>' +
+      ? '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(isoHM(sh.at || ''))) + '</span></div>' +
         '<div class="kv"><span class="k">نقدية البداية</span><span class="v mono">' + money(sh.opening) + '</span></div>' +
         '<div class="kv"><span class="k">كاش متوقع دلوقتي</span><span class="v mono">' + money(shiftExpected()) + '</span></div>' +
         '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-close" type="button">تقفيل الوردية</button></div>'
@@ -813,7 +813,7 @@ fnbShiftHTML = function () {
   var sh = (typeof shiftOpen === 'function') ? shiftOpen() : null;
   if (!sh) return '<div class="btn-row mt12"><button class="btn block" data-a="shift-open" type="button">الوردية مقفولة · افتح وردية</button></div>';
   return '<div class="sec"><div class="sec-head"><h2>الوردية</h2><span class="hint">مفتوحة</span></div><div class="card">' +
-    '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(String(sh.at || '').slice(11, 16))) + '</span></div>' +
+    '<div class="kv"><span class="k">بدأت</span><span class="v mono">' + esc(fmtTime(isoHM(sh.at || ''))) + '</span></div>' +
     '<div class="kv"><span class="k">نقدية البداية</span><span class="v mono">' + money(sh.opening) + '</span></div>' +
     '<div class="kv"><span class="k">كاش متوقع دلوقتي</span><span class="v mono">' + money(shiftExpected()) + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="shift-close" type="button">تقفيل الوردية</button></div>' +

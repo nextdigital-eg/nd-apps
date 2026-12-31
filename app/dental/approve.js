@@ -69,7 +69,7 @@ function approveSheet(r, mod) {
   return openSheet(sheetHead('موافقة العميل') +
     '<div class="note mb8">ابعت اللينك للعميل على واتساب. هو يفتحه من موبايله، يشوف البنود والإجمالي، ويدوس موافق أو مش موافق — وبيرجعلك كود رد تلزقه هنا.</div>' +
     '<div class="kv"><span class="k">الحالة</span><span class="v"><span class="st ' + st.cls + '">' + esc(st.label) + '</span></span></div>' +
-    (a ? '<div class="kv"><span class="k">وقت الرد</span><span class="v mono">' + esc(pdate(String(a.at).slice(0, 10))) + ' · ' + esc(String(a.at).slice(11, 16)) + '</span></div>' : '') +
+    (a ? '<div class="kv"><span class="k">وقت الرد</span><span class="v mono">' + esc(pdate(String(a.at).slice(0, 10))) + ' · ' + esc(isoHM(a.at)) + '</span></div>' : '') +
     (a && a.note ? '<div class="kv"><span class="k">ملاحظة العميل</span><span class="v">' + esc(a.note) + '</span></div>' : '') +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="approve-wa" data-id="' + attr(r.id) + '" data-mod="' + attr(mod.k) + '" type="button">ابعته للعميل على واتساب</button>' +
     '<button class="btn block" data-a="approve-copy" data-id="' + attr(r.id) + '" data-mod="' + attr(mod.k) + '" type="button">انسخ اللينك</button>' +
