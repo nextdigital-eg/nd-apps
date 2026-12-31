@@ -242,11 +242,9 @@
         var html = _vmr.apply(this, arguments);
         try {
           if (m && m.k === 'patients') {
-            var mine = rxOfPatient(id);
-            html += '<div class="sec"><div class="sec-head"><h2>الروشتات</h2><span class="hint">' + arNum(mine.length) + '</span></div>' +
-              '<div class="btn-row mb8"><button class="btn primary block" data-a="rx-new" data-id="' + attr(id) + '" type="button">+ روشتة جديدة للمريض ده</button></div>' +
-              (mine.length ? '<div class="card tight">' + mine.slice().reverse().map(rxRow).join('') + '</div>'
-                : '<div class="empty">مفيش روشتات للمريض ده لسه</div>') + '</div>';
+            /* المحرّك أصلًا بيعرض سجلات المريض المرتبطة (ومنها الروشتات) — فبنضيف الزرار بس،
+               من غير ما نكرر القائمة مرتين */
+            html += '<div class="btn-row mt8"><button class="btn primary block" data-a="rx-new" data-id="' + attr(id) + '" type="button">+ روشتة جديدة للمريض ده</button></div>';
           }
         } catch (e) { }
         return html;
