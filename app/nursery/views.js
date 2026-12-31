@@ -30,7 +30,13 @@ function badgeOf(r) {
 }
 function subOf(r) {
   var parts = [];
-  if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
+  /* رقم الموبايل أول حاجة في القايمة — مقنّع وقت الديمو/التجربة، كامل بعد التفعيل */
+  var ph = (r && r.phone) ? String(r.phone) : '';
+  if (ph) {
+    try { if (typeof maskVal === 'function' && typeof exAllowed === 'function' && !exAllowed()) ph = maskVal(ph); } catch (e0) { }
+    parts.push(ph);
+  }
+  if (subKey() && subKey() !== 'phone' && r[subKey()]) parts.push(String(r[subKey()]));
   if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
   return parts.join(' · ') || '—';
