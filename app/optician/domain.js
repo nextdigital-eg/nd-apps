@@ -141,6 +141,24 @@ window.DOMAIN = {
   ],
   "payments": [
    {
+    "r": 2,
+    "amount": 300,
+    "daysAgo": 95,
+    "note": "زيارة قديمة"
+   },
+   {
+    "r": 3,
+    "amount": 450,
+    "daysAgo": 130,
+    "note": "زيارة قديمة"
+   },
+   {
+    "r": 4,
+    "amount": 250,
+    "daysAgo": 75,
+    "note": "زيارة قديمة"
+   },
+   {
     "r": 0,
     "amount": 400,
     "daysAgo": 2,
