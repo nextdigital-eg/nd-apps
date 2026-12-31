@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="style.css?v=h4">
 <style>:root{--brand:#9d174d;--brand-d:#831843;--brand-soft:#fce7f3}</style>
 <style>.tabbar .nd-credit{grid-column:1/-1;text-align:center;font:600 10px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#94a3b8;text-decoration:none;padding-bottom:3px}.app{padding-bottom:110px}</style>
+<script>try{if(location.hash.indexOf('z=')>=0)sessionStorage.setItem('zimp',location.hash);}catch(e){}</script>
 <script>window.ND_BASE="https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/";window.ND_SITE="https://nextdigital-eg.github.io/nd-site";window.ND_BUILD="zk01";</script>
 </head>
 <body>
@@ -78,5 +79,6 @@ body.nd-demo-on .toast{top:calc(46px + env(safe-area-inset-top,0px))}
  f.className='on';document.body.classList.add('nd-demo-on');
 })();
 </script>
+<script>try{var _zi=sessionStorage.getItem('zimp');if(_zi){sessionStorage.removeItem('zimp');if(location.hash.indexOf('z=')<0){history.replaceState(null,'',location.pathname+location.search+_zi);}}}catch(e){}</script>
 </body>
 </html>
