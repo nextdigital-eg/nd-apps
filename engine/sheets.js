@@ -87,6 +87,17 @@ function shopSheet() {
       [['dental', 'أسنان'], ['eye', 'عيون'], ['skin', 'جلدية'], ['general', 'عام']].map(function (o) {
         return '<option value="' + o[0] + '"' + ((s.specialty || 'dental') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
       }).join('') + '</select><div class="note">بيغيّر المخطط والكلام: الأسنان ليها خريطة سنين، والعيون ليها عينين، والجلدية مناطق.</div></div>' : '') +
+    /* بيانات الإيصال الإلكتروني — بتتجمع مرة واحدة هنا وبتتقرا منها كل فاتورة */
+    '<div class="sec"><div class="sec-head"><h2>بيانات الإيصال الإلكتروني</h2></div>' +
+    '<div class="note mb8">لو سيبتها فاضية، زرار «إيصال» مش هيظهر. بياناتك بتفضل على جهازك.</div>' +
+    '<div class="field"><label for="f-eta-rin">رقم تسجيل المحل (RIN)</label><input id="f-eta-rin" inputmode="numeric" dir="ltr" value="' + attr((s.eta || {}).rin || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-name">الاسم التجاري في الإيصال</label><input id="f-eta-name" value="' + attr((s.eta || {}).companyTradeName || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-gov">المحافظة</label><input id="f-eta-gov" value="' + attr((s.eta || {}).governate || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-city">المدينة</label><input id="f-eta-city" value="' + attr((s.eta || {}).regionCity || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-street">الشارع</label><input id="f-eta-street" value="' + attr((s.eta || {}).street || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-bldg">رقم العقار</label><input id="f-eta-bldg" inputmode="numeric" dir="ltr" value="' + attr((s.eta || {}).buildingNumber || '') + '"></div>' +
+    '<div class="field"><label for="f-eta-act">كود النشاط</label><input id="f-eta-act" inputmode="numeric" dir="ltr" value="' + attr((s.eta || {}).activityCode || '') + '"><div class="note">مثال: 5811 كافيه · 4711 سوبرماركت · 5621 مطعم. سيبه فاضي لو مش متأكد.</div></div>' +
+    '</div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="save-shop" type="button">حفظ</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'بيانات ' + D().name);
 }

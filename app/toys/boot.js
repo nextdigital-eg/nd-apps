@@ -751,6 +751,20 @@ function onClick(e) {
       DB.settings.phone = ($('#f-sphone').value || '').trim();
       DB.settings.address = ($('#f-saddr').value || '').trim();
       if (D().toothChart && $('#f-spec')) DB.settings.specialty = ($('#f-spec').value || 'dental');
+      /* بيانات الإيصال الإلكتروني: بتتحفظ لو الخانات موجودة في الشاشة */
+      try {
+        var _g = function (id) { var el = $(id); return el ? String(el.value || '').trim() : ''; };
+        if ($('#f-eta-rin')) {
+          DB.settings.eta = {
+            rin: _g('#f-eta-rin'), companyTradeName: _g('#f-eta-name'),
+            governate: _g('#f-eta-gov'), regionCity: _g('#f-eta-city'),
+            street: _g('#f-eta-street'), buildingNumber: _g('#f-eta-bldg'),
+            activityCode: _g('#f-eta-act'),
+            branchCode: ((DB.settings.eta || {}).branchCode || '001'),
+            deviceSerialNumber: ((DB.settings.eta || {}).deviceSerialNumber || 'POS-0001')
+          };
+        }
+      } catch (eEta) { }
       save(); closeSheet(); render(); toast('اتحفظ');
       break;
     }

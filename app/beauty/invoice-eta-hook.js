@@ -19,6 +19,30 @@ export const SHOP = {
 
 /** الإضافة مبتظهرش غير لما يبقى فيه بيانات محل حقيقية (رقم تسجيل + اسم).
  *  عشان محدش يطبع إيصال باسم وهمي أو برقم تسجيل مؤقت. */
+/** بيانات المحل من إعدادات التطبيق نفسها (شاشة تعديل البيانات) — مش ثوابت في الكود.
+ *  لو مفيش رقم تسجيل، الإضافة مبتظهرش خالص. */
+export function shopFromDB() {
+  try {
+    const st = (typeof globalThis !== 'undefined' && globalThis.DB && globalThis.DB.settings) || {};
+    const e = st.eta || {};
+    if (!e.rin) return null;
+    const addr = st.address || '';
+    return {
+      rin: String(e.rin).trim(),
+      companyTradeName: String(e.companyTradeName || st.name || '').trim(),
+      branchCode: String(e.branchCode || '001'),
+      branchAddress: {
+        country: 'EG',
+        governate: String(e.governate || '').trim(),
+        regionCity: String(e.regionCity || '').trim(),
+        street: String(e.street || addr).trim(),
+        buildingNumber: String(e.buildingNumber || '').trim(),
+      },
+      deviceSerialNumber: String(e.deviceSerialNumber || 'POS-0001'),
+      activityCode: String(e.activityCode || '5811'),
+    };
+  } catch (_) { return null; }
+}
 export function shopReady(s) {
   return !!(s && s.rin && s.rin !== 'PUT-RIN-HERE'
     && String(s.companyTradeName || '').trim() && s.companyTradeName !== 'اسم المحل');
@@ -57,7 +81,7 @@ export function hookCafeInvoice({ shop = SHOP, doc = document, getNumber } = {})
     if (!table) return;
     const items = readInvoiceRows(table);
     if (!items.length) return;
-    const liveShop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shop;
+    const liveShop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shopFromDB() || shop;
     if (!shopReady(liveShop)) return;
     try {
       await showReceipt({
@@ -120,7 +144,7 @@ export function mountOnRecordView({ shop = SHOP, doc = document, getNumber } = {
     const drop = () => { if (old) { const row = old.closest('.btn-row'); (row || old).remove(); } };
     if (!kvs.length) { drop(); return; }
     /* مفيش بيانات محل حقيقية → مفيش زرار */
-    if (!shopReady((typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shop)) { drop(); return; }
+    if (!shopReady((typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shopFromDB() || shop)) { drop(); return; }
     /* مفيش مبلغ في السجل → مفيش زرار خالص (ولا رسالة خطأ للعميل) */
     let hasPrice = true;
     try { readRecordView(doc.body, doc); } catch (e) { hasPrice = false; }
@@ -138,7 +162,7 @@ export function mountOnRecordView({ shop = SHOP, doc = document, getNumber } = {
     b.addEventListener('click', async () => {
       b.disabled = true;
       try {
-        const liveShop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shop;
+        const liveShop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shopFromDB() || shop;
         const items = readRecordView(doc.body, doc);
         await showReceipt({
           order: { receiptNumber: getNumber ? getNumber() : 'ETA-' + Date.now().toString().slice(-6) + '-' + (++seq), items },
@@ -169,7 +193,7 @@ export function mountOnRecordView({ shop = SHOP, doc = document, getNumber } = {
 if (typeof document !== 'undefined') {
   const boot = () => {
     try {
-      const shop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || SHOP;
+      const shop = (typeof globalThis !== 'undefined' && globalThis.ETA_SHOP) || shopFromDB() || SHOP;
       hookCafeInvoice({ shop, doc: document });
     } catch (e) { console.error('eta hook boot failed:', e.message); }
   };
