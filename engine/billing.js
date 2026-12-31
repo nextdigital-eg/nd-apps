@@ -370,6 +370,14 @@ function invNextNo() {
   DB.meta.noNext['noNext:__inv'] = n + 1;
   return c.prefix + billNoPad(n, c.pad);
 }
+
+/* المدفوع على سجل معيّن — بتُستخدم في حالة الفاتورة وفي التقفيل */
+function paidFor(recId) {
+  try {
+    return (DB.payments || []).filter(function (p) { return String(p.recId || p.patientId || '') === String(recId); })
+      .reduce(function (a, p) { return a + num(p.amount); }, 0);
+  } catch (e) { return 0; }
+}
 function makeInvoice(r, mod) {
   var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0];
   var lines = itemLines(r, f ? f.k : 'items');
@@ -379,10 +387,14 @@ function makeInvoice(r, mod) {
   var no = invNextNo();
   r.inv = { no: no, net: t.before, tax: t.tax, total: t.total, at: new Date().toISOString() };
   DB.sales = DB.sales || [];
+  /* الفاتورة بتتسجل على الوردية المفتوحة — من غير كده تقفيل اليوم بيقول صفر */
+  var sh0 = (typeof shiftOpen === 'function') ? shiftOpen() : null;
+  var paid0 = paidFor(r.id);
   DB.sales.push({
     id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id,
     recName: (typeof recTitle === 'function' ? recTitle(r) : ''), qty: 1,
-    price: t.before, cost: 0, total: t.before, tax: t.tax, no: no, pay: 'cash'
+    price: t.before, cost: 0, total: t.before, tax: t.tax, no: no,
+    pay: paid0 > 0 ? 'cash' : 'credit', shift: sh0 ? sh0.id : ''
   });
   save();
   return { ok: true, no: no, total: t.total, net: t.before, tax: t.tax };
@@ -394,6 +406,13 @@ function invoiceDoneHTML(r, mod) {
     (num(r.inv.tax) > 0 ? '<div class="kv"><span class="k">الضريبة</span><span class="v mono">' + money(r.inv.tax) + '</span></div>' : '') +
     '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(r.inv.total) + '</b></span></div>' +
     '<div class="kv"><span class="k">اتصدرت</span><span class="v">' + esc(arDateTime(r.inv.at)) + '</span></div>' +
+    (function () {
+      var paid = paidFor(r.id), due = num(r.inv.total) - paid;
+      var st = paid <= 0 ? 'غير مدفوع — آجل' : (due > 0.5 ? 'مدفوع جزء · الباقي ' + money(due) : 'مدفوع بالكامل');
+      var tone = paid <= 0 ? 'booked' : (due > 0.5 ? 'booked' : 'done');
+      return '<div class="kv"><span class="k">حالة الدفع</span><span class="v"><span class="st ' + tone + '">' + esc(st) + '</span></span></div>' +
+        (due > 0.5 ? '<div class="btn-row mt8"><button class="btn primary block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تحصيل ' + esc(money(due)) + '</button></div>' : '');
+    })() +
     '</div></div>';
 }
 
@@ -413,6 +432,11 @@ function invoicePrintHTML(r, mod) {
     '<div><b>فاتورة</b> ' + esc(inv.no || '') + ' · ' + esc(pdate(inv.at || todayISO())) + '</div>' +
     '<div>' + esc(mtitle(mod, r)) + '</div><hr>' +
     '<table class="tbl"><thead><tr><th>#</th><th>البند</th><th class="n">كمية</th><th class="n">سعر</th><th class="n">إجمالي</th></tr></thead><tbody>' + rows + '</tbody></table><hr>' +
+    (function () {
+      var paid = paidFor(r.id), due = num(t.total) - paid;
+      var st = paid <= 0 ? 'غير مدفوع (آجل)' : (due > 0.5 ? 'مدفوع جزئي · الباقي ' + pmoney(due) : 'مدفوع');
+      return '<div class="kv"><span class="k">حالة الدفع</span><span class="v"><b>' + st + '</b></span></div>';
+    })() +
     '<div class="kv"><span class="k">قبل الضريبة</span><span class="v">' + pmoney(t.before) + '</span></div>' +
     (t.disc ? '<div class="kv"><span class="k">خصم</span><span class="v">' + pmoney(t.disc) + '</span></div>' : '') +
     '<div class="kv"><span class="k">ضريبة ' + pnum(t.taxPct) + '%</span><span class="v">' + pmoney(t.tax) + '</span></div>' +
