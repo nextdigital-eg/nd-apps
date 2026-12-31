@@ -472,9 +472,11 @@ function unitRepairs(serial) {
   if (!key) return [];
   var jm = MODS().filter(function (m) { return m.t === 'job' && hasField(m, 'serial'); })[0];
   if (!jm) return [];
+  var dk = jm.date || 'date';
+  function dt(r) { return String(r[dk] || r.date || r.since || r.at || r.delivered || '').slice(0, 10); }
   return mrecs(jm.k).filter(function (r) { return String(r.serial || '').trim().toLowerCase() === key; })
-    .sort(function (a, b) { return String(b[jm.date] || '').localeCompare(String(a[jm.date] || '')); })
-    .map(function (r) { return { r: r, at: String(r[jm.date] || '').slice(0, 10), price: num(r.price), issue: r.issue || '', status: r.status || '' }; });
+    .sort(function (a, b) { return dt(b).localeCompare(dt(a)); })
+    .map(function (r) { return { r: r, at: dt(r), price: num(r.price), issue: r.issue || '', status: r.status || '' }; });
 }
 function unitRepairStats(serial) {
   var list = unitRepairs(serial);
