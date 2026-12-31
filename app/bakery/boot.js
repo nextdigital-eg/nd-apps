@@ -30,6 +30,8 @@ function openApp() {
       try { seedFailed(eSeed); } catch (e1) { }
     }
     if (typeof memDemoFix === 'function') memDemoFix();
+    /* ديمو المطبخ يتزرع من أول فتح — مش لما حد يفتح الصالة */
+    try { if (typeof fnbSeedDemo === 'function') fnbSeedDemo(); } catch (eFnb) { }
   } else {
     DB = blank(); migrate();
   }

@@ -428,7 +428,7 @@ function viewKds() {
       '<div class="l-sub">' + esc(fnbBillLabel(x.bill)) + (x.bill.pickup ? ' · استلام ' + esc(fmtTime(x.bill.pickup)) : '') + ' · ' + fnbAge(l.addedAt) + ' · ' + esc(fnbKdsLabel(l.kds)) + '</div></div>' +
       (next ? '<button class="btn sm ' + (l.kds === 'ready' ? 'ok' : 'primary') + '" data-a="fnb-kds-set" data-id="' + attr(x.bill.id + '|' + l.id) + '" type="button">' + esc(fnbKdsLabel(next)) + '</button>' : '') +
       '</div>';
-  }).join('') + '</div>' : '<div class="empty">مفيش تذاكر — ابعت طلب من الفاتورة الأول</div>';
+  }).join('') + '</div>' : '<div class="empty">مفيش طلبات في التحضير دلوقتي — افتح «الصالة والطلبات» وابعت طلب للتحضير</div>';
   h += '<div class="btn-row mt12"><button class="btn block" data-a="fnb-back" type="button">رجوع للصالة</button></div></div>';
   return h;
 }
