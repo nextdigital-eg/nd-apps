@@ -264,7 +264,7 @@ if (DEMO) { try {
 } catch (e0) { } }
 function KEY() { return 'factory.' + D().slug + '.v1' + (DEMO ? '.demo' : ''); }
 function SNAPS() { var k = KEY(); return [k + '.s1', k + '.s2']; }
-function recs() { if (!DB.data[D().record.key]) DB.data[D().record.key] = []; return DB.data[D().record.key]; }
+function recs() { if (!DB.data[(D().record || {}).key]) DB.data[(D().record || {}).key] = []; return DB.data[(D().record || {}).key]; }
 function rec(id) { return recs().filter(function (x) { return x.id === id; })[0] || { id: id }; }
 function fields() {
   var r = D().record || {};
@@ -470,8 +470,9 @@ function seed() {
       return r;
     });
   }
-  var rs = mk(sd.records, 'rc', (typeof modOf === 'function') ? modOf(D().record.key) : null);
-  DB.data[D().record.key] = rs;
+  var RK0 = (D().record || {}).key || 'records';   /* حارس: الموديول الأساسي مش مسجّل وقت بناء الديمو */
+  var rs = mk(sd.records, 'rc', (typeof modOf === 'function') ? modOf(RK0) : null);
+  DB.data[RK0] = rs;
   function idx(n) { return rs[n] ? rs[n].id : ''; }
   DB.payments = (sd.payments || []).map(function (p) {
     return { id: uid('py'), recId: idx(p.r), amount: p.amount, date: shiftISO(t, -(p.daysAgo || 0)), note: p.note || '' };
@@ -524,17 +525,17 @@ function seed() {
     if (typeof v === 'object') { mod = v.mod || ownMod; i = v.ref != null ? v.ref : v.i; }
     else if (typeof v === 'string' && v.charAt(0) === '#') { i = Number(v.slice(1)); }
     if (i == null || isNaN(i)) return null;
-    var list = (mod === D().record.key) ? rs : mrecs(mod);
+    var list = (mod === (D().record || {}).key) ? rs : mrecs(mod);
     var hit = list[i];
     return hit ? hit.id : '';
   }
   if (typeof mfields === 'function') {
-    mfields(modOf(D().record.key)).forEach(function (f) {
+    mfields(modOf((D().record || {}).key)).forEach(function (f) {
       if (f.type !== 'ref') return;
       rs.forEach(function (r) {
         var v = r[f.k];
         if (v == null || v === '') return;
-        var id2 = refTarget(v, f.mod || D().record.key);
+        var id2 = refTarget(v, f.mod || (D().record || {}).key);
         if (id2 !== null) r[f.k] = id2;
       });
     });
@@ -840,7 +841,7 @@ function weekText(w) {
   lines.push('• عدد العمليات: ' + arNum(w.ops));
   if (w.top.length) lines.push('• أكتر ٣ حاجات: ' + w.top.map(function (x) { return x.name + ' (' + arNum(x.qty) + ')'; }).join(' · '));
   lines.push('• إجمالي المستحق على العملاء: ' + money(w.debt));
-  lines.push('• جداد الأسبوع: ' + arNum(w.newCount) + ' ' + (D().record.one || 'سجل'));
+  lines.push('• جداد الأسبوع: ' + arNum(w.newCount) + ' ' + ((D().record || {}).one || 'سجل'));
   lines.push('— ' + D().name + ' · البيانات على جهازك');
   return lines.join('\n');
 }
