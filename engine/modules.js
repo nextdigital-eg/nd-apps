@@ -183,6 +183,20 @@ function rowSub(m, r, isList) {
   return parts.join(' · ') || '—';
 }
 
+/* السجل الأساسي: الوقت والتاريخ يتحطوا في الصف — شاشة المواعيد بتتقرا بالساعة */
+function mainSub(r) {
+  var s = (typeof subOf === 'function') ? subOf(r) : '';
+  var bits = [];
+  try {
+    var t = r && r.time;
+    if (t && /^\d{1,2}:\d{2}/.test(String(t)) && typeof fmtTime === 'function') bits.push(fmtTime(String(t).slice(0, 5)));
+    var d = r && (r.date || r.day);
+    if (d && /^\d{4}-\d{2}-\d{2}/.test(String(d)) && typeof prettyDate === 'function') bits.push(prettyDate(String(d).slice(0, 10)));
+  } catch (e0) { }
+  if (s && s !== '—' && bits.indexOf(s) < 0) bits.push(s);
+  return bits.join(' · ') || '—';
+}
+
 /* ---------- عرض قائمة ---------- */
 var LIST_LIMIT = 60;
 function viewModList(m) {
@@ -240,7 +254,7 @@ function viewModList(m) {
   var shown = list.slice(0, LIST_LIMIT);
   var isMain = m.k === ((D().record || {}).key);
   h += '<div class="card tight">' + (shown.length ? shown.map(function (r) {
-    var sub = isMain ? subOf(r) : rowSub(m, r, true);
+    var sub = isMain ? mainSub(r) : rowSub(m, r, true);
     /* تقنيع أي رقم موبايل ظاهر في القايمة وقت الديمو/التجربة */
     try { if (typeof maskVal === 'function' && !exAllowed()) sub = String(sub).replace(/(01\d{9}|٠١[٠-٩]{9})/g, function (x) { return maskVal(x); }); } catch (e0) { }
     var badge = m.statuses.length ? statusBadge(m, r) : (isMain ? badgeOf(r) : '');
