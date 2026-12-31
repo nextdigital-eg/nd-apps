@@ -36,7 +36,7 @@ function subOf(r) {
     if (r.barcode) parts.push('باركود ' + String(r.barcode));
     if (r.batch) parts.push('تشغيلة ' + String(r.batch));
     var exp = r[st().exp || 'exp'];
-    if (exp) parts.push('صلاحية ' + (typeof prettyDate === 'function' ? prettyDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
+    if (exp) parts.push('صلاحية ' + (typeof fullDate === 'function' ? fullDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
     return parts.join(' · ');
   }
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
@@ -811,7 +811,7 @@ function render(keep) {
     var d = new Date();
     var _lg = (typeof themeCfg === 'function' ? themeCfg().logo : '');
     $('#topbar').innerHTML = '<div class="row-between"><div>' + (_lg ? '<img class="brand-logo" src="' + attr(_lg) + '" alt="">' : '') + '<h1>' + esc(s.name || D().name) + '</h1>' +
-      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(dayName(d.getDay())) + ' ' + (typeof enNow === 'function' && enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + '</div></div>';
+      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="scan-barcode" type="button" aria-label="مسح باركود"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"/></svg></button><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(dayName(d.getDay())) + ' ' + (typeof enNow === 'function' && enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + '</div></div>';
   }
   /* التاب بار بيتبني من الموديولات */
   var tabs = tabDefs(), cur = UI.rec ? '' : (UI.tab.indexOf('mod:') === 0 ? UI.tab : UI.tab);

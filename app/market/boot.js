@@ -604,6 +604,16 @@ function onClick(e) {
     case 'export-csv': exportCSV(); break;
     case 'edit-shop': shopSheet(); break;
     case 'search-open': searchSheet(); break;
+    case 'scan-barcode': {
+      if (typeof ndScanBarcode !== 'function') { toast('الماسح مش متاح', true); break; }
+      ndScanBarcode(function (code) {
+        var key = D().record.key;
+        var hit = mrecs(key).filter(function (r) { return String(r.barcode || '') === String(code); })[0];
+        if (hit) { UI.rec = hit.id; UI.mod = key; UI.tab = 'mod:' + key; render(); toast('لقيت: ' + hit.name); }
+        else { UI.q = String(code); UI.tab = 'mod:' + key; render(); toast('مفيش صنف بالباركود ' + code, true); }
+      });
+      break;
+    }
     case 'users-open': usersSheet(); break;
     case 'gate-open': gateSheet(); break;
     case 'gate-code': gateCodeSubmit(); break;
