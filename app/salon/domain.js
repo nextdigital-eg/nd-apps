@@ -21,11 +21,11 @@ window.DOMAIN = {
     payments: [ { r: 2, amount: 180, daysAgo: 1 }, { r: 3, amount: 600, daysAgo: 3 } ],
     mods: {
       clients: [
-        { name: 'منة إبراهيم', phone: '01012345678' },
-        { name: 'سارة شعبان', phone: '01112345678' },
-        { name: 'ياسمين عمر', phone: '01212345678' },
-        { name: 'شيماء طارق', phone: '01512345678' },
-        { name: 'مروة جابر', phone: '01098765432' }
+        { name: 'لينا فؤاد', phone: '01012345678' },
+        { name: 'عبد الستار عمر', phone: '01112345678' },
+        { name: 'حبيبة أنور', phone: '01212345678' },
+        { name: 'نهى السيد', phone: '01512345678' },
+        { name: 'يوسف عبد الله', phone: '01098765432' }
       ],
       services: [
         { name: 'قص وتصفيف', price: 250 },

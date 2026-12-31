@@ -207,14 +207,14 @@ window.DOMAIN = {
    ],
    "payroll": [
     {
-     "name": "أحمد سمير",
+     "name": "هدى جابر",
      "gross": 9000,
      "tax": 450,
      "net": 8550,
      "daysAgo": 5
     },
     {
-     "name": "هدى كمال",
+     "name": "سهام عبد الله",
      "gross": 12000,
      "tax": 900,
      "net": 11100,
