@@ -67,159 +67,424 @@ window.DOMAIN = {
   "enabled": false
  },
  "seed": {
-  "records": [
+ "records": [
+  {
+   "name": "نادر ياسر",
+   "phone": "01011223344",
+   "service": "حلاقة شعر",
+   "fee": 100
+  },
+  {
+   "name": "رفعت شريف",
+   "phone": "01277889900",
+   "service": "حلاقة + دقن",
+   "fee": 140
+  },
+  {
+   "name": "صبري صبري",
+   "phone": "01155667788",
+   "service": "حلاقة شعر",
+   "fee": 100
+  },
+  {
+   "name": "لطفي مصطفى",
+   "phone": "01555443322",
+   "service": "تسريح وتصفيف",
+   "fee": 250
+  },
+  {
+   "name": "ياسين عبد الله",
+   "phone": "01099887766",
+   "service": "حلاقة + دقن",
+   "fee": 140
+  },
+  {
+   "name": "عيسى فتحي",
+   "phone": "01233445566",
+   "service": "صبغة",
+   "fee": 400
+  }
+ ],
+ "payments": [
+  {
+   "r": 1,
+   "amount": 70,
+   "daysAgo": 2,
+   "note": "دفعة على الحساب"
+  },
+  {
+   "r": 5,
+   "amount": 200,
+   "daysAgo": 1,
+   "note": "دفعة جزئية"
+  }
+ ],
+ "sales": [],
+ "att": [],
+ "mods": {
+  "appts": [
    {
-    "name": "نادر ياسر",
-    "phone": "01011223344",
-    "service": "حلاقة شعر",
-    "fee": 100
+    "r": 3,
+    "customerName": "لطفي مصطفى",
+    "service": "قص",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 80,
+    "time": "11:00",
+    "status": "مؤكد",
+    "daysAgo": -2,
+    "summary": "قص · عم صابر · كرسي ١"
    },
    {
-    "name": "رفعت شريف",
-    "phone": "01277889900",
-    "service": "حلاقة + دقن",
-    "fee": 140
-   },
-   {
-    "name": "صبري صبري",
-    "phone": "01155667788",
-    "service": "حلاقة شعر",
-    "fee": 100
-   },
-   {
-    "name": "لطفي مصطفى",
-    "phone": "01555443322",
-    "service": "تسريح وتصفيف",
-    "fee": 250
-   },
-   {
-    "name": "ياسين عبد الله",
-    "phone": "01099887766",
-    "service": "حلاقة + دقن",
-    "fee": 140
-   },
-   {
-    "name": "عيسى فتحي",
-    "phone": "01233445566",
-    "service": "صبغة",
-    "fee": 400
-   }
-  ],
-  "payments": [
-   {
-    "r": 1,
-    "amount": 70,
-    "daysAgo": 2,
-    "note": "دفعة على الحساب"
+    "r": 4,
+    "customerName": "ياسين عبد الله",
+    "service": "قص + دقن",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 120,
+    "time": "12:20",
+    "status": "مؤكد",
+    "daysAgo": -1,
+    "summary": "قص + دقن · أحمد · كرسي ٢"
    },
    {
     "r": 5,
-    "amount": 200,
+    "customerName": "عيسى فتحي",
+    "service": "صبغة",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 250,
+    "time": "13:40",
+    "status": "حضر",
+    "daysAgo": 0,
+    "summary": "صبغة · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 0,
+    "customerName": "نادر ياسر",
+    "service": "تسريح",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 60,
+    "time": "11:00",
+    "status": "مؤكد",
     "daysAgo": 1,
-    "note": "دفعة جزئية"
+    "summary": "تسريح · عم صابر · كرسي ١"
+   },
+   {
+    "r": 1,
+    "customerName": "رفعت شريف",
+    "service": "تقليم دقن",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 50,
+    "time": "12:20",
+    "status": "مؤكد",
+    "daysAgo": 2,
+    "summary": "تقليم دقن · أحمد · كرسي ٢"
+   },
+   {
+    "r": 2,
+    "customerName": "صبري صبري",
+    "service": "قص",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 80,
+    "time": "13:40",
+    "status": "حضر",
+    "daysAgo": 3,
+    "summary": "قص · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 3,
+    "customerName": "لطفي مصطفى",
+    "service": "قص + دقن",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 120,
+    "time": "13:00",
+    "status": "مؤكد",
+    "daysAgo": 4,
+    "summary": "قص + دقن · عم صابر · كرسي ١"
+   },
+   {
+    "r": 4,
+    "customerName": "ياسين عبد الله",
+    "service": "صبغة",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 250,
+    "time": "14:20",
+    "status": "مؤكد",
+    "daysAgo": -2,
+    "summary": "صبغة · أحمد · كرسي ٢"
+   },
+   {
+    "r": 5,
+    "customerName": "عيسى فتحي",
+    "service": "تسريح",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 60,
+    "time": "15:40",
+    "status": "حضر",
+    "daysAgo": -1,
+    "summary": "تسريح · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 0,
+    "customerName": "نادر ياسر",
+    "service": "تقليم دقن",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 50,
+    "time": "13:00",
+    "status": "مؤكد",
+    "daysAgo": 0,
+    "summary": "تقليم دقن · عم صابر · كرسي ١"
+   },
+   {
+    "r": 1,
+    "customerName": "رفعت شريف",
+    "service": "قص",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 80,
+    "time": "14:20",
+    "status": "مؤكد",
+    "daysAgo": 1,
+    "summary": "قص · أحمد · كرسي ٢"
+   },
+   {
+    "r": 2,
+    "customerName": "صبري صبري",
+    "service": "قص + دقن",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 120,
+    "time": "15:40",
+    "status": "حضر",
+    "daysAgo": 2,
+    "summary": "قص + دقن · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 3,
+    "customerName": "لطفي مصطفى",
+    "service": "صبغة",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 250,
+    "time": "15:00",
+    "status": "مؤكد",
+    "daysAgo": 3,
+    "summary": "صبغة · عم صابر · كرسي ١"
+   },
+   {
+    "r": 4,
+    "customerName": "ياسين عبد الله",
+    "service": "تسريح",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 60,
+    "time": "16:20",
+    "status": "مؤكد",
+    "daysAgo": 4,
+    "summary": "تسريح · أحمد · كرسي ٢"
+   },
+   {
+    "r": 5,
+    "customerName": "عيسى فتحي",
+    "service": "تقليم دقن",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 50,
+    "time": "17:40",
+    "status": "حضر",
+    "daysAgo": -2,
+    "summary": "تقليم دقن · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 0,
+    "customerName": "نادر ياسر",
+    "service": "قص",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 80,
+    "time": "15:00",
+    "status": "مؤكد",
+    "daysAgo": -1,
+    "summary": "قص · عم صابر · كرسي ١"
+   },
+   {
+    "r": 1,
+    "customerName": "رفعت شريف",
+    "service": "قص + دقن",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 120,
+    "time": "16:20",
+    "status": "مؤكد",
+    "daysAgo": 0,
+    "summary": "قص + دقن · أحمد · كرسي ٢"
+   },
+   {
+    "r": 2,
+    "customerName": "صبري صبري",
+    "service": "صبغة",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 250,
+    "time": "17:40",
+    "status": "حضر",
+    "daysAgo": 1,
+    "summary": "صبغة · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 3,
+    "customerName": "لطفي مصطفى",
+    "service": "تسريح",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 60,
+    "time": "17:00",
+    "status": "مؤكد",
+    "daysAgo": 2,
+    "summary": "تسريح · عم صابر · كرسي ١"
+   },
+   {
+    "r": 4,
+    "customerName": "ياسين عبد الله",
+    "service": "تقليم دقن",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 50,
+    "time": "18:20",
+    "status": "مؤكد",
+    "daysAgo": 3,
+    "summary": "تقليم دقن · أحمد · كرسي ٢"
+   },
+   {
+    "r": 5,
+    "customerName": "عيسى فتحي",
+    "service": "قص",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 80,
+    "time": "19:40",
+    "status": "حضر",
+    "daysAgo": 4,
+    "summary": "قص · محمد الحلاق · كرسي ٣"
+   },
+   {
+    "r": 0,
+    "customerName": "نادر ياسر",
+    "service": "قص + دقن",
+    "barber": "عم صابر",
+    "chair": "كرسي ١",
+    "price": 120,
+    "time": "17:00",
+    "status": "مؤكد",
+    "daysAgo": -2,
+    "summary": "قص + دقن · عم صابر · كرسي ١"
+   },
+   {
+    "r": 1,
+    "customerName": "رفعت شريف",
+    "service": "صبغة",
+    "barber": "أحمد",
+    "chair": "كرسي ٢",
+    "price": 250,
+    "time": "18:20",
+    "status": "مؤكد",
+    "daysAgo": -1,
+    "summary": "صبغة · أحمد · كرسي ٢"
+   },
+   {
+    "r": 2,
+    "customerName": "صبري صبري",
+    "service": "تسريح",
+    "barber": "محمد الحلاق",
+    "chair": "كرسي ٣",
+    "price": 60,
+    "time": "19:40",
+    "status": "حضر",
+    "daysAgo": 0,
+    "summary": "تسريح · محمد الحلاق · كرسي ٣"
    }
   ],
-  "sales": [],
-  "att": [],
-  "mods": {
-   "appts": [
-    {
-     "r": 0,
-     "service": "قص + دقن",
-     "barber": "عم صابر",
-     "price": 120,
-     "time": "17:00",
-     "status": "مؤكد",
-     "daysAgo": 0
-    },
-    {
-     "r": 1,
-     "service": "قص",
-     "barber": "أحمد",
-     "price": 80,
-     "time": "18:30",
-     "status": "مؤكد",
-     "daysAgo": 0
-    },
-    {
-     "r": 2,
-     "service": "صبغة",
-     "barber": "عم صابر",
-     "price": 250,
-     "time": "15:00",
-     "status": "حضر",
-     "daysAgo": 0
-    }
-   ],
-   "visits": [
-    {
-     "r": 0,
-     "service": "قص + دقن",
-     "barber": "عم صابر",
-     "tip": 20,
-     "status": "بيتعمل",
-     "price": 120,
-     "daysAgo": 0
-    },
-    {
-     "r": 3,
-     "service": "قص",
-     "barber": "أحمد",
-     "tip": 0,
-     "status": "خلص",
-     "price": 80,
-     "daysAgo": 0
-    }
-   ],
-   "packages": [
-    {
-     "r": 1,
-     "plan": "4 قصات",
-     "left": 1,
-     "price": 300,
-     "everyMonths": 2,
-     "inDays": 5,
-     "visits": 3
-    },
-    {
-     "r": 4,
-     "plan": "قص + دقن شهري",
-     "left": 0,
-     "price": 200,
-     "everyMonths": 1,
-     "inDays": -3,
-     "visits": 1
-    }
-   ],
-   "staff": [
-    {
-     "name": "إبراهيم فؤاد",
-     "phone": "01099887711",
-     "share": 50
-    },
-    {
-     "name": "جرجس أنور",
-     "phone": "01188776622",
-     "share": 40
-    }
-   ],
-   "expenses": [
-    {
-     "name": "إيجار المحل",
-     "cost": 3500,
-     "daysAgo": 5
-    },
-    {
-     "name": "مستلزمات (ماكينة/أمواس)",
-     "cost": 450,
-     "daysAgo": 2
-    }
-   ]
-  }
- },
+  "visits": [
+   {
+    "r": 0,
+    "service": "قص + دقن",
+    "barber": "عم صابر",
+    "tip": 20,
+    "status": "بيتعمل",
+    "price": 120,
+    "daysAgo": 0,
+    "chair": "كرسي ١"
+   },
+   {
+    "r": 3,
+    "service": "قص",
+    "barber": "أحمد",
+    "tip": 0,
+    "status": "خلص",
+    "price": 80,
+    "daysAgo": 0,
+    "chair": "كرسي ٢"
+   }
+  ],
+  "packages": [
+   {
+    "r": 1,
+    "plan": "4 قصات",
+    "left": 1,
+    "price": 300,
+    "everyMonths": 2,
+    "inDays": 5,
+    "visits": 3
+   },
+   {
+    "r": 4,
+    "plan": "قص + دقن شهري",
+    "left": 0,
+    "price": 200,
+    "everyMonths": 1,
+    "inDays": -3,
+    "visits": 1
+   }
+  ],
+  "staff": [
+   {
+    "name": "إبراهيم فؤاد",
+    "phone": "01099887711",
+    "share": 50
+   },
+   {
+    "name": "جرجس أنور",
+    "phone": "01188776622",
+    "share": 40
+   }
+  ],
+  "expenses": [
+   {
+    "name": "إيجار المحل",
+    "cost": 3500,
+    "daysAgo": 5
+   },
+   {
+    "name": "مستلزمات (ماكينة/أمواس)",
+    "cost": 450,
+    "daysAgo": 2
+   }
+  ]
+ }
+},
  "mods": [
   {
    "k": "appts",
+   "title": "customerName",
+   "sub": "summary",
    "t": "sched",
    "label": "المواعيد",
    "one": "ميعاد",

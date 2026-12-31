@@ -160,7 +160,12 @@ function rowSub(m, r, isList) {
   if (m.t === 'appt' && r[m.date]) {
     parts.push(prettyDate(String(r[m.date]).slice(0, 10)) + (r.time ? ' · ' + fmtTime(r.time) : ''));
   }
-  if (m.sub && r[m.sub]) parts.push(isList && typeof maskVal === 'function' ? maskVal(String(r[m.sub])) : String(r[m.sub]));
+  if (m.sub && r[m.sub]) {
+    var sv = String(r[m.sub]);
+    /* التقنيع للأرقام اللي شكلها موبايل بس — مش لأي رقم في النص */
+    var isPhone = /(^|\D)(01\d{9}|\u0660\u0661[\u0660-\u0669]{9})(\D|$)/.test(sv);
+    parts.push(isList && isPhone && typeof maskVal === 'function' ? maskVal(sv) : sv);
+  }
   (m.fields || []).forEach(function (f) {
     if (parts.length >= 2) return;
     if (f.type === 'ref') { var v = refLabel(f, r[f.k]); if (v) parts.push(v); }
