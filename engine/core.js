@@ -102,6 +102,9 @@ function arDigits(str) {
   return String(str == null ? '' : str);
 }
 function arNum(v) { return arDigits(String(v == null ? '' : v)); }
+/* أرقام عربية-هندية للعرض بس (مش للمطبوع ولا التصدير) */
+function arInd(v) { return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)); }); }
+
 /* تنسيق رقم بفاصلة الآلاف من غير toLocaleString (أسرع بكتير على الموبايلات الضعيفة) */
 /* تجميع لاتيني داخلي (للمطبوع والتصدير) */
 function latGroup(v) {
@@ -706,9 +709,9 @@ function recvSheet(r) {
     '<div class="hint" id="rv-qty-txt">الكمية الافتراضية ١ — غيّرها بالكمية اللي وصلت فعلًا</div>' +
     '<div class="fld"><label for="rv-batch">رقم التشغيلة</label><input class="inp" id="rv-batch" type="text" value="' + attr(r.batch || '') + '"></div>' +
     '<div class="fld"><label for="rv-exp">الصلاحية</label><input class="inp" id="rv-exp" type="date" lang="ar-EG" value="' + attr(expv) + '"></div>' +
-    '<div class="hint" id="rv-exp-txt">' + (expv ? 'الصلاحية: ' + fullDate(expv) : 'من غير صلاحية — اكتب التاريخ') + '</div>' +
+    '<div class="hint" id="rv-exp-txt">' + (expv ? 'الصلاحية: ' + arInd(fullDate(expv)) : 'من غير صلاحية — اكتب التاريخ') + '</div>' +
     '<div class="fld"><label for="rv-sup">المورد</label><input class="inp" id="rv-sup" type="text" value="' + attr(r.supplier || '') + '"></div>' +
-    '<div class="hint mt8">المخزون الحالي: ' + arNum(qtyOf(r)) + ' · هيزيد بالكمية اللي بتكتبها</div>' +
+    '<div class="hint mt8">المخزون الحالي: ' + arInd(qtyOf(r)) + ' · هيزيد بالكمية اللي بتكتبها</div>' +
     '<div class="btn-row mt12"><button class="btn ok block" data-a="recv-save" data-id="' + attr(r.id) + '" type="button">سجّل التشغيلة</button>' +
     '<button class="btn soft block" data-a="close-sheet" type="button">إلغاء</button></div>';
   openSheet(html, 'استلام تشغيلة');
