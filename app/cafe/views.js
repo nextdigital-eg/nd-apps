@@ -722,7 +722,8 @@ function viewMore() {
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
       '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
-  var _bl = billOrders(), _blT = _bl.reduce(function (a, b) { return a + (typeof fnbBillTotal === 'function' ? num(fnbBillTotal(b)) : num(b.total)); }, 0);
+  /* نفس حساب شاشة الصالة بالحرف — رقمين مختلفين لنفس الحاجة أسوأ من صفر */
+  var _bl = billOrders(), _blT = _bl.reduce(function (a, b) { return a + (typeof fnbBillTotal === 'function' ? fnbBillTotal(b) : num(b.total)); }, 0);
   h += '<div class="sec"><div class="sec-head"><h2>حساب الطاولة</h2><span class="hint">' + arNum(_bl.length) + '</span></div><div class="card">' +
     '<div class="kv"><span class="k">طاولات مفتوحة</span><span class="v mono">' + arNum(_bl.length) + '</span></div>' +
     '<div class="kv"><span class="k">إجمالي المفتوح</span><span class="v mono">' + money(_blT) + '</span></div>' +

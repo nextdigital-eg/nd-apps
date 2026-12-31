@@ -34,7 +34,7 @@ function billSheet() {
     return;
   }
   /* الإجمالي من بنود الفاتورة نفسها مش من رقم مخزّن — الرقم المخزّن بيبقى قديم قبل التحديث */
-  var tot = rows.reduce(function (a, b) { return a + (typeof fnbBillTotal === 'function' ? num(fnbBillTotal(b)) : num(b.total)); }, 0);
+  var tot = rows.reduce(function (a, b) { return a + (typeof fnbBillTotal === 'function' ? fnbBillTotal(b) : num(b.total)); }, 0);
   h += '<div class="card"><div class="kv"><span class="k">طاولات مفتوحة</span><span class="v mono">' + arNum(rows.length) + '</span></div>' +
     '<div class="kv"><span class="k">إجمالي المفتوح</span><span class="v mono">' + money(tot) + '</span></div></div>';
   h += '<div class="card tight mt12">' + rows.map(function (r) {
