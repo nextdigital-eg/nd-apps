@@ -183,6 +183,17 @@ function rowSub(m, r, isList) {
   return parts.join(' · ') || '—';
 }
 
+/* صف الحركة: النوع + الساعة + التاريخ — الساعة أول حاجة بتتقرا في المواعيد */
+function rowWhen(m, r, d) {
+  var bits = [(m && m.one) || ''];
+  try {
+    var t = r && r.time;
+    if (t && /^\d{1,2}:\d{2}/.test(String(t)) && typeof fmtTime === 'function') bits.push(fmtTime(String(t).slice(0, 5)));
+  } catch (e0) { }
+  if (d) { try { bits.push(typeof prettyDate === 'function' ? prettyDate(d) : d); } catch (e1) { bits.push(d); } }
+  return bits.filter(Boolean).join(' · ');
+}
+
 /* السجل الأساسي: الوقت والتاريخ يتحطوا في الصف — شاشة المواعيد بتتقرا بالساعة */
 function mainSub(r) {
   var s = (typeof subOf === 'function') ? subOf(r) : '';

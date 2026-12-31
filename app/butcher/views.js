@@ -523,7 +523,7 @@ function viewHome() {
     recent.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
     h += '<div class="sec"><div class="sec-head"><h2>آخر الحركة</h2></div><div class="card tight">' +
       (recent.length ? recent.slice(0, 8).map(function (x) {
-        return '<div class="list-row" data-a="open-rec" data-id="' + attr(x.r.id) + '" data-mod="' + attr(x.m.k) + '"><div class="l-main"><div class="l-title">' + esc(rowTitle(x.m, x.r)) + '</div><div class="l-sub">' + esc(x.m.one) + ' · ' + esc(x.d ? prettyDate(x.d) : '') + '</div></div>' + statusBadge(x.m, x.r) + '</div>';
+        return '<div class="list-row" data-a="open-rec" data-id="' + attr(x.r.id) + '" data-mod="' + attr(x.m.k) + '"><div class="l-main"><div class="l-title">' + esc(rowTitle(x.m, x.r)) + '</div><div class="l-sub">' + esc(typeof rowWhen === 'function' ? rowWhen(x.m, x.r, x.d) : (x.m.one + ' · ' + (x.d ? prettyDate(x.d) : ''))) + '</div></div>' + statusBadge(x.m, x.r) + '</div>';
       }).join('') : '<div class="empty">لسه مفيش حركة</div>') + '</div></div>';
   }
   return h;

@@ -507,7 +507,7 @@ function fnbPaySheet(billId) {
   var total = fnbBillTotal(bill);
   openSheet(sheetHead('إغلاق الفاتورة') +
     '<div class="total-box"><span>' + esc(fnbBillLabel(bill)) + '</span><b class="mono">' + money(total) + '</b></div>' +
-    '<div class="field"><label for="fb-pay">الدفع</label><select id="fb-pay"><option value="cash">كاش</option><option value="credit">على الحساب</option></select></div>' +
+    '<div class="field"><label for="fb-pay">الدفع</label><select id="fb-pay"><option value="cash">كاش</option><option value="wallet">محفظة (فودافون كاش)</option><option value="insta">إنستاباي</option><option value="card">فيزا</option><option value="credit">على الحساب</option></select></div>' +
     '<div id="fnb-msg" class="hintline"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="fnb-pay-do" data-id="' + attr(billId) + '" type="button">اقفل وسجّل البيع</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">لسه</button></div>' +
