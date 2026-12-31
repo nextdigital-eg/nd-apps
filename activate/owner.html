@@ -112,6 +112,18 @@
     <div class="out" id="out" hidden></div>
     <div class="row"><button id="cp" type="button" hidden>انسخ البيانات</button></div>
     <p class="note">بعد ما تنسخ البيانات، شغّل الـworkflow من <a href="https://github.com/nextdigital-eg/nd-apps-codes/actions" target="_blank" rel="noopener">صفحة الـActions</a> والصقها في الحقول، وهات التوكن الناتج.</p>
+    <p class="note" style="color:#0f6b52;font-weight:700">ابعت الكود ده للدعم، وهو اللي يبعته للعميل على واتساب.</p>
+  </div>
+
+
+  <div class="card" style="border-color:#e3b7ab;background:#fdf4f1">
+    <div class="lbl" style="color:#8a3b2e;font-weight:800">قبل أي حاجة — المفتاح</div>
+    <p class="note" style="color:#8a3b2e;margin:0">
+      <b>متولّدش مفتاح جديد — أي مفتاح جديد بيلغي أكواد كل العملاء اللي دفعوا.</b><br>
+      لو المفتاح اتمسح من السيكرت: ركّب الأجزاء الأربعة من الخزنة («مفتاح توقيع أكواد nd-apps — جزء ١..٤ من ٤») → Base64 → PEM → حدّث السيكرت
+      <code>NDLIC_KEY</code> في ريبو nd-apps-codes. بصمة المفتاح الصحيح:
+      <code dir="ltr">34474d62d96891b178f84fd2ad1acdbc1346cef0b5e029098f2f38e2fde54335</code>
+    </p>
   </div>
 
   <div class="card">
@@ -174,6 +186,7 @@
     out.textContent = 'أهلاً، ده كود تفعيل ' + name + ' للجهاز ' + dev + ':\n\n' + tok + '\n\nصالح لحد ' + expTxt + '.\nالخطوات: افتح صفحة التفعيل، الصق الكود، اضغط «فعّل».';
     document.getElementById('cp2').hidden = false;
   };
+
 
   document.getElementById('cp2').onclick = function () {
     navigator.clipboard && navigator.clipboard.writeText(document.getElementById('msgOut').textContent);

@@ -373,6 +373,13 @@ function licFullLocked() {
   if (licActive()) return false;
   return licDaysLeft() <= 0;
 }
+/* رابط صفحة المنتج — الباب اللي صاحب المحل بيدفع منه بعد ما التجربة تخلص. */
+function licProductUrl() {
+  var slug = '';
+  try { slug = String((window.DOMAIN && DOMAIN.slug) || ''); } catch (e) { }
+  return slug ? ('https://nextdigital-eg.github.io/nd-apps/app-' + slug + '.html')
+              : 'https://nextdigital-eg.github.io/nd-apps/catalog.html';
+}
 function licLockMarkup() {
   var ph = licShopPhone();
   var shop = licShopName();
@@ -401,6 +408,8 @@ function licLockMarkup() {
     '<div style="border-top:1px solid #e7e0d3;margin-top:10px;padding-top:10px;font-size:12px;color:#6b6459">' +
     'بياناتك ملكك: <button type="button" data-a="backup" style="border:0;background:none;color:#0f6b52;font:inherit;font-weight:700;cursor:pointer;padding:0">نزّل نسخة احتياطية</button>' +
     '</div>' +
+    '<div style="margin-top:8px;font-size:11.5px;color:#8b8478">لتفعيل التطبيق: ' +
+    '<a href="' + licProductUrl() + '" target="_blank" rel="noopener" style="color:#0f6b52;font-weight:700;text-decoration:none">صفحة المنتج</a></div>' +
     '</div></div>';
   return h;
 }
