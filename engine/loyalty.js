@@ -42,7 +42,14 @@
     try { base = appBase(); } catch (e) { base = location.origin + location.pathname; }
     return base + '?card=' + encodeURIComponent(code);
   }
-  function qr(text, size) { try { return (typeof qrSvg === 'function') ? qrSvg(text, size || 4) : ''; } catch (e) { return ''; } }
+  function qr(text, size) {
+    try {
+      var svg = (typeof qrSvg === 'function') ? qrSvg(text, size || 4) : '';
+      if (!svg) return '';
+      /* الستايل العام بيحط width:100% على الـsvg — بنحدد المقاس على العنصر نفسه */
+      return svg.replace(/<svg/i, '<svg style="width:220px;max-width:100%;height:auto;display:block;margin:0 auto"');
+    } catch (e) { return ''; }
+  }
 
   /* ---------- عمليات ---------- */
   function addStamp(code, by) {
@@ -103,8 +110,8 @@
     if (!c) { toast('الكرت مش موجود', true); return; }
     var t = cfg().target, dots = '';
     for (var i = 0; i < t; i++) {
-      dots += '<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:11.5px;font-weight:800;' +
-        (i < c.stamps ? 'background:var(--brand);color:#fff' : 'background:var(--brand-soft);color:var(--brand-d)') + '">' + (i < c.stamps ? '✓' : arNum(i + 1)) + '</span>';
+      dots += '<span title="' + (i < c.stamps ? 'ختم ' + arNum(i + 1) : '') + '" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:11.5px;font-weight:800;' +
+        (i < c.stamps ? 'background:var(--brand);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)' : 'background:var(--brand-soft);color:var(--brand-d);opacity:.75') + '">' + arNum(i + 1) + '</span>';
     }
     var body = '<div class="card"><div class="kv"><span class="k">العميل</span><span class="v">' + esc(c.name) + '</span></div>' +
       (c.phone ? '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(c.phone) + '</span></div>' : '') +
@@ -194,14 +201,14 @@
     var c = byCode(code);
     var t = cfg().target, dots = '';
     for (var i = 0; i < t; i++) {
-      dots += '<span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;margin:4px;font-size:13px;font-weight:800;' +
-        (i < (c ? c.stamps : 0) ? 'background:var(--brand);color:#fff' : 'background:var(--brand-soft);color:var(--brand-d)') + '">' + (i < (c ? c.stamps : 0) ? '✓' : arNum(i + 1)) + '</span>';
+      dots += '<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:800;' +
+        (i < (c ? c.stamps : 0) ? 'background:var(--brand);color:#fff' : 'background:var(--brand-soft);color:var(--brand-d);opacity:.75') + '">' + arNum(i + 1) + '</span>';
     }
     return '<div class="sec"><div class="sec-head"><h2>' + esc(cfg().label) + '</h2></div>' +
       (c ? '<div class="card" style="text-align:center">' +
         '<div style="font-size:17px;font-weight:800;margin-bottom:4px">' + esc(c.name) + '</div>' +
         '<div class="hintline">' + (c.ready ? 'كرتك كامل — المكافأة: ' + esc(cfg().reward) : arNum(c.stamps) + ' من ' + arNum(t) + ' · الباقي ' + arNum(Math.max(0, t - c.stamps))) + '</div>' +
-        '<div style="margin:10px 0">' + dots + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center;margin:10px 0">' + dots + '</div>' +
         '<div style="margin:10px auto;max-width:240px">' + (qr(cardURL(c.code), 4) || '') + '</div>' +
         '<div class="mono" dir="ltr" style="font-size:13px">' + esc(c.code) + '</div>' +
         '<div class="hintline mt8">ورّي الكود ده للمحل عشان يحسبلك ' + (cfg().kind === 'points' ? 'نقطة' : 'ختم') + '.</div></div>'
