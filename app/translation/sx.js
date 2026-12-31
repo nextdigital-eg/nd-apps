@@ -1,3 +1,10 @@
+/* صياغة الفرق بالأيام: ماضي «قبل» ومستقبل «بعد» — عشان مفيش «قبل -1 يوم» */
+function sxAgo(d) {
+  d = Number(d) || 0;
+  if (d > 0) return sxAgo(d);
+  if (d === 0) return 'النهاردة';
+  return 'بعد ' + sxA(-d) + ' يوم';
+}
 /* ============================================================
    sx.js — تقارير مكتب ترجمة برو (محسوبة من حالات ومواعيد وموديولات التطبيق)
    ============================================================ */
@@ -167,7 +174,7 @@ function sxTopCases(key, def) {
   if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
   var list = rs.slice().sort(function (a, b) { return sxVal(b) - sxVal(a); }).slice(0, 8).map(function (r) {
     var d = sxDays(r.since || r.date);
-    return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م' + (d == null ? '' : ' · قبل ' + sxA(d) + ' يوم') };
+    return { n: sxName(r), v: sxVal(r), t: sxM(sxVal(r)) + ' ج.م' + (d == null ? '' : ' · ' + sxAgo(d)) };
   });
   return '<div class="sec">' + head + sxBars(list, 'ج.م') + '</div>';
 }
@@ -218,7 +225,7 @@ function sxAging(key, def) {
     if (d == null) d = sxIdDays(rs[i].id);
     if (d == null) continue;
     if (d <= 30) b[0]++; else if (d <= 60) b[1]++; else if (d <= 90) b[2]++; else b[3]++;
-    if (d > 60) old.push({ n: sxName(rs[i]), v: d, t: 'قبل ' + sxA(d) + ' يوم' });
+    if (d > 60) old.push({ n: sxName(rs[i]), v: d, t: sxAgo(d) });
   }
   var head = sxHead(key, def, sxA(old.length) + ' حالة قديمة');
   if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
