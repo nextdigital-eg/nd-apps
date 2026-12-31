@@ -70,39 +70,115 @@ window.DOMAIN = {
  "records": [
   {
    "name": "نادر ياسر",
-   "phone": "01011223344",
-   "service": "حلاقة شعر",
-   "fee": 100
+   "phone": "01020000000",
+   "service": "قص",
+   "fee": 80,
+   "lastVisit": 0,
+   "pref": "صباحاً"
   },
   {
-   "name": "رفعت شريف",
-   "phone": "01277889900",
-   "service": "حلاقة + دقن",
-   "fee": 140
+   "name": "رفعت مصطفى",
+   "phone": "01020137731",
+   "service": "قص + دقن",
+   "fee": 120,
+   "lastVisit": -1,
+   "pref": "بعد الظهر"
   },
   {
-   "name": "صبري صبري",
-   "phone": "01155667788",
-   "service": "حلاقة شعر",
-   "fee": 100
-  },
-  {
-   "name": "لطفي مصطفى",
-   "phone": "01555443322",
-   "service": "تسريح وتصفيف",
-   "fee": 250
-  },
-  {
-   "name": "ياسين عبد الله",
-   "phone": "01099887766",
-   "service": "حلاقة + دقن",
-   "fee": 140
-  },
-  {
-   "name": "عيسى فتحي",
-   "phone": "01233445566",
+   "name": "صبري زكي",
+   "phone": "01020275462",
    "service": "صبغة",
-   "fee": 400
+   "fee": 250,
+   "lastVisit": -2,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "لطفي حسن",
+   "phone": "01020413193",
+   "service": "قص",
+   "fee": 80,
+   "lastVisit": -3,
+   "pref": "بعد الظهر"
+  },
+  {
+   "name": "مهند صبري",
+   "phone": "01020550924",
+   "service": "قص + دقن",
+   "fee": 120,
+   "lastVisit": -4,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "بسام سعيد",
+   "phone": "01020688655",
+   "service": "صبغة",
+   "fee": 250,
+   "lastVisit": -5,
+   "pref": "بعد الظهر"
+  },
+  {
+   "name": "رمضان عمر",
+   "phone": "01020826386",
+   "service": "قص",
+   "fee": 80,
+   "lastVisit": -6,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "عبد الله شريف",
+   "phone": "01020964117",
+   "service": "قص + دقن",
+   "fee": 120,
+   "lastVisit": -7,
+   "pref": "بعد الظهر"
+  },
+  {
+   "name": "كمال رضا",
+   "phone": "01021101848",
+   "service": "صبغة",
+   "fee": 250,
+   "lastVisit": -8,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "موسى فتحي",
+   "phone": "01021239579",
+   "service": "قص",
+   "fee": 80,
+   "lastVisit": -9,
+   "pref": "بعد الظهر"
+  },
+  {
+   "name": "زكريا ياسر",
+   "phone": "01021377310",
+   "service": "قص + دقن",
+   "fee": 120,
+   "lastVisit": -10,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "عادل مصطفى",
+   "phone": "01021515041",
+   "service": "صبغة",
+   "fee": 250,
+   "lastVisit": -11,
+   "pref": "بعد الظهر"
+  },
+  {
+   "name": "سيد زكي",
+   "phone": "01021652772",
+   "service": "قص",
+   "fee": 80,
+   "lastVisit": -12,
+   "pref": "صباحاً"
+  },
+  {
+   "name": "أيمن حسن",
+   "phone": "01021790503",
+   "service": "قص + دقن",
+   "fee": 120,
+   "lastVisit": -13,
+   "pref": "بعد الظهر"
   }
  ],
  "payments": [
@@ -124,8 +200,8 @@ window.DOMAIN = {
  "mods": {
   "appts": [
    {
-    "r": 3,
-    "customerName": "لطفي مصطفى",
+    "r": 0,
+    "customerName": "نادر ياسر",
     "service": "قص",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -136,8 +212,8 @@ window.DOMAIN = {
     "summary": "قص · عم صابر · كرسي ١"
    },
    {
-    "r": 4,
-    "customerName": "ياسين عبد الله",
+    "r": 5,
+    "customerName": "بسام سعيد",
     "service": "قص + دقن",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -148,8 +224,8 @@ window.DOMAIN = {
     "summary": "قص + دقن · أحمد · كرسي ٢"
    },
    {
-    "r": 5,
-    "customerName": "عيسى فتحي",
+    "r": 10,
+    "customerName": "زكريا ياسر",
     "service": "صبغة",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -160,8 +236,8 @@ window.DOMAIN = {
     "summary": "صبغة · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 0,
-    "customerName": "نادر ياسر",
+    "r": 1,
+    "customerName": "رفعت مصطفى",
     "service": "تسريح",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -172,8 +248,8 @@ window.DOMAIN = {
     "summary": "تسريح · عم صابر · كرسي ١"
    },
    {
-    "r": 1,
-    "customerName": "رفعت شريف",
+    "r": 6,
+    "customerName": "رمضان عمر",
     "service": "تقليم دقن",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -184,8 +260,8 @@ window.DOMAIN = {
     "summary": "تقليم دقن · أحمد · كرسي ٢"
    },
    {
-    "r": 2,
-    "customerName": "صبري صبري",
+    "r": 11,
+    "customerName": "عادل مصطفى",
     "service": "قص",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -196,8 +272,8 @@ window.DOMAIN = {
     "summary": "قص · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 3,
-    "customerName": "لطفي مصطفى",
+    "r": 2,
+    "customerName": "صبري زكي",
     "service": "قص + دقن",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -208,8 +284,8 @@ window.DOMAIN = {
     "summary": "قص + دقن · عم صابر · كرسي ١"
    },
    {
-    "r": 4,
-    "customerName": "ياسين عبد الله",
+    "r": 7,
+    "customerName": "عبد الله شريف",
     "service": "صبغة",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -220,8 +296,8 @@ window.DOMAIN = {
     "summary": "صبغة · أحمد · كرسي ٢"
    },
    {
-    "r": 5,
-    "customerName": "عيسى فتحي",
+    "r": 12,
+    "customerName": "سيد زكي",
     "service": "تسريح",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -232,8 +308,8 @@ window.DOMAIN = {
     "summary": "تسريح · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 0,
-    "customerName": "نادر ياسر",
+    "r": 3,
+    "customerName": "لطفي حسن",
     "service": "تقليم دقن",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -244,8 +320,8 @@ window.DOMAIN = {
     "summary": "تقليم دقن · عم صابر · كرسي ١"
    },
    {
-    "r": 1,
-    "customerName": "رفعت شريف",
+    "r": 8,
+    "customerName": "كمال رضا",
     "service": "قص",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -256,8 +332,8 @@ window.DOMAIN = {
     "summary": "قص · أحمد · كرسي ٢"
    },
    {
-    "r": 2,
-    "customerName": "صبري صبري",
+    "r": 13,
+    "customerName": "أيمن حسن",
     "service": "قص + دقن",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -268,8 +344,8 @@ window.DOMAIN = {
     "summary": "قص + دقن · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 3,
-    "customerName": "لطفي مصطفى",
+    "r": 4,
+    "customerName": "مهند صبري",
     "service": "صبغة",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -280,8 +356,8 @@ window.DOMAIN = {
     "summary": "صبغة · عم صابر · كرسي ١"
    },
    {
-    "r": 4,
-    "customerName": "ياسين عبد الله",
+    "r": 9,
+    "customerName": "موسى فتحي",
     "service": "تسريح",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -292,8 +368,8 @@ window.DOMAIN = {
     "summary": "تسريح · أحمد · كرسي ٢"
    },
    {
-    "r": 5,
-    "customerName": "عيسى فتحي",
+    "r": 0,
+    "customerName": "نادر ياسر",
     "service": "تقليم دقن",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -304,8 +380,8 @@ window.DOMAIN = {
     "summary": "تقليم دقن · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 0,
-    "customerName": "نادر ياسر",
+    "r": 5,
+    "customerName": "بسام سعيد",
     "service": "قص",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -316,8 +392,8 @@ window.DOMAIN = {
     "summary": "قص · عم صابر · كرسي ١"
    },
    {
-    "r": 1,
-    "customerName": "رفعت شريف",
+    "r": 10,
+    "customerName": "زكريا ياسر",
     "service": "قص + دقن",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -328,8 +404,8 @@ window.DOMAIN = {
     "summary": "قص + دقن · أحمد · كرسي ٢"
    },
    {
-    "r": 2,
-    "customerName": "صبري صبري",
+    "r": 1,
+    "customerName": "رفعت مصطفى",
     "service": "صبغة",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -340,8 +416,8 @@ window.DOMAIN = {
     "summary": "صبغة · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 3,
-    "customerName": "لطفي مصطفى",
+    "r": 6,
+    "customerName": "رمضان عمر",
     "service": "تسريح",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -352,8 +428,8 @@ window.DOMAIN = {
     "summary": "تسريح · عم صابر · كرسي ١"
    },
    {
-    "r": 4,
-    "customerName": "ياسين عبد الله",
+    "r": 11,
+    "customerName": "عادل مصطفى",
     "service": "تقليم دقن",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -364,8 +440,8 @@ window.DOMAIN = {
     "summary": "تقليم دقن · أحمد · كرسي ٢"
    },
    {
-    "r": 5,
-    "customerName": "عيسى فتحي",
+    "r": 2,
+    "customerName": "صبري زكي",
     "service": "قص",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
@@ -376,8 +452,8 @@ window.DOMAIN = {
     "summary": "قص · محمد الحلاق · كرسي ٣"
    },
    {
-    "r": 0,
-    "customerName": "نادر ياسر",
+    "r": 7,
+    "customerName": "عبد الله شريف",
     "service": "قص + دقن",
     "barber": "عم صابر",
     "chair": "كرسي ١",
@@ -388,8 +464,8 @@ window.DOMAIN = {
     "summary": "قص + دقن · عم صابر · كرسي ١"
    },
    {
-    "r": 1,
-    "customerName": "رفعت شريف",
+    "r": 12,
+    "customerName": "سيد زكي",
     "service": "صبغة",
     "barber": "أحمد",
     "chair": "كرسي ٢",
@@ -400,8 +476,8 @@ window.DOMAIN = {
     "summary": "صبغة · أحمد · كرسي ٢"
    },
    {
-    "r": 2,
-    "customerName": "صبري صبري",
+    "r": 3,
+    "customerName": "لطفي حسن",
     "service": "تسريح",
     "barber": "محمد الحلاق",
     "chair": "كرسي ٣",
