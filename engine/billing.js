@@ -378,12 +378,13 @@ function paidFor(recId) {
       .reduce(function (a, p) { return a + num(p.amount); }, 0);
   } catch (e) { return 0; }
 }
-function makeInvoice(r, mod) {
+function makeInvoice(r, mod, payMode) {
   var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0];
   var lines = itemLines(r, f ? f.k : 'items');
   /* مفيش بنود في الموديول؟ الفاتورة بتتبني من سعر السجل نفسه (خدمة/جلسة/أتعاب) */
   if (!lines.length) {
-    var pk = mod.price || 'price';
+    /* اسم حقل السعر بيختلف: price · fee (أتعاب) · amount · total */
+    var pk = mod.price || (r.fee != null ? 'fee' : (r.amount != null ? 'amount' : (r.total != null ? 'total' : 'price')));
     var amt = num(r[pk]);
     if (amt > 0) {
       lines = [{ name: (typeof mtitle === 'function' ? mtitle(mod, r) : (mod.one || 'خدمة')), qty: 1, price: amt }];
@@ -398,12 +399,22 @@ function makeInvoice(r, mod) {
   /* الفاتورة بتتسجل على الوردية المفتوحة — من غير كده تقفيل اليوم بيقول صفر */
   var sh0 = (typeof shiftOpen === 'function') ? shiftOpen() : null;
   var paid0 = paidFor(r.id);
+  var pay0 = (payMode === 'cash' || payMode === 'wallet' || payMode === 'instapay') ? payMode : (payMode === 'credit' ? 'credit' : (paid0 > 0 ? 'cash' : 'credit'));
   DB.sales.push({
     id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id,
     recName: (typeof recTitle === 'function' ? recTitle(r) : ''), qty: 1,
     price: t.before, cost: 0, total: t.before, tax: t.tax, no: no,
-    pay: paid0 > 0 ? 'cash' : 'credit', shift: sh0 ? sh0.id : ''
+    pay: pay0, shift: sh0 ? sh0.id : ''
   });
+  /* اختار طريقة دفع وهو بيصدر؟ تتحصّل في نفس اللحظة وتدخل الدرج/المحفظة على طول */
+  if (pay0 !== 'credit') {
+    DB.payments = DB.payments || [];
+    DB.payments.push({
+      id: uid('py'), recId: r.id, amount: t.total, date: todayISO(),
+      pay: pay0, method: pay0, no: 'R' + (1000 + DB.payments.length + 1),
+      shift: sh0 ? sh0.id : '', note: 'تحصيل مع الفاتورة ' + no
+    });
+  }
   save();
   return { ok: true, no: no, total: t.total, net: t.before, tax: t.tax };
 }

@@ -453,7 +453,7 @@ function onClick(e) {
     case 'make-invoice': {
       if (!licCanWrite()) { toast(licBlockedMsg(), true); return; }
       var im = modOf(mk || UI.mod || MODS()[0].k);
-      var ir = makeInvoice(rec(id), im);
+      var ir = makeInvoice(rec(id), im, el.dataset.pay || 'credit');
       if (!ir.ok) { toast(ir.err, true); break; }
       render();
       toast('اتصدرت فاتورة ' + ir.no + ' — ' + money(ir.total));

@@ -16,6 +16,7 @@ window.DOMAIN = {
   "label": "القضايا",
   "one": "قضية",
   "title": "name",
+   "price": "fee",   /* الأتعاب: منها بتتبني فاتورة الأتعاب */
   "sub": "phone",
   "fields": [
    {

@@ -651,7 +651,12 @@ function viewModRec(m, id) {
   if (hasItems) {
     acts += (r.inv && r.inv.no)
       ? '<button class="btn block" data-a="invoice-print" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">طباعة الفاتورة ' + esc(r.inv.no) + '</button>'
-      : '<button class="btn ok block" data-a="make-invoice" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار فاتورة</button>';
+      : '<div class="btn-row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        '<button class="btn ok block" data-a="make-invoice" data-pay="cash" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار · كاش</button>' +
+        '<button class="btn block" data-a="make-invoice" data-pay="wallet" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار · فودافون</button>' +
+        '<button class="btn block" data-a="make-invoice" data-pay="instapay" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار · إنستاباي</button>' +
+        '<button class="btn block" data-a="make-invoice" data-pay="credit" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">إصدار · آجل</button>' +
+        '</div>';
   } else if (hasSales() && m.k === (D().record && D().record.key)) {
     acts += '<button class="btn ok block" data-a="sell" data-id="' + attr(r.id) + '" type="button">بيع</button>';
   }
