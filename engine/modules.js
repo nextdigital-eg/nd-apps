@@ -165,8 +165,14 @@ function customerMod() {
 function rowTitle(m, r) { return mtitle(m, r); }
 function rowSub(m, r, isList) {
   var parts = [];
-  if (m.t === 'appt' && r[m.date]) {
-    parts.push(prettyDate(String(r[m.date]).slice(0, 10)) + (r.time ? ' · ' + fmtTime(r.time) : ''));
+  /* مواعيد بأي تسمية: appt أو sched أو أي سجل فيه حقل وقت — الساعة لازم تبان في الصف */
+  var hasTime = r && r.time && /^\d{1,2}:\d{2}/.test(String(r.time));
+  if (hasTime || ((m.t === 'appt' || m.t === 'sched') && r[m.date])) {
+    var when = [];
+    if (hasTime && typeof fmtTime === 'function') when.push(fmtTime(String(r.time).slice(0, 5)));
+    var dday = r[m.date] || r.date;
+    if (dday && typeof prettyDate === 'function') when.push(prettyDate(String(dday).slice(0, 10)));
+    if (when.length) parts.push(when.join(' · '));
   }
   if (m.sub && r[m.sub]) {
     var sv = String(r[m.sub]);
