@@ -34,7 +34,7 @@ function recSheet(mod, r) {
   var itf = (mfields(mod) || []).filter(function (f) { return f.type === 'items'; })[0];
   window.__ITEMS = itf ? (Array.isArray(r && r[itf.k]) ? r[itf.k].map(function (x) { return Object.assign({}, x); }) : []) : [];
   return openSheet(sheetHead(isNew ? mod.one + ' جديد' : 'تعديل ' + mod.one) +
-    mfields(mod).map(function (f) { return fieldInput(f, r, mod); }).join('') +
+    mfields(mod).filter(function (f) { return !f.spec || (typeof specOf === 'function' && f.spec === specOf()) || f.spec === 'all'; }).map(function (f) { return fieldInput(f, r, mod); }).join('') +
     (typeof branchFieldHTML === 'function' ? branchFieldHTML(r) : '') +
     '<div id="rec-msg" class="hintline" role="alert" aria-live="polite"></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="save-rec" data-id="' + attr((r && r.id) || '') + '" data-mod="' + attr(mod.k) + '" type="button">حفظ</button>' +

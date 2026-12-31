@@ -349,23 +349,32 @@ function toothChartHTML(patientId) {
   if (!D().toothChart || !toothMod()) return '';
   var spec = specOf();
   if (spec === 'general') return '';
-  function cell(val, label, extra) {
+  /* كل مخطط: خانات متساوية في صف واحد، نص على سطر واحد، وكارت قد المحتوى */
+  function cell(val, label, cols) {
     var st = toothState(patientId, val);
-    return '<button class="tooth' + (st ? ' on tone-' + st : '') + (extra ? ' wide' : '') + '" data-a="tooth" data-tooth="' + attr(val) + '" data-id="' + attr(patientId) + '" type="button" aria-label="' + esc(label) + '">' +
-      (extra ? '<span class="tn">' + esc(label) + '</span>' : '<span class="tn mono">' + esc(label) + '</span>') + (st ? '<i class="td"></i>' : '') + '</button>';
+    return '<button class="tooth' + (st ? ' on tone-' + st : '') + '" data-a="tooth" data-tooth="' + attr(val) + '" data-id="' + attr(patientId) + '" type="button" aria-label="' + esc(label) + '"' +
+      ' style="width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:8px 6px">' +
+      '<span class="tn" style="font-size:13px;line-height:1.2">' + esc(label) + '</span>' + (st ? '<i class="td"></i>' : '') + '</button>';
+  }
+  function grid(items, cols) {
+    return '<div style="display:grid;grid-template-columns:repeat(' + cols + ',minmax(0,1fr));gap:8px">' + items + '</div>';
   }
   if (spec === 'eye') {
     return '<div class="sec"><div class="sec-head"><h2>مخطط العيون</h2><span class="hint">دوس على العين</span></div>' +
-      '<div class="card"><div class="teeth">' + cell('R', 'العين اليمين', true) + cell('L', 'العين الشمال', true) + '</div></div></div>';
+      '<div class="card">' + grid(cell('R', 'العين اليمنى') + cell('L', 'العين اليسرى'), 2) + '</div></div>';
   }
   if (spec === 'skin') {
-    var zones = [['face', 'الوجه'], ['chest', 'الصدر'], ['back', 'الظهر'], ['arms', 'الذراعين'], ['legs', 'الساقين'], ['scalp', 'فروة الرأس']];
+    var zones = [['face', 'الوجه'], ['chest', 'الصدر'], ['back', 'الظهر'], ['arms', 'الذراعين'], ['legs', 'الساقين'], ['scalp', 'الرأس']];
     return '<div class="sec"><div class="sec-head"><h2>مخطط المناطق</h2><span class="hint">دوس على المنطقة</span></div>' +
-      '<div class="card"><div class="teeth">' + zones.map(function (z) { return cell(z[0], z[1], true); }).join('') + '</div></div></div>';
+      '<div class="card">' + grid(zones.map(function (z) { return cell(z[0], z[1]); }).join(''), 3) + '</div></div>';
   }
   function row(list, label) {
     return '<div class="teeth-row-label">' + esc(label) + '</div><div class="teeth">' +
-      list.map(function (t) { return cell(t, String(t), false); }).join('') + '</div>';
+      list.map(function (t) {
+        var st = toothState(patientId, t);
+        return '<button class="tooth' + (st ? ' on tone-' + st : '') + '" data-a="tooth" data-tooth="' + t + '" data-id="' + attr(patientId) + '" type="button" aria-label="سن ' + t + '">' +
+          '<span class="tn mono">' + arNum(t) + '</span>' + (st ? '<i class="td"></i>' : '') + '</button>';
+      }).join('') + '</div>';
   }
   return '<div class="sec"><div class="sec-head"><h2>مخطط الأسنان</h2><span class="hint">دوس على أي سن</span></div>' +
     '<div class="card">' + row(FDI_UPPER, 'الفك العلوي') + '<div class="teeth-gap"></div>' + row(FDI_LOWER, 'الفك السفلي') + '</div></div>';
@@ -546,6 +555,8 @@ function viewModRec(m, id) {
   var r = mrec(m.k, id);
   var h = '<div class="card">';
   (m.fields || []).forEach(function (f) {
+    /* حقول التخصص (زي قياسات النظر) بتظهر في تخصصها بس */
+    if (f.spec && typeof specOf === 'function' && f.spec !== specOf()) return;
     var v = r[f.k];
     var shown;
     if (v && typeof v === 'object') return;   /* قيم مركبة بتتعرض في قسم لوحدها */
