@@ -51,6 +51,11 @@ function zWhenLabel(date, slot) {
 function zDishName(id) { var r = mrec('dishes', id); return r && r.name ? r.name : 'طبق'; }
 function zDishPrice(id) { var r = mrec('dishes', id); return num(r && r.price); }
 function zDishCost(id) { var r = mrec('dishes', id); return num(r && r.cost); }
+function zDishPhoto(id) { var r = mrec('dishes', id); return (r && r.photo) ? String(r.photo) : ''; }
+function zThumb(src) {
+  if (!src) return '';
+  return '<img src="' + attr(src) + '" alt="" loading="lazy" style="width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 auto">';
+}
 function zAreaFee(name) {
   var l = mrecs('areas');
   for (var i = 0; i < l.length; i++) if (String(l[i].name) === String(name)) return num(l[i].fee);
@@ -294,7 +299,7 @@ function zHome() {
   zSeed();
   var t = todayISO(), tm = zAdd(1);
   var todays = zOrdersOn(t);
-  var open = zOpenOrders();
+  var open = zOpenOrders().filter(function (o) { return o.date <= t; });
   var ds = (typeof dayStats === 'function') ? dayStats(t) : { sales: 0 };
   var avg = todays.length ? Math.round(num(ds.sales) / todays.length) : 0;
   var out = zMenuList(t).filter(function (m) { return zSoldOut(t, m.itemId); });
@@ -416,7 +421,7 @@ function zOrderView(o) {
   var h = '<div class="sec"><div class="sec-head"><h2>طلب #' + arNum(o.no) + '</h2>' + zStBadge(o.status) + '</div>' +
     '<div class="card">' +
     '<div class="kv"><span class="k">العميل</span><span class="v">' + esc(o.name) + '</span></div>' +
-    (o.phone ? '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(o.phone) + '</span></div>' : '') +
+    (o.phone ? '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(typeof maskVal === 'function' ? maskVal(o.phone) : o.phone) + '</span></div>' : '') +
     '<div class="kv"><span class="k">التوصيل</span><span class="v">' + esc(zWhenLabel(o.date, o.slot)) + '</span></div>' +
     '<div class="kv"><span class="k">المنطقة</span><span class="v">' + esc(o.area || '—') + ' · ' + money(o.fee) + '</span></div>' +
     (o.address ? '<div class="kv"><span class="k">العنوان</span><span class="v" style="font-size:13px">' + esc(o.address) + '</span></div>' : '') +
@@ -425,7 +430,7 @@ function zOrderView(o) {
 
   h += '<div class="sec"><div class="sec-head"><h2>الأصناف</h2><span class="hint">' + arNum(zOrderCount(o)) + '</span></div><div class="card tight">' +
     ((o.lines || []).length ? o.lines.map(function (l) {
-      return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(l.name) + '</div>' +
+      return '<div class="list-row">' + zThumb(zDishPhoto(l.itemId)) + '<div class="l-main"><div class="l-title" style="white-space:normal;overflow:visible;text-overflow:clip">' + esc(l.name) + '</div>' +
         '<div class="l-sub">' + arNum(l.qty) + ' × ' + money(l.price) + ' = ' + money(num(l.price) * num(l.qty)) + '</div></div>' +
         '<button class="btn sm" data-a="z-qty" data-id="' + attr(o.id + '|' + l.id + '|1') + '" type="button">+</button>' +
         '<button class="btn sm soft" data-a="z-qty" data-id="' + attr(o.id + '|' + l.id + '|-1') + '" type="button">−</button>' +
@@ -471,10 +476,13 @@ function zMenuScreen() {
 
   h += '<div class="sec"><div class="card tight">' + (list.length ? list.map(function (m) {
     var sold = zSold(date, m.itemId), rem = num(m.qty) - sold;
-    return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(zDishName(m.itemId)) + ' · ' + money(zDishPrice(m.itemId)) + '</div>' +
-      '<div class="l-sub">مطبوخ ' + arNum(m.qty) + ' · اتباع ' + arNum(sold) + ' · ' + (rem > 0 ? 'متبقي ' + arNum(rem) : 'خلص') + '</div></div>' +
-      '<button class="btn sm soft" data-a="z-mqty" data-id="' + attr(date + '|' + m.itemId + '|-1') + '" type="button">−</button>' +
-      '<button class="btn sm" data-a="z-mqty" data-id="' + attr(date + '|' + m.itemId + '|1') + '" type="button">+</button>' +
+    var photo = zDishPhoto(m.itemId);
+    return '<div class="list-row">' + zThumb(photo) + '<div class="l-main"><div class="l-title">' + esc(zDishName(m.itemId)) + ' · ' + money(zDishPrice(m.itemId)) + '</div>' +
+      '<div class="l-sub">مطبوخ ' + arNum(m.qty) + ' · اتباع ' + arNum(sold) + (rem > 0 ? ' · متبقي ' + arNum(rem) : '') + '</div></div>' +
+      (rem > 0
+        ? '<button class="btn sm soft" data-a="z-mqty" data-id="' + attr(date + '|' + m.itemId + '|-1') + '" type="button">−</button>' +
+          '<button class="btn sm" data-a="z-mqty" data-id="' + attr(date + '|' + m.itemId + '|1') + '" type="button">+</button>'
+        : '<span class="st noshow">خلص النهاردة</span>') +
       '</div>';
   }).join('') : '<div class="empty">مفيش أطباق في منيو اليوم ده</div>') + '</div>' +
     '<div class="btn-row mt8"><button class="btn primary block" data-a="z-madd" data-id="' + attr(date) + '" type="button">+ ضيف طبق للمنيو</button></div>' +
@@ -553,7 +561,7 @@ function zPickSheet(orderId) {
     '<div class="searchbar"><input type="search" id="zq" placeholder="دوّر على طبق" value="' + attr(ZZ.q || '') + '" data-a="z-q"></div>' +
     '<div class="card tight">' + (list.length ? list.map(function (m) {
       var rem = zRemain(o.date, m.itemId);
-      return '<div class="list-row"><div class="l-main" data-a="z-add" data-id="' + attr(orderId + '|' + m.itemId) + '">' +
+      return '<div class="list-row">' + zThumb(zDishPhoto(m.itemId)) + '<div class="l-main" data-a="z-add" data-id="' + attr(orderId + '|' + m.itemId) + '">' +
         '<div class="l-title">' + esc(zDishName(m.itemId)) + '</div>' +
         '<div class="l-sub">' + money(zDishPrice(m.itemId)) + ' · ' + (rem > 0 ? 'متبقي ' + arNum(rem) : 'خلص') + '</div></div>' +
         (rem > 0 ? '<button class="btn sm primary" data-a="z-add" data-id="' + attr(orderId + '|' + m.itemId) + '" type="button">أضف</button>' : '<span class="st noshow">خلص</span>') +
@@ -590,11 +598,17 @@ function zMenuAddSheet(date) {
 function zReceipt(o) {
   var s = DB.settings || {};
   var when = zWhenLabel(o.date, o.slot);
+  var items = (o.lines || []).map(function (l) {
+    return '<div>' + arNum(l.qty) + ' × ' + esc(l.name) + ' — ' + money(num(l.price) * num(l.qty)) + '</div>';
+  }).join('');
   return '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
     '<div>' + esc(s.phone || '') + '</div><hr>' +
-    '<div>طلب ' + arNum(o.no) + ' — ' + arNum((o.lines || []).length) + ' صنف</div>' +
+    '<div>طلب ' + arNum(o.no) + ' · ' + esc(o.name) + '</div>' +
     '<div>' + esc(when) + '</div>' +
     (o.area ? '<div>' + esc(o.area) + '</div>' : '') + '<hr>' +
+    items + '<hr>' +
+    '<div>الأصناف: ' + money(zOrderSub(o)) + '</div>' +
+    '<div>التوصيل: ' + money(o.fee) + '</div>' +
     '<div><b>الإجمالي: ' + money(zOrderTotal(o)) + '</b></div><hr>' +
     '<div>شكرًا لتعاملكم معانا</div></div>';
 }
