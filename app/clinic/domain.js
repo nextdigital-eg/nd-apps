@@ -52,6 +52,8 @@ window.DOMAIN = {
   chargesFrom: { mod: 'treatments', field: 'price', ref: 'patientId' },
   toothChart: true,
   ext: { booking: { mod: 'appts', dateField: 'date', timeField: 'time', serviceMod: 'procs', priceField: 'price', customerMod: 'patients', from: '09:00', to: '20:00', step: 30, days: 7, deposit: 100 } },
+  /* الشريط: المواعيد والمرضى والجلسات والروشتات — أدوية بتتبني مرة واحدة فمكانها «المزيد» */
+  tabs: ['appts', 'patients', 'treatments', 'rx'],
   modules: [
     {
       k: 'appts', t: 'appt', label: 'المواعيد', one: 'موعد',
