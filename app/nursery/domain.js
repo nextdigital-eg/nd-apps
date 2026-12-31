@@ -248,6 +248,176 @@ window.DOMAIN = {
  ],
  "payments": [
   {
+   "r": 3,
+   "amount": 1000,
+   "daysAgo": 4
+  },
+  {
+   "r": 5,
+   "amount": 1400,
+   "daysAgo": 6
+  },
+  {
+   "r": 6,
+   "amount": 1000,
+   "daysAgo": 7
+  },
+  {
+   "r": 8,
+   "amount": 1400,
+   "daysAgo": 9
+  },
+  {
+   "r": 9,
+   "amount": 1000,
+   "daysAgo": 10
+  },
+  {
+   "r": 10,
+   "amount": 1200,
+   "daysAgo": 1
+  },
+  {
+   "r": 11,
+   "amount": 1400,
+   "daysAgo": 2
+  },
+  {
+   "r": 12,
+   "amount": 1000,
+   "daysAgo": 3
+  },
+  {
+   "r": 13,
+   "amount": 1200,
+   "daysAgo": 4
+  },
+  {
+   "r": 15,
+   "amount": 1000,
+   "daysAgo": 6
+  },
+  {
+   "r": 16,
+   "amount": 1200,
+   "daysAgo": 7
+  },
+  {
+   "r": 17,
+   "amount": 1400,
+   "daysAgo": 8
+  },
+  {
+   "r": 18,
+   "amount": 1000,
+   "daysAgo": 9
+  },
+  {
+   "r": 19,
+   "amount": 1200,
+   "daysAgo": 10
+  },
+  {
+   "r": 20,
+   "amount": 1400,
+   "daysAgo": 1
+  },
+  {
+   "r": 21,
+   "amount": 1000,
+   "daysAgo": 2
+  },
+  {
+   "r": 23,
+   "amount": 1400,
+   "daysAgo": 4
+  },
+  {
+   "r": 24,
+   "amount": 2500,
+   "daysAgo": 5
+  },
+  {
+   "r": 25,
+   "amount": 400,
+   "daysAgo": 6
+  },
+  {
+   "r": 26,
+   "amount": 800,
+   "daysAgo": 7
+  },
+  {
+   "r": 27,
+   "amount": 2500,
+   "daysAgo": 8
+  },
+  {
+   "r": 28,
+   "amount": 400,
+   "daysAgo": 9
+  },
+  {
+   "r": 29,
+   "amount": 800,
+   "daysAgo": 10
+  },
+  {
+   "r": 30,
+   "amount": 2500,
+   "daysAgo": 1
+  },
+  {
+   "r": 31,
+   "amount": 400,
+   "daysAgo": 2
+  },
+  {
+   "r": 32,
+   "amount": 800,
+   "daysAgo": 3
+  },
+  {
+   "r": 33,
+   "amount": 2500,
+   "daysAgo": 4
+  },
+  {
+   "r": 34,
+   "amount": 400,
+   "daysAgo": 5
+  },
+  {
+   "r": 35,
+   "amount": 800,
+   "daysAgo": 6
+  },
+  {
+   "r": 36,
+   "amount": 2500,
+   "daysAgo": 7
+  },
+  {
+   "r": 37,
+   "amount": 1600,
+   "daysAgo": 8
+  },
+  {
+   "r": 38,
+   "amount": 500,
+   "daysAgo": 9
+  },
+  {
+   "r": 39,
+   "amount": 600,
+   "daysAgo": 10
+  },
+  {
+   "r": 40,
+   "amount": 400,
+   "daysAgo": 1
+  },
+  {
    "r": 0,
    "amount": 2400,
    "daysAgo": 20,

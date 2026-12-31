@@ -542,6 +542,261 @@ window.DOMAIN = {
  ],
  "payments": [
   {
+   "r": 1,
+   "amount": 350,
+   "daysAgo": 3
+  },
+  {
+   "r": 2,
+   "amount": 400,
+   "daysAgo": 4
+  },
+  {
+   "r": 4,
+   "amount": 350,
+   "daysAgo": 6
+  },
+  {
+   "r": 6,
+   "amount": 300,
+   "daysAgo": 8
+  },
+  {
+   "r": 7,
+   "amount": 350,
+   "daysAgo": 9
+  },
+  {
+   "r": 8,
+   "amount": 400,
+   "daysAgo": 10
+  },
+  {
+   "r": 11,
+   "amount": 400,
+   "daysAgo": 13
+  },
+  {
+   "r": 12,
+   "amount": 300,
+   "daysAgo": 2
+  },
+  {
+   "r": 13,
+   "amount": 350,
+   "daysAgo": 3
+  },
+  {
+   "r": 14,
+   "amount": 400,
+   "daysAgo": 4
+  },
+  {
+   "r": 16,
+   "amount": 350,
+   "daysAgo": 6
+  },
+  {
+   "r": 18,
+   "amount": 300,
+   "daysAgo": 8
+  },
+  {
+   "r": 19,
+   "amount": 350,
+   "daysAgo": 9
+  },
+  {
+   "r": 21,
+   "amount": 300,
+   "daysAgo": 11
+  },
+  {
+   "r": 22,
+   "amount": 350,
+   "daysAgo": 12
+  },
+  {
+   "r": 23,
+   "amount": 400,
+   "daysAgo": 13
+  },
+  {
+   "r": 24,
+   "amount": 300,
+   "daysAgo": 2
+  },
+  {
+   "r": 26,
+   "amount": 400,
+   "daysAgo": 4
+  },
+  {
+   "r": 27,
+   "amount": 300,
+   "daysAgo": 5
+  },
+  {
+   "r": 29,
+   "amount": 400,
+   "daysAgo": 7
+  },
+  {
+   "r": 31,
+   "amount": 350,
+   "daysAgo": 9
+  },
+  {
+   "r": 32,
+   "amount": 400,
+   "daysAgo": 10
+  },
+  {
+   "r": 33,
+   "amount": 300,
+   "daysAgo": 11
+  },
+  {
+   "r": 34,
+   "amount": 350,
+   "daysAgo": 12
+  },
+  {
+   "r": 36,
+   "amount": 300,
+   "daysAgo": 2
+  },
+  {
+   "r": 37,
+   "amount": 350,
+   "daysAgo": 3
+  },
+  {
+   "r": 38,
+   "amount": 400,
+   "daysAgo": 4
+  },
+  {
+   "r": 39,
+   "amount": 300,
+   "daysAgo": 5
+  },
+  {
+   "r": 41,
+   "amount": 400,
+   "daysAgo": 7
+  },
+  {
+   "r": 42,
+   "amount": 300,
+   "daysAgo": 8
+  },
+  {
+   "r": 43,
+   "amount": 350,
+   "daysAgo": 9
+  },
+  {
+   "r": 44,
+   "amount": 400,
+   "daysAgo": 10
+  },
+  {
+   "r": 46,
+   "amount": 350,
+   "daysAgo": 12
+  },
+  {
+   "r": 47,
+   "amount": 400,
+   "daysAgo": 13
+  },
+  {
+   "r": 48,
+   "amount": 300,
+   "daysAgo": 2
+  },
+  {
+   "r": 49,
+   "amount": 350,
+   "daysAgo": 3
+  },
+  {
+   "r": 51,
+   "amount": 300,
+   "daysAgo": 5
+  },
+  {
+   "r": 52,
+   "amount": 350,
+   "daysAgo": 6
+  },
+  {
+   "r": 53,
+   "amount": 400,
+   "daysAgo": 7
+  },
+  {
+   "r": 54,
+   "amount": 300,
+   "daysAgo": 8
+  },
+  {
+   "r": 56,
+   "amount": 400,
+   "daysAgo": 10
+  },
+  {
+   "r": 57,
+   "amount": 300,
+   "daysAgo": 11
+  },
+  {
+   "r": 58,
+   "amount": 350,
+   "daysAgo": 12
+  },
+  {
+   "r": 59,
+   "amount": 400,
+   "daysAgo": 13
+  },
+  {
+   "r": 61,
+   "amount": 350,
+   "daysAgo": 3
+  },
+  {
+   "r": 62,
+   "amount": 400,
+   "daysAgo": 4
+  },
+  {
+   "r": 63,
+   "amount": 300,
+   "daysAgo": 5
+  },
+  {
+   "r": 64,
+   "amount": 350,
+   "daysAgo": 6
+  },
+  {
+   "r": 66,
+   "amount": 300,
+   "daysAgo": 8
+  },
+  {
+   "r": 67,
+   "amount": 350,
+   "daysAgo": 9
+  },
+  {
+   "r": 68,
+   "amount": 400,
+   "daysAgo": 10
+  },
+  {
    "r": 0,
    "amount": 300,
    "daysAgo": 1
