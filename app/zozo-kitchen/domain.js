@@ -23,7 +23,8 @@ window.DOMAIN = {
       { "k": "cat", "label": "النوع", "type": "select", "options": ["محاشي", "طواجن", "مشويات", "رز ومعكرونة", "سلطات", "حلو شرقي"] },
       { "k": "price", "label": "سعر البيع", "type": "num", "money": true },
       { "k": "cost", "label": "التكلفة", "type": "num", "money": true },
-      { "k": "prep", "label": "وقت التحضير (دقيقة)", "type": "num" }
+      { "k": "prep", "label": "وقت التحضير (دقيقة)", "type": "num" },
+      { "k": "photo", "label": "صورة الطبق (مسار)", "type": "text" }
     ]
   },
   "attendance": { "enabled": false },
@@ -41,7 +42,8 @@ window.DOMAIN = {
         { "k": "cat", "label": "النوع", "type": "select", "options": ["محاشي", "طواجن", "مشويات", "رز ومعكرونة", "سلطات", "حلو شرقي"] },
         { "k": "price", "label": "سعر البيع", "type": "num", "money": true },
         { "k": "cost", "label": "التكلفة", "type": "num", "money": true },
-        { "k": "prep", "label": "وقت التحضير (دقيقة)", "type": "num" }
+        { "k": "prep", "label": "وقت التحضير (دقيقة)", "type": "num" },
+        { "k": "photo", "label": "صورة الطبق (مسار)", "type": "text" }
       ]
     },
     {
@@ -79,8 +81,8 @@ window.DOMAIN = {
   ],
   "seed": {
     "records": [
-      { "name": "محشي كرنب", "cat": "محاشي", "price": 65, "cost": 38, "prep": 25 },
-      { "name": "ملوخية بالفراخ", "cat": "طواجن", "price": 85, "cost": 52, "prep": 30 },
+      { "name": "محشي كرنب", "cat": "محاشي", "price": 65, "cost": 38, "prep": 25, "photo": "img/mahshi.jpg" },
+      { "name": "ملوخية بالفراخ", "cat": "طواجن", "price": 85, "cost": 52, "prep": 30, "photo": "img/molokhia.jpg" },
       { "name": "كفتة داود باشا", "cat": "مشويات", "price": 95, "cost": 60, "prep": 30 },
       { "name": "طاجن بطاطس باللحمة", "cat": "طواجن", "price": 90, "cost": 58, "prep": 35 },
       { "name": "بامية باللحمة", "cat": "طواجن", "price": 80, "cost": 50, "prep": 30 },
@@ -89,7 +91,7 @@ window.DOMAIN = {
       { "name": "حواوشي بلدي", "cat": "مشويات", "price": 45, "cost": 25, "prep": 15 },
       { "name": "شكشوكة بالجبنة", "cat": "طواجن", "price": 40, "cost": 20, "prep": 15 },
       { "name": "رز بلبن", "cat": "حلو شرقي", "price": 30, "cost": 14, "prep": 10 },
-      { "name": "أم علي", "cat": "حلو شرقي", "price": 40, "cost": 18, "prep": 15 },
+      { "name": "أم علي", "cat": "حلو شرقي", "price": 40, "cost": 18, "prep": 15, "photo": "img/omali.jpg" },
       { "name": "سلطة بلدي", "cat": "سلطات", "price": 25, "cost": 10, "prep": 8 }
     ],
     "mods": {
