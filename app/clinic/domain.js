@@ -32,6 +32,12 @@ window.DOMAIN = {
         { name: 'حشو', price: 600 },
         { name: 'تنظيف جير', price: 400 }
       ],
+      drugs: [
+        { name: 'أموكسيسيلين', form: 'كبسولات', strength: '500 مجم', dose: 'كبسولة كل 8 ساعات', days: 7, note: 'بعد الأكل' },
+        { name: 'باراسيتامول', form: 'أقراص', strength: '500 مجم', dose: 'قرص كل 6 ساعات عند اللزوم', days: 5, note: 'أقصى 4 أقراص في اليوم' },
+        { name: 'أوميبرازول', form: 'كبسولات', strength: '20 مجم', dose: 'كبسولة قبل الفطار', days: 14, note: 'على الريق' },
+        { name: 'شراب كحة', form: 'شراب', strength: '120 مل', dose: 'ملعقة صغيرة 3 مرات', days: 5, note: '' }
+      ],
       treatments: [
         { title: 'علاج جذور — محمد سيد', price: 1500, daysAgo: 10, status: 'working' }
       ]
@@ -107,6 +113,30 @@ window.DOMAIN = {
         { k: 'name', label: 'الإجراء', type: 'text', req: true },
         { k: 'price', label: 'السعر', type: 'num', money: true },
         { k: 'days', label: 'مدة المتابعة (يوم)', type: 'num' }
+      ]
+    },
+    {
+      k: 'drugs', t: 'list', label: 'قائمة الأدوية', one: 'دوا', short: 'أدوية',
+      title: 'name',
+      hint: 'الأدوية اللي بتكتبها كتير — بتتبني مرة واحدة وبتظهر في الروشتة بضغطة',
+      fields: [
+        { k: 'name', label: 'اسم الدوا', type: 'text', req: true },
+        { k: 'form', label: 'الشكل (أقراص · شراب · مرهم · قطرة)', type: 'text' },
+        { k: 'strength', label: 'التركيز (مثال 500 مجم)', type: 'text' },
+        { k: 'dose', label: 'الجرعة المعتادة', type: 'text' },
+        { k: 'days', label: 'المدة (أيام)', type: 'num' },
+        { k: 'note', label: 'تعليمات', type: 'text' }
+      ]
+    },
+    {
+      k: 'rx', t: 'list', label: 'الروشتات', one: 'روشتة', short: 'روشتات',
+      title: 'title',
+      hint: 'روشتة لكل مريض — بتتحفظ في ملفه وبتتطبع وبتتبعت واتساب',
+      fields: [
+        { k: 'title', label: 'العنوان', type: 'text' },
+        { k: 'patientId', label: 'المريض', type: 'ref', mod: 'patients' },
+        { k: 'date', label: 'التاريخ', type: 'date' },
+        { k: 'dx', label: 'التشخيص', type: 'text' }
       ]
     }
   ],
