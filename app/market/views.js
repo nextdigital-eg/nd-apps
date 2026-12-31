@@ -30,6 +30,15 @@ function badgeOf(r) {
 }
 function subOf(r) {
   var parts = [];
+  /* السوبرماركت: باركود وتشغيلة وصلاحية — دي الحاجات اللي بتخص السوبرماركت */
+  if (hasStock() && isStockMod()) {
+    parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
+    if (r.barcode) parts.push('باركود ' + String(r.barcode));
+    if (r.batch) parts.push('تشغيلة ' + String(r.batch));
+    var exp = r[st().exp || 'exp'];
+    if (exp) parts.push('صلاحية ' + (typeof prettyDate === 'function' ? prettyDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
+    return parts.join(' · ');
+  }
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
   if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
