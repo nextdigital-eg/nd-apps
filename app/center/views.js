@@ -812,7 +812,7 @@ function render(keep) {
     tb.innerHTML = tabs.map(function (t) {
       var on = !UI.rec && t.k === cur;
       return '<button class="tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + attr(t.k) + '" type="button"' + (on ? ' aria-current="page"' : '') + '>' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(typeof trTab === 'function' ? trTab(t.label) : (typeof tr === 'function' ? tr(t.label) : t.label)) + '</span></button>';
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(typeof trTab === 'function' ? trTab(t.tab || t.label) : (typeof tr === 'function' ? tr(t.tab || t.label) : (t.tab || t.label))) + '</span></button>';
     }).join('') + '<a class="nd-credit" href="' + attr(creditHref()) + '" target="_blank" rel="noopener">من نكست ديجيتال</a>';
   }
   var v = $('#view');
