@@ -11,6 +11,7 @@
   function recs(k) { try { return (typeof mrecs === 'function') ? mrecs(k) : []; } catch (e) { return []; } }
   function drugList() { return recs(DR); }
   function rxList() { return recs(RX); }
+  function rxOfPatient(pid) { return rxList().filter(function (r) { return r.patientId === pid; }); }
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function today() { return (typeof todayISO === 'function') ? todayISO() : new Date().toISOString().slice(0, 10); }
   function nz(v) { return String(v == null ? '' : v).trim(); }
@@ -232,7 +233,24 @@
       if (a.indexOf('rx-') !== 0) return;
       if (onAction(a, el.getAttribute('data-id') || '', el)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    /* ٢) شاشة وحدة الروشتات: زرار روشتة جديدة فوق القائمة */
+    /* ٢) ملف المريض: قسم «الروشتات» + زرار روشتة جديدة جوه ملفه */
+    var _vmr = window.viewModRec;
+    if (typeof _vmr === 'function') {
+      window.viewModRec = function (m, id) {
+        var html = _vmr.apply(this, arguments);
+        try {
+          if (m && m.k === 'patients') {
+            var mine = rxOfPatient(id);
+            html += '<div class="sec"><div class="sec-head"><h2>الروشتات</h2><span class="hint">' + arNum(mine.length) + '</span></div>' +
+              '<div class="btn-row mb8"><button class="btn primary block" data-a="rx-new" data-id="' + attr(id) + '" type="button">+ روشتة جديدة للمريض ده</button></div>' +
+              (mine.length ? '<div class="card tight">' + mine.slice().reverse().map(rxRow).join('') + '</div>'
+                : '<div class="empty">مفيش روشتات للمريض ده لسه</div>') + '</div>';
+          }
+        } catch (e) { }
+        return html;
+      };
+    }
+    /* ٣) شاشة وحدة الروشتات: زرار روشتة جديدة فوق القائمة */
     var _render = window.render;
     if (typeof _render === 'function') {
       window.render = function () {
