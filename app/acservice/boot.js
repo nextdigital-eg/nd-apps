@@ -608,6 +608,16 @@ function onClick(e) {
     case 'export-pdf': exportPDF(); break;
     case 'export-csv': exportCSV(); break;
     case 'edit-shop': shopSheet(); break;
+    case 'hc-calc': hpCalcSheet(); break;
+    case 'hc-save': {
+      var _c = hpCalc();
+      if (!(_c.area > 0)) { toast('اكتب مساحة الغرفة الأول', true); break; }
+      var _um = modOf('units');
+      var _r = { id: uid('u'), brand: 'وحدة ' + arNum(_c.hp) + ' حصان', btu: String(_c.hp), gasType: 'R410', installDate: todayISO(), warrantyYears: 5, at: new Date().toISOString() };
+      mrecs('units').push(_r); save(); closeSheet(); UI.mod = 'units'; UI.tab = 'mod:units'; UI.rec = _r.id; render();
+      toast('اتسجلت وحدة ' + arNum(_c.hp) + ' حصان');
+      break;
+    }
     case 'search-open': searchSheet(); break;
     case 'users-open': usersSheet(); break;
     case 'gate-open': gateSheet(); break;
@@ -890,6 +900,7 @@ var _sellRender = debounce(function () {
   if (box) { box.focus(); try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) { } }
 }, 140);
 function onInput(e) {
+  if (e.target && e.target.dataset && e.target.dataset.a === 'hc-in') hpCalcRender();
   var it = e.target.closest && e.target.closest('#items-body input');
   if (it) {
     var ri = Number(it.dataset.i), cls = it.className || '';

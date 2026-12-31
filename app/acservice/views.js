@@ -466,6 +466,82 @@ function attSectionHTML(m) {
       return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(typeof rowTitle === 'function' ? rowTitle(m, r) : recTitle(r)) + '</div><div class="l-sub">' + esc(typeof rowSub === 'function' ? rowSub(m, r, true) : subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
+/* ---------- ضمان الوحدة: محسوب من تاريخ التركيب + سنوات الضمان ---------- */
+function unitWarranty(r) {
+  var start = String(r.installDate || '').slice(0, 10);
+  var yrs = num(r.warrantyYears);
+  if (!start || !(yrs > 0)) return null;
+  var end = new Date(start + 'T00:00:00');
+  if (isNaN(end.getTime())) return null;
+  end.setFullYear(end.getFullYear() + yrs);
+  var iso = end.toISOString().slice(0, 10);
+  return { end: iso, days: daysTo(iso) };
+}
+function unitsWarrantyList() {
+  return mrecs('units').map(function (r) { return { r: r, w: unitWarranty(r) }; }).filter(function (x) { return x.w; });
+}
+function domainIndicatorsExtra() {
+  var out = [];
+  var wl = unitsWarrantyList();
+  var expired = wl.filter(function (x) { return x.w.days !== null && x.w.days < 0; }).length;
+  var soon = wl.filter(function (x) { return x.w.days !== null && x.w.days >= 0 && x.w.days <= 60; }).length;
+  if (expired) out.push({ t: 'وحدات خارج الضمان', n: expired, mod: 'units', tone: 'noshow' });
+  if (soon) out.push({ t: 'ضمان بيخلص قريب', n: soon, mod: 'units', tone: 'booked' });
+  /* وحدات اتشحنت الشهر ده — من عدد الوحدات في أوردرات الفريون */
+  var jm = MODS().filter(function (m2) { return hasField(m2, 'gas') && hasField(m2, 'units'); })[0];
+  if (jm) {
+    var mo = monthOf(todayISO());
+    var tot = mrecs(jm.k).filter(function (r) {
+      return String(r[jm.date] || '').slice(0, 7) === mo && String(r.gas || '').trim() && String(r.issue || '').indexOf('فريون') >= 0;
+    }).reduce(function (s3, r) { return s3 + (num(r.units) || 1); }, 0);
+    if (tot) out.push({ t: 'وحدات اتشحنت الشهر', n: tot, mod: jm.k, tone: 'active' });
+  }
+  return out;
+}
+function domainRecExtra(m, r) {
+  if (m.k !== 'units') return '';
+  var w = unitWarranty(r);
+  if (!w) return '';
+  var lbl = w.days === null ? '—' : (w.days < 0 ? ('خلص من ' + arNum(Math.abs(w.days)) + ' يوم') : ('باقي ' + arNum(w.days) + ' يوم'));
+  var tone = w.days === null ? 'active' : (w.days < 0 ? 'noshow' : (w.days <= 60 ? 'booked' : 'active'));
+  return '<div class="sec"><div class="sec-head"><h2>الضمان</h2><span class="hint">' + esc(fullDate(w.end)) + '</span></div>' +
+    '<div class="card tight"><div class="list-row"><div class="l-main"><div class="l-title">' + esc(r.brand || 'وحدة') + (r.model ? ' · ' + esc(r.model) : '') + '</div>' +
+    '<div class="l-sub">تركيب ' + esc(fullDate(String(r.installDate || '').slice(0, 10))) + ' · ضمان ' + arNum(num(r.warrantyYears)) + ' سنة</div></div>' +
+    '<span class="st ' + tone + '">' + lbl + '</span></div></div></div>';
+}
+
+/* ---------- حاسبة قدرة التكييف (مساحة → BTU/حصان) ---------- */
+function hpCalc() {
+  var area = num((document.getElementById('hc-area') || {}).value);
+  var n = Math.max(1, num((document.getElementById('hc-units') || {}).value) || 1);
+  var sun = num((document.getElementById('hc-sun') || {}).value) ? 1.1 : 1;
+  var btu = Math.round(area * 700 * sun);
+  var per = Math.round(btu / n);
+  var sizes = [9000, 12000, 18000, 22000, 24000, 30000, 36000, 48000];
+  var pick = sizes.filter(function (s2) { return s2 >= per; })[0] || sizes[sizes.length - 1];
+  return { area: area, n: n, btu: btu, per: per, pick: pick, hp: Math.round((pick / 9000) * 100) / 100 };
+}
+function hpCalcRender() {
+  var box = document.getElementById('hc-out');
+  if (!box) return;
+  var c = hpCalc();
+  if (!(c.area > 0)) { box.innerHTML = '<div class="hint">اكتب مساحة الغرفة الأول</div>'; return; }
+  box.innerHTML = '<div class="stat-grid">' +
+    statBox('cash', 'إجمالي القدرة', statNum(c.btu) + ' BTU', null) +
+    statBox('box', 'لكل وحدة', statNum(c.hp) + ' حصان', null) + '</div>' +
+    '<div class="hint">' + arNum(c.area) + ' م² على ' + arNum(c.n) + ' وحدة · أقرب مقاس للوحدة ' + arNum(c.pick) + ' BTU (' + arNum(Math.round((c.pick / 9000) * 100) / 100) + ' حصان)</div>';
+}
+function hpCalcSheet() {
+  var h = sheetHead('حاسبة قدرة التكييف') +
+    '<div class="fld"><label for="hc-area">مساحة الغرفة (م²)</label><input class="inp" id="hc-area" type="number" inputmode="decimal" value="20" data-a="hc-in"></div>' +
+    '<div class="fld"><label for="hc-units">عدد الوحدات</label><input class="inp" id="hc-units" type="number" inputmode="numeric" value="1" data-a="hc-in"></div>' +
+    '<div class="fld"><label for="hc-sun">الشمس / الدور الأخير</label><select class="inp" id="hc-sun" data-a="hc-in"><option value="0">عادي</option><option value="1">شمس قوية أو دور أخير (+١٠٪)</option></select></div>' +
+    '<div class="card" id="hc-out"></div>' +
+    '<div class="btn-row mt12"><button class="btn ok block" data-a="hc-save" type="button">سجّل وحدة بالقدرة دي</button>' +
+    '<button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>';
+  openSheet(h, 'حاسبة قدرة التكييف');
+  hpCalcRender();
+}
 function viewHome() {
   var mods = MODS();
   var h = '';
@@ -521,6 +597,7 @@ function viewHome() {
       mrecs(m.k).forEach(function (r) { recent.push({ m: m, r: r, d: String(r[m.date] || r.since || '').slice(0, 10) }); });
     });
     recent.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    h += '<div class="sec"><div class="sec-head"><h2>أدوات التكييف</h2></div><div class="card"><div class="btn-row"><button class="btn primary block" data-a="hc-calc" type="button">حاسبة القدرة</button><button class="btn soft block" data-a="mod" data-id="units" type="button">وحدات العملاء</button></div></div></div>';
     h += '<div class="sec"><div class="sec-head"><h2>تقفيل اليوم</h2></div><div class="card"><div class="btn-row"><button class="btn primary block" data-a="day-close" type="button">اقفل يومي</button></div></div></div>';
     h += '<div class="sec"><div class="sec-head"><h2>آخر الحركة</h2></div><div class="card tight">' +
       (recent.length ? recent.slice(0, 8).map(function (x) {

@@ -468,6 +468,8 @@ function domainIndicators() {
       if (due) out.push({ t: 'عقود مستحقة', n: due, mod: m.k, tone: 'noshow' });
     }
   });
+  /* مؤشرات خاصة بالتطبيق (بتتعرّف في views.js) */
+  if (typeof domainIndicatorsExtra === 'function') { try { out = out.concat(domainIndicatorsExtra() || []); } catch (eD) { } }
   return out;
 }
 
@@ -551,6 +553,7 @@ function viewModRec(m, id) {
     acts += '<button class="btn block soft" data-a="' + attr(x.a) + '" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">' + esc(x.label) + '</button>';
   });
   h += '<div class="card mt8"><div class="btn-row">' + acts + '</div></div>';
+  if (typeof domainRecExtra === 'function') { try { h += domainRecExtra(m, r) || ''; } catch (eE) { } }
   if (Array.isArray(r.parts) && r.parts.length) {
     h += '<div class="sec"><div class="sec-head"><h2>القطع المستخدمة</h2><span class="hint">' + arNum(r.parts.length) + '</span></div><div class="card tight">' +
       r.parts.map(function (x) {

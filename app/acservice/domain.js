@@ -246,7 +246,29 @@ window.DOMAIN = {
    "label": "وحدات العملاء",
    "one": "وحدة",
    "icon": "asset",
+   "title": "brand",
+   "sub": "customer",
    "fields": [
+    {
+     "k": "customer",
+     "label": "العميل",
+     "type": "text"
+    },
+    {
+     "k": "brand",
+     "label": "الماركة",
+     "type": "text"
+    },
+    {
+     "k": "model",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "serial",
+     "label": "الرقم المسلسل",
+     "type": "text"
+    },
     {
      "k": "btu",
      "label": "القدرة (حصان)",
@@ -256,35 +278,48 @@ window.DOMAIN = {
      "k": "gasType",
      "label": "نوع الشحنة",
      "type": "text"
+    },
+    {
+     "k": "installDate",
+     "label": "تاريخ التركيب",
+     "type": "date"
+    },
+    {
+     "k": "warrantyYears",
+     "label": "سنوات الضمان",
+     "type": "num"
     }
    ],
    "seed": [
     {
-     "r": 0,
+     "customer": "سيد شعبان",
      "brand": "شارب",
      "model": "AH-X12",
      "serial": "SH-88231",
      "btu": "1.5",
      "gasType": "R410",
-     "installDate": "2024-06-12"
+     "installDate": "2024-06-12",
+     "warrantyYears": 5
     },
     {
-     "r": 3,
+     "customer": "ريم جابر",
      "brand": "LG",
      "model": "S4-Q12",
      "serial": "LG-55210",
      "btu": "3",
      "gasType": "R32",
-     "installDate": "2023-05-02"
+     "installDate": "2023-05-02",
+     "warrantyYears": 3
     },
     {
-     "r": 5,
+     "customer": "رانيا سمير",
      "brand": "كاريير",
      "model": "42QHC",
      "serial": "CR-11902",
      "btu": "2.25",
      "gasType": "R410",
-     "installDate": "2025-07-20"
+     "installDate": "2025-07-20",
+     "warrantyYears": 5
     }
    ]
   },

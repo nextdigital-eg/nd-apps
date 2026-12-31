@@ -435,6 +435,7 @@ function maybeRecordSale(m, rec, status) {
   return true;
 }
 
+
 /* ---------- مؤشرات المجال على الرئيسية ---------- */
 function domainIndicators() {
   var out = [];
@@ -461,6 +462,15 @@ function domainIndicators() {
       if (due) out.push({ t: 'عقود مستحقة', n: due, mod: m.k, tone: 'noshow' });
     }
   });
+  /* وحدات اتشحنت الشهر ده — من عدد الوحدات في أوردرات الفريون */
+  var jm = MODS().filter(function (m2) { return hasField(m2, 'gas') && hasField(m2, 'units'); })[0];
+  if (jm) {
+    var mo = monthOf(todayISO());
+    var tot = mrecs(jm.k).filter(function (r) {
+      return String(r[jm.date] || '').slice(0, 7) === mo && String(r.gas || '').trim() && String(r.issue || '').indexOf('فريون') >= 0;
+    }).reduce(function (s3, r) { return s3 + (num(r.units) || 1); }, 0);
+    if (tot) out.push({ t: 'وحدات اتشحنت الشهر', n: tot, mod: jm.k, tone: 'active' });
+  }
   return out;
 }
 
@@ -543,6 +553,17 @@ function viewModRec(m, id) {
     acts += '<button class="btn block soft" data-a="' + attr(x.a) + '" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">' + esc(x.label) + '</button>';
   });
   h += '<div class="card mt8"><div class="btn-row">' + acts + '</div></div>';
+  if (m.k === 'units') {
+    var _w = unitWarranty(r);
+    if (_w) {
+      var _lbl = _w.days === null ? '—' : (_w.days < 0 ? ('خلص من ' + arNum(Math.abs(_w.days)) + ' يوم') : ('باقي ' + arNum(_w.days) + ' يوم'));
+      var _tone = _w.days === null ? 'active' : (_w.days < 0 ? 'noshow' : (_w.days <= 60 ? 'booked' : 'active'));
+      h += '<div class="sec"><div class="sec-head"><h2>الضمان</h2><span class="hint">' + esc(fullDate(_w.end)) + '</span></div>' +
+        '<div class="card tight"><div class="list-row"><div class="l-main"><div class="l-title">' + esc(r.brand || 'وحدة') + (r.model ? ' · ' + esc(r.model) : '') + '</div>' +
+        '<div class="l-sub">تركيب ' + esc(fullDate(String(r.installDate || '').slice(0, 10))) + ' · ضمان ' + arNum(num(r.warrantyYears)) + ' سنة</div></div>' +
+        '<span class="st ' + _tone + '">' + _lbl + '</span></div></div></div>';
+    }
+  }
   if (Array.isArray(r.parts) && r.parts.length) {
     h += '<div class="sec"><div class="sec-head"><h2>القطع المستخدمة</h2><span class="hint">' + arNum(r.parts.length) + '</span></div><div class="card tight">' +
       r.parts.map(function (x) {

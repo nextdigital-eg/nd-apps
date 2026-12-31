@@ -535,6 +535,24 @@ function seed() {
   /* الأرقام والحسابات بتتولد بنفس دوال المحرّك — الـseed مابيكتبهاش بإيده */
   if (typeof fillComputed === 'function') { try { fillComputed(); } catch (e3) {} }
   migrate();
+  try { resolveRefsAll(); } catch (e5) { }
+}
+/* حل المراجع المتأخر: أي حقل ref لسه فيه علامة '#N' بيتحول لـid بعد ما كل السجلات اتزرعت */
+function resolveRefsAll() {
+  if (typeof MODS !== 'function' || typeof mfields !== 'function') return;
+  var mainKey = (D().record || {}).key;
+  MODS().forEach(function (m) {
+    mfields(m).forEach(function (f) {
+      if (f.type !== 'ref') return;
+      mrecs(m.k).forEach(function (r) {
+        var v = r[f.k];
+        if (typeof v !== 'string' || v.charAt(0) !== '#') return;
+        var src = (f.mod === mainKey) ? mrecs(mainKey) : mrecs(f.mod);
+        var hit = src[Number(v.slice(1))];
+        if (hit && hit.id) r[f.k] = hit.id;
+      });
+    });
+  });
 }
 /* بذر الموديولات: كل موديول ممكن يكون ليه seed، والمراجع بتتكتب '#2' = تالت سجل في الموديول */
 function seedModules() {
@@ -569,7 +587,7 @@ function seedModules() {
         if (typeof v !== 'string' || v.charAt(0) !== '#') return;
         var src = made[f.mod] || mrecs(f.mod);
         var hit = src[Number(v.slice(1))];
-        r[f.k] = hit ? hit.id : '';
+        r[f.k] = hit ? hit.id : v;
       });
     });
   });
