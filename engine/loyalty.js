@@ -113,7 +113,7 @@
       (c.rewards ? '<div class="kv"><span class="k">مكافآت اتاخدت</span><span class="v mono">' + arNum(c.rewards) + '</span></div>' : '') +
       '</div>' +
       '<div class="card mt8"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center">' + dots + '</div></div>' +
-      '<div class="card mt8" style="text-align:center">' + (qr(cardURL(c.code), 4) || '<div class="hintline bad">تعذر توليد الكود</div>') +
+      '<div class="card mt8" style="text-align:center"><div style="max-width:240px;margin:0 auto">' + (qr(cardURL(c.code), 4) || '<div class="hintline bad">تعذر توليد الكود</div>') + '</div>'
       '<div class="hintline mt8">العميل يفتح اللينك ده على موبايله ويوري الكود للمحل.</div></div>' +
       '<div class="btn-row mt12">' +
       (c.ready
