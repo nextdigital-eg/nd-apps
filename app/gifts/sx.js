@@ -360,7 +360,19 @@ function sxReg(keys, key, def) {
   var head = sxHead(key, def, sxA(all.length) + ' سجل');
   if (!all.length) return sxEmpty(head, 'مفيش سجلات مسجلة.');
   var st = sxGroup(all, function (r) { return r.status || 'مسجل'; }, function () { return 1; });
-  var rows = all.slice(0, 8).map(function (r) { return [sxName(r), String(r.role || r.phone || sxLab(r.status) || '—')]; });
+  var rows = all.slice(0, 8).map(function (r) {
+    var sub = String(r.role || r.phone || sxLab(r.status) || '');
+    /* السجل مالهوش حالة ولا دور؟ بنعرض فلوسه أو المتاح بدل «—» */
+    if (!sub) {
+      if (sxN(r.cost) && sxN(r.price)) sub = 'تكلفة ' + sxM(sxN(r.cost)) + ' · سعر ' + sxM(sxN(r.price)) + ' ج.م';
+      else if (sxN(r.price)) sub = sxM(sxN(r.price)) + ' ج.م';
+      else if (sxN(r.qty || r.stock)) sub = 'متاح ' + sxA(sxN(r.qty || r.stock));
+      else if (r.parts) sub = String(r.parts);
+      else if (r.name && r[sxCfg().planField || 'plan']) sub = String(r[sxCfg().planField || 'plan']);
+      else sub = '—';
+    }
+    return [sxName(r), sub];
+  });
   return '<div class="sec">' + head + sxStats([
     ['عدد السجلات', sxA(all.length)],
     ['أنواع الحالات', sxA(st.length)]
