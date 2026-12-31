@@ -58,11 +58,13 @@
   /* ---------- الطباعة ---------- */
   function rxPrint(r) {
     var lines = (r.lines || []).map(function (l, i) {
-      return '<tr><td style="width:26px;color:#6b7280">' + (i + 1) + '</td>' +
-        '<td><b>' + esc(nz(l.name)) + '</b>' + (nz(l.form) ? ' <span style="color:#6b7280">' + esc(nz(l.form)) + (nz(l.strength) ? ' ' + esc(nz(l.strength)) : '') + '</span>' : '') +
+      return '<tr style="border-bottom:1px solid #e5e7eb">' +
+        '<td style="width:22px;color:#6b7280;vertical-align:top;padding:7px 2px">' + (i + 1) + '</td>' +
+        '<td style="width:42%;vertical-align:top;padding:7px 4px"><b>' + esc(nz(l.name)) + '</b>' +
+        (nz(l.form) || nz(l.strength) ? ' <span style="color:#6b7280;font-size:12px">' + esc(nz(l.form)) + (nz(l.strength) ? ' ' + esc(nz(l.strength)) : '') + '</span>' : '') +
         (nz(l.note) ? '<div style="font-size:11.5px;color:#6b7280">' + esc(nz(l.note)) + '</div>' : '') + '</td>' +
-        '<td style="width:90px">' + esc(nz(l.dose)) + '</td>' +
-        '<td style="width:64px">' + (nz(l.dur) ? esc(nz(l.dur)) + ' يوم' : '') + '</td></tr>';
+        '<td style="width:38%;vertical-align:top;padding:7px 4px">' + esc(nz(l.dose)) + '</td>' +
+        '<td style="width:16%;vertical-align:top;padding:7px 4px;white-space:nowrap">' + (nz(l.dur) ? esc(nz(l.dur)) + ' يوم' : '') + '</td></tr>';
     }).join('');
     var html = '<div class="receipt" dir="rtl" style="font:14px/1.9 Tahoma,sans-serif">' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0e7490;padding-bottom:8px;margin-bottom:10px">' +
