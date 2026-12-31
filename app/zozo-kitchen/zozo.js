@@ -293,6 +293,76 @@ function zSeed() {
 }
 
 /* ============================================================
+   منيو العميل: الصفحة اللي العميل بيطلب منها (order.html)
+   الطلب بيوصل واتساب برقم كود، والكود بيفتح التطبيق ويستورد الطلب
+   ============================================================ */
+function zOrderPage() { return 'order.html'; }
+function zImportParse() {
+  try {
+    var h = String(location.hash || '');
+    if (h.indexOf('z=') < 0) return null;
+    var raw = decodeURIComponent(h.split('z=')[1].split('&')[0]).replace(/-/g, '+').replace(/_/g, '/');
+    while (raw.length % 4) raw += '=';
+    var json = decodeURIComponent(escape(atob(raw)));
+    var d = JSON.parse(json);
+    return (d && d.l && d.l.length) ? d : null;
+  } catch (e) { return null; }
+}
+function zImportSheet(d) {
+  ZZ.imp = d;
+  var lines = (d.l || []).map(function (x) {
+    return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.n) + '</div>' +
+      '<div class="l-sub">' + arNum(x.q) + ' × ' + money(x.p) + '</div></div><span class="mono">' + money(num(x.q) * num(x.p)) + '</span></div>';
+  }).join('');
+  openSheet(sheetHead('طلب وارد — ' + (d.c || '')) +
+    '<div class="card tight">' + lines + '</div>' +
+    '<div class="card mt8">' +
+    '<div class="kv"><span class="k">العميل</span><span class="v">' + esc(d.n || '') + '</span></div>' +
+    '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(d.p || '') + '</span></div>' +
+    (d.md === 'delivery'
+      ? '<div class="kv"><span class="k">العنوان</span><span class="v" style="font-size:13px">' + esc((d.ar ? d.ar + ' — ' : '') + (d.a || '')) + '</span></div>' +
+        '<div class="kv"><span class="k">التوصيل</span><span class="v mono">' + money(d.f) + '</span></div>'
+      : '<div class="kv"><span class="k">استلام</span><span class="v">من المطبخ</span></div>') +
+    '<div class="kv"><span class="k">وقت الطلب</span><span class="v mono">' + esc(String(d.t || '')) + '</span></div>' +
+    '<div class="kv"><span class="k"><b>الإجمالي</b></span><span class="v mono"><b>' + money(d.tt) + '</b></span></div>' +
+    '</div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="z-imp-do" type="button">استورد الطلب للتطبيق</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">بعدين</button></div>' +
+    '<div class="hintline mt8">أول ما تستورده بيبقى طلب في التطبيق برقمه وكوده — ويتسجل في الطلبات والتحضير والتقارير.</div>', 'طلب وارد');
+}
+function zImportDo() {
+  var d = ZZ.imp;
+  if (!d) return null;
+  var z = zDB();
+  var dishes = mrecs('dishes');
+  function dishByName(n) {
+    for (var i = 0; i < dishes.length; i++) if (String(dishes[i].name) === String(n)) return dishes[i];
+    return null;
+  }
+  var o = {
+    id: uid('zo'), no: z.seq++, code: d.c || '', date: todayISO(), slot: d.t || zNowHM(),
+    atLocal: zNowHM(), name: d.n || 'عميل', phone: d.p || '', address: d.a || '',
+    area: d.ar || '', fee: num(d.f), note: d.nt || '', status: 'new', pay: '', lines: [],
+    src: 'menu', createdAt: new Date().toISOString()
+  };
+  (d.l || []).forEach(function (x) {
+    var dd = dishByName(x.n);
+    o.lines.push({ id: uid('zl'), itemId: dd ? dd.id : '', name: x.n, qty: num(x.q), price: num(x.p), cost: dd ? num(dd.cost) : 0 });
+  });
+  z.orders.push(o);
+  zRemember(o);
+  /* الطبق اللي مش في منيو النهاردة بيتضاف بكميته عشان الكمية تتحسب */
+  o.lines.forEach(function (l) {
+    if (!l.itemId) return;
+    var row = zMenuIn(o.date, l.itemId);
+    if (!row) zMenuSet(o.date, l.itemId, num(l.qty));
+    else if (num(row.qty) < zSold(o.date, l.itemId)) row.qty = zSold(o.date, l.itemId);
+  });
+  ZZ.imp = null;
+  return o;
+}
+
+/* ============================================================
    الشاشات
    ============================================================ */
 function zHome() {
@@ -345,7 +415,8 @@ function zHome() {
   h += '<div class="sec tools-sec"><div class="sec-head"><h2>أدوات سريعة</h2></div><div class="card"><div class="btn-row">' +
     '<button class="btn block" data-a="tab" data-tab="zm" type="button">منيو النهاردة</button>' +
     '<button class="btn block" data-a="tab" data-tab="zk" type="button">قايمة التحضير</button>' +
-    '<button class="btn block" data-a="mod" data-id="dishes" type="button">الأطباق</button></div></div></div>';
+    '<button class="btn block" data-a="mod" data-id="dishes" type="button">الأطباق</button></div>' +
+    '<div class="btn-row mt8"><button class="btn block" data-a="z-menu-link" type="button">منيو العميل (لينك الطلب)</button></div></div></div>';
 
   /* منيو النهاردة مختصر */
   var menu = zMenuList(t);
@@ -418,7 +489,7 @@ function zOrders() {
 
 function zOrderView(o) {
   var total = zOrderTotal(o), sub = zOrderSub(o);
-  var h = '<div class="sec"><div class="sec-head"><h2>طلب #' + arNum(o.no) + '</h2>' + zStBadge(o.status) + '</div>' +
+  var h = '<div class="sec"><div class="sec-head"><h2>طلب #' + arNum(o.no) + (o.code ? ' · ' + esc(o.code) : '') + '</h2>' + zStBadge(o.status) + '</div>' +
     '<div class="card">' +
     '<div class="kv"><span class="k">العميل</span><span class="v">' + esc(o.name) + '</span></div>' +
     (o.phone ? '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(typeof maskVal === 'function' ? maskVal(o.phone) : o.phone) + '</span></div>' : '') +
@@ -623,6 +694,17 @@ function zAct(a, id, mk, el) {
   if (write.test(a) && typeof licCanWrite === 'function' && !licCanWrite()) { toast(licBlockedMsg(), true); return true; }
   switch (a) {
     case 'z-new': zNewSheet(); return true;
+    case 'z-imp-do': {
+      var io = zImportDo();
+      if (!io) { toast('مفيش طلب للاستيراد', true); return true; }
+      save(); closeSheet(); ZZ.ord = io.id; UI.tab = 'zo'; UI.rec = null; render();
+      toast('اتاستورد طلب ' + (io.code || ('#' + arNum(io.no))) + ' — ضيف الأطباق الناقصة');
+      return true;
+    }
+    case 'z-menu-link': {
+      window.open(zOrderPage(), '_blank');
+      return true;
+    }
     case 'z-new-do': {
       var name = (($('#zo-name') || {}).value || '').trim();
       if (!name) { toast('اكتب اسم العميل', true); return true; }
@@ -784,8 +866,22 @@ function zMoreCard() {
     '<div class="kv"><span class="k">رسوم توصيل النهاردة</span><span class="v mono">' + money(zFeesOn(t)) + '</span></div>' +
     '<div class="kv"><span class="k">أطباق في منيو النهاردة</span><span class="v mono">' + arNum(zMenuList(t).length) + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="tab" data-tab="zo" type="button">الطلبات</button>' +
-    '<button class="btn block" data-a="tab" data-tab="zm" type="button">منيو النهاردة</button></div></div></div>';
+    '<button class="btn block" data-a="tab" data-tab="zm" type="button">منيو النهاردة</button></div>' +
+    '<div class="btn-row mt8"><button class="btn block" data-a="z-menu-link" type="button">منيو العميل — ابعت اللينك للعملاء</button></div></div></div>';
 }
 
 /* boot.js بينادي fnbAct — هنا بقى اسمه zAct */
 window.fnbAct = zAct;
+
+/* طلب وارد من منيو العميل؟ نفتحه ونستورده */
+(function () {
+  function check() {
+    var d = zImportParse();
+    if (!d) return;
+    try { if (typeof UI !== 'undefined') { UI.tab = 'home'; UI.rec = null; } } catch (e) { }
+    zSeed();
+    zImportSheet(d);
+  }
+  if (document.readyState === 'complete') setTimeout(check, 500);
+  else window.addEventListener('load', function () { setTimeout(check, 500); });
+})();
