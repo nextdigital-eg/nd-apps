@@ -78,168 +78,168 @@ window.DOMAIN = {
  "seed": {
  "records": [
   {
-   "name": "هبة عبد الله",
+   "name": "أحمد طارق",
    "phone": "01020000000",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 5
   },
   {
-   "name": "خالد ياسر",
+   "name": "مي رضا",
    "phone": "01120137731",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 9
   },
   {
-   "name": "داليا شريف",
+   "name": "كريم حمدي",
    "phone": "01220275462",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 13
   },
   {
-   "name": "كريم فتحي",
+   "name": "أسماء عبد الله",
    "phone": "01520413193",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 17
   },
   {
-   "name": "شيماء عبد الله",
+   "name": "إسلام فتحي",
    "phone": "01020550924",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 21
   },
   {
-   "name": "طارق ياسر",
+   "name": "سارة عبد الرحمن",
    "phone": "01120688655",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 25
   },
   {
-   "name": "نادية شريف",
+   "name": "هشام منصور",
    "phone": "01220826386",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 29
   },
   {
-   "name": "حسام فتحي",
+   "name": "شيماء جابر",
    "phone": "01520964117",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 33
   },
   {
-   "name": "إيمان عبد الله",
+   "name": "صلاح كامل",
    "phone": "01021101848",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 37
   },
   {
-   "name": "إسلام ياسر",
+   "name": "سلمى شعبان",
    "phone": "01121239579",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 41
   },
   {
-   "name": "سلمى شريف",
+   "name": "أحمد ياسر",
    "phone": "01221377310",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 45
   },
   {
-   "name": "شريف فتحي",
+   "name": "نسمة فؤاد",
    "phone": "01521515041",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 49
   },
   {
-   "name": "مي عبد الله",
+   "name": "كريم هشام",
    "phone": "01021652772",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 53
   },
   {
-   "name": "عادل ياسر",
+   "name": "شيرين صبري",
    "phone": "01121790503",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 57
   },
   {
-   "name": "غادة شريف",
+   "name": "إسلام السيد",
    "phone": "01221928234",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 61
   },
   {
-   "name": "هشام فتحي",
+   "name": "داليا سمير",
    "phone": "01522065965",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 65
   },
   {
-   "name": "نسمة عبد الله",
+   "name": "هشام حسن",
    "phone": "01022203696",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 69
   },
   {
-   "name": "أنور ياسر",
+   "name": "إيمان شريف",
    "phone": "01122341427",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 73
   },
   {
-   "name": "أسماء شريف",
+   "name": "صلاح أنور",
    "phone": "01222479158",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 77
   },
   {
-   "name": "فؤاد فتحي",
+   "name": "غادة إبراهيم",
    "phone": "01522616889",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 81
   },
   {
-   "name": "سمر عبد الله",
+   "name": "أحمد مصطفى",
    "phone": "01022754620",
    "group": "KG2",
    "fee": 1400,
    "daysAgo": 85
   },
   {
-   "name": "صلاح ياسر",
+   "name": "سمر عمر",
    "phone": "01122892351",
    "group": "حضانة",
    "fee": 1000,
    "daysAgo": 89
   },
   {
-   "name": "شيرين شريف",
+   "name": "كريم صلاح",
    "phone": "01223030082",
    "group": "KG1",
    "fee": 1200,
    "daysAgo": 93
   },
   {
-   "name": "سعيد فتحي",
+   "name": "هبة سعيد",
    "phone": "01523167813",
    "group": "KG2",
    "fee": 1400,
@@ -389,315 +389,315 @@ window.DOMAIN = {
   "daily": [
    {
     "r": 0,
-    "childName": "هبة عبد الله",
+    "childName": "أحمد طارق",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "شارك في النشاط",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 1,
-    "childName": "خالد ياسر",
+    "childName": "مي رضا",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "كان تعبان شوية",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 2,
-    "childName": "داليا شريف",
+    "childName": "كريم حمدي",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "لعب مع أصحابه",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 3,
-    "childName": "كريم فتحي",
+    "childName": "أسماء عبد الله",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "رسم ولوّن",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 4,
-    "childName": "شيماء عبد الله",
+    "childName": "إسلام فتحي",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 5,
-    "childName": "طارق ياسر",
+    "childName": "سارة عبد الرحمن",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "شارك في النشاط",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 6,
-    "childName": "نادية شريف",
+    "childName": "هشام منصور",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "كان تعبان شوية",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 7,
-    "childName": "حسام فتحي",
+    "childName": "شيماء جابر",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "لعب مع أصحابه",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 8,
-    "childName": "إيمان عبد الله",
+    "childName": "صلاح كامل",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "رسم ولوّن",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 9,
-    "childName": "إسلام ياسر",
+    "childName": "سلمى شعبان",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 10,
-    "childName": "سلمى شريف",
+    "childName": "أحمد ياسر",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "شارك في النشاط",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 11,
-    "childName": "شريف فتحي",
+    "childName": "نسمة فؤاد",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "كان تعبان شوية",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 12,
-    "childName": "مي عبد الله",
+    "childName": "كريم هشام",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "لعب مع أصحابه",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 13,
-    "childName": "عادل ياسر",
+    "childName": "شيرين صبري",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "رسم ولوّن",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 14,
-    "childName": "غادة شريف",
+    "childName": "إسلام السيد",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 15,
-    "childName": "هشام فتحي",
+    "childName": "داليا سمير",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "شارك في النشاط",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 16,
-    "childName": "نسمة عبد الله",
+    "childName": "هشام حسن",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "كان تعبان شوية",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 17,
-    "childName": "أنور ياسر",
+    "childName": "إيمان شريف",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "لعب مع أصحابه",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 18,
-    "childName": "أسماء شريف",
+    "childName": "صلاح أنور",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "رسم ولوّن",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 19,
-    "childName": "فؤاد فتحي",
+    "childName": "غادة إبراهيم",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 20,
-    "childName": "سمر عبد الله",
+    "childName": "أحمد مصطفى",
     "meal": "أكل كويس",
     "sleep": "نام قليل",
     "mood": "مبسوط",
     "note": "شارك في النشاط",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 21,
-    "childName": "صلاح ياسر",
+    "childName": "سمر عمر",
     "meal": "أكل نص",
     "sleep": "نام كويس",
     "mood": "تعبان شوية",
     "note": "كان تعبان شوية",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 22,
-    "childName": "شيرين شريف",
+    "childName": "كريم صلاح",
     "meal": "أكل كويس",
     "sleep": "مش نام",
     "mood": "مبسوط",
     "note": "لعب مع أصحابه",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 23,
-    "childName": "سعيد فتحي",
+    "childName": "هبة سعيد",
     "meal": "رفض الأكل",
     "sleep": "نام كويس",
     "mood": "عادي",
     "note": "رسم ولوّن",
-    "daysAgo": 0
+    "date": "2026-12-31"
    },
    {
     "r": 0,
-    "childName": "هبة عبد الله",
+    "childName": "أحمد طارق",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
     "note": "لعب مع أصحابه",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 1,
-    "childName": "خالد ياسر",
+    "childName": "مي رضا",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
     "note": "رسم ولوّن",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 2,
-    "childName": "داليا شريف",
+    "childName": "كريم حمدي",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 3,
-    "childName": "كريم فتحي",
+    "childName": "أسماء عبد الله",
     "meal": "أكل نص",
     "sleep": "مش نام",
     "mood": "تعبان شوية",
     "note": "شارك في النشاط",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 4,
-    "childName": "شيماء عبد الله",
+    "childName": "إسلام فتحي",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
     "note": "كان تعبان شوية",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 5,
-    "childName": "طارق ياسر",
+    "childName": "سارة عبد الرحمن",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
     "note": "لعب مع أصحابه",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 6,
-    "childName": "نادية شريف",
+    "childName": "هشام منصور",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
     "note": "رسم ولوّن",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 7,
-    "childName": "حسام فتحي",
+    "childName": "شيماء جابر",
     "meal": "أكل نص",
     "sleep": "مش نام",
     "mood": "تعبان شوية",
     "note": "اتكلم كتير النهاردة",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 8,
-    "childName": "إيمان عبد الله",
+    "childName": "صلاح كامل",
     "meal": "أكل كويس",
     "sleep": "نام كويس",
     "mood": "مبسوط",
     "note": "شارك في النشاط",
-    "daysAgo": 1
+    "date": "2026-12-30"
    },
    {
     "r": 9,
-    "childName": "إسلام ياسر",
+    "childName": "سلمى شعبان",
     "meal": "رفض الأكل",
     "sleep": "نام قليل",
     "mood": "عادي",
     "note": "كان تعبان شوية",
-    "daysAgo": 1
+    "date": "2026-12-30"
    }
   ],
   "pickup": [
    {
     "r": 0,
-    "childName": "هبة عبد الله",
+    "childName": "أحمد طارق",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 5",
@@ -706,7 +706,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
-    "childName": "خالد ياسر",
+    "childName": "مي رضا",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 6",
@@ -715,7 +715,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
-    "childName": "داليا شريف",
+    "childName": "كريم حمدي",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 7",
@@ -724,7 +724,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
-    "childName": "كريم فتحي",
+    "childName": "أسماء عبد الله",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 8",
@@ -733,7 +733,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
-    "childName": "شيماء عبد الله",
+    "childName": "إسلام فتحي",
     "by": "جده — م. سيد",
     "relation": "جد",
     "card": "بطاقة 9",
@@ -742,7 +742,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
-    "childName": "طارق ياسر",
+    "childName": "سارة عبد الرحمن",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 10",
@@ -751,7 +751,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
-    "childName": "نادية شريف",
+    "childName": "هشام منصور",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 11",
@@ -760,7 +760,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
-    "childName": "حسام فتحي",
+    "childName": "شيماء جابر",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 12",
@@ -769,7 +769,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
-    "childName": "إيمان عبد الله",
+    "childName": "صلاح كامل",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 13",
@@ -778,7 +778,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
-    "childName": "إسلام ياسر",
+    "childName": "سلمى شعبان",
     "by": "جده — م. سيد",
     "relation": "جد",
     "card": "بطاقة 14",
@@ -787,7 +787,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
-    "childName": "سلمى شريف",
+    "childName": "أحمد ياسر",
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 15",
@@ -796,7 +796,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
-    "childName": "شريف فتحي",
+    "childName": "نسمة فؤاد",
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 16",
@@ -805,7 +805,7 @@ window.DOMAIN = {
    },
    {
     "r": 12,
-    "childName": "مي عبد الله",
+    "childName": "كريم هشام",
     "by": "عمه — م. سامح",
     "relation": "عم",
     "card": "بطاقة 17",
@@ -814,7 +814,7 @@ window.DOMAIN = {
    },
    {
     "r": 13,
-    "childName": "عادل ياسر",
+    "childName": "شيرين صبري",
     "by": "خالته — أ. هبة",
     "relation": "خالة",
     "card": "بطاقة 18",
@@ -825,7 +825,7 @@ window.DOMAIN = {
   "fees": [
    {
     "r": 0,
-    "childName": "هبة عبد الله",
+    "childName": "أحمد طارق",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -834,7 +834,7 @@ window.DOMAIN = {
    },
    {
     "r": 1,
-    "childName": "خالد ياسر",
+    "childName": "مي رضا",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -843,7 +843,7 @@ window.DOMAIN = {
    },
    {
     "r": 2,
-    "childName": "داليا شريف",
+    "childName": "كريم حمدي",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -852,7 +852,7 @@ window.DOMAIN = {
    },
    {
     "r": 3,
-    "childName": "كريم فتحي",
+    "childName": "أسماء عبد الله",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -861,7 +861,7 @@ window.DOMAIN = {
    },
    {
     "r": 4,
-    "childName": "شيماء عبد الله",
+    "childName": "إسلام فتحي",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -870,7 +870,7 @@ window.DOMAIN = {
    },
    {
     "r": 5,
-    "childName": "طارق ياسر",
+    "childName": "سارة عبد الرحمن",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -879,7 +879,7 @@ window.DOMAIN = {
    },
    {
     "r": 6,
-    "childName": "نادية شريف",
+    "childName": "هشام منصور",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -888,7 +888,7 @@ window.DOMAIN = {
    },
    {
     "r": 7,
-    "childName": "حسام فتحي",
+    "childName": "شيماء جابر",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -897,7 +897,7 @@ window.DOMAIN = {
    },
    {
     "r": 8,
-    "childName": "إيمان عبد الله",
+    "childName": "صلاح كامل",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -906,7 +906,7 @@ window.DOMAIN = {
    },
    {
     "r": 9,
-    "childName": "إسلام ياسر",
+    "childName": "سلمى شعبان",
     "plan": "مصروفات شهرية",
     "price": 2500,
     "everyMonths": 1,
@@ -915,7 +915,7 @@ window.DOMAIN = {
    },
    {
     "r": 10,
-    "childName": "سلمى شريف",
+    "childName": "أحمد ياسر",
     "plan": "أنشطة",
     "price": 400,
     "everyMonths": 3,
@@ -924,7 +924,7 @@ window.DOMAIN = {
    },
    {
     "r": 11,
-    "childName": "شريف فتحي",
+    "childName": "نسمة فؤاد",
     "plan": "زي مدرسي",
     "price": 800,
     "everyMonths": 3,
@@ -985,7 +985,8 @@ window.DOMAIN = {
  "mods": [
   {
    "k": "daily",
-   "t": "list",
+   "t": "appt",
+   "date": "date",
    "label": "التقرير اليومي",
    "one": "تقرير",
    "title": "childName",
@@ -1064,6 +1065,7 @@ window.DOMAIN = {
    "k": "fees",
    "t": "recur",
    "label": "المصروفات والأقساط",
+   "tab": "مصروفات",
    "one": "قسط",
    "title": "childName",
    "sub": "plan",
