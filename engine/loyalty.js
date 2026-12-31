@@ -42,12 +42,20 @@
     try { base = appBase(); } catch (e) { base = location.origin + location.pathname; }
     return base + '?card=' + encodeURIComponent(code);
   }
+  function loyQrCSS() {
+    if (document.getElementById('loy-qr-css')) return;
+    var st = document.createElement('style');
+    st.id = 'loy-qr-css';
+    st.textContent = '.loy-qr svg,.loy-qr canvas{width:100%!important;height:auto!important;display:block}';
+    (document.head || document.documentElement).appendChild(st);
+  }
   function qr(text, size) {
     try {
       var svg = (typeof qrSvg === 'function') ? qrSvg(text, size || 4) : '';
       if (!svg) return '';
-      /* الستايل العام بيحط width:100% على الـsvg — بنحدد المقاس على العنصر نفسه */
-      return svg.replace(/<svg/i, '<svg style="width:220px;max-width:100%;height:auto;display:block;margin:0 auto"');
+      /* الـsvg بييجي بـwidth:100% وstyle جواه — فبنلفّه في حاوية بمقاس ثابت ونفرض المقاس بـ!important */
+      loyQrCSS();
+      return '<div class="loy-qr" style="width:220px;max-width:100%;margin:0 auto">' + svg + '</div>';
     } catch (e) { return ''; }
   }
 
