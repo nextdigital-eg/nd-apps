@@ -381,7 +381,15 @@ function paidFor(recId) {
 function makeInvoice(r, mod) {
   var f = (mod.fields || []).filter(function (x) { return x.type === 'items'; })[0];
   var lines = itemLines(r, f ? f.k : 'items');
-  if (!lines.length) return { ok: false, err: 'مفيش بنود في السجل — ضيف البنود الأول' };
+  /* مفيش بنود في الموديول؟ الفاتورة بتتبني من سعر السجل نفسه (خدمة/جلسة/أتعاب) */
+  if (!lines.length) {
+    var pk = mod.price || 'price';
+    var amt = num(r[pk]);
+    if (amt > 0) {
+      lines = [{ name: (typeof mtitle === 'function' ? mtitle(mod, r) : (mod.one || 'خدمة')), qty: 1, price: amt }];
+    }
+  }
+  if (!lines.length) return { ok: false, err: 'مفيش بنود ولا سعر في السجل — اكتب المبلغ أو ضيف بنود الأول' };
   if (r.inv && r.inv.no) return { ok: false, err: 'السجل ده اتفوتر خلاص (' + r.inv.no + ')' };
   var t = billTotals(lines, billCfg());
   var no = invNextNo();

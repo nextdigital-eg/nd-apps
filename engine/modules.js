@@ -93,9 +93,14 @@ function mtitle(m, r) {
     var fs2 = m.fields || [];
     for (var i = 0; i < fs2.length; i++) {
       var f = fs2[i], x = r[f.k];
+      /* ما ناخدش معرّف داخلي (rc-… / sl-…) كلقب للمستند — بيطلع لاتيني في ورقة عربية */
+      if (/^(rc|sl|fb|py|br)-/.test(String(x || ''))) continue;
       if ((f.type === 'text' || f.type === 'tel' || !f.type) && x !== undefined && x !== null && String(x).trim() !== '') { v = x; break; }
     }
-    if (v === undefined || v === null || String(v).trim() === '') v = r.no || ('#' + String(r.id || '').slice(-4));
+    if (v === undefined || v === null || String(v).trim() === '') {
+      var dd = m.date ? r[m.date] : '';
+      v = (m.one || 'مستند') + (dd && typeof fullDate === 'function' ? ' — ' + fullDate(dd) : '');
+    }
   }
   return String(v);
 }
