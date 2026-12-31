@@ -116,7 +116,15 @@ function statusBadge(m, r) {
   if (!s) return '';
   return '<span class="st tone-' + attr(s.tone) + '">' + esc(s.label) + '</span>';
 }
-function refMod(f) { return f && f.mod ? MODS().filter(function (m) { return m.k === f.mod; })[0] : null; }
+function refMod(f) {
+  if (!f || !f.mod) return null;
+  var m = MODS().filter(function (x) { return x.k === f.mod; })[0];
+  if (m) return m;
+  /* السجل الرئيسي (العملاء/الأوردرات) مش جوه MODS — بنعمله موديول وهمي عشان المراجع تشتغل */
+  var main = D().record || {};
+  if (main.key && f.mod === main.key) return { k: main.key, label: main.label || 'سجل', one: main.one || 'سجل', title: main.title || 'name', fields: main.fields || [] };
+  return null;
+}
 function refLabel(f, id) {
   var m = refMod(f);
   if (!m || !id) return '';

@@ -538,6 +538,30 @@ function seed() {
   try { resolveRefsAll(); } catch (e5) { }
 }
 /* حل المراجع المتأخر: أي حقل ref لسه فيه علامة '#N' بيتحول لـid بعد ما كل السجلات اتزرعت */
+/* كل السجلات اللي بتشاور على سجل معيّن — بتمنع المسح وبتخلي المراجع id مش نص */
+function recordsLinkingTo(modKey, id) {
+  var out = [];
+  if (!id || typeof MODS !== 'function') return out;
+  /* السجل الرئيسي كمان */
+  if (modKey && (D().record || {}).key === modKey) {
+    MODS().forEach(function (m) {
+      var refs = mfields(m).filter(function (f) { return f.type === 'ref' && f.mod === modKey; });
+      if (!refs.length) return;
+      var n = mrecs(m.k).filter(function (r) { return refs.some(function (f) { return String(r[f.k] || '') === String(id); }); }).length;
+      if (n) out.push({ mod: m.k, label: m.one || m.label, count: n });
+    });
+    return out;
+  }
+  MODS().forEach(function (m) {
+    var refs = mfields(m).filter(function (f) { return f.type === 'ref' && f.mod === modKey; });
+    if (!refs.length) return;
+    var n = mrecs(m.k).filter(function (r) {
+      return refs.some(function (f) { return String(r[f.k] || '') === String(id); });
+    }).length;
+    if (n) out.push({ mod: m.k, label: m.one || m.label, count: n });
+  });
+  return out;
+}
 function resolveRefsAll() {
   if (typeof MODS !== 'function' || typeof mfields !== 'function') return;
   var mainKey = (D().record || {}).key;

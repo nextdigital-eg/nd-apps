@@ -155,6 +155,8 @@ function onClick(e) {
       break;
     }
     case 'del-rec': {
+      var _r2 = (typeof refsTo === 'function') ? recordsLinkingTo(mk || UI.mod || (MODS()[0] || {}).k, id) : [];
+      if (_r2.length) { toast('مش هينفع يتمسح — مرتبط بيه: ' + _r2.map(function (x) { return arNum(x.count) + ' ' + x.label; }).join(' و '), true); break; }
       if (typeof can === 'function' && !can('delete')) { toast('الدور الحالي مش مسموح له بالحذف', true); break; }
       var dm = modOf(mk || UI.mod || MODS()[0].k);
       if (!confirm('هتمسح السجل ده. متأكد؟')) return;

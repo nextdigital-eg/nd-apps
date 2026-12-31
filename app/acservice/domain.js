@@ -161,6 +161,12 @@ window.DOMAIN = {
    "warrantyDays": 90,
    "fields": [
     {
+     "k": "unitId",
+     "label": "الوحدة",
+     "type": "ref",
+     "mod": "units"
+    },
+    {
      "k": "gas",
      "label": "نوع الشحنة (فريون)",
      "type": "text"
@@ -193,6 +199,7 @@ window.DOMAIN = {
     {
      "r": 0,
      "device": "تكييف شارب 1.5 حصان",
+     "unitId": "#1",
      "issue": "مش ببرد",
      "tech": "محمد فني",
      "price": 450,
@@ -205,6 +212,7 @@ window.DOMAIN = {
     {
      "r": 1,
      "device": "تكييف كاريير 2.25",
+     "unitId": "#2",
      "issue": "تركيب وحدة جديدة",
      "tech": "أحمد فني",
      "price": 900,
@@ -247,12 +255,12 @@ window.DOMAIN = {
    "one": "وحدة",
    "icon": "asset",
    "title": "brand",
-   "sub": "customer",
    "fields": [
     {
-     "k": "customer",
+     "k": "customerId",
      "label": "العميل",
-     "type": "text"
+     "type": "ref",
+     "mod": "orders"
     },
     {
      "k": "brand",
@@ -292,7 +300,7 @@ window.DOMAIN = {
    ],
    "seed": [
     {
-     "customer": "سيد شعبان",
+     "customerId": "#0",
      "brand": "شارب",
      "model": "AH-X12",
      "serial": "SH-88231",
@@ -302,7 +310,7 @@ window.DOMAIN = {
      "warrantyYears": 5
     },
     {
-     "customer": "ريم جابر",
+     "customerId": "#3",
      "brand": "LG",
      "model": "S4-Q12",
      "serial": "LG-55210",
@@ -312,7 +320,7 @@ window.DOMAIN = {
      "warrantyYears": 3
     },
     {
-     "customer": "رانيا سمير",
+     "customerId": "#5",
      "brand": "كاريير",
      "model": "42QHC",
      "serial": "CR-11902",

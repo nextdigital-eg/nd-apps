@@ -198,6 +198,7 @@ window.DOMAIN = {
      "dueIn": 0,
      "status": "شغال",
      "brand": "إل جي",
+     "serial": "LG-W9210",
      "daysAgo": 1
     },
     {
@@ -209,6 +210,7 @@ window.DOMAIN = {
      "dueIn": 1,
      "status": "مستني قطع",
      "brand": "توشيبا",
+     "serial": "TS-4410",
      "daysAgo": 2
     },
     {
@@ -221,7 +223,34 @@ window.DOMAIN = {
      "deliveredAgo": 1,
      "warrantyDays": 60,
      "brand": "سامسونج",
+     "serial": "SM-1180",
      "daysAgo": 4
+    },
+    {
+     "r": 0,
+     "device": "غسالة أوتوماتيك",
+     "issue": "تسريب مياه",
+     "tech": "مصطفى",
+     "price": 350,
+     "status": "اتسلّم",
+     "deliveredAgo": 45,
+     "warrantyDays": 60,
+     "brand": "إل جي",
+     "serial": "LG-W9210",
+     "daysAgo": 48
+    },
+    {
+     "r": 0,
+     "device": "غسالة أوتوماتيك",
+     "issue": "صوت عالي في العصر",
+     "tech": "حسن",
+     "price": 500,
+     "status": "اتسلّم",
+     "deliveredAgo": 110,
+     "warrantyDays": 60,
+     "brand": "إل جي",
+     "serial": "LG-W9210",
+     "daysAgo": 113
     }
    ],
    "deviceLabel": "الجهاز"
@@ -291,20 +320,56 @@ window.DOMAIN = {
    "label": "أجهزة العملاء",
    "one": "جهاز",
    "icon": "asset",
+   "title": "brand",
+   "sub": "customer",
+   "fields": [
+    {
+     "k": "customer",
+     "label": "العميل",
+     "type": "text"
+    },
+    {
+     "k": "brand",
+     "label": "الماركة",
+     "type": "text"
+    },
+    {
+     "k": "model",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "serial",
+     "label": "السيريال",
+     "type": "text"
+    },
+    {
+     "k": "installDate",
+     "label": "تاريخ الشراء/التركيب",
+     "type": "date"
+    },
+    {
+     "k": "warrantyYears",
+     "label": "سنوات الضمان",
+     "type": "num"
+    }
+   ],
    "seed": [
     {
-     "r": 0,
+     "customer": "سيد شعبان",
      "brand": "إل جي",
      "model": "F4V5",
      "serial": "LG-W9210",
-     "installDate": "2022-09-01"
+     "installDate": "2022-09-01",
+     "warrantyYears": 5
     },
     {
-     "r": 1,
+     "customer": "منى عمر",
      "brand": "توشيبا",
      "model": "GR-EF40",
      "serial": "TS-4410",
-     "installDate": "2021-03-11"
+     "installDate": "2021-03-11",
+     "warrantyYears": 5
     }
    ]
   },

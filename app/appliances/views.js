@@ -466,6 +466,45 @@ function attSectionHTML(m) {
       return '<div class="list-row"><div class="l-main" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '"><div class="l-title">' + esc(typeof rowTitle === 'function' ? rowTitle(m, r) : recTitle(r)) + '</div><div class="l-sub">' + esc(typeof rowSub === 'function' ? rowSub(m, r, true) : subOf(r)) + '</div></div>' + attBadge(r.id) + '</div>';
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
+/* ---------- سجل إصلاحات الجهاز: ربط بالسيريال + حكم الاستبدال ---------- */
+function unitRepairs(serial) {
+  var key = String(serial || '').trim().toLowerCase();
+  if (!key) return [];
+  var jm = MODS().filter(function (m) { return m.t === 'job' && hasField(m, 'serial'); })[0];
+  if (!jm) return [];
+  return mrecs(jm.k).filter(function (r) { return String(r.serial || '').trim().toLowerCase() === key; })
+    .sort(function (a, b) { return String(b[jm.date] || '').localeCompare(String(a[jm.date] || '')); })
+    .map(function (r) { return { r: r, at: String(r[jm.date] || '').slice(0, 10), price: num(r.price), issue: r.issue || '', status: r.status || '' }; });
+}
+function unitRepairStats(serial) {
+  var list = unitRepairs(serial);
+  var cut = shiftISO(todayISO(), -180);
+  var recent = list.filter(function (x) { return x.at >= cut; });
+  var total = recent.reduce(function (s2, x) { return s2 + x.price; }, 0);
+  var verdict = recent.length >= 3 ? 'repeat' : (total >= 1200 ? 'costly' : '');
+  return { all: list, n: recent.length, total: total, verdict: verdict, last: recent[0] || null };
+}
+function domainIndicatorsExtra() {
+  var out = [];
+  var heavy = mrecs('units').filter(function (r) { var st2 = unitRepairStats(r.serial); return st2.verdict; });
+  if (heavy.length) out.push({ t: 'أجهزة استبدالها أوفر', n: heavy.length, mod: 'units', tone: 'noshow' });
+  return out;
+}
+function domainRecExtra(m, r) {
+  if (m.k !== 'units') return '';
+  var st2 = unitRepairStats(r.serial);
+  var head = '<div class="sec"><div class="sec-head"><h2>سجل الإصلاحات</h2><span class="hint">' + arNum(st2.n) + ' في ٦ شهور · ' + money(st2.total) + '</span></div>';
+  var rows = st2.all.slice(0, 6).map(function (x) {
+    return '<div class="list-row" data-a="open-rec" data-id="' + attr(x.r.id) + '" data-mod="' + attr(MODS().filter(function (m2) { return m2.t === 'job'; })[0].k) + '">' +
+      '<div class="l-main"><div class="l-title">' + esc(x.issue || 'إصلاح') + '</div><div class="l-sub">' + esc(fullDate(x.at)) + ' · ' + esc(x.status) + '</div></div>' +
+      '<span class="mono">' + money(x.price) + '</span></div>';
+  }).join('');
+  if (!rows) rows = '<div class="empty">مفيش إصلاحات مسجلة على السيريال ده</div>';
+  var note = st2.verdict === 'repeat' ? 'الجهاز ده رجع ' + arNum(st2.n) + ' مرات في ٦ شهور — استبداله أوفر من تصليحه'
+    : st2.verdict === 'costly' ? 'اتصرف عليه ' + money(st2.total) + ' في ٦ شهور — راجع مع العميل فكرة الاستبدال' : '';
+  return head + '<div class="card tight">' + rows + '</div>' +
+    (note ? '<div class="hint mt8">' + esc(note) + '</div>' : '') + '</div>';
+}
 function viewHome() {
   var mods = MODS();
   var h = '';
