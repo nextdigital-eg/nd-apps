@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت المطعم: 8 أختام = طبق مجاني (QR) */
+ "loyalty": { "enabled": true, "label": "كرت المطعم", "kind": "stamps", "target": 8, "reward": "طبق مجاني" },
  "slug": "restaurant",
  "name": "مطعم برو",
  demoName: 'مطعم البحر',

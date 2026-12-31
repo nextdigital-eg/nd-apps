@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت الغسيل: 5 أختام = غسلة مجانية (QR) */
+ "loyalty": { "enabled": true, "label": "كرت الغسيل", "kind": "stamps", "target": 5, "reward": "غسلة مجانية" },
  "slug": "laundry",
  "name": "مغسلة برو",
  demoName: 'مغسلة الملابس',

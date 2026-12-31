@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت الحلويات: 10 أختام = علبة صغيرة هدية (QR) */
+ "loyalty": { "enabled": true, "label": "كرت الحلويات", "kind": "stamps", "target": 10, "reward": "علبة صغيرة هدية" },
  "slug": "sweets",
  "name": "حلويات برو",
  demoName: 'حلويات الشرق',

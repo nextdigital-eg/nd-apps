@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت الحلاقة: 8 أختام = حلاقة مجانية (QR) */
+ "loyalty": { "enabled": true, "label": "كرت الحلاقة", "kind": "stamps", "target": 8, "reward": "حلاقة مجانية" },
  "slug": "barber",
  "name": "حلاق برو",
  demoName: 'حلاق الأناقة',

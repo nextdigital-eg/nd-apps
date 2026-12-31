@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت العناية: 6 أختام = جلسة عناية مجانية (QR) */
+ "loyalty": { "enabled": true, "label": "كرت العناية", "kind": "stamps", "target": 6, "reward": "جلسة عناية مجانية" },
  "slug": "beauty",
  "name": "مركز تجميل برو",
  demoName: 'صالون لمسة جمال',
