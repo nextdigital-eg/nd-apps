@@ -1,4 +1,6 @@
 window.DOMAIN = {
+ /* كرت الأختام: ١٠ أختام = مشروب مجاني (QR) */
+ "loyalty": { "enabled": true, "label": "كرت الأختام", "kind": "stamps", "target": 10, "reward": "مشروب مجاني" },
  "slug": "cafe",
  "name": "كافيه برو",
  demoName: 'كافيه النخيل',
