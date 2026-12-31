@@ -250,6 +250,12 @@ function maskVal(v) {
   var head = d.slice(0, 3), tail = d.slice(-2);
   return s.replace(/[\u0660-\u0669\d]/g, function (ch, i) { return i < 3 ? ch : (i >= s.length - 2 ? ch : '*'); }) + '';
 }
+/* شاشة خطأ مفهومة لو بناء الديمو وقع — أحسن من صفحة بيضا */
+function seedFailed(e) {
+  try { if (window.console && console.error) console.error('seed', e); } catch (e0) { }
+  try { if (typeof sysbar === 'function') { sysbar('الديمو مش قادر يجهّز بيانات العرض على الجهاز ده. جرّب تحديث الصفحة أو متصفح تاني.', 'warn', null, true); return; } } catch (e1) { }
+  try { var el = document.getElementById('view'); if (el) el.innerHTML = '<div class="card tight"><div class="l-title">الديمو مش قادر يجهّز بيانات العرض</div><div class="l-sub">جرّب تحديث الصفحة أو متصفح تاني.</div></div>'; } catch (e2) { }
+}
 function exBlocked() {
   try {
     if (typeof toast === 'function') { toast('التصدير بيفتح بعد التفعيل — بياناتك بتفضل على جهازك ومفيش حاجة ضايعة'); return; }

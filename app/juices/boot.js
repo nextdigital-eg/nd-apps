@@ -22,7 +22,13 @@ function openApp() {
     sysbar('البيانات المحفوظة اتلفت ومفيش نسخة احتياطية. ابدأ من جديد أو استرجع نسخة من ملف.', 'bad', null, true);
   } else if (DEMO) {
     /* بيانات العرض بتتزرع في مسار الديمو بس — عميل جديد بيبدأ فاضي تمامًا */
-    seed();
+    /* حارس: أي خطأ في الزرع ما يقفلش الشاشة على صفحة بيضا — رسالة مفهومة + الشغل يكمّل */
+    try {
+      seed();
+    } catch (eSeed) {
+      try { if (window.console && console.error) console.error('seed failed', eSeed); } catch (e0) { }
+      try { seedFailed(eSeed); } catch (e1) { }
+    }
     if (typeof memDemoFix === 'function') memDemoFix();
   } else {
     DB = blank(); migrate();
