@@ -398,7 +398,7 @@ function licLockMarkup() {
     '<div style="border-top:1px solid #e7e0d3;padding-top:12px">' +
     '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">كود الجهاز</div>' +
     '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">' +
-    '<code id="liclock-dev" dir="ltr" style="flex:1;background:#f7f4ec;border:1px solid #d9d2c5;border-radius:10px;padding:11px;text-align:center;font-size:18px;letter-spacing:1px;direction:ltr;unicode-bidi:plaintext;white-space:nowrap">' + esc(licDevice()) + '</code>' +
+    '<code id="liclock-dev" dir="ltr" style="flex:1;background:#f7f4ec;border:1px solid #d9d2c5;border-radius:10px;padding:11px;text-align:center;font-size:18px;letter-spacing:1px;direction:ltr;unicode-bidi:plaintext;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,'Courier New',monospace">' + esc(licDevice()) + '</code>' +
     '<button type="button" id="liclock-copy" style="border:0;border-radius:10px;padding:11px 13px;background:#f1ece1;font:inherit;font-size:13px;cursor:pointer">انسخ</button></div>' +
     '<div style="font-size:12.5px;color:#6b6459;margin-bottom:6px">معاك كود تفعيل؟ الصقه هنا</div>' +
     '<input id="liclock-code" dir="ltr" placeholder="..." style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #d9d2c5;border-radius:10px;font:inherit;font-size:13px;margin-bottom:10px">' +
