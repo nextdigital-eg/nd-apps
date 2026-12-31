@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "dental",
- "name": "أسنان برو", "demoName": "عيادة ديمو",
+ "name": "أسنان برو", "demoName": "عيادة النور للأسنان",
  "sub": "مرضى وجلسات وحسابات من الموبايل",
  "brand": "#0d9488",
  "brandDark": "#0f766e",

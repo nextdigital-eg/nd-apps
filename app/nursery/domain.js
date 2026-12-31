@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "nursery",
- "name": "حضانة برو", "demoName": "حضانة ديمو",
+ "name": "حضانة برو", "demoName": "حضانة النجوم",
  "sub": "أطفال وحضور واشتراك شهري من الموبايل",
  "brand": "#7c3aed",
  "brandDark": "#5b21b6",
