@@ -78,7 +78,7 @@ window.DOMAIN = {
       ]
     },
     {
-      k: 'treatments', t: 'job', label: 'جلسات العلاج', one: 'جلسة',
+      k: 'treatments', t: 'job', label: 'جلسات العلاج', short: 'جلسات', one: 'جلسة',
       title: 'title', date: 'date', price: 'price', priceLabel: 'قيمة الجلسة',
       saleOnDone: true, nav: true,
       statuses: [
