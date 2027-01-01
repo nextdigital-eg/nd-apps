@@ -541,13 +541,16 @@ function sxCapacity(keys, key, def) {
   for (i = 0; i < keys.length; i++) { rs = sxMod(keys[i]); for (j = 0; j < rs.length; j++) all.push(rs[j]); }
   var st = sxRecs(), head = sxHead(key, def, sxA(all.length) + ' مجموعة');
   if (!all.length) return sxEmpty(head, 'مفيش مجموعات مسجلة.');
-  var flds = ['group', 'course', 'halaqa', 'class'], f = '', k;
+  var flds = ['group', 'groupId', 'course', 'courseId', 'halaqa', 'class', 'classId'], f = '', k;
   for (i = 0; i < flds.length; i++) { for (j = 0; j < st.length; j++) if (st[j] && st[j][flds[i]]) { f = flds[i]; break; } if (f) break; }
   var by = {}, nm, cap = 0, tot = 0;
   for (i = 0; i < all.length; i++) {
     nm = sxName(all[i]);
-    by[nm] = { n: nm, c: 0, cap: sxN(all[i].capacity), v: 0 };
-    cap += sxN(all[i].capacity);
+    var _g = { n: nm, c: 0, cap: sxN(all[i].capacity || all[i].seats || all[i].cap), v: 0 };
+    by[nm] = _g;
+    /* الطالب ممكن يشاور على المجموعة بالكود أو بالاسم — الاتنين بيتحسبوا */
+    if (all[i].id) by[String(all[i].id)] = _g;
+    cap += _g.cap;
   }
   for (i = 0; i < st.length; i++) {
     if (!f) break;
@@ -557,12 +560,10 @@ function sxCapacity(keys, key, def) {
   var list = Object.keys(by).map(function (x) { return by[x]; });
   for (i = 0; i < list.length; i++) { list[i].v = list[i].cap ? (list[i].c / list[i].cap) * 100 : list[i].c; tot += list[i].c; }
   list.sort(function (a, b) { return b.v - a.v; });
-  return '<div class="sec">' + head + sxStats([
-    ['عدد المجموعات', sxA(all.length)],
-    ['المسجلين', sxA(tot)],
-    ['السعة', sxA(cap)],
-    ['نسبة الامتلاء', sxPc(cap ? (tot / cap) * 100 : 0)]
-  ]) + sxBars(list.slice(0, 10).map(function (x) {
+  var _st = [['عدد المجموعات', sxA(all.length)], ['المسجلين', sxA(tot)]];
+  /* السعة مش متسجلة؟ مانعرضش «0%» — بنقول الحقيقة */
+  if (cap) { _st.push(['السعة', sxA(cap)]); _st.push(['نسبة الامتلاء', sxPc((tot / cap) * 100)]); }
+  return '<div class="sec">' + head + sxStats(_st) + sxBars(list.slice(0, 10).map(function (x) {
     return { n: x.n, v: x.v, t: sxA(x.c) + (x.cap ? ' من ' + sxA(x.cap) : ' مسجل') + (x.cap ? ' · ' + sxPc(x.v) : '') };
   }), '') + '</div>';
 }
