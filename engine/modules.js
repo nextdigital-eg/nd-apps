@@ -237,7 +237,7 @@ function rowSub(m, r, isList) {
       shown++;
     });
   }
-  return parts.join(' · ') || '—';
+  return parts.join(' · ');
 }
 
 /* صف الحركة: النوع + الساعة + التاريخ — الساعة أول حاجة بتتقرا في المواعيد */

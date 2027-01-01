@@ -369,6 +369,7 @@ window.DOMAIN = {
    "label": "الفنيين",
    "one": "فني",
    "icon": "staff",
+   "sub": "role",
    "seed": [
     {
      "name": "أيمن",
