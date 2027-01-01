@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "academy",
- "name": "أكاديمية برو",
+ "name": "Omnex Academy",
  "demoName": "أكاديمية النجوم",
- "sub": "مجموعات وحضور واشتراك شهري للاعبين",
+ "sub": "أكاديمية برو — مجموعات وحضور واشتراك شهري للاعبين",
  "brand": "#15803d",
  "brandDark": "#166534",
  "brandSoft": "#dcfce7",
