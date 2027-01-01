@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "kiosk",
- "name": "كشك برو",
+ "name": "Omnex Kiosk",
  "demoName": "عربية أبو خليل",
- "sub": "منيو سريع وكاشير ومخزون لعربية الأكل",
+ "sub": "كشك برو — منيو سريع وكاشير ومخزون لعربية الأكل",
  "brand": "#dc2626",
  "brandDark": "#b91c1c",
  "brandSoft": "#fee2e2",
