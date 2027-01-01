@@ -1,0 +1,21 @@
+/* وصف التطبيق ومميزاته — بيتولد من portal/copy.json */
+(function () {
+  var C = {"what": "ترزي ومشغل: مقاسات كل عميل محفوظة، أوردر بالتفاصيل، موعد تسليم، وبروفة.", "feats": ["مقاسات محفوظة لكل عميل", "أوردرات ومواعيد تسليم", "بروفات وتعديلات", "أقمشة ومخزون"], "who": "للترزي ومشاغل الخياطة والأتيليهات.", "what_en": "Tailoring: saved measurements per customer, orders with details, delivery dates and fittings.", "feats_en": ["Saved measurements per customer", "Orders and delivery dates", "Fittings and alterations", "Fabrics and stock"], "who_en": "For tailors and sewing workshops.", "price": 750, "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/services/"};
+  window.appAbout = function () {
+    var _en = (typeof langNow === 'function') && langNow() === 'en' && C.what_en;
+    var _what = _en ? C.what_en : C.what;
+    var _feats = (_en && C.feats_en && C.feats_en.length) ? C.feats_en : C.feats;
+    var _who = _en ? C.who_en : C.who;
+    var h = '<div class="sec"><div class="sec-head"><h2>' + (_en ? 'What this app does' : 'التطبيق ده بيعمل إيه') + '</h2></div><div class="card">' +
+      '<div style="font-size:14px;line-height:1.8">' + _what + '</div>' +
+      '<div style="margin-top:10px">' + _feats.map(function (f) {
+        return '<div class="kv"><span class="k" style="flex:1">' + f + '</span><span class="v" style="color:#15803d">✓</span></div>';
+      }).join('') + '</div>' +
+      '<div class="hintline mt8"><b>' + (_en ? 'For:' : 'لمين:') + '</b> ' + _who + '</div></div></div>' +
+      '<div class="sec"><div class="card"><div class="kv"><span class="k">السعر</span><span class="v mono">' + C.price + ' ج.م مرة واحدة</span></div>' +
+      '<div class="kv"><span class="k">التجربة</span><span class="v">مجانًا</span></div>' +
+      '<div class="btn-row mt12"><a class="btn primary block" href="' + C.order + '" target="_blank" rel="noopener">اطلب النسخة الكاملة</a></div>' +
+      '<div class="hintline mt8">التطبيق شغال على جهازك من غير إنترنت. بياناتك مش بتطلع لأي سيرفر.</div></div></div>';
+    return h;
+  };
+})();
