@@ -3,6 +3,7 @@ window.DOMAIN = {
  "name": "مخبز برو",
  demoName: 'مخبز الحرمين',
  "sub": "أصناف وبيع ومخزون من الموبايل",
+ hero: '../../assets/food/bakery/bakery-1.jpg',
  "brand": "#b45309",
  "brandDark": "#92400e",
  "brandSoft": "#fef3c7",

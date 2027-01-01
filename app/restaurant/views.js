@@ -480,7 +480,9 @@ function attSectionHTML(m) {
 }
 function viewHome() {
   var mods = MODS();
+  /* هيرو بصورة حقيقية + بالِت المحل — أول حاجة العين تشوفها */
   var h = '';
+  try { h += heroBand(); } catch (e0) { }
   /* تنبيهات حقيقية أول حاجة */
   var alerts = [];
   if (hasStock()) {

@@ -365,3 +365,12 @@ body.en .sec-head h2 { font-size: 15px; }
 
 /* رقم التنبيه بادج منفصل عن النص */
 .alert-chip .chip-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;margin-inline-start:7px;border-radius:999px;background:rgba(0,0,0,.14);font-weight:800}
+
+/* ---------- الهيرو: صورة حقيقية + بالِت المحل ---------- */
+.hero-band{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;height:148px;background:var(--brand,#0f766e)}
+.hero-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62) 100%)}
+.hero-tx{position:absolute;inset-inline:14px;bottom:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.hero-n{font-size:19px;font-weight:800;line-height:1.25}
+.hero-s{font-size:12px;opacity:.92;margin-top:2px}
+@media(min-width:900px){.hero-band{height:190px}}
