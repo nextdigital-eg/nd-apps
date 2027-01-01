@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/courses.jpg',
+  cats: [
+    { k: 'programming', label: 'برمجة', img: '../../assets/cat/courses/programming.jpg' },
+    { k: 'design', label: 'تصميم', img: '../../assets/cat/courses/design.jpg' },
+    { k: 'marketing', label: 'تسويق', img: '../../assets/cat/courses/marketing.jpg' },
+    { k: 'languages', label: 'لغات', img: '../../assets/cat/courses/languages.jpg' },
+    { k: 'certificates', label: 'شهادات', img: '../../assets/cat/courses/certificates.jpg' }
+  ],
+
  "slug": "courses",
  "name": "كورسات برو",
  demoName: 'أكاديمية التفوق',
