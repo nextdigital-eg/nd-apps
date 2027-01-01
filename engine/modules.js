@@ -168,6 +168,22 @@ function customerMod() {
 
 /* ---------- الاسم اللي بيتعرض في القوائم ---------- */
 function rowTitle(m, r) { return mtitle(m, r); }
+/* حرف الأفاتار: أول حرف من اسم العميل المرتبط، مش من كلمة عامة زي «اشتراك»
+   (كان «ا» بيبان «١» في كل صف). */
+function avatarOf(m, r) {
+  var ref = '';
+  (m.fields || []).forEach(function (f) {
+    if (ref || !f || f.type !== 'ref' || !r[f.k]) return;
+    try { var v = refLabel(f, r[f.k]); if (v) ref = String(v); } catch (e) { }
+  });
+  var src = ref || String(rowTitle(m, r) || '').trim();
+  if (!ref) {
+    var one = String(m.one || '').trim();
+    if (one && src.indexOf(one) === 0) src = src.slice(one.length).trim();
+  }
+  src = src.replace(/^ال/, '');
+  return src.charAt(0) || '?';
+}
 function rowSub(m, r, isList) {
   var parts = [];
   /* مواعيد بأي تسمية: appt أو sched أو أي سجل فيه حقل وقت — الساعة لازم تبان في الصف */
@@ -319,7 +335,7 @@ function viewModList(m) {
       }
     } catch (e9) { extra = ''; }
     return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '">' +
-      '<div class="avatar" aria-hidden="true">' + esc(String(rowTitle(m, r)).trim().charAt(0)) + '</div>' +
+      '<div class="avatar" aria-hidden="true">' + esc(avatarOf(m, r)) + '</div>' +
       '<div class="l-main"><div class="l-title">' + esc(rowTitle(m, r)) + '</div><div class="l-sub">' + esc(sub) + '</div></div>' +
       extra + badge + '</div>';
   }).join('') : '<div class="empty">' + (q || (UI.filter && UI.filter !== 'all') ? 'مفيش نتايج' : 'لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق') + '</div>') + '</div>';
