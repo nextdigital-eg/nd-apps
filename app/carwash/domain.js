@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/carwash.jpg',
+  cats: [
+    { k: 'foam', label: 'رغوة', img: '../../assets/cat/carwash/foam.jpg' },
+    { k: 'wash', label: 'غسيل', img: '../../assets/cat/carwash/wash.jpg' },
+    { k: 'interior', label: 'تنظيف داخلي', img: '../../assets/cat/carwash/interior.jpg' },
+    { k: 'polish', label: 'تلميع', img: '../../assets/cat/carwash/polish.jpg' },
+    { k: 'exterior', label: 'غسيل خارجي', img: '../../assets/cat/carwash/exterior.jpg' }
+  ],
+
  "slug": "carwash",
  "name": "مغسلة سيارات برو",
  demoName: 'مغسلة اللمعة',

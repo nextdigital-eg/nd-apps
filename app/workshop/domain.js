@@ -1,6 +1,15 @@
 /* ورشة برو — على محرّك المصنع v2.
    الترحيل من `workshop.db.v1`: العملاء والعربيات وأوامر الشغل وبنودها. */
 window.DOMAIN = {
+  hero: '../../assets/hero/workshop.jpg',
+  cats: [
+    { k: 'tools', label: 'عدة', img: '../../assets/cat/workshop/tools.jpg' },
+    { k: 'engine', label: 'موتور', img: '../../assets/cat/workshop/engine.jpg' },
+    { k: 'lift', label: 'رفع', img: '../../assets/cat/workshop/lift.jpg' },
+    { k: 'tires', label: 'كاوتش', img: '../../assets/cat/workshop/tires.jpg' },
+    { k: 'paint', label: 'دهان', img: '../../assets/cat/workshop/paint.jpg' }
+  ],
+
   slug: 'workshop',
   name: 'Omnex Workshop', "demoName": "ورشة الأمانة",
   sub: 'ورشة برو — استلام عربية بالعداد وأوامر شغل وقطع غيار',

@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/moving.jpg',
+  cats: [
+    { k: 'truck', label: 'عربيات نقل', img: '../../assets/cat/moving/truck.jpg' },
+    { k: 'boxes', label: 'كراتين', img: '../../assets/cat/moving/boxes.jpg' },
+    { k: 'packing', label: 'تغليف', img: '../../assets/cat/moving/packing.jpg' },
+    { k: 'loading', label: 'تحميل', img: '../../assets/cat/moving/loading.jpg' },
+    { k: 'storage', label: 'تخزين', img: '../../assets/cat/moving/storage.jpg' }
+  ],
+
  "slug": "moving",
  "name": "شركة نقل برو",
  demoName: 'نقل الأمانة',

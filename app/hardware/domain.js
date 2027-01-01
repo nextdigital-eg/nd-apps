@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/hardware.jpg',
+  cats: [
+    { k: 'tools', label: 'عدة يدوية', img: '../../assets/cat/hardware/tools.jpg' },
+    { k: 'paint', label: 'دهانات', img: '../../assets/cat/hardware/paint.jpg' },
+    { k: 'screws', label: 'مسامير', img: '../../assets/cat/hardware/screws.jpg' },
+    { k: 'ladder', label: 'سلالم', img: '../../assets/cat/hardware/ladder.jpg' },
+    { k: 'garden', label: 'عدة زراعة', img: '../../assets/cat/hardware/garden.jpg' }
+  ],
+
  "slug": "hardware",
  "name": "حدايد برو",
  demoName: 'أدوات البناء',

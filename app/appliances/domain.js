@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/appliances.jpg',
+  cats: [
+    { k: 'fridge', label: 'تلاجات', img: '../../assets/cat/appliances/fridge.jpg' },
+    { k: 'washing', label: 'غسالات', img: '../../assets/cat/appliances/washing.jpg' },
+    { k: 'ac', label: 'تكييف', img: '../../assets/cat/appliances/ac.jpg' },
+    { k: 'tv', label: 'تلفزيونات', img: '../../assets/cat/appliances/tv.jpg' }
+  ],
+
  "slug": "appliances",
  "name": "صيانة أجهزة برو",
  demoName: 'أجهزة البركة',

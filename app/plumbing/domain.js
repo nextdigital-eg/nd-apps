@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/plumbing.jpg',
+  cats: [
+    { k: 'pipes', label: 'مواسير', img: '../../assets/cat/plumbing/pipes.jpg' },
+    { k: 'faucet', label: 'خلاطات', img: '../../assets/cat/plumbing/faucet.jpg' },
+    { k: 'bathroom', label: 'حمامات', img: '../../assets/cat/plumbing/bathroom.jpg' },
+    { k: 'tools', label: 'عدة سباكة', img: '../../assets/cat/plumbing/tools.jpg' }
+  ],
+
  "slug": "plumbing",
  "name": "مستلزمات سباكة برو",
  demoName: 'سباكة الإسكندرية',

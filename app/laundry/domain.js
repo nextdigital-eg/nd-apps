@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/laundry.jpg',
+  cats: [
+    { k: 'wash', label: 'غسيل', img: '../../assets/cat/laundry/wash.jpg' },
+    { k: 'iron', label: 'كي', img: '../../assets/cat/laundry/iron.jpg' },
+    { k: 'dryclean', label: 'دراي كلين', img: '../../assets/cat/laundry/dryclean.jpg' },
+    { k: 'folded', label: 'ملابس مطوية', img: '../../assets/cat/laundry/folded.jpg' },
+    { k: 'supplies', label: 'منظفات', img: '../../assets/cat/laundry/supplies.jpg' }
+  ],
+
  /* كرت الغسيل: 5 أختام = غسلة مجانية (QR) */
  "loyalty": { "enabled": true, "label": "كرت الغسيل", "kind": "stamps", "target": 5, "reward": "غسلة مجانية" },
  "slug": "laundry",

@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/cleaning.jpg',
+  cats: [
+    { k: 'home', label: 'تنظيف منازل', img: '../../assets/cat/cleaning/home.jpg' },
+    { k: 'windows', label: 'شبابيك', img: '../../assets/cat/cleaning/windows.jpg' },
+    { k: 'sofa', label: 'كنب', img: '../../assets/cat/cleaning/sofa.jpg' },
+    { k: 'floors', label: 'أرضيات', img: '../../assets/cat/cleaning/floors.jpg' },
+    { k: 'supplies', label: 'أدوات نظافة', img: '../../assets/cat/cleaning/supplies.jpg' }
+  ],
+
  "slug": "cleaning",
  "name": "شركة تنظيف برو",
  demoName: 'شركة النظافة الذهبية',

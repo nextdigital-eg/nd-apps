@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/bike.jpg',
+  cats: [
+    { k: 'sport', label: 'موتوسيكلات', img: '../../assets/cat/bike/sport.jpg' },
+    { k: 'scooter', label: 'سكوتر', img: '../../assets/cat/bike/scooter.jpg' },
+    { k: 'helmet', label: 'خوذ', img: '../../assets/cat/bike/helmet.jpg' },
+    { k: 'parts', label: 'قطع غيار', img: '../../assets/cat/bike/parts.jpg' },
+    { k: 'repair', label: 'صيانة', img: '../../assets/cat/bike/repair.jpg' }
+  ],
+
  "slug": "bike",
  "name": "صيانة دراجات برو",
  demoName: 'دراجات الشارع',

@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/electrician.jpg',
+  cats: [
+    { k: 'wiring', label: 'أسلاك', img: '../../assets/cat/electrician/wiring.jpg' },
+    { k: 'panel', label: 'لوحة كهرباء', img: '../../assets/cat/electrician/panel.jpg' },
+    { k: 'lighting', label: 'إضاءة', img: '../../assets/cat/electrician/lighting.jpg' },
+    { k: 'tools', label: 'عدة', img: '../../assets/cat/electrician/tools.jpg' },
+    { k: 'sockets', label: 'مفاتيح', img: '../../assets/cat/electrician/sockets.jpg' }
+  ],
+
  "slug": "electrician",
  "name": "Omnex Electrician",
  "demoName": "كهرباء الأمانة",
