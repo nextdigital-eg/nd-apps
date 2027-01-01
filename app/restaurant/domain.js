@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  cats: [
+    { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary-big.jpg' },
+    { k: 'shawarma', label: 'شاورما', img: '../../assets/food/restaurant/shawarma-chicken.jpg' },
+    { k: 'burger', label: 'برجر', img: '../../assets/food/restaurant/burger.jpg' },
+    { k: 'grill', label: 'مشاوي', img: '../../assets/food/restaurant/grilled-chicken.jpg' },
+    { k: 'salad', label: 'سلطات ومقبلات', img: '../../assets/food/restaurant/salad.jpg' },
+    { k: 'drinks', label: 'مشروبات', img: '../../assets/food/restaurant/soda.jpg' }
+  ],
+
  /* كرت المطعم: 8 أختام = طبق مجاني (QR) */
  "loyalty": { "enabled": true, "label": "كرت المطعم", "kind": "stamps", "target": 8, "reward": "طبق مجاني" },
  "slug": "restaurant",

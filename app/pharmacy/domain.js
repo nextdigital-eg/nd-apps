@@ -1,6 +1,15 @@
 /* صيدلية برو — على محرّك المصنع v2.
    الترحيل من `pharmacy.db.v1`: الأصناف والباركود والصلاحية والمخزون والمبيعات والدفعات. */
 window.DOMAIN = {
+  hero: '../../assets/hero/pharmacy.jpg',
+  cats: [
+    { k: 'meds', label: 'أدوية', img: '../../assets/cat/pharmacy/meds.jpg' },
+    { k: 'vitamins', label: 'فيتامينات ومكملات', img: '../../assets/cat/pharmacy/vitamins.jpg' },
+    { k: 'care', label: 'عناية وتجميل', img: '../../assets/cat/pharmacy/care.jpg' },
+    { k: 'baby', label: 'مستلزمات أطفال', img: '../../assets/cat/pharmacy/baby.jpg' },
+    { k: 'firstaid', label: 'إسعافات أولية', img: '../../assets/cat/pharmacy/firstaid.jpg' }
+  ],
+
   slug: 'pharmacy',
   name: 'صيدلية برو',
   demoName: 'صيدلية الشفاء',

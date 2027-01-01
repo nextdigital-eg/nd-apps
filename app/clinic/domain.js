@@ -2,6 +2,15 @@
    الترحيل من `clinic.db.v1`: المرضى والإجراءات والمواعيد وجلسات العلاج والدفعات.
    مؤجل: مخطط الأسنان التفاعلي (بند منفصل). */
 window.DOMAIN = {
+  hero: '../../assets/hero/clinic.jpg',
+  cats: [
+    { k: 'reception', label: 'استقبال', img: '../../assets/cat/clinic/reception.jpg' },
+    { k: 'exam', label: 'كشف', img: '../../assets/cat/clinic/exam.jpg' },
+    { k: 'waiting', label: 'قاعة انتظار', img: '../../assets/cat/clinic/waiting.jpg' },
+    { k: 'equipment', label: 'أجهزة طبية', img: '../../assets/cat/clinic/equipment.jpg' },
+    { k: 'records', label: 'ملفات المرضى', img: '../../assets/cat/clinic/records.jpg' }
+  ],
+
   slug: 'clinic',
   name: 'عيادة برو',
   demoName: 'عيادة الشفاء',

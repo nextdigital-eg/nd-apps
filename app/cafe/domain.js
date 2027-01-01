@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  cats: [
+    { k: 'beans', label: 'حبوب القهوة', img: '../../assets/food/cafe/beans.jpg' },
+    { k: 'espresso', label: 'إسبريسو', img: '../../assets/food/cafe/espresso.jpg' },
+    { k: 'cappuccino', label: 'كابتشينو', img: '../../assets/food/cafe/cappuccino.jpg' },
+    { k: 'latte', label: 'لاتيه', img: '../../assets/food/cafe/latte.jpg' },
+    { k: 'iced', label: 'آيس كوفي', img: '../../assets/food/cafe/iced.jpg' }
+  ],
+
  /* كرت الأختام: ١٠ أختام = مشروب مجاني (QR) */
  "loyalty": { "enabled": true, "label": "كرت الأختام", "kind": "stamps", "target": 10, "reward": "مشروب مجاني" },
  "slug": "cafe",

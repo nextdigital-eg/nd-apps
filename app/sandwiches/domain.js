@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/sandwiches.jpg',
+  cats: [
+    { k: 'shawarma', label: 'شاورما', img: '../../assets/cat/sandwiches/shawarma.jpg' },
+    { k: 'burger', label: 'برجر', img: '../../assets/cat/sandwiches/burger.jpg' },
+    { k: 'falafel', label: 'فلافل وطعمية', img: '../../assets/cat/sandwiches/falafel.jpg' },
+    { k: 'fries', label: 'بطاطس', img: '../../assets/cat/sandwiches/fries.jpg' },
+    { k: 'drinks', label: 'مشروبات', img: '../../assets/cat/sandwiches/drinks.jpg' }
+  ],
+
  "slug": "sandwiches",
  "name": "ساندوتشات برو",
  demoName: 'سندوتشات الشارع',

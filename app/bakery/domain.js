@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/bakery.jpg',
+  cats: [
+    { k: 'bread', label: 'عيش وفينو', img: '../../assets/cat/bakery/bread.jpg' },
+    { k: 'croissant', label: 'معجنات وكرواسون', img: '../../assets/cat/bakery/croissant.jpg' },
+    { k: 'cake', label: 'تورت وكيك', img: '../../assets/cat/bakery/cake.jpg' },
+    { k: 'cookies', label: 'بسكويت', img: '../../assets/cat/bakery/cookies.jpg' },
+    { k: 'occasion', label: 'تورت مناسبات', img: '../../assets/cat/bakery/occasion.jpg' }
+  ],
+
  "slug": "bakery",
  "name": "مخبز برو",
  demoName: 'مخبز الحرمين',

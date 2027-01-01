@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/sweets.jpg',
+  cats: [
+    { k: 'baklava', label: 'بقلاوة', img: '../../assets/cat/sweets/baklava.jpg' },
+    { k: 'kunafa', label: 'كنافة وبسبوسة', img: '../../assets/cat/sweets/kunafa.jpg' },
+    { k: 'western', label: 'حلويات غربية', img: '../../assets/cat/sweets/western.jpg' },
+    { k: 'maamoul', label: 'معمول', img: '../../assets/cat/sweets/maamoul.jpg' },
+    { k: 'boxes', label: 'علب هدايا', img: '../../assets/cat/sweets/boxes.jpg' }
+  ],
+
  /* كرت الحلويات: 10 أختام = علبة صغيرة هدية (QR) */
  "loyalty": { "enabled": true, "label": "كرت الحلويات", "kind": "stamps", "target": 10, "reward": "علبة صغيرة هدية" },
  "slug": "sweets",

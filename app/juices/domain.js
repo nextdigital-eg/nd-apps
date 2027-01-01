@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/juices.jpg',
+  cats: [
+    { k: 'orange', label: 'عصير برتقال', img: '../../assets/cat/juices/orange.jpg' },
+    { k: 'smoothie', label: 'سموذي', img: '../../assets/cat/juices/smoothie.jpg' },
+    { k: 'milkshake', label: 'ميلك شيك', img: '../../assets/cat/juices/milkshake.jpg' },
+    { k: 'fruit', label: 'فواكه طازة', img: '../../assets/cat/juices/fruit.jpg' },
+    { k: 'mixed', label: 'عصائر مشكلة', img: '../../assets/cat/juices/mixed.jpg' }
+  ],
+
  "slug": "juices",
  "name": "عصائر برو",
  demoName: 'عصائر فريش',

@@ -1074,17 +1074,34 @@ function download(name, data, mime) {
    ============================================================ */
 /* ---------- هيرو بصورة حقيقية ----------
    الصورة من بيانات التطبيق (`hero`). مفيش صورة = مفيش هيرو. */
+function catStrip() {
+  var d = (typeof D === 'function') ? (D() || {}) : {};
+  var c = d.cats || [];
+  if (!c.length) return '';
+  var h = '<div class="cat-strip" style="display:flex;gap:10px;overflow-x:auto;padding:12px 12px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none">';
+  for (var i = 0; i < c.length; i++) {
+    var x = c[i];
+    if (!x || !x.img) continue;
+    h += '<div class="cat-c" style="flex:0 0 128px;scroll-snap-align:start">' +
+      '<img src="' + attr(x.img) + '" alt="' + esc(x.label || '') + '" loading="lazy" style="width:128px;height:92px;object-fit:cover;border-radius:14px;display:block;background:#eef2f7">' +
+      '<div style="font:600 12px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:5px;text-align:center;color:#334155">' + esc(x.label || '') + '</div>' +
+      '</div>';
+  }
+  h += '</div>';
+  return h;
+}
 function heroBand() {
   var d = (typeof D === 'function') ? (D() || {}) : {};
   var s = (typeof DB !== 'undefined' && DB && DB.settings) ? DB.settings : {};
   var img = d.hero || '';
-  if (!img) return '';
+  var cats = catStrip();
+  if (!img) return cats;
   var name = s.name || d.demoName || d.name || '';
   return '<div class="hero-band">' +
     '<img class="hero-img" src="' + attr(img) + '" alt="" loading="eager">' +
     '<div class="hero-ov"></div>' +
     '<div class="hero-tx"><div class="hero-n">' + esc(name) + '</div><div class="hero-s">' + esc(d.sub || '') + '</div></div>' +
-    '</div>';
+    '</div>' + cats;
 }
 function themeCfg() {
   var t = (DB && DB.settings && DB.settings.theme) || {};

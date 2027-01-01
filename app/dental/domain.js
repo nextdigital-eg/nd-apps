@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/dental.jpg',
+  cats: [
+    { k: 'chair', label: 'كرسي الأسنان', img: '../../assets/cat/dental/chair.jpg' },
+    { k: 'exam', label: 'كشف', img: '../../assets/cat/dental/exam.jpg' },
+    { k: 'tools', label: 'أدوات', img: '../../assets/cat/dental/tools.jpg' },
+    { k: 'xray', label: 'أشعة أسنان', img: '../../assets/cat/dental/xray.jpg' },
+    { k: 'whitening', label: 'تبييض', img: '../../assets/cat/dental/whitening.jpg' }
+  ],
+
  "slug": "dental",
  "name": "أسنان برو", "demoName": "عيادة النور للأسنان",
  "sub": "مرضى وجلسات وحسابات من الموبايل",

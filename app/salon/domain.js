@@ -1,6 +1,16 @@
 /* صالون برو — على محرّك المصنع v2.
    الترحيل من `salon.db.v1`: العملاء والخدمات والفنّانين والمواعيد بنفس المفاتيح. */
 window.DOMAIN = {
+  hero: '../../assets/hero/salon.jpg',
+  cats: [
+    { k: 'haircut', label: 'قص وتصفيف', img: '../../assets/cat/salon/haircut.jpg' },
+    { k: 'color', label: 'صبغة', img: '../../assets/cat/salon/color.jpg' },
+    { k: 'treatment', label: 'علاج شعر', img: '../../assets/cat/salon/treatment.jpg' },
+    { k: 'nails', label: 'مانيكير', img: '../../assets/cat/salon/nails.jpg' },
+    { k: 'makeup', label: 'مكياج', img: '../../assets/cat/salon/makeup.jpg' },
+    { k: 'bridal', label: 'تسريحات عرايس', img: '../../assets/cat/salon/bridal.jpg' }
+  ],
+
  /* كرت الأختام: 6 أختام = سشوار مجاني (QR) */
  "loyalty": { "enabled": true, "label": "كرت الأختام", "kind": "stamps", "target": 6, "reward": "سشوار مجاني" },
   slug: 'salon',
