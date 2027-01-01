@@ -320,12 +320,16 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 .items-field .items-tbl input{width:100%;min-width:0;padding:7px 8px;font-size:13px}
 
 /* ===== الصالة والطلبات (fnb) ===== */
-.fnb-floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.fnb-tbl{appearance:none;border:1px solid var(--line);border-radius:14px;padding:10px 8px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:64px;cursor:pointer;font:inherit}
-.fnb-tbl.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-d)}
-.fnb-tbl.res{border-style:dashed}
-.fnb-tbl-n{font-weight:800;font-size:13px}
-.fnb-tbl-s{font-size:11px;color:var(--muted)}
+.fnb-floor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:560px){.fnb-floor{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.fnb-floor{grid-template-columns:repeat(4,1fr)}}
+.fnb-tbl{appearance:none;border:1px solid var(--line);border-radius:18px;padding:14px 8px 10px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;aspect-ratio:1/1;position:relative;cursor:pointer;font:inherit}
+.fnb-tbl-badge{position:absolute;top:8px;inset-inline-start:8px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee9e0;color:#6b6459}
+.fnb-tbl.free .fnb-tbl-badge{background:#e7f3ee;color:#0f6b52}
+.fnb-tbl.on .fnb-tbl-badge{background:var(--brand);color:#fff}
+.fnb-tbl.res .fnb-tbl-badge{background:#fdf0d8;color:#8a5b12}
+.fnb-tbl.off{opacity:.6}
+.fnb-tbl-lbl{font-size:11px;color:var(--muted);font-weight:700}
 .fnb-chk{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .fnb-chk:last-child{border-bottom:0}
 
