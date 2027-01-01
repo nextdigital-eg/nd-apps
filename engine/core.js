@@ -521,7 +521,7 @@ function seed() {
       }
     }
   }
-  DB.att = (sd.att || []).map(function (a) { return { id: uid('at'), recId: idx(a.r), date: a.daysAgo ? shiftISO(t, -a.daysAgo) : t }; });
+  DB.att = (sd.att || []).map(function (a) { var o = { id: uid('at'), recId: idx(a.r), date: a.daysAgo ? shiftISO(t, -a.daysAgo) : t }; if (a.s) o.s = a.s; return o; });
   seedModules();
   /* مراجع السجلات: customerId: {ref:0} أو '#0' أو {mod:'customers', i:0} */
   var byMod = {};
