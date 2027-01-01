@@ -658,12 +658,12 @@ window.DOMAIN = {
     {
      "k": "حضر",
      "label": "حضر",
-     "tone": "active"
+     "tone": "done"
     },
     {
      "k": "ملغي",
      "label": "ملغي",
-     "tone": "done"
+     "tone": "cancel"
     }
    ],
    "fields": [
