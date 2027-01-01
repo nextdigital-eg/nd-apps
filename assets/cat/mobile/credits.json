@@ -1,0 +1,32 @@
+{
+ "hero.jpg": {
+  "file": "33357410",
+  "author": "ravencrow BI",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/33357410/"
+ },
+ "phones.jpg": {
+  "file": "12876446",
+  "author": "Iryna Riabchykova",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/12876446/"
+ },
+ "chargers.jpg": {
+  "file": "1028674",
+  "author": "Steve A Johnson",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/1028674/"
+ },
+ "repair.jpg": {
+  "file": "4705603",
+  "author": "cottonbro studio",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/4705603/"
+ },
+ "screens.jpg": {
+  "file": "288479",
+  "author": "energepic.com",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/288479/"
+ }
+}
