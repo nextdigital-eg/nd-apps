@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/fish.jpg',
+  cats: [
+    { k: 'fresh', label: 'سمك طازج', img: '../../assets/cat/fish/fresh.jpg' },
+    { k: 'shrimp', label: 'جمبري', img: '../../assets/cat/fish/shrimp.jpg' },
+    { k: 'crab', label: 'كابوريا', img: '../../assets/cat/fish/crab.jpg' },
+    { k: 'shellfish', label: 'محار', img: '../../assets/cat/fish/shellfish.jpg' },
+    { k: 'frozen', label: 'سمك مجمد', img: '../../assets/cat/fish/frozen.jpg' }
+  ],
+
  "slug": "fish",
  "name": "أسماك برو",
  demoName: 'أسماك البحر الأحمر',

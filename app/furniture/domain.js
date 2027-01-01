@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/furniture.jpg',
+  cats: [
+    { k: 'bedroom', label: 'غرف نوم', img: '../../assets/cat/furniture/bedroom.jpg' },
+    { k: 'living', label: 'أنتريه', img: '../../assets/cat/furniture/living.jpg' },
+    { k: 'dining', label: 'سفرة', img: '../../assets/cat/furniture/dining.jpg' },
+    { k: 'office', label: 'مكاتب', img: '../../assets/cat/furniture/office.jpg' }
+  ],
+
  "slug": "furniture",
  "name": "أثاث برو",
  demoName: 'أثاث بيتك',

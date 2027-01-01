@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/market.jpg',
+  cats: [
+    { k: 'grocery', label: 'بقالة', img: '../../assets/cat/market/grocery.jpg' },
+    { k: 'produce', label: 'خضار وفاكهة', img: '../../assets/cat/market/produce.jpg' },
+    { k: 'drinks', label: 'مشروبات', img: '../../assets/cat/market/drinks.jpg' },
+    { k: 'cleaning', label: 'منظفات', img: '../../assets/cat/market/cleaning.jpg' },
+    { k: 'dairy', label: 'ألبان', img: '../../assets/cat/market/dairy.jpg' }
+  ],
+
  "slug": "market",
  "name": "ماركت برو",
  demoName: 'سوبرماركت البركة',

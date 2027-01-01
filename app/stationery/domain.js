@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/stationery.jpg',
+  cats: [
+    { k: 'pens', label: 'أقلام', img: '../../assets/cat/stationery/pens.jpg' },
+    { k: 'notebooks', label: 'دفاتر', img: '../../assets/cat/stationery/notebooks.jpg' },
+    { k: 'paper', label: 'ورق', img: '../../assets/cat/stationery/paper.jpg' },
+    { k: 'school', label: 'أدوات مدرسية', img: '../../assets/cat/stationery/school.jpg' },
+    { k: 'art', label: 'أدوات رسم', img: '../../assets/cat/stationery/art.jpg' }
+  ],
+
  "slug": "stationery",
  "name": "مكتبة برو",
  demoName: 'مكتبة القلم',

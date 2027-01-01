@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/kiosk.jpg',
+  cats: [
+    { k: 'drinks', label: 'مشروبات', img: '../../assets/cat/kiosk/drinks.jpg' },
+    { k: 'snacks', label: 'سناكس', img: '../../assets/cat/kiosk/snacks.jpg' },
+    { k: 'chocolate', label: 'شوكولاتة', img: '../../assets/cat/kiosk/chocolate.jpg' },
+    { k: 'icecream', label: 'آيس كريم', img: '../../assets/cat/kiosk/icecream.jpg' }
+  ],
+
  "slug": "kiosk",
  "name": "Omnex Kiosk",
  "demoName": "عربية أبو خليل",

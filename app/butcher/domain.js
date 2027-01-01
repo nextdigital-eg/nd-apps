@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/butcher.jpg',
+  cats: [
+    { k: 'meat', label: 'لحوم', img: '../../assets/cat/butcher/meat.jpg' },
+    { k: 'chicken', label: 'دواجن', img: '../../assets/cat/butcher/chicken.jpg' },
+    { k: 'kofta', label: 'كفتة', img: '../../assets/cat/butcher/kofta.jpg' },
+    { k: 'sausage', label: 'سجق', img: '../../assets/cat/butcher/sausage.jpg' },
+    { k: 'lamb', label: 'ضأن', img: '../../assets/cat/butcher/lamb.jpg' }
+  ],
+
  "slug": "butcher",
  "name": "جزارة برو",
  demoName: 'جزارة الأصالة',

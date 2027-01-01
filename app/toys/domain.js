@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/toys.jpg',
+  cats: [
+    { k: 'cars', label: 'عربيات', img: '../../assets/cat/toys/cars.jpg' },
+    { k: 'dolls', label: 'عرايس', img: '../../assets/cat/toys/dolls.jpg' },
+    { k: 'blocks', label: 'مكعبات', img: '../../assets/cat/toys/blocks.jpg' },
+    { k: 'educational', label: 'ألعاب تعليمية', img: '../../assets/cat/toys/educational.jpg' },
+    { k: 'ball', label: 'كور', img: '../../assets/cat/toys/ball.jpg' }
+  ],
+
  "slug": "toys",
  "name": "ألعاب أطفال برو",
  demoName: 'ألعاب الأطفال',

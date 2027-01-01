@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/attar.jpg',
+  cats: [
+    { k: 'herbs', label: 'أعشاب', img: '../../assets/cat/attar/herbs.jpg' },
+    { k: 'oils', label: 'زيوت طبيعية', img: '../../assets/cat/attar/oils.jpg' },
+    { k: 'honey', label: 'عسل', img: '../../assets/cat/attar/honey.jpg' },
+    { k: 'incense', label: 'بخور', img: '../../assets/cat/attar/incense.jpg' },
+    { k: 'tea', label: 'شاي أعشاب', img: '../../assets/cat/attar/tea.jpg' }
+  ],
+
  "slug": "attar",
  "name": "عطارة برو",
  demoName: 'عطارة ابن سينا',

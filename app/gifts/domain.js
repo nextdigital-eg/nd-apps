@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/gifts.jpg',
+  cats: [
+    { k: 'boxes', label: 'بوكسات هدايا', img: '../../assets/cat/gifts/boxes.jpg' },
+    { k: 'teddy', label: 'دباديب', img: '../../assets/cat/gifts/teddy.jpg' },
+    { k: 'chocolate', label: 'شوكولاتة', img: '../../assets/cat/gifts/chocolate.jpg' },
+    { k: 'cards', label: 'كروت معايدة', img: '../../assets/cat/gifts/cards.jpg' },
+    { k: 'wrap', label: 'تغليف هدايا', img: '../../assets/cat/gifts/wrap.jpg' }
+  ],
+
  "slug": "gifts",
  "name": "هدايا برو",
  demoName: 'هدايا المناسبات',

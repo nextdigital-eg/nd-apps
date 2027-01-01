@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/florist.jpg',
+  cats: [
+    { k: 'bouquets', label: 'بوكيهات', img: '../../assets/cat/florist/bouquets.jpg' },
+    { k: 'roses', label: 'ورد طبيعي', img: '../../assets/cat/florist/roses.jpg' },
+    { k: 'plants', label: 'نباتات', img: '../../assets/cat/florist/plants.jpg' },
+    { k: 'pots', label: 'أصص', img: '../../assets/cat/florist/pots.jpg' },
+    { k: 'giftwrap', label: 'بوكيه هدية', img: '../../assets/cat/florist/giftwrap.jpg' }
+  ],
+
  "slug": "florist",
  "name": "زهور برو",
  demoName: 'ورد الجنة',
