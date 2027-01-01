@@ -1,6 +1,6 @@
 /* وصف التطبيق ومميزاته — بيتولد من portal/copy.json */
 (function () {
-  var C = {"what": "طلبة ومجموعات، وحضور يومي، وشهرية لكل طالب، وتحصيل المتأخرات بواتساب.", "feats": ["حضور يومي لكل طالب", "شهرية وتحصيل متأخرات", "تقرير لكل مجموعة"], "who": "للسناتر التعليمية والدروس.", "price": 750, "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/education/", "what_en": "Students and groups, daily attendance, a monthly fee per student, and overdue collection on WhatsApp.", "feats_en": ["Daily attendance per student", "Monthly fees and overdue", "Report per group"], "who_en": "For learning centres and tutoring."};
+  var C = {"what": "طلبة ومجموعات، وحضور يومي، وشهرية لكل طالب، وتحصيل المتأخرات بواتساب.", "feats": ["حضور يومي لكل طالب", "شهرية وتحصيل متأخرات", "تقرير لكل مجموعة"], "who": "للسناتر التعليمية والدروس.", "price": (typeof ND_price === 'function' ? ND_price('center') : 199), "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/education/", "what_en": "Students and groups, daily attendance, a monthly fee per student, and overdue collection on WhatsApp.", "feats_en": ["Daily attendance per student", "Monthly fees and overdue", "Report per group"], "who_en": "For learning centres and tutoring."};
   window.appAbout = function () {
     var _en = (typeof langNow === 'function') && langNow() === 'en' && C.what_en;
     var _what = _en ? C.what_en : C.what;
