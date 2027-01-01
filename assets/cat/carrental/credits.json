@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "8482859",
+  "author": "Thirdman",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/8482859/"
+ },
+ "economy.jpg": {
+  "file": "9290470",
+  "author": "Thiago Calamita",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/9290470/"
+ },
+ "suv.jpg": {
+  "file": "13044866",
+  "author": "Radu Daniel ( MRD )",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/13044866/"
+ },
+ "luxury.jpg": {
+  "file": "17377918",
+  "author": "Julian Largo",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/17377918/"
+ },
+ "interior.jpg": {
+  "file": "7404308",
+  "author": "Pavel Danilyuk",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7404308/"
+ },
+ "fleet.jpg": {
+  "file": "16896042",
+  "author": "Matheus Bertelli",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/16896042/"
+ }
+}

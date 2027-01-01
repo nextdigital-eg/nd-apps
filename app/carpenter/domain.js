@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/carpenter.jpg',
+  cats: [
+    { k: 'doors', label: 'أبواب', img: '../../assets/cat/carpenter/doors.jpg' },
+    { k: 'kitchens', label: 'مطابخ', img: '../../assets/cat/carpenter/kitchens.jpg' },
+    { k: 'wardrobe', label: 'دواليب', img: '../../assets/cat/carpenter/wardrobe.jpg' },
+    { k: 'furniture', label: 'أثاث خشب', img: '../../assets/cat/carpenter/furniture.jpg' },
+    { k: 'tools', label: 'عدد وورشة', img: '../../assets/cat/carpenter/tools.jpg' },
+  ],
+
  "slug": "carpenter",
  "name": "Omnex Carpenter",
  "demoName": "نجارة الأمانة",

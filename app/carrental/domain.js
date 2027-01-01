@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/carrental.jpg',
+  cats: [
+    { k: 'economy', label: 'اقتصادية', img: '../../assets/cat/carrental/economy.jpg' },
+    { k: 'suv', label: 'عائلية', img: '../../assets/cat/carrental/suv.jpg' },
+    { k: 'luxury', label: 'فخمة', img: '../../assets/cat/carrental/luxury.jpg' },
+    { k: 'interior', label: 'من جوه العربية', img: '../../assets/cat/carrental/interior.jpg' },
+    { k: 'fleet', label: 'أسطول', img: '../../assets/cat/carrental/fleet.jpg' },
+  ],
+
  "slug": "carrental",
  "name": "Omnex Car Rental",
  "demoName": "أوتو رنت الإسكندرية",

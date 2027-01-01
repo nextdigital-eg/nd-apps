@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/lab.jpg',
+  cats: [
+    { k: 'blood', label: 'تحاليل دم', img: '../../assets/cat/lab/blood.jpg' },
+    { k: 'microscope', label: 'ميكروسكوب', img: '../../assets/cat/lab/microscope.jpg' },
+    { k: 'chemistry', label: 'كيمياء', img: '../../assets/cat/lab/chemistry.jpg' },
+    { k: 'sample', label: 'سحب عينات', img: '../../assets/cat/lab/sample.jpg' },
+    { k: 'results', label: 'نتائج', img: '../../assets/cat/lab/results.jpg' },
+  ],
+
  "slug": "lab",
  "name": "معمل تحاليل برو",
  demoName: 'معمل التحاليل',

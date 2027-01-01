@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/nursery.jpg',
+  cats: [
+    { k: 'infants', label: 'رضع', img: '../../assets/cat/nursery/infants.jpg' },
+    { k: 'play', label: 'لعب', img: '../../assets/cat/nursery/play.jpg' },
+    { k: 'learning', label: 'أنشطة', img: '../../assets/cat/nursery/learning.jpg' },
+    { k: 'meals', label: 'أكل', img: '../../assets/cat/nursery/meals.jpg' },
+    { k: 'outdoor', label: 'لعب خارجي', img: '../../assets/cat/nursery/outdoor.jpg' },
+  ],
+
  "slug": "nursery",
  "name": "حضانة برو", "demoName": "حضانة النجوم",
  "sub": "أطفال وحضور واشتراك شهري من الموبايل",
