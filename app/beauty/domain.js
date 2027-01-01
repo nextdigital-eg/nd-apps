@@ -128,7 +128,7 @@ window.DOMAIN = {
    }
   ],
   "sales": [],
-  "att": [],
+  "att": [{"r": 0, "daysAgo": 0}, {"r": 1, "daysAgo": 0}, {"r": 2, "daysAgo": 0}],
   "mods": {
    "appts": [
     {
