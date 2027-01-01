@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/usedphones.jpg',
+  cats: [
+    { k: 'buy', label: 'شراء', img: '../../assets/cat/usedphones/buy.jpg' },
+    { k: 'sell', label: 'بيع', img: '../../assets/cat/usedphones/sell.jpg' },
+    { k: 'warranty', label: 'ضمان', img: '../../assets/cat/usedphones/warranty.jpg' },
+    { k: 'tradein', label: 'استبدال', img: '../../assets/cat/usedphones/tradein.jpg' },
+    { k: 'chargers', label: 'شواحن', img: '../../assets/cat/usedphones/chargers.jpg' },
+  ],
+
  "slug": "usedphones",
  "name": "موبايلات مستعملة برو",
  demoName: 'موبايلات مستعملة',

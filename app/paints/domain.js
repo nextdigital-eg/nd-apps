@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/paints.jpg',
+  cats: [
+    { k: 'colors', label: 'ألوان', img: '../../assets/cat/paints/colors.jpg' },
+    { k: 'interior', label: 'دهانات داخلية', img: '../../assets/cat/paints/interior.jpg' },
+    { k: 'exterior', label: 'واجهات', img: '../../assets/cat/paints/exterior.jpg' },
+    { k: 'tools', label: 'أدوات', img: '../../assets/cat/paints/tools.jpg' },
+    { k: 'mixing', label: 'خلط ألوان', img: '../../assets/cat/paints/mixing.jpg' },
+  ],
+
  "slug": "paints",
  "name": "دهانات وورق حائط برو",
  demoName: 'دهانات الألوان',

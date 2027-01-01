@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/mobile.jpg',
+  cats: [
+    { k: 'phones', label: 'موبايلات', img: '../../assets/cat/mobile/phones.jpg' },
+    { k: 'chargers', label: 'شواحن وإكسسوارات', img: '../../assets/cat/mobile/chargers.jpg' },
+    { k: 'repair', label: 'صيانة', img: '../../assets/cat/mobile/repair.jpg' },
+    { k: 'screens', label: 'شاشات', img: '../../assets/cat/mobile/screens.jpg' },
+  ],
+
  "slug": "mobile",
  "name": "موبايلات برو",
  demoName: 'موبايلات المصرية',

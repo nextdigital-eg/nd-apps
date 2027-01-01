@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/tailor.jpg',
+  cats: [
+    { k: 'suits', label: 'بدل', img: '../../assets/cat/tailor/suits.jpg' },
+    { k: 'dresses', label: 'فساتين', img: '../../assets/cat/tailor/dresses.jpg' },
+    { k: 'measure', label: 'قياسات', img: '../../assets/cat/tailor/measure.jpg' },
+    { k: 'alterations', label: 'تعديلات', img: '../../assets/cat/tailor/alterations.jpg' },
+    { k: 'fabrics', label: 'أقمشة', img: '../../assets/cat/tailor/fabrics.jpg' },
+  ],
+
  "slug": "tailor",
  "name": "Omnex Tailor",
  "demoName": "مشغل الحرية",

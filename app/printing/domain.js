@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/printing.jpg',
+  cats: [
+    { k: 'cards', label: 'كروت', img: '../../assets/cat/printing/cards.jpg' },
+    { k: 'banners', label: 'بانرات', img: '../../assets/cat/printing/banners.jpg' },
+    { k: 'stickers', label: 'استيكرات', img: '../../assets/cat/printing/stickers.jpg' },
+    { k: 'packaging', label: 'تغليف', img: '../../assets/cat/printing/packaging.jpg' },
+    { k: 'copies', label: 'تصوير', img: '../../assets/cat/printing/copies.jpg' },
+  ],
+
  "slug": "printing",
  "name": "مطبعة برو",
  demoName: 'مطبعة الإتقان',
