@@ -208,3 +208,6 @@ footer p{font-size:13.5px;margin:6px 0}
 
 /* الاسم العربي تحت العلامة */
 .brand-ar{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px;letter-spacing:0}
+
+/* مصغّرة صف الصنف: صورة لو الصنف ليه صورة — عشان تبان في كل التطبيقات */
+.row-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 46px;background:#eef1f5}

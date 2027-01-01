@@ -5,6 +5,7 @@ window.DOMAIN = {
  "name": "مطعم برو",
  demoName: 'مطعم البحر',
  "sub": "أصناف ومبيعات يومية من الموبايل",
+ "hero": "../../assets/food/restaurant/hero.jpg",
  "brand": "#c2410c",
  "brandDark": "#9a3412",
  "brandSoft": "#ffedd5",
@@ -87,6 +88,7 @@ window.DOMAIN = {
   "records": [
    {
     "name": "كشري كبير",
+    "img": "../../assets/food/restaurant/koshary-big.jpg",
     "price": 55,
     "cost": 32,
     "qty": 40,
@@ -94,6 +96,7 @@ window.DOMAIN = {
    },
    {
     "name": "كشري صغير",
+    "img": "../../assets/food/restaurant/koshary-small.jpg",
     "price": 40,
     "cost": 22,
     "qty": 40,
@@ -101,6 +104,7 @@ window.DOMAIN = {
    },
    {
     "name": "شاورما فراخ",
+    "img": "../../assets/food/restaurant/shawarma-chicken.jpg",
     "price": 95,
     "cost": 62,
     "qty": 25,
@@ -108,6 +112,7 @@ window.DOMAIN = {
    },
    {
     "name": "شاورما لحمة",
+    "img": "../../assets/food/restaurant/shawarma-meat.jpg",
     "price": 120,
     "cost": 85,
     "qty": 18,
@@ -115,6 +120,7 @@ window.DOMAIN = {
    },
    {
     "name": "برجر دوبل",
+    "img": "../../assets/food/restaurant/burger.jpg",
     "price": 140,
     "cost": 95,
     "qty": 12,
@@ -122,6 +128,7 @@ window.DOMAIN = {
    },
    {
     "name": "فراخ مشوية ربع",
+    "img": "../../assets/food/restaurant/grilled-chicken.jpg",
     "price": 130,
     "cost": 92,
     "qty": 20,
@@ -129,6 +136,7 @@ window.DOMAIN = {
    },
    {
     "name": "بطاطس مقلية",
+    "img": "../../assets/food/restaurant/fries.jpg",
     "price": 35,
     "cost": 15,
     "qty": 30,
@@ -136,6 +144,7 @@ window.DOMAIN = {
    },
    {
     "name": "سلطة كبيرة",
+    "img": "../../assets/food/restaurant/salad.jpg",
     "price": 30,
     "cost": 12,
     "qty": 4,
@@ -143,6 +152,7 @@ window.DOMAIN = {
    },
    {
     "name": "مياه 600 مل",
+    "img": "../../assets/food/restaurant/water.jpg",
     "price": 10,
     "cost": 5,
     "qty": 60,
@@ -150,6 +160,7 @@ window.DOMAIN = {
    },
    {
     "name": "بيبسي كانز",
+    "img": "../../assets/food/restaurant/soda.jpg",
     "price": 20,
     "cost": 12,
     "qty": 0,
