@@ -1,6 +1,6 @@
 {
-  "name": "محاسب برو — عملاء واشتراك شهري وتحصيل من الموبايل",
-  "short_name": "محاسب برو",
+  "name": "Omnex Accounting — محاسب برو — عملاء واشتراكات وإقرارات ومستندات",
+  "short_name": "Omnex Accounting",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
