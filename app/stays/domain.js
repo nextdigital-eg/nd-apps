@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "stays",
- "name": "مصيف برو",
+ "name": "Omnex Stays",
  "demoName": "شاليهات الأمل",
- "sub": "شاليهات ووحدات إيجار بالليلة والمواسم",
+ "sub": "مصيف برو — شاليهات ووحدات إيجار بالليلة والمواسم",
  "brand": "#0e7490",
  "brandDark": "#155e75",
  "brandSoft": "#cffafe",
