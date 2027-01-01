@@ -42,7 +42,7 @@ function subOf(r) {
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
   if (hasStock() && isStockMod()) parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
   else { var f = feeField(); if (f && num(r[f.k]) > 0) parts.push(f.label + ' ' + money(r[f.k])); }
-  return parts.join(' · ') || '—';
+  return parts.join(' · ');
 }
 
 /* ---------- أيقونات الموديولات والتابات ----------
@@ -723,8 +723,8 @@ function viewMore() {
   var h = licCard();
   h += '<div class="sec"><div class="sec-head"><h2>بيانات ' + esc(D().name) + '</h2></div><div class="card">' +
     '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(s.name || D().name) + '</span></div>' +
-    '<div class="kv"><span class="k">الموبايل</span><span class="v mono">' + esc(s.phone || '—') + '</span></div>' +
-    '<div class="kv"><span class="k">العنوان</span><span class="v">' + esc(s.address || '—') + '</span></div>' +
+    '<div class="kv"><span class="k">الموبايل</span><span class="v mono">' + esc(s.phone || 'مش متسجل') + '</span></div>' +
+    '<div class="kv"><span class="k">العنوان</span><span class="v">' + esc(s.address || 'مش متسجل') + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn block" data-a="edit-shop" type="button">تعديل البيانات</button></div></div></div>';
   /* أقسام الشغل: كل موديول في التطبيق له طريق من هنا — حتى اللي مش في التابات */
   h += '<div class="sec"><div class="sec-head"><h2>أقسام الشغل</h2><span class="hint">' + arNum(MODS().length) + '</span></div><div class="card tight">' + MODS().map(function (m) {
