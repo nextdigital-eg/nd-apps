@@ -205,3 +205,6 @@ footer p{font-size:13.5px;margin:6px 0}
 .try-steps .exp{color:#64748b;font-size:13.5px}
 .try-steps a{color:#0f6b52;font-weight:700}
 
+
+/* الاسم العربي تحت العلامة */
+.brand-ar{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px;letter-spacing:0}
