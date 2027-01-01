@@ -379,12 +379,3 @@ body.en .sec-head h2 { font-size: 15px; }
 .stat-grid:has(> .stat:nth-child(3):last-child) .stat .k{font-size:10.5px;line-height:1.3;min-height:0}
 .stat-grid:has(> .stat:nth-child(3):last-child) .stat .v{font-size:17px;letter-spacing:0}
 .stat-grid:has(> .stat:nth-child(3):last-child) .stat .v .trend{font-size:10px}
-
-/* ---------- الهيرو: صورة حقيقية + بالِت المحل ---------- */
-.hero-band{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;height:148px;background:var(--brand,#0f766e)}
-.hero-img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62) 100%)}
-.hero-tx{position:absolute;inset-inline:14px;bottom:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.hero-n{font-size:19px;font-weight:800;line-height:1.25}
-.hero-s{font-size:12px;opacity:.92;margin-top:2px}
-@media(min-width:900px){.hero-band{height:190px}}

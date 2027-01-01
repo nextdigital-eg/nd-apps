@@ -5,7 +5,6 @@ window.DOMAIN = {
  "name": "مطعم برو",
  demoName: 'مطعم البحر',
  "sub": "أصناف ومبيعات يومية من الموبايل",
- hero: '../../assets/food/restaurant/restaurant-1.jpg',
  "brand": "#c2410c",
  "brandDark": "#9a3412",
  "brandSoft": "#ffedd5",

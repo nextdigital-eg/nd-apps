@@ -5,7 +5,6 @@ window.DOMAIN = {
  "name": "كافيه برو",
  demoName: 'كافيه النخيل',
  "sub": "مشروبات وأصناف ومبيعات من الموبايل",
- hero: '../../assets/food/cafe/cafe-1.jpg',
  "brand": "#7c2d12",
  "brandDark": "#5c2109",
  "brandSoft": "#ffedd5",
