@@ -34,6 +34,7 @@ function recSheet(mod, r) {
   var itf = (mfields(mod) || []).filter(function (f) { return f.type === 'items'; })[0];
   window.__ITEMS = itf ? (Array.isArray(r && r[itf.k]) ? r[itf.k].map(function (x) { return Object.assign({}, x); }) : []) : [];
   return openSheet(sheetHead(isNew ? mod.one + ' جديد' : 'تعديل ' + mod.one) +
+    (typeof photoFieldHTML === 'function' ? photoFieldHTML(r) : '') +
     mfields(mod).map(function (f) { return fieldInput(f, r, mod); }).join('') +
     (typeof branchFieldHTML === 'function' ? branchFieldHTML(r) : '') +
     '<div id="rec-msg" class="hintline" role="alert" aria-live="polite"></div>' +
@@ -207,3 +208,71 @@ function langSheet() {
     '<button class="btn block' + (langNow() === 'en' ? ' primary' : '') + '" data-a="lang-set" data-v="en" type="button">English</button></div>' +
     '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">إغلاق</button></div>', 'اللغة');
 }
+
+/* ===== صورة الصنف: صاحب المحل يرفعها بنفسه من لوحته =====
+   بتتصغّر لـ900px وبتتحفظ جوه التطبيق (dataURL) — مفيش سيرفر ومفيش حساب. */
+function photoFieldHTML(r) {
+  if (!r || !r.id) return '';
+  var img = r.img || '';
+  return '<div class="field"><label>صورة الصنف</label><div class="it-photo">' +
+    (img ? '<img src="' + attr(img) + '" alt="" class="it-photo-img">' : '<span class="it-photo-ph">مفيش صورة</span>') +
+    '<input id="it-photo-file" type="file" accept="image/*" class="sr">' +
+    '<button class="btn sm" data-a="photo-pick" type="button">' + (img ? 'غيّر الصورة' : 'اختار صورة') + '</button>' +
+    (img ? '<button class="btn sm danger" data-a="photo-clear" type="button">امسح الصورة</button>' : '') +
+    '</div><div class="hintline">صورة واحدة للصنف — بتتصغّر لوحدها وبتتحفظ مع بيانات المحل.</div></div>';
+}
+(function () {
+  function sheetRec() {
+    var sv = document.querySelector('[data-a="save-rec"]');
+    if (!sv) return null;
+    var id = sv.getAttribute('data-id') || '', mk = sv.getAttribute('data-mod') || '';
+    if (!id || !mk) return null;
+    try { return { id: id, mk: mk, r: mrec(mk, id) }; } catch (e) { return null; }
+  }
+  function repaint(sv) {
+    var f = document.getElementById('it-photo-file');
+    if (f) { var box = f.parentNode; if (box) box.innerHTML = photoFieldHTML(sv.r); }
+  }
+  function shrink(file, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var w = im.width, h = im.height, mx = 900;
+        if (w > mx || h > mx) { var k = Math.min(mx / w, mx / h); w = Math.round(w * k); h = Math.round(h * k); }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        var out = '';
+        try { out = c.toDataURL('image/jpeg', 0.82); } catch (e) { out = String(fr.result || ''); }
+        cb(out);
+      };
+      im.onerror = function () { cb(''); };
+      im.src = String(fr.result || '');
+    };
+    fr.onerror = function () { cb(''); };
+    fr.readAsDataURL(file);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-a="photo-pick"],[data-a="photo-clear"]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var hit = sheetRec(); if (!hit || !hit.r) { if (typeof toast === 'function') toast('احفظ السجل الأول وبعدها ضيف الصورة', true); return; }
+    var a = b.getAttribute('data-a');
+    if (a === 'photo-clear') { delete hit.r.img; if (typeof save === 'function') save(); if (typeof render === 'function') render(); repaint(hit); if (typeof toast === 'function') toast('الصورة اتشالت'); return; }
+    var fi = document.getElementById('it-photo-file');
+    if (fi) fi.click();
+  }, true);
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || el.id !== 'it-photo-file' || !el.files || !el.files[0]) return;
+    var hit = sheetRec(); if (!hit || !hit.r) return;
+    shrink(el.files[0], function (data) {
+      if (!data) { if (typeof toast === 'function') toast('الصورة مش مقروءة — جرّب صورة تانية', true); return; }
+      hit.r.img = data;
+      if (typeof save === 'function') save();
+      if (typeof render === 'function') render();
+      repaint(hit);
+      if (typeof toast === 'function') toast('الصورة اتحفظت');
+    });
+  }, true);
+})();
