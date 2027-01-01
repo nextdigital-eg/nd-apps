@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "trade",
- "name": "استيراد وتصدير برو",
+ "name": "Omnex Trade",
  "demoName": "النيل للتجارة الدولية",
- "sub": "شحنات ومستندات وعملاء وموردين",
+ "sub": "استيراد وتصدير برو — شحنات ومستندات وعملاء وموردين",
  "brand": "#1e3a8a",
  "brandDark": "#172554",
  "brandSoft": "#dbeafe",
