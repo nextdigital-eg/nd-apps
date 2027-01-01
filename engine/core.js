@@ -1072,6 +1072,20 @@ function download(name, data, mime) {
 /* ============================================================
    الثيم: لون المحل + شعار + وضع ليلي — محفوظ في الإعدادات
    ============================================================ */
+/* ---------- هيرو بصورة حقيقية ----------
+   الصورة من بيانات التطبيق (`hero`). مفيش صورة = مفيش هيرو. */
+function heroBand() {
+  var d = (typeof D === 'function') ? (D() || {}) : {};
+  var s = (typeof DB !== 'undefined' && DB && DB.settings) ? DB.settings : {};
+  var img = d.hero || '';
+  if (!img) return '';
+  var name = s.name || d.demoName || d.name || '';
+  return '<div class="hero-band">' +
+    '<img class="hero-img" src="' + attr(img) + '" alt="" loading="eager">' +
+    '<div class="hero-ov"></div>' +
+    '<div class="hero-tx"><div class="hero-n">' + esc(name) + '</div><div class="hero-s">' + esc(d.sub || '') + '</div></div>' +
+    '</div>';
+}
 function themeCfg() {
   var t = (DB && DB.settings && DB.settings.theme) || {};
   return { c: String(t.c || ''), dark: !!t.dark, logo: String(t.logo || '') };
