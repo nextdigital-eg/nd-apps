@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "halls",
- "name": "قاعات برو",
+ "name": "Omnex Halls",
  "demoName": "قاعة الأفراح الكبرى",
- "sub": "قاعات ومناسبات وحجز وعربون وباقات",
+ "sub": "قاعات برو — قاعات ومناسبات وحجز وعربون وباقات",
  "brand": "#be123c",
  "brandDark": "#9f1239",
  "brandSoft": "#ffe4e6",
