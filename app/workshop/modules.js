@@ -167,7 +167,7 @@ function rowSub(m, r) {
     else if (f.type === 'tel' && r[f.k]) parts.push(String(r[f.k]));
   });
   if (m.price && num(r[m.price])) parts.push(m.priceLabel + ' ' + money(r[m.price]));
-  return parts.join(' · ') || '—';
+  return parts.join(' · ');
 }
 
 /* ---------- عرض قائمة ---------- */
