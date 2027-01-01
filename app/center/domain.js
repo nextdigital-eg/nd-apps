@@ -934,55 +934,23 @@ window.DOMAIN = {
   }
  ],
  "sales": [],
- "att": [
-  {
-   "r": 0
-  },
-  {
-   "r": 1
-  },
-  {
-   "r": 2
-  },
-  {
-   "r": 3
-  },
-  {
-   "r": 4
-  },
-  {
-   "r": 5
-  },
-  {
-   "r": 0,
-   "daysAgo": 1
-  },
-  {
-   "r": 1,
-   "daysAgo": 1
-  },
-  {
-   "r": 2,
-   "daysAgo": 1
-  },
-  {
-   "r": 3,
-   "daysAgo": 1
-  }
- ],
+ "att": [{"r": 0}, {"r": 1}, {"r": 2}, {"r": 3}, {"r": 4}, {"r": 5}, {"r": 6}, {"r": 7}, {"r": 8}, {"r": 9}, {"r": 0, "daysAgo": 1}, {"r": 1, "daysAgo": 1}, {"r": 3, "daysAgo": 1}, {"r": 4, "daysAgo": 1}, {"r": 5, "daysAgo": 1}, {"r": 6, "daysAgo": 1}, {"r": 7, "daysAgo": 1}, {"r": 8, "daysAgo": 1}, {"r": 9, "daysAgo": 1}, {"r": 0, "daysAgo": 2}, {"r": 1, "daysAgo": 2}, {"r": 2, "daysAgo": 2}, {"r": 3, "daysAgo": 2}, {"r": 4, "daysAgo": 2}, {"r": 6, "daysAgo": 2}, {"r": 7, "daysAgo": 2}, {"r": 8, "daysAgo": 2}, {"r": 9, "daysAgo": 2}, {"r": 0, "daysAgo": 3}, {"r": 1, "daysAgo": 3}, {"r": 2, "daysAgo": 3}, {"r": 3, "daysAgo": 3}, {"r": 4, "daysAgo": 3}, {"r": 5, "daysAgo": 3}, {"r": 6, "daysAgo": 3}, {"r": 7, "daysAgo": 3}, {"r": 9, "daysAgo": 3}, {"r": 0, "daysAgo": 4}, {"r": 2, "daysAgo": 4}, {"r": 3, "daysAgo": 4}, {"r": 4, "daysAgo": 4}, {"r": 5, "daysAgo": 4}, {"r": 6, "daysAgo": 4}, {"r": 8, "daysAgo": 4}, {"r": 9, "daysAgo": 4}, {"r": 0, "daysAgo": 5}, {"r": 1, "daysAgo": 5}, {"r": 2, "daysAgo": 5}, {"r": 3, "daysAgo": 5}, {"r": 5, "daysAgo": 5}, {"r": 6, "daysAgo": 5}, {"r": 7, "daysAgo": 5}, {"r": 8, "daysAgo": 5}, {"r": 3, "daysAgo": 2, "s": "absent"}, {"r": 6, "daysAgo": 3, "s": "absent"}],
  "mods": {
   "groups": [
    {
     "name": "أولى ثانوي — سبت",
-    "fee": 300
+    "fee": 300,
+    "capacity": 28
    },
    {
     "name": "تانية ثانوي — أحد",
-    "fee": 350
+    "fee": 350,
+    "capacity": 25
    },
    {
     "name": "ثالثة ثانوي — جمعة",
-    "fee": 400
+    "fee": 400,
+    "capacity": 24
    }
   ]
  }
@@ -1022,7 +990,8 @@ window.DOMAIN = {
         { k: 'name', label: 'اسم المجموعة', type: 'text', req: true },
         { k: 'days', label: 'الأيام', type: 'text' },
         { k: 'time', label: 'الميعاد', type: 'text' },
-        { k: 'fee', label: 'الشهرية', type: 'num', money: true }
+        { k: 'fee', label: 'الشهرية', type: 'num', money: true },
+        { k: 'capacity', label: 'السعة (عدد الطلبة)', type: 'num' }
       ]
     }
   ],

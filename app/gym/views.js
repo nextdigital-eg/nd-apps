@@ -285,7 +285,8 @@ var TAB_ICON = {
   rep: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   alert: 'M12 3l9 16H3zM12 9v5M12 17h.01',
   more: 'M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01',
-  sell: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2'
+  sell: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2M18 20a1 1 0 100-2 1 1 0 000 2',
+  pay: 'M3 7h18v10H3zM3 11h18M7 15h4'
 };
 /* أرقام كروت الإحصاء: لاتينية — ١ و٠ العربي-هندي بيتقروا شرطة/نقطة في الكارت الكبير */
 function statNum(v) { return groupNum(Math.round(num(v) * 100) / 100); }
@@ -440,10 +441,38 @@ function tabDefs() {
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
+  out.push({ k: 'pay', label: 'الدفعات', icon: TAB_ICON.pay });
   if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: TAB_ICON.more });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return dedupeTabIcons(out);
+}
+
+/* ---------- الدفعات: كل اللي دخل الخزنة في مكان واحد ---------- */
+function viewPay() {
+  var pays = (DB.payments || []).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  var today = todayISO(), month = today.slice(0, 7), i, sumT = 0, sumM = 0;
+  for (i = 0; i < pays.length; i++) {
+    var d = String(pays[i].date || '');
+    if (d === today) sumT += num(pays[i].amount);
+    if (d.slice(0, 7) === month) sumM += num(pays[i].amount);
+  }
+  var tk = titleKey();
+  var h = '<div class="sec"><div class="sec-head"><h2>الدفعات</h2><span class="hint">' + arNum(pays.length) + '</span></div>' +
+    '<div class="card"><div class="kv"><span class="k">محصل النهاردة</span><span class="v mono">' + money(sumT) + '</span></div>' +
+    '<div class="kv"><span class="k">محصل الشهر</span><span class="v mono">' + money(sumM) + '</span></div>' +
+    '<div class="kv"><span class="k">متأخرات لسه</span><span class="v mono">' + money(typeof duesTotal === 'function' ? duesTotal() : 0) + '</span></div></div></div>';
+  h += '<div class="sec"><div class="sec-head"><h2>آخر الدفعات</h2><span class="hint">' + arNum(Math.min(pays.length, 60)) + '</span></div><div class="card tight">' +
+    (pays.length ? pays.slice(0, 60).map(function (p) {
+      var r = rec(p.recId) || {};
+      return '<div class="list-row" data-a="open-rec" data-id="' + attr(p.recId) + '" data-mod="' + attr((D().record || {}).key) + '">' +
+        '<div class="l-main"><div class="l-title">' + esc(r[tk] || 'دفعة') + '</div><div class="l-sub">' + esc(prettyDate(String(p.date || '').slice(0, 10))) + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
+        '<span class="mono">' + money(p.amount) + '</span></div>';
+    }).join('') : '<div class="empty">مفيش دفعات مسجلة — أول دفعة بتتسجل من ملف العضو</div>') + '</div></div>';
+  if (typeof duesSheet === 'function') {
+    h += '<div class="sec"><div class="btn-row"><button class="btn primary block" data-a="dues-open" type="button">التحصيل والمتأخرات</button></div></div>';
+  }
+  return h;
 }
 
 /* ---------- الرئيسية ---------- */
@@ -829,6 +858,7 @@ function render(keep) {
   else if (UI.tab === 'fnb' && typeof viewFnb === 'function') v.innerHTML = viewFnb();
   else if (UI.tab === 'kds' && typeof viewKds === 'function') v.innerHTML = viewKds();
   else if (UI.tab === 'fnbrec' && typeof fnbRecipesView === 'function') v.innerHTML = fnbRecipesView();
+  else if (UI.tab === 'pay') v.innerHTML = viewPay();
   else if (UI.tab === 'sx' && typeof viewSx === 'function') v.innerHTML = viewSx();
   else if (UI.tab === 'risk' && typeof viewRisk === 'function') v.innerHTML = viewRisk();
   else if (UI.tab === 'campaigns') v.innerHTML = viewCampaigns();

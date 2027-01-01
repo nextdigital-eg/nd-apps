@@ -21,6 +21,12 @@ window.DOMAIN = {
     payments: [ { r: 0, amount: 600, daysAgo: 25 }, { r: 1, amount: 450, daysAgo: 10 }, { r: 2, amount: 300, daysAgo: 4 } ],
     att: [ { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 }, { r: 3, daysAgo: 2 }, { r: 0, daysAgo: 1 } ],
     mods: {
+      classes: [
+        { title: 'حديد — مجموعة المساء', coach: 'كابتن محمود', ago: { date: 0 }, time: '18:00', capacity: 12, price: 60, status: 'open' },
+        { title: 'كارديو — حرق دهون', coach: 'كابتن سارة', ago: { date: -1 }, time: '19:00', capacity: 15, price: 50, status: 'open' },
+        { title: 'يوغا — استرخاء', coach: 'كابتن هبة', ago: { date: -2 }, time: '10:00', capacity: 10, price: 70, status: 'open' },
+        { title: 'حديد — مجموعة الصبح', coach: 'كابتن محمود', ago: { date: 1 }, time: '08:00', capacity: 12, price: 60, status: 'done' }
+      ],
       plans: [
         { name: 'شهري', price: 300 },
         { name: '3 شهور', price: 800 },
@@ -75,6 +81,27 @@ window.DOMAIN = {
         { k: 'price', label: 'القيمة', type: 'num', money: true },
         { k: 'paid', label: 'متدفع', type: 'select', options: ['false', 'true'] },
         { k: 'status', label: 'الحالة', type: 'status' }
+      ]
+    },
+    {
+      k: 'classes', t: 'appt', label: 'الحصص', one: 'حصة',
+      title: 'title', date: 'date', price: 'price', priceLabel: 'سعر الحصة',
+      nav: true,
+      statuses: [
+        { k: 'open', label: 'مفتوحة', tone: 'active' },
+        { k: 'full', label: 'اكتملت', tone: 'booked' },
+        { k: 'done', label: 'خلصت', tone: 'done' },
+        { k: 'cancel', label: 'ملغية', tone: 'cancel' }
+      ],
+      fields: [
+        { k: 'title', label: 'اسم الحصة', type: 'text', req: true },
+        { k: 'coach', label: 'المدرب', type: 'text' },
+        { k: 'date', label: 'التاريخ', type: 'date', req: true },
+        { k: 'time', label: 'الميعاد', type: 'time', req: true },
+        { k: 'capacity', label: 'السعة', type: 'num' },
+        { k: 'price', label: 'سعر الحصة', type: 'num', money: true },
+        { k: 'status', label: 'الحالة', type: 'status' },
+        { k: 'notes', label: 'ملاحظات', type: 'note' }
       ]
     },
     {
