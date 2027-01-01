@@ -173,7 +173,7 @@
       '\nرقم الحجز: ' + rec.id;
     window.open('https://wa.me/' + CLINIC.wa + '?text=' + encodeURIComponent(text), '_blank');
     done.style.display = 'block';
-    done.innerHTML = '<b>تم الحجز ✔</b>اليوم: <span dir="ltr" style="unicode-bidi:isolate">' + rec.date.split('-').reverse().join('-') + '</span>' + ' · الموعد: ' + (label ? label.label : rec.slot) + '<br>رقم الحجز: ' + rec.id + '<br><span style="color:#475569;font-size:13px">الرسالة اتفتحت على واتساب نكست ديجيتال (نسخة تجريبية) — لو مفتحتش، اضغط زرار الواتساب في صفحة العيادة.</span>';
+    done.innerHTML = '<b>تم الحجز ✔</b>اليوم: <span dir="ltr" style="unicode-bidi:isolate">' + rec.date.split('-').reverse().join('-') + '</span>' + ' · الموعد: ' + (label ? label.label : rec.slot) + '<br>رقم الحجز: ' + rec.id + '<br><span style="color:#475569;font-size:13px">الرسالة اتفتحت على واتساب أومنكس (نسخة تجريبية) — لو مفتحتش، اضغط زرار الواتساب في صفحة العيادة.</span>';
     document.getElementById('confirm').disabled = true;
     renderSlots();
     done.scrollIntoView({ behavior: 'smooth', block: 'center' });
