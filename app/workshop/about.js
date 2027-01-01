@@ -1,6 +1,6 @@
 /* وصف التطبيق ومميزاته — بيتولد من portal/copy.json */
 (function () {
-  var C = {"what": "أمر شغل لكل عربية بحالته من الاستلام للتسليم، وبيتسجل في المبيعات لما يخلص.", "feats": ["أمر شغل لكل عربية", "حالة من الاستلام للتسليم", "حساب العميل والشغل"], "who": "لورش إصلاح السيارات والسمكرة والميكانيكا.", "price": 750, "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/services/", "what_en": "A work order per car from intake to handover, with sales recorded when it closes.", "feats_en": ["Work order per car", "Status from intake to handover", "Customer and job totals"], "who_en": "For car repair, body and mechanic workshops."};
+  var C = {"what": "أمر شغل لكل عربية بحالته من الاستلام للتسليم، وبيتسجل في المبيعات لما يخلص.", "feats": ["أمر شغل لكل عربية", "حالة من الاستلام للتسليم", "حساب العميل والشغل"], "who": "لورش إصلاح السيارات والسمكرة والميكانيكا.", "price": (typeof ND_price === 'function' ? ND_price('workshop') : 750), "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/services/", "what_en": "A work order per car from intake to handover, with sales recorded when it closes.", "feats_en": ["Work order per car", "Status from intake to handover", "Customer and job totals"], "who_en": "For car repair, body and mechanic workshops."};
   window.appAbout = function () {
     var _en = (typeof langNow === 'function') && langNow() === 'en' && C.what_en;
     var _what = _en ? C.what_en : C.what;

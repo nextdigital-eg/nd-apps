@@ -1,6 +1,6 @@
 /* وصف التطبيق ومميزاته — بيتولد من portal/copy.json */
 (function () {
-  var C = {"what": "مواعيد الأسنان بحالتها، وخطة علاج لكل مريض، وروشتة، وتذكير مراجعة، وحضور الفريق.", "feats": ["خطة علاج لكل مريض", "مواعيد وتذكير مراجعة", "روشتة وحضور فريق"], "who": "لعيادات ومراكز الأسنان.", "price": 750, "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/health/", "what_en": "Dental appointments by status, a treatment plan per patient, prescriptions, recall reminders, and team attendance.", "feats_en": ["Treatment plan per patient", "Appointments and recalls", "Prescriptions and attendance"], "who_en": "For dental clinics and centres."};
+  var C = {"what": "مواعيد الأسنان بحالتها، وخطة علاج لكل مريض، وروشتة، وتذكير مراجعة، وحضور الفريق.", "feats": ["خطة علاج لكل مريض", "مواعيد وتذكير مراجعة", "روشتة وحضور فريق"], "who": "لعيادات ومراكز الأسنان.", "price": (typeof ND_price === 'function' ? ND_price('dental') : 750), "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/health/", "what_en": "Dental appointments by status, a treatment plan per patient, prescriptions, recall reminders, and team attendance.", "feats_en": ["Treatment plan per patient", "Appointments and recalls", "Prescriptions and attendance"], "who_en": "For dental clinics and centres."};
   window.appAbout = function () {
     var _en = (typeof langNow === 'function') && langNow() === 'en' && C.what_en;
     var _what = _en ? C.what_en : C.what;

@@ -1,6 +1,6 @@
 /* وصف التطبيق ومميزاته — بيتولد من portal/copy.json */
 (function () {
-  var C = {"what": "أطفال ومجموعات، وحضور يومي، واستلام بيد مين، واشتراك شهري، وملاحظات وأحداث.", "feats": ["حضور واستلام بيد مين", "اشتراك شهري ومتأخرات", "ملاحظات وحوادث يومية"], "who": "للحضانات ورياض الأطفال.", "price": 750, "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/education/", "what_en": "Kids and groups, daily attendance, who collected each child, monthly fees, and notes and incidents.", "feats_en": ["Attendance and pickup by whom", "Monthly fees and overdue", "Daily notes and incidents"], "who_en": "For nurseries and kindergartens."};
+  var C = {"what": "أطفال ومجموعات، وحضور يومي، واستلام بيد مين، واشتراك شهري، وملاحظات وأحداث.", "feats": ["حضور واستلام بيد مين", "اشتراك شهري ومتأخرات", "ملاحظات وحوادث يومية"], "who": "للحضانات ورياض الأطفال.", "price": (typeof ND_price === 'function' ? ND_price('nursery') : 750), "order": "https://nextdigital-eg.github.io/nd-apps/portal/sector/education/", "what_en": "Kids and groups, daily attendance, who collected each child, monthly fees, and notes and incidents.", "feats_en": ["Attendance and pickup by whom", "Monthly fees and overdue", "Daily notes and incidents"], "who_en": "For nurseries and kindergartens."};
   window.appAbout = function () {
     var _en = (typeof langNow === 'function') && langNow() === 'en' && C.what_en;
     var _what = _en ? C.what_en : C.what;
