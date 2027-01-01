@@ -47,7 +47,8 @@
     var schoolDays = Object.keys(all).length;
     if (!schoolDays) return null;
     var mine = (DB.att || []).filter(function (a) { return a.date >= from && a.date <= to; });
-    var totalPresent = mine.length;
+    /* الغياب مش حضور: الصفوف اللي عليها s=absent متتحسبش */
+    var totalPresent = mine.filter(function (a) { return !a.s || a.s === 'present'; }).length;
     /* النسبة على الطلبة اللي ليهم حضور مسجّل — مش كل سجل في التطبيق */
     var who = {}; mine.forEach(function (a) { who[a.recId] = 1; });
     var students = Object.keys(who).length || 1;

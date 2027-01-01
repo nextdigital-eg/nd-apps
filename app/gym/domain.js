@@ -18,7 +18,7 @@ window.DOMAIN = {
       { name: 'هند عمر', price: 300, phone: '01512345678', daysAgo: 20, status: 'active' },
       { name: 'نسمة طارق', price: 300, phone: '01098765432', daysAgo: 6, status: 'hold' }
     ],
-    payments: [ { r: 0, amount: 600, daysAgo: 25 }, { r: 1, amount: 450, daysAgo: 10 }, { r: 2, amount: 300, daysAgo: 4 } ],
+    payments: [ { r: 0, amount: 600, daysAgo: 25 }, { r: 1, amount: 450, daysAgo: 10 }, { r: 2, amount: 300, daysAgo: 4 }, { r: 3, amount: 300, daysAgo: 0 } ],
     att: [ { r: 0, daysAgo: 0 }, { r: 1, daysAgo: 0 }, { r: 2, daysAgo: 0 }, { r: 3, daysAgo: 2 }, { r: 0, daysAgo: 1 } ],
     mods: {
       classes: [
