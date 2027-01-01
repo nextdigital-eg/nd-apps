@@ -335,7 +335,7 @@ function viewModList(m) {
       }
     } catch (e9) { extra = ''; }
     return '<div class="list-row" data-a="open-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '">' +
-      '<div class="avatar" aria-hidden="true">' + esc(avatarOf(m, r)) + '</div>' +
+      (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy">' : '<div class="avatar" aria-hidden="true">' + esc(avatarOf(m, r)) + '</div>') +
       '<div class="l-main"><div class="l-title">' + esc(rowTitle(m, r)) + '</div><div class="l-sub">' + esc(sub) + '</div></div>' +
       extra + badge + '</div>';
   }).join('') : '<div class="empty">' + (q || (UI.filter && UI.filter !== 'all') ? 'مفيش نتايج' : 'لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق') + '</div>') + '</div>';
