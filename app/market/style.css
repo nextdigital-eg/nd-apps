@@ -329,6 +329,8 @@ html[data-theme="dark"] .st.booked{background:#fbbf24;color:#3b2a00}
 .fnb-tbl.on .fnb-tbl-badge{background:var(--brand);color:#fff}
 .fnb-tbl.res .fnb-tbl-badge{background:#fdf0d8;color:#8a5b12}
 .fnb-tbl.off{opacity:.6}
+.fnb-tbl-n{font-weight:900;font-size:30px;line-height:1.1}
+.fnb-tbl-s{font-size:11.5px;color:var(--muted);text-align:center;min-height:14px}
 .fnb-tbl-lbl{font-size:11px;color:var(--muted);font-weight:700}
 .fnb-chk{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .fnb-chk:last-child{border-bottom:0}
