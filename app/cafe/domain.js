@@ -82,6 +82,7 @@ window.DOMAIN = {
   "records": [
    {
     "name": "قهوة تركي",
+    "img": "../../assets/food/cafe/beans.jpg",
     "price": 25,
     "cost": 9,
     "qty": 90,
@@ -89,6 +90,7 @@ window.DOMAIN = {
    },
    {
     "name": "إسبريسو دوبل",
+    "img": "../../assets/food/cafe/espresso.jpg",
     "price": 40,
     "cost": 14,
     "qty": 70,
@@ -96,6 +98,7 @@ window.DOMAIN = {
    },
    {
     "name": "كابتشينو",
+    "img": "../../assets/food/cafe/cappuccino.jpg",
     "price": 55,
     "cost": 22,
     "qty": 45,
@@ -103,6 +106,7 @@ window.DOMAIN = {
    },
    {
     "name": "لاتيه",
+    "img": "../../assets/food/cafe/latte.jpg",
     "price": 60,
     "cost": 25,
     "qty": 40,
@@ -117,6 +121,7 @@ window.DOMAIN = {
    },
    {
     "name": "عصير مانجو",
+    "img": "../../assets/food/cafe/iced.jpg",
     "price": 65,
     "cost": 32,
     "qty": 18,

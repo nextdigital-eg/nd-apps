@@ -388,3 +388,6 @@ body.en .sec-head h2 { font-size: 15px; }
 .hero-n{font-size:19px;font-weight:800;line-height:1.25}
 .hero-s{font-size:12px;opacity:.95;margin-top:2px}
 @media(min-width:900px){.hero-band{height:200px}}
+
+/* صورة الصنف في القايمة */
+.row-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 46px;background:#eee}
