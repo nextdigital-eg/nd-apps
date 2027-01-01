@@ -2,8 +2,8 @@
    الترحيل من `workshop.db.v1`: العملاء والعربيات وأوامر الشغل وبنودها. */
 window.DOMAIN = {
   slug: 'workshop',
-  name: 'ورشة برو', "demoName": "ورشة الأمانة",
-  sub: 'أوامر شغل وعربيات وقطع',
+  name: 'Omnex Workshop', "demoName": "ورشة الأمانة",
+  sub: 'ورشة برو — استلام عربية بالعداد وأوامر شغل وقطع غيار',
   brand: '#b45309',
   brandDark: '#92400e',
   brandSoft: '#fef3c7',
@@ -1211,6 +1211,17 @@ window.DOMAIN = {
  "sales": [],
  "att": [],
  "mods": {
+  "contracts": [
+   { "customerName": "شريف سمير", "phone": "01020000000", "plan": "صيانة كل ٦ شهور", "price": 1200, "every": 6, "nextIn": 5, "visits": 2 },
+   { "customerName": "منى رضا", "phone": "01220275462", "plan": "عقد شامل", "price": 2400, "every": 12, "nextIn": 18, "visits": 1 },
+   { "customerName": "هبة رمضان", "phone": "01520413193", "plan": "صيانة كل سنة", "price": 900, "every": 12, "nextIn": -3, "visits": 1 }
+  ],
+  "staff": [
+   { "name": "أسطى محمد", "phone": "01099887766", "role": "ميكانيكا", "pct": 15 },
+   { "name": "أسطى سامي", "phone": "01155667788", "role": "فرامل وعفشة", "pct": 15 },
+   { "name": "أسطى وليد", "phone": "01233445566", "role": "تكييف وكهرباء", "pct": 12 },
+   { "name": "أسطى رجب", "phone": "01000223344", "role": "سمكرة ودهان", "pct": 18 }
+  ],
   "procs": [
    {
     "name": "صيانة دورية",
@@ -1539,6 +1550,7 @@ window.DOMAIN = {
         { k: 'no', label: 'رقم أمر الشغل', type: 'text', no: true },
         { k: 'items', label: 'البنود (قطع + مصنعية)', type: 'items' },
         { k: 'engineer', label: 'المهندس المسؤول', type: 'text' },
+        { k: 'km', label: 'العداد عند الدخول (كم)', type: 'num' },
         { k: 'nextService', label: 'تذكير الصيانة الجاية', type: 'date' },
         { k: 'parts', label: 'القطع المستخدمة', type: 'note' },
         { k: 'status', label: 'الحالة', type: 'status' }
@@ -1572,6 +1584,26 @@ window.DOMAIN = {
         { k: 'cost', label: 'التكلفة', type: 'num', money: true },
         { k: 'qty', label: 'المتاح', type: 'num' },
         { k: 'min', label: 'الحد الأدنى', type: 'num' }
+      ]
+    },
+    {
+      k: 'contracts', t: 'contract', label: 'عقود الصيانة', one: 'عقد',
+      title: 'customerName', every: 6, nav: false,
+      fields: [
+        { k: 'customerName', label: 'العميل', type: 'text', req: true },
+        { k: 'phone', label: 'الموبايل', type: 'tel' },
+        { k: 'plan', label: 'نوع العقد', type: 'select', options: ['صيانة كل ٦ شهور', 'صيانة كل سنة', 'عقد شامل'] },
+        { k: 'price', label: 'قيمة العقد', type: 'num', money: true }
+      ]
+    },
+    {
+      k: 'staff', t: 'staff', label: 'الفنيين', one: 'فني',
+      title: 'name', nav: false,
+      fields: [
+        { k: 'name', label: 'الاسم', type: 'text', req: true },
+        { k: 'phone', label: 'الموبايل', type: 'tel' },
+        { k: 'role', label: 'التخصص' },
+        { k: 'pct', label: 'نسبة الفني %', type: 'num' }
       ]
     }
   ],
