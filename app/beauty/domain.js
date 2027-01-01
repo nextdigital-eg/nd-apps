@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/beauty.jpg',
+  cats: [
+    { k: 'skincare', label: 'عناية بالبشرة', img: '../../assets/cat/beauty/skincare.jpg' },
+    { k: 'makeup', label: 'مكياج', img: '../../assets/cat/beauty/makeup.jpg' },
+    { k: 'nails', label: 'أظافر', img: '../../assets/cat/beauty/nails.jpg' },
+    { k: 'lashes', label: 'رموش وحواجب', img: '../../assets/cat/beauty/lashes.jpg' },
+    { k: 'waxing', label: 'إزالة شعر', img: '../../assets/cat/beauty/waxing.jpg' }
+  ],
+
  /* كرت العناية: 6 أختام = جلسة عناية مجانية (QR) */
  "loyalty": { "enabled": true, "label": "كرت العناية", "kind": "stamps", "target": 6, "reward": "جلسة عناية مجانية" },
  "slug": "beauty",

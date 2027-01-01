@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/perfume.jpg',
+  cats: [
+    { k: 'men', label: 'عطور رجالي', img: '../../assets/cat/perfume/men.jpg' },
+    { k: 'women', label: 'عطور حريمي', img: '../../assets/cat/perfume/women.jpg' },
+    { k: 'oud', label: 'بخور وعود', img: '../../assets/cat/perfume/oud.jpg' },
+    { k: 'care', label: 'عناية', img: '../../assets/cat/perfume/care.jpg' },
+    { k: 'gifts', label: 'علب هدايا عطور', img: '../../assets/cat/perfume/gifts.jpg' }
+  ],
+
  "slug": "perfume",
  "name": "عطور برو",
  demoName: 'عطور الشرق',

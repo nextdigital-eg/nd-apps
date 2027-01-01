@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/optician.jpg',
+  cats: [
+    { k: 'medical', label: 'نظارات طبية', img: '../../assets/cat/optician/medical.jpg' },
+    { k: 'sun', label: 'نظارات شمسية', img: '../../assets/cat/optician/sun.jpg' },
+    { k: 'lenses', label: 'عدسات لاصقة', img: '../../assets/cat/optician/lenses.jpg' },
+    { k: 'exam', label: 'فحص نظر', img: '../../assets/cat/optician/exam.jpg' },
+    { k: 'frames', label: 'إطارات', img: '../../assets/cat/optician/frames.jpg' }
+  ],
+
  "slug": "optician",
  "name": "نظارات برو",
  demoName: 'نظارات الرؤية',

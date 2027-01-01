@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/shoes.jpg',
+  cats: [
+    { k: 'sneakers', label: 'سنيكرز', img: '../../assets/cat/shoes/sneakers.jpg' },
+    { k: 'leather', label: 'أحذية جلد', img: '../../assets/cat/shoes/leather.jpg' },
+    { k: 'women', label: 'أحذية حريمي', img: '../../assets/cat/shoes/women.jpg' },
+    { k: 'bags', label: 'شنط', img: '../../assets/cat/shoes/bags.jpg' }
+  ],
+
  "slug": "shoes",
  "name": "أحذية وحقائب برو",
  demoName: 'أحذية الخطوة',

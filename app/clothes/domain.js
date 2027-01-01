@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/clothes.jpg',
+  cats: [
+    { k: 'men', label: 'ملابس رجالي', img: '../../assets/cat/clothes/men.jpg' },
+    { k: 'women', label: 'ملابس حريمي', img: '../../assets/cat/clothes/women.jpg' },
+    { k: 'kids', label: 'ملابس أطفال', img: '../../assets/cat/clothes/kids.jpg' },
+    { k: 'bags', label: 'شنط وإكسسوارات', img: '../../assets/cat/clothes/bags.jpg' },
+    { k: 'denim', label: 'جينز وبانطلون', img: '../../assets/cat/clothes/denim.jpg' }
+  ],
+
  "slug": "clothes",
  "name": "ملابس برو",
  demoName: 'ملابس الأزياء',

@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/gold.jpg',
+  cats: [
+    { k: 'gold', label: 'مصوغات ذهب', img: '../../assets/cat/gold/gold.jpg' },
+    { k: 'sets', label: 'أطقم زفاف', img: '../../assets/cat/gold/sets.jpg' },
+    { k: 'rings', label: 'خواتم', img: '../../assets/cat/gold/rings.jpg' },
+    { k: 'silver', label: 'فضة', img: '../../assets/cat/gold/silver.jpg' },
+    { k: 'watches', label: 'ساعات', img: '../../assets/cat/gold/watches.jpg' }
+  ],
+
  "slug": "gold",
  "name": "Omnex Gold",
  "demoName": "مجوهرات النيل",

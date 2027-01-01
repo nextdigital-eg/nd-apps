@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/spa.jpg',
+  cats: [
+    { k: 'massage', label: 'مساج', img: '../../assets/cat/spa/massage.jpg' },
+    { k: 'sauna', label: 'ساونا وبخار', img: '../../assets/cat/spa/sauna.jpg' },
+    { k: 'moroccan', label: 'حمام مغربي', img: '../../assets/cat/spa/moroccan.jpg' },
+    { k: 'facial', label: 'عناية بالوجه', img: '../../assets/cat/spa/facial.jpg' },
+    { k: 'relax', label: 'استرخاء', img: '../../assets/cat/spa/relax.jpg' }
+  ],
+
  "slug": "spa",
  "name": "Omnex Spa",
  "demoName": "سبا الياسمين",

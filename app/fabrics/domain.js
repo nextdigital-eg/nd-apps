@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/fabrics.jpg',
+  cats: [
+    { k: 'cotton', label: 'أقمشة قطن', img: '../../assets/cat/fabrics/cotton.jpg' },
+    { k: 'silk', label: 'حرير', img: '../../assets/cat/fabrics/silk.jpg' },
+    { k: 'curtains', label: 'ستائر', img: '../../assets/cat/fabrics/curtains.jpg' },
+    { k: 'suits', label: 'أقمشة رجالي', img: '../../assets/cat/fabrics/suits.jpg' },
+    { k: 'summer', label: 'أقمشة صيفي', img: '../../assets/cat/fabrics/summer.jpg' }
+  ],
+
  "slug": "fabrics",
  "name": "أقمشة برو",
  demoName: 'أقمشة الحرير',

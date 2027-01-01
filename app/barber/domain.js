@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/barber.jpg',
+  cats: [
+    { k: 'haircut', label: 'حلاقة شعر', img: '../../assets/cat/barber/haircut.jpg' },
+    { k: 'beard', label: 'لحية وتحديد', img: '../../assets/cat/barber/beard.jpg' },
+    { k: 'styling', label: 'تصفيف', img: '../../assets/cat/barber/styling.jpg' },
+    { k: 'skincare', label: 'عناية بالبشرة', img: '../../assets/cat/barber/skincare.jpg' },
+    { k: 'tools', label: 'أدوات حلاقة', img: '../../assets/cat/barber/tools.jpg' }
+  ],
+
  /* كرت الحلاقة: 8 أختام = حلاقة مجانية (QR) */
  "loyalty": { "enabled": true, "label": "كرت الحلاقة", "kind": "stamps", "target": 8, "reward": "حلاقة مجانية" },
  "slug": "barber",

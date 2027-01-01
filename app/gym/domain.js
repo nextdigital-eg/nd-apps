@@ -1,6 +1,15 @@
 /* جيم برو — على محرّك المصنع v2.
    الترحيل من `gym.db.v1`: الأعضاء والخطط والاشتراكات والحضور (check-in) والدفعات. */
 window.DOMAIN = {
+  hero: '../../assets/hero/gym.jpg',
+  cats: [
+    { k: 'machines', label: 'أجهزة تمرين', img: '../../assets/cat/gym/machines.jpg' },
+    { k: 'freeweights', label: 'أوزان حرة', img: '../../assets/cat/gym/freeweights.jpg' },
+    { k: 'cardio', label: 'كارديو', img: '../../assets/cat/gym/cardio.jpg' },
+    { k: 'fitness', label: 'منطقة لياقة', img: '../../assets/cat/gym/fitness.jpg' },
+    { k: 'trainer', label: 'مدرب شخصي', img: '../../assets/cat/gym/trainer.jpg' }
+  ],
+
   slug: 'gym',
   name: 'جيم برو',
   demoName: 'جيم الأبطال',
