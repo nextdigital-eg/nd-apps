@@ -15,7 +15,6 @@ window.DOMAIN = {
  "brand": "#7e22ce",
  "brandDark": "#6b21a8",
  "brandSoft": "#f3e8ff",
- "hero": "../../assets/sectors/spa/hero.jpg",
  "units": {
   "one": "عميل",
   "two": "عميلين",

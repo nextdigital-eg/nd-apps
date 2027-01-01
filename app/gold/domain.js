@@ -15,7 +15,6 @@ window.DOMAIN = {
  "brand": "#a16207",
  "brandDark": "#854d0e",
  "brandSoft": "#fef3c7",
- "hero": "../../assets/sectors/gold/hero.jpg",
  "units": {
   "one": "قطعة",
   "two": "قطعتين",

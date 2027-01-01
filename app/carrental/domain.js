@@ -6,7 +6,6 @@ window.DOMAIN = {
  "brand": "#0369a1",
  "brandDark": "#075985",
  "brandSoft": "#e0f2fe",
- "hero": "../../assets/sectors/carrental/hero.jpg",
  "units": {
   "one": "عقد",
   "two": "عقدين",

@@ -6,7 +6,6 @@ window.DOMAIN = {
  "brand": "#92400e",
  "brandDark": "#78350f",
  "brandSoft": "#fef3c7",
- "hero": "../../assets/sectors/carpenter/hero.jpg",
  "attendance": {
   "enabled": false
  },

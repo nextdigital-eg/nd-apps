@@ -6,7 +6,6 @@ window.DOMAIN = {
  "brand": "#a21caf",
  "brandDark": "#86198f",
  "brandSoft": "#fae8ff",
- "hero": "../../assets/sectors/tailor/hero.jpg",
  "units": {
   "one": "أوردر",
   "two": "أوردرين",

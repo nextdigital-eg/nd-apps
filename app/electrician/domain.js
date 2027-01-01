@@ -6,7 +6,6 @@ window.DOMAIN = {
  "brand": "#ca8a04",
  "brandDark": "#a16207",
  "brandSoft": "#fef9c3",
- "hero": "../../assets/sectors/electrician/hero.jpg",
  "attendance": {
   "enabled": false
  },

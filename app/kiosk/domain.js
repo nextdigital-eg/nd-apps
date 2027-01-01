@@ -6,7 +6,6 @@ window.DOMAIN = {
  "brand": "#dc2626",
  "brandDark": "#b91c1c",
  "brandSoft": "#fee2e2",
- "hero": "../../assets/sectors/kiosk/hero.jpg",
  "units": {
   "one": "صنف",
   "two": "صنفين",
