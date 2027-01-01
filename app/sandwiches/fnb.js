@@ -341,11 +341,20 @@ function fnbAge(iso) {
 function fnbTableCard(t) {
   var tm = fnbTablesMod();
   var bill = fnbBillForTable(t.id);
-  var stt = bill ? 'مشغولة' : String(t[tm.statusField || 'status'] || '');
-  var cls = bill ? 'on' : /محجوز/.test(stt) ? 'res' : '';
+  var stt = bill ? 'مشغولة' : String(t[tm.statusField || 'status'] || 'فاضية');
+  /* اللون من الحالة نفسها: طاولة حالتها «مشغولة» من غير فاتورة مفتوحة لازم تبان مشغولة */
+  var cls = (bill || /مشغول/.test(stt)) ? 'on' : /محجوز/.test(stt) ? 'res' : /مقفول/.test(stt) ? 'off' : 'free';
+  var full = String(mtitle(tm, t) || '');
+  /* رقم الطاولة هو البطل: «طاولة 7» بتتقري «7» كبير و«طاولة» صغيرة تحته */
+  var mnum = full.match(/^(.*?)(\d+)\s*$/);
+  var big = mnum ? mnum[2] : full;
+  var small = mnum ? mnum[1].trim() : '';
+  var seats = t.seats ? (arNum(t.seats) + ' كراسي') : '';
   return '<button class="fnb-tbl ' + cls + '" data-a="fnb-table" data-id="' + attr(t.id) + '" type="button">' +
-    '<span class="fnb-tbl-n">' + esc(mtitle(tm, t)) + '</span>' +
-    '<span class="fnb-tbl-s">' + (bill ? money(fnbBillTotal(bill)) + ' · ' + fnbAge(bill.openedAt) : esc(stt || 'فاضية')) + '</span>' +
+    '<span class="fnb-tbl-badge">' + esc(stt || 'فاضية') + '</span>' +
+    (small ? '<span class="fnb-tbl-lbl">' + esc(small) + '</span>' : '') +
+    '<span class="fnb-tbl-n">' + esc(big) + '</span>' +
+    '<span class="fnb-tbl-s">' + (bill ? money(fnbBillTotal(bill)) + ' · ' + fnbAge(bill.openedAt) : esc(seats)) + '</span>' +
     '</button>';
 }
 function viewFnb() {
