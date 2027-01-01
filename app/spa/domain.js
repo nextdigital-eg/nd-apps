@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "spa",
- "name": "سبا برو",
+ "name": "Omnex Spa",
  "demoName": "سبا الياسمين",
- "sub": "مساج وجلسات وكروت اشتراك من الموبايل",
+ "sub": "سبا برو — مساج وجلسات وكروت اشتراك من الموبايل",
  "brand": "#7e22ce",
  "brandDark": "#6b21a8",
  "brandSoft": "#f3e8ff",
