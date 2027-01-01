@@ -491,6 +491,7 @@ function attSectionHTML(m) {
 function viewHome() {
   var mods = MODS();
   var h = '';
+  if (typeof heroBand === 'function') { try { var _hb = heroBand(); if (_hb) h += '<div class="sec">' + _hb + '</div>'; } catch (e0) { } }
   /* تنبيهات حقيقية أول حاجة */
   var alerts = [];
   if (hasStock()) {
