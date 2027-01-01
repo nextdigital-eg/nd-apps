@@ -1,8 +1,8 @@
 window.DOMAIN = {
  "slug": "tailor",
- "name": "ترزي برو",
+ "name": "Omnex Tailor",
  "demoName": "مشغل الحرية",
- "sub": "مقاسات وأوردرات ومواعيد تسليم",
+ "sub": "ترزي برو — مقاسات وأوردرات ومواعيد تسليم",
  "brand": "#a21caf",
  "brandDark": "#86198f",
  "brandSoft": "#fae8ff",
