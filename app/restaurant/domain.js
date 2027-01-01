@@ -1,5 +1,5 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/restaurant.jpg',
+  hero: '../../assets/hero/hero-restaurant.jpg',
   cats: [
     { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary-big.jpg' },
     { k: 'shawarma', label: 'شاورما', img: '../../assets/food/restaurant/shawarma-chicken.jpg' },
