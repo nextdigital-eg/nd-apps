@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/academy.jpg',
+  cats: [
+    { k: 'courses', label: 'كورسات', img: '../../assets/cat/academy/courses.jpg' },
+    { k: 'kids', label: 'أطفال', img: '../../assets/cat/academy/kids.jpg' },
+    { k: 'languages', label: 'لغات', img: '../../assets/cat/academy/languages.jpg' },
+    { k: 'exams', label: 'امتحانات', img: '../../assets/cat/academy/exams.jpg' },
+    { k: 'certificates', label: 'شهادات', img: '../../assets/cat/academy/certificates.jpg' }
+  ],
+
  "slug": "academy",
  "name": "Omnex Academy",
  "demoName": "أكاديمية النجوم",

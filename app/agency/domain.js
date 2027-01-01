@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/agency.jpg',
+  cats: [
+    { k: 'social', label: 'سوشيال ميديا', img: '../../assets/cat/agency/social.jpg' },
+    { k: 'design', label: 'تصميم', img: '../../assets/cat/agency/design.jpg' },
+    { k: 'ads', label: 'إعلانات', img: '../../assets/cat/agency/ads.jpg' },
+    { k: 'content', label: 'محتوى', img: '../../assets/cat/agency/content.jpg' },
+    { k: 'clients', label: 'عملاء', img: '../../assets/cat/agency/clients.jpg' }
+  ],
+
  "slug": "agency",
  "name": "Omnex Agency",
  "demoName": "استوديو نكست",

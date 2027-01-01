@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/contracting.jpg',
+  cats: [
+    { k: 'building', label: 'مباني', img: '../../assets/cat/contracting/building.jpg' },
+    { k: 'finishing', label: 'تشطيبات', img: '../../assets/cat/contracting/finishing.jpg' },
+    { k: 'electric', label: 'كهرباء', img: '../../assets/cat/contracting/electric.jpg' },
+    { k: 'paint', label: 'نقاشة', img: '../../assets/cat/contracting/paint.jpg' },
+    { k: 'supervision', label: 'إشراف', img: '../../assets/cat/contracting/supervision.jpg' }
+  ],
+
  "slug": "contracting",
  "name": "Omnex Contracting",
  "demoName": "شركة البناء الحديث",

@@ -1,6 +1,15 @@
 /* سنتر برو — على محرّك المصنع v2.
    الترحيل من النسخة القديمة (`center.db.v1`): نفس مفاتيح الحقول، والبيانات بتتنقل زي ما هي. */
 window.DOMAIN = {
+  hero: '../../assets/hero/center.jpg',
+  cats: [
+    { k: 'math', label: 'رياضيات', img: '../../assets/cat/center/math.jpg' },
+    { k: 'science', label: 'علوم', img: '../../assets/cat/center/science.jpg' },
+    { k: 'english', label: 'إنجليزي', img: '../../assets/cat/center/english.jpg' },
+    { k: 'revision', label: 'مراجعات', img: '../../assets/cat/center/revision.jpg' },
+    { k: 'exams', label: 'امتحانات', img: '../../assets/cat/center/exams.jpg' }
+  ],
+
   slug: 'center',
   name: 'سنتر برو', "demoName": "سنتر المستقبل",
   sub: 'طلبة ومجموعات وحضور وشهريات',

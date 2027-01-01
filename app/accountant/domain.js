@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/accountant.jpg',
+  cats: [
+    { k: 'tax', label: 'ضرائب', img: '../../assets/cat/accountant/tax.jpg' },
+    { k: 'payroll', label: 'مرتبات', img: '../../assets/cat/accountant/payroll.jpg' },
+    { k: 'invoices', label: 'فواتير', img: '../../assets/cat/accountant/invoices.jpg' },
+    { k: 'audit', label: 'مراجعة', img: '../../assets/cat/accountant/audit.jpg' },
+    { k: 'clients', label: 'عملاء', img: '../../assets/cat/accountant/clients.jpg' }
+  ],
+
  "slug": "accountant",
  "name": "Omnex Accounting",
  "demoName": "مكتب النور للمحاسبة",
