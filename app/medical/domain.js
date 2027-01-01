@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/medical.jpg',
+  cats: [
+    { k: 'checkup', label: 'كشف', img: '../../assets/cat/medical/checkup.jpg' },
+    { k: 'vitals', label: 'قياسات', img: '../../assets/cat/medical/vitals.jpg' },
+    { k: 'injection', label: 'حقن', img: '../../assets/cat/medical/injection.jpg' },
+    { k: 'files', label: 'ملفات', img: '../../assets/cat/medical/files.jpg' },
+    { k: 'followup', label: 'متابعة', img: '../../assets/cat/medical/followup.jpg' }
+  ],
+
  "slug": "medical",
  "name": "مستلزمات طبية برو",
  demoName: 'مركز الطب الشامل',

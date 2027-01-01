@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/realestate.jpg',
+  cats: [
+    { k: 'apartments', label: 'شقق', img: '../../assets/cat/realestate/apartments.jpg' },
+    { k: 'villas', label: 'فيلات', img: '../../assets/cat/realestate/villas.jpg' },
+    { k: 'land', label: 'أراضي', img: '../../assets/cat/realestate/land.jpg' },
+    { k: 'rent', label: 'إيجار', img: '../../assets/cat/realestate/rent.jpg' },
+    { k: 'contracts', label: 'عقود', img: '../../assets/cat/realestate/contracts.jpg' }
+  ],
+
  "slug": "realestate",
  "name": "عقارات برو",
  demoName: 'عقارات الإسكندرية',

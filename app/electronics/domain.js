@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/electronics.jpg',
+  cats: [
+    { k: 'phones', label: 'موبايلات', img: '../../assets/cat/electronics/phones.jpg' },
+    { k: 'laptops', label: 'لابتوبات', img: '../../assets/cat/electronics/laptops.jpg' },
+    { k: 'audio', label: 'سماعات', img: '../../assets/cat/electronics/audio.jpg' },
+    { k: 'accessories', label: 'إكسسوارات', img: '../../assets/cat/electronics/accessories.jpg' },
+    { k: 'screens', label: 'شاشات', img: '../../assets/cat/electronics/screens.jpg' }
+  ],
+
  "slug": "electronics",
  "name": "أجهزة كهربائية برو",
  demoName: 'إلكترونيات الدلتا',

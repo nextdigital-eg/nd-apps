@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/law.jpg',
+  cats: [
+    { k: 'cases', label: 'قضايا', img: '../../assets/cat/law/cases.jpg' },
+    { k: 'contracts', label: 'عقود', img: '../../assets/cat/law/contracts.jpg' },
+    { k: 'consultation', label: 'استشارات', img: '../../assets/cat/law/consultation.jpg' },
+    { k: 'court', label: 'محكمة', img: '../../assets/cat/law/court.jpg' },
+    { k: 'research', label: 'أبحاث', img: '../../assets/cat/law/research.jpg' }
+  ],
+
  "slug": "law",
  "name": "محاماة برو",
  demoName: 'مكتب العدالة',
