@@ -557,7 +557,9 @@ function sxCapacity(keys, key, def) {
     k = String(st[i][f] || '').trim();
     if (k && by[k]) by[k].c++;
   }
-  var list = Object.keys(by).map(function (x) { return by[x]; });
+  /* نفس المجموعة بتتحسب مرة واحدة — كانت بتتحسب مرتين (بالكود وبالاسم) */
+  var list = [], _seen = [];
+  Object.keys(by).forEach(function (x) { if (_seen.indexOf(by[x]) < 0) { _seen.push(by[x]); list.push(by[x]); } });
   for (i = 0; i < list.length; i++) { list[i].v = list[i].cap ? (list[i].c / list[i].cap) * 100 : list[i].c; tot += list[i].c; }
   list.sort(function (a, b) { return b.v - a.v; });
   var _st = [['عدد المجموعات', sxA(all.length)], ['المسجلين', sxA(tot)]];
