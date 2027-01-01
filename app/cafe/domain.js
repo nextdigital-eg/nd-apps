@@ -121,7 +121,6 @@ window.DOMAIN = {
    },
    {
     "name": "عصير مانجو",
-    "img": "../../assets/food/cafe/iced.jpg",
     "price": 65,
     "cost": 32,
     "qty": 18,
