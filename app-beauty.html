@@ -99,5 +99,27 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="prices.js"></script>
 <script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=ND_ar(ND_price(el.getAttribute("data-nd-price")));});}catch(e){}</script>
+
+<script>
+/* لينك الحجز في الديمو لازم يفضل في الأسبوع الجاي — التواريخ الثابتة بتقدم مع الوقت.
+   بنفكّ الـpayload ونحدّث تاريخ البداية لليوم قبل ما العميل يدوس. */
+(function () {
+  function b64u(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+  var n = new Date(), iso = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+  var links = document.querySelectorAll('a[href*="book.html?d="]');
+  for (var i = 0; i < links.length; i++) {
+    try {
+      var href = links[i].getAttribute('href');
+      var m = href.match(/book\.html\?d=([^&]+)/);
+      if (!m) continue;
+      var o = JSON.parse(unb64u(m[1]));
+      o.d = iso; o.n = Math.max(1, Number(o.n) || 7);
+      links[i].setAttribute('href', href.replace(m[1], b64u(JSON.stringify(o))));
+    } catch (e) { }
+  }
+})();
+</script>
+
 </body>
 </html>
