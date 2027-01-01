@@ -3,6 +3,8 @@ window.DOMAIN = {
   cats: [
     { k: 'baklava', label: 'بقلاوة', img: '../../assets/cat/sweets/baklava.jpg' },
     { k: 'kunafa', label: 'كنافة وبسبوسة', img: '../../assets/cat/sweets/kunafa.jpg' },
+    { k: 'omali', label: 'أم علي', img: '../../assets/cat/sweets/omali.jpg' },
+    { k: 'halawa', label: 'حلاوة طحينية', img: '../../assets/cat/sweets/halawa.jpg' },
     { k: 'western', label: 'حلويات غربية', img: '../../assets/cat/sweets/western.jpg' },
     { k: 'maamoul', label: 'معمول', img: '../../assets/cat/sweets/maamoul.jpg' },
     { k: 'boxes', label: 'علب هدايا', img: '../../assets/cat/sweets/boxes.jpg' }
