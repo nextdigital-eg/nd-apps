@@ -342,6 +342,142 @@
      "img": "assets/food/clothes/cap.jpg"
     }
    ]
+  },
+  "mobile": {
+   "name": "موبايلات",
+   "slug": "mobile",
+   "app": "app/mobile/",
+   "hero": "assets/hero/mobile.jpg",
+   "items": [
+    {
+     "name": "موبايل ذكي ١٢٨ جيجا",
+     "price": 6500,
+     "img": "assets/food/mobile/phone.jpg"
+    },
+    {
+     "name": "موبايل ٢٥٦ جيجا",
+     "price": 9800,
+     "img": "assets/food/mobile/phone2.jpg"
+    },
+    {
+     "name": "شاحن سريع ٢٥ واط",
+     "price": 250,
+     "img": "assets/food/mobile/charger.jpg"
+    },
+    {
+     "name": "كابل شحن تايب سي",
+     "price": 75,
+     "img": "assets/food/mobile/cable.jpg"
+    },
+    {
+     "name": "كابل شحن مايكرو",
+     "price": 65,
+     "img": "assets/food/mobile/micro.jpg"
+    },
+    {
+     "name": "باور بانك ١٠٠٠٠",
+     "price": 450,
+     "img": "assets/food/mobile/powerbank.jpg"
+    },
+    {
+     "name": "سماعة بلوتوث",
+     "price": 680,
+     "img": "assets/food/mobile/earbuds.jpg"
+    },
+    {
+     "name": "سماعة أذن سلكية",
+     "price": 120,
+     "img": "assets/food/mobile/earphones.jpg"
+    },
+    {
+     "name": "ساعة ذكية",
+     "price": 950,
+     "img": "assets/food/mobile/watch.jpg"
+    },
+    {
+     "name": "حامل موبايل",
+     "price": 110,
+     "img": "assets/food/mobile/holder.jpg"
+    },
+    {
+     "name": "جراب سيليكون",
+     "price": 90,
+     "img": "assets/food/mobile/case.jpg"
+    },
+    {
+     "name": "سكرين حماية",
+     "price": 60,
+     "img": "assets/food/mobile/protector.jpg"
+    }
+   ]
+  },
+  "juices": {
+   "name": "عصائر",
+   "slug": "juices",
+   "app": "app/juices/",
+   "hero": "assets/hero/juices.jpg",
+   "items": [
+    {
+     "name": "عصير برتقال",
+     "price": 45,
+     "img": "assets/food/juices/orange.jpg"
+    },
+    {
+     "name": "عصير مانجو",
+     "price": 55,
+     "img": "assets/food/juices/mango.jpg"
+    },
+    {
+     "name": "عصير ليمون بالنعناع",
+     "price": 40,
+     "img": "assets/food/juices/lemon.jpg"
+    },
+    {
+     "name": "عصير فراولة",
+     "price": 50,
+     "img": "assets/food/juices/strawberry.jpg"
+    },
+    {
+     "name": "عصير قصب",
+     "price": 30,
+     "img": "assets/food/juices/sugarcane.jpg"
+    },
+    {
+     "name": "عصير أناناس",
+     "price": 60,
+     "img": "assets/food/juices/pineapple.jpg"
+    },
+    {
+     "name": "طبق فواكه مقطعة",
+     "price": 65,
+     "img": "assets/food/juices/cocktail.jpg"
+    },
+    {
+     "name": "عصير رمان",
+     "price": 65,
+     "img": "assets/food/juices/pomegranate.jpg"
+    },
+    {
+     "name": "ميلك شيك فراولة",
+     "price": 70,
+     "img": "assets/food/juices/shake.jpg"
+    },
+    {
+     "name": "عصير بطيخ",
+     "price": 40,
+     "img": "assets/food/juices/watermelon.jpg"
+    },
+    {
+     "name": "عصير تفاح",
+     "price": 50,
+     "img": "assets/food/juices/apple.jpg"
+    },
+    {
+     "name": "عصير جوافة",
+     "price": 45,
+     "img": "assets/food/juices/guava.jpg"
+    }
+   ]
   }
  }
 }
