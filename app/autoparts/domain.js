@@ -134,76 +134,92 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
-    "name": "فلتر زيت كورولا",
-    "car": "تويوتا كورولا 2014-2019",
-    "oem": "90915-YZZE1",
-    "price": 180,
-    "cost": 120,
-    "qty": 40,
-    "min": 10,
-    "img": "i1.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "يمين",
-    "wholesale": 153
-   },
-   {
-    "name": "تيل فرامل أمامي",
-    "car": "هيونداي إلنترا",
-    "oem": "58101-2DA00",
-    "price": 650,
-    "cost": 480,
-    "qty": 14,
-    "min": 6,
-    "img": "i2.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "عام",
-    "wholesale": 552
-   },
-   {
-    "name": "بوجيهات (طقم)",
-    "car": "متعدد",
-    "oem": "BKR6E-11",
-    "price": 420,
-    "cost": 300,
-    "qty": 22,
-    "min": 8,
-    "img": "i3.jpg",
-    "kind": "استيراد",
-    "warranty": 3,
-    "side": "شمال",
-    "wholesale": 357
-   },
-   {
-    "name": "بطارية ٧٠ أمبير",
-    "car": "متعدد",
-    "oem": "70AH",
-    "price": 2600,
-    "cost": 2150,
-    "qty": 7,
-    "min": 4,
-    "img": "i4.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "أمامي",
-    "wholesale": 2210
-   },
-   {
-    "name": "طلمبة بنزين",
-    "car": "فيات 128",
-    "oem": "FP-128",
-    "price": 900,
-    "cost": 700,
-    "qty": 5,
-    "min": 3,
-    "img": "i5.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "خلفي",
-    "wholesale": 765
-   }
+    {
+      "name": "فلتر زيت",
+      "price": 100,
+      "cost": 70,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "فلتر هواء",
+      "price": 140,
+      "cost": 100,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "بوجيهات (طقم 4)",
+      "price": 300,
+      "cost": 210,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "تيل فرامل أمامي (طقم محور)",
+      "price": 450,
+      "cost": 320,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "مساحات أمامية طقم قطعتين 24/18",
+      "price": 600,
+      "cost": 420,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "بطارية 60 أمبير/ساعة",
+      "img": "../../assets/food/spare-parts/battery.jpg",
+      "price": 3700,
+      "cost": 2590,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "زيت موتور 4 لتر 20W-50",
+      "price": 900,
+      "cost": 630,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "سير كاتينة",
+      "img": "../../assets/food/spare-parts/timing-belt.jpg",
+      "price": 600,
+      "cost": 420,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "لمبة H4 12V 60/55W",
+      "price": 120,
+      "cost": 80,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "طقم كلاكس",
+      "price": 300,
+      "cost": 210,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "مرايا",
+      "price": 320,
+      "cost": 220,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "طرمبة بنزين",
+      "price": 850,
+      "cost": 600,
+      "qty": 12,
+      "min": 4
+    }
   ],
   "sales": [
    {
