@@ -474,7 +474,7 @@ function openStudent(id){
     '<div class="card">'+
       '<h2>لينك ولي الأمر</h2>'+
       '<p class="muted">ده اللينك اللي تبعته لولي الأمر على واتساب. بيفتح التقرير على طول — من غير حساب ولا تسجيل.</p>'+
-      '<div class="linkbox"><span class="tag">لينك جاهز</span><a class="u" id="linkHref" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(link.replace(/^https?:\/\//,''))+'</a></div>'+
+      '<div class="linkbox"><span class="tag">لينك جاهز</span><a class="u" id="linkHref" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(link.replace(/^https?:\/\//,'').replace(/#\/p\/.*$/,'#/p/'+code.slice(0,8)+'…'))+'</a></div>'+
       '<div class="btns">'+
         '<a class="btn wa" id="waSend" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">ابعته على واتساب</a>'+
         '<button class="btn ghost" id="btnCopyCode">انسخ اللينك</button>'+
