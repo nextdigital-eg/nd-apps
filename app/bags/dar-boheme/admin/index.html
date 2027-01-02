@@ -67,6 +67,16 @@ button.danger{border-color:#e7c3c0;color:var(--bad)}
   </div>
 </div>
 
+<div id="forcePin" hidden>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="dot"></span><strong>غيّري الـPIN قبل ما تبدأي</strong></div>
+    <p class="hint">ده رقم مؤقت. لازم تحطي رقم خاص بالمحل قبل استخدام اللوحة.</p>
+    <div id="forceFields"></div>
+    <button class="primary" id="forceBtn">حفظ الـPIN الجديد</button>
+    <div id="forceMsg"></div>
+  </div>
+</div>
+
 <script>
 /* ====== إعدادات الاتصال بـAPI (nd-shops) ====== */
 var CFG = {
@@ -78,7 +88,9 @@ var CFG = {
     orders:   '/api/{slug}/admin/orders',
     products: '/api/{slug}/admin/products',
     settings: '/api/{slug}/admin/settings',
-    image:    '/api/{slug}/admin/image'
+    image:    '/api/{slug}/admin/image',
+    me:       '/api/{slug}/admin/me',
+    pin:      '/api/{slug}/admin/pin'
   }
 };
 function ep(name){ return CFG.api + CFG.paths[name].replace('{slug}', CFG.slug); }
@@ -93,16 +105,28 @@ function api(path, opts){
   return fetch(path, opts).then(function(r){ return r.text().then(function(t){ var j={}; try{ j=JSON.parse(t); }catch(e){} if(!r.ok){ var er=new Error(j.error||('HTTP '+r.status)); er.status=r.status; er.body=j; throw er; } return j; }); });
 }
 function msg(id, text, ok){ var m=document.getElementById(id); if(!m) return; m.className='msg '+(ok?'ok':'err'); m.textContent=text; setTimeout(function(){ m.textContent=''; m.className=''; }, 5000); }
-function show(which){ document.getElementById('login').hidden = which!=='login'; document.getElementById('app').hidden = which!=='app'; }
+function show(which){ document.getElementById('login').hidden = which!=='login'; document.getElementById('app').hidden = which!=='app'; var f=document.getElementById('forcePin'); if(f) f.hidden = which!=='forcePin'; }
 function banner(text){ if(text) console.warn(text); }
 
 document.getElementById('loginBtn').addEventListener('click', function(){
   var pin=(document.getElementById('pin').value||'').trim();
   if(!/^\d{4,8}$/.test(pin)){ msg('loginMsg','PIN من ٤ لـ٨ أرقام',false); return; }
+  var btn=document.getElementById('loginBtn'); if(btn.disabled) return;
   api(ep('login'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ pin:pin }) })
-    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); show('app'); loadStore(); })
-    .catch(function(e){ msg('loginMsg', e.status===401||e.message==='unauthorized'?'PIN غلط':'تعذّر الدخول: '+e.message, false); });
+    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); document.getElementById('pin').value=''; show('app'); loadStore(); checkPinState(); })
+    .catch(function(e){
+      if(e.status===429){ var secs=(e.body&&e.body.lockedForSeconds)||60; lockLogin(secs); }
+      else if(e.status===401){ var left=(e.body&&e.body.triesLeft); msg('loginMsg','PIN غلط'+(left!=null?(' — فاضل '+left+' محاولة'):''),false); }
+      else { msg('loginMsg','تعذّر الدخول: '+e.message, false); }
+    });
 });
+function lockLogin(secs){
+  var btn=document.getElementById('loginBtn'), box=document.getElementById('loginMsg'), left=secs;
+  btn.disabled=true;
+  function paint(){ box.className='msg err'; box.textContent='محاولات كتير — استنى '+left+' ثانية.'; }
+  paint();
+  var t=setInterval(function(){ left--; if(left<=0){ clearInterval(t); btn.disabled=false; box.textContent=''; box.className=''; return; } paint(); }, 1000);
+}
 document.getElementById('pin').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('loginBtn').click(); });
 document.getElementById('logout').addEventListener('click', function(){ localStorage.removeItem('db_admin_token'); TOKEN=''; show('login'); });
 Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
@@ -234,6 +258,18 @@ function renderSettings(){
   box.appendChild(field('العملة', s.currency, function(v){ s.currency=v; }));
   box.appendChild(el('p',{class:'hint'},'رقم واتساب: رقم البراند بصيغة دولية بدون + أو مسافات، مثال 2126XXXXXXXX. لحد ما يتحط، أزرار واتساب مخفية من المتجر.'));
   document.getElementById('saveSettings').disabled = STATE.readOnly;
+  var oldSec=document.getElementById('secCard'); if(oldSec) oldSec.remove();
+  var sec=el('div',{class:'card'}); sec.id='secCard';
+  sec.appendChild(el('strong',null,'الأمان — تغيير الـPIN'));
+  sec.appendChild(el('p',{class:'hint'},'الـPIN ده اللي بيفتح اللوحة. غيّريه لأرقام خاصة بالمحل، ومتقوليهوش لحد.'));
+  var holder=el('div'); holder.id='setPinFields'; sec.appendChild(holder);
+  var pb=el('button',{class:'primary'},'تغيير الـPIN'); pb.id='setPinBtn'; sec.appendChild(pb);
+  var pm=el('div'); pm.id='setPinMsg'; sec.appendChild(pm);
+  box.parentNode.insertBefore(sec, box.nextSibling);
+  window.SET_F = pinForm('setPinFields');
+  pb.addEventListener('click', function(){
+    doPinChange(window.SET_F, 'setPinMsg', function(){ afterPinChange('اتغيّر الـPIN. ادخلي بالرقم الجديد.'); });
+  });
 }
 document.getElementById('saveSettings').addEventListener('click', function(){
   var st = STATE.settings;
@@ -261,7 +297,40 @@ function renderOrders(list){
   });
 }
 
-if(TOKEN){ show('app'); loadStore(); } else { show('login'); }
+/* ---------- الأمان: تغيير الـPIN ---------- */
+function pinForm(containerId){
+  var c=document.getElementById(containerId); c.textContent='';
+  function inp(label){ var w=el('div'); w.appendChild(el('label',null,label)); var i=el('input'); i.type='password'; i.setAttribute('inputmode','numeric'); i.setAttribute('maxlength','8'); i.setAttribute('autocomplete','new-password'); w.appendChild(i); c.appendChild(w); return i; }
+  return { cur: inp('الـPIN الحالي'), nw: inp('الـPIN الجديد (٤ لـ٨ أرقام)'), cf: inp('تأكيد الـPIN الجديد') };
+}
+function doPinChange(f, msgId, onOk){
+  var cur=(f.cur.value||'').trim(), nw=(f.nw.value||'').trim(), cf=(f.cf.value||'').trim();
+  if(!/^[0-9]{4,8}$/.test(nw)){ msg(msgId,'الـPIN الجديد لازم يكون ٤ لـ٨ أرقام',false); return; }
+  if(nw!==cf){ msg(msgId,'التأكيد مش مطابق للـPIN الجديد',false); return; }
+  if(nw===cur){ msg(msgId,'الـPIN الجديد لازم يختلف عن الحالي',false); return; }
+  api(ep('pin'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ currentPin:cur, newPin:nw }) })
+    .then(function(){ onOk(); })
+    .catch(function(e){ msg(msgId, e.status===401 ? 'الـPIN الحالي غلط' : ('تعذّر تغيير الـPIN: '+e.message), false); });
+}
+function afterPinChange(text){
+  localStorage.removeItem('db_admin_token'); TOKEN='';
+  show('login');
+  msg('loginMsg', text||'اتغيّر الـPIN. ادخلي بالرقم الجديد.', true);
+}
+function checkPinState(){
+  api(ep('me')).then(function(j){
+    if(j && j.pinIsDefault){
+      if(!document.getElementById('forceFields').children.length){ window.FORCE_F = pinForm('forceFields'); }
+      show('forcePin');
+    }
+  }).catch(function(){});
+}
+document.getElementById('forceBtn').addEventListener('click', function(){
+  var f=window.FORCE_F || (window.FORCE_F = pinForm('forceFields'));
+  doPinChange(f, 'forceMsg', function(){ afterPinChange('اتغيّر الـPIN. ادخلي بالرقم الجديد.'); });
+});
+
+if(TOKEN){ show('app'); loadStore(); checkPinState(); } else { show('login'); }
 </script>
 </body>
 </html>
