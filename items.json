@@ -478,6 +478,205 @@
      "img": "assets/food/juices/guava.jpg"
     }
    ]
+  },
+  "gifts": {
+   "name": "هدايا",
+   "slug": "gifts",
+   "app": "app/gifts/",
+   "hero": "assets/hero/gifts.jpg",
+   "items": [
+    {
+     "name": "علبة هدايا",
+     "price": 180,
+     "img": "assets/food/gifts/box.jpg"
+    },
+    {
+     "name": "شمعة معطرة",
+     "price": 220,
+     "img": "assets/food/gifts/candle.jpg"
+    },
+    {
+     "name": "مج سيراميك",
+     "price": 150,
+     "img": "assets/food/gifts/mug.jpg"
+    },
+    {
+     "name": "بالونات",
+     "price": 90,
+     "img": "assets/food/gifts/balloons.jpg"
+    },
+    {
+     "name": "دبدوب",
+     "price": 350,
+     "img": "assets/food/gifts/teddy.jpg"
+    },
+    {
+     "name": "كارت معايدة",
+     "price": 40,
+     "img": "assets/food/gifts/card.jpg"
+    },
+    {
+     "name": "إطار صور",
+     "price": 200,
+     "img": "assets/food/gifts/frame.jpg"
+    },
+    {
+     "name": "سلسلة مفاتيح",
+     "price": 75,
+     "img": "assets/food/gifts/keychain.jpg"
+    },
+    {
+     "name": "محفظة جلد",
+     "price": 420,
+     "img": "assets/food/gifts/wallet.jpg"
+    },
+    {
+     "name": "دفتر ملاحظات",
+     "price": 110,
+     "img": "assets/food/gifts/notebook.jpg"
+    },
+    {
+     "name": "مزهرية زجاج",
+     "price": 160,
+     "img": "assets/food/gifts/vase.jpg"
+    }
+   ]
+  },
+  "florist": {
+   "name": "زهور",
+   "slug": "florist",
+   "app": "app/florist/",
+   "hero": "assets/hero/florist.jpg",
+   "items": [
+    {
+     "name": "ورد بلدي أحمر",
+     "price": 350,
+     "img": "assets/food/florist/red-rose.jpg"
+    },
+    {
+     "name": "ورد أبيض",
+     "price": 380,
+     "img": "assets/food/florist/white-rose.jpg"
+    },
+    {
+     "name": "ورد جوري",
+     "price": 320,
+     "img": "assets/food/florist/pink-rose.jpg"
+    },
+    {
+     "name": "توليب",
+     "price": 280,
+     "img": "assets/food/florist/tulip.jpg"
+    },
+    {
+     "name": "عباد الشمس",
+     "price": 250,
+     "img": "assets/food/florist/sunflower.jpg"
+    },
+    {
+     "name": "أوركيد",
+     "price": 550,
+     "img": "assets/food/florist/orchid.jpg"
+    },
+    {
+     "name": "بوكيه مشكل",
+     "price": 400,
+     "img": "assets/food/florist/mixed-bouquet.jpg"
+    },
+    {
+     "name": "تنسيق زهور",
+     "price": 450,
+     "img": "assets/food/florist/arrangement.jpg"
+    },
+    {
+     "name": "نبتة زينة",
+     "price": 180,
+     "img": "assets/food/florist/potted.jpg"
+    },
+    {
+     "name": "صبّار في أصيص",
+     "price": 120,
+     "img": "assets/food/florist/cactus.jpg"
+    },
+    {
+     "name": "زنبق",
+     "price": 300,
+     "img": "assets/food/florist/daisies.jpg"
+    },
+    {
+     "name": "بوكيه عروس",
+     "price": 600,
+     "img": "assets/food/florist/bouquet-bridal.jpg"
+    }
+   ]
+  },
+  "shoes": {
+   "name": "أحذية",
+   "slug": "shoes",
+   "app": "app/shoes/",
+   "hero": "assets/hero/shoes.jpg",
+   "items": [
+    {
+     "name": "حذاء رجالي كلاسيك",
+     "price": 850,
+     "img": "assets/food/shoes/leather_0.jpg"
+    },
+    {
+     "name": "حذاء رجالي بني",
+     "price": 780,
+     "img": "assets/food/shoes/leather_1.jpg"
+    },
+    {
+     "name": "حذاء رياضي",
+     "price": 650,
+     "img": "assets/food/shoes/sneaker.jpg"
+    },
+    {
+     "name": "شبشب طبي",
+     "price": 180,
+     "img": "assets/food/shoes/slides.jpg"
+    },
+    {
+     "name": "صندل جلد",
+     "price": 380,
+     "img": "assets/food/shoes/sandals_0.jpg"
+    },
+    {
+     "name": "صندل نسائي",
+     "price": 420,
+     "img": "assets/food/shoes/sandal2.jpg"
+    },
+    {
+     "name": "كعب نسائي",
+     "price": 620,
+     "img": "assets/food/shoes/heels_1.jpg"
+    },
+    {
+     "name": "صندل بكعب",
+     "price": 480,
+     "img": "assets/food/shoes/heels_0.jpg"
+    },
+    {
+     "name": "حذاء أطفال",
+     "price": 280,
+     "img": "assets/food/shoes/kids_1.jpg"
+    },
+    {
+     "name": "حذاء رسمي أسود",
+     "price": 700,
+     "img": "assets/food/shoes/ballet_1.jpg"
+    },
+    {
+     "name": "بوت",
+     "price": 900,
+     "img": "assets/food/shoes/safety_1.jpg"
+    },
+    {
+     "name": "حذاء باليه",
+     "price": 260,
+     "img": "assets/food/shoes/ballet_0.jpg"
+    }
+   ]
   }
  }
 }
