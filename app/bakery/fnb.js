@@ -36,7 +36,9 @@ function fnbSeedDemo() {
   var tm = fnbTablesMod();
   var t1 = tm ? mrecs(tm.k)[0] : null;
   var b1 = fnbNewBill({ tableId: t1 ? t1.id : '', tableName: t1 ? mtitle(tm, t1) : '', guests: 2, waiter: 'حسن' });
-  fnbAddLine(b1, items[0], { qty: 2, size: (fnbSizes()[0] || {}).k || '', extras: [] });
+  /* الحجم في الديمو يتختار بحيث ما ينزلش بالسعر تحت الصفر */
+  var _sz0 = (fnbSizes() || []).filter(function (z) { return num(items[0].price) + num(z.d) > 0; })[0] || (fnbSizes() || [])[0] || {};
+  fnbAddLine(b1, items[0], { qty: 2, size: _sz0.k || '', extras: [] });
   fnbAddLine(b1, items[1], { qty: 1, size: '', extras: [] });
   b1.lines[0].kds = 'new';
   var b2 = fnbNewBill({ guests: 1, pickup: fnbDefaultPickup() });
@@ -115,7 +117,10 @@ function fnbExtraSum(keys) {
 }
 function fnbLineUnit(line) {
   var sz = fnbSizeOf(line.size);
-  return fnbR2(num(line.price) + (sz ? num(sz.d) : 0) + fnbExtraSum(line.extras));
+  var u = fnbR2(num(line.price) + (sz ? num(sz.d) : 0) + fnbExtraSum(line.extras));
+  /* فرق الحجم ما ينزلش بالسعر تحت الصفر — صنف بـ٢ جنيه وحجم «صغير» ب−١٠
+     كان بيعمل سطر −١٦ وإجمالي فاتورة −١٣ */
+  return u < 0 ? 0 : u;
 }
 function fnbLineTotal(line) { return fnbR2(fnbLineUnit(line) * num(line.qty)); }
 function fnbBillTotal(bill) {
