@@ -19,9 +19,12 @@ var LIC_WA_URL = 'https://wa.me/201041665487';
 /* السعر من المصدر الوحيد prices.js — لو الصفحة مش حاملة الملف بيرجع 750 كأمان. */
 var PRICE = { once: (function () {
   try { if (typeof ND_price === 'function') { var v = ND_price(LIC_PRODUCT); if (v) return v; } } catch (e) { }
-  return 750;
+  return null;   /* مفيش رقم مكتوب هنا — السعر من prices.js بس */
 })(), currency: 'جنيه', note: 'مرة واحدة — مفيش اشتراك شهري' };
-function priceLine() { return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' one-time, no monthly subscription') : (fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note); }
+function priceLine() {
+  if (PRICE.once == null) return (typeof enNow === 'function' && enNow()) ? 'Price on request — activation code on WhatsApp' : ('السعر من العرض الرسمي — كود التفعيل بيوصلك على واتساب');
+  return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' one-time, no monthly subscription') : (fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note);
+}
 function licWaBtn(label) { return '<a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '" target="_blank" rel="noopener">' + (label || 'كلّمنا على واتساب') + '</a>'; }
 
 function licStore() { DB.meta = DB.meta || {}; return DB.meta.lic || null; }
@@ -62,22 +65,40 @@ function licCanWrite() { return licActive() || licDaysLeft() > 0; }
 /* ---------- بوابة واحدة لكل مسار بيكتب بيانات ----------
    التجربة المنتهية = قراءة وطباعة وتصدير ونسخ احتياطي، ومفيش أي كتابة.
    أي زرار جديد بيكتب لازم يتضاف هنا، وإلا يبقى بيسرّب قيمة بعد انتهاء التجربة. */
-var LIC_WRITE_ACTIONS = {
-  'save-rec': 1, 'del-rec': 1, 'status-next': 1, 'status-set': 1, 'status-pick': 1,
-  'deliver': 1, 'contract-visit': 1, 'issue-part': 1, 'issue-part-save': 1, 'print-job': 1, 'tooth-add': 1,
-  'add-pay': 1, 'save-pay': 1, 'save-sale': 1, 'att-toggle': 1, 'att-set': 1,
-  'shift-open': 1, 'shift-do-open': 1, 'shift-close': 1, 'shift-do-close': 1,
-  'camp-cust-save': 1, 'camp-visit': 1, 'camp-del': 1, 'camp-tpl-save': 1, 'camp-open': 1,
-  'save-shop': 1, 'day-prices-save': 1,
-  'branch-toggle': 1,
-  'users-toggle': 1,
+/* قاعدة القفل بعد انتهاء التجربة:
+   - الترخيص الساري: كل حاجة مسموحة (licCanWrite).
+   - الترخيص المنتهي: مسموح بس اللي في اللستة دي (قراءة/تنقل/تصدير/طباعة/إعدادات التطبيق/دخول الكود).
+   - أي أكشن تاني — بما فيهم أي أكشن جديد يتضاف بعد كده — مقفول افتراضيًا. */
+var LIC_OPEN_AFTER_TRIAL = {
+  'app-row-act':1, 'app-sheet':1, 'approve-copy':1, 'approve-open':1, 'approve-wa':1, 'back':1,
+  'backup':1, 'bell-open':1, 'book-copy':1, 'book-open':1, 'book-print':1, 'branch-pick':1,
+  'branches-open':1, 'camp-csv':1, 'camp-open':1, 'camp-seg':1, 'camp-show':1, 'camp-tpl':1,
+  'camp-visit':1, 'camp-wa':1, 'close-sheet':1, 'contract-visit':1, 'csv':1, 'day-prices':1,
+  'day-wa':1, 'debt-wa':1, 'dues-open':1, 'dues-wa':1, 'exp-open':1, 'export':1,
+  'export-csv':1, 'export-pdf':1, 'export-xlsx':1, 'filter':1, 'fnb-back':1, 'fnb-bill':1,
+  'fnb-bom':1, 'fnb-kds':1, 'fnb-menu':1, 'fnb-pick':1, 'fnb-print':1, 'fnb-recipes':1,
+  'fnb-size':1, 'fnb-split':1, 'fnb-split-print':1, 'fnb-tab':1, 'fnb-table':1, 'fnb-takeaway':1,
+  'freeze-do':1, 'freeze-off':1, 'freeze-open':1, 'freeze-quick':1, 'gate-card':1, 'gate-cards':1,
+  'gate-code':1, 'gate-open':1, 'gate-print':1, 'gate-print-one':1, 'gate-verdict':1, 'hc-calc':1,
+  'invoice-print':1, 'issue-part':1, 'lang-open':1, 'lic-card':1, 'lic-copy':1, 'lic-now':1,
+  'lic-open':1, 'lic-save':1, 'lic-wa':1, 'list-csv':1, 'list-print':1, 'lock-open':1,
+  'log-open':1, 'logo-clear':1, 'logo-pick':1, 'make-invoice':1, 'mod':1, 'month-prev':1,
+  'more-rows':1, 'open-rec':1, 'pin-off':1, 'pin-open':1, 'pin-save':1, 'pkg-open':1,
+  'pkg-take':1, 'print':1, 'print-a4':1, 'print-job':1, 'print-report':1, 'rec-wa':1,
+  'receipt':1, 'recv-batch':1, 'remind-open':1, 'remind-wa':1, 'rep-kind':1, 'restore':1,
+  'risk-wa':1, 'search-open':1, 'search-open-rec':1, 'sell':1, 'sell-pick':1, 'shift-close':1,
+  'shift-do-close':1, 'shift-do-open':1, 'shift-open':1, 'shift-wa':1, 'status-copy':1, 'status-link':1,
+  'status-open':1, 'status-wa':1, 'store-copy':1, 'store-open':1, 'store-sheet':1, 'tab':1,
+  'theme-color':1, 'theme-dark':1, 'theme-open':1, 'tooth':1, 'user-enter':1, 'user-pick':1,
+  'users-open':1, 'wa-tpl':1, 'wa-tpl-open':1, 'week-wa':1, 'wipe':1, 'z-back':1,
+  'z-kdate':1, 'z-mdate':1, 'z-menu-link':1, 'z-odate':1, 'z-ofilter':1, 'z-order':1,
+  'z-pick':1, 'z-print':1, 'z-q':1, 'z-wa':1,
 };
 function licGate(a) {
-  if (!LIC_WRITE_ACTIONS[a]) return true;
   if (licCanWrite()) return true;
+  if (a && LIC_OPEN_AFTER_TRIAL[a]) return true;
   var bar = (typeof licTrialBanner === 'function') ? licTrialBanner() : '';
   if (bar) {
-    /* البانر فوق شايل الرسالة كاملة — التنبيه سطر قصير يوجّه له، مش نسخة تانية منها */
     if (typeof toast === 'function') toast('الحفظ مقفول بعد التجربة — كود التفعيل فوق', true);
     try { var sb = document.getElementById('sysbar'); if (sb && sb.scrollIntoView) sb.scrollIntoView({ block: 'nearest' }); } catch (e) { }
   } else if (typeof toast === 'function') toast(licBlockedMsg(), true);
