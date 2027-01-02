@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/seeds.jpg',
-  cats: [
-    { k: 'seeds', label: 'بذور', img: '../../assets/cat/seeds/seeds.jpg' },
-    { k: 'fert', label: 'أسمدة', img: '../../assets/cat/seeds/fert.jpg' },
-    { k: 'grains', label: 'تقاوي', img: '../../assets/cat/seeds/grains.jpg' },
-    { k: 'season', label: 'المواسم', img: '../../assets/cat/seeds/season.jpg' },
-    { k: 'supply', label: 'توريد', img: '../../assets/cat/seeds/supply.jpg' },
-  ],
  "slug": "seeds",
  "name": "بذور وأسمدة برو",
  demoName: 'بذور الخير',
@@ -94,67 +86,124 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "تقاوي طماطم",
-    "price": 350,
-    "cost": 240,
-    "qty": 30,
-    "min": 10
-   },
-   {
-    "name": "تقاوي خيار",
-    "price": 280,
-    "cost": 190,
-    "qty": 25,
-    "min": 8
-   },
-   {
-    "name": "سماد يوريا شيكارة",
-    "price": 950,
-    "cost": 820,
-    "qty": 12,
-    "min": 4
-   },
-   {
-    "name": "سماد مركب شيكارة",
-    "price": 1100,
-    "cost": 950,
-    "qty": 8,
-    "min": 3
-   },
-   {
-    "name": "مبيد حشري لتر",
-    "price": 420,
-    "cost": 320,
-    "qty": 14,
-    "min": 5
-   },
-   {
-    "name": "مبيد فطري",
-    "price": 380,
-    "cost": 280,
-    "qty": 10,
-    "min": 4
-   },
-   {
-    "name": "خرطوم ري ٥٠ متر",
-    "price": 650,
-    "cost": 480,
-    "qty": 6,
-    "min": 3
-   },
-   {
-    "name": "رشاش ظهر",
-    "price": 550,
-    "cost": 400,
-    "qty": 4,
-    "min": 3
-   },
-   {
-    "name": "بذور برسيم كيلو",
+    "name": "بذور عباد الشمس",
     "price": 180,
-    "cost": 130,
-    "qty": 0,
-    "min": 10
+    "cost": 120,
+    "qty": 25,
+    "min": 8,
+    "unit": "٢٥٠ جم",
+    "wholesale": 160,
+    "img": "../../assets/food/seeds/sunflower.webp"
+   },
+   {
+    "name": "بذور قرع",
+    "price": 220,
+    "cost": 150,
+    "qty": 20,
+    "min": 6,
+    "unit": "٢٥٠ جم",
+    "wholesale": 195,
+    "img": "../../assets/food/seeds/pumpkin.webp"
+   },
+   {
+    "name": "بذور كتان",
+    "price": 150,
+    "cost": 100,
+    "qty": 22,
+    "min": 7,
+    "unit": "٢٥٠ جم",
+    "wholesale": 130,
+    "img": "../../assets/food/seeds/flax.webp"
+   },
+   {
+    "name": "بذور شيا",
+    "price": 320,
+    "cost": 240,
+    "qty": 15,
+    "min": 5,
+    "unit": "٢٥٠ جم",
+    "wholesale": 290,
+    "img": "../../assets/food/seeds/chia.webp"
+   },
+   {
+    "name": "سمسم",
+    "price": 140,
+    "cost": 95,
+    "qty": 24,
+    "min": 8,
+    "unit": "٢٥٠ جم",
+    "wholesale": 120,
+    "img": "../../assets/food/seeds/sesame.webp"
+   },
+   {
+    "name": "بذور فول",
+    "price": 95,
+    "cost": 65,
+    "qty": 30,
+    "min": 10,
+    "unit": "كيلو",
+    "wholesale": 82,
+    "img": "../../assets/food/seeds/beans.webp"
+   },
+   {
+    "name": "عدس أحمر",
+    "price": 120,
+    "cost": 85,
+    "qty": 28,
+    "min": 9,
+    "unit": "كيلو",
+    "wholesale": 105,
+    "img": "../../assets/food/seeds/lentils.webp"
+   },
+   {
+    "name": "ذرة صفراء",
+    "price": 85,
+    "cost": 58,
+    "qty": 35,
+    "min": 12,
+    "unit": "كيلو",
+    "wholesale": 72,
+    "img": "../../assets/food/seeds/corn.webp"
+   },
+   {
+    "name": "أرز مصري",
+    "price": 70,
+    "cost": 48,
+    "qty": 40,
+    "min": 15,
+    "unit": "كيلو",
+    "wholesale": 60,
+    "img": "../../assets/food/seeds/rice.webp"
+   },
+   {
+    "name": "حبوب مشكلة",
+    "price": 160,
+    "cost": 115,
+    "qty": 18,
+    "min": 6,
+    "unit": "كيلو",
+    "wholesale": 140,
+    "img": "../../assets/food/seeds/grains.webp"
+   },
+   {
+    "name": "بذور مشكلة للزراعة",
+    "price": 190,
+    "cost": 135,
+    "qty": 16,
+    "min": 5,
+    "unit": "٢٥٠ جم",
+    "wholesale": 168,
+    "img": "../../assets/food/seeds/mixed.webp"
+   },
+   {
+    "name": "كتان مطحون",
+    "price": 130,
+    "cost": 90,
+    "qty": 20,
+    "min": 6,
+    "unit": "٢٥٠ جم",
+    "wholesale": 112,
+    "img": "../../assets/food/seeds/flaxground.webp"
    }
   ],
   "payments": [
@@ -229,9 +278,9 @@ window.DOMAIN = {
     {
      "cname": "مزارع أبو زيد",
      "cphone": "01011228899",
-     "items": "٥ شكاير بذور طماطم + ١٠ شكاير سماد",
+     "items": "5 شكاير بذور طماطم + 10 شكاير سماد",
      "crop": "طماطم",
-     "address": "طريق مصر إسكندرية — ك٣٤",
+     "address": "طريق مصر إسكندرية — ك34",
      "status": "اتجهز",
      "price": 4200,
      "daysAgo": 1
@@ -239,7 +288,7 @@ window.DOMAIN = {
     {
      "cname": "جمعية النهضة",
      "cphone": "01122339900",
-     "items": "٢٠ شيكارة سماد",
+     "items": "20 شيكارة سماد",
      "crop": "قمح",
      "address": "البحيرة",
      "status": "جديد",
@@ -250,7 +299,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "شركة البذور المصرية",
-     "items": "٥٠ شيكارة بذور",
+     "items": "50 شيكارة بذور",
      "total": 32000,
      "status": "وصل",
      "daysAgo": 3
@@ -269,7 +318,7 @@ window.DOMAIN = {
     {
      "name": "شركة البذور المصرية",
      "phone": "01000556677",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     },
     {
      "name": "مصانع الأسمدة",
