@@ -70,6 +70,37 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "unit",
+    "label": "الوحدة",
+    "type": "select",
+    "options": [
+     "حبة",
+     "ساندوتش",
+     "علبة",
+     "كوب"
+    ]
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "expiry",
+    "label": "الصلاحية (أيام)",
+    "type": "num"
+   },
+   {
+    "k": "hot",
+    "label": "الأكثر مبيعًا",
+    "type": "select",
+    "options": [
+     "لا",
+     "نعم"
+    ]
    }
   ]
  },
@@ -82,7 +113,11 @@ window.DOMAIN = {
     "cost": 14,
     "qty": 40,
     "min": 10,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "unit": "ساندوتش",
+    "hot": "نعم",
+    "expiry": 3,
+    "wholesale": 21
    },
    {
     "name": "ساندوتش تونة",
@@ -91,7 +126,11 @@ window.DOMAIN = {
     "cost": 22,
     "qty": 30,
     "min": 10,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "unit": "كوب",
+    "hot": "نعم",
+    "expiry": 1,
+    "wholesale": 29
    },
    {
     "name": "عصير مانجا",
@@ -100,7 +139,11 @@ window.DOMAIN = {
     "cost": 12,
     "qty": 48,
     "min": 12,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "unit": "حبة",
+    "hot": "لا",
+    "expiry": 30,
+    "wholesale": 17
    },
    {
     "name": "شيبسي",
@@ -109,7 +152,11 @@ window.DOMAIN = {
     "cost": 9,
     "qty": 60,
     "min": 20,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "unit": "علبة",
+    "hot": "لا",
+    "expiry": 60,
+    "wholesale": 12
    },
    {
     "name": "بسكويت شوكولاتة",
@@ -118,7 +165,11 @@ window.DOMAIN = {
     "cost": 11,
     "qty": 36,
     "min": 12,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "unit": "ساندوتش",
+    "hot": "لا",
+    "expiry": 3,
+    "wholesale": 15
    }
   ],
   "sales": [
@@ -193,6 +244,28 @@ window.DOMAIN = {
      "diff": -2,
      "daysAgo": 0
     }
+   ],
+   "combos": [
+    {
+     "name": "كومبو فطار",
+     "price": 45,
+     "includes": "ساندوتش + شاي + بسكويت"
+    },
+    {
+     "name": "كومبو غدا",
+     "price": 70,
+     "includes": "ساندوتش كبير + عصير"
+    },
+    {
+     "name": "كومبو سناك",
+     "price": 25,
+     "includes": "شيبسي + مياه"
+    },
+    {
+     "name": "كومبو حلو",
+     "price": 35,
+     "includes": "كيك + نسكافيه"
+    }
    ]
   }
  },
@@ -226,10 +299,71 @@ window.DOMAIN = {
      "k": "note",
      "label": "الأصناف",
      "type": "text"
+    },
+    {
+     "k": "shift",
+     "label": "الوردية",
+     "type": "select",
+     "options": [
+      "صباحية",
+      "مسائية"
+     ]
+    },
+    {
+     "k": "extra",
+     "label": "إضافات",
+     "type": "text"
     }
    ],
    "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "quick": [
+    {
+     "label": "جبنة إضافية",
+     "price": 5,
+     "issue": "إضافة جبنة"
+    },
+    {
+     "label": "وجبة كومبو",
+     "price": 45,
+     "issue": "كومبو"
+    },
+    {
+     "label": "شاي/قهوة",
+     "price": 10,
+     "issue": "مشروب"
+    }
+   ]
+  },
+  {
+   "k": "combos",
+   "t": "part",
+   "label": "الوجبات الكومبو",
+   "short": "كومبو",
+   "one": "كومبو",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الكومبو",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "includes",
+     "label": "بيشمل",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
