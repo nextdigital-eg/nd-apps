@@ -253,6 +253,44 @@ window.DOMAIN = {
   ],
   "att": [],
   "mods": {
+   "clients": [
+    {
+     "id": "cl1",
+     "name": "أ. مجدي",
+     "phone": "01011223344",
+     "since": "2024-03-12"
+    },
+    {
+     "id": "cl2",
+     "name": "أ. مروة عبد العال",
+     "phone": "01099887766",
+     "since": "2024-07-01"
+    },
+    {
+     "id": "cl3",
+     "name": "أ. أحمد شوقي",
+     "phone": "01144556677",
+     "since": "2025-01-19"
+    },
+    {
+     "id": "cl4",
+     "name": "أ. نورا حجازي",
+     "phone": "01277889900",
+     "since": "2025-04-06"
+    },
+    {
+     "id": "cl5",
+     "name": "أ. كريم الديب",
+     "phone": "01066554433",
+     "since": "2025-08-23"
+    },
+    {
+     "id": "cl6",
+     "name": "أ. هبة منصور",
+     "phone": "01122334455",
+     "since": "2025-11-11"
+    }
+   ],
    "tables": [
     {
      "name": "طاولة 1",
@@ -291,6 +329,7 @@ window.DOMAIN = {
     },
     {
      "cname": "أ. مجدي",
+     "clientId": "cl1",
      "cphone": "01011229988",
      "items": "فراخ مشوية + رز + كولا",
      "type": "دليفري",
@@ -429,6 +468,7 @@ window.DOMAIN = {
     }
    ],
    "fields": [
+   {"k":"clientId","label":"العميل","type":"ref","mod":"clients"},
     {
      "k": "table",
      "label": "الطاولة"
@@ -553,7 +593,37 @@ window.DOMAIN = {
     }
    ]
   }
- ],
+,
+  {
+   "k": "clients",
+   "t": "customer",
+   "label": "العملاء",
+   "one": "عميل",
+   "title": "name",
+   "customer": true,
+   "home": true,
+   "homeTitle": "العملاء",
+   "hint": "عميل مسجل، وطلباته وسجله",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "since",
+     "label": "عميل من",
+     "type": "date"
+    }
+   ],
+   "short": "العملاء"
+  } ],
  "tabs": [
   "tables",
   "orders",
