@@ -1716,6 +1716,256 @@
      "img": "assets/food/spa/towel.webp"
     }
    ]
+  },
+  "seeds": {
+   "items": [
+    {
+     "name": "بذور عباد الشمس",
+     "price": 180,
+     "img": "assets/food/seeds/sunflower.webp"
+    },
+    {
+     "name": "بذور قرع",
+     "price": 220,
+     "img": "assets/food/seeds/pumpkin.webp"
+    },
+    {
+     "name": "بذور كتان",
+     "price": 150,
+     "img": "assets/food/seeds/flax.webp"
+    },
+    {
+     "name": "بذور شيا",
+     "price": 320,
+     "img": "assets/food/seeds/chia.webp"
+    },
+    {
+     "name": "سمسم",
+     "price": 140,
+     "img": "assets/food/seeds/sesame.webp"
+    },
+    {
+     "name": "بذور فول",
+     "price": 95,
+     "img": "assets/food/seeds/beans.webp"
+    },
+    {
+     "name": "عدس أحمر",
+     "price": 120,
+     "img": "assets/food/seeds/lentils.webp"
+    },
+    {
+     "name": "ذرة صفراء",
+     "price": 85,
+     "img": "assets/food/seeds/corn.webp"
+    },
+    {
+     "name": "أرز مصري",
+     "price": 70,
+     "img": "assets/food/seeds/rice.webp"
+    },
+    {
+     "name": "حبوب مشكلة",
+     "price": 160,
+     "img": "assets/food/seeds/grains.webp"
+    },
+    {
+     "name": "بذور مشكلة للزراعة",
+     "price": 190,
+     "img": "assets/food/seeds/mixed.webp"
+    },
+    {
+     "name": "كتان مطحون",
+     "price": 130,
+     "img": "assets/food/seeds/flaxground.webp"
+    }
+   ]
+  },
+  "printing": {
+   "items": [
+    {
+     "name": "كارت شخصي ١٠٠٠",
+     "price": 900,
+     "img": "assets/food/printing/cards.webp"
+    },
+    {
+     "name": "ظرف مطبوع",
+     "price": 350,
+     "img": "assets/food/printing/envelope.webp"
+    },
+    {
+     "name": "ظرف فاخر",
+     "price": 500,
+     "img": "assets/food/printing/envelope2.webp"
+    },
+    {
+     "name": "دفتر ملاحظات",
+     "price": 700,
+     "img": "assets/food/printing/notebook.webp"
+    },
+    {
+     "name": "ورق طباعة ٥٠٠ ورقة",
+     "price": 250,
+     "img": "assets/food/printing/paper.webp"
+    },
+    {
+     "name": "ختم مطاطي",
+     "price": 220,
+     "img": "assets/food/printing/stamp.webp"
+    },
+    {
+     "name": "مطبوعات شركة كاملة",
+     "price": 1200,
+     "img": "assets/food/printing/stationery.webp"
+    },
+    {
+     "name": "علب تغليف",
+     "price": 400,
+     "img": "assets/food/printing/boxes.webp"
+    },
+    {
+     "name": "فلاير ١٠٠٠ نسخة",
+     "price": 650
+    },
+    {
+     "name": "بروشور مطوي",
+     "price": 900
+    },
+    {
+     "name": "لافتة رول أب",
+     "price": 1300
+    },
+    {
+     "name": "استيكر شيت",
+     "price": 300
+    }
+   ]
+  },
+  "nursery": {
+   "items": [
+    {
+     "name": "باكدج شهري كامل",
+     "price": 3200,
+     "img": "assets/food/nursery/monthly.webp"
+    },
+    {
+     "name": "نصف يوم",
+     "price": 1900,
+     "img": "assets/food/nursery/halfday.webp"
+    },
+    {
+     "name": "رعاية رضع",
+     "price": 2800,
+     "img": "assets/food/nursery/baby.webp"
+    },
+    {
+     "name": "أنشطة فنية",
+     "price": 600
+    },
+    {
+     "name": "وجبة يومية",
+     "price": 45,
+     "img": "assets/food/nursery/meal.webp"
+    },
+    {
+     "name": "مستلزمات مدرسية",
+     "price": 350,
+     "img": "assets/food/nursery/supplies.webp"
+    },
+    {
+     "name": "ألعاب تعليمية",
+     "price": 400,
+     "img": "assets/food/nursery/games.webp"
+    },
+    {
+     "name": "رعاية صحية",
+     "price": 250
+    },
+    {
+     "name": "تنمية مهارات",
+     "price": 700,
+     "img": "assets/food/nursery/skills.webp"
+    },
+    {
+     "name": "وقت لعب موجه",
+     "price": 300,
+     "img": "assets/food/nursery/play.webp"
+    },
+    {
+     "name": "حصة رسم",
+     "price": 500,
+     "img": "assets/food/nursery/drawing.webp"
+    },
+    {
+     "name": "زجاجة مياه",
+     "price": 90,
+     "img": "assets/food/nursery/bottle.webp"
+    }
+   ]
+  },
+  "sweets": {
+   "items": [
+    {
+     "name": "كنافة بالكريمة",
+     "price": 320,
+     "img": "assets/food/sweets/kunafa.webp"
+    },
+    {
+     "name": "بسبوسة سادة",
+     "price": 180,
+     "img": "assets/food/sweets/basbousa.webp"
+    },
+    {
+     "name": "بسبوسة بالقشطة",
+     "price": 260,
+     "img": "assets/food/sweets/basbousa2.webp"
+    },
+    {
+     "name": "بقلاوة مشكلة",
+     "price": 420,
+     "img": "assets/food/sweets/baklava.webp"
+    },
+    {
+     "name": "بلح الشام",
+     "price": 240,
+     "img": "assets/food/sweets/balah.webp"
+    },
+    {
+     "name": "غريبة",
+     "price": 280,
+     "img": "assets/food/sweets/ghorayeba.webp"
+    },
+    {
+     "name": "بيتي فور",
+     "price": 360,
+     "img": "assets/food/sweets/petitfour.webp"
+    },
+    {
+     "name": "حلاوة طحينية",
+     "price": 200,
+     "img": "assets/food/sweets/halawa.webp"
+    },
+    {
+     "name": "مشكل حلويات صغيرة",
+     "price": 380,
+     "img": "assets/food/sweets/mini.webp"
+    },
+    {
+     "name": "قطايف",
+     "price": 220,
+     "img": "assets/food/sweets/qatayef.webp"
+    },
+    {
+     "name": "تورتة سلايس",
+     "price": 65,
+     "img": "assets/food/sweets/turta.webp"
+    },
+    {
+     "name": "كحك عيد",
+     "price": 300,
+     "img": "assets/food/sweets/kahk.webp"
+    }
+   ]
   }
  }
 }

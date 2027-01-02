@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/nursery.jpg',
-  cats: [
-    { k: 'infants', label: 'رضع', img: '../../assets/cat/nursery/infants.jpg' },
-    { k: 'play', label: 'لعب', img: '../../assets/cat/nursery/play.jpg' },
-    { k: 'learning', label: 'أنشطة', img: '../../assets/cat/nursery/learning.jpg' },
-    { k: 'meals', label: 'أكل', img: '../../assets/cat/nursery/meals.jpg' },
-    { k: 'outdoor', label: 'لعب خارجي', img: '../../assets/cat/nursery/outdoor.jpg' },
-  ],
-
  "slug": "nursery",
  "name": "حضانة برو", "demoName": "حضانة النجوم",
  "sub": "أطفال وحضور واشتراك شهري من الموبايل",
@@ -43,8 +34,8 @@ window.DOMAIN = {
     "type": "select",
     "options": [
      "حضانة",
-     "تمهيدي أول",
-     "تمهيدي تاني"
+     "KG1",
+     "KG2"
     ]
    },
    {
@@ -96,14 +87,14 @@ window.DOMAIN = {
   {
    "name": "يارا ماهر",
    "phone": "01120137731",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 9
   },
   {
    "name": "سلمى حسن",
    "phone": "01220275462",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 13
   },
@@ -117,14 +108,14 @@ window.DOMAIN = {
   {
    "name": "رانيا عبد الرحمن",
    "phone": "01020550924",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 21
   },
   {
    "name": "سارة عبد الرحمن",
    "phone": "01120688655",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 25
   },
@@ -138,14 +129,14 @@ window.DOMAIN = {
   {
    "name": "بوسي سعيد",
    "phone": "01520964117",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 33
   },
   {
    "name": "صلاح كامل",
    "phone": "01021101848",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 37
   },
@@ -159,14 +150,14 @@ window.DOMAIN = {
   {
    "name": "كارول إبراهيم",
    "phone": "01221377310",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 45
   },
   {
    "name": "سمية عبد العزيز",
    "phone": "01521515041",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 49
   },
@@ -180,14 +171,14 @@ window.DOMAIN = {
   {
    "name": "حمزة ياسر",
    "phone": "01121790503",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 57
   },
   {
    "name": "أنس شريف",
    "phone": "01221928234",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 61
   },
@@ -201,14 +192,14 @@ window.DOMAIN = {
   {
    "name": "زياد مصطفى",
    "phone": "01022203696",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 69
   },
   {
    "name": "سامح عبد الله",
    "phone": "01122341427",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 73
   },
@@ -222,14 +213,14 @@ window.DOMAIN = {
   {
    "name": "عبد الله فتحي",
    "phone": "01522616889",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 81
   },
   {
    "name": "مصعب فؤاد",
    "phone": "01022754620",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 85
   },
@@ -243,14 +234,14 @@ window.DOMAIN = {
   {
    "name": "باسم أنور",
    "phone": "01223030082",
-   "group": "تمهيدي أول",
+   "group": "KG1",
    "fee": 1200,
    "daysAgo": 93
   },
   {
    "name": "حسام السيد",
    "phone": "01523167813",
-   "group": "تمهيدي تاني",
+   "group": "KG2",
    "fee": 1400,
    "daysAgo": 7
   }
@@ -1040,7 +1031,7 @@ window.DOMAIN = {
    {
     "name": "أ. نهى",
     "phone": "01233448822",
-    "role": "تمهيدي تاني"
+    "role": "KG2"
    },
    {
     "name": "أ. دعاء",
@@ -1049,7 +1040,80 @@ window.DOMAIN = {
    }
   ]
  }
-},
+,
+  "services": [
+   {
+    "name": "باكدج شهري كامل",
+    "price": 3200,
+    "img": "../../assets/food/nursery/monthly.webp",
+    "on": true
+   },
+   {
+    "name": "نصف يوم",
+    "price": 1900,
+    "img": "../../assets/food/nursery/halfday.webp",
+    "on": true
+   },
+   {
+    "name": "رعاية رضع",
+    "price": 2800,
+    "img": "../../assets/food/nursery/baby.webp",
+    "on": true
+   },
+   {
+    "name": "أنشطة فنية",
+    "price": 600,
+    "on": true
+   },
+   {
+    "name": "وجبة يومية",
+    "price": 45,
+    "img": "../../assets/food/nursery/meal.webp",
+    "on": true
+   },
+   {
+    "name": "مستلزمات مدرسية",
+    "price": 350,
+    "img": "../../assets/food/nursery/supplies.webp",
+    "on": true
+   },
+   {
+    "name": "ألعاب تعليمية",
+    "price": 400,
+    "img": "../../assets/food/nursery/games.webp",
+    "on": true
+   },
+   {
+    "name": "رعاية صحية",
+    "price": 250,
+    "on": true
+   },
+   {
+    "name": "تنمية مهارات",
+    "price": 700,
+    "img": "../../assets/food/nursery/skills.webp",
+    "on": true
+   },
+   {
+    "name": "وقت لعب موجه",
+    "price": 300,
+    "img": "../../assets/food/nursery/play.webp",
+    "on": true
+   },
+   {
+    "name": "حصة رسم",
+    "price": 500,
+    "img": "../../assets/food/nursery/drawing.webp",
+    "on": true
+   },
+   {
+    "name": "زجاجة مياه",
+    "price": 90,
+    "img": "../../assets/food/nursery/bottle.webp",
+    "on": true
+   }
+  ]
+ },
  "mods": [
   {
    "k": "daily",
@@ -1238,5 +1302,77 @@ window.DOMAIN = {
   "daily",
   "pickup",
   "fees"
- ]
+ ],
+ "services": [
+   {
+    "name": "باكدج شهري كامل",
+    "price": 3200,
+    "img": "../../assets/food/nursery/monthly.webp",
+    "on": true
+   },
+   {
+    "name": "نصف يوم",
+    "price": 1900,
+    "img": "../../assets/food/nursery/halfday.webp",
+    "on": true
+   },
+   {
+    "name": "رعاية رضع",
+    "price": 2800,
+    "img": "../../assets/food/nursery/baby.webp",
+    "on": true
+   },
+   {
+    "name": "أنشطة فنية",
+    "price": 600,
+    "on": true
+   },
+   {
+    "name": "وجبة يومية",
+    "price": 45,
+    "img": "../../assets/food/nursery/meal.webp",
+    "on": true
+   },
+   {
+    "name": "مستلزمات مدرسية",
+    "price": 350,
+    "img": "../../assets/food/nursery/supplies.webp",
+    "on": true
+   },
+   {
+    "name": "ألعاب تعليمية",
+    "price": 400,
+    "img": "../../assets/food/nursery/games.webp",
+    "on": true
+   },
+   {
+    "name": "رعاية صحية",
+    "price": 250,
+    "on": true
+   },
+   {
+    "name": "تنمية مهارات",
+    "price": 700,
+    "img": "../../assets/food/nursery/skills.webp",
+    "on": true
+   },
+   {
+    "name": "وقت لعب موجه",
+    "price": 300,
+    "img": "../../assets/food/nursery/play.webp",
+    "on": true
+   },
+   {
+    "name": "حصة رسم",
+    "price": 500,
+    "img": "../../assets/food/nursery/drawing.webp",
+    "on": true
+   },
+   {
+    "name": "زجاجة مياه",
+    "price": 90,
+    "img": "../../assets/food/nursery/bottle.webp",
+    "on": true
+   }
+  ]
 };
