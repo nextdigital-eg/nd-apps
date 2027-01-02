@@ -20,7 +20,11 @@ def decode(raw):
     except Exception:
         return raw
 
-APP_PRICE = 350   # السعر المعتمد — القرار النهائي
+APP_PRICE = 350   # السعر المعتمد لتطبيقات الإدارة — القرار النهائي
+# أسعار معتمدة لمنتجات معيّنة (منيو المطاعم: ١٥٠٠ مرة + ٥٠٠ سنوي، أو ١٩٩ شهري)
+APP_EXCEPTIONS = {'zozo-kitchen': 1500}
+MENU = {'once': 1500, 'year': 500, 'month': 199}
+BANNED = ['750', '\u0667\u0665\u0660']   # ٧٥٠ اتشال من كل حاجة
 
 def check_source():
     """prices.js نفسه: لازم السعر المعتمد ٣٥٠ لكل تطبيق."""
@@ -34,8 +38,18 @@ def check_source():
     m2 = re.search(r'"apps"\s*:\s*\{(.*?)\}', src, re.S)
     if m2:
         for slug, val in re.findall(r'"([^"]+)"\s*:\s*(\d+)', m2.group(1)):
-            if int(val) != APP_PRICE:
-                bad.append((0, 'سعر مختلف لتطبيق %s' % slug, val))
+            want = APP_EXCEPTIONS.get(slug, APP_PRICE)
+            if int(val) != want:
+                bad.append((0, 'سعر مختلف لتطبيق %s (المفروض %d)' % (slug, want), val))
+    for k, want in MENU.items():
+        m3 = re.search(r'\b' + k + r'\s*:\s*(\d+)', src)
+        if not m3:
+            bad.append((0, 'ND_MENU ناقص: ' + k, ''))
+        elif int(m3.group(1)) != want:
+            bad.append((0, 'ND_MENU.%s المفروض %d' % (k, want), m3.group(1)))
+    for b in BANNED:
+        if re.search(r'(?<![\d])' + re.escape(b) + r'(?![\d])', src):
+            bad.append((0, 'الرقم القديم لسه موجود في prices.js', b))
     return bad
 
 def check_trial(fn, days):
@@ -67,6 +81,9 @@ def check_file(fn):
                     bad.append((ln, 'سعر محفور في رسالة واتساب', txt[:90]))
         if 'name="description"' in line and re.search(NUM + r'\s*' + JENIH, line):
             bad.append((ln, 'سعر في وصف الميتا', line.strip()[:90]))
+        for b in BANNED:
+            if re.search(r'(?<![\d.])' + re.escape(b) + r'(?![\d])', plain):
+                bad.append((ln, 'الرقم القديم %s لسه موجود' % b, plain.strip()[:90]))
     return bad
 
 def main():
