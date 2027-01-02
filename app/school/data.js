@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 16;
+var SEED_V = 17;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -135,6 +135,9 @@ function seedData() {
   out.genExams = gs.exams;
   out.genAttempts = gs.attempts;
   out.exams.push(gs.examRow);
+  var sa = seedStudentAtt(out.students, out.classes);
+  out.attStudents = sa.attStudents;
+  out.attNotices = sa.attNotices;
   var bs = seedBus(out.students);
   out.busRoutes = bs.busRoutes;
   out.busSubs = bs.busSubs;
@@ -465,6 +468,56 @@ function shiftDaysISO(iso, n) {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
+
+
+/* ===== بيانات الموديول: حضور الطلبة اليومي + إشعارات أولياء الأمور ===== */
+function seedStudentAtt(students, classes) {
+  var att = [], notices = [];
+  var today = todayISO();
+  var days = [];
+  for (var back = 1; days.length < 10; back++) {
+    var iso = shiftDaysISO(today, -back);
+    var dow = new Date(iso + 'T12:00:00').getDay();
+    if (dow === 5 || dow === 6) continue;   /* الجمعة والسبت أجازة */
+    days.push(iso);
+  }
+  var r = _rnd(771902);
+  function pick() {
+    var x = r();
+    if (x < 0.86) return 'حاضر';
+    if (x < 0.905) return 'متأخر';
+    if (x < 0.95) return 'إذن';
+    return 'غايب';
+  }
+  students.forEach(function (s) {
+    days.forEach(function (d) {
+      var st = pick();
+      att.push({
+        id: 'satt-' + s.id + '-' + d, studentId: s.id, date: d, status: st,
+        note: '', in: st === 'متأخر' ? '08:' + (10 + Math.floor(r() * 25)) : ''
+      });
+    });
+  });
+  /* النهاردة: أول صفين اتحضروا، والتالت لسه — عشان الحالتين يبانوا */
+  var done = classes.slice(0, 2).map(function (c) { return c.id; });
+  students.filter(function (s) { return done.indexOf(s.classId) >= 0; }).forEach(function (s) {
+    var st = pick();
+    att.push({
+      id: 'satt-' + s.id + '-' + today, studentId: s.id, date: today, status: st,
+      note: '', in: st === 'متأخر' ? '08:2' + Math.floor(r() * 9) : ''
+    });
+  });
+  /* إشعارات اتبعتت لغياب النهاردة (نصهم) */
+  att.filter(function (a) { return a.date === today && a.status === 'غايب'; }).forEach(function (a, i) {
+    if (i % 2 === 0) {
+      notices.push({
+        id: 'snt-' + a.studentId + '-' + a.date, studentId: a.studentId, date: a.date,
+        at: today + ' 08:4' + (i % 9), channel: 'واتساب', by: 'أ. سامية عبد الحكيم'
+      });
+    }
+  });
+  return { attStudents: att, attNotices: notices };
+}
 
 /* ===== المستخدمين (كل دور له حساب بكود) ===== */
 function seedUsers(teachers, students) {
