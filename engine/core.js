@@ -926,21 +926,31 @@ function parseScaleBarcode(raw) {
 /* ---------- أدوات مشتركة ---------- */
 var toastTimer = null;
 function toast(msg, bad) {
+  /* شريط تنبيه بعرض الشاشة جوّه الصفحة تحت الهيدر — بيزحزح المحتوى،
+     مش بابل عايم فوق الزراير ولا فوق عنوان الصفحة. */
+  try {
+    var bar = document.getElementById('nd-toastbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'nd-toastbar';
+      bar.setAttribute('role', 'status');
+      bar.setAttribute('aria-live', 'polite');
+      var hd = document.getElementById('topbar');
+      if (hd && hd.parentNode) hd.parentNode.insertBefore(bar, hd.nextSibling);
+      else document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.className = 'nd-toastbar' + (bad ? ' bad' : '');
+    bar.textContent = String(msg == null ? '' : msg);
+    bar.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { try { bar.hidden = true; } catch (e0) { } }, bad ? 4200 : 2600);
+    return;
+  } catch (e1) { }
   var el = $('#toast');
   if (!el) return;
   el.textContent = msg;
   el.className = 'toast' + (bad ? ' bad' : '');
   el.hidden = false;
-  /* التنبيه فوق تحت شريط الحالة: مكانه ما يغطيش زرار أساسي في الشاشة (كان بيقعد
-     فوق «تقفيل الفاتورة» والزرار يبان مقصوص) */
-  try {
-    var sb = document.getElementById('sysbar');
-    var dh = document.getElementById('nd-demo-flag');
-    var hd = document.getElementById('topbar');
-    var top = (sb && !sb.hidden ? sb.offsetHeight : 0) + (dh ? dh.offsetHeight : 0) + (hd ? hd.offsetHeight : 0) + 10;
-    el.style.bottom = 'auto';
-    el.style.top = 'calc(env(safe-area-inset-top,0px) + ' + top + 'px)';
-  } catch (e) { }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { el.hidden = true; }, bad ? 4200 : 2600);
 }

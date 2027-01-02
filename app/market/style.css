@@ -384,3 +384,8 @@ body.en .sec-head h2 { font-size: 15px; }
 .hero-s{font-size:12px;opacity:.95;margin-top:2px}
 @media(min-width:900px){.hero-band{height:200px}}
 .row-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 46px;background:#eef1f5}
+
+/* ===== شريط التنبيه: بعرض الشاشة تحت الهيدر وبيزحزح المحتوى ===== */
+.nd-toastbar{display:block;width:100%;box-sizing:border-box;padding:9px 14px;font:600 13px/1.5 "Cairo",system-ui,-apple-system,sans-serif;background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d;text-align:center}
+.nd-toastbar.bad{background:#fee2e2;color:#991b1b;border-bottom-color:#fca5a5}
+.nd-toastbar[hidden]{display:none}
