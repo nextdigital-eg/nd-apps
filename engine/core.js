@@ -670,6 +670,7 @@ function demoSpreadDates() {
         if (!m2 || !Array.isArray(DB.data[k])) return;
         DB.data[k] = DB.data[k].filter(function (r) {
           if (!r || typeof r !== 'object') return false;
+          if (!r.demoExtra) return true;   /* سجلات الـseed الأصلية متتشالش */
           var any = false;
           (m2.fields || []).forEach(function (f) {
             if (any || !f || !f.k) return;
