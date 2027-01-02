@@ -352,16 +352,17 @@ function renderGenResult() {
     + '<div class="sub">اتصححت لوحدها واتسجلت في الكنترول</div></div>'
     + '<button class="btn sm soft" id="r-back">← رجوع</button></div></div>';
   h += '<div class="sec"><div class="stat-grid">'
-    + stat('الدرجة', ar(r.att.score) + ' / ' + ar(r.att.total))
+    + stat('الدرجة', ar(r.att.score) + ' من ' + ar(r.att.total))
     + stat('النسبة', pct(pctv))
     + stat('صح', ar(r.rows.filter(function (x) { return x.ok; }).length))
     + stat('غلط', ar(r.rows.filter(function (x) { return !x.ok; }).length))
     + '</div></div>';
-  h += '<div class="sec"><div class="card tight">';
+  h += '<div class="sec"><div class="card">';
   r.rows.forEach(function (x) {
-    h += '<div class="list-row wrap" style="cursor:default"><span class="grow"><span class="nm" style="font-size:13px">' + ar(x.i) + '. ' + esc(x.q.text) + '</span>'
-      + '<span class="sub">إجابتك: ' + esc(givenText(x)) + ' · الصح: ' + esc(keyText(x.q)) + '</span></span>'
-      + '<span class="end"><span class="tag ' + (x.ok ? 'ok' : 'warn') + '">' + (x.ok ? 'صح +' + ar(x.marks) : 'غلط') + '</span></span></div>';
+    h += '<div class="res-row"><div class="res-q">' + ar(x.i) + '. ' + esc(x.q.text) + '</div>'
+      + '<div class="res-meta"><span class="tag ' + (x.ok ? 'ok' : 'warn') + '">' + (x.ok ? 'صح +' + ar(x.marks) : 'غلط') + '</span>'
+      + '<span>إجابتك: ' + esc(givenText(x)) + '</span></div>'
+      + '<div class="res-k">الصح: ' + esc(keyText(x.q)) + '</div></div>';
   });
   h += '</div></div>';
   v.innerHTML = h;
