@@ -42,7 +42,7 @@ var SX_CONF = {
 };
 
 function sxCfg() { var d = (typeof D === 'function' ? D() : {}) || {}; return d.sx || SX_CONF; }
-function sxOn() { return !!sxCfg().enabled; }
+function sxOn() { return true; }   /* تاب التقارير موحّد في كل التطبيقات — الأقسام الفاضية بتقول «لسه مفيش بيانات» */
 function sxT(k, def) { var c = sxCfg().terms || {}; return c[k] || def; }
 function sxE(x) { var s = String(x == null ? '' : x); if (typeof arText === 'function') s = arText(s); return (typeof esc === 'function' ? esc(s) : s); }
 function sxN(x) { var n = Number(x); if (isFinite(n)) return n; return (typeof num === 'function' ? (Number(num(x)) || 0) : 0); }
@@ -571,7 +571,12 @@ var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, expiry: viewSx_expiry, ma
 
 function viewSx() {
   var c = sxCfg(), parts = [];
-  (c.screens || []).forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });
+  var _scr = (c.screens || []).slice();
+  _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });
+  /* المكوّن موحّد: شرايط الشهور جزء ثابت من تاب التقارير في كل التطبيقات */
+  if (_scr.indexOf('monthly') < 0 && typeof sxMonthly === 'function') {
+    try { parts.splice(Math.min(1, parts.length), 0, sxMonthly('monthly', 'آخر ٦ شهور')); } catch (eMo) { }
+  }
   return '<div class="sec"><div class="sec-head"><h2>' + sxE(sxT('title', 'تقارير')) + '</h2><span class="hint">من بيانات التطبيق</span></div>' +
     '<div class="btn-row mt8"><button class="btn" data-a="sx-refresh" type="button">تحديث الأرقام</button></div></div>' + parts.join('');
 }

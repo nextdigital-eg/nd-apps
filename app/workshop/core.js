@@ -439,6 +439,53 @@ function migrate() {
   if (!('pin' in DB.meta)) DB.meta.pin = null;
   save({ quiet: true });
 }
+
+/* ===== توزيع تواريخ الديمو على آخر ٦ شهور =====
+   بيتنادى بعد زرع السجلات وبعد زرع الموديولات (لأن التانية بتكتب فوق الأولى).
+   أول سجلين النهاردة، والباقي موزع، وأي شهر فاضي بناخد نسخة من سجل ونحطها فيه. */
+function demoSpreadDates() {
+  if (typeof DB === 'undefined' || !DB || !DB.demo || !DB.data) return;
+  var t = todayISO();
+  function spreadArr(arr, dk) {
+    if (!Array.isArray(arr) || !arr.length) return;
+    arr.forEach(function (r, i) {
+      if (!r || typeof r !== 'object') return;
+      if (i < 2) { r[dk] = t; if (dk !== 'since' && r.since) r.since = t; return; }
+      var s = String(r.status || r.state || r.stage || '');
+      if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|active|booked|working/i.test(s)) return;
+      var back = Math.round(30 + ((i - 1) % 5) * 29.5) + (i % 4);
+      var d = shiftISO(t, -back);
+      r[dk] = d; if (dk !== 'since') r.since = d;
+    });
+    if (arr.length < 14) {
+      for (var mi = 0; mi < 6; mi++) {
+        var md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - mi);
+        var ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);
+        var has = arr.some(function (r) { var dd = r[dk] || r.since; return dd && String(dd).slice(0, 7) === ym; });
+        if (has) continue;
+        var src = arr[mi % arr.length];
+        if (!src) continue;
+        var cp = {};
+        for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) cp[k] = src[k];
+        cp.id = uid('rc');
+        var day = 3 + (mi * 5) % 22;
+        var ds = ym + '-' + (String(day).length < 2 ? '0' + day : String(day));
+        cp[dk] = ds; if (dk !== 'since') cp.since = ds;
+        cp.demoExtra = 1;
+        arr.push(cp);
+      }
+    }
+  }
+  try {
+    var keys = Object.keys(DB.data);
+    keys.forEach(function (k) {
+      var m = (typeof modOf === 'function') ? modOf(k) : null;
+      var dk = (m && m.date) || 'since';
+      spreadArr(DB.data[k], dk);
+    });
+  } catch (e) { }
+}
+
 function seed() {
   var t = todayISO(), sd = D().seed || {};
   DB = blank();
@@ -469,8 +516,7 @@ function seed() {
     var _dk = (_m0 && _m0.date) || 'since';
     if (rs.length > 2) {
       rs.forEach(function (r, i) {
-        if (i < 1) { r[_dk] = t; if (_dk !== 'since') r.since = t; return; }
-        if (r.time) return;
+        if (i < 2) { r[_dk] = t; if (_dk !== 'since') r.since = t; return; }
         var _s = String(r.status || r.state || r.stage || '');
         if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|active/i.test(_s)) return;
         var back = Math.round(30 + ((i - 1) % 5) * 29.5) + (i % 4);
@@ -480,6 +526,27 @@ function seed() {
         if (_dk !== 'since') r.since = d;
       });
     }
+    /* الديمو لازم يبان مليان: أي شهر من الستة فاضي بنكرر سجل منه بنفس القيمة بتاريخ في الشهر ده */
+    try {
+      if (rs.length && rs.length < 14) {
+        for (var _mi = 0; _mi < 6; _mi++) {
+          var _md = new Date(); _md.setDate(1); _md.setMonth(_md.getMonth() - _mi);
+          var _ym = _md.getFullYear() + '-' + pad(_md.getMonth() + 1);
+          var _has = rs.some(function (r) { var dd = r[_dk] || r.since; return dd && String(dd).slice(0, 7) === _ym; });
+          if (_has) continue;
+          var _srcR = rs[_mi % rs.length];
+          if (!_srcR) continue;
+          var _cp = {};
+          for (var _k in _srcR) if (Object.prototype.hasOwnProperty.call(_srcR, _k)) _cp[_k] = _srcR[_k];
+          _cp.id = uid('rc');
+          var _day = 3 + (_mi * 5) % 22;
+          var _dstr = _ym + '-' + (String(_day).length < 2 ? '0' + _day : String(_day));
+          _cp[_dk] = _dstr; if (_dk !== 'since') _cp.since = _dstr;
+          _cp.demoExtra = 1;
+          rs.push(_cp);
+        }
+      }
+    } catch (eFill) { }
   } catch (eSpread) { }
   DB.data[D().record.key] = rs;
   function idx(n) { return rs[n] ? rs[n].id : ''; }
@@ -590,6 +657,7 @@ function seedModules() {
       });
     });
   });
+  try { demoSpreadDates(); } catch (eDS) { }
 }
 
 /* ---------- فهرس للسرعة ----------

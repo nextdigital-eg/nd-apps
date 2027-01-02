@@ -411,10 +411,18 @@ function dedupeTabIcons(list) {
     }
     if (pick) { t.icon = pick; seen[pick] = 1; }
   });
-  /* أقصى ٥ عناصر في الشريط — الزيادة تروح جوه «المزيد» */
-  if (list.length > 5) {
-    var keep = [], moreTab = null;
-    list.forEach(function (t) { if (t.k === 'more') moreTab = t; else if (keep.length < 4) keep.push(t); });
+  /* أقصى ٥ عناصر في الشريط — الزيادة تروح جوه «المزيد».
+     تاب «تقارير» مستثنى من الحد: يفضل ظاهر في كل التطبيقات (شريط ٦ أقصى) */
+  var _hasRep = list.some(function (t) { return t.k === 'sx' || t.k === 'reports'; });
+  var _cap = _hasRep ? 6 : 5;
+  if (list.length > _cap) {
+    var keep = [], moreTab = null, repTab = null;
+    list.forEach(function (t) { if (t.k === 'more') moreTab = t; else if (t.k === 'sx' || t.k === 'reports') repTab = t; });
+    list.forEach(function (t) {
+      if (t.k === 'more' || t.k === 'sx' || t.k === 'reports') return;
+      if (keep.length < (_cap - 2)) keep.push(t);
+    });
+    if (repTab) keep.push(repTab);
     if (!moreTab) moreTab = { k: 'more', label: 'المزيد', icon: TAB_ICON.more };
     list = keep.concat([moreTab]);
   }
@@ -441,7 +449,7 @@ function tabDefs() {
       { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
       { k: 'mod:' + mods[0].k, label: tabLabel(mods[0]), icon: modIcon(mods[0]) },
       { k: 'campaigns', label: 'الحملات', icon: TAB_ICON.camp },
-      (typeof can === 'function' && !can('reports')) ? { k: 'more', label: 'المزيد', icon: TAB_ICON.more } : { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep },
+      (typeof sxOn === 'function' && sxOn()) ? { k: 'sx', label: 'تقارير', icon: TAB_ICON.rep } : ((typeof can === 'function' && !can('reports')) ? { k: 'more', label: 'المزيد', icon: TAB_ICON.more } : { k: 'reports', label: 'التقارير', icon: TAB_ICON.rep }),
       { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
     ]);
   }
@@ -450,7 +458,7 @@ function tabDefs() {
   if (!D().sellTab && D().stock && D().stock.enabled) out.push({ k: 'sell', label: 'بيع', icon: TAB_ICON.sell });
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
-  if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: TAB_ICON.more });
+  if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: (TAB_ICON.rep || TAB_ICON.more) });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
   return dedupeTabIcons(out);
@@ -851,7 +859,9 @@ function render(keep) {
   /* سقف التاب بار: ٥ عناصر (الرئيسية + ٣ + المزيد). الزيادة بتتاح من «المزيد» */
   if (tabs.length > 5) {
     var _more = tabs.filter(function (t) { return t.k === 'more'; })[0];
-    var _rest = tabs.filter(function (t) { return t.k !== 'more'; }).slice(0, _more ? 4 : 5);
+    var _rep = tabs.filter(function (t) { return t.k === 'sx' || t.k === 'reports'; })[0];
+    var _rest = tabs.filter(function (t) { return t.k !== 'more' && t.k !== 'sx' && t.k !== 'reports'; }).slice(0, _rep ? 3 : (_more ? 4 : 5));
+    if (_rep) _rest.push(_rep);
     tabs = _more ? _rest.concat([_more]) : _rest;
   }
   var tb = $('#tabbar');
