@@ -1,0 +1,43 @@
+{
+ "sector": "aluminum",
+ "source": "Pexels",
+ "license": "Pexels License (free to use, no attribution required)",
+ "images": [
+  {
+   "file": "assets/hero/aluminum.jpg",
+   "pexels_id": 7166645,
+   "author": "Max Vakhtbovych",
+   "page": "https://www.pexels.com/photo/7166645/"
+  },
+  {
+   "file": "assets/cat/aluminum/kitchens.jpg",
+   "pexels_id": 28456460,
+   "author": "Salman Saqib",
+   "page": "https://www.pexels.com/photo/28456460/"
+  },
+  {
+   "file": "assets/cat/aluminum/windows.jpg",
+   "pexels_id": 9788371,
+   "author": "Marcus Aurelius",
+   "page": "https://www.pexels.com/photo/9788371/"
+  },
+  {
+   "file": "assets/cat/aluminum/doors.jpg",
+   "pexels_id": 6588580,
+   "author": "Max Vakhtbovych",
+   "page": "https://www.pexels.com/photo/6588580/"
+  },
+  {
+   "file": "assets/cat/aluminum/balcony.jpg",
+   "pexels_id": 12029115,
+   "author": "Egor Komarov",
+   "page": "https://www.pexels.com/photo/12029115/"
+  },
+  {
+   "file": "assets/cat/aluminum/install.jpg",
+   "pexels_id": 5845964,
+   "author": "Tima Miroshnichenko",
+   "page": "https://www.pexels.com/photo/5845964/"
+  }
+ ]
+}

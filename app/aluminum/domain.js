@@ -1,12 +1,19 @@
 window.DOMAIN = {
  "slug": "aluminum",
- "name": "Omnex Aluminum",
+ "name": "ألومنيوم برو",
  "demoName": "ألومنيوم الأمانة",
  "sub": "ورشة ألومنيوم ومطابخ — مقاسات وتركيب ومخزون من الموبايل",
  "brand": "#475569",
  "brandDark": "#334155",
  "brandSoft": "#e2e8f0",
- "hero": "hero.jpg",
+ "hero": "../../assets/hero/aluminum.jpg",
+ "cats": [
+  { "k": "kitchens", "label": "مطابخ", "img": "../../assets/cat/aluminum/kitchens.jpg" },
+  { "k": "windows", "label": "شبابيك", "img": "../../assets/cat/aluminum/windows.jpg" },
+  { "k": "doors", "label": "أبواب", "img": "../../assets/cat/aluminum/doors.jpg" },
+  { "k": "balcony", "label": "بلكونات", "img": "../../assets/cat/aluminum/balcony.jpg" },
+  { "k": "install", "label": "تركيب وورشة", "img": "../../assets/cat/aluminum/install.jpg" }
+ ],
  "attendance": {
   "enabled": false
  },
