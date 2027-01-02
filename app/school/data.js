@@ -16,6 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
+var SEED_V = 3;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -124,6 +125,11 @@ function seedData() {
   out.employees = hr.employees;
   out.attendance = hr.attendance;
   out.deductions = hr.deductions;
+  var bs = seedBus(out.students);
+  out.busRoutes = bs.busRoutes;
+  out.busSubs = bs.busSubs;
+  out.busAttendance = bs.busAttendance;
+  out.v = SEED_V;
   return out;
 }
 
@@ -352,4 +358,37 @@ function seedHR(teachers) {
     { id: 'ded-2', empId: 'emp-7', month: today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0'), type: 'تأمينات', amount: 320, note: 'حصة التأمينات' }
   ];
   return { employees: employees, attendance: attendance, deductions: deductions };
+}
+
+
+/* ===== الحافلات (موديول ٦) ===== */
+function seedBus(students) {
+  var busRoutes = [
+    { id: 'rt-1', name: 'العجمي — البيطاش', driver: 'أ. رجب محمود', supervisor: 'أ. أميرة نبيل', plate: 'أ ب ج ١٢٣٤', capacity: '24', price: 600, time: '٦:٣٠ ص', stops: ['العجمي', 'البيطاش', 'الهانوفيل', 'المدرسة'] },
+    { id: 'rt-2', name: 'سيدي بشر — فيكتوريا', driver: 'أ. سمير فتحي', supervisor: 'أ. نهى كمال', plate: 'د هـ و ٥٦٧٨', capacity: '22', price: 650, time: '٦:٤٥ ص', stops: ['سيدي بشر', 'فيكتوريا', 'كليوباترا', 'المدرسة'] },
+    { id: 'rt-3', name: 'محرم بك — العطارين', driver: 'أ. عادل رشدي', supervisor: 'أ. سمر يوسف', plate: 'ط ي ك ٩٠١٢', capacity: '20', price: 550, time: '٦:٢٠ ص', stops: ['محرم بك', 'العطارين', 'المنشية', 'المدرسة'] }
+  ];
+  var month = new Date().toISOString().slice(0, 7);
+  var busSubs = [], busAttendance = [];
+  var picks = students.slice(0, 21);
+  picks.forEach(function (s, i) {
+    var r = busRoutes[i % 3];
+    busSubs.push({
+      id: 'bsub-' + (i + 1), studentId: s.id, routeId: r.id, month: month,
+      price: r.price, paid: i % 4 !== 0
+    });
+  });
+  var today = new Date();
+  for (var d = 0; d < 3; d++) {
+    var day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - d);
+    var iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
+    busSubs.forEach(function (sub, i) {
+      var r = (i + d) % 9;
+      busAttendance.push({
+        id: 'batt-' + iso + '-' + sub.id, routeId: sub.routeId, studentId: sub.studentId, date: iso,
+        status: r === 0 ? 'غايب' : r === 1 ? 'نزل' : 'ركب'
+      });
+    });
+  }
+  return { busRoutes: busRoutes, busSubs: busSubs, busAttendance: busAttendance };
 }

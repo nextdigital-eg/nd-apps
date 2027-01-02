@@ -115,12 +115,12 @@ table.tbl input.mk{width:74px;min-height:38px;padding:6px 8px;text-align:center;
 .marks-tbl input:disabled{background:#f1f5f9;color:var(--muted)}
 
 /* tabbar */
-.tabbar{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+.tabbar{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-inline:6px;
   background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
   max-width:640px;margin:0 auto;box-shadow:0 -6px 18px rgba(15,23,42,.06)}
 @media(min-width:900px){.tabbar{max-width:760px}}
 .tabbar::-webkit-scrollbar{display:none}
-.tabbar button{appearance:none;background:none;border:0;font:inherit;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;border-radius:12px;cursor:pointer;font-size:10.5px;font-weight:700;min-height:52px;flex:1 0 58px;white-space:nowrap}
+.tabbar button{appearance:none;background:none;border:0;font:inherit;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 3px;border-radius:12px;cursor:pointer;font-size:10px;font-weight:700;min-height:52px;flex:1 0 54px;white-space:nowrap}
 .tabbar button .ic{font-size:18px;line-height:1}
 .tabbar button.on{color:var(--brand);background:var(--brand-soft)}
 

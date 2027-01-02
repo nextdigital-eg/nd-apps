@@ -84,6 +84,10 @@ function load() {
     var raw = localStorage.getItem(KEY);
     if (raw) { DB = JSON.parse(raw); }
   } catch (e) { DB = null; }
+  if (DB && DB.school && typeof SEED_V !== 'undefined' && DB.v !== SEED_V) {
+    /* داتا ديمو قديمة على الجهاز — نعيد بناءها عشان الأرقام تبقى مطابقة للكود */
+    DB = seedData(); save();
+  }
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
   if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
