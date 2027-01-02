@@ -86,22 +86,28 @@
     'بامية باللحمة (وسط)': 'img/z2.jpg', 'بامية باللحمة (كبير)': 'img/z2.jpg',
     'طواجن فريك لحمة (وسط)': 'img/z6.jpg', 'طواجن فريك لحمة (كبير)': 'img/z6.jpg'
   };
+  var API = 'https://nd-menu-api.wageb-eg.workers.dev';
+  var SLUG = 'zozo-kitchen';
+
+  function rowToDish(x) {
+    return {
+      id: 'dz-' + Math.abs(hash(x.name + x.price)).toString(36),
+      name: x.name,
+      cat: x.cat,
+      price: x.price,
+      photo: x.photo || PHOTO[x.name] || '',
+      cost: Math.round(x.price * 0.55)
+    };
+  }
+
   function apply() {
     try {
       if (typeof DB === 'undefined' || !DB) return;
       DB.data = DB.data || {};
-      var list = build().map(function (x) {
-        return {
-          id: 'dz-' + Math.abs(hash(x.name + x.price)).toString(36),
-          name: x.name,
-          cat: x.cat,
-          price: x.price,
-          photo: PHOTO[x.name] || '',
-          cost: Math.round(x.price * 0.55)
-        };
-      });
-      /* شيل أي صنف ديمو قديم، وحط المنيو الحقيقي */
-      DB.data.dishes = list;
+      var list = build().map(function (x) { return rowToDish(x); });
+      /* الثابت ده fallback لأول فتحة بس — لو فيه أصناف متخزنة من قبل مانلمسهاش */
+      var hadStore = Array.isArray(DB.data.dishes) && DB.data.dishes.length > 0;
+      if (!hadStore) DB.data.dishes = list;
       DB.settings = DB.settings || {};
       DB.settings.name = 'زوزو كيتشن — الأكل البيتي';
       DB.settings.phone = '01226976536';
@@ -109,7 +115,7 @@
       DB.settings.address = 'طوسون بجوار معهد أبو قير — الإسكندرية';
       /* منيو النهاردة القديم كان مربوط بأصناف ديمو اتشالت — بنعيد بناءه من المنيو الحقيقي */
       try {
-        if (DB.zozo && typeof DB.zozo === 'object') {
+        if (!hadStore && DB.zozo && typeof DB.zozo === 'object') {
           DB.zozo.menu = {};
           var t = todayISO();
           /* منيو النهاردة: أول الأصناف + الأصناف اللي ليها صور حقيقية (عشان تبان) */
@@ -120,23 +126,47 @@
           DB.zozo.menu[t] = pick.slice(0, 14).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
         }
       } catch (e1) { }
-      /* طلبات الديمو كانت مربوطة بأصناف قديمة — بنعيد بناء سطورها من المنيو الحقيقي
-         (نفس العميل/الموعد/الحالة، وأطباق وأسعار صحيحة) */
-      try {
-        if (DB.zozo && Array.isArray(DB.zozo.orders)) {
-          DB.zozo.orders.forEach(function (o, oi) {
-            var n = 1 + (oi % 3);
-            var lines = [];
-            for (var k = 0; k < n; k++) {
-              var dish = list[(oi * 3 + k * 5) % list.length];
-              lines.push({ id: 'zl-' + oi + '-' + k, itemId: dish.id, name: dish.name, qty: 1 + (k % 2), price: dish.price, cost: dish.cost });
-            }
-            o.lines = lines;
-            o.total = lines.reduce(function (a, l) { return a + l.price * l.qty; }, 0);
-            o.cost = lines.reduce(function (a, l) { return a + (l.cost || 0) * l.qty; }, 0);
+      /* ===== المصدر الحقيقي: الوركر — كل فتحة، والثابت fallback بس ===== */
+      function seedFrom(items, cats) {
+        var byId = {};
+        (cats || []).forEach(function (c) { byId[c.id] = c.name || c.short || ''; });
+        var live = (items || []).filter(function (x) { return x && !x.deleted && x.name; }).map(function (x) {
+          return rowToDish({
+            name: x.name,
+            price: Number(x.price) || 0,
+            cat: byId[x.cat] || '',
+            photo: x.img ? (String(x.img).indexOf('http') === 0 ? x.img : API + x.img) : ''
           });
-        }
-      } catch (e2) { }
+        });
+        if (!live.length) return;
+        DB.data.dishes = live;
+        /* منيو النهاردة: نحدّثه بس لو كان فيه أصناف مش موجودة خلاص — من غير ما نمسح أوردرات */
+        try {
+          if (DB.zozo && typeof DB.zozo === 'object') {
+            var have = {};
+            live.forEach(function (x) { have[x.id] = 1; });
+            var t = todayISO();
+            var cur = (DB.zozo.menu && DB.zozo.menu[t]) || [];
+            var broken = cur.some(function (m) { return m && !have[m.itemId]; });
+            if (!cur.length || broken) {
+              var pick = [], seen = {};
+              function take(x) { if (!x || seen[x.id]) return; seen[x.id] = 1; pick.push(x); }
+              live.forEach(function (x) { if (x.photo) take(x); });
+              live.forEach(function (x) { if (pick.length < 14) take(x); });
+              DB.zozo.menu = DB.zozo.menu || {};
+              DB.zozo.menu[t] = pick.slice(0, 14).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
+            }
+          }
+        } catch (e3) { }
+        try { if (typeof render === 'function') render(true); } catch (e4) { }
+      }
+      try {
+        fetch(API + '/menu?slug=' + SLUG + '&_=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j && Array.isArray(j.items)) seedFrom(j.items, j.categories); })
+          .catch(function () { /* النت وقع: نسيب اللي في المخزن زي ما هو */ });
+      } catch (e5) { }
+
       /* الملاحظة على شاشة الأطباق: التكلفة تقديرية */
       try {
         if (typeof DOMAIN !== 'undefined' && DOMAIN) DOMAIN.hero = 'img/z9.jpg';   /* صورة حقيقية من مطبخ زوزو بدل صورة عامة */
