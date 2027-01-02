@@ -1099,6 +1099,9 @@ function heroBand() {
   var d = (typeof D === 'function') ? (D() || {}) : {};
   var s = (typeof DB !== 'undefined' && DB && DB.settings) ? DB.settings : {};
   var img = d.hero || '';
+  /* لو المجال مسمّاش هيرو، بنجرّب المسار القياسي assets/hero/<slug>.jpg
+     (والصورة لو مش موجودة المتصفح بيسيب الباند من غير صورة — مش بيكسر الشكل) */
+  if (!img && d.slug) img = '../../assets/hero/' + d.slug + '.jpg';
   var cats = catStrip();
   if (!img) return cats;
   var name = s.name || d.demoName || d.name || '';

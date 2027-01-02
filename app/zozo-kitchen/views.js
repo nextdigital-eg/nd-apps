@@ -489,6 +489,7 @@ function attSectionHTML(m) {
     }).join('') : '<div class="empty">لسه مفيش ' + esc(m.label) + ' — ابدأ بزرار فوق</div>') + '</div></div>';
 }
 function viewHome() {
+  if (typeof heroBand === 'function') { try { var _hb = heroBand(); if (_hb) h += '<div class="sec">' + _hb + '</div>'; } catch (e0) { } }
   var mods = MODS();
   var h = '';
   /* تنبيهات حقيقية أول حاجة */
