@@ -313,12 +313,12 @@ function trialSection() {
   var diff = Math.round((td - tc) * 100) / 100;
   var h = '<div class="sec"><div class="sec-head"><h2>ميزان المراجعة</h2>'
     + (diff === 0 ? '<span class="tag ok">متوازن</span>' : '<span class="tag bad">فرق ' + money(Math.abs(diff)) + '</span>') + '</div>'
-    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>الحساب</th><th>مدين (جنيه)</th><th>دائن (جنيه)</th></tr></thead><tbody>';
+    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>';
   rows.forEach(function (r) {
     h += '<tr><td>' + esc(r.name) + '</td><td class="num">' + numAr(r.dr) + '</td><td class="num">' + numAr(r.cr) + '</td></tr>';
   });
   h += '</tbody><tfoot><tr><th>الإجمالي</th><th class="num">' + numAr(td) + '</th><th class="num">' + numAr(tc) + '</th></tr></tfoot></table></div></div>';
-  h += '<div class="note">' + (diff === 0 ? 'المدين يساوي الدائن — الدفاتر مظبوطة.' : 'في فرق ' + money(Math.abs(diff)) + ' محتاج مراجعة قيود.') + ' الأرقام محسوبة من كل التحصيلات والمصروفات والأرصدة الافتتاحية.</div></div>';
+  h += '<div class="note">' + (diff === 0 ? 'المدين يساوي الدائن — الدفاتر مظبوطة.' : 'في فرق ' + money(Math.abs(diff)) + ' محتاج مراجعة قيود.') + ' الأرقام محسوبة من كل التحصيلات والمصروفات والأرصدة الافتتاحية، وبالجنيه.</div></div>';
   return h;
 }
 
@@ -386,7 +386,7 @@ function moneyJournal() {
   rows.sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
   var h = trialSection();
   h += '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
-    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ (جنيه)</th></tr></thead><tbody>';
+    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>';
   rows.slice(0, 80).forEach(function (r) {
     h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '<div class="tbl-sub">من ' + esc(r.dr) + ' إلى ' + esc(r.cr) + '</div></td><td class="num">' + numAr(r.amount) + '</td></tr>';
   });
