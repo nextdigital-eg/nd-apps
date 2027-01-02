@@ -30,10 +30,10 @@
   };
 
   /* اسم المصفوفة اللي فيها قايمة الأسعار + كائن بيانات المحل */
-  var SOURCE = { salon: 'services', clinic: 'procs', gym: 'plans' };
+  var SOURCE = { salon: 'services', clinic: 'procs', gym: 'plans', showroom: 'cars' };
   /* تطبيقات ملهاش كاتالوج جاهز: الخدمات بتيجي من شاشة «خدمات وأسعار» (services.js) */
   var SERVICED = ('accountant acservice appliances barber beauty bike carpets carwash center cleaning courses dental ' +
-    'itservice lab laundry law moving nursery physio printing quran radiology realestate showroom training translation vet workshop').split(' ');
+    'itservice lab laundry law moving nursery physio printing quran radiology realestate training translation vet workshop').split(' ');
   var SHOPOBJ = { salon: 'salon', clinic: 'clinic', gym: 'gym', workshop: 'shop' };
   var LABEL = { salon: 'الخدمات', clinic: 'الإجراءات', gym: 'الاشتراكات' };
 
