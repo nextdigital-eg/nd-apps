@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/itservice.jpg',
+  cats: [
+    { k: 'repair', label: 'صيانة', img: '../../assets/cat/itservice/repair.jpg' },
+    { k: 'laptops', label: 'لابتوبات', img: '../../assets/cat/itservice/laptops.jpg' },
+    { k: 'network', label: 'شبكات', img: '../../assets/cat/itservice/network.jpg' },
+    { k: 'servers', label: 'سيرفرات', img: '../../assets/cat/itservice/servers.jpg' },
+    { k: 'support', label: 'دعم فني', img: '../../assets/cat/itservice/support.jpg' },
+  ],
+
  "slug": "itservice",
  "name": "صيانة كمبيوتر برو",
  demoName: 'صيانة الكمبيوتر',

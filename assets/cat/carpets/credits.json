@@ -5,40 +5,28 @@
   "license": "Pexels License",
   "page": "https://www.pexels.com/photo/39005790/"
  },
- "shop.jpg": {
-  "file": "8476120",
-  "author": "Anna Zaykina",
+ "wash.jpg": {
+  "file": "9462148",
+  "author": "Liliana Drew",
   "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/8476120/"
+  "page": "https://www.pexels.com/photo/9462148/"
  },
- "living.jpg": {
-  "file": "8054853",
-  "author": "Annushka Ahuja",
+ "dry.jpg": {
+  "file": "1821711",
+  "author": "Orest Sv",
   "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/8054853/"
+  "page": "https://www.pexels.com/photo/1821711/"
  },
- "persian.jpg": {
-  "file": "37881662",
-  "author": "Onur",
+ "pickup.jpg": {
+  "file": "6699418",
+  "author": "Gustavo Fring",
   "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/37881662/"
+  "page": "https://www.pexels.com/photo/6699418/"
  },
- "modern.jpg": {
-  "file": "34982279",
-  "author": "Muhtelifane",
+ "packing.jpg": {
+  "file": "7594122",
+  "author": "Pavel Danilyuk",
   "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/34982279/"
- },
- "cleaning.jpg": {
-  "file": "4107278",
-  "author": "cottonbro studio",
-  "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/4107278/"
- },
- "moquette.jpg": {
-  "file": "36346049",
-  "author": "Jonathan Borba",
-  "license": "Pexels License",
-  "page": "https://www.pexels.com/photo/36346049/"
+  "page": "https://www.pexels.com/photo/7594122/"
  }
 }

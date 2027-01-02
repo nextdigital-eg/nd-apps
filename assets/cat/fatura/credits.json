@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "7821544",
+  "author": "RDNE Stock project",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7821544/"
+ },
+ "invoice.jpg": {
+  "file": "7654118",
+  "author": "Pavel Danilyuk",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7654118/"
+ },
+ "quotes.jpg": {
+  "file": "3807741",
+  "author": "Andrea Piacquadio",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/3807741/"
+ },
+ "collection.jpg": {
+  "file": "15794052",
+  "author": "Gergely Meszárcsek",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/15794052/"
+ },
+ "reports.jpg": {
+  "file": "7821576",
+  "author": "RDNE Stock project",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7821576/"
+ },
+ "customers.jpg": {
+  "file": "8463151",
+  "author": "Kampus Production",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/8463151/"
+ }
+}

@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/halls.jpg',
+  cats: [
+    { k: 'wedding', label: 'أفراح', img: '../../assets/cat/halls/wedding.jpg' },
+    { k: 'conference', label: 'مؤتمرات', img: '../../assets/cat/halls/conference.jpg' },
+    { k: 'engagement', label: 'خطوبة', img: '../../assets/cat/halls/engagement.jpg' },
+    { k: 'decor', label: 'ديكور', img: '../../assets/cat/halls/decor.jpg' },
+    { k: 'catering', label: 'بوفيه', img: '../../assets/cat/halls/catering.jpg' },
+  ],
+
  "slug": "halls",
  "name": "Omnex Halls",
  "demoName": "قاعة الأفراح الكبرى",

@@ -2,6 +2,15 @@
    المرحلة الحالية: عملاء + فواتير (رقم · تاريخ · حالة · مدة سداد · ملاحظات) + تحصيل.
    البنود والخصم وحساب الضريبة والترقيم التلقائي وطباعة الفاتورة جايين من المحرّك v2.9. */
 window.DOMAIN = {
+  hero: '../../assets/hero/fatura.jpg',
+  cats: [
+    { k: 'invoice', label: 'فاتورة', img: '../../assets/cat/fatura/invoice.jpg' },
+    { k: 'quotes', label: 'عروض أسعار', img: '../../assets/cat/fatura/quotes.jpg' },
+    { k: 'collection', label: 'تحصيل', img: '../../assets/cat/fatura/collection.jpg' },
+    { k: 'reports', label: 'تقارير', img: '../../assets/cat/fatura/reports.jpg' },
+    { k: 'customers', label: 'عملاء', img: '../../assets/cat/fatura/customers.jpg' },
+  ],
+
   slug: 'fatura',
   name: 'فاتورة برو',
   demoName: 'مكتب الفواتير',

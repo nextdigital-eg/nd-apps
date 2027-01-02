@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "9409819",
+  "author": "Erik Mclean",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/9409819/"
+ },
+ "consoles.jpg": {
+  "file": "7773745",
+  "author": "Artem Podrez",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7773745/"
+ },
+ "games.jpg": {
+  "file": "40455730",
+  "author": "Or Mani",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/40455730/"
+ },
+ "accessories.jpg": {
+  "file": "7862390",
+  "author": "Alena Darmel",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7862390/"
+ },
+ "pc.jpg": {
+  "file": "30469973",
+  "author": "Atahan Demir",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/30469973/"
+ },
+ "vr.jpg": {
+  "file": "7561900",
+  "author": "SHVETS production",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7561900/"
+ }
+}

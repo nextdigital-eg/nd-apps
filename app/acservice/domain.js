@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/acservice.jpg',
+  cats: [
+    { k: 'install', label: 'تركيب', img: '../../assets/cat/acservice/install.jpg' },
+    { k: 'cleaning', label: 'تنظيف', img: '../../assets/cat/acservice/cleaning.jpg' },
+    { k: 'split', label: 'تكييف سبليت', img: '../../assets/cat/acservice/split.jpg' },
+    { k: 'parts', label: 'قطع غيار', img: '../../assets/cat/acservice/parts.jpg' },
+    { k: 'repair', label: 'صيانة', img: '../../assets/cat/acservice/repair.jpg' },
+  ],
+
  "slug": "acservice",
  "name": "صيانة تكييف برو",
  demoName: 'تكييف الأمانة',

@@ -1,12 +1,10 @@
 window.DOMAIN = {
   hero: '../../assets/hero/carpets.jpg',
   cats: [
-    { k: 'shop', label: 'سجاد معارض', img: '../../assets/cat/carpets/shop.jpg' },
-    { k: 'living', label: 'سجاد غرف', img: '../../assets/cat/carpets/living.jpg' },
-    { k: 'persian', label: 'سجاد شرقي', img: '../../assets/cat/carpets/persian.jpg' },
-    { k: 'modern', label: 'سجاد حديث', img: '../../assets/cat/carpets/modern.jpg' },
-    { k: 'cleaning', label: 'تنظيف', img: '../../assets/cat/carpets/cleaning.jpg' },
-    { k: 'moquette', label: 'موكيت', img: '../../assets/cat/carpets/moquette.jpg' },
+    { k: 'wash', label: 'غسيل', img: '../../assets/cat/carpets/wash.jpg' },
+    { k: 'dry', label: 'تجفيف', img: '../../assets/cat/carpets/dry.jpg' },
+    { k: 'pickup', label: 'استلام وتسليم', img: '../../assets/cat/carpets/pickup.jpg' },
+    { k: 'packing', label: 'تغليف', img: '../../assets/cat/carpets/packing.jpg' },
   ],
 
  "slug": "carpets",

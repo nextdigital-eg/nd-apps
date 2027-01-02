@@ -1,4 +1,13 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/games.jpg',
+  cats: [
+    { k: 'consoles', label: 'أجهزة', img: '../../assets/cat/games/consoles.jpg' },
+    { k: 'games', label: 'ألعاب', img: '../../assets/cat/games/games.jpg' },
+    { k: 'accessories', label: 'إكسسوارات', img: '../../assets/cat/games/accessories.jpg' },
+    { k: 'pc', label: 'أجهزة PC', img: '../../assets/cat/games/pc.jpg' },
+    { k: 'vr', label: 'ترفيه', img: '../../assets/cat/games/vr.jpg' },
+  ],
+
  "slug": "games",
  "name": "ألعاب فيديو برو",
  demoName: 'ألعاب السلام',
