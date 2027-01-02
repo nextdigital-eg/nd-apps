@@ -1902,6 +1902,70 @@
      "img": "assets/food/nursery/bottle.webp"
     }
    ]
+  },
+  "sweets": {
+   "items": [
+    {
+     "name": "كنافة بالكريمة",
+     "price": 320,
+     "img": "assets/food/sweets/kunafa.webp"
+    },
+    {
+     "name": "بسبوسة سادة",
+     "price": 180,
+     "img": "assets/food/sweets/basbousa.webp"
+    },
+    {
+     "name": "بسبوسة بالقشطة",
+     "price": 260,
+     "img": "assets/food/sweets/basbousa2.webp"
+    },
+    {
+     "name": "بقلاوة مشكلة",
+     "price": 420,
+     "img": "assets/food/sweets/baklava.webp"
+    },
+    {
+     "name": "بلح الشام",
+     "price": 240,
+     "img": "assets/food/sweets/balah.webp"
+    },
+    {
+     "name": "غريبة",
+     "price": 280,
+     "img": "assets/food/sweets/ghorayeba.webp"
+    },
+    {
+     "name": "بيتي فور",
+     "price": 360,
+     "img": "assets/food/sweets/petitfour.webp"
+    },
+    {
+     "name": "حلاوة طحينية",
+     "price": 200,
+     "img": "assets/food/sweets/halawa.webp"
+    },
+    {
+     "name": "مشكل حلويات صغيرة",
+     "price": 380,
+     "img": "assets/food/sweets/mini.webp"
+    },
+    {
+     "name": "قطايف",
+     "price": 220,
+     "img": "assets/food/sweets/qatayef.webp"
+    },
+    {
+     "name": "تورتة سلايس",
+     "price": 65,
+     "img": "assets/food/sweets/turta.webp"
+    },
+    {
+     "name": "كحك عيد",
+     "price": 300,
+     "img": "assets/food/sweets/kahk.webp"
+    }
+   ]
   }
  }
 }

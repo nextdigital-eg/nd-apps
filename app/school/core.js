@@ -87,7 +87,8 @@ var UNIT_FORMS = {
   'قطعة': ['قطعة', 'قطعتين', 'قطع'],
   'كرسي': ['كرسي', 'كرسيين', 'كراسي'],
   'كتاب': ['كتاب', 'كتابين', 'كتب'],
-  'طالب': ['طالب', 'طالبين', 'طلبة']
+  'طالب': ['طالب', 'طالبين', 'طلبة'],
+  'مادة': ['مادة', 'مادتين', 'مواد']
 };
 function unitForms(u) {
   var k = String(u || '').trim();
@@ -247,17 +248,23 @@ function subjectResult(studentId, subjectId, term) {
   var m = e ? markOf(e.id, studentId) : null;
   var cw = cwOf(studentId, subjectId, term);
   var cwScore = cwTotal(cw);
-  var examScore = m && !m.absent ? num(m.mark) : 0;
+  var absent = !!(m && m.absent);
+  var examScore = m && !absent ? num(m.mark) : 0;
+  /* الغياب مش صفر: المادة بتتشال من المجموع والنسبة والترتيب بدل ما تتحسب صفر */
+  if (absent) {
+    return { examId: e ? e.id : '', examScore: 0, absent: true, cwScore: cwScore, total: 0, max: 0, grade: 'غائب', pass: true, counted: false };
+  }
   var total = cwScore + examScore;
   return {
     examId: e ? e.id : '',
     examScore: examScore,
-    absent: !!(m && m.absent),
+    absent: false,
     cwScore: cwScore,
     total: total,
     max: 100,
     grade: gradeOf(total),
-    pass: total >= 50
+    pass: total >= 50,
+    counted: true
   };
 }
 function gradeOf(t) {
@@ -268,18 +275,19 @@ function gradeOf(t) {
   return 'ضعيف';
 }
 function gradeTag(g) {
-  var c = g === 'ممتاز' || g === 'جيد جدًا' ? 'ok' : g === 'جيد' || g === 'مقبول' ? 'warn' : 'bad';
+  var c = g === 'غائب' || g === '—' ? 'mut' : g === 'ممتاز' || g === 'جيد جدًا' ? 'ok' : g === 'جيد' || g === 'مقبول' ? 'warn' : 'bad';
   return '<span class="tag ' + c + '">' + esc(g) + '</span>';
 }
 function studentTotals(studentId, term) {
-  var total = 0, max = 0, failed = [];
+  var total = 0, max = 0, failed = [], absent = [];
   DB.subjects.forEach(function (sub) {
     var r = subjectResult(studentId, sub.id, term);
+    if (r.counted === false) { absent.push(sub.name); return; }
     total += r.total; max += r.max;
     if (!r.pass) failed.push(sub.name);
   });
   var p = max ? (total / max) * 100 : 0;
-  return { total: total, max: max, pct: p, failed: failed, grade: gradeOf(p), pass: p >= 50 && failed.length === 0 };
+  return { total: total, max: max, pct: p, failed: failed, absent: absent, grade: max ? gradeOf(p) : '—', pass: max > 0 && p >= 50 && failed.length === 0 };
 }
 function classRanking(cid, term) {
   var rows = classStudents(cid).map(function (s) {

@@ -1,15 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/sweets.jpg',
-  cats: [
-    { k: 'baklava', label: 'بقلاوة', img: '../../assets/cat/sweets/baklava.jpg' },
-    { k: 'kunafa', label: 'كنافة وبسبوسة', img: '../../assets/cat/sweets/kunafa.jpg' },
-    { k: 'omali', label: 'أم علي', img: '../../assets/cat/sweets/omali.jpg' },
-    { k: 'halawa', label: 'حلاوة طحينية', img: '../../assets/cat/sweets/halawa.jpg' },
-    { k: 'western', label: 'حلويات غربية', img: '../../assets/cat/sweets/western.jpg' },
-    { k: 'maamoul', label: 'معمول', img: '../../assets/cat/sweets/maamoul.jpg' },
-    { k: 'boxes', label: 'علب هدايا', img: '../../assets/cat/sweets/boxes.jpg' }
-  ],
-
  /* كرت الحلويات: 10 أختام = علبة صغيرة هدية (QR) */
  "loyalty": { "enabled": true, "label": "كرت الحلويات", "kind": "stamps", "target": 10, "reward": "علبة صغيرة هدية" },
  "slug": "sweets",
@@ -60,6 +49,12 @@ window.DOMAIN = {
     "type": "num"
    },
    {
+    "k": "unit",
+    "label": "الوحدة",
+    "type": "select",
+    "options": ["كيلو", "نص كيلو", "قطعة"]
+   },
+   {
     "k": "exp",
     "label": "تاريخ الانتهاء",
     "type": "date"
@@ -87,76 +82,124 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بسبوسة",
-    "price": 120,
-    "cost": 75,
+    "name": "كنافة بالكريمة",
+    "price": 320,
+    "cost": 260,
+    "qty": 12,
+    "min": 4,
+    "inDays": 3,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/kunafa.webp"
+   },
+   {
+    "name": "بسبوسة سادة",
+    "price": 180,
+    "cost": 130,
     "qty": 15,
     "min": 5,
-    "inDays": 6
+    "inDays": 4,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/basbousa.webp"
    },
    {
-    "name": "كنافة نابلسية",
-    "price": 180,
-    "cost": 120,
-    "qty": 10,
-    "min": 4,
-    "inDays": 4
-   },
-   {
-    "name": "بقلاوة",
+    "name": "بسبوسة بالقشطة",
     "price": 260,
-    "cost": 180,
+    "cost": 190,
+    "qty": 10,
+    "min": 3,
+    "inDays": 3,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/basbousa2.webp"
+   },
+   {
+    "name": "بقلاوة مشكلة",
+    "price": 420,
+    "cost": 320,
     "qty": 8,
     "min": 3,
-    "inDays": 20
-   },
-   {
-    "name": "أم علي",
-    "price": 140,
-    "cost": 90,
-    "qty": 6,
-    "min": 3,
-    "inDays": 3
+    "inDays": 10,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/baklava.webp"
    },
    {
     "name": "بلح الشام",
-    "price": 110,
-    "cost": 60,
+    "price": 240,
+    "cost": 170,
+    "qty": 10,
+    "min": 4,
+    "inDays": 4,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/balah.webp"
+   },
+   {
+    "name": "غريبة",
+    "price": 280,
+    "cost": 200,
     "qty": 12,
     "min": 4,
-    "inDays": 5
+    "inDays": 14,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/ghorayeba.webp"
    },
    {
-    "name": "جلاش بالمكسرات",
-    "price": 200,
-    "cost": 130,
-    "qty": 7,
+    "name": "بيتي فور",
+    "price": 360,
+    "cost": 260,
+    "qty": 9,
     "min": 3,
-    "inDays": 7
-   },
-   {
-    "name": "بسكويت شاي",
-    "price": 95,
-    "cost": 55,
-    "qty": 20,
-    "min": 6,
-    "inDays": 60
-   },
-   {
-    "name": "كيك شوكولاتة",
-    "price": 220,
-    "cost": 140,
-    "qty": 4,
-    "min": 3,
-    "inDays": 5
+    "inDays": 14,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/petitfour.webp"
    },
    {
     "name": "حلاوة طحينية",
-    "price": 80,
-    "cost": 50,
-    "qty": 0,
+    "price": 200,
+    "cost": 150,
+    "qty": 14,
     "min": 5,
-    "inDays": 90
+    "inDays": 30,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/halawa.webp"
+   },
+   {
+    "name": "مشكل حلويات صغيرة",
+    "price": 380,
+    "cost": 290,
+    "qty": 7,
+    "min": 3,
+    "inDays": 5,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/mini.webp"
+   },
+   {
+    "name": "قطايف",
+    "price": 220,
+    "cost": 160,
+    "qty": 11,
+    "min": 4,
+    "inDays": 3,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/qatayef.webp"
+   },
+   {
+    "name": "تورتة سلايس",
+    "price": 65,
+    "cost": 42,
+    "qty": 24,
+    "min": 8,
+    "inDays": 3,
+    "unit": "قطعة",
+    "img": "../../assets/food/sweets/turta.webp"
+   },
+   {
+    "name": "كحك عيد",
+    "price": 300,
+    "cost": 220,
+    "qty": 9,
+    "min": 3,
+    "inDays": 14,
+    "unit": "كيلو",
+    "img": "../../assets/food/sweets/kahk.webp"
    }
   ],
   "payments": [
