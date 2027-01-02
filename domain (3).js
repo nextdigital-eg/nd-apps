@@ -1,12 +1,12 @@
 window.DOMAIN = {
- "slug": "accountant",
- "name": "محاسب برو",
- "demoName": "مكتب النور للمحاسبة",
- "sub": "عملاء واشتراكات وإقرارات ومستندات",
- "brand": "#334155",
- "brandDark": "#1e293b",
- "brandSoft": "#e2e8f0",
- "hero": "../../assets/sectors/accounting/hero.jpg",
+ "slug": "spa",
+ "name": "سبا برو",
+ "demoName": "سبا الياسمين",
+ "sub": "سبا برو — مساج وجلسات وكروت اشتراك من الموبايل",
+ "brand": "#7e22ce",
+ "brandDark": "#6b21a8",
+ "brandSoft": "#f3e8ff",
+ "hero": "../../assets/sectors/spa/hero.jpg",
  "units": {
   "one": "عميل",
   "two": "عميلين",
@@ -17,7 +17,7 @@ window.DOMAIN = {
   "label": "العملاء",
   "one": "عميل",
   "title": "name",
-  "sub": "kind",
+  "sub": "phone",
   "fields": [
    {
     "k": "name",
@@ -31,65 +31,48 @@ window.DOMAIN = {
     "type": "tel"
    },
    {
-    "k": "kind",
-    "label": "النوع",
-    "type": "select",
-    "options": [
-     "فردي",
-     "شركة",
-     "شركة صغيرة",
-     "مؤسسة"
-    ]
-   },
-   {
-    "k": "fee",
-    "label": "الاشتراك الشهري",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "tax",
-    "label": "الرقم الضريبي",
+    "k": "prefer",
+    "label": "الخدمة المفضلة",
     "type": "text"
    },
    {
     "k": "notes",
-    "label": "ملاحظات",
+    "label": "ملاحظات (حساسية / ضغط)",
     "type": "text"
    },
    {
-    "k": "activity",
-    "label": "النشاط",
-    "type": "text"
-   },
-   {
-    "k": "taxfile",
-    "label": "رقم الملف الضريبي",
-    "type": "text"
-   },
-   {
-    "k": "period",
-    "label": "دورة الإقرار",
+    "k": "gender",
+    "label": "النوع",
     "type": "select",
     "options": [
-     "شهري",
-     "ربع سنوي",
-     "سنوي"
+     "سيدة",
+     "رجل"
     ]
    },
    {
-    "k": "started",
-    "label": "بداية التعامل",
+    "k": "member",
+    "label": "العضوية",
+    "type": "select",
+    "options": [
+     "عادية",
+     "فضية",
+     "ذهبية"
+    ]
+   },
+   {
+    "k": "health",
+    "label": "ملاحظات صحية",
     "type": "text"
    }
   ]
  },
  "attendance": {
-  "enabled": false
+  "enabled": true,
+  "label": "جلسات النهاردة"
  },
  "payments": {
   "enabled": true,
-  "label": "التحصيل"
+  "label": "الدفعات"
  },
  "sales": {
   "enabled": false
@@ -100,435 +83,303 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "شركة النور للتجارة",
+    "name": "منى عبد الرحمن",
     "phone": "01011223344",
-    "kind": "شركة",
-    "fee": 3500,
-    "tax": "٥٤٢-١١٩-٨٨٧",
-    "activity": "مطعم",
-    "taxfile": "٤٥٦-١٢٣",
-    "period": "شهري",
-    "started": "يناير ٢٠٢٥"
+    "prefer": "مساج استرخائي ٦٠",
+    "notes": "ضغط منخفض",
+    "gender": "سيدة",
+    "member": "ذهبية",
+    "health": "حساسية زيوت"
    },
    {
-    "name": "مطعم الأصيل",
+    "name": "هالة سمير",
     "phone": "01122334455",
-    "kind": "شركة صغيرة",
-    "fee": 2200,
-    "tax": "٤٤١-٧٧٢-٣٣٠",
-    "activity": "مقاولات",
-    "taxfile": "٧٨٩-٤٥٦",
-    "period": "ربع سنوي",
-    "started": "مارس ٢٠٢٤"
+    "prefer": "مساج بالأحجار",
+    "notes": "",
+    "gender": "رجل",
+    "member": "فضية",
+    "health": "ضغط مرتفع"
    },
    {
-    "name": "أ. محمود رضا",
+    "name": "أحمد فتحي",
     "phone": "01233445566",
-    "kind": "فردي",
-    "fee": 900,
-    "tax": "",
-    "activity": "تجارة إلكترونية",
-    "taxfile": "٣٢١-٩٨٧",
-    "period": "شهري",
-    "started": "أغسطس ٢٠٢٥"
+    "prefer": "مساج رياضي",
+    "notes": "إصابة قديمة في الكتف",
+    "gender": "سيدة",
+    "member": "عادية",
+    "health": "لا يوجد"
    },
    {
-    "name": "عيادة د. سلمى",
+    "name": "سارة منير",
     "phone": "01099887766",
-    "kind": "مؤسسة",
-    "fee": 2800,
-    "tax": "٧٧١-٣٣٨-١٢٢",
-    "activity": "عيادة",
-    "taxfile": "٦٥٤-٣٢١",
-    "period": "سنوي",
-    "started": "مايو ٢٠٢٣"
+    "prefer": "تنظيف بشرة",
+    "notes": "بشرة حساسة",
+    "gender": "سيدة",
+    "member": "ذهبية",
+    "health": "حامل"
    },
    {
-    "name": "ورشة الأمانة",
+    "name": "نيفين رضا",
     "phone": "01155667788",
-    "kind": "شركة صغيرة",
-    "fee": 1800,
-    "tax": "",
-    "activity": "مطعم",
-    "taxfile": "٤٥٦-١٢٣",
-    "period": "شهري",
-    "started": "يناير ٢٠٢٥"
-   },
-   {
-    "name": "شركة دلتا للمقاولات",
-    "phone": "01277889900",
-    "kind": "شركة",
-    "fee": 5000,
-    "tax": "٢٢٣-٩٩١-٥٥٤",
-    "activity": "مقاولات",
-    "taxfile": "٧٨٩-٤٥٦",
-    "period": "ربع سنوي",
-    "started": "مارس ٢٠٢٤"
+    "prefer": "كارت ١٠ جلسات",
+    "notes": "",
+    "gender": "رجل",
+    "member": "عادية",
+    "health": "لا يوجد"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 3500,
-    "daysAgo": 3,
-    "note": "اشتراك يناير"
+    "amount": 600,
+    "daysAgo": 2,
+    "note": "جلسة"
    },
    {
-    "r": 3,
-    "amount": 2800,
+    "r": 4,
+    "amount": 4500,
     "daysAgo": 1,
-    "note": "اشتراك يناير"
-   },
-   {
-    "r": 1,
-    "amount": 1500,
-    "daysAgo": 5,
-    "note": "دفعة جزئية"
+    "note": "كارت ١٠ جلسات"
    }
   ],
   "sales": [],
-  "att": [],
+  "att": [
+   {
+    "r": 0,
+    "daysAgo": 0,
+    "status": "present"
+   },
+   {
+    "r": 2,
+    "daysAgo": 0,
+    "status": "present"
+   },
+   {
+    "r": 1,
+    "daysAgo": 1,
+    "status": "present"
+   },
+   {
+    "r": 3,
+    "daysAgo": 1,
+    "status": "absent"
+   }
+  ],
   "mods": {
-   "subs": [
-    {
-     "cname": "شركة النور للتجارة",
-     "cphone": "01011223344",
-     "plan": "اشتراك شهري",
-     "price": 3500,
-     "everyMonths": 1,
-     "inDays": 4,
-     "visits": 0
-    },
-    {
-     "cname": "مطعم الأصيل",
-     "cphone": "01122334455",
-     "plan": "اشتراك شهري",
-     "price": 2200,
-     "everyMonths": 1,
-     "inDays": 9,
-     "visits": 0
-    },
-    {
-     "cname": "عيادة د. سلمى",
-     "cphone": "01099887766",
-     "plan": "اشتراك شهري",
-     "price": 2800,
-     "everyMonths": 1,
-     "inDays": -3,
-     "visits": 0
-    },
-    {
-     "cname": "شركة دلتا للمقاولات",
-     "cphone": "01277889900",
-     "plan": "اشتراك ربع سنوي",
-     "price": 15000,
-     "everyMonths": 3,
-     "inDays": 20,
-     "visits": 0
-    }
-   ],
-   "declarations": [
-    {
-     "name": "شركة النور للتجارة",
-     "phone": "01011223344",
-     "kind": "إقرار ضريبة القيمة المضافة",
-     "due": "2027-01-15",
-     "price": 800,
-     "status": "شغال",
-     "daysAgo": 2
-    },
-    {
-     "name": "مطعم الأصيل",
-     "phone": "01122334455",
-     "kind": "إقرار كسب عمل",
-     "due": "2027-01-20",
-     "price": 600,
-     "status": "جديد",
-     "daysAgo": 0
-    },
-    {
-     "name": "شركة دلتا للمقاولات",
-     "phone": "01277889900",
-     "kind": "إقرار ضريبة دخل",
-     "due": "2027-01-31",
-     "price": 1500,
-     "status": "جديد",
-     "daysAgo": 1
-    },
-    {
-     "name": "عيادة د. سلمى",
-     "phone": "01099887766",
-     "kind": "إقرار قيمة مضافة",
-     "due": "2026-12-31",
-     "price": 700,
-     "status": "اتقدم",
-     "daysAgo": 5
-    }
-   ],
-   "tasks": [
-    {
-     "name": "مراجعة دفاتر ديسمبر",
-     "who": "أ. سامي",
-     "due": "2027-01-10",
-     "status": "شغال",
-     "daysAgo": 1
-    },
-    {
-     "name": "تسوية بنك شركة النور",
-     "who": "أ. هدى",
-     "due": "2027-01-08",
-     "status": "جديد",
-     "daysAgo": 0
-    },
-    {
-     "name": "إعداد قوائم مالية ٢٠٢٦",
-     "who": "أ. سامي",
-     "due": "2027-02-15",
-     "status": "جديد",
-     "daysAgo": 0
-    },
-    {
-     "name": "تسليم مستندات مطعم الأصيل",
-     "who": "أ. هدى",
-     "due": "2027-01-06",
-     "status": "خلص",
-     "daysAgo": 3
-    }
-   ],
-   "docs": [
-    {
-     "name": "فواتير مشتريات ديسمبر",
-     "client": "شركة النور للتجارة",
-     "status": "ناقص",
-     "daysAgo": 2
-    },
-    {
-     "name": "كشف حساب بنكي",
-     "client": "مطعم الأصيل",
-     "status": "وصل",
-     "daysAgo": 1
-    },
-    {
-     "name": "عقود إيجار",
-     "client": "عيادة د. سلمى",
-     "status": "وصل",
-     "daysAgo": 4
-    },
-    {
-     "name": "إيصالات مرتبات",
-     "client": "ورشة الأمانة",
-     "status": "ناقص",
-     "daysAgo": 1
-    }
-   ],
    "appts": [
     {
      "r": 0,
      "dateIn": 0,
-     "time": "11:00",
-     "service": "مراجعة شهرية",
-     "status": "مؤكد"
+     "time": "13:00",
+     "service": "مساج استرخائي ٦٠",
+     "status": "مؤكد",
+     "who": "أ. هدى",
+     "room": "كابينة ١",
+     "therapist": "هبة"
+    },
+    {
+     "r": 1,
+     "dateIn": 0,
+     "time": "16:00",
+     "service": "مساج بالأحجار",
+     "status": "مؤكد",
+     "who": "أ. منال",
+     "room": "كابينة ٢",
+     "therapist": "سارة"
+    },
+    {
+     "r": 2,
+     "dateIn": 1,
+     "time": "18:30",
+     "service": "مساج رياضي",
+     "status": "مؤكد",
+     "who": "أ. كريم",
+     "room": "كابينة ٣",
+     "therapist": "منى"
     },
     {
      "r": 3,
      "dateIn": 1,
-     "time": "16:00",
-     "service": "توقيع إقرار",
-     "status": "مؤكد"
+     "time": "12:00",
+     "service": "تنظيف بشرة",
+     "status": "مؤكد",
+     "who": "أ. سلمى",
+     "room": "كابينة ١",
+     "therapist": "هبة"
+    }
+   ],
+   "cards": [
+    {
+     "cname": "نيفين رضا",
+     "cphone": "01155667788",
+     "pack": "كارت ١٠ مساج",
+     "price": 4500,
+     "everyMonths": 1,
+     "inDays": 20,
+     "visits": 6,
+     "left": 3,
+     "expiry": "٣٠ يونيو"
+    },
+    {
+     "cname": "هالة سمير",
+     "cphone": "01122334455",
+     "pack": "كارت ٥ جلسات",
+     "price": 2500,
+     "everyMonths": 1,
+     "inDays": 12,
+     "visits": 3,
+     "left": 6,
+     "expiry": "٣١ يوليو"
     }
    ],
    "services": [
     {
-     "name": "مسك دفاتر شهري",
-     "price": 2500,
-     "unit": "شهر"
+     "name": "مساج استرخائي ٦٠ دقيقة",
+     "price": 600,
+     "mins": 60,
+     "kind": "مساج",
+     "sessions": 1
     },
     {
-     "name": "إقرار ضريبة قيمة مضافة",
-     "price": 800,
-     "unit": "إقرار"
+     "name": "مساج استرخائي ٩٠ دقيقة",
+     "price": 850,
+     "mins": 90,
+     "kind": "عناية بالبشرة",
+     "sessions": 1
     },
     {
-     "name": "مراجعة سنوية",
-     "price": 12000,
-     "unit": "سنة"
+     "name": "مساج بالأحجار الساخنة",
+     "price": 750,
+     "mins": 75,
+     "kind": "ساونا",
+     "sessions": 1
     },
     {
-     "name": "تأسيس شركة",
-     "price": 6000,
-     "unit": "ملف"
+     "name": "مساج رياضي",
+     "price": 700,
+     "mins": 60,
+     "kind": "بخار",
+     "sessions": 1
     },
     {
-     "name": "استشارة محاسبية",
+     "name": "تنظيف بشرة عميق",
      "price": 500,
-     "unit": "ساعة"
+     "mins": 45,
+     "kind": "عناية بالشعر",
+     "sessions": 1
+    },
+    {
+     "name": "حمام مغربي",
+     "price": 650,
+     "mins": 60,
+     "kind": "مساج",
+     "sessions": 1
+    }
+   ],
+   "staff": [
+    {
+     "name": "هدى",
+     "phone": "01000223344",
+     "role": "أخصائية مساج",
+     "pct": 20
+    },
+    {
+     "name": "منال",
+     "phone": "01111334455",
+     "role": "أخصائية بشرة",
+     "pct": 20
+    },
+    {
+     "name": "كريم",
+     "phone": "01222445566",
+     "role": "أخصائي مساج رياضي",
+     "pct": 18
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "subs",
-   "t": "recur",
-   "label": "الاشتراكات الشهرية",
-   "one": "اشتراك",
-   "home": true,
-   "homeTitle": "اشتراكات مستحقة",
-   "soonDays": 10,
-   "fields": [
-    {
-     "k": "plan",
-     "label": "نوع الاشتراك",
-     "type": "select",
-     "options": [
-      "اشتراك شهري",
-      "اشتراك ربع سنوي",
-      "اشتراك سنوي"
-     ]
-    }
-   ],
-   "priceLabel": "قيمة الاشتراك",
-   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}",
-   "short": "اشتراكات"
-  },
-  {
-   "k": "declarations",
-   "t": "flow",
-   "label": "الإقرارات والمواعيد",
-   "one": "إقرار",
-   "home": true,
-   "homeTitle": "إقرارات قربت",
-   "cust": true,
-   "hint": "كل إقرار بموعده النهائي قبل ما يتأخر",
-   "statuses": [
-    {
-     "k": "جديد",
-     "label": "جديد",
-     "tone": "new"
-    },
-    {
-     "k": "شغال",
-     "label": "شغال",
-     "tone": "active"
-    },
-    {
-     "k": "اتقدم",
-     "label": "اتقدم",
-     "tone": "done"
-    },
-    {
-     "k": "متأخر",
-     "label": "متأخر",
-     "tone": "noshow"
-    }
-   ],
-   "fields": [
-    {
-     "k": "kind",
-     "label": "نوع الإقرار",
-     "type": "select",
-     "options": [
-      "ضريبة دخل",
-      "ضريبة قيمة مضافة",
-      "تأمينات اجتماعية",
-      "إقرار سنوي",
-      "إقرار شهري"
-     ]
-    },
-    {
-     "k": "due",
-     "label": "آخر ميعاد",
-     "type": "date"
-    }
-   ],
-   "priceLabel": "أتعاب الإقرار",
-   "wa": "أهلاً {name}، إقرار {kind} ميعاده {due} وحالته {status}. — {shop}",
-   "short": "إقرارات"
-  },
-  {
-   "k": "tasks",
-   "t": "flow",
-   "label": "مهام المكتب",
-   "one": "مهمة",
-   "home": true,
-   "homeTitle": "مهام مفتوحة",
-   "customer": false,
-   "statuses": [
-    {
-     "k": "جديد",
-     "label": "جديد",
-     "tone": "new"
-    },
-    {
-     "k": "شغال",
-     "label": "شغال",
-     "tone": "active"
-    },
-    {
-     "k": "خلص",
-     "label": "خلص",
-     "tone": "done"
-    }
-   ],
-   "fields": [
-    {
-     "k": "who",
-     "label": "المسؤول"
-    },
-    {
-     "k": "due",
-     "label": "الميعاد",
-     "type": "date"
-    }
-   ],
-   "nav": false,
-   "short": "مهام"
-  },
-  {
-   "k": "docs",
-   "t": "list",
-   "label": "المستندات",
-   "one": "مستند",
-   "customer": false,
-   "hint": "اللي وصل واللي لسه ناقص من كل عميل",
-   "fields": [
-    {
-     "k": "name",
-     "label": "المستند",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "client",
-     "label": "العميل"
-    },
-    {
-     "k": "status",
-     "label": "الحالة",
-     "type": "select",
-     "options": [
-      "وصل",
-      "ناقص",
-      "مرفوض"
-     ]
-    }
-   ],
-   "nav": false,
-   "short": "مستندات"
-  },
-  {
    "k": "appts",
    "t": "sched",
    "label": "المواعيد",
    "one": "ميعاد",
+   "home": true,
+   "homeTitle": "مواعيد النهاردة",
    "fields": [
     {
      "k": "service",
-     "label": "الموضوع"
+     "label": "الخدمة"
+    },
+    {
+     "k": "who",
+     "label": "الأخصائي"
+    },
+    {
+     "k": "room",
+     "label": "الكابينة",
+     "type": "text"
+    },
+    {
+     "k": "therapist",
+     "label": "الأخصائي",
+     "type": "text"
     }
    ],
-   "nav": false,
+   "wa": "أهلاً {name}، ميعادك {date} الساعة {time} لـ {service}. — {shop}",
+   "quick": [
+    {
+     "label": "جلسة مساج ٦٠ د",
+     "price": 450,
+     "issue": "مساج"
+    },
+    {
+     "label": "تنظيف بشرة",
+     "price": 600,
+     "issue": "بشرة"
+    }
+   ],
    "short": "مواعيد"
+  },
+  {
+   "k": "cards",
+   "t": "recur",
+   "label": "كروت الجلسات",
+   "one": "كارت",
+   "home": true,
+   "homeTitle": "كروت قربت تخلص",
+   "soonDays": 15,
+   "hint": "كارت مدفوع مقدمًا ورصيد جلساته",
+   "fields": [
+    {
+     "k": "pack",
+     "label": "نوع الكارت",
+     "type": "select",
+     "options": [
+      "كارت ٥ جلسات",
+      "كارت ١٠ جلسات",
+      "كارت ١٠ مساج"
+     ]
+    },
+    {
+     "k": "visits",
+     "label": "الجلسات المتاحة",
+     "type": "num"
+    },
+    {
+     "k": "left",
+     "label": "الجلسات المتبقية",
+     "type": "num"
+    },
+    {
+     "k": "expiry",
+     "label": "ينتهي في",
+     "type": "text"
+    }
+   ],
+   "priceLabel": "قيمة الكارت",
+   "wa": "أهلاً {name}، رصيد كارت {pack} باقي له {visits} جلسة. — {shop}",
+   "short": "كروت"
   },
   {
    "k": "services",
@@ -539,12 +390,79 @@ window.DOMAIN = {
    "price": "price",
    "priceLabel": "السعر",
    "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الخدمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "mins",
+     "label": "المدة (دقيقة)",
+     "type": "num"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الخدمة",
+     "type": "select",
+     "options": [
+      "مساج",
+      "عناية بالبشرة",
+      "ساونا",
+      "بخار",
+      "عناية بالشعر"
+     ]
+    },
+    {
+     "k": "sessions",
+     "label": "عدد الجلسات",
+     "type": "num"
+    }
+   ],
    "short": "خدمات"
+  },
+  {
+   "k": "staff",
+   "t": "list",
+   "label": "الأخصائيين",
+   "one": "أخصائي",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "role",
+     "label": "التخصص"
+    },
+    {
+     "k": "pct",
+     "label": "نسبة الأخصائي %",
+     "type": "num"
+    }
+   ],
+   "nav": false,
+   "short": "فريق"
   }
  ],
  "tabs": [
-  "subs",
-  "declarations",
-  "tasks"
+  "appts",
+  "cards",
+  "services"
  ]
 };

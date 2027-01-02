@@ -1,122 +1,97 @@
 window.DOMAIN = {
- "slug": "trade",
- "name": "تجارة برو",
- "demoName": "النيل للتجارة الدولية",
- "sub": "شحنات ومستندات وعملاء وموردين",
- "brand": "#1e3a8a",
- "brandDark": "#172554",
- "brandSoft": "#dbeafe",
- "hero": "../../assets/sectors/trade/hero.jpg",
+ "slug": "stays",
+ "name": "شاليهات برو",
+ "demoName": "شاليهات الأمل",
+ "sub": "شاليهات ووحدات إيجار بالليلة والمواسم",
+ "brand": "#0e7490",
+ "brandDark": "#155e75",
+ "brandSoft": "#cffafe",
+ "hero": "../../assets/sectors/stays/hero.jpg",
  "units": {
-  "one": "شحنة",
-  "two": "شحنتين",
-  "many": "شحنات"
+  "one": "وحدة",
+  "two": "وحدتين",
+  "many": "وحدات"
  },
  "record": {
-  "key": "shipments",
-  "label": "الشحنات",
-  "one": "شحنة",
+  "key": "units",
+  "label": "الوحدات",
+  "one": "وحدة",
   "title": "name",
-  "sub": "supplier",
+  "sub": "place",
   "fields": [
    {
     "k": "name",
-    "label": "بيان الشحنة",
+    "label": "اسم الوحدة",
     "type": "text",
     "req": true
    },
    {
-    "k": "supplier",
-    "label": "المورد / المصدر",
+    "k": "place",
+    "label": "المكان",
     "type": "text"
    },
    {
-    "k": "origin",
-    "label": "بلد المنشأ",
-    "type": "text"
-   },
-   {
-    "k": "qty",
-    "label": "الكمية",
-    "type": "text"
-   },
-   {
-    "k": "value",
-    "label": "قيمة الشحنة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "etd",
-    "label": "تاريخ الشحن",
-    "type": "date"
-   },
-   {
-    "k": "eta",
-    "label": "الوصول المتوقع",
-    "type": "date"
-   },
-   {
-    "k": "port",
-    "label": "ميناء الوصول",
+    "k": "kind",
+    "label": "النوع",
     "type": "select",
     "options": [
-     "الإسكندرية",
-     "بورسعيد",
-     "دمياط",
-     "السخنة",
-     "الدخيلة"
+     "شاليه",
+     "شقة مصيف",
+     "استوديو",
+     "غرفة فندق",
+     "فيلا"
     ]
    },
    {
-    "k": "incoterm",
-    "label": "شرط التسليم",
-    "type": "select",
-    "options": [
-     "FOB",
-     "CIF",
-     "EXW",
-     "DDP"
-    ]
-   },
-   {
-    "k": "currency",
-    "label": "العملة",
-    "type": "select",
-    "options": [
-     "دولار",
-     "يورو",
-     "درهم",
-     "جنيه"
-    ]
-   },
-   {
-    "k": "fx",
-    "label": "سعر الصرف",
+    "k": "capacity",
+    "label": "عدد الأفراد",
     "type": "num"
    },
    {
-    "k": "freight",
-    "label": "نولون الشحن",
+    "k": "price",
+    "label": "سعر الليلة",
     "type": "num",
     "money": true
    },
    {
-    "k": "customs",
-    "label": "الجمارك والتخليص",
-    "type": "num",
-    "money": true
+    "k": "minNights",
+    "label": "أقل عدد ليالي",
+    "type": "num"
    },
    {
-    "k": "clear",
-    "label": "حالة التخليص",
+    "k": "phone",
+    "label": "موبايل المالك",
+    "type": "tel"
+   },
+   {
+    "k": "amenities",
+    "label": "المرافق",
     "type": "select",
     "options": [
-     "لسه",
-     "مستندات ناقصة",
-     "تحت التخليص",
-     "اتخلص"
+     "مسبح",
+     "بحر",
+     "واي فاي",
+     "تكييف",
+     "مطبخ",
+     "جراج"
     ]
+   },
+   {
+    "k": "cleanFee",
+    "label": "رسوم النظافة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "depositAmt",
+    "label": "تأمين الوحدة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "floor",
+    "label": "الدور",
+    "type": "text"
    }
   ]
  },
@@ -125,7 +100,7 @@ window.DOMAIN = {
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "العربون والدفعات"
  },
  "sales": {
   "enabled": false
@@ -136,282 +111,467 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "ماكينات تغليف — ٢ كونتينر",
-    "supplier": "شركة ييوو للتجارة",
-    "origin": "الصين",
-    "qty": "٢ كونتينر ٤٠ قدم",
-    "value": 1850000,
-    "etd": "2027-01-05",
-    "eta": "2027-02-10",
-    "port": "الإسكندرية",
-    "incoterm": "شامل الشحن والتأمين",
-    "currency": "دولار",
-    "fx": 50.5,
-    "freight": 18000,
-    "customs": 42000,
-    "clear": "اتخلص"
+    "name": "شاليه مارينا ١",
+    "place": "مارينا العلمين",
+    "kind": "شاليه",
+    "capacity": 6,
+    "price": 3500,
+    "minNights": 2,
+    "phone": "01011223344",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
    },
    {
-    "name": "أقمشة قطن — ٥ طن",
-    "supplier": "أناتوليا للمنسوجات",
-    "origin": "تركيا",
-    "qty": "٥ طن",
-    "value": 620000,
-    "etd": "2027-01-12",
-    "eta": "2027-01-25",
-    "port": "بورسعيد",
-    "incoterm": "تسليم على ظهر السفينة",
-    "currency": "دولار",
-    "fx": 50.5,
-    "freight": 24000,
-    "customs": 31000,
-    "clear": "تحت التخليص"
+    "name": "شاليه مارينا ٢",
+    "place": "مارينا العلمين",
+    "kind": "شاليه",
+    "capacity": 8,
+    "price": 4200,
+    "minNights": 2,
+    "phone": "01011223344",
+    "amenities": "مسبح",
+    "cleanFee": 250,
+    "depositAmt": 800,
+    "floor": "الثاني"
    },
    {
-    "name": "تصدير زيوت عطرية",
-    "supplier": "مشتل الوادي",
-    "origin": "مصر",
-    "qty": "١٢٠٠ لتر",
-    "value": 480000,
-    "etd": "2027-01-08",
-    "eta": "2027-02-01",
-    "port": "دمياط",
-    "incoterm": "تسليم أرض المصنع",
-    "currency": "دولار",
-    "fx": 50.5,
-    "freight": 12000,
-    "customs": 18000,
-    "clear": "مستندات ناقصة"
+    "name": "شقة سيدي بشر",
+    "place": "الإسكندرية",
+    "kind": "شقة مصيف",
+    "capacity": 4,
+    "price": 1800,
+    "minNights": 3,
+    "phone": "01122334455",
+    "amenities": "واي فاي",
+    "cleanFee": 200,
+    "depositAmt": 500,
+    "floor": "الأرضي"
    },
    {
-    "name": "قطع غيار سيارات",
-    "supplier": "شركة قطع غيار ألمانية",
-    "origin": "ألمانيا",
-    "qty": "١٨ طرد",
-    "value": 950000,
-    "etd": "2026-12-20",
-    "eta": "2027-01-15",
-    "port": "السخنة",
-    "incoterm": "تسليم في المخزن",
-    "currency": "دولار",
-    "fx": 50.5,
-    "freight": 30000,
-    "customs": 55000,
-    "clear": "لسه"
+    "name": "استوديو العجمي",
+    "place": "العجمي",
+    "kind": "استوديو",
+    "capacity": 2,
+    "price": 1200,
+    "minNights": 2,
+    "phone": "01233445566",
+    "amenities": "تكييف",
+    "cleanFee": 350,
+    "depositAmt": 1200,
+    "floor": "الثالث"
+   },
+   {
+    "name": "فيلا الساحل الشمالي",
+    "place": "سيدي عبد الرحمن",
+    "kind": "فيلا",
+    "capacity": 12,
+    "price": 9500,
+    "minNights": 3,
+    "phone": "01099887766",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
+   },
+   {
+    "name": "غرفة فندق الأمل",
+    "place": "العلمين",
+    "kind": "غرفة فندق",
+    "capacity": 2,
+    "price": 2200,
+    "minNights": 1,
+    "phone": "01155667788",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 555000,
-    "daysAgo": 4,
-    "note": "دفعة مقدمة ٣٠٪"
+    "amount": 3500,
+    "daysAgo": 2,
+    "note": "عربون حجز"
    },
    {
-    "r": 3,
-    "amount": 285000,
-    "daysAgo": 2,
-    "note": "دفعة عند الشحن"
+    "r": 2,
+    "amount": 2000,
+    "daysAgo": 1,
+    "note": "عربون"
    }
   ],
   "sales": [],
   "att": [],
   "mods": {
-   "shipments": [
+   "bookings": [
     {
-     "name": "ماكينات تغليف — ٢ كونتينر",
-     "phone": "01011223344",
-     "supplier": "شركة ييوو للتجارة",
-     "stage": "في البحر",
-     "value": 1850000,
-     "status": "شحن",
+     "name": "أحمد الشريف",
+     "phone": "01011223355",
+     "unit": "شاليه مارينا ١",
+     "from": "2027-01-08",
+     "to": "2027-01-11",
+     "guests": 5,
+     "source": "فيسبوك",
+     "price": 10500,
+     "status": "محجوز",
+     "daysAgo": 3,
+     "deposit": 800,
+     "note": "وصول بعد العصر"
+    },
+    {
+     "name": "منى عبد الله",
+     "phone": "01122334466",
+     "unit": "شقة سيدي بشر",
+     "from": "2027-01-15",
+     "to": "2027-01-19",
+     "guests": 4,
+     "source": "واتساب",
+     "price": 7200,
+     "status": "عربون",
+     "daysAgo": 1,
+     "deposit": 1200,
+     "note": "عربية معاهم"
+    },
+    {
+     "name": "كريم فؤاد",
+     "phone": "01233445577",
+     "unit": "فيلا الساحل الشمالي",
+     "from": "2027-02-01",
+     "to": "2027-02-05",
+     "guests": 10,
+     "source": "توصية",
+     "price": 38000,
+     "status": "استفسار",
+     "daysAgo": 0,
+     "deposit": 600,
+     "note": "مطلوب سرير زيادة"
+    },
+    {
+     "name": "سارة منير",
+     "phone": "01099887700",
+     "unit": "استوديو العجمي",
+     "from": "2027-01-03",
+     "to": "2027-01-05",
+     "guests": 2,
+     "source": "منصة",
+     "price": 2400,
+     "status": "دخل",
+     "daysAgo": 5,
+     "deposit": 900,
+     "note": "عايزين تنظيف قبل الوصول"
+    },
+    {
+     "name": "حسام الدين",
+     "phone": "01155667711",
+     "unit": "شاليه مارينا ٢",
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "guests": 7,
+     "source": "فيسبوك",
+     "price": 12600,
+     "status": "خرج",
      "daysAgo": 6
-    },
-    {
-     "name": "أقمشة قطن — ٥ طن",
-     "phone": "01122334455",
-     "supplier": "أناتوليا للمنسوجات",
-     "stage": "حجز شحن",
-     "value": 620000,
-     "status": "طلب",
-     "daysAgo": 2
-    },
-    {
-     "name": "تصدير زيوت عطرية",
-     "phone": "01233445566",
-     "supplier": "مشتل الوادي",
-     "stage": "تجهيز مستندات",
-     "value": 480000,
-     "status": "جمارك",
-     "daysAgo": 1
-    },
-    {
-     "name": "قطع غيار سيارات",
-     "phone": "01099887766",
-     "supplier": "شركة قطع غيار ألمانية",
-     "stage": "وصلت المخزن",
-     "value": 950000,
-     "status": "اتسلّم",
-     "daysAgo": 9
     }
    ],
-   "clients": [
+   "seasons": [
     {
-     "name": "شركة دلتا للتجارة",
-     "phone": "01000223344",
-     "kind": "مستورد",
-     "balance": 240000
+     "name": "الصيف — أغسطس",
+     "from": "2027-08-01",
+     "to": "2027-08-31",
+     "price": 6000,
+     "note": "أعلى موسم"
     },
     {
-     "name": "معرض الأمانة",
-     "phone": "01111334455",
-     "kind": "موزع",
-     "balance": 85000
+     "name": "عيد الأضحى",
+     "from": "2027-05-20",
+     "to": "2027-05-28",
+     "price": 5500,
+     "note": "٥ ليالي كحد أدنى"
     },
     {
-     "name": "مؤسسة الخليج",
-     "phone": "01222445566",
-     "kind": "مصدّر",
-     "balance": 0
+     "name": "ربيع — مارس",
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "price": 2600,
+     "note": "موسم هادي"
+    },
+    {
+     "name": "شتا — ديسمبر",
+     "from": "2026-12-01",
+     "to": "2027-01-31",
+     "price": 3200,
+     "note": "سعر الليلة"
     }
    ],
-   "docs": [
+   "cleaning": [
     {
-     "name": "بوليصة شحن",
-     "ship": "ماكينات تغليف",
-     "status": "وصل",
-     "daysAgo": 3
-    },
-    {
-     "name": "شهادة منشأ",
-     "ship": "أقمشة قطن",
-     "status": "ناقص",
-     "daysAgo": 1
-    },
-    {
-     "name": "فاتورة تجارية",
-     "ship": "قطع غيار سيارات",
-     "status": "وصل",
-     "daysAgo": 8
-    },
-    {
-     "name": "إقرار جمركي",
-     "ship": "تصدير زيوت",
-     "status": "تحت الإجراء",
+     "name": "شاليه مارينا ١",
+     "note": "تنظيف بعد الخروج",
+     "price": 250,
+     "status": "شغال",
      "daysAgo": 0
+    },
+    {
+     "name": "شقة سيدي بشر",
+     "note": "تغيير مفروشات",
+     "price": 180,
+     "status": "مطلوب",
+     "daysAgo": 0
+    },
+    {
+     "name": "فيلا الساحل الشمالي",
+     "note": "صيانة مسبح",
+     "price": 600,
+     "status": "خلص",
+     "daysAgo": 2
+    }
+   ],
+   "owners": [
+    {
+     "name": "الحاج محمود",
+     "phone": "01000223344",
+     "units": "مارينا ١ و٢",
+     "pct": 15
+    },
+    {
+     "name": "أ. هالة",
+     "phone": "01111334455",
+     "units": "شقة سيدي بشر",
+     "pct": 10
+    },
+    {
+     "name": "م. طارق",
+     "phone": "01222445566",
+     "units": "فيلا الساحل",
+     "pct": 12
     }
    ],
    "payments": [
     {
-     "cname": "شركة دلتا للتجارة",
-     "cphone": "01000223344",
-     "unit": "ماكينات تغليف",
-     "plan": "باقي الشحنة",
-     "price": 1295000,
+     "cname": "شقة سيدي بشر",
+     "cphone": "01011223344",
+     "unit": "شقة سيدي بشر",
+     "plan": "عربون الحجز",
+     "price": 1500,
      "everyMonths": 1,
-     "inDays": 8,
+     "inDays": 3,
      "visits": 0
     },
     {
-     "cname": "معرض الأمانة",
-     "cphone": "01111334455",
-     "unit": "قطع غيار سيارات",
-     "plan": "دفعة عند التسليم",
-     "price": 400000,
+     "cname": "شاليه مارينا ١",
+     "cphone": "01122334455",
+     "unit": "شاليه مارينا ١",
+     "plan": "باقي الإيجار",
+     "price": 9500,
      "everyMonths": 1,
-     "inDays": 2,
+     "inDays": 9,
      "visits": 0
-    }
-   ],
-   "suppliers": [
-    {
-     "name": "شركة ييوو للتجارة",
-     "phone": "٠٠٨٦١٣٨٨",
-     "kind": "الصين — ماكينات",
-     "terms": "٣٠٪ مقدم"
     },
     {
-     "name": "أناتوليا للمنسوجات",
-     "phone": "٠٠٩٠٥٣٣",
-     "kind": "تركيا — أقمشة",
-     "terms": "اعتماد مستندي"
-    },
-    {
-     "name": "شركة الشحن الدولية",
-     "phone": "01099887700",
-     "kind": "وكيل شحن",
-     "terms": "بالشحنة"
+     "cname": "فيلا الساحل الشمالي",
+     "cphone": "01233445566",
+     "unit": "فيلا الساحل الشمالي",
+     "plan": "تأمين الوحدة",
+     "price": 1200,
+     "everyMonths": 1,
+     "inDays": 1,
+     "visits": 0
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "shipments",
+   "k": "bookings",
    "t": "flow",
-   "label": "حركة الشحنات",
-   "one": "شحنة",
+   "label": "الحجوزات",
+   "one": "حجز",
    "home": true,
-   "homeTitle": "شحنات في الطريق",
+   "homeTitle": "حجوزات مفتوحة",
    "cust": true,
-   "hint": "طلب → شحن → جمارك → وصل → اتسلّم",
+   "hint": "استفسار → عربون → محجوز → دخل → خرج",
    "statuses": [
     {
-     "k": "طلب",
-     "label": "طلب",
+     "k": "استفسار",
+     "label": "استفسار",
      "tone": "new"
     },
     {
-     "k": "شحن",
-     "label": "شحن",
+     "k": "عربون",
+     "label": "عربون",
      "tone": "active"
     },
     {
-     "k": "جمارك",
-     "label": "جمارك",
+     "k": "محجوز",
+     "label": "محجوز",
      "tone": "active"
     },
     {
-     "k": "وصل",
-     "label": "وصل",
+     "k": "دخل",
+     "label": "دخل",
      "tone": "active"
     },
     {
-     "k": "اتسلّم",
-     "label": "اتسلّم",
+     "k": "خرج",
+     "label": "خرج",
+     "tone": "done"
+    },
+    {
+     "k": "اتلغى",
+     "label": "اتلغى",
+     "tone": "cancel"
+    }
+   ],
+   "fields": [
+    {
+     "k": "unit",
+     "label": "الوحدة"
+    },
+    {
+     "k": "from",
+     "label": "من تاريخ",
+     "type": "date"
+    },
+    {
+     "k": "to",
+     "label": "إلى تاريخ",
+     "type": "date"
+    },
+    {
+     "k": "guests",
+     "label": "عدد الأفراد",
+     "type": "num"
+    },
+    {
+     "k": "source",
+     "label": "جاي من",
+     "type": "select",
+     "options": [
+      "فيسبوك",
+      "واتساب",
+      "توصية",
+      "منصة حجز",
+      "لافتة"
+     ]
+    },
+    {
+     "k": "deposit",
+     "label": "العربون",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
+    }
+   ],
+   "priceLabel": "قيمة الحجز",
+   "wa": "أهلاً {name}، حجز {item} عندنا حالته: {status}. من {from} لـ {to}. الإجمالي {price}. — {shop}",
+   "quick": [
+    {
+     "label": "حجز ليلة",
+     "price": 1900,
+     "issue": "ليلة"
+    },
+    {
+     "label": "حجز أسبوع",
+     "price": 11000,
+     "issue": "أسبوع"
+    }
+   ],
+   "short": "حجوزات"
+  },
+  {
+   "k": "seasons",
+   "t": "list",
+   "label": "المواسم والأسعار",
+   "one": "موسم",
+   "customer": false,
+   "home": true,
+   "homeTitle": "مواسم قريبة",
+   "hint": "كل موسم بأسعاره وتواريخه",
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الموسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "from",
+     "label": "من",
+     "type": "date"
+    },
+    {
+     "k": "to",
+     "label": "إلى",
+     "type": "date"
+    },
+    {
+     "k": "price",
+     "label": "سعر الليلة",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة"
+    }
+   ],
+   "short": "مواسم"
+  },
+  {
+   "k": "cleaning",
+   "t": "flow",
+   "label": "تجهيز وصيانة",
+   "one": "مهمة",
+   "home": true,
+   "homeTitle": "مهام التجهيز",
+   "statuses": [
+    {
+     "k": "مطلوب",
+     "label": "مطلوب",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
      "tone": "done"
     }
    ],
    "fields": [
     {
-     "k": "supplier",
-     "label": "المورد"
+     "k": "note",
+     "label": "الشغل المطلوب"
     },
     {
-     "k": "stage",
-     "label": "المرحلة"
-    },
-    {
-     "k": "value",
-     "label": "قيمة الشحنة",
-     "type": "num",
-     "money": true
+     "k": "who",
+     "label": "المسؤول"
     }
    ],
-   "priceLabel": "قيمة الشحنة",
-   "wa": "أهلاً {name}، شحنة {item} وصلت مرحلة: {status}. — {shop}",
-   "short": "شحنات"
+   "priceLabel": "التكلفة",
+   "nav": false,
+   "short": "تجهيز"
   },
   {
-   "k": "clients",
+   "k": "owners",
    "t": "list",
-   "label": "العملاء",
-   "one": "عميل",
+   "label": "الملاك والنسب",
+   "one": "مالك",
    "customer": false,
    "fields": [
     {
      "k": "name",
-     "label": "اسم العميل",
+     "label": "اسم المالك",
      "type": "text",
      "req": true
     },
@@ -421,131 +581,51 @@ window.DOMAIN = {
      "type": "tel"
     },
     {
-     "k": "kind",
-     "label": "النوع",
-     "type": "select",
-     "options": [
-      "مستورد",
-      "مصدّر",
-      "موزع"
-     ]
+     "k": "units",
+     "label": "الوحدات"
     },
     {
-     "k": "balance",
-     "label": "الرصيد",
-     "type": "num",
-     "money": true
-    }
-   ],
-   "short": "عملاء"
-  },
-  {
-   "k": "docs",
-   "t": "list",
-   "label": "المستندات",
-   "one": "مستند",
-   "customer": false,
-   "hint": "اللي وصل واللي لسه ناقص لكل شحنة",
-   "fields": [
-    {
-     "k": "name",
-     "label": "المستند",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "ship",
-     "label": "الشحنة"
-    },
-    {
-     "k": "status",
-     "label": "الحالة",
-     "type": "select",
-     "options": [
-      "وصل",
-      "ناقص",
-      "تحت الإجراء"
-     ]
-    },
-    {
-     "k": "kind",
-     "label": "نوع المستند",
-     "type": "select",
-     "options": [
-      "فاتورة تجارية",
-      "بوليصة شحن",
-      "شهادة منشأ",
-      "إقرار جمركي",
-      "تأمين"
-     ]
+     "k": "pct",
+     "label": "نسبة المالك %",
+     "type": "num"
     }
    ],
    "nav": false,
-   "short": "مستندات"
+   "short": "ملاك"
   },
   {
    "k": "payments",
    "t": "recur",
-   "label": "الدفعات",
+   "label": "عربون وأقساط",
    "one": "دفعة",
    "home": true,
    "homeTitle": "دفعات مستحقة",
-   "soonDays": 10,
+   "soonDays": 7,
    "fields": [
     {
      "k": "unit",
-     "label": "الشحنة"
+     "label": "الوحدة"
     },
     {
      "k": "plan",
      "label": "نوع الدفعة",
      "type": "select",
      "options": [
-      "دفعة مقدمة",
-      "دفعة عند الشحن",
-      "باقي الشحنة",
-      "دفعة عند التسليم"
+      "عربون",
+      "باقي الحساب",
+      "تأمين"
      ]
     }
    ],
    "priceLabel": "قيمة الدفعة",
    "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}",
    "nav": false,
-   "short": "دفعات"
-  },
-  {
-   "k": "suppliers",
-   "t": "list",
-   "label": "الموردين ووكلاء الشحن",
-   "one": "مورد",
-   "customer": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "الاسم",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "التواصل"
-    },
-    {
-     "k": "kind",
-     "label": "النوع"
-    },
-    {
-     "k": "terms",
-     "label": "شروط السداد"
-    }
-   ],
-   "nav": false,
-   "short": "موردين"
+   "short": "مدفوعات"
   }
  ],
  "tabs": [
-  "shipments",
-  "clients",
-  "docs"
+  "bookings",
+  "seasons",
+  "cleaning"
  ]
 };

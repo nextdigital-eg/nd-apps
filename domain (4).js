@@ -1,106 +1,64 @@
 window.DOMAIN = {
- "slug": "gold",
- "name": "دهب برو",
- "demoName": "مجوهرات النيل",
- "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل",
- "brand": "#a16207",
- "brandDark": "#854d0e",
- "brandSoft": "#fef3c7",
- "hero": "../../assets/sectors/gold/hero.jpg",
+ "slug": "carrental",
+ "name": "إيجار سيارات برو",
+ "demoName": "أوتو رنت الإسكندرية",
+ "sub": "إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
+ "brand": "#0369a1",
+ "brandDark": "#075985",
+ "brandSoft": "#e0f2fe",
+ "hero": "../../assets/sectors/carrental/hero.jpg",
  "units": {
-  "one": "قطعة",
-  "two": "قطعتين",
-  "many": "قطع"
+  "one": "عقد",
+  "two": "عقدين",
+  "many": "عقود"
  },
  "record": {
-  "key": "items",
-  "label": "القطع",
-  "one": "قطعة",
+  "key": "contracts",
+  "label": "عقود الإيجار",
+  "one": "عقد",
   "title": "name",
-  "sub": "karat",
+  "sub": "car",
   "fields": [
    {
     "k": "name",
-    "label": "اسم القطعة",
+    "label": "اسم المستأجر",
     "type": "text",
     "req": true
    },
    {
-    "k": "kind",
-    "label": "النوع",
-    "type": "select",
-    "options": [
-     "خواتم",
-     "دبل",
-     "سلاسل",
-     "أساور",
-     "حلق",
-     "تعليقات",
-     "سبائك",
-     "أطقم"
-    ]
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
    },
    {
-    "k": "karat",
-    "label": "العيار",
-    "type": "select",
-    "options": [
-     "٢٤",
-     "٢١",
-     "١٨",
-     "١٤"
-    ]
-   },
-   {
-    "k": "qty",
-    "label": "الوزن (جرام)",
-    "type": "num"
-   },
-   {
-    "k": "price",
-    "label": "سعر الجرام بيع",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "cost",
-    "label": "تكلفة الجرام",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "making",
-    "label": "مصنعية الجرام",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "min",
-    "label": "أقل وزن متاح",
-    "type": "num"
-   },
-   {
-    "k": "weight",
-    "label": "الوزن (جرام)",
-    "type": "num"
-   },
-   {
-    "k": "stones",
-    "label": "فصوص/أحجار",
+    "k": "car",
+    "label": "العربية",
     "type": "text"
    },
    {
-    "k": "stamp",
-    "label": "مدموغ",
-    "type": "select",
-    "options": [
-     "مدموغ",
-     "غير مدموغ"
-    ]
+    "k": "from",
+    "label": "من تاريخ",
+    "type": "date"
+   },
+   {
+    "k": "to",
+    "label": "إلى تاريخ",
+    "type": "date"
+   },
+   {
+    "k": "days",
+    "label": "عدد الأيام",
+    "type": "num"
+   },
+   {
+    "k": "total",
+    "label": "قيمة العقد",
+    "type": "num",
+    "money": true
    },
    {
     "k": "deposit",
-    "label": "العربون",
+    "label": "التأمين",
     "type": "num",
     "money": true
    }
@@ -114,405 +72,346 @@ window.DOMAIN = {
   "label": "الدفعات"
  },
  "sales": {
-  "enabled": true
+  "enabled": false
  },
  "stock": {
-  "enabled": true,
-  "qty": "qty",
-  "price": "price",
-  "cost": "cost",
-  "min": "min"
+  "enabled": false
  },
  "seed": {
   "records": [
    {
-    "name": "خاتم زفاف كلاسيك",
-    "kind": "خواتم",
-    "karat": "١٨",
-    "qty": 4.2,
-    "price": 4350,
-    "cost": 3900,
-    "making": 250,
-    "min": 1,
-    "weight": 4.2,
-    "stones": "بدون",
-    "stamp": "غير مدموغ",
-    "deposit": 500
+    "name": "أحمد الشريف",
+    "phone": "01011223344",
+    "car": "تويوتا كورولا ٢٠٢٢",
+    "from": "2027-01-03",
+    "to": "2027-01-06",
+    "days": 3,
+    "total": 4500,
+    "deposit": 3000
    },
    {
-    "name": "سلسلة إيطالي ٤٥ سم",
-    "kind": "سلاسل",
-    "karat": "٢١",
-    "qty": 12.5,
-    "price": 5050,
-    "cost": 4500,
-    "making": 180,
-    "min": 2,
-    "weight": 3.8,
-    "stones": "فص عقيق",
-    "stamp": "مدموغ",
-    "deposit": 0
+    "name": "منى عبد الله",
+    "phone": "01122334455",
+    "car": "هيونداي إلنترا ٢٠٢١",
+    "from": "2027-01-05",
+    "to": "2027-01-12",
+    "days": 7,
+    "total": 9100,
+    "deposit": 3000
    },
    {
-    "name": "أسورة كارتير مقلد",
-    "kind": "أساور",
-    "karat": "٢١",
-    "qty": 18,
-    "price": 5150,
-    "cost": 4600,
-    "making": 220,
-    "min": 3,
-    "weight": 12.5,
-    "stones": "بدون",
-    "stamp": "مدموغ",
-    "deposit": 1500
+    "name": "شركة النيل",
+    "phone": "01233445566",
+    "car": "فان تويوتا هايس",
+    "from": "2027-01-10",
+    "to": "2027-01-20",
+    "days": 10,
+    "total": 22000,
+    "deposit": 5000
    },
    {
-    "name": "حلق دائري صغير",
-    "kind": "حلق",
-    "karat": "١٨",
-    "qty": 3.1,
-    "price": 4400,
-    "cost": 3950,
-    "making": 200,
-    "min": 1,
-    "weight": 6.0,
-    "stones": "زركون",
-    "stamp": "غير مدموغ",
-    "deposit": 0
-   },
-   {
-    "name": "دبلة عريضة",
-    "kind": "دبل",
-    "karat": "٢١",
-    "qty": 6,
-    "price": 4900,
-    "cost": 4400,
-    "making": 150,
-    "min": 1,
-    "weight": 2.4,
-    "stones": "بدون",
-    "stamp": "مدموغ",
-    "deposit": 300
-   },
-   {
-    "name": "سبيكة ٥٠ جرام",
-    "kind": "سبائك",
-    "karat": "٢٤",
-    "qty": 50,
-    "price": 5700,
-    "cost": 5450,
-    "making": 60,
-    "min": 5,
-    "weight": 4.2,
-    "stones": "بدون",
-    "stamp": "مدموغ",
-    "deposit": 500
-   },
-   {
-    "name": "طقم عروس كامل",
-    "kind": "أطقم",
-    "karat": "٢١",
-    "qty": 45,
-    "price": 5250,
-    "cost": 4650,
-    "making": 260,
-    "min": 5,
-    "weight": 3.8,
-    "stones": "فص عقيق",
-    "stamp": "غير مدموغ",
-    "deposit": 0
-   },
-   {
-    "name": "تعليقة حرف أول",
-    "kind": "تعليقات",
-    "karat": "١٨",
-    "qty": 1.8,
-    "price": 4500,
-    "cost": 4000,
-    "making": 300,
-    "min": 1,
-    "weight": 12.5,
-    "stones": "بدون",
-    "stamp": "مدموغ",
-    "deposit": 1500
+    "name": "كريم فؤاد",
+    "phone": "01099887766",
+    "car": "كيا سيراتو ٢٠٢٠",
+    "from": "2026-12-28",
+    "to": "2026-12-31",
+    "days": 3,
+    "total": 3900,
+    "deposit": 2500
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 5000,
+    "amount": 4500,
     "daysAgo": 2,
-    "note": "دفعة على الحساب"
-   },
-   {
-    "r": 6,
-    "amount": 20000,
-    "daysAgo": 1,
-    "note": "عربون طقم"
-   }
-  ],
-  "sales": [
-   {
-    "r": 0,
-    "qty": 4.2,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 3,
-    "qty": 3.1,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 5,
-    "qty": 10,
-    "pay": "cash",
-    "daysAgo": 1
+    "note": "دفع مقدم"
    },
    {
     "r": 1,
-    "qty": 12.5,
-    "pay": "credit",
-    "daysAgo": 2
-   },
-   {
-    "r": 7,
-    "qty": 1.8,
-    "pay": "cash",
-    "daysAgo": 3
+    "amount": 3000,
+    "daysAgo": 1,
+    "note": "تأمين"
    }
   ],
+  "sales": [],
   "att": [],
   "mods": {
-   "buybacks": [
+   "jobs": [
     {
-     "name": "سميرة عادل",
-     "phone": "01011223344",
-     "karat": "١٨",
-     "weight": 8.5,
-     "rate": 3900,
-     "price": 33150,
-     "status": "اتوزن",
-     "daysAgo": 1
-    },
-    {
-     "name": "أحمد سمير",
-     "phone": "01122334455",
-     "karat": "٢١",
-     "weight": 14.2,
-     "rate": 4550,
-     "price": 64610,
-     "status": "اتدفع",
-     "daysAgo": 2
-    },
-    {
-     "name": "هدى مصطفى",
-     "phone": "01233445566",
-     "karat": "١٨",
-     "weight": 5.4,
-     "rate": 3900,
-     "price": 21060,
-     "status": "مطلوب",
-     "daysAgo": 0
-    }
-   ],
-   "repairs": [
-    {
-     "name": "نهى فتحي",
-     "phone": "01099887766",
-     "piece": "سلسلة مقطوعة",
-     "karat": "٢١",
-     "weight": 9.4,
-     "price": 350,
-     "status": "شغال",
+     "r": 0,
+     "device": "تويوتا كورولا ٢٠٢٢",
+     "unitId": "#1",
+     "issue": "تسليم للعميل",
+     "tech": "محمد",
+     "price": 0,
      "dueIn": 1,
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "r": 1,
+     "device": "هيونداي إلنترا ٢٠٢١",
+     "unitId": "#2",
+     "issue": "استلام من العميل",
+     "tech": "سيد",
+     "price": 0,
+     "dueIn": 4,
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "r": 3,
+     "device": "كيا سيراتو ٢٠٢٠",
+     "unitId": "#4",
+     "issue": "غسيل وتنظيف قبل التسليم",
+     "tech": "مصطفى",
+     "price": 120,
+     "dueIn": 0,
+     "status": "شغال",
      "daysAgo": 1
     },
     {
-     "name": "محمود رضا",
-     "phone": "01155667788",
-     "piece": "تكبير مقاس دبلة",
-     "karat": "١٨",
-     "weight": 6.2,
-     "price": 250,
-     "status": "جديد",
-     "dueIn": 2,
-     "daysAgo": 0
-    },
-    {
-     "name": "سارة إبراهيم",
-     "phone": "01277889900",
-     "piece": "تلميع وتنظيف طقم",
-     "karat": "٢١",
-     "weight": 45,
-     "price": 300,
-     "status": "اتسلم",
-     "dueIn": -1,
-     "daysAgo": 4
+     "r": 2,
+     "device": "فان تويوتا هايس",
+     "unitId": "#3",
+     "issue": "فحص قبل التسليم",
+     "tech": "محمد",
+     "price": 0,
+     "status": "جاهز",
+     "daysAgo": 2
     }
    ],
-   "rates": [
+   "units": [
     {
-     "karat": "٢٤",
-     "price": 5700,
-     "note": "سعر البيع",
-     "daysAgo": 0
+     "customerId": "#0",
+     "brand": "تويوتا",
+     "model": "كورولا ٢٠٢٢",
+     "serial": "س ط ص ٤٢٨١",
+     "year": "٢٠٢٢",
+     "trans": "أوتوماتيك",
+     "fuel": "بنزين",
+     "rate": 1500,
+     "insExp": "٣٠ يونيو ٢٠٢٧",
+     "licExp": "١ فبراير ٢٠٢٨",
+     "km": "٤٢٬٠٠٠ كم"
     },
     {
-     "karat": "٢١",
-     "price": 5050,
-     "note": "سعر البيع",
-     "daysAgo": 0
+     "customerId": "#1",
+     "brand": "هيونداي",
+     "model": "إلنترا ٢٠٢١",
+     "serial": "أ ب ج ١١٩٢",
+     "year": "٢٠٢١",
+     "trans": "أوتوماتيك",
+     "fuel": "بنزين",
+     "rate": 1300,
+     "insExp": "١٥ سبتمبر ٢٠٢٧",
+     "licExp": "٢٠ يوليو ٢٠٢٧",
+     "km": "٦٨٬٥٠٠ كم"
     },
     {
-     "karat": "١٨",
-     "price": 4350,
-     "note": "سعر البيع",
-     "daysAgo": 0
+     "customerId": "#2",
+     "brand": "تويوتا",
+     "model": "هايس فان",
+     "serial": "ر ن م ٧٧٣٤",
+     "year": "٢٠٢٣",
+     "trans": "مانيوال",
+     "fuel": "سولار",
+     "rate": 900,
+     "insExp": "١٠ مارس ٢٠٢٧",
+     "licExp": "٥ مايو ٢٠٢٧",
+     "km": "٢١٬٣٠٠ كم"
     },
     {
-     "karat": "١٤",
-     "price": 3400,
-     "note": "سعر البيع",
-     "daysAgo": 0
+     "customerId": "#3",
+     "brand": "كيا",
+     "model": "سيراتو ٢٠٢٠",
+     "serial": "م ك ل ٣٣٥٥",
+     "year": "٢٠٢٠",
+     "trans": "أوتوماتيك",
+     "fuel": "هايبرد",
+     "rate": 1800,
+     "insExp": "٣١ ديسمبر ٢٠٢٧",
+     "licExp": "١٨ نوفمبر ٢٠٢٧",
+     "km": "٩٩٬٠٠٠ كم"
     }
    ],
-   "suppliers": [
+   "contracts": [
     {
-     "name": "ورشة الحاج سيد",
-     "phone": "01000223344",
-     "kind": "تصنيع",
-     "terms": "كاش"
+     "r": 0,
+     "every": 3,
+     "nextIn": 4,
+     "price": 3000,
+     "visits": 1,
+     "kind": "تأمين شامل",
+     "provider": "شركة الدلتا للتأمين",
+     "start": "١ يناير ٢٠٢٧",
+     "end": "٣١ ديسمبر ٢٠٢٧"
     },
     {
-     "name": "مسبك الإسكندرية",
-     "phone": "01111334455",
-     "kind": "سبائك",
-     "terms": "أسبوع"
+     "r": 1,
+     "every": 6,
+     "nextIn": 12,
+     "price": 2500,
+     "visits": 1,
+     "kind": "ترخيص",
+     "provider": "وحدة المرور",
+     "start": "١ فبراير ٢٠٢٧",
+     "end": "١ فبراير ٢٠٢٨"
+    }
+   ],
+   "parts": [
+    {
+     "name": "تغيير زيت (خدمة)",
+     "qty": 1,
+     "min": 0,
+     "cost": 900,
+     "price": 1200,
+     "supplier": "مركز الخدمة"
     },
     {
-     "name": "مورد الأحجار",
-     "phone": "01222445566",
-     "kind": "أحجار كريمة",
-     "terms": "كاش"
+     "name": "غسيل وتنظيف",
+     "qty": 1,
+     "min": 0,
+     "cost": 60,
+     "price": 120,
+     "supplier": "مغسلة الجوار"
+    },
+    {
+     "name": "تأمين شامل (شهر)",
+     "qty": 1,
+     "min": 0,
+     "cost": 1800,
+     "price": 2200,
+     "supplier": "شركة التأمين"
+    }
+   ],
+   "appts": [
+    {
+     "r": 0,
+     "dateIn": 0,
+     "time": "11:00",
+     "service": "تسليم عربية",
+     "status": "مؤكد"
+    },
+    {
+     "r": 1,
+     "dateIn": 2,
+     "time": "17:00",
+     "service": "استلام عربية",
+     "status": "مؤكد"
     }
    ],
    "staff": [
     {
-     "name": "محمد البيطار",
+     "name": "محمد مسؤول التسليم",
      "phone": "01099887766",
-     "role": "بياع",
-     "pct": 2
+     "role": "تسليم واستلام",
+     "pct": 5
     },
     {
-     "name": "إسلام صاغة",
+     "name": "سيد المتابعة",
      "phone": "01155667788",
-     "role": "صايغ",
-     "pct": 10
-    },
-    {
-     "name": "أستاذ فتحي",
-     "phone": "01233445566",
-     "role": "خبير كسر",
-     "pct": 1
-    }
-   ],
-   "exchange": [
-    {
-     "name": "أسورة قديمة",
-     "karat": "٢١",
-     "weight": 8.4,
-     "newpiece": "أسورة جديدة",
-     "diff": 1250
-    },
-    {
-     "name": "خاتم مستعمل",
-     "karat": "١٨",
-     "weight": 3.1,
-     "newpiece": "دبلة ١٨",
-     "diff": -300
-    },
-    {
-     "name": "سلسلة مكسورة",
-     "karat": "٢١",
-     "weight": 5.2,
-     "newpiece": "سلسلة ٢١",
-     "diff": 900
+     "role": "متابعة العقود",
+     "pct": 5
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "buybacks",
-   "t": "flow",
-   "label": "كسر وشراء",
-   "one": "عملية كسر",
-   "icon": "cash",
+   "k": "units",
+   "t": "asset",
+   "label": "الأسطول",
+   "one": "عربية",
+   "icon": "asset",
+   "title": "model",
    "home": true,
-   "homeTitle": "كسر مستني الوزن",
-   "cust": true,
-   "hint": "عميل جاي يبيع ذهب — وزن، عيار، وسعر الجرام",
-   "statuses": [
-    {
-     "k": "مطلوب",
-     "label": "مطلوب",
-     "tone": "new"
-    },
-    {
-     "k": "اتوزن",
-     "label": "اتوزن",
-     "tone": "active"
-    },
-    {
-     "k": "اتدفع",
-     "label": "اتدفع",
-     "tone": "done"
-    }
-   ],
+   "homeTitle": "الأسطول",
    "fields": [
     {
-     "k": "karat",
-     "label": "العيار",
+     "k": "customerId",
+     "label": "العميل",
+     "type": "ref",
+     "ref": "records"
+    },
+    {
+     "k": "brand",
+     "label": "الماركة",
+     "type": "text"
+    },
+    {
+     "k": "model",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "serial",
+     "label": "رقم اللوحة",
+     "type": "text"
+    },
+    {
+     "k": "year",
+     "label": "سنة الصنع",
+     "type": "text"
+    },
+    {
+     "k": "trans",
+     "label": "نوع النقل",
      "type": "select",
      "options": [
-      "٢٤",
-      "٢١",
-      "١٨",
-      "١٤"
+      "أوتوماتيك",
+      "مانيوال"
      ]
     },
     {
-     "k": "weight",
-     "label": "الوزن (جرام)",
-     "type": "num"
+     "k": "fuel",
+     "label": "الوقود",
+     "type": "select",
+     "options": [
+      "بنزين",
+      "سولار",
+      "كهرباء",
+      "هايبرد"
+     ]
     },
     {
      "k": "rate",
-     "label": "سعر الجرام",
+     "label": "سعر اليوم",
      "type": "num",
      "money": true
+    },
+    {
+     "k": "insExp",
+     "label": "انتهاء التأمين",
+     "type": "text"
+    },
+    {
+     "k": "licExp",
+     "label": "انتهاء الترخيص",
+     "type": "text"
+    },
+    {
+     "k": "km",
+     "label": "العداد (كم)",
+     "type": "text"
     }
    ],
-   "priceLabel": "قيمة الكسر",
-   "wa": "أهلاً {name}، عملية الكسر عندنا حالتها: {status}. القيمة {price}. — {shop}",
-   "short": "كسر"
+   "short": "الأسطول"
   },
   {
-   "k": "repairs",
+   "k": "jobs",
    "t": "job",
-   "label": "أوردرات تصنيع وصيانة",
-   "one": "أوردر",
+   "label": "تسليم واستلام",
+   "one": "مهمة",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "أوردر مفتوح",
+   "kpiLabel": "مهمة مفتوحة",
    "statuses": [
     "جديد",
     "شغال",
     "جاهز",
-    "اتسلم"
+    "اتسلّم"
    ],
    "chips": [
     "n",
@@ -522,90 +421,103 @@ window.DOMAIN = {
    ],
    "fields": [
     {
-     "k": "piece",
-     "label": "القطعة والعيب",
-     "type": "text"
+     "k": "unitId",
+     "label": "العربية",
+     "type": "ref",
+     "mod": "units"
     },
     {
-     "k": "karat",
-     "label": "العيار",
+     "k": "fuel",
+     "label": "الوقود عند التسليم",
      "type": "select",
      "options": [
-      "٢٤",
-      "٢١",
-      "١٨",
-      "١٤"
+      "فاضي",
+      "ربع",
+      "نص",
+      "تلات تربع",
+      "مليان"
      ]
     },
     {
-     "k": "weight",
-     "label": "الوزن (جرام)",
+     "k": "km",
+     "label": "العداد",
      "type": "num"
     }
    ],
-   "priceLabel": "قيمة الشغل",
-   "wa": "أهلاً {name}، أوردر {piece} جاهز حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}",
-   "short": "تصنيع"
+   "deviceLabel": "العربية",
+   "wa": "أهلاً {name}، عربية {device} جاهزة للتسليم {due}. — {shop}",
+   "short": "تسليم",
+   "title": "device"
   },
   {
-   "k": "rates",
-   "t": "list",
-   "label": "أسعار العيارات",
-   "one": "عيار",
-   "customer": false,
+   "k": "contracts",
+   "t": "contract",
+   "label": "تجديد وتأمين",
+   "one": "عقد",
+   "icon": "contract",
+   "kpi": "urgent",
+   "kpiLabel": "مستحق قريب",
+   "every": 3,
    "home": true,
-   "homeTitle": "سعر الجرام النهاردة",
-   "hint": "سعر البيع لكل عيار — بيتغير كل يوم",
+   "homeTitle": "تأمين وصيانة مستحقة",
+   "nav": false,
+   "short": "عقود",
    "fields": [
     {
-     "k": "karat",
-     "label": "العيار",
-     "type": "text",
-     "req": true
+     "k": "kind",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "تأمين شامل",
+      "تأمين طرف ثالث",
+      "ترخيص",
+      "عقد إيجار"
+     ]
+    },
+    {
+     "k": "provider",
+     "label": "الجهة",
+     "type": "text"
     },
     {
      "k": "price",
-     "label": "سعر الجرام",
+     "label": "المبلغ",
      "type": "num",
      "money": true
     },
     {
-     "k": "note",
-     "label": "ملاحظة"
-    }
-   ],
-   "short": "أسعار"
-  },
-  {
-   "k": "suppliers",
-   "t": "list",
-   "label": "الموردين والورش",
-   "one": "مورد",
-   "customer": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "اسم المورد",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    },
-    {
-     "k": "kind",
-     "label": "النوع",
+     "k": "start",
+     "label": "من",
      "type": "text"
     },
     {
-     "k": "terms",
-     "label": "طريقة السداد"
+     "k": "end",
+     "label": "إلى",
+     "type": "text"
     }
    ],
+   "title": "kind"
+  },
+  {
+   "k": "parts",
+   "t": "part",
+   "label": "خدمات ومصاريف",
+   "one": "خدمة",
+   "icon": "part",
+   "kpi": "value",
+   "kpiLabel": "قيمة الخدمات",
    "nav": false,
-   "short": "موردين"
+   "short": "مصاريف"
+  },
+  {
+   "k": "appts",
+   "t": "appt",
+   "label": "مواعيد التسليم",
+   "one": "ميعاد",
+   "icon": "appt",
+   "nav": false,
+   "short": "مواعيد",
+   "title": "service"
   },
   {
    "k": "staff",
@@ -615,60 +527,11 @@ window.DOMAIN = {
    "icon": "staff",
    "nav": false,
    "short": "فريق"
-  },
-  {
-   "k": "exchange",
-   "t": "list",
-   "label": "الاستبدال",
-   "one": "استبدال",
-   "nav": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "القطعة القديمة",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "karat",
-     "label": "العيار",
-     "type": "select",
-     "options": [
-      "٢٤",
-      "٢١",
-      "١٨",
-      "١٤"
-     ]
-    },
-    {
-     "k": "weight",
-     "label": "الوزن",
-     "type": "num"
-    },
-    {
-     "k": "newpiece",
-     "label": "القطعة الجديدة",
-     "type": "text"
-    },
-    {
-     "k": "diff",
-     "label": "فرق القيمة",
-     "type": "num",
-     "money": true
-    }
-   ],
-   "short": "استبدال"
   }
  ],
  "tabs": [
-  "buybacks",
-  "repairs",
-  "rates"
- ],
- "sellTab": true,
- "dailyPrice": true,
- "scale": {
-  "enabled": true,
-  "mode": "weight"
- }
+  "units",
+  "jobs",
+  "contracts"
+ ]
 };
