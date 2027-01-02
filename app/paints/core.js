@@ -808,7 +808,7 @@ function stockValue() { return sum(recs(), function (r) { return qtyOf(r) * num(
 function salesOn(date) { return DB.sales.filter(function (s) { return s.date === date; }); }
 function dayStats(date) {
   var list = salesOn(date), pays = DB.payments.filter(function (p) { return p.date === date; });
-  return { sales: sum(list, function (s) { return s.total; }), count: list.length, collected: sum(pays, function (p) { return p.amount; }), att: DB.att.filter(function (a) { return a.date === date; }).length };
+  return { sales: sum(list, function (s) { return s.total; }), count: list.length, collected: sum(pays, function (p) { return p.amount; }), att: DB.att.filter(function (a) { return a.date === date && (!a.s || a.s === 'present'); }).length };
 }
 function weekStats(endDate) {
   var end = String(endDate || todayISO()).slice(0, 10), start = shiftISO(end, -6);

@@ -765,7 +765,7 @@ function viewWeek() {
   h += '<div class="stat-grid">' +
     (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " جنيه" + '</div></div>' : '') +
     (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " جنيه" + '</div></div>' : '') +
-    '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + arNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
+    '<div class="stat"><div class="k">حركات</div><div class="v mono">' + arNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
     '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " جنيه" + '</div></div>' +
     '<div class="stat"><div class="k">جداد الأسبوع</div><div class="v mono">' + arNum(w.newCount) + ' <span class="unit">' + esc(D().record.one || 'سجل') + '</span></div></div>' +
     '</div>';
