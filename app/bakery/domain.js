@@ -27,7 +27,7 @@ window.DOMAIN = {
       "img": "../../assets/food/bakery/strawberry_cake.jpg"
     },
     "بيتيفور مشكل": {
-      "img": "../../assets/food/bakery/mixed_petit_four.jpg"
+      "img": "../../assets/food/bakery/petit_four.jpg"
     }
   },
 
@@ -178,9 +178,9 @@ window.DOMAIN = {
     "qty": 9,
     "min": 4,
     "inDays": 90,
-    "img": "../../assets/food/bakery/kahk.webp"
+    "img": "../../assets/food/bakery/kahk.jpg"
    },
-   { "img": "../../assets/food/bakery/mixed_petit_four.jpg",
+   { "img": "../../assets/food/bakery/petit_four.jpg",
     "name": "بيتيفور مشكل",
     "price": 150,
     "cost": 95,
@@ -196,7 +196,7 @@ window.DOMAIN = {
     "min": 10,
     "inDays": 5,
     "unit": "قطعة",
-    "img": "../../assets/food/bakery/crois_choc.webp"
+    "img": "../../assets/food/bakery/crois_choc.jpg"
    },
    {
     "name": "دونات",
@@ -206,7 +206,7 @@ window.DOMAIN = {
     "min": 12,
     "inDays": 5,
     "unit": "قطعة",
-    "img": "../../assets/food/bakery/donut.webp"
+    "img": "../../assets/food/bakery/donut.jpg"
    },
    {
     "name": "توست",
@@ -216,7 +216,7 @@ window.DOMAIN = {
     "min": 8,
     "inDays": 5,
     "unit": "قطعة",
-    "img": "../../assets/food/bakery/toast.webp"
+    "img": "../../assets/food/bakery/toast.jpg"
    },
    {
     "name": "مافن",
@@ -226,7 +226,7 @@ window.DOMAIN = {
     "min": 8,
     "inDays": 5,
     "unit": "قطعة",
-    "img": "../../assets/food/bakery/muffin.webp"
+    "img": "../../assets/food/bakery/muffin.jpg"
    }
   ],
   "payments": [
