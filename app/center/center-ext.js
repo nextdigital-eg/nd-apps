@@ -46,6 +46,37 @@
     g.hallId = i === 2 ? '#1' : '#0';
   });
 
+  /* ٤) موديول المنتجات — المتجر. الأسعار بتتولّد من نفس جدول أسعار المجموعات،
+     فمستحيل سعر في المتجر يختلف عن سعر التاب. */
+  var products = {
+    k: 'products', t: 'list', label: 'المتجر', one: 'منتج',
+    title: 'name', nav: false, statuses: [],
+    fields: [
+      { k: 'name', label: 'المنتج', type: 'text', req: true },
+      { k: 'price', label: 'السعر', type: 'num', money: true },
+      { k: 'img', label: 'الصورة', type: 'text' },
+      { k: 'notes', label: 'ملاحظات', type: 'note' }
+    ]
+  };
+  D.modules = D.modules.filter(function (m) { return m.k !== 'products'; });
+  D.modules.push(products);
+  D.store = { mod: 'products' };
+  (function () {
+    var IMG = ['../../assets/cat/center/math.jpg', '../../assets/cat/center/science.jpg', '../../assets/cat/center/english.jpg'];
+    var fees = [];
+    var list = (D.seed.mods.groups || []).map(function (g, i) {
+      fees.push(Number(g.fee) || 0);
+      return { name: g.name, price: Number(g.fee) || 0, img: IMG[i % IMG.length], notes: 'اشتراك شهري' };
+    });
+    /* مراجعة وامتحانات: السعر مرجعه أقل فئة في جدول المجموعات — مش رقم مخترع */
+    var ref = Math.min.apply(null, fees.length ? fees : [0]);
+    if (ref > 0) {
+      list.push({ name: 'مراجعة نهائية', price: ref, img: '../../assets/cat/center/revision.jpg', notes: 'السعر زي أقل فئة مجموعة' });
+      list.push({ name: 'امتحانات تجريبية', price: ref, img: '../../assets/cat/center/exams.jpg', notes: 'السعر زي أقل فئة مجموعة' });
+    }
+    D.seed.mods.products = list;
+  })();
+
   /* ---------- أدوات وقت ---------- */
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   function mins(t) {

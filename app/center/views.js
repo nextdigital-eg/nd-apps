@@ -461,6 +461,7 @@ function tabDefs() {
     ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
+  out.push({ k: 'store', label: 'المتجر', icon: 'M6 7h12l1 13H5L6 7zm3 0a3 3 0 016 0' });
   /* أي تطبيق فيه مخزون لازم يبقى فيه تاب «بيع» */
   if (!D().sellTab && D().stock && D().stock.enabled) out.push({ k: 'sell', label: 'بيع', icon: TAB_ICON.sell });
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
@@ -892,6 +893,99 @@ function lastSavedText() {
   return fmtTime(pad(d.getHours()) + ':' + pad(d.getMinutes())) + ' · ' + prettyDate(todayISO(d));
 }
 
+/* ===== المتجر داخل التطبيق — المنتجات بصورها أول حاجة العميل يشوفها ===== */
+var STORE_CART_KEY = 'center.store.cart';
+function storeCart() { try { return JSON.parse(localStorage.getItem(STORE_CART_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function storeCartSave(c) { try { localStorage.setItem(STORE_CART_KEY, JSON.stringify(c)); } catch (e) { } }
+function storeData() { try { return (typeof STORE !== 'undefined' && STORE.payload) ? STORE.payload() : null; } catch (e) { return null; } }
+function storeImg(it) {
+  var k = String((it && it.i) || '');
+  if (k && (k.indexOf('/') > -1 || k.indexOf('.') > -1)) return k;
+  return '../../assets/hero/center.jpg';
+}
+function storeTotals(p, cart) {
+  var n = 0, tot = 0;
+  (p.items || []).forEach(function (it, i) { var q = cart[i] || 0; n += q; tot += q * (Number(it.p) || 0); });
+  return { n: n, tot: tot };
+}
+function storeOrderLink(p, cart) {
+  var lines = [];
+  (p.items || []).forEach(function (it, i) {
+    var q = cart[i] || 0;
+    if (q > 0) lines.push('• ' + it.n + ' × ' + q + ' = ' + (q * (Number(it.p) || 0)) + ' جنيه');
+  });
+  var t = storeTotals(p, cart);
+  var msg = 'طلب من ' + (p.n || '') + '\n' + lines.join('\n') + '\nالإجمالي: ' + t.tot + ' جنيه';
+  var w = String(p.w || '').replace(/[^0-9]/g, '');
+  return 'https://wa.me/' + w + '?text=' + encodeURIComponent(msg);
+}
+function viewStore() {
+  var p = storeData();
+  if (!p || !p.items || !p.items.length) {
+    return '<div class="sec"><div class="card"><div class="l-title">المتجر لسه بيتجهّز</div><div class="l-sub">ضيف أصناف بأسعارها وهتلاقي المتجر جاهز هنا.</div></div></div>';
+  }
+  var cart = storeCart(), t = storeTotals(p, cart);
+  var cats = [];
+  p.items.forEach(function (it) { var c = it.c || ''; if (c && cats.indexOf(c) < 0) cats.push(c); });
+  var q = String(UI.storeQ || '').toLowerCase(), cat = UI.storeCat || 'all';
+  var list = p.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (o) {
+    if (cat !== 'all' && (o.it.c || '') !== cat) return false;
+    if (q && String(o.it.n || '').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var h = '<div class="sh">' +
+    '<div class="sh-img"><img src="../../assets/hero/center.jpg" alt="" loading="eager"></div>' +
+    '<div class="sh-in"><div class="sh-logo">ع</div><h1>' + esc(p.n || '') + '</h1>' +
+    '<div class="sh-sub">' + esc(p.s || 'طلبة ومجموعات وحضور وشهريات') + '</div>' +
+    '<div class="sh-badges"><span>فاتح النهاردة</span><span>' + arNum((p.items || []).length) + ' صنف</span></div></div></div>';
+  h += '<div class="store-search"><input type="search" id="store-q" placeholder="ابحث في المتجر" value="' + attr(UI.storeQ || '') + '"></div>';
+  if (cats.length > 1) {
+    h += '<div class="store-chips"><button class="chip' + (cat === 'all' ? ' on' : '') + '" data-sa="cat" data-cat="all" type="button">الكل</button>' +
+      cats.map(function (c) { return '<button class="chip' + (cat === c ? ' on' : '') + '" data-sa="cat" data-cat="' + attr(c) + '" type="button">' + esc(c) + '</button>'; }).join('') + '</div>';
+  }
+  h += list.length ? '<div class="store-grid">' + list.map(function (o) {
+    var it = o.it, qq = cart[o.i] || 0, out = (it.q != null && Number(it.q) <= 0);
+    return '<div class="p-card"><div class="p-img"><img src="' + attr(storeImg(it)) + '" alt="' + attr(it.n) + '" loading="lazy"></div>' +
+      '<div class="p-body"><div class="p-name">' + esc(it.n) + '</div>' +
+      '<div class="p-row"><span class="p-price">' + money(it.p) + '</span>' +
+      (out ? '<span class="p-out">خلص</span>' :
+        (qq > 0 ? '<span class="p-step"><button data-sa="dec" data-i="' + o.i + '" type="button">−</button><b>' + arNum(qq) + '</b><button data-sa="inc" data-i="' + o.i + '" type="button">+</button></span>'
+                : '<button class="p-add" data-sa="inc" data-i="' + o.i + '" type="button">أضف</button>')) +
+      '</div></div></div>';
+  }).join('') + '</div>' : '<div class="empty">مفيش نتايج للبحث ده</div>';
+  h += '<div class="store-note">الأسعار نهائية · الدفع عند الاستلام · الطلب بيتأكد على واتساب</div>';
+  if (t.n > 0) {
+    h += '<div class="store-cart"><div class="sc-l"><b>' + arNum(t.n) + ' صنف في السلة</b><span>' + money(t.tot) + '</span></div>' +
+      '<a class="sc-b" href="' + attr(storeOrderLink(p, cart)) + '" target="_blank" rel="noopener">اطلب على واتساب</a></div>';
+  }
+  return h;
+}
+function bindStore() {
+  var v = document.getElementById('view'); if (!v) return;
+  var qi = document.getElementById('store-q');
+  if (qi) {
+    qi.addEventListener('input', function () {
+      UI.storeQ = String(qi.value || '').trim();
+      var pos = qi.selectionStart;
+      render(true);
+      var n2 = document.getElementById('store-q');
+      if (n2) { n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) { } }
+    });
+  }
+  v.querySelectorAll('[data-sa]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var a = b.getAttribute('data-sa');
+      if (a === 'cat') { UI.storeCat = b.getAttribute('data-cat') || 'all'; render(true); return; }
+      var i = String(b.getAttribute('data-i') || '');
+      var c = storeCart();
+      if (a === 'inc') c[i] = (c[i] || 0) + 1;
+      else if (a === 'dec') { c[i] = (c[i] || 0) - 1; if (c[i] <= 0) delete c[i]; }
+      storeCartSave(c); render(true);
+    });
+  });
+}
+
 /* ---------- الرسم ---------- */
 var _lastScroll = 0;
 function render(keep) {
@@ -931,7 +1025,8 @@ function render(keep) {
   }
   var v = $('#view');
   if (UI.rec) { v.innerHTML = viewModRec(cm, UI.rec); return; }
-  if (UI.tab === 'home') v.innerHTML = viewHome();
+  if (UI.tab === 'store') { v.innerHTML = viewStore(); bindStore(); }
+  else if (UI.tab === 'home') v.innerHTML = viewHome();
   else if (UI.tab === 'sell') v.innerHTML = viewSell();
   else if (UI.tab.indexOf('mod:') === 0) v.innerHTML = viewModList(modOf(UI.tab.slice(4)));
   else if (UI.tab === 'fnb' && typeof viewFnb === 'function') v.innerHTML = viewFnb();
