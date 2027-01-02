@@ -31,7 +31,7 @@ window.DOMAIN = {
     "type": "tel"
    },
    {
-    "k": "service",
+    "k": "garment",
     "label": "نوع القطعة",
     "type": "select",
     "options": [
@@ -77,84 +77,100 @@ window.DOMAIN = {
   "enabled": false
  },
  "services": [
-   {
-     "name": "خياطة قميص",
-     "price": 450,
-     "img": "../../assets/food/tailor/machine.webp"
-   },
-   {
-     "name": "تضييق وتعديل مقاسات",
-     "price": 150,
-     "img": "../../assets/food/tailor/measure.webp"
-   },
-   {
-     "name": "تركيب سحاب",
-     "price": 80,
-     "img": "../../assets/food/tailor/zipper.webp"
-   },
-   {
-     "name": "تركيب أزرار",
-     "price": 60,
-     "img": "../../assets/food/tailor/buttons.webp"
-   },
-   {
-     "name": "تطريز بالخيط",
-     "price": 200,
-     "img": "../../assets/food/tailor/thread.webp"
-   },
-   {
-     "name": "خياطة سواريه",
-     "price": 1500
-   },
-   {
-     "name": "تعديل فستان",
-     "price": 300
-   },
-   {
-     "name": "كوي احترافي",
-     "price": 60
-   }
- ],
+  {
+    "name": "خياطة قميص",
+    "price": 450,
+    "img": "../../assets/food/tailor/machine.webp",
+    "on": true
+  },
+  {
+    "name": "تضييق وتعديل مقاسات",
+    "price": 150,
+    "img": "../../assets/food/tailor/measure.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب سحاب",
+    "price": 80,
+    "img": "../../assets/food/tailor/zipper.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب أزرار",
+    "price": 60,
+    "img": "../../assets/food/tailor/buttons.webp",
+    "on": true
+  },
+  {
+    "name": "تطريز بالخيط",
+    "price": 200,
+    "img": "../../assets/food/tailor/thread.webp",
+    "on": true
+  },
+  {
+    "name": "خياطة سواريه",
+    "price": 1500,
+    "on": true
+  },
+  {
+    "name": "تعديل فستان",
+    "price": 300,
+    "on": true
+  },
+  {
+    "name": "كوي احترافي",
+    "price": 60,
+    "on": true
+  }
+],
  "seed": {
   "services": [
-    {
-      "name": "خياطة قميص",
-      "price": 450,
-      "img": "../../assets/food/tailor/machine.webp"
-    },
-    {
-      "name": "تضييق وتعديل مقاسات",
-      "price": 150,
-      "img": "../../assets/food/tailor/measure.webp"
-    },
-    {
-      "name": "تركيب سحاب",
-      "price": 80,
-      "img": "../../assets/food/tailor/zipper.webp"
-    },
-    {
-      "name": "تركيب أزرار",
-      "price": 60,
-      "img": "../../assets/food/tailor/buttons.webp"
-    },
-    {
-      "name": "تطريز بالخيط",
-      "price": 200,
-      "img": "../../assets/food/tailor/thread.webp"
-    },
-    {
-      "name": "خياطة سواريه",
-      "price": 1500
-    },
-    {
-      "name": "تعديل فستان",
-      "price": 300
-    },
-    {
-      "name": "كوي احترافي",
-      "price": 60
-    }
-  ],
+  {
+    "name": "خياطة قميص",
+    "price": 450,
+    "img": "../../assets/food/tailor/machine.webp",
+    "on": true
+  },
+  {
+    "name": "تضييق وتعديل مقاسات",
+    "price": 150,
+    "img": "../../assets/food/tailor/measure.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب سحاب",
+    "price": 80,
+    "img": "../../assets/food/tailor/zipper.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب أزرار",
+    "price": 60,
+    "img": "../../assets/food/tailor/buttons.webp",
+    "on": true
+  },
+  {
+    "name": "تطريز بالخيط",
+    "price": 200,
+    "img": "../../assets/food/tailor/thread.webp",
+    "on": true
+  },
+  {
+    "name": "خياطة سواريه",
+    "price": 1500,
+    "on": true
+  },
+  {
+    "name": "تعديل فستان",
+    "price": 300,
+    "on": true
+  },
+  {
+    "name": "كوي احترافي",
+    "price": 60,
+    "on": true
+  }
+],
   "records": [
    {
     "name": "أحمد سمير",
@@ -264,41 +280,41 @@ window.DOMAIN = {
      "customerId": "#0",
      "brand": "قميص",
      "model": "أزرق قطن",
-     "orderNo": "ORD-1201",
-     "length": "١٧٠ سم",
-     "fabric": "قطن",
-     "receivedDate": "2027-01-01",
-     "freeAlterations": 1
+     "serial": "ORD-1201",
+     "btu": "١٧٠ سم",
+     "gasType": "قطن",
+     "installDate": "2027-01-01",
+     "warrantyYears": 1
     },
     {
      "customerId": "#1",
      "brand": "فستان",
      "model": "شيفون أخضر",
-     "orderNo": "ORD-1202",
-     "length": "١٦٠ سم",
-     "fabric": "شيفون",
-     "receivedDate": "2027-01-01",
-     "freeAlterations": 1
+     "serial": "ORD-1202",
+     "btu": "١٦٠ سم",
+     "gasType": "شيفون",
+     "installDate": "2027-01-01",
+     "warrantyYears": 1
     },
     {
      "customerId": "#2",
      "brand": "بدلة",
      "model": "صوف كحلي",
-     "orderNo": "ORD-1203",
-     "length": "١٨٠ سم",
-     "fabric": "صوف",
-     "receivedDate": "2026-12-30",
-     "freeAlterations": 1
+     "serial": "ORD-1203",
+     "btu": "١٨٠ سم",
+     "gasType": "صوف",
+     "installDate": "2026-12-30",
+     "warrantyYears": 1
     },
     {
      "customerId": "#4",
      "brand": "جلابية",
      "model": "كتان أبيض",
-     "orderNo": "ORD-1205",
-     "length": "١٧٥ سم",
-     "fabric": "كتان",
-     "receivedDate": "2026-12-31",
-     "freeAlterations": 1
+     "serial": "ORD-1205",
+     "btu": "١٧٥ سم",
+     "gasType": "كتان",
+     "installDate": "2026-12-31",
+     "warrantyYears": 1
     }
    ],
    "parts": [
@@ -437,27 +453,27 @@ window.DOMAIN = {
      "type": "text"
     },
     {
-     "k": "orderNo",
+     "k": "serial",
      "label": "رقم الأوردر",
      "type": "text"
     },
     {
-     "k": "length",
+     "k": "btu",
      "label": "الطول",
      "type": "text"
     },
     {
-     "k": "fabric",
+     "k": "gasType",
      "label": "القماش",
      "type": "text"
     },
     {
-     "k": "receivedDate",
+     "k": "installDate",
      "label": "تاريخ الاستلام",
      "type": "date"
     },
     {
-     "k": "freeAlterations",
+     "k": "warrantyYears",
      "label": "تعديلات مجانية (شهور)",
      "type": "num"
     }

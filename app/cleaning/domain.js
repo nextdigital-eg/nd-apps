@@ -67,86 +67,102 @@ window.DOMAIN = {
   "enabled": false
  },
  "services": [
-   {
-     "name": "تنظيف شقة ٣ غرف",
-     "price": 900,
-     "img": "../../assets/food/cleaning/gloves.webp"
-   },
-   {
-     "name": "غسيل كنب ٧ مقاعد",
-     "price": 600,
-     "img": "../../assets/food/cleaning/cloth.webp"
-   },
-   {
-     "name": "تنظيف سجاد بالبخار",
-     "price": 450,
-     "img": "../../assets/food/cleaning/vacuum.webp"
-   },
-   {
-     "name": "تعقيم وتطهير",
-     "price": 700,
-     "img": "../../assets/food/cleaning/spray.webp"
-   },
-   {
-     "name": "تنظيف مطابخ",
-     "price": 500,
-     "img": "../../assets/food/cleaning/sponge.webp"
-   },
-   {
-     "name": "تلميع أرضيات",
-     "price": 350,
-     "img": "../../assets/food/cleaning/brush.webp"
-   },
-   {
-     "name": "تنظيف خزانات مياه",
-     "price": 800
-   },
-   {
-     "name": "تنظيف واجهات زجاج",
-     "price": 1200
-   }
- ],
+  {
+    "name": "تنظيف شقة ٣ غرف",
+    "price": 900,
+    "img": "../../assets/food/cleaning/gloves.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل كنب ٧ مقاعد",
+    "price": 600,
+    "img": "../../assets/food/cleaning/cloth.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف سجاد بالبخار",
+    "price": 450,
+    "img": "../../assets/food/cleaning/vacuum.webp",
+    "on": true
+  },
+  {
+    "name": "تعقيم وتطهير",
+    "price": 700,
+    "img": "../../assets/food/cleaning/spray.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف مطابخ",
+    "price": 500,
+    "img": "../../assets/food/cleaning/sponge.webp",
+    "on": true
+  },
+  {
+    "name": "تلميع أرضيات",
+    "price": 350,
+    "img": "../../assets/food/cleaning/brush.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف خزانات مياه",
+    "price": 800,
+    "on": true
+  },
+  {
+    "name": "تنظيف واجهات زجاج",
+    "price": 1200,
+    "on": true
+  }
+],
  "seed": {
   "services": [
-    {
-      "name": "تنظيف شقة ٣ غرف",
-      "price": 900,
-      "img": "../../assets/food/cleaning/gloves.webp"
-    },
-    {
-      "name": "غسيل كنب ٧ مقاعد",
-      "price": 600,
-      "img": "../../assets/food/cleaning/cloth.webp"
-    },
-    {
-      "name": "تنظيف سجاد بالبخار",
-      "price": 450,
-      "img": "../../assets/food/cleaning/vacuum.webp"
-    },
-    {
-      "name": "تعقيم وتطهير",
-      "price": 700,
-      "img": "../../assets/food/cleaning/spray.webp"
-    },
-    {
-      "name": "تنظيف مطابخ",
-      "price": 500,
-      "img": "../../assets/food/cleaning/sponge.webp"
-    },
-    {
-      "name": "تلميع أرضيات",
-      "price": 350,
-      "img": "../../assets/food/cleaning/brush.webp"
-    },
-    {
-      "name": "تنظيف خزانات مياه",
-      "price": 800
-    },
-    {
-      "name": "تنظيف واجهات زجاج",
-      "price": 1200
-    }
-  ],
+  {
+    "name": "تنظيف شقة ٣ غرف",
+    "price": 900,
+    "img": "../../assets/food/cleaning/gloves.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل كنب ٧ مقاعد",
+    "price": 600,
+    "img": "../../assets/food/cleaning/cloth.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف سجاد بالبخار",
+    "price": 450,
+    "img": "../../assets/food/cleaning/vacuum.webp",
+    "on": true
+  },
+  {
+    "name": "تعقيم وتطهير",
+    "price": 700,
+    "img": "../../assets/food/cleaning/spray.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف مطابخ",
+    "price": 500,
+    "img": "../../assets/food/cleaning/sponge.webp",
+    "on": true
+  },
+  {
+    "name": "تلميع أرضيات",
+    "price": 350,
+    "img": "../../assets/food/cleaning/brush.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف خزانات مياه",
+    "price": 800,
+    "on": true
+  },
+  {
+    "name": "تنظيف واجهات زجاج",
+    "price": 1200,
+    "on": true
+  }
+],
   "records": [
    {
     "name": "طه فؤاد",

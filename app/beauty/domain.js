@@ -76,84 +76,100 @@ window.DOMAIN = {
   "enabled": false
  },
  "services": [
-   {
-     "name": "مكياج مناسبات",
-     "price": 500,
-     "img": "../../assets/food/beauty/brushes.webp"
-   },
-   {
-     "name": "مكياج ناعم",
-     "price": 300,
-     "img": "../../assets/food/beauty/brushes2.webp"
-   },
-   {
-     "name": "تنظيف بشرة",
-     "price": 400,
-     "img": "../../assets/food/beauty/cream.webp"
-   },
-   {
-     "name": "تركيب رموش",
-     "price": 250,
-     "img": "../../assets/food/beauty/lipstick.webp"
-   },
-   {
-     "name": "رسم وتحديد شفايف",
-     "price": 150,
-     "img": "../../assets/food/beauty/lipstick2.webp"
-   },
-   {
-     "name": "مانيكير وباديكير",
-     "price": 200
-   },
-   {
-     "name": "تصفيف شعر",
-     "price": 250
-   },
-   {
-     "name": "مساج استرخاء",
-     "price": 350
-   }
- ],
+  {
+    "name": "مكياج مناسبات",
+    "price": 500,
+    "img": "../../assets/food/beauty/brushes.webp",
+    "on": true
+  },
+  {
+    "name": "مكياج ناعم",
+    "price": 300,
+    "img": "../../assets/food/beauty/brushes2.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف بشرة",
+    "price": 400,
+    "img": "../../assets/food/beauty/cream.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب رموش",
+    "price": 250,
+    "img": "../../assets/food/beauty/lipstick.webp",
+    "on": true
+  },
+  {
+    "name": "رسم وتحديد شفايف",
+    "price": 150,
+    "img": "../../assets/food/beauty/lipstick2.webp",
+    "on": true
+  },
+  {
+    "name": "مانيكير وباديكير",
+    "price": 200,
+    "on": true
+  },
+  {
+    "name": "تصفيف شعر",
+    "price": 250,
+    "on": true
+  },
+  {
+    "name": "مساج استرخاء",
+    "price": 350,
+    "on": true
+  }
+],
  "seed": {
   "services": [
-    {
-      "name": "مكياج مناسبات",
-      "price": 500,
-      "img": "../../assets/food/beauty/brushes.webp"
-    },
-    {
-      "name": "مكياج ناعم",
-      "price": 300,
-      "img": "../../assets/food/beauty/brushes2.webp"
-    },
-    {
-      "name": "تنظيف بشرة",
-      "price": 400,
-      "img": "../../assets/food/beauty/cream.webp"
-    },
-    {
-      "name": "تركيب رموش",
-      "price": 250,
-      "img": "../../assets/food/beauty/lipstick.webp"
-    },
-    {
-      "name": "رسم وتحديد شفايف",
-      "price": 150,
-      "img": "../../assets/food/beauty/lipstick2.webp"
-    },
-    {
-      "name": "مانيكير وباديكير",
-      "price": 200
-    },
-    {
-      "name": "تصفيف شعر",
-      "price": 250
-    },
-    {
-      "name": "مساج استرخاء",
-      "price": 350
-    }
-  ],
+  {
+    "name": "مكياج مناسبات",
+    "price": 500,
+    "img": "../../assets/food/beauty/brushes.webp",
+    "on": true
+  },
+  {
+    "name": "مكياج ناعم",
+    "price": 300,
+    "img": "../../assets/food/beauty/brushes2.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف بشرة",
+    "price": 400,
+    "img": "../../assets/food/beauty/cream.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب رموش",
+    "price": 250,
+    "img": "../../assets/food/beauty/lipstick.webp",
+    "on": true
+  },
+  {
+    "name": "رسم وتحديد شفايف",
+    "price": 150,
+    "img": "../../assets/food/beauty/lipstick2.webp",
+    "on": true
+  },
+  {
+    "name": "مانيكير وباديكير",
+    "price": 200,
+    "on": true
+  },
+  {
+    "name": "تصفيف شعر",
+    "price": 250,
+    "on": true
+  },
+  {
+    "name": "مساج استرخاء",
+    "price": 350,
+    "on": true
+  }
+],
   "records": [
    {
     "name": "سهام السيد",
