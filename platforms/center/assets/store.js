@@ -53,6 +53,7 @@
   S.addBooking = function (b) {
     var dupe = S.data.bookings.filter(function (x) { return x.groupId === b.groupId && x.phone === b.phone; });
     if (dupe.length) return { ok: false, dupe: true };
+    b.phone = S.phoneLatin(b.phone);
     b.id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     b.at = new Date().toISOString();
     S.data.bookings.push(b);
@@ -71,6 +72,17 @@
   S.daysText = function (arr) {
     var names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
     return (Array.isArray(arr) ? arr : []).map(function (d) { return window.t(names[d] || 'sun'); }).join(' · ');
+  };
+  /* أرقام التليفون لاتيني دايمًا: بتتنقر وبتتنسخ وبتتطلب.
+     لو المستخدم كتب أرقام عربية بتتحول للاتيني، والتنسيق واحد في كل مكان. */
+  S.phoneLatin = function (v) {
+    var s = String(v == null ? '' : v).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+    return s.replace(/[^\d+]/g, '');
+  };
+  S.phoneFmt = function (v) {
+    var d = S.phoneLatin(v);
+    if (d.length === 11 && d.charAt(0) === '0') return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
+    return d;
   };
   window.S = S;
 })();

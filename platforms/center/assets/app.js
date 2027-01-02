@@ -96,7 +96,7 @@
       var g = S.groups().filter(function (x) { return x.id === b.groupId; })[0];
       return '<div class="card"><div class="hstack" style="justify-content:space-between;align-items:flex-start">' +
         '<div><strong>' + esc(g ? S.gname(g) : '') + '</strong>' +
-        '<div class="muted">' + esc(b.name || '') + (b.phone ? ' · ' + esc(b.phone) : '') + '</div>' +
+        '<div class="muted">' + esc(b.name || '') + (b.phone ? ' · ' + esc(S.phoneFmt(b.phone)) : '') + '</div>' +
         (g ? '<div class="muted">' + esc(S.daysText(g.days)) + ' · ' + esc(window.num(g.time || '')) + '</div>' : '') +
         '</div>' +
         '<button class="btn sm ghost" data-a="unbook" data-id="' + esc(b.id) + '" type="button">' + esc(window.t('cancel')) + '</button>' +
@@ -107,7 +107,7 @@
   function viewMore() {
     return '<div class="card"><div class="section-title">' + esc(window.t('settings')) + '</div>' +
       '<div class="field"><label>' + esc(window.t('name')) + '</label><input id="set-name" value="' + esc(S.data.settings.name || '') + '" placeholder="' + esc(C.nameAr || '') + '"></div>' +
-      '<div class="field"><label>' + esc(window.t('phone')) + '</label><input id="set-phone" dir="ltr" value="' + esc(S.data.settings.phone || '') + '" placeholder="' + esc(C.phone || '') + '"></div>' +
+      '<div class="field"><label>' + esc(window.t('phone')) + '</label><input id="set-phone" dir="ltr" value="' + esc(S.phoneFmt(S.data.settings.phone || '')) + '" placeholder="' + esc(C.phone || '') + '"></div>' +
       '<button class="btn" data-a="save-set" type="button">' + esc(window.t('save')) + '</button></div>' +
       '<div class="card"><div class="section-title">' + esc(window.t('data')) + '</div>' +
       '<button class="btn sm ghost" data-a="export" type="button">' + esc(window.t('export')) + '</button> ' +
@@ -171,7 +171,7 @@
     if (a === 'unbook') { S.delBooking(t.getAttribute('data-id')); render(); toast(window.t('saved')); return; }
     if (a === 'save-set') {
       S.data.settings.name = ($('#set-name') || {}).value || '';
-      S.data.settings.phone = ($('#set-phone') || {}).value || '';
+      S.data.settings.phone = S.phoneLatin(($('#set-phone') || {}).value || '');
       S.save(); paintBrand(); toast(window.t('saved')); return;
     }
     if (a === 'reset') { S.reset(); toast(window.t('reset_ok')); setTimeout(function () { location.reload(); }, 600); return; }
