@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nextdigital-eg.github.io/nd-apps/sitemap.xml
