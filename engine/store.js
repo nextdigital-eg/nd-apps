@@ -28,6 +28,8 @@
     return 'box';
   }
 
+  function cfg() { try { return (window.DOMAIN && DOMAIN.store) || {}; } catch (e) { return {}; } }
+
   function b64enc(str) {
     var by = new TextEncoder().encode(str), bin = '';
     for (var i = 0; i < by.length; i++) bin += String.fromCharCode(by[i]);
@@ -50,6 +52,8 @@
       s: (f.shop && f.shop.tagline) || '',
       w: (f.shop && f.shop.whatsapp) || '',
       cur: 'جنيه',
+      askLabel: String((cfg() || {}).askLabel || ''),
+      notice: String((cfg() || {}).notice || ''),
       fee: (f.shop && f.shop.deliveryFee) || 0,
       min: (f.shop && f.shop.minOrder) || 0,
       free: (f.shop && f.shop.freeDeliveryOver) || 0,
