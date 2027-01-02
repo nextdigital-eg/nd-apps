@@ -25,44 +25,41 @@ def patch(fn, pairs, required=True):
     open(p, 'w', encoding='utf-8').write(s)
     if miss and required: print('  ! مش لاقي في', fn, miss)
 
-# ---- index.html: العدّادات الأربعة لكل رقم ----
-ip = []
-for old, new, olden, newen in [('60', str(apps), '60+', str(apps)), ('30', str(trades), '30+', str(trades))]:
-    ip.append(('<b data-count="%s" data-suffix="+" data-en="%s">' % (old, olden),
-               '<b data-count="%s" data-suffix="" data-en="%s">' % (new, newen)))
-ip += [('قطاع مغطى', 'نشاط مغطى'), ('sectors covered', 'trades covered'),
-       ('قطاع ليه نسخته الجاهزة', 'نشاط ليه نسخته الجاهزة'),
-       ('sectors with a ready version', 'trades with a ready version'),
-       ('٩٣ تطبيق شغال، لكل نشاط نسخته.', '%d تطبيق شغال، و%d نشاط ليه نسخته.' % (apps, trades)),
-       ('93 apps live, one for each trade.', '%d apps live across %d trades.' % (apps, trades))]
-patch('index.html', ip)
-
-# ---- sectors.html: الرقم = تطبيقات + قطاعات + أنشطة ----
-patch('sectors.html', [
- ('٩٣ نشاط، لكل واحد نسخته الجاهزة', '%d تطبيق في %d قطاعات و%d نشاط، لكل نشاط نسخته الجاهزة' % (apps, sectors, trades)),
- ('93 trades, each with its ready-made', '%d apps across %d sectors and %d trades, each with its ready-made' % (apps, sectors, trades)),
- ('٩٣ نشاط، وكل واحد ليه نسخة', '%d تطبيق في %d قطاعات و%d نشاط، وكل واحد ليه نسخة' % (apps, sectors, trades)),
- ('93 trades, each with a version', '%d apps across %d sectors and %d trades, each with a version' % (apps, sectors, trades)),
-])
-
-# ---- products.html ----
-pp = [
- ('<span class="h1-l" data-en="Four systems.">أربع أنظمة.</span>',
-  '<span class="h1-l" data-en="Three systems and content solutions.">تلات أنظمة وحلول محتوى.</span>'),
- ('https://masane3.pages.dev/catalog.html', '../portal/'),
-]
-# الديمو الأول (بلوك المنيو والطلبات) لازم يكون تطبيق منيو وطلبات مش حلويات
-s = open(os.path.join(OM, 'products.html'), encoding='utf-8').read()
-first = s.find('../app/sweets/?demo=1')
-if first != -1:
-    s = s[:first] + '../app/restaurant/?demo=1' + s[first + len('../app/sweets/?demo=1'):]
-    open(os.path.join(OM, 'products.html'), 'w', encoding='utf-8').write(s)
-    print('  menu demo -> restaurant')
-patch('products.html', pp)
-
+# ---- الأرقام: تتولّد من الواقع في كل الملفات (idempotent) ----
+def ar(n):
+    return str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+import glob
+for fn in glob.glob(os.path.join(OM, '*.html')):
+    t = open(fn, encoding='utf-8').read(); o = t
+    # عدّادات data-count: التطبيقات ثم الأنشطة
+    counts = re.findall(r'data-count="(\d+)"', t)
+    if counts:
+        seen = {}
+        def rep_count(m):
+            v = m.group(1)
+            # أول قيمة مختلفة = التطبيقات، التانية = الأنشطة
+            seen.setdefault(v, len(seen))
+            return 'data-count="%d"' % (apps if seen[v] == 0 else trades)
+        t = re.sub(r'data-count="(\d+)"', rep_count, t)
+        t = re.sub(r'data-en="\d+\+"', 'data-en="%d"' % apps, t)
+    # الجُمل اللي فيها قطاعات وأنشطة
+    t = re.sub(r'[٠-٩]+ تطبيق في [٠-٩]+ قطاعات و[٠-٩]+ نشاط',
+               '%s تطبيق في %s قطاعات و%s نشاط' % (ar(apps), ar(sectors), ar(trades)), t)
+    t = re.sub(r'\d+ apps across \d+ sectors and \d+ trades',
+               '%d apps across %d sectors and %d trades' % (apps, sectors, trades), t)
+    t = re.sub(r'[٠-٩]+ تطبيق في [٠-٩]+ قطاعات', '%s تطبيق في %s قطاعات' % (ar(apps), ar(sectors)), t)
+    t = re.sub(r'\d+ apps across \d+ sectors', '%d apps across %d sectors' % (apps, sectors), t)
+    t = re.sub(r'[٠-٩]+ تطبيق شغال، و[٠-٩]+ نشاط ليه نسخته',
+               '%s تطبيق شغال، و%s نشاط ليه نسخته' % (ar(apps), ar(trades)), t)
+    t = re.sub(r'\d+ apps live across \d+ trades', '%d apps live across %d trades' % (apps, trades), t)
+    if t != o:
+        open(fn, 'w', encoding='utf-8').write(t)
+        print('  updated', os.path.basename(fn))
+# فحص أخير: أي رقم قديم فاضل في الصفحات؟
 left = []
-for f in ['index.html', 'products.html', 'sectors.html', 'pricing.html', 'about.html', 'contact.html']:
-    t = open(os.path.join(OM, f), encoding='utf-8').read()
-    for bad in ['data-count="60"', 'data-count="30"', 'masane3.pages.dev', 'nd-offers.pages.dev', 'nd-center.pages.dev', 'nd-shops.pages.dev/sketo']:
-        if bad in t: left.append((f, bad))
+import glob as _g
+for fn in _g.glob(os.path.join(OM, '*.html')):
+    t = open(fn, encoding='utf-8').read()
+    if '٧ قطاعات' in t or '7 sectors' in t or '٤٠ نشاط' in t or '40 trades' in t:
+        left.append(os.path.basename(fn))
 print('بواقي:', left if left else 'مفيش')
