@@ -1,19 +1,12 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/stays.jpg',
-  cats: [
-    { k: 'chalets', label: 'شاليهات', img: '../../assets/cat/stays/chalets.jpg' },
-    { k: 'rooms', label: 'وحدات', img: '../../assets/cat/stays/rooms.jpg' },
-    { k: 'pools', label: 'مسابح', img: '../../assets/cat/stays/pools.jpg' },
-    { k: 'furnished', label: 'مفروشة', img: '../../assets/cat/stays/furnished.jpg' },
-    { k: 'prep', label: 'تجهيز وصيانة', img: '../../assets/cat/stays/prep.jpg' },
-  ],
  "slug": "stays",
- "name": "مصيف برو",
+ "name": "شاليهات برو",
  "demoName": "شاليهات الأمل",
- "sub": "مصيف برو — شاليهات ووحدات إيجار بالليلة والمواسم",
+ "sub": "شاليهات ووحدات إيجار بالليلة والمواسم",
  "brand": "#0e7490",
  "brandDark": "#155e75",
  "brandSoft": "#cffafe",
+ "hero": "../../assets/sectors/stays/hero.jpg",
  "units": {
   "one": "وحدة",
   "two": "وحدتين",
@@ -26,57 +19,273 @@ window.DOMAIN = {
   "title": "name",
   "sub": "place",
   "fields": [
-   { "k": "name", "label": "اسم الوحدة", "type": "text", "req": true },
-   { "k": "place", "label": "المكان", "type": "text" },
-   { "k": "kind", "label": "النوع", "type": "select", "options": ["شاليه", "شقة مصيف", "استوديو", "غرفة فندق", "فيلا"] },
-   { "k": "capacity", "label": "عدد الأفراد", "type": "num" },
-   { "k": "price", "label": "سعر الليلة", "type": "num", "money": true },
-   { "k": "minNights", "label": "أقل عدد ليالي", "type": "num" },
-   { "k": "phone", "label": "موبايل المالك", "type": "tel" }
+   {
+    "k": "name",
+    "label": "اسم الوحدة",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "place",
+    "label": "المكان",
+    "type": "text"
+   },
+   {
+    "k": "kind",
+    "label": "النوع",
+    "type": "select",
+    "options": [
+     "شاليه",
+     "شقة مصيف",
+     "استوديو",
+     "غرفة فندق",
+     "فيلا"
+    ]
+   },
+   {
+    "k": "capacity",
+    "label": "عدد الأفراد",
+    "type": "num"
+   },
+   {
+    "k": "price",
+    "label": "سعر الليلة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "minNights",
+    "label": "أقل عدد ليالي",
+    "type": "num"
+   },
+   {
+    "k": "phone",
+    "label": "موبايل المالك",
+    "type": "tel"
+   }
   ]
  },
- "attendance": { "enabled": false },
- "payments": { "enabled": true, "label": "العربون والدفعات" },
- "sales": { "enabled": false },
- "stock": { "enabled": false },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "العربون والدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
  "seed": {
   "records": [
-   { "name": "شاليه مارينا ١", "place": "مارينا العلمين", "kind": "شاليه", "capacity": 6, "price": 3500, "minNights": 2, "phone": "01011223344" },
-   { "name": "شاليه مارينا ٢", "place": "مارينا العلمين", "kind": "شاليه", "capacity": 8, "price": 4200, "minNights": 2, "phone": "01011223344" },
-   { "name": "شقة سيدي بشر", "place": "الإسكندرية", "kind": "شقة مصيف", "capacity": 4, "price": 1800, "minNights": 3, "phone": "01122334455" },
-   { "name": "استوديو العجمي", "place": "العجمي", "kind": "استوديو", "capacity": 2, "price": 1200, "minNights": 2, "phone": "01233445566" },
-   { "name": "فيلا الساحل الشمالي", "place": "سيدي عبد الرحمن", "kind": "فيلا", "capacity": 12, "price": 9500, "minNights": 3, "phone": "01099887766" },
-   { "name": "غرفة فندق الأمل", "place": "العلمين", "kind": "غرفة فندق", "capacity": 2, "price": 2200, "minNights": 1, "phone": "01155667788" }
+   {
+    "name": "شاليه مارينا ١",
+    "place": "مارينا العلمين",
+    "kind": "شاليه",
+    "capacity": 6,
+    "price": 3500,
+    "minNights": 2,
+    "phone": "01011223344"
+   },
+   {
+    "name": "شاليه مارينا ٢",
+    "place": "مارينا العلمين",
+    "kind": "شاليه",
+    "capacity": 8,
+    "price": 4200,
+    "minNights": 2,
+    "phone": "01011223344"
+   },
+   {
+    "name": "شقة سيدي بشر",
+    "place": "الإسكندرية",
+    "kind": "شقة مصيف",
+    "capacity": 4,
+    "price": 1800,
+    "minNights": 3,
+    "phone": "01122334455"
+   },
+   {
+    "name": "استوديو العجمي",
+    "place": "العجمي",
+    "kind": "استوديو",
+    "capacity": 2,
+    "price": 1200,
+    "minNights": 2,
+    "phone": "01233445566"
+   },
+   {
+    "name": "فيلا الساحل الشمالي",
+    "place": "سيدي عبد الرحمن",
+    "kind": "فيلا",
+    "capacity": 12,
+    "price": 9500,
+    "minNights": 3,
+    "phone": "01099887766"
+   },
+   {
+    "name": "غرفة فندق الأمل",
+    "place": "العلمين",
+    "kind": "غرفة فندق",
+    "capacity": 2,
+    "price": 2200,
+    "minNights": 1,
+    "phone": "01155667788"
+   }
   ],
   "payments": [
-   { "r": 0, "amount": 3500, "daysAgo": 2, "note": "عربون حجز" },
-   { "r": 2, "amount": 2000, "daysAgo": 1, "note": "عربون" }
+   {
+    "r": 0,
+    "amount": 3500,
+    "daysAgo": 2,
+    "note": "عربون حجز"
+   },
+   {
+    "r": 2,
+    "amount": 2000,
+    "daysAgo": 1,
+    "note": "عربون"
+   }
   ],
   "sales": [],
   "att": [],
   "mods": {
    "bookings": [
-    { "name": "أحمد الشريف", "phone": "01011223355", "unit": "شاليه مارينا ١", "from": "2027-01-08", "to": "2027-01-11", "guests": 5, "source": "فيسبوك", "price": 10500, "status": "محجوز", "daysAgo": 3 },
-    { "name": "منى عبد الله", "phone": "01122334466", "unit": "شقة سيدي بشر", "from": "2027-01-15", "to": "2027-01-19", "guests": 4, "source": "واتساب", "price": 7200, "status": "عربون", "daysAgo": 1 },
-    { "name": "كريم فؤاد", "phone": "01233445577", "unit": "فيلا الساحل الشمالي", "from": "2027-02-01", "to": "2027-02-05", "guests": 10, "source": "توصية", "price": 38000, "status": "استفسار", "daysAgo": 0 },
-    { "name": "سارة منير", "phone": "01099887700", "unit": "استوديو العجمي", "from": "2027-01-03", "to": "2027-01-05", "guests": 2, "source": "منصة", "price": 2400, "status": "دخل", "daysAgo": 5 },
-    { "name": "حسام الدين", "phone": "01155667711", "unit": "شاليه مارينا ٢", "from": "2026-12-28", "to": "2026-12-31", "guests": 7, "source": "فيسبوك", "price": 12600, "status": "خرج", "daysAgo": 6 }
+    {
+     "name": "أحمد الشريف",
+     "phone": "01011223355",
+     "unit": "شاليه مارينا ١",
+     "from": "2027-01-08",
+     "to": "2027-01-11",
+     "guests": 5,
+     "source": "فيسبوك",
+     "price": 10500,
+     "status": "محجوز",
+     "daysAgo": 3
+    },
+    {
+     "name": "منى عبد الله",
+     "phone": "01122334466",
+     "unit": "شقة سيدي بشر",
+     "from": "2027-01-15",
+     "to": "2027-01-19",
+     "guests": 4,
+     "source": "واتساب",
+     "price": 7200,
+     "status": "عربون",
+     "daysAgo": 1
+    },
+    {
+     "name": "كريم فؤاد",
+     "phone": "01233445577",
+     "unit": "فيلا الساحل الشمالي",
+     "from": "2027-02-01",
+     "to": "2027-02-05",
+     "guests": 10,
+     "source": "توصية",
+     "price": 38000,
+     "status": "استفسار",
+     "daysAgo": 0
+    },
+    {
+     "name": "سارة منير",
+     "phone": "01099887700",
+     "unit": "استوديو العجمي",
+     "from": "2027-01-03",
+     "to": "2027-01-05",
+     "guests": 2,
+     "source": "منصة",
+     "price": 2400,
+     "status": "دخل",
+     "daysAgo": 5
+    },
+    {
+     "name": "حسام الدين",
+     "phone": "01155667711",
+     "unit": "شاليه مارينا ٢",
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "guests": 7,
+     "source": "فيسبوك",
+     "price": 12600,
+     "status": "خرج",
+     "daysAgo": 6
+    }
    ],
    "seasons": [
-    { "name": "الصيف — أغسطس", "from": "2027-08-01", "to": "2027-08-31", "price": 6000, "note": "أعلى موسم" },
-    { "name": "عيد الأضحى", "from": "2027-05-20", "to": "2027-05-28", "price": 5500, "note": "٥ ليالي كحد أدنى" },
-    { "name": "ربيع — مارس", "from": "2027-03-01", "to": "2027-03-31", "price": 2600, "note": "موسم هادي" },
-    { "name": "شتا — ديسمبر", "from": "2026-12-01", "to": "2027-01-31", "price": 3200, "note": "سعر الليلة" }
+    {
+     "name": "الصيف — أغسطس",
+     "from": "2027-08-01",
+     "to": "2027-08-31",
+     "price": 6000,
+     "note": "أعلى موسم"
+    },
+    {
+     "name": "عيد الأضحى",
+     "from": "2027-05-20",
+     "to": "2027-05-28",
+     "price": 5500,
+     "note": "٥ ليالي كحد أدنى"
+    },
+    {
+     "name": "ربيع — مارس",
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "price": 2600,
+     "note": "موسم هادي"
+    },
+    {
+     "name": "شتا — ديسمبر",
+     "from": "2026-12-01",
+     "to": "2027-01-31",
+     "price": 3200,
+     "note": "سعر الليلة"
+    }
    ],
    "cleaning": [
-    { "name": "شاليه مارينا ١", "note": "تنظيف بعد الخروج", "price": 250, "status": "شغال", "daysAgo": 0 },
-    { "name": "شقة سيدي بشر", "note": "تغيير مفروشات", "price": 180, "status": "مطلوب", "daysAgo": 0 },
-    { "name": "فيلا الساحل الشمالي", "note": "صيانة مسبح", "price": 600, "status": "خلص", "daysAgo": 2 }
+    {
+     "name": "شاليه مارينا ١",
+     "note": "تنظيف بعد الخروج",
+     "price": 250,
+     "status": "شغال",
+     "daysAgo": 0
+    },
+    {
+     "name": "شقة سيدي بشر",
+     "note": "تغيير مفروشات",
+     "price": 180,
+     "status": "مطلوب",
+     "daysAgo": 0
+    },
+    {
+     "name": "فيلا الساحل الشمالي",
+     "note": "صيانة مسبح",
+     "price": 600,
+     "status": "خلص",
+     "daysAgo": 2
+    }
    ],
    "owners": [
-    { "name": "الحاج محمود", "phone": "01000223344", "units": "مارينا ١ و٢", "pct": 15 },
-    { "name": "أ. هالة", "phone": "01111334455", "units": "شقة سيدي بشر", "pct": 10 },
-    { "name": "م. طارق", "phone": "01222445566", "units": "فيلا الساحل", "pct": 12 }
+    {
+     "name": "الحاج محمود",
+     "phone": "01000223344",
+     "units": "مارينا ١ و٢",
+     "pct": 15
+    },
+    {
+     "name": "أ. هالة",
+     "phone": "01111334455",
+     "units": "شقة سيدي بشر",
+     "pct": 10
+    },
+    {
+     "name": "م. طارق",
+     "phone": "01222445566",
+     "units": "فيلا الساحل",
+     "pct": 12
+    }
    ]
   }
  },
@@ -91,19 +300,69 @@ window.DOMAIN = {
    "cust": true,
    "hint": "استفسار → عربون → محجوز → دخل → خرج",
    "statuses": [
-    { "k": "استفسار", "label": "استفسار", "tone": "new" },
-    { "k": "عربون", "label": "عربون", "tone": "active" },
-    { "k": "محجوز", "label": "محجوز", "tone": "active" },
-    { "k": "دخل", "label": "دخل", "tone": "active" },
-    { "k": "خرج", "label": "خرج", "tone": "done" },
-    { "k": "اتلغى", "label": "اتلغى", "tone": "cancel" }
+    {
+     "k": "استفسار",
+     "label": "استفسار",
+     "tone": "new"
+    },
+    {
+     "k": "عربون",
+     "label": "عربون",
+     "tone": "active"
+    },
+    {
+     "k": "محجوز",
+     "label": "محجوز",
+     "tone": "active"
+    },
+    {
+     "k": "دخل",
+     "label": "دخل",
+     "tone": "active"
+    },
+    {
+     "k": "خرج",
+     "label": "خرج",
+     "tone": "done"
+    },
+    {
+     "k": "اتلغى",
+     "label": "اتلغى",
+     "tone": "cancel"
+    }
    ],
    "fields": [
-    { "k": "unit", "label": "الوحدة" },
-    { "k": "from", "label": "من تاريخ", "type": "date" },
-    { "k": "to", "label": "إلى تاريخ", "type": "date" },
-    { "k": "guests", "label": "عدد الأفراد", "type": "num" },
-    { "k": "source", "label": "جاي من", "type": "select", "options": ["فيسبوك", "واتساب", "توصية", "منصة حجز", "لافتة"] }
+    {
+     "k": "unit",
+     "label": "الوحدة"
+    },
+    {
+     "k": "from",
+     "label": "من تاريخ",
+     "type": "date"
+    },
+    {
+     "k": "to",
+     "label": "إلى تاريخ",
+     "type": "date"
+    },
+    {
+     "k": "guests",
+     "label": "عدد الأفراد",
+     "type": "num"
+    },
+    {
+     "k": "source",
+     "label": "جاي من",
+     "type": "select",
+     "options": [
+      "فيسبوك",
+      "واتساب",
+      "توصية",
+      "منصة حجز",
+      "لافتة"
+     ]
+    }
    ],
    "priceLabel": "قيمة الحجز",
    "wa": "أهلاً {name}، حجز {item} عندنا حالته: {status}. من {from} لـ {to}. الإجمالي {price}. — {shop}"
@@ -118,11 +377,32 @@ window.DOMAIN = {
    "homeTitle": "مواسم قريبة",
    "hint": "كل موسم بأسعاره وتواريخه",
    "fields": [
-    { "k": "name", "label": "اسم الموسم", "type": "text", "req": true },
-    { "k": "from", "label": "من", "type": "date" },
-    { "k": "to", "label": "إلى", "type": "date" },
-    { "k": "price", "label": "سعر الليلة", "type": "num", "money": true },
-    { "k": "note", "label": "ملاحظة" }
+    {
+     "k": "name",
+     "label": "اسم الموسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "from",
+     "label": "من",
+     "type": "date"
+    },
+    {
+     "k": "to",
+     "label": "إلى",
+     "type": "date"
+    },
+    {
+     "k": "price",
+     "label": "سعر الليلة",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة"
+    }
    ]
   },
   {
@@ -133,13 +413,31 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "مهام التجهيز",
    "statuses": [
-    { "k": "مطلوب", "label": "مطلوب", "tone": "new" },
-    { "k": "شغال", "label": "شغال", "tone": "active" },
-    { "k": "خلص", "label": "خلص", "tone": "done" }
+    {
+     "k": "مطلوب",
+     "label": "مطلوب",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
+     "tone": "done"
+    }
    ],
    "fields": [
-    { "k": "note", "label": "الشغل المطلوب" },
-    { "k": "who", "label": "المسؤول" }
+    {
+     "k": "note",
+     "label": "الشغل المطلوب"
+    },
+    {
+     "k": "who",
+     "label": "المسؤول"
+    }
    ],
    "priceLabel": "التكلفة"
   },
@@ -150,10 +448,26 @@ window.DOMAIN = {
    "one": "مالك",
    "customer": false,
    "fields": [
-    { "k": "name", "label": "اسم المالك", "type": "text", "req": true },
-    { "k": "phone", "label": "الموبايل", "type": "tel" },
-    { "k": "units", "label": "الوحدات" },
-    { "k": "pct", "label": "نسبة المالك %", "type": "num" }
+    {
+     "k": "name",
+     "label": "اسم المالك",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "units",
+     "label": "الوحدات"
+    },
+    {
+     "k": "pct",
+     "label": "نسبة المالك %",
+     "type": "num"
+    }
    ]
   },
   {
@@ -165,12 +479,28 @@ window.DOMAIN = {
    "homeTitle": "دفعات مستحقة",
    "soonDays": 7,
    "fields": [
-    { "k": "unit", "label": "الوحدة" },
-    { "k": "plan", "label": "نوع الدفعة", "type": "select", "options": ["عربون", "باقي الحساب", "تأمين"] }
+    {
+     "k": "unit",
+     "label": "الوحدة"
+    },
+    {
+     "k": "plan",
+     "label": "نوع الدفعة",
+     "type": "select",
+     "options": [
+      "عربون",
+      "باقي الحساب",
+      "تأمين"
+     ]
+    }
    ],
    "priceLabel": "قيمة الدفعة",
    "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}"
   }
  ],
- "tabs": ["bookings", "seasons", "cleaning"]
+ "tabs": [
+  "bookings",
+  "seasons",
+  "cleaning"
+ ]
 };
