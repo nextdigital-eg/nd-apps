@@ -109,8 +109,8 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
-    "name": "أكل قطط جاف 1 كجم",
+   { "img": "../../assets/cat/petshop/items/cat_food_dry.jpg",
+    "name": "أكل قطط جاف ١ كجم",
     "kind": "أكل جاف",
     "price": 220,
     "cost": 165,
@@ -121,8 +121,8 @@ window.DOMAIN = {
     "whole": 187,
     "brandFree": "كلاب"
    },
-   {
-    "name": "أكل كلاب جاف 3 كجم",
+   { "img": "../../assets/cat/petshop/items/dog_food_dry.jpg",
+    "name": "أكل كلاب جاف ٣ كجم",
     "kind": "أكل جاف",
     "price": 480,
     "cost": 380,
@@ -133,7 +133,7 @@ window.DOMAIN = {
     "whole": 408,
     "brandFree": "قطط"
    },
-   {
+   { "img": "../../assets/cat/petshop/items/cat_food_wet.jpg",
     "name": "أكل رطب قطط — علبة",
     "kind": "أكل رطب",
     "price": 45,
@@ -145,8 +145,8 @@ window.DOMAIN = {
     "whole": 38,
     "brandFree": "طيور"
    },
-   {
-    "name": "رمل قطط 5 كجم",
+   { "img": "../../assets/cat/petshop/items/cat_litter.jpg",
+    "name": "رمل قطط ٥ كجم",
     "kind": "مستلزمات نظافة",
     "price": 130,
     "cost": 95,
@@ -157,7 +157,7 @@ window.DOMAIN = {
     "whole": 110,
     "brandFree": "أسماك"
    },
-   {
+   { "img": "../../assets/cat/petshop/items/dog_shampoo.jpg",
     "name": "شامبو كلاب",
     "kind": "مستلزمات نظافة",
     "price": 160,
@@ -169,7 +169,7 @@ window.DOMAIN = {
     "whole": 136,
     "brandFree": "قطط"
    },
-   {
+   { "img": "../../assets/cat/petshop/items/flea_collar.jpg",
     "name": "طوق ضد البراغيث",
     "kind": "أدوية",
     "price": 95,
@@ -181,7 +181,7 @@ window.DOMAIN = {
     "whole": 81,
     "brandFree": "كلاب"
    },
-   {
+   { "img": "../../assets/cat/petshop/items/cat_toy.jpg",
     "name": "لعبة كرة للقطط",
     "kind": "لعب",
     "price": 55,
@@ -193,7 +193,7 @@ window.DOMAIN = {
     "whole": 47,
     "brandFree": "قطط"
    },
-   {
+   { "img": "../../assets/cat/petshop/items/pet_carrier.jpg",
     "name": "قفص نقل صغير",
     "kind": "إكسسوار",
     "price": 350,
