@@ -1,14 +1,6 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/autoparts.jpg',
-  cats: [
-    { k: 'engine', label: 'محرك', img: '../../assets/cat/autoparts/engine.jpg' },
-    { k: 'brakes', label: 'فرامل', img: '../../assets/cat/autoparts/brakes.jpg' },
-    { k: 'electric', label: 'كهرباء', img: '../../assets/cat/autoparts/electric.jpg' },
-    { k: 'workshop', label: 'ورشة', img: '../../assets/cat/autoparts/workshop.jpg' },
-    { k: 'parts', label: 'قطع صغيرة', img: '../../assets/cat/autoparts/parts.jpg' },
-  ],
  "slug": "autoparts",
- "name": "قطع غيار برو",
+ "name": "Omnex Auto Parts",
  "demoName": "قطع غيار الأمانة",
  "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
  "brand": "#0f766e",
@@ -77,6 +69,39 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "kind",
+    "label": "نوع القطعة",
+    "type": "select",
+    "options": [
+     "أصلي",
+     "بديل",
+     "استيراد"
+    ]
+   },
+   {
+    "k": "warranty",
+    "label": "الضمان (شهور)",
+    "type": "num"
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "side",
+    "label": "ناحية التركيب",
+    "type": "select",
+    "options": [
+     "يمين",
+     "شمال",
+     "أمامي",
+     "خلفي",
+     "عام"
+    ]
    }
   ]
  },
@@ -90,7 +115,11 @@ window.DOMAIN = {
     "cost": 120,
     "qty": 40,
     "min": 10,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "kind": "أصلي",
+    "warranty": 12,
+    "side": "يمين",
+    "wholesale": 153
    },
    {
     "name": "تيل فرامل أمامي",
@@ -100,17 +129,25 @@ window.DOMAIN = {
     "cost": 480,
     "qty": 14,
     "min": 6,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "kind": "بديل",
+    "warranty": 6,
+    "side": "عام",
+    "wholesale": 552
    },
    {
-    "name": "بوجيهات (طقم)",
+    "name": "بوجيهات NGK (طقم)",
     "car": "متعدد",
-    "oem": "قياسي",
+    "oem": "BKR6E-11",
     "price": 420,
     "cost": 300,
     "qty": 22,
     "min": 8,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "kind": "استيراد",
+    "warranty": 3,
+    "side": "شمال",
+    "wholesale": 357
    },
    {
     "name": "بطارية 70 أمبير",
@@ -120,17 +157,25 @@ window.DOMAIN = {
     "cost": 2150,
     "qty": 7,
     "min": 4,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "kind": "أصلي",
+    "warranty": 12,
+    "side": "أمامي",
+    "wholesale": 2210
    },
    {
     "name": "طلمبة بنزين",
     "car": "فيات 128",
-    "oem": "فلتر أصلي",
+    "oem": "FP-128",
     "price": 900,
     "cost": 700,
     "qty": 5,
     "min": 3,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "kind": "بديل",
+    "warranty": 6,
+    "side": "خلفي",
+    "wholesale": 765
    }
   ],
   "sales": [
@@ -206,6 +251,66 @@ window.DOMAIN = {
      "diff": -1,
      "daysAgo": 4
     }
+   ],
+   "requests": [
+    {
+     "cname": "ورشة الأمانة",
+     "cphone": "01011223344",
+     "items": "كمبروسر تكييف",
+     "part": "كمبروسر تكييف",
+     "oem": "88310-02340",
+     "car": "تويوتا كورولا ٢٠١٦",
+     "vin": "JTDBR32E40J012345",
+     "status": "اتكلم مع المورد",
+     "price": 4200,
+     "daysAgo": 1
+    },
+    {
+     "cname": "محمد سيد",
+     "cphone": "01122334455",
+     "items": "طرمبة بنزين",
+     "part": "طرمبة بنزين",
+     "oem": "23220-0T050",
+     "car": "كيا سيراتو ٢٠١٧",
+     "vin": "KNAFK41ABHK123456",
+     "status": "مطلوب",
+     "price": 2600,
+     "daysAgo": 0
+    },
+    {
+     "cname": "ورشة النور",
+     "cphone": "01233445566",
+     "items": "ردياتير",
+     "part": "ردياتير",
+     "oem": "16400-28650",
+     "car": "هيونداي إلنترا ٢٠١٥",
+     "vin": "KMHD35LH5FU234567",
+     "status": "وصل",
+     "price": 3100,
+     "daysAgo": 3
+    }
+   ],
+   "returns": [
+    {
+     "cname": "أحمد فتحي",
+     "cphone": "01099887766",
+     "items": "فلتر زيت",
+     "part": "فلتر زيت كورولا",
+     "reason": "المقاس مش مطابق",
+     "status": "اتقبل",
+     "price": 180,
+     "daysAgo": 2
+    },
+    {
+     "cname": "ورشة السلام",
+     "cphone": "01155667788",
+     "items": "تيل فرامل",
+     "part": "تيل فرامل أمامي",
+     "reason": "العميل غيّر رأيه",
+     "status": "اتفحص",
+     "price": 750,
+     "daysAgo": 1
+    }
    ]
   },
   "payments": [],
@@ -245,11 +350,115 @@ window.DOMAIN = {
      "k": "note",
      "label": "القطعة",
      "type": "text"
+    },
+    {
+     "k": "vin",
+     "label": "رقم الشاسيه (VIN)",
+     "type": "text"
+    },
+    {
+     "k": "plate",
+     "label": "رقم اللوحة",
+     "type": "text"
     }
    ],
    "deviceLabel": "الطلب",
    "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
-   "short": "طلبات"
+   "short": "الورش",
+   "quick": [
+    {
+     "label": "استبدال قطعة",
+     "price": 0,
+     "issue": "استبدال"
+    },
+    {
+     "label": "طلب قطعة غير متوفرة",
+     "price": 0,
+     "issue": "طلب توريد"
+    }
+   ]
+  },
+  {
+   "k": "requests",
+   "t": "flow",
+   "label": "طلبات قطع",
+   "short": "طلبات",
+   "one": "طلب",
+   "statuses": [
+    "مطلوب",
+    "اتكلم مع المورد",
+    "وصل",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "b",
+    "g"
+   ],
+   "fields": [
+    {
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
+    },
+    {
+     "k": "part",
+     "label": "اسم القطعة",
+     "type": "text"
+    },
+    {
+     "k": "oem",
+     "label": "كود القطعة",
+     "type": "text"
+    },
+    {
+     "k": "car",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "vin",
+     "label": "رقم الشاسيه",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "returns",
+   "t": "flow",
+   "label": "مرتجعات",
+   "short": "مرتجع",
+   "one": "مرتجع",
+   "statuses": [
+    "مطلوب",
+    "اتفحص",
+    "اتقبل",
+    "مرفوض"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "g",
+    "r"
+   ],
+   "fields": [
+    {
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
+    },
+    {
+     "k": "part",
+     "label": "القطعة",
+     "type": "text"
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
