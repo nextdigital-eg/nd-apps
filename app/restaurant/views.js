@@ -958,7 +958,7 @@ function viewStore() {
     var it = o.it, qq = cart[o.i] || 0, out = (it.q != null && Number(it.q) <= 0);
     return '<div class="p-card"><div class="p-img"><img src="' + attr(storeImg(it)) + '" alt="' + attr(it.n) + '" loading="lazy"></div>' +
       '<div class="p-body"><div class="p-name">' + esc(it.n) + '</div>' +
-      '<div class="p-row"><span class="p-price">' + storePrice(it.p) + ' جنيه</span>' +
+      '<div class="p-row"><span class="p-price">' + money(it.p) + '</span>' +
       (out ? '<span class="p-out">خلص</span>' :
         (qq > 0 ? '<span class="p-step"><button data-sa="dec" data-i="' + o.i + '" type="button">−</button><b>' + arNum(qq) + '</b><button data-sa="inc" data-i="' + o.i + '" type="button">+</button></span>'
                 : '<button class="p-add" data-sa="inc" data-i="' + o.i + '" type="button">أضف</button>')) +
