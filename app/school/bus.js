@@ -1,7 +1,7 @@
 /* مدرسة برو — الحافلات (خطوط · اشتراكات · مشرفين · حضور) */
 'use strict';
 
-var BUS = { tab: 'overview', routeId: '', date: '', month: '' };
+var BUS = { tab: 'now', routeId: '', date: '', month: '' };
 
 function busDate() { return BUS.date || todayISO(); }
 function busMonth() { return BUS.month || todayISO().slice(0, 7); }
@@ -19,23 +19,153 @@ function routeRevenue(rid) {
 }
 
 function renderBus() {
+  if (role() === 'parent') return renderParentBus();
   var tabs = [
+    { id: 'now', name: 'الباص دلوقتي' },
     { id: 'overview', name: 'نظرة عامة' },
     { id: 'att', name: 'الحضور' },
     { id: 'subs', name: 'الاشتراكات' },
     { id: 'routes', name: 'الخطوط' }
   ];
-  var h = '<div class="chips fit">';
+  var h = '<div class="chips wrap2">';
   tabs.forEach(function (t) { h += '<button class="chip' + (BUS.tab === t.id ? ' on' : '') + '" data-btab="' + t.id + '">' + t.name + '</button>'; });
   h += '</div><div id="bus-body"></div>';
   $('#view').innerHTML = h;
   $$('[data-btab]').forEach(function (b) { b.onclick = function () { BUS.tab = b.getAttribute('data-btab'); renderBus(); }; });
   var body = $('#bus-body');
-  if (BUS.tab === 'overview') body.innerHTML = busOverview();
+  if (BUS.tab === 'now') body.innerHTML = busNowView();
+  else if (BUS.tab === 'overview') body.innerHTML = busOverview();
   else if (BUS.tab === 'att') body.innerHTML = busAttendanceView();
   else if (BUS.tab === 'subs') body.innerHTML = busSubsView();
   else body.innerHTML = busRoutesView();
   bindBus();
+}
+
+
+/* ---------- حالة الباص: وصل ولا لسه ---------- */
+var BUS_TRIP_ST = ['لسه', 'اتحرك', 'وصل', 'اتأخر'];
+function busTrip(rid, date, dir) {
+  return (DB.busTrips || []).filter(function (t) {
+    return t.routeId === rid && t.date === date && t.dir === dir;
+  })[0] || null;
+}
+function busTripSet(rid, date, dir, status) {
+  DB.busTrips = DB.busTrips || [];
+  var t = busTrip(rid, date, dir);
+  if (!t) { t = { id: uid('trip'), routeId: rid, date: date, dir: dir, status: status, at: '' }; DB.busTrips.push(t); }
+  t.status = status;
+  t.at = date + ' ' + new Date().toTimeString().slice(0, 5);
+  return t;
+}
+function busTime(v) {
+  var x = String(v || '').slice(11, 16);
+  if (!x) return '';
+  var p = x.split(':'), hh = Number(p[0]);
+  var suf = hh < 12 ? 'ص' : 'م';
+  var h12 = hh % 12; if (h12 === 0) h12 = 12;
+  return ar(h12 + ':' + p[1]) + ' ' + suf;
+}
+function busTripLabel(t, r) {
+  if (!t) return { txt: 'مفيش تشغيل مسجل', cls: 'mut', time: '' };
+  if (t.status === 'وصل') return { txt: 'وصل', cls: 'ok', time: busTime(t.at) };
+  if (t.status === 'اتحرك') return { txt: 'في الطريق', cls: 'warn', time: busTime(t.at) };
+  if (t.status === 'اتأخر') return { txt: 'اتأخر', cls: 'bad', time: busTime(t.at) };
+  return { txt: 'لسه ما اتحركش', cls: 'mut', time: (r && r.time) ? 'ميعاده ' + r.time : '' };
+}
+function busSubsOf(rid) {
+  return (DB.busSubs || []).filter(function (x) { return x.routeId === rid && x.month === busMonth(); });
+}
+function busBoarded(rid, date) {
+  return busSubsOf(rid).filter(function (x) {
+    var a = busAtt(rid, x.studentId, date);
+    return a && a.status === 'ركب';
+  }).length;
+}
+
+function busNowView() {
+  var date = busDate();
+  var routes = DB.busRoutes || [];
+  var cnt = { 'وصل': 0, 'اتحرك': 0, 'اتأخر': 0, 'لسه': 0 };
+  routes.forEach(function (r) {
+    var t = busTrip(r.id, date, 'صباح');
+    cnt[t ? t.status : 'لسه'] = (cnt[t ? t.status : 'لسه'] || 0) + 1;
+  });
+  var h = '<div class="sec"><div class="field"><label>يوم التشغيل</label>'
+    + '<button type="button" class="btn block" id="bus-date-btn" style="justify-content:space-between">'
+    + '<span>' + fullDateAr(date) + '</span><span style="opacity:.6">تغيير</span></button>'
+    + '<input type="date" id="bus-date" data-arskip="1" value="' + date + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
+  h += '<div class="sec"><div class="stat-grid">'
+    + stat('خطوط', ar(routes.length))
+    + stat('وصلوا المدرسة', ar(cnt['وصل']))
+    + stat('في الطريق', ar(cnt['اتحرك']))
+    + stat('لسه ما اتحركوش', ar(cnt['لسه'] + cnt['اتأخر']))
+    + '</div><div class="hintline">وصل ' + ar(cnt['وصل']) + ' + في الطريق ' + ar(cnt['اتحرك']) + ' + لسه/اتأخر ' + ar(cnt['لسه'] + cnt['اتأخر']) + ' = ' + ar(routes.length) + ' خط</div></div>';
+  routes.forEach(function (r) {
+    var am = busTrip(r.id, date, 'صباح'), pm = busTrip(r.id, date, 'عصر');
+    var la = busTripLabel(am, r), lp = busTripLabel(pm, r);
+    var subs = busSubsOf(r.id).length, boarded = busBoarded(r.id, date);
+    h += '<div class="sec"><div class="card">'
+      + '<div class="row-between" style="align-items:flex-start"><div>'
+      + '<div class="nm" style="font-size:14px">' + esc(r.name) + '</div>'
+      + '<div class="sub">سواق ' + esc(r.driver) + ' · مشرف ' + esc(r.supervisor) + '</div>'
+      + '<div class="sub">مشتركين ' + ar(subs) + ' من سعة ' + ar(r.capacity) + ' · ركبوا ' + ar(boarded) + ' · لسه ' + ar(subs - boarded) + '</div>'
+      + '</div><span class="tag ' + la.cls + '">' + la.txt + (la.time ? ' ' + ar(la.time) : '') + '</span></div>'
+      + '<div class="hintline" style="margin-top:8px">الصباح — دوس على الحالة</div>'
+      + '<div style="display:flex;gap:6px;margin-top:4px">' + BUS_TRIP_ST.map(function (x) {
+          return '<button class="btn sm' + (am && am.status === x ? (x === 'وصل' ? ' ok' : x === 'اتحرك' ? ' warn' : x === 'اتأخر' ? ' danger' : ' soft') : '') + '" style="flex:1;padding:7px 2px;font-size:11.5px" data-btrip="' + r.id + '" data-dir="صباح" data-st="' + x + '">' + x + '</button>';
+        }).join('') + '</div>'
+      + '<div class="hintline" style="margin-top:8px">العودة — ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'لسه') + '</div>'
+      + '<div style="display:flex;gap:6px;margin-top:4px">' + BUS_TRIP_ST.map(function (x) {
+          return '<button class="btn sm' + (pm && pm.status === x ? (x === 'وصل' ? ' ok' : x === 'اتحرك' ? ' warn' : x === 'اتأخر' ? ' danger' : ' soft') : '') + '" style="flex:1;padding:7px 2px;font-size:11.5px" data-btrip="' + r.id + '" data-dir="عصر" data-st="' + x + '">' + x + '</button>';
+        }).join('') + '</div>'
+      + '</div></div>';
+  });
+  h += '<div class="note">الحالة اللي بتحددها هنا هي اللي ولي الأمر بيشوفها في تطبيقه في نفس اللحظة — «الباص وصل المدرسة» أو «في الطريق» أو «اتأخر».</div>';
+  return h;
+}
+
+/* ---------- ولي الأمر: الباص وصل ولا لسه ---------- */
+function renderParentBus() {
+  var sid = SESSION.studentId || '';
+  var s = stu(sid);
+  var date = todayISO();
+  var sub = (DB.busSubs || []).filter(function (x) { return x.studentId === sid && x.month === date.slice(0, 7); })[0];
+  if (!sub) {
+    $('#view').innerHTML = '<div class="sec"><div class="card"><div class="nm">' + esc(s.name) + '</div>'
+      + '<div class="sub">مفيش اشتراك باص الشهر ده</div></div></div>'
+      + '<div class="note">لو عايز تشترك، كلم إدارة المدرسة على ' + phone(DB.school.phone) + '.</div>';
+    return;
+  }
+  var r = routeById(sub.routeId) || { name: '—', stops: [] };
+  var am = busTrip(r.id, date, 'صباح'), pm = busTrip(r.id, date, 'عصر');
+  var la = busTripLabel(am, r), lp = busTripLabel(pm, r);
+  var a = busAtt(r.id, sid, date);
+  var ride = !a ? 'لسه ما ركبش' : a.status;
+  var rideTag = ride === 'ركب' ? 'ok' : ride === 'غايب' ? 'bad' : ride === 'نزل' ? 'warn' : 'mut';
+  var h = '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + fullDateAr(date) + '</span></div>'
+    + '<div class="card"><div class="row-between" style="align-items:flex-start"><div>'
+    + '<div class="sub">خط الباص</div><div class="nm" style="font-size:15px">' + esc(r.name) + '</div>'
+    + '<div class="sub">' + esc((r.stops || []).join(' ← ')) + '</div></div>'
+    + '<span class="tag ' + la.cls + '">' + la.txt + (la.time ? ' ' + la.time : '') + '</span></div>'
+    + '<div class="hintline" style="margin-top:10px">الصباح: ' + (am ? (am.status === 'لسه' ? 'الباص لسه ما اتحركش — ميعاده ' + (r.time || '') : la.txt + ' ' + la.time) : 'مفيش تشغيل مسجل') + '</div>'
+    + '<div class="hintline">العودة: ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'لسه ما اتحركتش') + '</div>'
+    + '<div class="hintline">ابنك النهاردة: <b>' + ride + '</b></div>'
+    + '</div></div>';
+  h += '<div class="sec"><div class="stat-grid">'
+    + stat('ابنك النهاردة', ride)
+    + stat('الباص الصبح', la.txt)
+    + stat('الباص العودة', lp.txt)
+    + stat('قيمة الاشتراك', money(sub.price))
+    + '</div><div class="hintline">حالة الاشتراك: ' + (sub.paid ? 'مدفوع' : 'متأخر') + ' · الحالة دي بيتحدّثها المشرف من شاشة المدرسة</div></div>';
+  h += '<div class="sec"><div class="card"><div class="nm" style="font-size:14px">السواق والمشرف</div>'
+    + '<div class="sub">سواق: ' + esc(r.driver) + '</div>'
+    + '<div class="btn-row" style="margin:8px 0 12px"><a class="btn soft" href="' + phoneHref(r.driverPhone) + '">اتصل بالسواق</a>'
+    + '<a class="btn ok" href="' + waHref(r.driverPhone, 'حضرتك، بخصوص باص ' + s.name + ' النهاردة') + '" target="_blank" rel="noopener">واتساب للسواق</a></div>'
+    + '<div class="sub">مشرف: ' + esc(r.supervisor) + '</div>'
+    + '<div class="btn-row" style="margin-top:8px"><a class="btn soft" href="' + phoneHref(r.supervisorPhone) + '">اتصل بالمشرف</a>'
+    + '<a class="btn ok" href="' + waHref(r.supervisorPhone, 'حضرتك، بخصوص باص ' + s.name + ' النهاردة') + '" target="_blank" rel="noopener">واتساب للمشرف</a></div>'
+    + '</div></div>';
+  $('#view').innerHTML = h;
 }
 
 function busOverview() {
@@ -48,6 +178,10 @@ function busOverview() {
     + stat('مشتركين الشهر', ar(subs.length))
     + stat('محصل', money(revenue))
     + stat('متأخر', money(due))
+    + '</div></div>';
+  h += '<div class="sec"><div class="stat-grid">'
+    + stat('ركبوا النهاردة', ar((DB.busRoutes || []).reduce(function (a, r) { return a + busBoarded(r.id, busDate()); }, 0)))
+    + stat('خطوط وصلت', ar((DB.busRoutes || []).filter(function (r) { var t = busTrip(r.id, busDate(), 'صباح'); return t && t.status === 'وصل'; }).length) + ' من ' + ar((DB.busRoutes || []).length))
     + '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>الخطوط</h2><span class="hint">' + monthAr(busMonth()) + '</span></div><div class="card tight">';
   routes.forEach(function (r) {
@@ -136,6 +270,16 @@ function bindBus() {
   $$('[data-broute]').forEach(function (b) { b.onclick = function () { BUS.routeId = b.getAttribute('data-broute'); BUS.tab = 'att'; renderBus(); }; });
   $$('[data-br]').forEach(function (b) { b.onclick = function () { BUS.routeId = b.getAttribute('data-br'); renderBus(); }; });
   var d = $('#bus-date'); if (d) d.onchange = function () { BUS.date = this.value; renderBus(); };
+  var db = $('#bus-date-btn');
+  if (db && d) db.onclick = function () {
+    try { d.showPicker(); } catch (e) { d.style.pointerEvents = 'auto'; d.focus(); d.click(); }
+  };
+  $$('[data-btrip]').forEach(function (b) {
+    b.onclick = function () {
+      busTripSet(b.getAttribute('data-btrip'), busDate(), b.getAttribute('data-dir'), b.getAttribute('data-st'));
+      if (save()) { toast('اتسجل: ' + b.getAttribute('data-st')); renderBus(); }
+    };
+  });
   var m = $('#bus-month'); if (m) m.onchange = function () { BUS.month = this.value; renderBus(); };
   $$('[data-batt]').forEach(function (b) {
     b.onclick = function () {

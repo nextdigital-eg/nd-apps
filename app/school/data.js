@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 17;
+var SEED_V = 18;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -142,6 +142,7 @@ function seedData() {
   out.busRoutes = bs.busRoutes;
   out.busSubs = bs.busSubs;
   out.busAttendance = bs.busAttendance;
+  out.busTrips = bs.busTrips;
   out.v = SEED_V;
   return out;
 }
@@ -381,9 +382,9 @@ function seedHR(teachers) {
 /* ===== الحافلات (موديول ٦) ===== */
 function seedBus(students) {
   var busRoutes = [
-    { id: 'rt-1', name: 'العجمي — البيطاش', driver: 'أ. رجب محمود', supervisor: 'أ. أميرة نبيل', plate: 'أ ب ج ١٢٣٤', capacity: '24', price: 600, time: '٦:٣٠ ص', stops: ['العجمي', 'البيطاش', 'الهانوفيل', 'المدرسة'] },
-    { id: 'rt-2', name: 'سيدي بشر — فيكتوريا', driver: 'أ. سمير فتحي', supervisor: 'أ. نهى كمال', plate: 'د هـ و ٥٦٧٨', capacity: '22', price: 650, time: '٦:٤٥ ص', stops: ['سيدي بشر', 'فيكتوريا', 'كليوباترا', 'المدرسة'] },
-    { id: 'rt-3', name: 'محرم بك — العطارين', driver: 'أ. عادل رشدي', supervisor: 'أ. سمر يوسف', plate: 'ط ي ك ٩٠١٢', capacity: '20', price: 550, time: '٦:٢٠ ص', stops: ['محرم بك', 'العطارين', 'المنشية', 'المدرسة'] }
+    { id: 'rt-1', name: 'العجمي — البيطاش', driver: 'أ. رجب محمود', driverPhone: '01224558870', supervisor: 'أ. أميرة نبيل', supervisorPhone: '01118772341', plate: 'أ ب ج ١٢٣٤', capacity: '24', price: 600, time: '٦:٣٠ ص', stops: ['العجمي', 'البيطاش', 'الهانوفيل', 'المدرسة'] },
+    { id: 'rt-2', name: 'سيدي بشر — فيكتوريا', driver: 'أ. سمير فتحي', driverPhone: '01277663418', supervisor: 'أ. نهى كمال', supervisorPhone: '01145220987', plate: 'د هـ و ٥٦٧٨', capacity: '22', price: 650, time: '٦:٤٥ ص', stops: ['سيدي بشر', 'فيكتوريا', 'كليوباترا', 'المدرسة'] },
+    { id: 'rt-3', name: 'محرم بك — العطارين', driver: 'أ. عادل رشدي', driverPhone: '01233990452', supervisor: 'أ. سمر يوسف', supervisorPhone: '01160081234', plate: 'ط ي ك ٩٠١٢', capacity: '20', price: 550, time: '٦:٢٠ ص', stops: ['محرم بك', 'العطارين', 'المنشية', 'المدرسة'] }
   ];
   var month = new Date().toISOString().slice(0, 7);
   var busSubs = [], busAttendance = [];
@@ -401,13 +402,23 @@ function seedBus(students) {
     var iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
     busSubs.forEach(function (sub, i) {
       var r = (i + d) % 9;
+      var st = (d === 0 && i < 5) ? 'ركب' : (r === 0 ? 'غايب' : r === 1 ? 'نزل' : 'ركب');
       busAttendance.push({
         id: 'batt-' + iso + '-' + sub.id, routeId: sub.routeId, studentId: sub.studentId, date: iso,
-        status: r === 0 ? 'غايب' : r === 1 ? 'نزل' : 'ركب'
+        status: st
       });
     });
   }
-  return { busRoutes: busRoutes, busSubs: busSubs, busAttendance: busAttendance };
+  /* حالة الباص النهاردة: خط وصل، خط في الطريق، خط لسه — والعودة لسه للكل */
+  var busTrips = [];
+  var t0 = todayISO();
+  var morning = [['وصل', '07:48'], ['اتحرك', '07:06'], ['لسه', '']];
+  busRoutes.forEach(function (r, i) {
+    var m = morning[i] || ['لسه', ''];
+    busTrips.push({ id: 'trip-' + r.id + '-' + t0 + '-am', routeId: r.id, date: t0, dir: 'صباح', status: m[0], at: m[1] ? t0 + ' ' + m[1] : '' });
+    busTrips.push({ id: 'trip-' + r.id + '-' + t0 + '-pm', routeId: r.id, date: t0, dir: 'عصر', status: 'لسه', at: '' });
+  });
+  return { busRoutes: busRoutes, busSubs: busSubs, busAttendance: busAttendance, busTrips: busTrips };
 }
 
 
