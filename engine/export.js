@@ -233,7 +233,8 @@ function exportXLSX() {
   if (typeof exAllowed === "function" && !exAllowed()) return exBlocked();
   try {
     var bytes = xlsxBytes(exportSheets());
-    var ok = download(((typeof DEMO !== 'undefined' && DEMO) ? 'بيانات-تجريبية-' : 'بيانات-') + D().slug + '-' + todayISO() + '.xlsx',
+    /* اسم الملف لاتيني: الأسماء العربية في خاصية download بتتشال في بعض المتصفحات فينزل الملف بلا امتداد */
+    var ok = download(((typeof DEMO !== 'undefined' && DEMO) ? 'demo-data-' : 'data-') + D().slug + '-' + todayISO() + '.xlsx',
       new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     if (ok) toast('ملف إكسل نزل — افتحه بإكسل أو جوجل شيتس');
     return ok;
