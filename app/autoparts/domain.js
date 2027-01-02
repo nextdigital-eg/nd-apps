@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "autoparts",
- "name": "Omnex Auto Parts",
+ "name": "قطع غيار برو",
  "demoName": "قطع غيار الأمانة",
  "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
  "brand": "#0f766e",
@@ -136,7 +136,7 @@ window.DOMAIN = {
     "wholesale": 552
    },
    {
-    "name": "بوجيهات NGK (طقم)",
+    "name": "بوجيهات (طقم)",
     "car": "متعدد",
     "oem": "BKR6E-11",
     "price": 420,
@@ -353,7 +353,7 @@ window.DOMAIN = {
     },
     {
      "k": "vin",
-     "label": "رقم الشاسيه (VIN)",
+     "label": "رقم الشاسيه",
      "type": "text"
     },
     {
