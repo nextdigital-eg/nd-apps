@@ -1,12 +1,35 @@
 window.DOMAIN = {
   hero: '../../assets/hero/bakery.jpg',
   cats: [
-    { k: 'bread', label: 'عيش وفينو', img: '../../assets/cat/bakery/bread.jpg' },
-    { k: 'croissant', label: 'معجنات وكرواسون', img: '../../assets/cat/bakery/croissant.jpg' },
-    { k: 'cake', label: 'تورت وكيك', img: '../../assets/cat/bakery/cake.jpg' },
-    { k: 'cookies', label: 'بسكويت', img: '../../assets/cat/bakery/cookies.jpg' },
-    { k: 'occasion', label: 'تورت مناسبات', img: '../../assets/cat/bakery/occasion.jpg' }
+    { k: 'bread', label: 'عيش وفينو', img: '../../assets/food/bakery/baladi_bread.jpg' },
+    { k: 'croissant', label: 'معجنات وكرواسون', img: '../../assets/food/bakery/plain_croissant.jpg' },
+    { k: 'cake', label: 'تورت وكيك', img: '../../assets/food/bakery/chocolate_cake.jpg' },
+    { k: 'cookies', label: 'بسكويت', img: '../../assets/food/bakery/orange_biscuits.jpg' },
+    { k: 'occasion', label: 'تورت مناسبات', img: '../../assets/food/bakery/strawberry_cake.jpg' }
   ],
+  itemImages: {
+    "عيش بلدي": {
+      "img": "../../assets/food/bakery/baladi_bread.jpg"
+    },
+    "عيش فينو": {
+      "img": "../../assets/food/bakery/fino_bread.jpg"
+    },
+    "كرواسون سادة": {
+      "img": "../../assets/food/bakery/plain_croissant.jpg"
+    },
+    "كيك شوكولاتة": {
+      "img": "../../assets/food/bakery/chocolate_cake.jpg"
+    },
+    "بسكويت برتقال": {
+      "img": "../../assets/food/bakery/orange_biscuits.jpg"
+    },
+    "تورتة فراولة": {
+      "img": "../../assets/food/bakery/strawberry_cake.jpg"
+    },
+    "بيتيفور مشكل": {
+      "img": "../../assets/food/bakery/mixed_petit_four.jpg"
+    }
+  },
 
  "slug": "bakery",
  "name": "مخبز برو",
@@ -154,7 +177,8 @@ window.DOMAIN = {
     "cost": 120,
     "qty": 9,
     "min": 4,
-    "inDays": 90
+    "inDays": 90,
+    "img": "../../assets/food/bakery/kahk.webp"
    },
    {
     "name": "بيتيفور مشكل",
@@ -163,6 +187,46 @@ window.DOMAIN = {
     "qty": 0,
     "min": 5,
     "inDays": 60
+   },
+   {
+    "name": "كرواسون شوكولاتة",
+    "price": 18,
+    "cost": 11,
+    "qty": 30,
+    "min": 10,
+    "inDays": 5,
+    "unit": "قطعة",
+    "img": "../../assets/food/bakery/crois_choc.webp"
+   },
+   {
+    "name": "دونات",
+    "price": 15,
+    "cost": 8,
+    "qty": 40,
+    "min": 12,
+    "inDays": 5,
+    "unit": "قطعة",
+    "img": "../../assets/food/bakery/donut.webp"
+   },
+   {
+    "name": "توست",
+    "price": 25,
+    "cost": 15,
+    "qty": 25,
+    "min": 8,
+    "inDays": 5,
+    "unit": "قطعة",
+    "img": "../../assets/food/bakery/toast.webp"
+   },
+   {
+    "name": "مافن",
+    "price": 20,
+    "cost": 12,
+    "qty": 24,
+    "min": 8,
+    "inDays": 5,
+    "unit": "قطعة",
+    "img": "../../assets/food/bakery/muffin.webp"
    }
   ],
   "payments": [
