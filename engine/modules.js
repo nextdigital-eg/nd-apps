@@ -696,6 +696,7 @@ function viewModRec(m, id) {
     else if (f.type === 'num') shown = v == null || v === '' ? '—' : arNum(v);
     else if (f.type === 'status') return;
     else if (f.type === 'select' && (v === 'true' || v === 'false')) shown = v === 'true' ? 'أيوه' : 'لأ';
+    else if (f.type === 'tel') shown = v == null || v === '' ? '—' : String(v);   /* التليفون بيفضل لاتيني */
     else shown = v == null || v === '' ? '—' : arNumText(prettyCode(String(v)));
     h += '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v' + (f.type === 'num' || f.money || f.type === 'tel' ? ' mono' : '') + '">' + esc(shown) + '</span></div>';
     if (f.k === 'exp') h += _batchKV();
