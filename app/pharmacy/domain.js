@@ -55,7 +55,8 @@ window.DOMAIN = {
         { k: 'qty', label: 'المتاح', type: 'num' },
         { k: 'min', label: 'الحد الأدنى', type: 'num' },
         { k: 'exp', label: 'الصلاحية', type: 'date' },
-        { k: 'supplier', label: 'المورد', type: 'text' }
+        { k: 'supplier', label: 'المورد', type: 'text' },
+        { k: 'alt', label: 'البديل المتاح', type: 'text' }
       ]
     },
     {
@@ -65,6 +66,39 @@ window.DOMAIN = {
         { k: 'name', label: 'الاسم', type: 'text', req: true },
         { k: 'phone', label: 'الموبايل', type: 'tel' },
         { k: 'notes', label: 'ملاحظات', type: 'note' }
+      ]
+    },
+    {
+      k: 'rx', t: 'list', label: 'الروشتات', one: 'روشتة', short: 'روشتات',
+      title: 'title',
+      hint: 'روشتة كل عميل — الأدوية المطلوبة وملاحظات الصرف',
+      seed: [
+        { title: 'روشتة أم محمد · برد وحرارة', patientName: 'أم محمد', date: '2027-01-01', meds: 'بنادول 24 قرص · كونجستال', notes: 'قرص كل ٨ ساعات بعد الأكل' },
+        { title: 'روشتة عم صابر · ضغط', patientName: 'عم صابر', date: '2026-12-30', meds: 'كونكور ٥ مجم', notes: 'قرص الصبح — متوقفش الدوا لوحده' }
+      ],
+      fields: [
+        { k: 'title', label: 'عنوان الروشتة', type: 'text', req: true },
+        { k: 'patientName', label: 'العميل', type: 'text' },
+        { k: 'date', label: 'التاريخ', type: 'date' },
+        { k: 'meds', label: 'الأدوية', type: 'text' },
+        { k: 'notes', label: 'ملاحظات الصرف', type: 'note' }
+      ]
+    },
+    {
+      k: 'interactions', t: 'list', label: 'تحذيرات التفاعل', one: 'تحذير', short: 'تفاعل دوائي',
+      title: 'title',
+      hint: 'أسماء أدوية متعارضة مع بعض · تحذير استرشادي — راجع الطبيب',
+      seed: [
+        { title: 'أوجمنتين + مضاد حيوي تاني', drug1: 'أوجمنتين', drug2: 'زيثروماكس', level: 'راجع الطبيب', note: 'الاتنين مضاد حيوي — متجمعهمش بدون وصفة' },
+        { title: 'فولتارين + أسبرين', drug1: 'فولتارين', drug2: 'أسبرين', level: 'راجع الطبيب', note: 'الاتنين مسكن — خطر على المعدة' },
+        { title: 'كونجستال + بنادول', drug1: 'كونجستال', drug2: 'بنادول', level: 'راجع الطبيب', note: 'باراسيتامول مكرر — خطر زيادة الجرعة' }
+      ],
+      fields: [
+        { k: 'title', label: 'التحذير', type: 'text', req: true },
+        { k: 'drug1', label: 'الدوا الأول', type: 'text', req: true },
+        { k: 'drug2', label: 'الدوا التاني', type: 'text', req: true },
+        { k: 'level', label: 'المستوى', type: 'text' },
+        { k: 'note', label: 'الملاحظة', type: 'text' }
       ]
     }
   ],
