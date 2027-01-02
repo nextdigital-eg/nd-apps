@@ -44,7 +44,7 @@ function renderVideos() {
   list.forEach(function (v) { totalLinks += vidLinks(v.id).length; });
   h += '<div class="sec"><div class="stat-grid">'
     + stat('دروس المدرس', ar(list.length))
-    + stat('روابط اتولدت', ar(totalLinks))
+    + stat('روابط الطلاب', ar(totalLinks))
     + '</div></div>';
 
   h += '<div class="sec"><div class="sec-head"><h2>دروس الفيديو</h2><span class="hint">محمية باسم الطالب</span></div><div class="card tight">';

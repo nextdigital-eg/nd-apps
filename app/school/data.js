@@ -120,6 +120,10 @@ function seedData() {
   var vd = seedVideos(out.teachers, ac.academy);
   out.videos = vd.videos;
   out.videoLinks = [];
+  var hr = seedHR(out.teachers);
+  out.employees = hr.employees;
+  out.attendance = hr.attendance;
+  out.deductions = hr.deductions;
   return out;
 }
 
@@ -295,4 +299,57 @@ function seedVideos(teachers, academy) {
     });
   });
   return { videos: videos };
+}
+
+
+/* ===== الموارد البشرية (موديول ٥) ===== */
+function seedHR(teachers) {
+  var employees = [];
+  var staff = [
+    ['أ. سامية عبد الحكيم', 'مدير المدرسة', 'إداري', 18000, 2000, '01000000001'],
+    ['أ. هدى مصطفى', 'وكيلة المرحلة', 'إداري', 12000, 1200, '01000000002'],
+    ['أ. إيمان فؤاد', 'شؤون طلاب', 'إداري', 8500, 800, '01000000003'],
+    ['أ. مجدي شاكر', 'محاسب', 'إداري', 11000, 1000, '01000000004'],
+    ['أ. رانيا سامي', 'سكرتارية', 'إداري', 7000, 600, '01000000005'],
+    ['د. شيماء عبد اللطيف', 'طبيبة المدرسة', 'خدمات', 9000, 700, '01000000006'],
+    ['أ. منال سعيد', 'عاملة نظافة', 'خدمات', 4500, 300, '01000000007'],
+    ['أ. حسن عبد الهادي', 'عامل صيانة', 'خدمات', 5000, 300, '01000000008'],
+    ['أ. رجب محمود', 'سائق الأتوبيس', 'خدمات', 6500, 500, '01000000009'],
+    ['أ. أميرة نبيل', 'مشرفة أتوبيس', 'خدمات', 5000, 400, '01000000010']
+  ];
+  var n = 0;
+  staff.forEach(function (x) {
+    employees.push({
+      id: 'emp-' + (++n), name: x[0], job: x[1], dept: x[2], salary: x[3], allowance: x[4],
+      phone: x[5], status: 'شغال', hire: '2023-09-01'
+    });
+  });
+  teachers.forEach(function (t) {
+    employees.push({
+      id: 'emp-' + (++n), name: t.name, job: 'مدرس ' + (t.subject === 'ar' ? 'لغة عربية' : t.subject === 'math' ? 'رياضيات' : t.subject === 'sci' ? 'علوم' : t.subject === 'en' ? 'إنجليزي' : t.subject === 'ss' ? 'دراسات' : 'تربية دينية'),
+      dept: 'تعليمي', salary: 9500 + (n % 3) * 500, allowance: 900,
+      phone: t.phone, status: 'شغال', hire: '2024-02-15'
+    });
+  });
+
+  var attendance = [];
+  var today = new Date();
+  for (var d = 0; d < 6; d++) {
+    var day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - d);
+    var iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
+    employees.forEach(function (e, i) {
+      var r = (i + d * 3) % 11;
+      var status = r === 0 ? 'غايب' : r === 1 ? 'متأخر' : 'حاضر';
+      attendance.push({
+        id: 'att-' + iso + '-' + e.id, empId: e.id, date: iso, status: status,
+        in: status === 'غايب' ? '' : (status === 'متأخر' ? '08:47' : '07:55'),
+        out: status === 'غايب' ? '' : '14:05'
+      });
+    });
+  }
+  var deductions = [
+    { id: 'ded-1', empId: 'emp-11', month: today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0'), type: 'سلفة', amount: 1500, note: 'سلفة نصف الشهر' },
+    { id: 'ded-2', empId: 'emp-7', month: today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0'), type: 'تأمينات', amount: 320, note: 'حصة التأمينات' }
+  ];
+  return { employees: employees, attendance: attendance, deductions: deductions };
 }
