@@ -518,5 +518,32 @@ window.DOMAIN = {
  "tabs": [
   "fit",
   "purchases"
+ ],
+ "cats": [
+  {
+   "k": "tires",
+   "label": "إطارات",
+   "img": "../../assets/cat/tires/tires.jpg"
+  },
+  {
+   "k": "truck",
+   "label": "إطارات نقل",
+   "img": "../../assets/cat/tires/truck.jpg"
+  },
+  {
+   "k": "rims",
+   "label": "جنوط",
+   "img": "../../assets/cat/tires/rims.jpg"
+  },
+  {
+   "k": "battery",
+   "label": "بطاريات",
+   "img": "../../assets/cat/tires/battery.jpg"
+  },
+  {
+   "k": "align",
+   "label": "ميزان",
+   "img": "../../assets/cat/tires/align.jpg"
+  }
  ]
 };
