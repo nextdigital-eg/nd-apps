@@ -1,20 +1,12 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/electrician.jpg',
-  cats: [
-    { k: 'wiring', label: 'أسلاك', img: '../../assets/cat/electrician/wiring.jpg' },
-    { k: 'panel', label: 'لوحة كهرباء', img: '../../assets/cat/electrician/panel.jpg' },
-    { k: 'lighting', label: 'إضاءة', img: '../../assets/cat/electrician/lighting.jpg' },
-    { k: 'tools', label: 'عدة', img: '../../assets/cat/electrician/tools.jpg' },
-    { k: 'sockets', label: 'مفاتيح', img: '../../assets/cat/electrician/sockets.jpg' }
-  ],
-
  "slug": "electrician",
- "name": "كهربائي برو",
+ "name": "Omnex Electrician",
  "demoName": "كهرباء الأمانة",
  "sub": "كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة",
  "brand": "#ca8a04",
  "brandDark": "#a16207",
  "brandSoft": "#fef9c3",
+ "hero": "../../assets/sectors/electrician/hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -140,7 +132,11 @@ window.DOMAIN = {
      "price": 450,
      "dueIn": 0,
      "status": "شغال",
-     "daysAgo": 1
+     "daysAgo": 1,
+     "kind": "عطل كهرباء",
+     "points": 0,
+     "wire": "٢.٥ مم",
+     "floor": "الدور الثالث"
     },
     {
      "name": "منى رشدي",
@@ -150,7 +146,11 @@ window.DOMAIN = {
      "price": 8500,
      "dueIn": 5,
      "status": "جديد",
-     "daysAgo": 0
+     "daysAgo": 0,
+     "kind": "تمديد شقة",
+     "points": 6,
+     "wire": "٢.٥ مم",
+     "floor": "الدور الأول"
     },
     {
      "name": "شركة النور",
@@ -160,7 +160,11 @@ window.DOMAIN = {
      "price": 3200,
      "dueIn": 2,
      "status": "مستني قطع",
-     "daysAgo": 2
+     "daysAgo": 2,
+     "kind": "لوحة قواطع",
+     "points": 0,
+     "wire": "٤ مم",
+     "floor": "البدروم"
     }
    ],
    "procs": [
@@ -249,6 +253,71 @@ window.DOMAIN = {
      "role": "لوحات وتمديدات",
      "pct": 15
     }
+   ],
+   "quotes": [
+    {
+     "name": "تمديد نقطة إنارة",
+     "qty": 6,
+     "price": 180,
+     "unit": "نقطة"
+    },
+    {
+     "name": "لوحة قواطع ١٢ خط",
+     "qty": 1,
+     "price": 2400,
+     "unit": "لوحة"
+    },
+    {
+     "name": "سلك ٢.٥ مم",
+     "qty": 40,
+     "price": 22,
+     "unit": "متر"
+    },
+    {
+     "name": "تركيب سبوت ٧ وات",
+     "qty": 8,
+     "price": 150,
+     "unit": "سبوت"
+    }
+   ],
+   "checks": [
+    {
+     "name": "لوحة القواطع",
+     "result": "سليم",
+     "note": "الربط محكم"
+    },
+    {
+     "name": "الأرضي",
+     "result": "محتاج تغيير",
+     "note": "قضيب الأرضي صدأ"
+    },
+    {
+     "name": "قاطع التسريب",
+     "result": "سليم",
+     "note": "اتجرب واشتغل"
+    },
+    {
+     "name": "أسلاك المطبخ",
+     "result": "خطر",
+     "note": "سلك ١.٥ على حمل ٤ مم"
+    }
+   ],
+   "plans": [
+    {
+     "name": "باقة زيارتين في السنة",
+     "visits": 2,
+     "price": 1200
+    },
+    {
+     "name": "باقة ٤ زيارات",
+     "visits": 4,
+     "price": 2000
+    },
+    {
+     "name": "باقة طوارئ غير محدودة",
+     "visits": 12,
+     "price": 3500
+    }
    ]
   }
  },
@@ -281,23 +350,68 @@ window.DOMAIN = {
      "k": "unitId",
      "label": "العميل",
      "type": "ref"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الشغل",
+     "type": "select",
+     "options": [
+      "عطل كهرباء",
+      "تمديد شقة",
+      "لوحة قواطع",
+      "إنارة",
+      "صيانة دورية",
+      "طوارئ"
+     ]
+    },
+    {
+     "k": "points",
+     "label": "عدد النقاط",
+     "type": "num"
+    },
+    {
+     "k": "wire",
+     "label": "مقاس السلك",
+     "type": "select",
+     "options": [
+      "١.٥ مم",
+      "٢.٥ مم",
+      "٤ مم",
+      "٦ مم"
+     ]
+    },
+    {
+     "k": "floor",
+     "label": "الدور / علامة المكان",
+     "type": "text"
     }
    ],
    "deviceLabel": "الشغل",
    "wa": "أهلاً {name}، أوردر {device} حالته: {status}. وعد التنفيذ {due}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "زيارة فحص",
-     "price": 200,
-     "issue": "فحص عطل"
+     "label": "طوارئ كهرباء",
+     "price": 350,
+     "issue": "عطل طوارئ"
     },
     {
-     "label": "تركيب نقطة",
-     "price": 180,
-     "issue": "تركيب نقطة إنارة"
+     "label": "معاينة ومقايسة",
+     "price": 200,
+     "issue": "معاينة"
+    },
+    {
+     "label": "تركيب لمبة",
+     "price": 120,
+     "issue": "تركيب لمبة"
+    },
+    {
+     "label": "تركيب قاطع",
+     "price": 250,
+     "issue": "تركيب قاطع"
     }
    ],
-   "title": "device"
+   "title": "device",
+   "short": "أوردرات"
   },
   {
    "k": "procs",
@@ -307,7 +421,6 @@ window.DOMAIN = {
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true,
    "fields": [
     {
      "k": "name",
@@ -326,7 +439,9 @@ window.DOMAIN = {
      "label": "الوحدة",
      "type": "text"
     }
-   ]
+   ],
+   "short": "خدمات",
+   "nav": false
   },
   {
    "k": "parts",
@@ -364,8 +479,38 @@ window.DOMAIN = {
      "k": "min",
      "label": "الحد الأدنى",
      "type": "num"
+    },
+    {
+     "k": "kind",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "قاطع",
+      "سلك",
+      "مفتاح",
+      "لمبة",
+      "مواسير",
+      "لوحة"
+     ]
+    },
+    {
+     "k": "amp",
+     "label": "الأمبير",
+     "type": "select",
+     "options": [
+      "١٠ أمبير",
+      "١٦ أمبير",
+      "٣٢ أمبير",
+      "٦٣ أمبير"
+     ]
+    },
+    {
+     "k": "size",
+     "label": "المقاس",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "القطع"
   },
   {
    "k": "appts",
@@ -374,7 +519,8 @@ window.DOMAIN = {
    "one": "زيارة",
    "icon": "appt",
    "home": true,
-   "homeTitle": "زيارات النهاردة"
+   "homeTitle": "زيارات النهاردة",
+   "short": "زيارات"
   },
   {
    "k": "contracts",
@@ -384,14 +530,111 @@ window.DOMAIN = {
    "icon": "contract",
    "kpi": "urgent",
    "kpiLabel": "عقود مستحقة",
-   "every": 6
+   "every": 6,
+   "short": "عقود",
+   "nav": false
   },
   {
    "k": "staff",
    "t": "staff",
    "label": "الفنيين",
    "one": "فني",
-   "icon": "staff"
+   "icon": "staff",
+   "short": "فنيين",
+   "nav": false
+  },
+  {
+   "k": "quotes",
+   "t": "list",
+   "label": "مقايسات",
+   "one": "بند",
+   "fields": [
+    {
+     "k": "name",
+     "label": "البند",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "سعر الوحدة",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
+    }
+   ],
+   "short": "مقايسات",
+   "nav": false
+  },
+  {
+   "k": "checks",
+   "t": "list",
+   "label": "فحص كهرباء",
+   "one": "بند فحص",
+   "fields": [
+    {
+     "k": "name",
+     "label": "بند الفحص",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "result",
+     "label": "النتيجة",
+     "type": "select",
+     "options": [
+      "سليم",
+      "محتاج تغيير",
+      "خطر"
+     ]
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
+    }
+   ],
+   "short": "فحص",
+   "nav": false
+  },
+  {
+   "k": "plans",
+   "t": "part",
+   "label": "باقات الصيانة",
+   "one": "باقة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "سعر السنة",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الباقة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "visits",
+     "label": "عدد الزيارات",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "سعر السنة",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "short": "باقات",
+   "nav": false
   }
  ],
  "tabs": [
