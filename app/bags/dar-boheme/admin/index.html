@@ -117,7 +117,7 @@ document.getElementById('loginBtn').addEventListener('click', function(){
   if(!/^\d{4,8}$/.test(pin)){ msg('loginMsg','PIN من ٤ لـ٨ أرقام',false); return; }
   var btn=document.getElementById('loginBtn'); if(btn.disabled) return;
   api(ep('login'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ pin:pin }) })
-    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); document.getElementById('pin').value=''; show('app'); loadStore(); checkPinState(); })
+    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); document.getElementById('pin').value=''; checkPinState(); })
     .catch(function(e){
       if(e.status===429){ var secs=(e.body&&e.body.lockedForSeconds)||60; lockLogin(secs); }
       else if(e.status===401){ var left=(e.body&&e.body.triesLeft); msg('loginMsg','PIN غلط'+(left!=null?(' — فاضل '+left+' محاولة'):''),false); }
@@ -317,24 +317,30 @@ function doPinChange(f, msgId, onOk){
     .catch(function(e){ msg(msgId, e.status===401 ? 'الـPIN الحالي غلط' : ('تعذّر تغيير الـPIN: '+e.message), false); });
 }
 function afterPinChange(text){
-  localStorage.removeItem('db_admin_token'); TOKEN='';
-  show('login');
-  msg('loginMsg', text||'اتغيّر الـPIN. ادخلي بالرقم الجديد.', true);
+  api(ep('me')).then(function(){
+    show('app'); loadStore(); msg('storeMsg','اتغيّر الـPIN.',true);
+  }).catch(function(){
+    localStorage.removeItem('db_admin_token'); TOKEN='';
+    show('login');
+    msg('loginMsg', text||'اتغيّر الـPIN. ادخلي بالرقم الجديد.', true);
+  });
 }
 function checkPinState(){
   api(ep('me')).then(function(j){
     if(j && j.pinIsDefault){
       if(!document.getElementById('forceFields').children.length){ window.FORCE_F = pinForm('forceFields'); }
       show('forcePin');
+      return;
     }
-  }).catch(function(){});
+    show('app'); loadStore();
+  }).catch(function(){ show('app'); loadStore(); });
 }
 document.getElementById('forceBtn').addEventListener('click', function(){
   var f=window.FORCE_F || (window.FORCE_F = pinForm('forceFields'));
   doPinChange(f, 'forceMsg', function(){ afterPinChange('اتغيّر الـPIN. ادخلي بالرقم الجديد.'); });
 });
 
-if(TOKEN){ show('app'); loadStore(); checkPinState(); } else { show('login'); }
+if(TOKEN){ checkPinState(); } else { show('login'); }
 </script>
 </body>
 </html>
