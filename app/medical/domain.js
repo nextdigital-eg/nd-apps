@@ -98,7 +98,7 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/medical/md_bp.jpg",
     "name": "جهاز ضغط رقمي",
      "unit": "علبة",
     "price": 1400,
@@ -107,7 +107,7 @@ window.DOMAIN = {
     "min": 3,
     "inDays": 900
    },
-   {
+   { "img": "../../assets/cat/medical/md_glucose.jpg",
     "name": "جهاز سكر",
      "unit": "شريط",
     "price": 650,
@@ -116,7 +116,7 @@ window.DOMAIN = {
     "min": 3,
     "inDays": 700
    },
-   {
+   { "img": "../../assets/cat/medical/md_thermo.jpg",
     "name": "ترمومتر رقمي",
      "unit": "جهاز",
     "price": 220,
@@ -125,7 +125,7 @@ window.DOMAIN = {
     "min": 6,
     "inDays": 900
    },
-   {
+   { "img": "../../assets/cat/medical/md_mask.jpg",
     "name": "كمامة طبية ٥٠",
      "unit": "كرتونة",
     "price": 120,
@@ -134,7 +134,7 @@ window.DOMAIN = {
     "min": 12,
     "inDays": 500
    },
-   {
+   { "img": "../../assets/cat/medical/md_gloves.jpg",
     "name": "قفازات لاتكس ١٠٠",
      "unit": "علبة",
     "price": 180,
@@ -143,7 +143,7 @@ window.DOMAIN = {
     "min": 8,
     "inDays": 600
    },
-   {
+   { "img": "../../assets/cat/medical/md_gauze.jpg",
     "name": "شاش طبي",
      "unit": "شريط",
     "price": 45,
@@ -152,7 +152,7 @@ window.DOMAIN = {
     "min": 20,
     "inDays": 400
    },
-   {
+   { "img": "../../assets/cat/medical/md_wheelchair.jpg",
     "name": "كرسي متحرك",
      "unit": "جهاز",
     "price": 4500,
@@ -161,7 +161,7 @@ window.DOMAIN = {
     "min": 2,
     "inDays": 1000
    },
-   {
+   { "img": "../../assets/cat/medical/md_crutch.jpg",
     "name": "عكاز طبي",
      "unit": "كرتونة",
     "price": 750,
@@ -170,12 +170,12 @@ window.DOMAIN = {
     "min": 3,
     "inDays": 1000
    },
-   {
+   { "img": "../../assets/cat/medical/md_ors.jpg",
     "name": "محلول معالجة جفاف",
      "unit": "علبة",
     "price": 35,
     "cost": 18,
-    "qty": 0,
+    "qty": 50,
     "min": 15,
     "inDays": 300
    }
