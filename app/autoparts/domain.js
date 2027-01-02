@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "autoparts",
- "name": "قطع غيار برو",
+ "name": "Omnex Auto Parts",
  "demoName": "قطع غيار الأمانة",
  "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
  "brand": "#0f766e",
@@ -240,7 +240,8 @@ window.DOMAIN = {
     }
    ],
    "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "short": "طلبات"
   },
   {
    "k": "purchases",
@@ -257,7 +258,8 @@ window.DOMAIN = {
     "n",
     "b",
     "g"
-   ]
+   ],
+   "short": "توريد"
   },
   {
    "k": "suppliers",
@@ -277,14 +279,16 @@ window.DOMAIN = {
      "label": "الموبايل",
      "type": "tel"
     }
-   ]
+   ],
+   "short": "موردين"
   },
   {
    "k": "stocktake",
    "t": "list",
    "label": "جرد",
    "one": "جرد",
-   "title": "name"
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
