@@ -480,15 +480,25 @@ function attModule() {
   return mods[0];
 }
 function attCountLine(m) {
-  var all = attTodayAll(), n = mrecs(m.k).length, c = { present: 0, late: 0, absent: 0 };
-  all.forEach(function (a) { var k = a.s || 'present'; if (c[k] != null) c[k]++; });
+  var all = attTodayAll(), n = mrecs(m.k).length;
+  var c = { present: 0, late: 0, absent: 0, other: 0 }, seen = {}, marked = 0;
+  all.forEach(function (a, i) {
+    var id = a.id || a.sid || a.studentId || ('#' + i);
+    if (seen[id]) return;
+    seen[id] = 1; marked++;
+    var k = a.s || 'present';
+    if (c[k] != null) c[k]++; else c.other++;
+  });
   if (!all.length) return (typeof enNow === 'function' && enNow()) ? ('Nothing logged today since ' + n) : ('مفيش تسجيل النهاردة من ' + arNum(n));
   var bits = [];
   if (c.present) bits.push(fmtNum(c.present) + ' حاضر');
   if (c.late) bits.push(fmtNum(c.late) + ' متأخر');
   if (c.absent) bits.push(fmtNum(c.absent) + ' غايب');
-  if (!bits.length) bits.push(fmtNum(all.length) + ' مسجل');
-  if (n > all.length) bits.push(fmtNum(n - all.length) + ' لسه');
+  if (c.other) bits.push(fmtNum(c.other) + ' مسجل');
+  /* الحساب لازم يقفل: حاضر + متأخر + غايب + مسجل + لسه = الإجمالي */
+  var left = n - marked;
+  if (left > 0) bits.push(fmtNum(left) + ' لسه');
+  if (!bits.length) bits.push(fmtNum(n) + ' لسه');
   return bits.join(' · ') + ' من ' + arNum(n);
 }
 function attBadge(id) {
@@ -547,7 +557,8 @@ function viewHome() {
   if (mods.length === 1) {
     h += viewHomeSingle(mods[0]);
   } else {
-    h += '<div class="stat-grid">' + mods.map(function (m) {
+    var gridMods = mods.filter(function (m) { return m.k !== 'products'; });
+    h += '<div class="stat-grid">' + gridMods.map(function (m) {
       var n = mrecs(m.k).length;
       var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone === 'active'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
@@ -1002,8 +1013,9 @@ function render(keep) {
   } else {
     var d = new Date();
     var _lg = (typeof themeCfg === 'function' ? themeCfg().logo : '');
-    $('#topbar').innerHTML = '<div class="row-between"><div>' + (_lg ? '<img class="brand-logo" src="' + attr(_lg) + '" alt="">' : '') + '<h1>' + esc(s.name || D().name) + '</h1>' +
-      '<div class="sub">' + esc(s.address || D().sub || '') + '</div></div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(dayName(d.getDay())) + ' ' + (typeof enNow === 'function' && enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + '</div></div>';
+    var _ttl = (UI.tab === 'store') ? '' : ((_lg ? '<img class="brand-logo" src="' + attr(_lg) + '" alt="">' : '') + '<h1>' + esc(s.name || D().name) + '</h1>' +
+      '<div class="sub">' + esc(s.address || D().sub || '') + '</div>');
+    $('#topbar').innerHTML = '<div class="row-between"><div>' + _ttl + '</div><div class="row-gap"><button class="back" data-a="search-open" type="button" aria-label="بحث">' + SVG_ICON.search + '</button>' + (typeof bellHTML === 'function' ? bellHTML() : '') + '<div class="pill">' + esc(dayName(d.getDay())) + ' ' + (typeof enNow === 'function' && enNow() ? d.getDate() : arNum(d.getDate())) + ' ' + monthName(d.getMonth()) + '</div></div>';
   }
   /* التاب بار بيتبني من الموديولات */
   var tabs = tabDefs(), cur = UI.rec ? '' : (UI.tab.indexOf('mod:') === 0 ? UI.tab : UI.tab);
