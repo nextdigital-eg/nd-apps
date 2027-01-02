@@ -68,14 +68,22 @@
   }
   function isServiced() { return SERVICED.indexOf(slug()) > -1; }
 
+  var PRODUK = /^(items|products|services|menu|goods)$/i;
   function rawItems() {
     var d = db(); if (!d) return [];
     var k = srcKey();
+    var cfg = null;
+    try { cfg = (window.DOMAIN && DOMAIN.store) || null; } catch (eC) { cfg = null; }
+    var hasCfg = !!(cfg && (cfg.mod || cfg.key || cfg.products));
+    /* مفيش إعداد متجر ومفيش مصدر أصناف = مفيش متجر خالص.
+       ممنوع نعرض سجل أساسي (عميل · عقد · طالب · أوردر) كأنه منتج. */
+    if (!hasCfg && !PRODUK.test(String(k || ''))) return [];
     /* عائلة أ: السجلات جوه DB.data[record.key] — عائلة ب: مصفوفة على DB مباشرة */
     if (d.data && Array.isArray(d.data[k])) return d.data[k];
     if (Array.isArray(d[k])) return d[k];
     var rk = 'items';
     try { if (window.DOMAIN && DOMAIN.record && DOMAIN.record.key) rk = DOMAIN.record.key; } catch (e) {}
+    if (!hasCfg && !PRODUK.test(String(rk || ''))) return [];
     if (d.data && Array.isArray(d.data[rk])) return d.data[rk];
     if (Array.isArray(d[rk])) return d[rk];
     if (typeof window.recs === 'function') { try { return window.recs() || []; } catch (e) {} }
