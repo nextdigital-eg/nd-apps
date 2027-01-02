@@ -35,7 +35,17 @@ function tabsFor(r) {
 
 function boot() {
   load();
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', function () { if (!document.body.classList.contains('locked')) render(); });
+  if (isDemo()) {
+    /* وضع العرض: يدخل مدير تلقائيًا عشان الديمو يشتغل من غير كود */
+    var adm = (DB.users || []).filter(function (u) { return u.role === 'admin'; })[0];
+    if (!SESSION.userId && adm) loginAs(adm);
+    render();
+    return;
+  }
+  var u = currentUser();
+  if (!u || u.active === false) { renderLogin(); return; }
+  loginAs(u);
   render();
 }
 
@@ -251,13 +261,16 @@ function studentSheet(id) {
 /* ===== الإعدادات ===== */
 function renderSettings() {
   var v = $('#view');
-  var h = permsSection();
-  h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور</h2></div><div class="card">'
+  var h = '<div class="sec"><div class="row-between" style="align-items:center"><div><div class="nm">' + esc((currentUser() || {}).name || '') + '</div><div class="sub">' + esc(roleName(role())) + '</div></div>'
+    + (isDemo() ? '<span class="tag warn">وضع العرض</span>' : '<button class="btn sm soft" id="do-logout">خروج</button>') + '</div></div>';
+  h += permsSection();
+  if (isAdmin()) h += usersSection();
+  if (isDemo()) h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور (وضع العرض)</h2><span class="tag warn">ديمو</span></div><div class="card">'
     + DB.roles.map(function (r) {
       return '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(r.name) + '</span><span class="sub">' + esc(r.desc) + '</span></span>'
         + (SESSION.role === r.id ? '<span class="tag ok">شغّال</span>' : '<button class="btn sm" data-role="' + r.id + '">تحويل</button>') + '</div>';
     }).join('')
-    + '</div><div class="hintline">كل دور بيشوف اللي يخصه بس — المدرس يشوف فصوله ومادته، وولي الأمر يشوف نتيجة ابنه لوحده.</div></div>';
+    + '</div><div class="hintline">كل دور بيشوف اللي يخصه بس — المدرس يشوف فصوله ومادته، وولي الأمر يشوف نتيجة ابنه لوحده. المبدّل ده بيظهر في وضع العرض بس (`?demo=1`)، وفي النسخة الحقيقية الدور بييجي من حساب المستخدم.</div></div>';
 
   var canEdit = can('settings.edit');
   h += '<div class="sec"><div class="sec-head"><h2>بيانات المدرسة</h2>' + (canEdit ? '' : '<span class="tag mut">قراءة فقط</span>') + '</div><div class="card">'
@@ -279,6 +292,8 @@ function renderSettings() {
   v.innerHTML = h;
 
   bindPerms();
+  if (isAdmin()) bindUsers();
+  if ($('#do-logout')) $('#do-logout').onclick = function () { logout(); };
   $$('[data-role]').forEach(function (b) {
     b.onclick = function () { setRole(b.getAttribute('data-role')); toast('اتحوّلت لـ' + b.textContent); render(); };
   });

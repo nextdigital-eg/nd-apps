@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 7;
+var SEED_V = 8;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -115,6 +115,7 @@ function seedData() {
       { id: 'parent', name: 'ولي أمر', desc: 'يشوف نتيجة ابنه وشهادته بس' }
     ]
   };
+  out.users = seedUsers(out.teachers, out.students);
   var m = seedMoney(out.students, out.classes);
   for (var k in m) out[k] = m[k];
   var ac = seedAcademy(out.teachers, out.subjects);
@@ -453,4 +454,17 @@ function shiftDaysISO(iso, n) {
   var p = String(iso).split('-').map(Number);
   var d = new Date(p[0], p[1] - 1, p[2] + n);
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+
+/* ===== المستخدمين (كل دور له حساب بكود) ===== */
+function seedUsers(teachers, students) {
+  var t = teachers[0], st = students[0];
+  return [
+    { id: 'u-1', name: 'سامية عبد الحكيم', role: 'admin', code: 'hyhvpdx', active: true },
+    { id: 'u-2', name: 'محمود فتحي', role: 'accountant', code: 'hyhwepx', active: true },
+    { id: 'u-3', name: 'هالة سمير', role: 'registrar', code: 'hyhx77p', active: true },
+    { id: 'u-4', name: t ? t.name : 'منى عبد الغني', role: 'teacher', teacherId: t ? t.id : '', code: 'hyhrx8l', active: true },
+    { id: 'u-5', name: 'أحمد عبد الرحمن', role: 'parent', studentId: st ? st.id : '', code: 'hyhspqd', active: true }
+  ];
 }
