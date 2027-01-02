@@ -358,8 +358,20 @@ function viewModList(m) {
     '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة A4</button></div>';
   /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
      عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
+  /* سطر العدّ: عدد + اسم الوحدة + الإجمالي لو الموديول فيه فلوس — بدل «التالف والهالك 3» المقلوب */
+  var _sumK = m.price || (function () {
+    var ks = ['comp', 'total', 'amount'];
+    for (var i = 0; i < ks.length; i++) {
+      var f = (m.fields || []).filter(function (x) { return x.k === ks[i]; })[0];
+      if (f) return ks[i];
+    }
+    return '';
+  })();
+  var _sum = 0;
+  if (_sumK) all.forEach(function (r) { if (typeof num === 'function' && num(r[_sumK])) _sum += num(r[_sumK]); });
   h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
-    esc(m.label) + ' ' + arNum(all.length) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') + '</div>';
+    arNum(all.length) + ' ' + esc(m.one || m.label) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') +
+    (_sum ? ' · ' + (typeof money === 'function' ? money(_sum) : String(_sum)) : '') + '</div>';
   /* شرح الموديول تحت القايمة (زي «تحذير استرشادي — راجع الطبيب») */
   if (m.hint) h += '<div class="hintline center mt4">' + esc(m.hint) + '</div>';
   return h;
