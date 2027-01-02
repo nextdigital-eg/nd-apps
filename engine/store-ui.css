@@ -62,3 +62,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI","No
 .stk.ok{color:var(--ok)}
 .stk.low{color:#f5c15a}
 .stk.bad{color:var(--bad)}
+.price.ask{font-size:12px;font-weight:600;color:var(--muted)}
+.pprice.ask{font-size:17px;color:var(--muted)}
+.add.ask{background:transparent;border:1px solid var(--brand-d);color:var(--brand-d)}
+.notice{margin:10px 0 0;background:rgba(255,190,90,.1);border:1px solid rgba(255,190,90,.35);color:#f0c47a;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6}

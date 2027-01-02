@@ -93,6 +93,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function out(it) { return it && it.q != null && Number(it.q) <= 0; }
+  function askL() { return D.askLabel || 'السعر في المتجر'; }
+  function waLink(txt) { return 'https://wa.me/' + String(D.w || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(txt); }
+  function priceCell(it) { return it.ask ? '<span class="price ask">' + esc(askL()) + '</span>' : '<span class="price">' + money(it.p) + ' جنيه</span>'; }
   function cartCount() { var n = 0; Object.keys(CART).forEach(function (k) { n += CART[k]; }); return n; }
   function subtotal() { var t = 0; D.items.forEach(function (it, i) { t += (CART[i] || 0) * (Number(it.p) || 0); }); return t; }
   function fee() {
@@ -128,7 +131,7 @@
       '@context': 'https://schema.org', '@type': 'Store', name: name,
       description: D.s || '', image: D.img || undefined,
       telephone: D.w ? '+' + String(D.w).replace(/[^0-9]/g, '') : undefined,
-      makesOffer: (D.items || []).slice(0, 30).map(function (it) {
+      makesOffer: (D.items || []).filter(function (it) { return !it.ask; }).slice(0, 30).map(function (it) {
         return { '@type': 'Offer', priceCurrency: 'EGP', price: Number(it.p) || 0, itemOffered: { '@type': 'Product', name: it.n } };
       })
     });
@@ -144,10 +147,11 @@
       (off ? '<div class="off">خلص</div>' : '') + '</div>' +
       '<div class="ibody"><div class="iname">' + esc(it.n) + '</div>' +
       '<div class="idesc">' + stockLine(it) + '</div>' +
-      '<div class="irow"><span class="price">' + money(it.p) + ' جنيه</span>' +
+      '<div class="irow">' + priceCell(it) +
       (off ? '<span class="idesc">خلص</span>' :
+        (it.ask ? '<button class="add ask" data-askq="' + i + '">اسأل</button>' :
         (q > 0 ? '<div class="step"><button data-dec="' + i + '">−</button><span>' + q + '</span><button data-inc="' + i + '">+</button></div>'
-               : '<button class="add" data-inc="' + i + '">أضف</button>')) +
+               : '<button class="add" data-inc="' + i + '">أضف</button>'))) +
       '</div></div></div>';
   }
 
@@ -155,16 +159,16 @@
     var it = D.items[i]; if (!it) return gridPage();
     var img = (it.i && (it.i.indexOf('/') > -1 || it.i.indexOf('.') > -1)) ? it.i : '';
     var alts = D.items.map(function (x, ix) { return { x: x, ix: ix }; })
-      .filter(function (o) { return o.ix !== i && (o.x.c || '') === (it.c || '') && Number(o.x.p) < Number(it.p) && !out(o.x); })
+      .filter(function (o) { return o.ix !== i && (o.x.c || '') === (it.c || '') && !o.x.ask && !it.ask && Number(o.x.p) < Number(it.p) && !out(o.x); })
       .sort(function (a, b) { return a.x.p - b.x.p; }).slice(0, 4);
-    var h = '<div class="pback"><button class="lnk" data-back="1">‹ رجوع للمتجر</button></div>' +
+    var h = (D.notice ? '<div class="notice">' + esc(D.notice) + '</div>' : '') + '<div class="pback"><button class="lnk" data-back="1">‹ رجوع للمتجر</button></div>' +
       '<div class="phead">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.n) + '">' : '<div class="pimg-ph"><svg class="ph-ic big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconFor(it) + '"/></svg></div>') + '</div>' +
       '<h1 class="pttl">' + esc(it.n) + '</h1>' +
       (it.b ? '<div class="pbrand">' + esc(it.b) + '</div>' : '') +
-      '<div class="pprice">' + money(it.p) + ' جنيه</div>' +
+      (it.ask ? '<div class="pprice ask">' + esc(askL()) + '</div>' : '<div class="pprice">' + money(it.p) + ' جنيه</div>') +
       (it.d ? '<p class="pdesc">' + esc(it.d) + '</p>' : '') +
       '<div class="pmeta">' + (it.c ? '<span>' + esc(it.c) + '</span>' : '') + (out(it) ? '<span class="bad">خلص</span>' : '<span class="ok">متوفر</span>') + '</div>' +
-      (out(it) ? '' : '<button class="add big" data-inc="' + i + '">أضف للسلة</button>');
+      (out(it) ? '' : (it.ask ? '<button class="add big ask" data-askq="' + i + '">اسأل عن السعر</button>' : '<button class="add big" data-inc="' + i + '">أضف للسلة</button>'));
     if (alts.length) {
       h += '<h2 class="alt-h">بدائل أرخص</h2><div class="alt">' + alts.map(function (o) {
         return '<div class="alt-i" data-open="' + o.ix + '">' + esc(o.x.n) + '<b>' + money(o.x.p) + ' جنيه</b></div>';
@@ -182,6 +186,7 @@
     var h = '';
     if (!D.flat) h += '<div class="head"><div class="shop">متجر</div><h1>' + esc(D.n || '') + '</h1>' +
       (D.s ? '<div class="sub">' + esc(D.s) + '</div>' : '') +
+      (D.notice ? '<div class="notice">' + esc(D.notice) + '</div>' : '') +
       (D.w ? '<a class="wa" href="https://wa.me/' + esc(String(D.w).replace(/[^0-9]/g, '')) + '" target="_blank" rel="noopener">واتساب المحل</a>' : '') + '</div>';
     h += '<div class="search"><input id="q" type="search" placeholder="ابحث عن صنف" value="' + esc(Q) + '"></div>';
     if (cats.length > 1) h += '<div class="chips"><button class="chip' + (CAT === 'all' ? ' on' : '') + '" data-cat="all">الكل</button>' +
@@ -213,6 +218,10 @@
     app.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function (e) { if (e.target.closest('[data-inc],[data-dec]')) return; CUR = +b.getAttribute('data-open'); VIEW = 'product'; render(); window.scrollTo(0, 0); }); });
     app.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { VIEW = 'grid'; render(); }); });
     app.querySelectorAll('[data-inc]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var i = b.getAttribute('data-inc'); CART[i] = (CART[i] || 0) + 1; saveCart(); render(); }); });
+    app.querySelectorAll('[data-askq]').forEach(function (b) { b.addEventListener('click', function (e) {
+      e.stopPropagation(); var it = D.items[+b.getAttribute('data-askq')]; if (!it) return;
+      window.open(waLink('استفسار عن: ' + it.n), '_blank');
+    }); });
     app.querySelectorAll('[data-dec]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var i = b.getAttribute('data-dec'); CART[i] = (CART[i] || 0) - 1; if (CART[i] <= 0) delete CART[i]; saveCart(); render(); }); });
     var go = document.getElementById('go');
     if (go) go.addEventListener('click', checkout);

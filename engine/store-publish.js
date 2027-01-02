@@ -134,8 +134,10 @@
     return bits.join(' · ');
   }
 
+  function askCfg() { try { return (window.DOMAIN && DOMAIN.store) || {}; } catch (e) { return {}; } }
+
   function items() {
-    var s = slug(), ov = units(), def = UNIT[s] || 'قطعة';
+    var s = slug(), ov = units(), def = UNIT[s] || 'قطعة', ASK = !!askCfg().askPrice;
     return rawItems().map(function (it, i) {
       var id = String(it.id || ('p' + (i + 1)));
       var raw = it.price != null ? it.price : it.fee;
@@ -146,10 +148,11 @@
         desc: descOf(it),
         price: money(raw),
         hasPrice: hasPrice,
+        ask: !hasPrice,
         img: String(it.img || it.photo || '').trim(),
         unit: ov[id] || it.unit || def
       };
-    }).filter(function (it) { return it.name && it.hasPrice; });
+    }).filter(function (it) { return it.name && (it.hasPrice || ASK); });
   }
 
   function brandColor() {
@@ -193,11 +196,13 @@
       },
       categories: [{ id: catId, name: labelOf(sl) }],
       fee: Number(s.deliveryFee) || 0,
+      askLabel: String(askCfg().askLabel || ''),
+      notice: String(askCfg().notice || ''),
       min: Number(s.minOrder) || 0,
       free: Number(s.freeDeliveryOver) || 0,
       img: String(s.img || s.logo || '').trim(),
       products: list.map(function (it) {
-        return { id: it.id, name: it.name, desc: it.desc, price: it.price, cat: catId, unit: it.unit, img: (it.img || it.photo || demoImg(sl, it.name) || ''), qty: it.qty };
+        return { id: it.id, name: it.name, desc: it.desc, price: it.price, ask: !!it.ask, cat: catId, unit: it.unit, img: (it.img || it.photo || demoImg(sl, it.name) || ''), qty: it.qty };
       })
     };
   }
