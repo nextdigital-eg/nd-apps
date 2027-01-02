@@ -615,7 +615,7 @@ function applyShopTheme() {
 function demoSpreadDates() {
   if (typeof DB === 'undefined' || !DB || !DB.demo || !DB.data) return;
   var t = todayISO();
-  function spreadArr(arr, dk) {
+  function spreadArr(arr, dk, mk) {
     if (!Array.isArray(arr) || !arr.length) return;
     arr.forEach(function (r, i) {
       if (!r || typeof r !== 'object') return;
@@ -626,7 +626,7 @@ function demoSpreadDates() {
       var d = shiftISO(t, -back);
       r[dk] = d; if (dk !== 'since') r.since = d;
     });
-    if (arr.length < 60) {
+    if (arr.length < 60 && !isBaseModule(modOf(mk || ''), mk || '')) {
       for (var mi = 0; mi < 6; mi++) {
         var md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - mi);
         var ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);
@@ -650,10 +650,25 @@ function demoSpreadDates() {
     keys.forEach(function (k) {
       var m = (typeof modOf === 'function') ? modOf(k) : null;
       var dk = (m && m.date) || 'since';
-      spreadArr(DB.data[k], dk);
+      spreadArr(DB.data[k], dk, k);
     });
     try { demoFillModules(); } catch (eFM) { }
   } catch (e) { }
+}
+
+
+/* الموديولات الأساسية (أصناف · عملاء · موظفين · كورسات · أطباء) ممنوع تتكرر في الديمو.
+   النسخ للحركات بس (أوردرات · مدفوعات · حضور · ورديات). */
+function isBaseModule(m, k) {
+  var key = String(k || (m && m.k) || '');
+  var t = String((m && m.t) || '').toLowerCase();
+  /* حركة؟ */
+  if (/order|sale|pay|invoice|visit|shift|att|booking|receipt|move|job/i.test(key)) return false;
+  if (['flow', 'orders', 'sales', 'payments', 'attendance', 'shift'].indexOf(t) >= 0) return false;
+  /* أساسي */
+  try { if (key && D().record && key === D().record.key) return true; } catch (e) { }
+  if (['customer', 'staff', 'list', 'asset', 'part', 'stock'].indexOf(t) >= 0) return true;
+  return /^(items|clients|customers|patients|students|members|staff|doctors|teachers|courses|procs|parts|suppliers|units|sizes)$/i.test(key);
 }
 
 function seed() {
@@ -699,7 +714,7 @@ function seed() {
     }
     /* الديمو لازم يبان مليان: أي شهر من الستة فاضي بنكرر سجل منه بنفس القيمة بتاريخ في الشهر ده */
     try {
-      if (rs.length && rs.length < 14) {
+      if (rs.length && rs.length < 14 && !isBaseModule(modOf(_mk), _mk)) {
         for (var _mi = 0; _mi < 6; _mi++) {
           var _md = new Date(); _md.setDate(1); _md.setMonth(_md.getMonth() - _mi);
           var _ym = _md.getFullYear() + '-' + pad(_md.getMonth() + 1);
