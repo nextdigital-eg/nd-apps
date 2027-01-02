@@ -84,7 +84,11 @@ window.DOMAIN = {
   "enabled": false
  },
  "stock": {
-  "enabled": false
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min"
  },
  "seed": {
   "records": [
@@ -172,6 +176,40 @@ window.DOMAIN = {
    }
   ],
   "mods": {
+   "supplies": [
+    {
+     "name": "زيت مساج",
+     "supplier": "مواد السبا",
+     "qty": 4,
+     "min": 6,
+     "cost": 180,
+     "price": 0
+    },
+    {
+     "name": "مناشف سبا",
+     "supplier": "أدوات",
+     "qty": 14,
+     "min": 8,
+     "cost": 60,
+     "price": 0
+    },
+    {
+     "name": "كريمات عناية",
+     "supplier": "مواد السبا",
+     "qty": 7,
+     "min": 4,
+     "cost": 120,
+     "price": 0
+    },
+    {
+     "name": "شمع مساج",
+     "supplier": "مواد السبا",
+     "qty": 2,
+     "min": 3,
+     "cost": 95,
+     "price": 0
+    }
+   ],
    "appts": [
     {
      "r": 0,
@@ -433,6 +471,28 @@ window.DOMAIN = {
     }
    ],
    "short": "خدمات"
+  },
+  {
+   "k": "supplies",
+   "t": "stock",
+   "label": "مواد ومستلزمات",
+   "short": "المستلزمات",
+   "one": "مستلزم",
+   "unit": "علبة",
+   "home": true,
+   "homeTitle": "مستلزمات ناقصة",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المستلزم",
+     "req": true
+    },
+    {
+     "k": "supplier",
+     "label": "المورد"
+    }
+   ]
   },
   {
    "k": "staff",
