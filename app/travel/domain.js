@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "travel",
- "name": "Omnex Travel",
+ "name": "سفر برو",
  "demoName": "وكالة الأمانة للسفر",
  "sub": "وكالة سفر — حجوزات طيران وفنادق وتأشيرات من الموبايل",
  "brand": "#0e7490",
