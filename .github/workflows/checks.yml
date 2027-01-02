@@ -1,0 +1,30 @@
+name: Build checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Arabic spelling in customer-facing names
+        run: python3 tools/check-spelling.py
+
+      - name: JS syntax (engine + app domains)
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in engine/*.js; do node --check "$f" || fail=1; done
+          for f in app/*/domain.js app/*/views.js; do
+            [ -f "$f" ] || continue
+            node --check "$f" || fail=1
+          done
+          exit $fail

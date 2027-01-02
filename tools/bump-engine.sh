@@ -3,6 +3,8 @@
 # الإصدار = أول ٨ حروف من sha1 محتوى الملف، فمستحيل HTML يشاور على نسخة مش موجودة.
 set -e
 cd "$(dirname "$0")/.."
+# حارس إملائي: أسماء الأصناف بتاعة العميل — البناء يقف لو فيه غلطة
+python3 tools/check-spelling.py || { echo "STOP: خطأ إملائي في أسماء الأصناف — البناء وقف"; exit 1; }
 LIVE="https://nextdigital-eg.github.io/nd-apps/engine"
 declare -A H
 for f in core modules views store-publish store reports store-ui; do
