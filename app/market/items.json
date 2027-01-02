@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "updated": "2027-01-02",
+ "note": "المصدر الوحيد لأصناف القطاعات وصورها. يقراه الكتالوج ولوحة إنشاء المحلات.",
+ "sectors": {
+  "market": {
+   "name": "بقالة (ماركت)",
+   "slug": "market",
+   "app": "app/market/",
+   "hero": "assets/hero/market.jpg",
+   "items": [
+    {
+     "name": "أرز مصري كيلو",
+     "price": 34,
+     "img": "assets/food/market/rice.jpg"
+    },
+    {
+     "name": "سكر كيلو",
+     "price": 38,
+     "img": "assets/food/market/sugar.jpg"
+    },
+    {
+     "name": "زيت عباد الشمس لتر",
+     "price": 98,
+     "img": "assets/food/market/oil.jpg"
+    },
+    {
+     "name": "مكرونة ٤٠٠ جم",
+     "price": 18,
+     "img": "assets/food/market/pasta.jpg"
+    },
+    {
+     "name": "شاي ٢٥٠ جم",
+     "price": 65,
+     "img": "assets/food/market/tea.jpg"
+    },
+    {
+     "name": "لبن كامل الدسم لتر",
+     "price": 42,
+     "img": "assets/food/market/milk.jpg"
+    },
+    {
+     "name": "جبنة بيضاء ٥٠٠ جم",
+     "price": 75,
+     "img": "assets/food/market/cheese.jpg"
+    },
+    {
+     "name": "بيض طبق ٣٠",
+     "price": 165,
+     "img": "assets/food/market/eggs.jpg"
+    },
+    {
+     "name": "دقيق فاخر كيلو",
+     "price": 26,
+     "img": "assets/food/market/flour.jpg"
+    },
+    {
+     "name": "عدس أصفر كيلو",
+     "price": 48,
+     "img": "assets/food/market/lentils.jpg"
+    },
+    {
+     "name": "مياه معدنية ١.٥ لتر",
+     "price": 9,
+     "img": "assets/food/market/water.jpg"
+    },
+    {
+     "name": "طماطم طازة كيلو",
+     "price": 15,
+     "img": "assets/food/market/tomato.jpg"
+    }
+   ]
+  }
+ }
+}
