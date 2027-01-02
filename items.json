@@ -1037,8 +1037,7 @@
     },
     {
      "name": "دمبل ألومنيوم ٥ كيلو",
-     "price": 450,
-     "img": "assets/food/sports/dumbbell_alu.jpg"
+     "price": 450
     },
     {
      "name": "حبل نط",
@@ -1067,8 +1066,7 @@
     },
     {
      "name": "أوزان كاحل",
-     "price": 210,
-     "img": "assets/food/sports/ankle_weights.jpg"
+     "price": 210
     },
     {
      "name": "كيتل بيل ٨ كيلو",
