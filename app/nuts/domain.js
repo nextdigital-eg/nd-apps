@@ -429,5 +429,32 @@ window.DOMAIN = {
  "tabs": [
   "orders",
   "purchases"
+ ],
+ "cats": [
+  {
+   "k": "almond",
+   "label": "لوز",
+   "img": "../../assets/cat/nuts/almond.jpg"
+  },
+  {
+   "k": "pistachio",
+   "label": "فستق",
+   "img": "../../assets/cat/nuts/pistachio.jpg"
+  },
+  {
+   "k": "cashew",
+   "label": "كاجو",
+   "img": "../../assets/cat/nuts/cashew.jpg"
+  },
+  {
+   "k": "peanut",
+   "label": "سوداني",
+   "img": "../../assets/cat/nuts/peanut.jpg"
+  },
+  {
+   "k": "gift",
+   "label": "علب هدايا",
+   "img": "../../assets/cat/nuts/gift.jpg"
+  }
  ]
 };
