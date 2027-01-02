@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 7;
+var SEED_V = 12;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -67,9 +67,9 @@ function seedData() {
   classes.forEach(function (c) {
     subjects.forEach(function (sub) {
       var ex1 = 'e' + (++eid);
-      exams.push({ id: ex1, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان نصف الفصل', type: 'تحريري', date: '2026-11-12', max: 80 });
+      exams.push({ id: ex1, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان نصف الترم', type: 'تحريري', date: '2026-11-12', max: 80 });
       var ex2 = 'e' + (++eid);
-      exams.push({ id: ex2, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان آخر الفصل', type: 'تحريري', date: '2026-12-21', max: 80 });
+      exams.push({ id: ex2, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان آخر الترم', type: 'تحريري', date: '2026-12-21', max: 80 });
       var skip = (c.id === 'c51' && (sub.id === 'ss' || sub.id === 're'));
       if (skip) return;
       students.filter(function (s) { return s.classId === c.id; }).forEach(function (s) {
@@ -96,7 +96,7 @@ function seedData() {
       year: '2026 / 2027',
       term: 'term1',
       principal: 'أ. د. سامية عبد الحكيم',
-      phone: '01041665487',
+      phone: '0342612345',
       address: 'شارع المدارس — العجمي، الإسكندرية'
     },
     subjects: subjects,
@@ -115,6 +115,7 @@ function seedData() {
       { id: 'parent', name: 'ولي أمر', desc: 'يشوف نتيجة ابنه وشهادته بس' }
     ]
   };
+  out.users = seedUsers(out.teachers, out.students);
   var m = seedMoney(out.students, out.classes);
   for (var k in m) out[k] = m[k];
   var ac = seedAcademy(out.teachers, out.subjects);
@@ -129,6 +130,11 @@ function seedData() {
   var fc = seedFacilities(out.students);
   out.books = fc.books; out.loans = fc.loans; out.stockItems = fc.stockItems;
   out.stockMoves = fc.stockMoves; out.clinicVisits = fc.clinicVisits;
+  out.qbank = seedQBank();
+  var gs = seedGen(out.qbank);
+  out.genExams = gs.exams;
+  out.genAttempts = gs.attempts;
+  out.exams.push(gs.examRow);
   var bs = seedBus(out.students);
   out.busRoutes = bs.busRoutes;
   out.busSubs = bs.busSubs;
@@ -453,4 +459,116 @@ function shiftDaysISO(iso, n) {
   var p = String(iso).split('-').map(Number);
   var d = new Date(p[0], p[1] - 1, p[2] + n);
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+
+/* ===== المستخدمين (كل دور له حساب بكود) ===== */
+function seedUsers(teachers, students) {
+  var t = teachers[0], st = students[0];
+  /* الدخول: تليفون أو اسم مستخدم + كود (الأكواد مشفّرة) */
+  return [
+    { id: 'u-1', name: 'سامية عبد الحكيم', role: 'admin', username: 'samia', phone: '01000000001', code: 'hyhvpdx', active: true },
+    { id: 'u-2', name: 'محمود فتحي', role: 'accountant', username: 'mahmoud', phone: '01000000002', code: 'hyhwepx', active: true },
+    { id: 'u-3', name: 'هالة سمير', role: 'registrar', username: 'hala', phone: '01000000003', code: 'hyhx77p', active: true },
+    { id: 'u-4', name: t ? t.name : 'منى عبد الغني', role: 'teacher', teacherId: t ? t.id : '', username: 'soad', phone: '01000000004', code: 'hyhrx8l', active: true },
+    { id: 'u-5', name: 'أحمد عبد الرحمن', role: 'parent', studentId: st ? st.id : '', username: 'ahmed', phone: '01000000005', code: 'hyhspqd', active: true }
+  ];
+}
+
+/* ===== بنك الأسئلة + امتحان مولّد (ديمو) ===== */
+function seedQBank() {
+  function q(sub, n, level, type, unit, text, data) {
+    var o = { id: 'q-' + sub + '-' + n, subject: sub, level: level, type: type, unit: unit, text: text, marks: ({ easy: 1, medium: 2, hard: 3 })[level] };
+    if (type === 'mcq') { o.choices = data.slice(0, data.length - 1); o.answer = data[data.length - 1]; }
+    else if (type === 'tf') { o.answer = data; }
+    else { o.accept = data; }
+    return o;
+  }
+  return [
+    /* عربي */
+    q('ar', 1, 'easy', 'mcq', 'النحو', 'كلمة (مدرسة) نوعها إيه؟', ['اسم', 'فعل', 'حرف', 0]),
+    q('ar', 2, 'easy', 'tf', 'النحو', 'الفعل يدل على حدث وزمن.', true),
+    q('ar', 3, 'easy', 'short', 'المفردات', 'اكتب مضاد كلمة (كبير).', ['صغير', 'ضئيل']),
+    q('ar', 4, 'medium', 'mcq', 'النحو', '(الطلاب يكتبون الدرس) — نوع الجملة؟', ['فعلية', 'اسمية', 'شبه جملة', 0]),
+    q('ar', 5, 'medium', 'short', 'الصرف', 'اجمع كلمة (كتاب).', ['كتب', 'كتابات']),
+    q('ar', 6, 'medium', 'tf', 'النحو', 'الفاعل دائمًا مرفوع.', true),
+    q('ar', 7, 'hard', 'mcq', 'النحو', '(لن) أداة نصب ولا جزم؟', ['نصب', 'جزم', 'رفع', 0]),
+    q('ar', 8, 'hard', 'short', 'الإعراب', 'في جملة (الطالبُ مجتهدٌ): إعراب كلمة (مجتهد)؟', ['خبر', 'خبر مرفوع']),
+    q('ar', 9, 'hard', 'tf', 'الإملاء', 'الهمزة في كلمة (سؤال) همزة وسطية على واو.', true),
+    /* رياضيات */
+    q('math', 1, 'easy', 'mcq', 'الكسور', '٣/٤ + ١/٤ = ؟', ['١', '٢/٤', '١/٢', 0]),
+    q('math', 2, 'easy', 'short', 'الضرب', '٧ × ٨ = ؟', ['٥٦', '56']),
+    q('math', 3, 'easy', 'tf', 'الهندسة', 'كل مربع مستطيل.', true),
+    q('math', 4, 'medium', 'mcq', 'الهندسة', 'محيط مربع طول ضلعه ٥ سم = ؟', ['٢٠ سم', '٢٥ سم', '١٠ سم', 0]),
+    q('math', 5, 'medium', 'short', 'القسمة', '٥٠٠ ÷ ٢٥ = ؟', ['٢٠', '20']),
+    q('math', 6, 'medium', 'tf', 'الكسور', 'الكسر ١/٢ يساوي الكسر ٢/٤.', true),
+    q('math', 7, 'hard', 'mcq', 'الكسور', '٢/٣ من ١٨ = ؟', ['١٢', '١٠', '١٤', 0]),
+    q('math', 8, 'hard', 'short', 'المساحة', 'مساحة مستطيل طوله ٦ سم وعرضه ٤ سم = ؟ (بالسنتيمتر المربع)', ['٢٤', '24']),
+    q('math', 9, 'hard', 'tf', 'الأعداد', 'العدد ١ ليس أوليًا ولا مركبًا.', true),
+    /* علوم */
+    q('sci', 1, 'easy', 'mcq', 'الجسم', 'الجهاز اللي بيضخ الدم في الجسم؟', ['القلب', 'الرئة', 'المعدة', 0]),
+    q('sci', 2, 'easy', 'tf', 'المادة', 'الماء بيتجمد عند درجة صفر مئوية.', true),
+    q('sci', 3, 'easy', 'short', 'القياس', 'اكتب وحدة قياس الكتلة.', ['كيلوجرام', 'كجم', 'كيلو جرام']),
+    q('sci', 4, 'medium', 'mcq', 'المادة', 'أي حالة من حالات المادة ليها حجم ثابت وشكل متغير؟', ['السائل', 'الصلب', 'الغاز', 0]),
+    q('sci', 5, 'medium', 'short', 'المادة', 'عملية تحول الماء إلى بخار اسمها إيه؟', ['تبخر', 'التبخر']),
+    q('sci', 6, 'medium', 'tf', 'الهضم', 'الهضم بيبدأ في المعدة.', false),
+    q('sci', 7, 'hard', 'mcq', 'الهضم', 'أي عضو بيمتص أكبر كمية من الماء من الطعام؟', ['الأمعاء الغليظة', 'الأمعاء الدقيقة', 'المعدة', 0]),
+    q('sci', 8, 'hard', 'short', 'الغذاء', 'الغذاء اللي بيبني الجسم ويصلح الأنسجة؟', ['بروتين', 'البروتينات', 'بروتينات']),
+    q('sci', 9, 'hard', 'tf', 'الطاقة', 'الضوء أسرع من الصوت.', true),
+    /* إنجليزي */
+    q('en', 1, 'easy', 'mcq', 'Grammar', 'Choose: I ___ a student.', ['am', 'is', 'are', 0]),
+    q('en', 2, 'easy', 'short', 'Vocabulary', "Write the plural of 'book'.", ['books']),
+    q('en', 3, 'easy', 'tf', 'Grammar', "'Cats' is a plural noun.", true),
+    q('en', 4, 'medium', 'mcq', 'Grammar', 'She ___ to school every day.', ['goes', 'go', 'going', 0]),
+    q('en', 5, 'medium', 'short', 'Grammar', "Past tense of 'go'?", ['went']),
+    q('en', 6, 'medium', 'tf', 'Grammar', "We use 'an' before 'apple'.", true),
+    q('en', 7, 'hard', 'mcq', 'Grammar', 'They ___ playing now.', ['are', 'is', 'am', 0]),
+    q('en', 8, 'hard', 'short', 'Vocabulary', "Opposite of 'tall'?", ['short']),
+    q('en', 9, 'hard', 'tf', 'Grammar', 'Present perfect uses have/has + past participle.', true),
+    /* دراسات */
+    q('ss', 1, 'easy', 'mcq', 'جغرافيا مصر', 'عاصمة مصر هي؟', ['القاهرة', 'الإسكندرية', 'أسوان', 0]),
+    q('ss', 2, 'easy', 'tf', 'جغرافيا مصر', 'نهر النيل بيمر بمصر من الجنوب للشمال.', true),
+    q('ss', 3, 'easy', 'short', 'جغرافيا مصر', 'عدد محافظات مصر؟', ['٢٧', '27']),
+    q('ss', 4, 'medium', 'mcq', 'جغرافيا مصر', 'أعلى قمة في مصر؟', ['جبل كاترين', 'جبل موسى', 'جبل شعيب', 0]),
+    q('ss', 5, 'medium', 'short', 'جغرافيا مصر', 'اسم البحر اللي على شمال مصر؟', ['المتوسط', 'البحر المتوسط']),
+    q('ss', 6, 'medium', 'tf', 'جغرافيا مصر', 'الدلتا موجودة في شمال مصر.', true),
+    q('ss', 7, 'hard', 'mcq', 'جغرافيا أفريقيا', 'أطول نهر في أفريقيا؟', ['النيل', 'الكونغو', 'النيجر', 0]),
+    q('ss', 8, 'hard', 'short', 'جغرافيا مصر', 'المجرى المائي اللي بيربط البحر المتوسط بالبحر الأحمر؟', ['قناة السويس', 'السويس']),
+    q('ss', 9, 'hard', 'tf', 'جغرافيا مصر', 'السد العالي موجود في أسوان.', true),
+    /* دين */
+    q('re', 1, 'easy', 'mcq', 'العبادات', 'عدد أركان الإسلام؟', ['خمسة', 'ثلاثة', 'سبعة', 0]),
+    q('re', 2, 'easy', 'short', 'التاريخ الإسلامي', 'أول شهر في السنة الهجرية؟', ['محرم']),
+    q('re', 3, 'easy', 'tf', 'العبادات', 'الصلاة واجبة على المسلم البالغ.', true),
+    q('re', 4, 'medium', 'mcq', 'العبادات', 'عدد ركعات صلاة المغرب؟', ['ثلاث', 'اثنتين', 'أربع', 0]),
+    q('re', 5, 'medium', 'short', 'العبادات', 'شهر الصيام عند المسلمين؟', ['رمضان']),
+    q('re', 6, 'medium', 'tf', 'العبادات', 'الزكاة ركن من أركان الإسلام.', true),
+    q('re', 7, 'hard', 'mcq', 'القرآن', 'السورة اللي بتبدأ بـ(الحمد لله رب العالمين)؟', ['الفاتحة', 'الإخلاص', 'الكوثر', 0]),
+    q('re', 8, 'hard', 'short', 'العبادات', 'اتجاه القبلة اللي بيتوجه ليه المسلمون؟', ['الكعبة', 'الكعبة المشرفة']),
+    q('re', 9, 'hard', 'tf', 'العبادات', 'الحج بيتم في شهر ذي الحجة.', true)
+  ];
+}
+
+function seedGen(qbank) {
+  var pick = ['q-ar-1', 'q-ar-2', 'q-ar-3', 'q-ar-4', 'q-ar-5', 'q-ar-6', 'q-ar-7', 'q-ar-8', 'q-ar-9'];
+  var questions = pick.map(function (id) {
+    var q = qbank.filter(function (x) { return x.id === id; })[0];
+    return { qid: id, marks: q ? q.marks : 1, level: q ? q.level : 'easy', type: q ? q.type : 'mcq' };
+  });
+  var total = questions.reduce(function (a, q) { return a + q.marks; }, 0);
+  var ex = {
+    id: 'gx-demo1', examRowId: 'e-gx-demo1', classId: 'c41', subject: 'ar', term: 'term1',
+    title: 'امتحان مولّد — عربي', date: new Date().toISOString().slice(0, 10), minutes: 45,
+    createdAt: '2026-12-05 09:20', createdBy: 'سامية عبد الحكيم', questions: questions
+  };
+  var rows = [
+    { qid: 'q-ar-1', ok: true }, { qid: 'q-ar-2', ok: true }, { qid: 'q-ar-3', ok: true },
+    { qid: 'q-ar-4', ok: true }, { qid: 'q-ar-5', ok: false }, { qid: 'q-ar-6', ok: true },
+    { qid: 'q-ar-7', ok: false }, { qid: 'q-ar-8', ok: false }, { qid: 'q-ar-9', ok: true }
+  ];
+  var score = rows.reduce(function (a, r) {
+    var q = questions.filter(function (x) { return x.qid === r.qid; })[0];
+    return a + (r.ok && q ? q.marks : 0);
+  }, 0);
+  var att = { id: 'ga-demo1', examId: 'gx-demo1', examRowId: 'e-gx-demo1', studentId: 's1', at: new Date().toISOString().slice(0, 10) + ' 10:05', score: score, total: total, rows: rows };
+  return { exams: [ex], attempts: [att], examRow: { id: 'e-gx-demo1', classId: 'c41', subject: 'ar', term: 'term1', title: 'امتحان مولّد — عربي', type: 'مولّد', date: new Date().toISOString().slice(0, 10), max: total, genExamId: 'gx-demo1' } };
 }

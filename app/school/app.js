@@ -35,7 +35,17 @@ function tabsFor(r) {
 
 function boot() {
   load();
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', function () { if (!document.body.classList.contains('locked')) render(); });
+  if (isDemo()) {
+    /* وضع العرض: يدخل مدير تلقائيًا عشان الديمو يشتغل من غير كود */
+    var adm = (DB.users || []).filter(function (u) { return u.role === 'admin'; })[0];
+    if (!SESSION.userId && adm) loginAs(adm);
+    render();
+    return;
+  }
+  var u = currentUser();
+  if (!u || u.active === false) { renderLogin(); return; }
+  loginAs(u);
   render();
 }
 
@@ -64,16 +74,17 @@ function render() {
 function renderTop(route) {
   var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = roleName(role());
-  var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
+  var sub = route === 'home'
+    ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + ' · ' + rn
+    : esc(names[route] || '') + ' · ' + rn;
   var h = '<div class="row-between"><div>'
-    + '<h1>' + (route === 'home' ? esc(DB.school.name) : esc(names[route] || '')) + '</h1>'
-    + '<div class="sub">' + (route === 'home'
-      ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني')
-      : esc(who) + ' · ' + rn) + '</div>'
+    + '<h1>' + esc(DB.school.name) + '</h1>'
+    + '<div class="sub">' + sub + '</div>'
     + '</div>'
-    + '<button class="pill" id="role-btn">' + rn + ' ▾</button></div>';
+    + (isDemo() ? '<button class="pill" id="role-btn">' + rn + ' ▾</button>' : '')
+    + '</div>';
   $('#topbar').innerHTML = h;
-  $('#role-btn').onclick = roleSheet;
+  if (isDemo() && $('#role-btn')) $('#role-btn').onclick = roleSheet;
 }
 
 function renderTabs(route) {
@@ -251,13 +262,16 @@ function studentSheet(id) {
 /* ===== الإعدادات ===== */
 function renderSettings() {
   var v = $('#view');
-  var h = permsSection();
-  h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور</h2></div><div class="card">'
+  var h = '<div class="sec"><div class="row-between" style="align-items:center"><div><div class="nm">' + esc((currentUser() || {}).name || '') + '</div><div class="sub">' + esc(roleName(role())) + '</div></div>'
+    + (isDemo() ? '<span class="tag warn">وضع العرض</span>' : '<button class="btn sm soft" id="do-logout">خروج</button>') + '</div></div>';
+  h += isAdmin() ? permsSection() : myPermsSection();
+  if (isAdmin()) h += usersSection();
+  if (isDemo()) h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور (وضع العرض)</h2><span class="tag warn">ديمو</span></div><div class="card">'
     + DB.roles.map(function (r) {
       return '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(r.name) + '</span><span class="sub">' + esc(r.desc) + '</span></span>'
         + (SESSION.role === r.id ? '<span class="tag ok">شغّال</span>' : '<button class="btn sm" data-role="' + r.id + '">تحويل</button>') + '</div>';
     }).join('')
-    + '</div><div class="hintline">كل دور بيشوف اللي يخصه بس — المدرس يشوف فصوله ومادته، وولي الأمر يشوف نتيجة ابنه لوحده.</div></div>';
+    + '</div><div class="hintline">كل دور بيشوف اللي يخصه بس — المدرس يشوف فصوله ومادته، وولي الأمر يشوف نتيجة ابنه لوحده. المبدّل ده بيظهر في وضع العرض بس (`?demo=1`)، وفي النسخة الحقيقية الدور بييجي من حساب المستخدم.</div></div>';
 
   var canEdit = can('settings.edit');
   h += '<div class="sec"><div class="sec-head"><h2>بيانات المدرسة</h2>' + (canEdit ? '' : '<span class="tag mut">قراءة فقط</span>') + '</div><div class="card">'
@@ -278,9 +292,10 @@ function renderSettings() {
     + '</div></div>';
   v.innerHTML = h;
 
-  bindPerms();
+  if (isAdmin()) { bindPerms(); bindUsers(); }
+  if ($('#do-logout')) $('#do-logout').onclick = function () { logout(); };
   $$('[data-role]').forEach(function (b) {
-    b.onclick = function () { SESSION.role = b.getAttribute('data-role'); toast('اتحوّلت لـ' + b.textContent); render(); };
+    b.onclick = function () { setRole(b.getAttribute('data-role')); toast('اتحوّلت لـ' + b.textContent); render(); };
   });
   if ($('#sc-save')) $('#sc-save').onclick = function () {
     DB.school.name = $('#sc-name').value.trim() || DB.school.name;
@@ -316,7 +331,8 @@ function renderSettings() {
 
 /* ===== تبديل الدور ===== */
 function roleSheet() {
-  var h = '<h3>الدور اللي بستخدم بيه</h3>';
+  if (!isDemo()) return;
+  var h = '<h3>الدور اللي بستخدم بيه (وضع العرض)</h3>';
   h += DB.roles.map(function (r) {
     return '<button class="list-row" data-r="' + r.id + '"><span class="grow"><span class="nm">' + esc(r.name) + '</span>'
       + '<span class="sub">' + esc(r.desc) + '</span></span>' + (SESSION.role === r.id ? '<span class="tag ok">شغّال</span>' : '') + '</button>';
@@ -334,7 +350,7 @@ function roleSheet() {
   sheet(h);
   $$('#sheet [data-r]').forEach(function (b) {
     b.onclick = function () {
-      SESSION.role = b.getAttribute('data-r');
+      setRole(b.getAttribute('data-r'));
       closeSheet(); render();
       toast('بقيت ' + ({ admin: 'مدير', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[SESSION.role]));
     };

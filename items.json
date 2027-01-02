@@ -138,6 +138,346 @@
      "img": "assets/food/cafe/water.jpg"
     }
    ]
+  },
+  "pharmacy": {
+   "name": "صيدلية",
+   "slug": "pharmacy",
+   "app": "app/pharmacy/",
+   "hero": "assets/hero/pharmacy.jpg",
+   "items": [
+    {
+     "name": "كمامة طبية ٥٠ قطعة",
+     "price": 95,
+     "img": "assets/food/pharmacy/mask.jpg"
+    },
+    {
+     "name": "كبسولات مضاد حيوي",
+     "price": 120,
+     "img": "assets/food/pharmacy/capsules.jpg"
+    },
+    {
+     "name": "شريط مسكن للصداع",
+     "price": 25,
+     "img": "assets/food/pharmacy/blister.jpg"
+    },
+    {
+     "name": "مسكن أقراص",
+     "price": 45,
+     "img": "assets/food/pharmacy/painkiller.jpg"
+    },
+    {
+     "name": "فيتامين سي جامي",
+     "price": 210,
+     "img": "assets/food/pharmacy/vitgummy.jpg"
+    },
+    {
+     "name": "بخاخ أنف",
+     "price": 85,
+     "img": "assets/food/pharmacy/nasal.jpg"
+    },
+    {
+     "name": "مرهم موضعي",
+     "price": 55,
+     "img": "assets/food/pharmacy/ointment.jpg"
+    },
+    {
+     "name": "مطهر يدين ٢٥٠ مل",
+     "price": 75,
+     "img": "assets/food/pharmacy/antiseptic.jpg"
+    },
+    {
+     "name": "قطن طبي",
+     "price": 30,
+     "img": "assets/food/pharmacy/cotton.jpg"
+    },
+    {
+     "name": "أعواد قطنية",
+     "price": 20,
+     "img": "assets/food/pharmacy/swabs.jpg"
+    },
+    {
+     "name": "جهاز ضغط رقمي",
+     "price": 850,
+     "img": "assets/food/pharmacy/bp.jpg"
+    },
+    {
+     "name": "ترمومتر طبي",
+     "price": 180,
+     "img": "assets/food/pharmacy/thermometer.jpg"
+    }
+   ]
+  },
+  "restaurant": {
+   "name": "مطعم",
+   "slug": "restaurant",
+   "app": "app/restaurant/",
+   "hero": "assets/hero/restaurant.jpg",
+   "items": [
+    {
+     "name": "كشري كبير",
+     "price": 55,
+     "img": "assets/food/restaurant/koshary.jpg"
+    },
+    {
+     "name": "أرز أبيض",
+     "price": 25,
+     "img": "assets/food/restaurant/white-rice.jpg"
+    },
+    {
+     "name": "شاورما لحمة",
+     "price": 120,
+     "img": "assets/food/restaurant/shawarma-meat.jpg"
+    },
+    {
+     "name": "برجر دوبل",
+     "price": 140,
+     "img": "assets/food/restaurant/burger.jpg"
+    },
+    {
+     "name": "فراخ مشوية ربع",
+     "price": 130,
+     "img": "assets/food/restaurant/grilled-chicken.jpg"
+    },
+    {
+     "name": "بطاطس مقلية",
+     "price": 35,
+     "img": "assets/food/restaurant/fries.jpg"
+    },
+    {
+     "name": "سلطة كبيرة",
+     "price": 30,
+     "img": "assets/food/restaurant/salad.jpg"
+    },
+    {
+     "name": "كبدة إسكندراني",
+     "price": 85,
+     "img": "assets/food/restaurant/liver.jpg"
+    },
+    {
+     "name": "كفتة مشوية",
+     "price": 160,
+     "img": "assets/food/restaurant/kofta.jpg"
+    },
+    {
+     "name": "حمص بالطحينة",
+     "price": 40,
+     "img": "assets/food/restaurant/hummus.jpg"
+    },
+    {
+     "name": "مياه ٦٠٠ مل",
+     "price": 10,
+     "img": "assets/food/restaurant/water.jpg"
+    },
+    {
+     "name": "مشروب غازي كانز",
+     "price": 15,
+     "img": "assets/food/restaurant/can.jpg"
+    }
+   ]
+  },
+  "clothes": {
+   "name": "ملابس",
+   "slug": "clothes",
+   "app": "app/clothes/",
+   "hero": "assets/hero/clothes.jpg",
+   "items": [
+    {
+     "name": "تيشيرت قطن أبيض",
+     "price": 350,
+     "img": "assets/food/clothes/tshirt.jpg"
+    },
+    {
+     "name": "قميص بولو",
+     "price": 450,
+     "img": "assets/food/clothes/polo.jpg"
+    },
+    {
+     "name": "بنطلون جينز",
+     "price": 650,
+     "img": "assets/food/clothes/jeans.jpg"
+    },
+    {
+     "name": "بنطلون قماش",
+     "price": 520,
+     "img": "assets/food/clothes/trousers.jpg"
+    },
+    {
+     "name": "فستان سواريه",
+     "price": 950,
+     "img": "assets/food/clothes/dress.jpg"
+    },
+    {
+     "name": "جاكيت جينز",
+     "price": 780,
+     "img": "assets/food/clothes/jacket.jpg"
+    },
+    {
+     "name": "بلوفر صوف",
+     "price": 420,
+     "img": "assets/food/clothes/sweater.jpg"
+    },
+    {
+     "name": "جيبة سواريه",
+     "price": 480,
+     "img": "assets/food/clothes/skirt-red.jpg"
+    },
+    {
+     "name": "جيبة كلاسيك",
+     "price": 390,
+     "img": "assets/food/clothes/skirt-black.jpg"
+    },
+    {
+     "name": "بيجامة قطن",
+     "price": 300,
+     "img": "assets/food/clothes/pajama.jpg"
+    },
+    {
+     "name": "حزام جلد",
+     "price": 220,
+     "img": "assets/food/clothes/belt.jpg"
+    },
+    {
+     "name": "كاب قطن",
+     "price": 150,
+     "img": "assets/food/clothes/cap.jpg"
+    }
+   ]
+  },
+  "mobile": {
+   "name": "موبايلات",
+   "slug": "mobile",
+   "app": "app/mobile/",
+   "hero": "assets/hero/mobile.jpg",
+   "items": [
+    {
+     "name": "موبايل ذكي ١٢٨ جيجا",
+     "price": 6500,
+     "img": "assets/food/mobile/phone.jpg"
+    },
+    {
+     "name": "موبايل ٢٥٦ جيجا",
+     "price": 9800,
+     "img": "assets/food/mobile/phone2.jpg"
+    },
+    {
+     "name": "شاحن سريع ٢٥ واط",
+     "price": 250,
+     "img": "assets/food/mobile/charger.jpg"
+    },
+    {
+     "name": "كابل شحن تايب سي",
+     "price": 75,
+     "img": "assets/food/mobile/cable.jpg"
+    },
+    {
+     "name": "كابل شحن مايكرو",
+     "price": 65,
+     "img": "assets/food/mobile/micro.jpg"
+    },
+    {
+     "name": "باور بانك ١٠٠٠٠",
+     "price": 450,
+     "img": "assets/food/mobile/powerbank.jpg"
+    },
+    {
+     "name": "سماعة بلوتوث",
+     "price": 680,
+     "img": "assets/food/mobile/earbuds.jpg"
+    },
+    {
+     "name": "سماعة أذن سلكية",
+     "price": 120,
+     "img": "assets/food/mobile/earphones.jpg"
+    },
+    {
+     "name": "ساعة ذكية",
+     "price": 950,
+     "img": "assets/food/mobile/watch.jpg"
+    },
+    {
+     "name": "حامل موبايل",
+     "price": 110,
+     "img": "assets/food/mobile/holder.jpg"
+    },
+    {
+     "name": "جراب سيليكون",
+     "price": 90,
+     "img": "assets/food/mobile/case.jpg"
+    },
+    {
+     "name": "سكرين حماية",
+     "price": 60,
+     "img": "assets/food/mobile/protector.jpg"
+    }
+   ]
+  },
+  "juices": {
+   "name": "عصائر",
+   "slug": "juices",
+   "app": "app/juices/",
+   "hero": "assets/hero/juices.jpg",
+   "items": [
+    {
+     "name": "عصير برتقال",
+     "price": 45,
+     "img": "assets/food/juices/orange.jpg"
+    },
+    {
+     "name": "عصير مانجو",
+     "price": 55,
+     "img": "assets/food/juices/mango.jpg"
+    },
+    {
+     "name": "عصير ليمون بالنعناع",
+     "price": 40,
+     "img": "assets/food/juices/lemon.jpg"
+    },
+    {
+     "name": "عصير فراولة",
+     "price": 50,
+     "img": "assets/food/juices/strawberry.jpg"
+    },
+    {
+     "name": "عصير قصب",
+     "price": 30,
+     "img": "assets/food/juices/sugarcane.jpg"
+    },
+    {
+     "name": "عصير أناناس",
+     "price": 60,
+     "img": "assets/food/juices/pineapple.jpg"
+    },
+    {
+     "name": "طبق فواكه مقطعة",
+     "price": 65,
+     "img": "assets/food/juices/cocktail.jpg"
+    },
+    {
+     "name": "عصير رمان",
+     "price": 65,
+     "img": "assets/food/juices/pomegranate.jpg"
+    },
+    {
+     "name": "ميلك شيك فراولة",
+     "price": 70,
+     "img": "assets/food/juices/shake.jpg"
+    },
+    {
+     "name": "عصير بطيخ",
+     "price": 40,
+     "img": "assets/food/juices/watermelon.jpg"
+    },
+    {
+     "name": "عصير تفاح",
+     "price": 50,
+     "img": "assets/food/juices/apple.jpg"
+    },
+    {
+     "name": "عصير جوافة",
+     "price": 45,
+     "img": "assets/food/juices/guava.jpg"
+    }
+   ]
   }
  }
 }

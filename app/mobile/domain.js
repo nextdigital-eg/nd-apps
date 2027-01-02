@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/mobile.jpg',
-  cats: [
-    { k: 'phones', label: 'موبايلات', img: '../../assets/cat/mobile/phones.jpg' },
-    { k: 'chargers', label: 'شواحن وإكسسوارات', img: '../../assets/cat/mobile/chargers.jpg' },
-    { k: 'repair', label: 'صيانة', img: '../../assets/cat/mobile/repair.jpg' },
-    { k: 'screens', label: 'شاشات', img: '../../assets/cat/mobile/screens.jpg' },
-  ],
-
  "slug": "mobile",
  "name": "موبايلات برو",
  demoName: 'موبايلات المصرية',
@@ -76,74 +68,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "شاشة حماية زجاج",
-    "price": 150,
-    "cost": 60,
+    "name": "موبايل ذكي ١٢٨ جيجا",
+    "img": "../../assets/food/mobile/phone.jpg",
+    "price": 6500,
+    "cost": 5100,
+    "qty": 6,
+    "min": 2
+   },
+   {
+    "name": "موبايل ٢٥٦ جيجا",
+    "img": "../../assets/food/mobile/phone2.jpg",
+    "price": 9800,
+    "cost": 7900,
+    "qty": 4,
+    "min": 1
+   },
+   {
+    "name": "شاحن سريع ٢٥ واط",
+    "img": "../../assets/food/mobile/charger.jpg",
+    "price": 250,
+    "cost": 160,
+    "qty": 30,
+    "min": 8
+   },
+   {
+    "name": "كابل شحن تايب سي",
+    "img": "../../assets/food/mobile/cable.jpg",
+    "price": 75,
+    "cost": 40,
+    "qty": 60,
+    "min": 15
+   },
+   {
+    "name": "كابل شحن مايكرو",
+    "img": "../../assets/food/mobile/micro.jpg",
+    "price": 65,
+    "cost": 35,
+    "qty": 60,
+    "min": 15
+   },
+   {
+    "name": "باور بانك ١٠٠٠٠",
+    "img": "../../assets/food/mobile/powerbank.jpg",
+    "price": 450,
+    "cost": 300,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "سماعة بلوتوث",
+    "img": "../../assets/food/mobile/earbuds.jpg",
+    "price": 680,
+    "cost": 470,
+    "qty": 16,
+    "min": 5
+   },
+   {
+    "name": "سماعة أذن سلكية",
+    "img": "../../assets/food/mobile/earphones.jpg",
+    "price": 120,
+    "cost": 70,
     "qty": 40,
     "min": 10
    },
    {
-    "name": "جراب سيليكون",
-    "price": 120,
-    "cost": 45,
+    "name": "ساعة ذكية",
+    "img": "../../assets/food/mobile/watch.jpg",
+    "price": 950,
+    "cost": 700,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "حامل موبايل",
+    "img": "../../assets/food/mobile/holder.jpg",
+    "price": 110,
+    "cost": 60,
     "qty": 35,
     "min": 10
    },
    {
-    "name": "شاحن سريع ٢٥ واط",
-    "price": 450,
-    "cost": 300,
-    "qty": 18,
-    "min": 6
+    "name": "جراب سيليكون",
+    "img": "../../assets/food/mobile/case.jpg",
+    "price": 90,
+    "cost": 45,
+    "qty": 45,
+    "min": 12
    },
    {
-    "name": "كابل تايب سي",
-    "price": 90,
-    "cost": 40,
+    "name": "سكرين حماية",
+    "img": "../../assets/food/mobile/protector.jpg",
+    "price": 60,
+    "cost": 25,
     "qty": 50,
     "min": 15
-   },
-   {
-    "name": "سماعة بلوتوث",
-    "price": 850,
-    "cost": 610,
-    "qty": 9,
-    "min": 4
-   },
-   {
-    "name": "باور بانك ١٠٠٠٠",
-    "price": 700,
-    "cost": 520,
-    "qty": 7,
-    "min": 4
-   },
-   {
-    "name": "هاند فري سلك",
-    "price": 75,
-    "cost": 32,
-    "qty": 30,
-    "min": 10
-   },
-   {
-    "name": "موبايل ١٢٨ جيجا",
-    "price": 12500,
-    "cost": 11200,
-    "qty": 2,
-    "min": 2
-   },
-   {
-    "name": "ساعة ذكية",
-    "price": 1900,
-    "cost": 1450,
-    "qty": 3,
-    "min": 3
-   },
-   {
-    "name": "ستاند موبايل",
-    "price": 60,
-    "cost": 22,
-    "qty": 0,
-    "min": 8
    }
   ],
   "payments": [
@@ -233,7 +251,7 @@ window.DOMAIN = {
     },
     {
      "k": "imei",
-     "label": "السيريال",
+     "label": "IMEI",
      "type": "text"
     },
     {
@@ -270,7 +288,7 @@ window.DOMAIN = {
     {
      "cname": "محمد سعيد",
      "phone": "01011223344",
-     "device": "آيفون ١١",
+     "device": "آيفون 11",
      "imei": "356789112233445",
      "issue": "شاشة مكسورة",
      "tech": "أيمن",
@@ -316,7 +334,7 @@ window.DOMAIN = {
    "kpiLabel": "قيمة قطع الغيار",
    "seed": [
     {
-     "name": "شاشة آيفون ١١",
+     "name": "شاشة آيفون 11",
      "qty": 2,
      "min": 1,
      "cost": 1100,

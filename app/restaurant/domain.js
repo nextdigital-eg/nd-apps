@@ -1,8 +1,8 @@
 window.DOMAIN = {
   hero: '../../assets/hero/hero-restaurant.jpg',
   cats: [
-    { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary-big.jpg' },
-    { k: 'shawarma', label: 'شاورما', img: '../../assets/food/restaurant/shawarma-chicken.jpg' },
+    { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary.jpg' },
+    { k: 'shawarma', label: 'ساندويتشات', img: '../../assets/food/restaurant/shawarma-meat.jpg' },
     { k: 'burger', label: 'برجر', img: '../../assets/food/restaurant/burger.jpg' },
     { k: 'grill', label: 'مشاوي', img: '../../assets/food/restaurant/grilled-chicken.jpg' },
     { k: 'salad', label: 'سلطات ومقبلات', img: '../../assets/food/restaurant/salad.jpg' },
@@ -104,27 +104,19 @@ window.DOMAIN = {
   "records": [
    {
     "name": "كشري كبير",
-    "img": "../../assets/food/restaurant/koshary-big.jpg",
+    "img": "../../assets/food/restaurant/koshary.jpg",
     "price": 55,
     "cost": 32,
     "qty": 40,
     "min": 10
    },
    {
-    "name": "كشري صغير",
-    "img": "../../assets/food/restaurant/koshary-small.jpg",
-    "price": 40,
-    "cost": 22,
+    "name": "أرز أبيض",
+    "img": "../../assets/food/restaurant/white-rice.jpg",
+    "price": 25,
+    "cost": 10,
     "qty": 40,
     "min": 10
-   },
-   {
-    "name": "شاورما فراخ",
-    "img": "../../assets/food/restaurant/shawarma-chicken.jpg",
-    "price": 95,
-    "cost": 62,
-    "qty": 25,
-    "min": 8
    },
    {
     "name": "شاورما لحمة",
@@ -163,8 +155,32 @@ window.DOMAIN = {
     "img": "../../assets/food/restaurant/salad.jpg",
     "price": 30,
     "cost": 12,
-    "qty": 4,
+    "qty": 25,
     "min": 8
+   },
+   {
+    "name": "كبدة إسكندراني",
+    "img": "../../assets/food/restaurant/liver.jpg",
+    "price": 85,
+    "cost": 58,
+    "qty": 14,
+    "min": 5
+   },
+   {
+    "name": "كفتة مشوية",
+    "img": "../../assets/food/restaurant/kofta.jpg",
+    "price": 160,
+    "cost": 110,
+    "qty": 10,
+    "min": 4
+   },
+   {
+    "name": "حمص بالطحينة",
+    "img": "../../assets/food/restaurant/hummus.jpg",
+    "price": 40,
+    "cost": 18,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "مياه ٦٠٠ مل",
@@ -172,15 +188,15 @@ window.DOMAIN = {
     "price": 10,
     "cost": 5,
     "qty": 60,
-    "min": 24
+    "min": 20
    },
    {
-    "name": "بيبسي كانز",
-    "img": "../../assets/food/restaurant/soda.jpg",
-    "price": 20,
-    "cost": 12,
-    "qty": 0,
-    "min": 24
+    "name": "مشروب غازي كانز",
+    "img": "../../assets/food/restaurant/can.jpg",
+    "price": 15,
+    "cost": 8,
+    "qty": 36,
+    "min": 12
    }
   ],
   "payments": [
@@ -239,25 +255,25 @@ window.DOMAIN = {
   "mods": {
    "tables": [
     {
-     "name": "طاولة ١",
+     "name": "طاولة 1",
      "seats": 4,
      "zone": "داخلي",
      "status": "مشغولة"
     },
     {
-     "name": "طاولة ٢",
+     "name": "طاولة 2",
      "seats": 4,
      "zone": "داخلي",
      "status": "فاضية"
     },
     {
-     "name": "طاولة ٣",
+     "name": "طاولة 3",
      "seats": 6,
      "zone": "خارجي",
      "status": "محجوزة"
     },
     {
-     "name": "طاولة ٤",
+     "name": "طاولة 4",
      "seats": 2,
      "zone": "خارجي",
      "status": "فاضية"

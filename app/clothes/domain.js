@@ -1,13 +1,5 @@
 window.DOMAIN = {
   hero: '../../assets/hero/clothes.jpg',
-  cats: [
-    { k: 'men', label: 'ملابس رجالي', img: '../../assets/cat/clothes/men.jpg' },
-    { k: 'women', label: 'ملابس حريمي', img: '../../assets/cat/clothes/women.jpg' },
-    { k: 'kids', label: 'ملابس أطفال', img: '../../assets/cat/clothes/kids.jpg' },
-    { k: 'bags', label: 'شنط وإكسسوارات', img: '../../assets/cat/clothes/bags.jpg' },
-    { k: 'denim', label: 'جينز وبانطلون', img: '../../assets/cat/clothes/denim.jpg' }
-  ],
-
  "slug": "clothes",
  "name": "ملابس برو",
  demoName: 'ملابس الأزياء',
@@ -92,60 +84,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "تيشيرت قطن رجالي",
+    "name": "تيشيرت قطن أبيض",
+    "img": "../../assets/food/clothes/tshirt.jpg",
     "price": 350,
     "cost": 220,
     "qty": 24,
     "min": 6
    },
    {
-    "name": "قميص كلاسيك",
-    "price": 550,
-    "cost": 380,
+    "name": "قميص بولو",
+    "img": "../../assets/food/clothes/polo.jpg",
+    "price": 450,
+    "cost": 300,
+    "qty": 18,
+    "min": 5
+   },
+   {
+    "name": "بنطلون جينز",
+    "img": "../../assets/food/clothes/jeans.jpg",
+    "price": 650,
+    "cost": 440,
+    "qty": 14,
+    "min": 4
+   },
+   {
+    "name": "بنطلون قماش",
+    "img": "../../assets/food/clothes/trousers.jpg",
+    "price": 520,
+    "cost": 340,
+    "qty": 16,
+    "min": 4
+   },
+   {
+    "name": "فستان سواريه",
+    "img": "../../assets/food/clothes/dress.jpg",
+    "price": 950,
+    "cost": 650,
+    "qty": 8,
+    "min": 3
+   },
+   {
+    "name": "جاكيت جينز",
+    "img": "../../assets/food/clothes/jacket.jpg",
+    "price": 780,
+    "cost": 520,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "بلوفر صوف",
+    "img": "../../assets/food/clothes/sweater.jpg",
+    "price": 420,
+    "cost": 280,
     "qty": 12,
     "min": 4
    },
    {
-    "name": "بنطلون جينز",
-    "price": 750,
-    "cost": 520,
-    "qty": 9,
-    "min": 4
-   },
-   {
-    "name": "فستان صيفي",
-    "price": 900,
-    "cost": 610,
-    "qty": 5,
+    "name": "جيبة سواريه",
+    "img": "../../assets/food/clothes/skirt-red.jpg",
+    "price": 480,
+    "cost": 310,
+    "qty": 10,
     "min": 3
    },
    {
-    "name": "بلوزة حريمي",
-    "price": 420,
-    "cost": 270,
-    "qty": 16,
-    "min": 5
-   },
-   {
-    "name": "جاكيت شتوي",
-    "price": 1200,
-    "cost": 850,
-    "qty": 3,
-    "min": 2
-   },
-   {
-    "name": "بيجامة قطن",
-    "price": 480,
-    "cost": 320,
-    "qty": 11,
+    "name": "جيبة كلاسيك",
+    "img": "../../assets/food/clothes/skirt-black.jpg",
+    "price": 390,
+    "cost": 250,
+    "qty": 14,
     "min": 4
    },
    {
-    "name": "شال حريمي",
-    "price": 220,
-    "cost": 130,
-    "qty": 0,
+    "name": "بيجامة قطن",
+    "img": "../../assets/food/clothes/pajama.jpg",
+    "price": 300,
+    "cost": 190,
+    "qty": 20,
     "min": 6
+   },
+   {
+    "name": "حزام جلد",
+    "img": "../../assets/food/clothes/belt.jpg",
+    "price": 220,
+    "cost": 140,
+    "qty": 26,
+    "min": 8
+   },
+   {
+    "name": "كاب قطن",
+    "img": "../../assets/food/clothes/cap.jpg",
+    "price": 150,
+    "cost": 90,
+    "qty": 30,
+    "min": 10
    }
   ],
   "payments": [
@@ -203,7 +235,7 @@ window.DOMAIN = {
      "item": "تيشرت قطن",
      "size": "L",
      "reason": "مقاس غلط",
-     "barcode": "1102",
+     "barcode": "CL-1102",
      "status": "اتبدل",
      "price": 250,
      "daysAgo": 1
@@ -214,7 +246,7 @@ window.DOMAIN = {
      "item": "بنطلون جينز",
      "size": "32",
      "reason": "عيب صناعة",
-     "barcode": "2201",
+     "barcode": "CL-2201",
      "status": "اتفحص",
      "price": 650,
      "daysAgo": 0
@@ -260,7 +292,7 @@ window.DOMAIN = {
    ],
    "offers": [
     {
-     "name": "٢ تيشرت بـ ٤٠٠",
+     "name": "2 تيشرت بـ 400",
      "rule": "2 بـ 400",
      "until": "2026-12-31",
      "daysAgo": 2
@@ -444,7 +476,7 @@ window.DOMAIN = {
     },
     {
      "k": "rule",
-     "label": "الشرط (مثال: ٢ بـ ٣٠٠)"
+     "label": "الشرط (مثال: 2 بـ 300)"
     },
     {
      "k": "until",
@@ -463,40 +495,3 @@ window.DOMAIN = {
   "barcode": true
  }
 };
-
-/* ---------- مميزات الملابس الخاصة ---------- */
-window.DOMAIN.modules = (window.DOMAIN.modules || []).concat([
-  {
-    k: 'suppliers', t: 'list', label: 'الموردين', one: 'مورد', short: 'موردين',
-    title: 'name',
-    hint: 'مين بيورّد كل موديل وبكام — ورقمه للتوريد الجاي',
-    seed: [
-      { name: 'مصنع النصر للجينز', phone: '01000011111', kind: 'جينز وبانطلون', note: 'توريد كل أسبوعين' },
-      { name: 'جملة العتبة', phone: '01100022222', kind: 'حريمي', note: 'أقل كمية ١٢ قطعة' },
-      { name: 'تركي جملة', phone: '01200033333', kind: 'أطفال', note: 'الدفع نص مقدم' }
-    ],
-    fields: [
-      { k: 'name', label: 'اسم المورد', type: 'text', req: true },
-      { k: 'phone', label: 'الموبايل', type: 'tel' },
-      { k: 'kind', label: 'بيورّد إيه', type: 'text' },
-      { k: 'note', label: 'ملاحظات', type: 'note' }
-    ]
-  },
-  {
-    k: 'promos', t: 'list', label: 'العروض', one: 'عرض', short: 'عروض',
-    title: 'name',
-    hint: 'خصم على مجموعة أو موديل — من تاريخ لحد تاريخ',
-    seed: [
-      { name: 'خصم ٢٠٪ على الجينز', pct: 20, from: '2027-01-01', to: '2027-01-15', note: 'كل موديلات الجينز' },
-      { name: 'اتنين بـ ٣٠٠ على التيشيرتات', pct: 0, from: '2027-01-03', to: '2027-01-20', note: 'مقاسات M و L' }
-    ],
-    fields: [
-      { k: 'name', label: 'اسم العرض', type: 'text', req: true },
-      { k: 'pct', label: 'نسبة الخصم %', type: 'num' },
-      { k: 'from', label: 'من تاريخ', type: 'date' },
-      { k: 'to', label: 'لحد تاريخ', type: 'date' },
-      { k: 'note', label: 'تفاصيل', type: 'note' }
-    ]
-  }
-]);
-window.DOMAIN.tabs = (window.DOMAIN.tabs || []).concat(['suppliers', 'promos']);

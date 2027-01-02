@@ -3,7 +3,7 @@
 
 var KEY = 'school.pro.v1';
 var DB = null;
-var SESSION = { role: 'admin', teacherId: 't1', studentId: 's1' };
+var SESSION = { role: 'admin', userId: '', teacherId: 't1', studentId: 's1' };
 
 /* ---------- أرقام ---------- */
 var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -70,6 +70,10 @@ function arDateUI(root) {
 
 /* عدّ عربي للوحدات: ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد */
 var UNIT_FORMS = {
+  'حساب': ['حساب', 'حسابين', 'حسابات'],
+  'سؤال': ['سؤال', 'سؤالين', 'أسئلة'],
+  'امتحان': ['امتحان', 'امتحانين', 'امتحانات'],
+  'درجة': ['درجة', 'درجتين', 'درجات'],
   'رزمة': ['رزمة', 'رزمتين', 'رزم'],
   'خرطوشة': ['خرطوشة', 'خرطوشتين', 'خراطيش'],
   'علبة': ['علبة', 'علبتين', 'علب'],
@@ -105,6 +109,7 @@ function phone(v) {
   var s = normDigits(v).replace(/\D/g, '');
   var out = s;
   if (s.length === 11) out = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  else if (s.length === 10) out = s.slice(0, 2) + ' ' + s.slice(2, 6) + ' ' + s.slice(6);
   /* عزل LTR عشان الرقم مايتقلبش في نص عربي */
   return '\u2066' + out + '\u2069';
 }
@@ -146,6 +151,10 @@ function load() {
   try {
     var raw = localStorage.getItem(KEY);
     if (raw) { DB = JSON.parse(raw); }
+    var rr = localStorage.getItem('school.role');
+    if (rr) SESSION.role = rr;
+    var uid = localStorage.getItem('school.user');
+    if (uid) SESSION.userId = uid;
   } catch (e) { DB = null; }
   if (DB && DB.school && typeof SEED_V !== 'undefined' && DB.v !== SEED_V) {
     /* داتا ديمو قديمة على الجهاز — نعيد بناءها عشان الأرقام تبقى مطابقة للكود */
@@ -155,6 +164,7 @@ function load() {
   if (!DB.roles) DB.roles = seedData().roles;
   if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
   if (!DB.perms) { DB.perms = defaultPerms(); save(); }
+  if (!DB.users) { DB.users = seedUsers(DB.teachers, DB.students); save(); }
   if (!DB.books) { var fc = seedFacilities(DB.students); DB.books = fc.books; DB.loans = fc.loans; DB.stockItems = fc.stockItems; DB.stockMoves = fc.stockMoves; DB.clinicVisits = fc.clinicVisits; save(); }
   if (!DB.busRoutes) { var bs = seedBus(DB.students); DB.busRoutes = bs.busRoutes; DB.busSubs = bs.busSubs; DB.busAttendance = bs.busAttendance; save(); }
   if (!DB.employees) { var hr = seedHR(DB.teachers); DB.employees = hr.employees; DB.attendance = hr.attendance; DB.deductions = hr.deductions; save(); }
@@ -193,6 +203,7 @@ function cwOf(studentId, subjectId, term) {
 
 /* ---------- الصلاحيات ---------- */
 function role() { return SESSION.role; }
+function setRole(r) { SESSION.role = r; try { localStorage.setItem('school.role', r); } catch (e) {} }
 function isAdmin() { return role() === 'admin'; }
 function myTeacher() { return teacher(SESSION.teacherId) || DB.teachers[0]; }
 function visibleClasses() {

@@ -21,12 +21,18 @@ window.DOMAIN = {
   record: { key: 'items', label: 'الأصناف', one: 'صنف', title: 'name' },
   seed: {
     records: [
-      { name: 'بنادول 24 قرص', price: 45, cost: 32, qty: 40, min: 10, inDays: 420, supplier: 'ابن سينا', batch: 'B-2026-101', alt: 'بنادول إكسترا' },
-      { name: 'أوجمنتين 1 جم', price: 120, cost: 95, qty: 18, min: 6, inDays: 300, supplier: 'النهدي', batch: 'B-2026-102' },
-      { name: 'فولتارين جل', price: 65, cost: 48, qty: 4, min: 8, inDays: 210, supplier: 'ابن سينا', batch: 'B-2026-103', alt: 'فولتارين أقراص' },
-      { name: 'كونجستال', price: 30, cost: 22, qty: 60, min: 15, inDays: 25, supplier: 'سيدلي', batch: 'B-2026-104', alt: 'كونجستال أطفال' },
-      { name: 'فيتامين د 5000', price: 180, cost: 140, qty: 9, min: 5, inDays: 500, supplier: 'النهدي', batch: 'B-2026-105', alt: 'فيتامين د 1000' },
-      { name: 'شراب توسيفين', price: 55, cost: 40, qty: 6, min: 3, inDays: -12, supplier: 'سيدلي', batch: 'B-2025-118', alt: 'توسيفين أطفال' }
+      { name: 'كمامة طبية ٥٠ قطعة', price: 95, cost: 65, qty: 40, min: 10, inDays: 700, supplier: 'ابن سينا', batch: 'B-2026-201', img: '../../assets/food/pharmacy/mask.jpg' },
+      { name: 'كبسولات مضاد حيوي', price: 120, cost: 95, qty: 18, min: 6, inDays: 300, supplier: 'النهدي', batch: 'B-2026-202', img: '../../assets/food/pharmacy/capsules.jpg' },
+      { name: 'شريط مسكن للصداع', price: 25, cost: 18, qty: 60, min: 15, inDays: 420, supplier: 'سيدلي', batch: 'B-2026-203', img: '../../assets/food/pharmacy/blister.jpg' },
+      { name: 'مسكن أقراص', price: 45, cost: 32, qty: 35, min: 10, inDays: 380, supplier: 'ابن سينا', batch: 'B-2026-204', img: '../../assets/food/pharmacy/painkiller.jpg' },
+      { name: 'فيتامين سي جامي', price: 210, cost: 160, qty: 14, min: 5, inDays: 500, supplier: 'النهدي', batch: 'B-2026-205', img: '../../assets/food/pharmacy/vitgummy.jpg' },
+      { name: 'بخاخ أنف', price: 85, cost: 60, qty: 20, min: 6, inDays: 240, supplier: 'سيدلي', batch: 'B-2026-206', img: '../../assets/food/pharmacy/nasal.jpg' },
+      { name: 'مرهم موضعي', price: 55, cost: 38, qty: 25, min: 8, inDays: -9, supplier: 'ابن سينا', batch: 'B-2025-207', img: '../../assets/food/pharmacy/ointment.jpg' },
+      { name: 'مطهر يدين ٢٥٠ مل', price: 75, cost: 52, qty: 22, min: 6, inDays: 600, supplier: 'النهدي', batch: 'B-2026-208', img: '../../assets/food/pharmacy/antiseptic.jpg' },
+      { name: 'قطن طبي', price: 30, cost: 20, qty: 30, min: 10, inDays: 900, supplier: 'سيدلي', batch: 'B-2026-209', img: '../../assets/food/pharmacy/cotton.jpg' },
+      { name: 'أعواد قطنية', price: 20, cost: 12, qty: 45, min: 12, inDays: 900, supplier: 'سيدلي', batch: 'B-2026-210', img: '../../assets/food/pharmacy/swabs.jpg' },
+      { name: 'جهاز ضغط رقمي', price: 850, cost: 640, qty: 6, min: 2, inDays: 1200, supplier: 'النهدي', batch: 'B-2026-211', img: '../../assets/food/pharmacy/bp.jpg' },
+      { name: 'ترمومتر طبي', price: 180, cost: 120, qty: 2, min: 3, inDays: 1000, supplier: 'ابن سينا', batch: 'B-2026-212', img: '../../assets/food/pharmacy/thermometer.jpg' }
     ],
     payments: [ { r: 0, amount: 45, daysAgo: 3 }, { r: 3, amount: 30, daysAgo: 1 } ],
     mods: {
