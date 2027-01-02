@@ -424,12 +424,12 @@ function demoSpreadDates() {
       if (!r || typeof r !== 'object') return;
       if (i < 2) { r[dk] = t; if (dk !== 'since' && r.since) r.since = t; return; }
       var s = String(r.status || r.state || r.stage || '');
-      if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|active|booked|working/i.test(s)) return;
-      var back = Math.round(30 + ((i - 1) % 5) * 29.5) + (i % 4);
+      if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|booked|working/i.test(s)) return;
+      var back = Math.round(30 + ((i - 1) % 6) * 29.5) + (i % 4);
       var d = shiftISO(t, -back);
       r[dk] = d; if (dk !== 'since') r.since = d;
     });
-    if (arr.length < 40) {
+    if (arr.length < 60) {
       for (var mi = 0; mi < 6; mi++) {
         var md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - mi);
         var ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);

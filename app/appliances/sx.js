@@ -648,6 +648,8 @@ function viewSx_monthly() { return sxMonthly("monthly", "حركة آخر ٦ شه
 var SX_VIEWS = { cases: viewSx_cases, pipe_jobs: viewSx_pipe_jobs, att_appts: viewSx_att_appts, reg_units: viewSx_reg_units, reg_pickups: viewSx_reg_pickups, reg_parts: viewSx_reg_parts, bands: viewSx_bands, staff_jobs: viewSx_staff_jobs, cust_jobs: viewSx_cust_jobs, monthly: viewSx_monthly };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

@@ -574,6 +574,8 @@ function viewSx_price_procs() { return sxPrice(["procs"], "price_procs", "الخ
 var SX_VIEWS = { cases: viewSx_cases, top: viewSx_top, types: viewSx_types, monthly: viewSx_monthly, aging: viewSx_aging, att_appts: viewSx_att_appts, due_vaccines: viewSx_due_vaccines, pipe_visits: viewSx_pipe_visits, staff_appts_visits: viewSx_staff_appts_visits, price_procs: viewSx_price_procs };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

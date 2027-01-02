@@ -825,13 +825,16 @@ function zAct(a, id, mk, el) {
    ============================================================ */
 var _tabDefs0 = tabDefs;
 window.tabDefs = function () {
-  return dedupeTabIcons([
+  var _t = [
     { k: 'home', label: 'الرئيسية', icon: TAB_ICON.home },
     { k: 'zo', label: 'الطلبات', icon: 'M7 3h10v18l-2.5-1.7L12 21l-2.5-1.7L7 21zM9.5 8h5M9.5 12h5' },
     { k: 'zm', label: 'المنيو', icon: 'M4 5h16v14H4zM8 9h8M8 13h8M8 17h5' },
-    { k: 'zk', label: 'التحضير', icon: 'M5 10h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM9 6c0-1 1-1.5 1-2.5M13 6c0-1 1-1.5 1-2.5M17 6c0-1 1-1.5 1-2.5' },
-    { k: 'more', label: 'المزيد', icon: TAB_ICON.more }
-  ]);
+    { k: 'zk', label: 'التحضير', icon: 'M5 10h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM9 6c0-1 1-1.5 1-2.5M13 6c0-1 1-1.5 1-2.5M17 6c0-1 1-1.5 1-2.5' }
+  ];
+  /* تاب التقارير موحّد — يظهر قبل «المزيد» */
+  if (typeof sxOn === 'function' && sxOn()) _t.push({ k: 'sx', label: 'تقارير', icon: (TAB_ICON.rep || TAB_ICON.more) });
+  _t.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
+  return dedupeTabIcons(_t);
 };
 
 var _render0 = render;

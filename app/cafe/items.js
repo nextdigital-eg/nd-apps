@@ -225,8 +225,13 @@
         if (x.k === 'mod:raw' && x.label === 'خامات البار') x.label = 'خامات';
       });
       if (t.length > 5) {
-        var _keep = [], _more = null;
-        t.forEach(function (x) { if (x.k === 'more') _more = x; else if (_keep.length < 4) _keep.push(x); });
+        var _keep = [], _more = null, _rep = null;
+        t.forEach(function (x) { if (x.k === 'more') _more = x; else if (x.k === 'sx' || x.k === 'reports') _rep = x; });
+        t.forEach(function (x) {
+          if (x.k === 'more' || x.k === 'sx' || x.k === 'reports') return;
+          if (_keep.length < (_rep ? 3 : 4)) _keep.push(x);
+        });
+        if (_rep) _keep.push(_rep);
         if (!_more) _more = { k: 'more', label: 'المزيد', icon: TAB_ICON.more };
         t = _keep.concat([_more]);
       }

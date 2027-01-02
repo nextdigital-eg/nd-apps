@@ -627,6 +627,8 @@ function viewSx_reg_warranty() { return sxReg(["warranty"], "reg_warranty", "س�
 var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, due_warranty: viewSx_due_warranty, margin: viewSx_margin, bands: viewSx_bands, topitems: viewSx_topitems, salestop: viewSx_salestop, pipe_tradein_purchases_repairs: viewSx_pipe_tradein_purchases_repairs, cust_tradein_repairs: viewSx_cust_tradein_repairs, reg_warranty: viewSx_reg_warranty };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

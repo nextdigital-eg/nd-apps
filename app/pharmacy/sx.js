@@ -577,6 +577,8 @@ function viewSx_salesmonth() { return sxSalesMonthly("salesmonth", "بيع آخ�
 var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, expiry: viewSx_expiry, margin: viewSx_margin, price_items: viewSx_price_items, topitems: viewSx_topitems, reg_items: viewSx_reg_items, reg_customers: viewSx_reg_customers, cust_customers: viewSx_cust_customers, salestop: viewSx_salestop, salesmonth: viewSx_salesmonth };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

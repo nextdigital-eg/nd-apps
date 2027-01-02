@@ -648,6 +648,8 @@ function viewSx_reg_suppliers() { return sxReg(["suppliers"], "reg_suppliers", "
 var SX_VIEWS = { stock: viewSx_stock, low: viewSx_low, margin: viewSx_margin, topitems: viewSx_topitems, salestop: viewSx_salestop, bands: viewSx_bands, pipe_projects: viewSx_pipe_projects, att_install: viewSx_att_install, due_installments: viewSx_due_installments, reg_suppliers: viewSx_reg_suppliers };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

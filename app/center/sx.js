@@ -623,6 +623,8 @@ function viewSx_reg_students() { return sxReg(["students"], "reg_students", "س�
 var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, price_groups: viewSx_price_groups, capacity_groups: viewSx_capacity_groups, monthly: viewSx_monthly, aging: viewSx_aging, pay: viewSx_pay, bands: viewSx_bands, focus: viewSx_focus, reg_students: viewSx_reg_students };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

@@ -627,6 +627,8 @@ function viewSx_staff_staff() { return sxStaff(["staff"], "staff_staff", "فري
 var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, types: viewSx_types, monthly: viewSx_monthly, aging: viewSx_aging, pay: viewSx_pay, due_fees: viewSx_due_fees, reg_daily: viewSx_reg_daily, reg_incidents: viewSx_reg_incidents, staff_staff: viewSx_staff_staff };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

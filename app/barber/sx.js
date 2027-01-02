@@ -648,6 +648,8 @@ function viewSx_focus() { return sxFocus("focus", "تركيز الإيراد"); 
 var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, types: viewSx_types, att_appts: viewSx_att_appts, pipe_visits: viewSx_pipe_visits, due_packages: viewSx_due_packages, staff_appts_visits: viewSx_staff_appts_visits, reg_expenses: viewSx_reg_expenses, bands: viewSx_bands, focus: viewSx_focus };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

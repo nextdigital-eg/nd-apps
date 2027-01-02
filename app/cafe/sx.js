@@ -655,6 +655,8 @@ function viewSx_topitems() { return sxTopItems("topitems", "أعلى الأصن�
 var SX_VIEWS = { salestop: viewSx_salestop, salesmonth: viewSx_salesmonth, pipe_orders: viewSx_pipe_orders, att_shifts: viewSx_att_shifts, reg_tables: viewSx_reg_tables, reg_recipes: viewSx_reg_recipes, stock: viewSx_stock, low: viewSx_low, margin: viewSx_margin, topitems: viewSx_topitems };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });

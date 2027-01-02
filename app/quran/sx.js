@@ -627,6 +627,8 @@ function viewSx_pay() { return sxPay("pay", "التحصيل والمتبقي"); 
 var SX_VIEWS = { cases: viewSx_cases, topcases: viewSx_topcases, types: viewSx_types, capacity_halaqat: viewSx_capacity_halaqat, att_sessions: viewSx_att_sessions, due_fees: viewSx_due_fees, reg_progress: viewSx_reg_progress, staff_sessions: viewSx_staff_sessions, price_halaqat: viewSx_price_halaqat, pay: viewSx_pay };
 
 function viewSx() {
+  /* الديمو: قبل ما نرسم، نتأكد إن السجلات موزعة على ٦ شهور (مرة واحدة لكل فتح) */
+  try { if (typeof DEMO !== 'undefined' && DEMO && typeof demoSpreadDates === 'function') demoSpreadDates(); } catch (eD0) { }
   var c = sxCfg(), parts = [];
   var _scr = (c.screens || []).slice();
   _scr.forEach(function (k) { if (SX_VIEWS[k]) parts.push(SX_VIEWS[k]()); });
