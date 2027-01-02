@@ -71,7 +71,7 @@ function renderAcademy() {
   }
 
   h += '<div class="sec"><div class="sec-head"><h2>معاينة الأكاديمية</h2><span class="hint">زي ما الطالب هيشوفها</span></div>'
-    + '<div class="card" style="padding:0;overflow:hidden"><iframe id="acad-frame" title="معاينة" style="width:100%;height:520px;border:0;background:#fff" src="' + esc(link) + '"></iframe></div>'
+    + '<div class="card" style="padding:0;overflow:hidden"><iframe id="acad-frame" title="معاينة" style="width:100%;height:660px;border:0;background:#fff" src="' + esc(link) + '"></iframe></div>'
     + '<div class="btn-row" style="margin-top:10px">'
     + '<button class="btn primary" id="acad-copy">انسخ رابط الأكاديمية</button>'
     + '<a class="btn" id="acad-open" href="' + esc(link) + '" target="_blank" rel="noopener">افتح الصفحة</a>'
