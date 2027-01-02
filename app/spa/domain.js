@@ -341,6 +341,81 @@ window.DOMAIN = {
     }
    ]
   }
+ ,
+  "services": [
+   {
+    "name": "مساج استرخائي ٦٠ دقيقة",
+    "price": 450,
+    "img": "../../assets/food/spa/oil.webp",
+    "on": true
+   },
+   {
+    "name": "مساج بالحجر الساخن",
+    "price": 550,
+    "img": "../../assets/food/spa/stones.webp",
+    "on": true
+   },
+   {
+    "name": "مساج سويدي",
+    "price": 500,
+    "img": "../../assets/food/spa/oil2.webp",
+    "on": true
+   },
+   {
+    "name": "مساج بالزيوت العطرية",
+    "price": 480,
+    "img": "../../assets/food/spa/aromatic.webp",
+    "on": true
+   },
+   {
+    "name": "تقشير للجسم",
+    "price": 350,
+    "img": "../../assets/food/spa/scrub.webp",
+    "on": true
+   },
+   {
+    "name": "حمام مغربي",
+    "price": 400,
+    "img": "../../assets/food/spa/salt.webp",
+    "on": true
+   },
+   {
+    "name": "ماسك طين",
+    "price": 250,
+    "img": "../../assets/food/spa/clay.webp",
+    "on": true
+   },
+   {
+    "name": "جلسة شمع واسترخاء",
+    "price": 300,
+    "img": "../../assets/food/spa/candle.webp",
+    "on": true
+   },
+   {
+    "name": "لف بالأزهار",
+    "price": 320,
+    "img": "../../assets/food/spa/flowers.webp",
+    "on": true
+   },
+   {
+    "name": "زيت أرغان للجسم",
+    "price": 220,
+    "img": "../../assets/food/spa/argan.webp",
+    "on": true
+   },
+   {
+    "name": "جلسة بخور",
+    "price": 180,
+    "img": "../../assets/food/spa/incense.webp",
+    "on": true
+   },
+   {
+    "name": "باكدج الروب والمنشفة",
+    "price": 120,
+    "img": "../../assets/food/spa/towel.webp",
+    "on": true
+   }
+  ]
  },
  "mods": [
   {
@@ -530,5 +605,79 @@ window.DOMAIN = {
   "appts",
   "cards",
   "services"
- ]
+ ],
+ "services": [
+   {
+    "name": "مساج استرخائي ٦٠ دقيقة",
+    "price": 450,
+    "img": "../../assets/food/spa/oil.webp",
+    "on": true
+   },
+   {
+    "name": "مساج بالحجر الساخن",
+    "price": 550,
+    "img": "../../assets/food/spa/stones.webp",
+    "on": true
+   },
+   {
+    "name": "مساج سويدي",
+    "price": 500,
+    "img": "../../assets/food/spa/oil2.webp",
+    "on": true
+   },
+   {
+    "name": "مساج بالزيوت العطرية",
+    "price": 480,
+    "img": "../../assets/food/spa/aromatic.webp",
+    "on": true
+   },
+   {
+    "name": "تقشير للجسم",
+    "price": 350,
+    "img": "../../assets/food/spa/scrub.webp",
+    "on": true
+   },
+   {
+    "name": "حمام مغربي",
+    "price": 400,
+    "img": "../../assets/food/spa/salt.webp",
+    "on": true
+   },
+   {
+    "name": "ماسك طين",
+    "price": 250,
+    "img": "../../assets/food/spa/clay.webp",
+    "on": true
+   },
+   {
+    "name": "جلسة شمع واسترخاء",
+    "price": 300,
+    "img": "../../assets/food/spa/candle.webp",
+    "on": true
+   },
+   {
+    "name": "لف بالأزهار",
+    "price": 320,
+    "img": "../../assets/food/spa/flowers.webp",
+    "on": true
+   },
+   {
+    "name": "زيت أرغان للجسم",
+    "price": 220,
+    "img": "../../assets/food/spa/argan.webp",
+    "on": true
+   },
+   {
+    "name": "جلسة بخور",
+    "price": 180,
+    "img": "../../assets/food/spa/incense.webp",
+    "on": true
+   },
+   {
+    "name": "باكدج الروب والمنشفة",
+    "price": 120,
+    "img": "../../assets/food/spa/towel.webp",
+    "on": true
+   }
+  ]
 };

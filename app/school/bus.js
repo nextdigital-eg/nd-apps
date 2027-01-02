@@ -70,7 +70,7 @@ function busTripLabel(t, r) {
   if (t.status === 'وصل') return { txt: 'وصل', cls: 'ok', time: busTime(t.at) };
   if (t.status === 'اتحرك') return { txt: 'في الطريق', cls: 'warn', time: busTime(t.at) };
   if (t.status === 'اتأخر') return { txt: 'اتأخر', cls: 'bad', time: busTime(t.at) };
-  return { txt: 'لسه ما اتحركش', cls: 'mut', time: (r && r.time) ? 'ميعاده ' + r.time : '' };
+  return { txt: 'ما اتحركش', cls: 'mut', time: (r && r.time) ? 'ميعاده ' + r.time : '' };
 }
 function busSubsOf(rid) {
   return (DB.busSubs || []).filter(function (x) { return x.routeId === rid && x.month === busMonth(); });
@@ -147,8 +147,8 @@ function renderParentBus() {
     + '<div class="sub">خط الباص</div><div class="nm" style="font-size:15px">' + esc(r.name) + '</div>'
     + '<div class="sub">' + esc((r.stops || []).join(' ← ')) + '</div></div>'
     + '<span class="tag ' + la.cls + '">' + la.txt + (la.time ? ' ' + la.time : '') + '</span></div>'
-    + '<div class="hintline" style="margin-top:10px">الصباح: ' + (am ? (am.status === 'لسه' ? 'الباص لسه ما اتحركش — ميعاده ' + (r.time || '') : la.txt + ' ' + la.time) : 'مفيش تشغيل مسجل') + '</div>'
-    + '<div class="hintline">العودة: ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'لسه ما اتحركتش') + '</div>'
+    + '<div class="hintline" style="margin-top:10px">الصباح: ' + (am ? (am.status === 'لسه' ? 'الباص ما اتحركش — ميعاده ' + (r.time || '') : la.txt + ' ' + la.time) : 'مفيش تشغيل مسجل') + '</div>'
+    + '<div class="hintline">العودة: ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'ما اتحركتش') + '</div>'
     + '<div class="hintline">ابنك النهاردة: <b>' + ride + '</b></div>'
     + '</div></div>';
   h += '<div class="sec"><div class="stat-grid">'

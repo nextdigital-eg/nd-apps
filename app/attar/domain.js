@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/attar.jpg',
-  cats: [
-    { k: 'herbs', label: 'أعشاب', img: '../../assets/cat/attar/herbs.jpg' },
-    { k: 'oils', label: 'زيوت طبيعية', img: '../../assets/cat/attar/oils.jpg' },
-    { k: 'honey', label: 'عسل', img: '../../assets/cat/attar/honey.jpg' },
-    { k: 'incense', label: 'بخور', img: '../../assets/cat/attar/incense.jpg' },
-    { k: 'tea', label: 'شاي أعشاب', img: '../../assets/cat/attar/tea.jpg' }
-  ],
-
  "slug": "attar",
  "name": "عطارة برو",
  demoName: 'عطارة ابن سينا',
@@ -106,79 +97,131 @@ window.DOMAIN = {
     "cost": 480,
     "qty": 8,
     "min": 3,
-    "inDays": 500
+    "inDays": 500,
+    "unit": "كيلو",
+    "wholesale": 600,
+    "img": "../../assets/food/attar/honey.webp"
    },
    {
-    "name": "زيت زيتون لتر",
-    "price": 480,
-    "cost": 360,
-    "qty": 10,
-    "min": 4,
-    "inDays": 400
-   },
-   {
-    "name": "حبة البركة ٢٥٠ جم",
-    "price": 90,
-    "cost": 55,
+    "name": "قرفة عيدان",
+    "price": 180,
+    "cost": 130,
     "qty": 20,
     "min": 6,
-    "inDays": 300
+    "inDays": 700,
+    "unit": "٢٥٠ جم",
+    "wholesale": 160,
+    "img": "../../assets/food/attar/cinnamon.webp"
    },
    {
-    "name": "يانسون ٢٥٠ جم",
-    "price": 70,
-    "cost": 42,
+    "name": "حبة البركة",
+    "price": 120,
+    "cost": 85,
+    "qty": 25,
+    "min": 8,
+    "inDays": 600,
+    "unit": "٢٥٠ جم",
+    "wholesale": 105,
+    "img": "../../assets/food/attar/blackseed.webp"
+   },
+   {
+    "name": "مكسرات مشكل كيلو",
+    "price": 420,
+    "cost": 340,
+    "qty": 12,
+    "min": 4,
+    "inDays": 180,
+    "unit": "كيلو",
+    "wholesale": 390,
+    "img": "../../assets/food/attar/nuts.webp"
+   },
+   {
+    "name": "تين مجفف كيلو",
+    "price": 350,
+    "cost": 270,
+    "qty": 10,
+    "min": 3,
+    "inDays": 240,
+    "unit": "كيلو",
+    "wholesale": 320,
+    "img": "../../assets/food/attar/figs.webp"
+   },
+   {
+    "name": "كركديه",
+    "price": 150,
+    "cost": 100,
     "qty": 18,
     "min": 6,
-    "inDays": 300
+    "inDays": 500,
+    "unit": "٢٥٠ جم",
+    "wholesale": 130,
+    "img": "../../assets/food/attar/hibiscus.webp"
    },
    {
-    "name": "كراوية ٢٥٠ جم",
-    "price": 65,
-    "cost": 38,
-    "qty": 14,
-    "min": 6,
-    "inDays": 300
-   },
-   {
-    "name": "زنجبيل مطحون",
-    "price": 80,
-    "cost": 50,
-    "qty": 9,
-    "min": 5,
-    "inDays": 240
-   },
-   {
-    "name": "بابونج ١٠٠ جم",
-    "price": 55,
-    "cost": 30,
+    "name": "زنجبيل",
+    "price": 90,
+    "cost": 60,
     "qty": 22,
-    "min": 8,
-    "inDays": 200
+    "min": 7,
+    "inDays": 120,
+    "unit": "٢٥٠ جم",
+    "wholesale": 78,
+    "img": "../../assets/food/attar/ginger.webp"
    },
    {
-    "name": "خل تفاح لتر",
-    "price": 220,
-    "cost": 150,
-    "qty": 4,
-    "min": 4,
-    "inDays": 365
+    "name": "فلفل أسود",
+    "price": 140,
+    "cost": 95,
+    "qty": 20,
+    "min": 6,
+    "inDays": 700,
+    "unit": "٢٥٠ جم",
+    "wholesale": 120,
+    "img": "../../assets/food/attar/pepper.webp"
    },
    {
-    "name": "صابون غار",
-    "price": 45,
-    "cost": 26,
-    "qty": 30,
-    "min": 10,
-    "inDays": 700
-   },
-   {
-    "name": "زيت جوز هند ٢٥٠ مل",
-    "price": 190,
-    "cost": 130,
-    "qty": 0,
+    "name": "كمون مطحون",
+    "price": 130,
+    "cost": 90,
+    "qty": 16,
     "min": 5,
-    "inDays": 300
+    "inDays": 700,
+    "unit": "٢٥٠ جم",
+    "wholesale": 112,
+    "img": "../../assets/food/attar/cumin.webp"
+   },
+   {
+    "name": "زعتر بلدي",
+    "price": 110,
+    "cost": 70,
+    "qty": 24,
+    "min": 8,
+    "inDays": 400,
+    "unit": "٢٥٠ جم",
+    "wholesale": 95,
+    "img": "../../assets/food/attar/thyme.webp"
+   },
+   {
+    "name": "أعشاب مشكلة",
+    "price": 160,
+    "cost": 110,
+    "qty": 14,
+    "min": 5,
+    "inDays": 400,
+    "unit": "٢٥٠ جم",
+    "wholesale": 140,
+    "img": "../../assets/food/attar/herbs.webp"
+   },
+   {
+    "name": "قرفة مطحونة",
+    "price": 170,
+    "cost": 120,
+    "qty": 15,
+    "min": 5,
+    "inDays": 700,
+    "unit": "٢٥٠ جم",
+    "wholesale": 150,
+    "img": "../../assets/food/attar/cinnamon2.webp"
    }
   ],
   "payments": [
