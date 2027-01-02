@@ -755,7 +755,7 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>أقسام الشغل</h2><span class="hint">' + arNum(MODS().length) + '</span></div><div class="card tight">' + MODS().map(function (m) {
     var n = mrecs(m.k).length;
     return '<div class="list-row" data-a="mod" data-id="' + attr(m.k) + '"><span class="mico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg></span>' +
-      '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? arNum(n) + ' ' + esc(m.one) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
+      '<div class="l-main"><div class="l-title">' + esc(m.label) + '</div><div class="l-sub">' + (n ? esc(countLabel(n, m)) : 'مفيش بيانات لسه') + '</div></div><span class="mono">›</span></div>';
   }).join('') + '</div></div>';
   var _ss = (typeof ssStats === 'function') ? ssStats() : {orders:0,qty:0,late:0};
   h += '<div class="sec"><div class="sec-head"><h2>طلبيات المدارس</h2><span class="hint">' + arNum(_ss.orders) + '</span></div><div class="card">' +

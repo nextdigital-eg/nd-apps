@@ -26,7 +26,7 @@ var PRICE = { once: (function () {
   try { if (typeof ND_price === 'function') { var v = ND_price(LIC_PRODUCT); if (v) return v; } } catch (e) { }
   return 750;
 })(), currency: 'جنيه', note: 'اشتراك — بيتجدد بكود من واتساب' };
-function priceLine() { return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' one-time, no monthly subscription') : (fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note); }
+function priceLine() { return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' subscription — renews with a code') : (arNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note); }
 function licWaBtn(label) { return '<a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '" target="_blank" rel="noopener">' + (label || 'كلّمنا على واتساب') + '</a>'; }
 
 function licStore() { DB.meta = DB.meta || {}; return DB.meta.lic || null; }
@@ -190,6 +190,30 @@ var LIC_SUB_JWK = {
   x: 'rt4--4HEVrmOffcGR5usRwLbiVo4EvRqVCBc48Vseoc',
   y: 'C2NUbhYbvoRXromVu3nz1tuusYzufzcux9rceCOcK5U'
 };
+
+/* التفعيل أونلاين مرة واحدة على الوركر — وبعدها التطبيق شغال أوفلاين بالتاريخ المحفوظ */
+var LIC_SUB_API = (window.DOMAIN && DOMAIN.subApi) || 'https://nd-shops.pages.dev';
+function licSubRenew(code) {
+  var slug = String(LIC_PRODUCT || '');
+  if (!LIC_SUB_API || !slug) return Promise.resolve({ ok: true, skipped: true });
+  return fetch(String(LIC_SUB_API).replace(/\/$/, '') + '/api/renew', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ t: slug, code: String(code || '').trim() })
+  }).then(function (r) {
+    return r.json().then(function (j) { return { status: r.status, body: j || {} }; })
+      .catch(function () { return { status: r.status, body: {} }; });
+  }).then(function (res) {
+    var b = res.body || {};
+    if (res.status === 200 && (b.ok || b.until)) return { ok: true, until: String(b.until || '').slice(0, 10) };
+    if (res.status === 403) return { ok: false, err: 'الكود ده لمحل تاني' };
+    if (res.status === 409) return { ok: false, err: 'الكود ده اتستخدم قبل كده' };
+    if (res.status === 400 || res.status === 404 || res.status === 422) {
+      return { ok: false, err: String(b.error || 'الكود مش صح — اتأكد إنك نسخته كامل') };
+    }
+    return { ok: true, offline: true };   /* الوركر مش متاح؟ منقفلش العميل — التوقيع أوفلاين كفاية */
+  }).catch(function () { return { ok: true, offline: true }; });
+}
+
 function licSubVerify(code) {
   var raw = String(code || '').trim().replace(/\s+/g, '');
   var parts = raw.split('.');
@@ -218,7 +242,12 @@ function licVerify(code) {
       if (!r.ok) return r;
       var p = r.payload || {};
       /* بنحوّل الـpayload للشكل اللي licApply بيفهمه: الكود + المحل + الشهور + الانتهاء */
-      return { ok: true, sub: true, payload: { c: r.raw, s: String(p.s || ''), m: num(p.m), e: String(p.u || '').slice(0, 10), n: '' } };
+      var pl = { c: r.raw, s: String(p.s || ''), m: num(p.m), e: String(p.u || '').slice(0, 10), n: '' };
+      return licSubRenew(r.raw).then(function (rv) {
+        if (rv && rv.ok === false) return { ok: false, err: rv.err };
+        if (rv && rv.until) pl.e = rv.until;
+        return { ok: true, sub: true, payload: pl };
+      });
     });
   }
   return licVerifySigned(code).then(function (r) {
@@ -463,7 +492,7 @@ function licSubLine() {
   var e = licExpISO();
   if (!e) return '';
   var d = licDaysToExp();
-  var when = (typeof fullDate === 'function') ? fullDate(e) : e;
+  var when = arDigits((typeof fullDate === 'function') ? fullDate(e) : e);
   var tone = d < 0 ? 'color:#b42318;font-weight:800' : (d <= 7 ? 'color:#b45309;font-weight:800' : '');
   var txt = d < 0 ? ('اشتراكك خلص في ' + when + ' — التطبيق في وضع قراءة، وبياناتك زي ما هي')
                   : ('اشتراكك ساري لحد ' + when + (d <= 7 ? ' — باقي ' + arNum(d) + ' يوم' : ''));

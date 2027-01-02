@@ -139,6 +139,24 @@ function fmtNum(v) {
   if (v === '' || v === null || v === undefined || !isFinite(n)) return arNum(String(v == null ? '' : v));
   return groupNum(n);
 }
+
+/* أرقام عربية ولفظ العدد الصح: ١ عربية · ٢ عربيتين · ٣–١٠ عربيات · ١١+ عربية */
+function arDigits(x) {
+  return String(x == null ? '' : x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+}
+function unitWord(n, m) {
+  var u = (m && m.units) || (typeof D === 'function' && D() && D().units) || {};
+  var one = u.one || (m && m.one) || '';
+  var two = u.two || one;
+  var many = u.many || one;
+  var k = Math.abs(num(n)) % 100;
+  if (k === 1) return one;
+  if (k === 2) return two;
+  if (k >= 3 && k <= 10) return many;
+  return one;
+}
+function countLabel(n, m) { return arNum(n) + ' ' + unitWord(n, m); }
+
 function money(v) {
   /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
   var n = Math.round(num(v));

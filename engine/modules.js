@@ -370,7 +370,7 @@ function viewModList(m) {
   var _sum = 0;
   if (_sumK) all.forEach(function (r) { if (typeof num === 'function' && num(r[_sumK])) _sum += num(r[_sumK]); });
   h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
-    arNum(all.length) + ' ' + esc(m.one || m.label) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') +
+    esc(countLabel(all.length, m)) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') +
     (_sum ? ' · ' + (typeof money === 'function' ? money(_sum) : String(_sum)) : '') + '</div>';
   /* شرح الموديول تحت القايمة (زي «تحذير استرشادي — راجع الطبيب») */
   if (m.hint) h += '<div class="hintline center mt4">' + esc(m.hint) + '</div>';
