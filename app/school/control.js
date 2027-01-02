@@ -1,12 +1,13 @@
 /* مدرسة برو — موديول الكنترول والامتحانات */
 'use strict';
 
-var CTRL = { classId: '', subjectId: '', examId: '', term: 'term1', cwSubject: '' };
+var CTRL = { classId: '', subjectId: '', examId: '', term: 'term1', cwSubject: '', view: '' };
 
 function ctrlClasses() { return visibleClasses(); }
 
 /* ===== شاشة الكنترول ===== */
 function renderControl() {
+  if (CTRL.view === 'gen') { renderExamGen(); return; }
   var v = $('#view');
   var classes = ctrlClasses();
   if (!CTRL.classId || !classes.some(function (c) { return c.id === CTRL.classId; })) {
@@ -64,6 +65,7 @@ function renderControl() {
     + '<button class="btn primary" id="add-exam">+ امتحان جديد</button>'
     + '<button class="btn soft" id="go-cw">أعمال السنة</button>'
     + '<button class="btn" id="go-results">النتيجة والترتيب</button>'
+    + '<button class="btn soft" id="go-gen">الامتحان المولّد</button>'
     + '</div></div>';
 
   v.innerHTML = h;
@@ -76,6 +78,7 @@ function renderControl() {
   $('#add-exam').onclick = addExamSheet;
   $('#go-cw').onclick = function () { go('control'); openCoursework(); };
   $('#go-results').onclick = function () { go('results'); };
+  $('#go-gen').onclick = function () { CTRL.view = 'gen'; renderExamGen(); };
 }
 
 function stat(k, v, unit) {
