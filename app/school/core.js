@@ -184,7 +184,12 @@ function load() {
   if (!DB.attStudents) { var sa = seedStudentAtt(DB.students, DB.classes); DB.attStudents = sa.attStudents; DB.attNotices = sa.attNotices; save(); }
   if (!DB.weights) DB.weights = { coursework: 20, exam: 80 };
 }
-function save() {
+function save(opts) {
+  /* بوابة الترخيص: بعد انتهاء التجربة مفيش حفظ جديد. القراءة والطباعة والتصدير شغالين. */
+  if (typeof licCanWrite === 'function' && !licCanWrite()) {
+    if (!(opts && opts.quiet) && typeof toast === 'function') toast(typeof licBlockedMsg === 'function' ? licBlockedMsg() : 'الحفظ مقفول بعد التجربة', true);
+    return false;
+  }
   try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
   catch (e) { toast('الحفظ فشل: مساحة المتصفح مليانة', true); return false; }
 }
