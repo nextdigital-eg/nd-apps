@@ -1032,7 +1032,7 @@ function render(keep) {
   var v = $('#view');
   if (UI.rec) { v.innerHTML = viewModRec(cm, UI.rec); return; }
   if (UI.tab === 'store') { v.innerHTML = viewStore(); bindStore(); }
-  if (UI.tab === 'home') v.innerHTML = viewHome();
+  else if (UI.tab === 'home') v.innerHTML = viewHome();
   else if (UI.tab === 'sell') v.innerHTML = viewSell();
   else if (UI.tab.indexOf('mod:') === 0) v.innerHTML = viewModList(modOf(UI.tab.slice(4)));
   else if (UI.tab === 'fnb' && typeof viewFnb === 'function') v.innerHTML = viewFnb();

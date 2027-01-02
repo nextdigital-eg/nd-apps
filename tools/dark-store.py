@@ -48,7 +48,7 @@ open(p, 'w', encoding='utf-8').write(s); print('css ok')
 # ---------- 2) views.js: store view ----------
 cv = open(os.path.join(ROOT,'app','center','views.js'), encoding='utf-8').read()
 i = cv.find('/* ===== المتجر داخل التطبيق'); j = cv.find('/* ---------- الرسم ---------- */')
-block = cv[i:j].replace("'center.store.cart'", "'%s.store.cart'" % slug).replace('assets/hero/center.jpg', 'assets/hero/%s.jpg' % slug).replace("'طلبة ومجموعات وحضور وشهريات'", "'%s'" % sub)
+i2 = cv.find('function countWord'); block = cv[i2:j] if i2 > 0 and i2 < i else cv[i:j].replace("'center.store.cart'", "'%s.store.cart'" % slug).replace('assets/hero/center.jpg', 'assets/hero/%s.jpg' % slug).replace("'طلبة ومجموعات وحضور وشهريات'", "'%s'" % sub)
 v = A('views.js'); t = open(v, encoding='utf-8').read()
 anchor = '/* ---------- الرسم ---------- */'
 if 'function viewStore()' not in t:
