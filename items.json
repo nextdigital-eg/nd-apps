@@ -1199,6 +1199,214 @@
      "price": 130
     }
    ]
+  },
+  "laundry": {
+   "items": [
+    {
+     "name": "غسيل وكوي طقم",
+     "price": 180,
+     "img": "assets/food/laundry/liquid.webp"
+    },
+    {
+     "name": "غسيل بطاطين",
+     "price": 260,
+     "img": "assets/food/laundry/softener.webp"
+    },
+    {
+     "name": "كوي قمصان",
+     "price": 90,
+     "img": "assets/food/laundry/iron.webp"
+    },
+    {
+     "name": "تنظيف جاف",
+     "price": 220,
+     "img": "assets/food/laundry/spray.webp"
+    },
+    {
+     "name": "غسيل ستائر",
+     "price": 320,
+     "img": "assets/food/laundry/hangers.webp"
+    },
+    {
+     "name": "غسيل مفارش",
+     "price": 200,
+     "img": "assets/food/laundry/rack.webp"
+    },
+    {
+     "name": "مسحوق غسيل ٣ كيلو",
+     "price": 210,
+     "img": "assets/food/laundry/powder.webp"
+    },
+    {
+     "name": "غسيل أحذية",
+     "price": 120
+    }
+   ]
+  },
+  "barber": {
+   "items": [
+    {
+     "name": "قص شعر رجالي",
+     "price": 80
+    },
+    {
+     "name": "حلاقة ذقن بالموس",
+     "price": 60,
+     "img": "assets/food/barber/razor.webp"
+    },
+    {
+     "name": "تصفيف بالسيشوار",
+     "price": 70,
+     "img": "assets/food/barber/dryer.webp"
+    },
+    {
+     "name": "تمشيط وتصفيف",
+     "price": 40,
+     "img": "assets/food/barber/comb.webp"
+    },
+    {
+     "name": "صبغة وتلوين",
+     "price": 250,
+     "img": "assets/food/barber/tint.webp"
+    },
+    {
+     "name": "تنظيف بشرة",
+     "price": 180,
+     "img": "assets/food/barber/bowls.webp"
+    },
+    {
+     "name": "قص أطفال",
+     "price": 60
+    },
+    {
+     "name": "مساج رأس",
+     "price": 100
+    }
+   ]
+  },
+  "cleaning": {
+   "items": [
+    {
+     "name": "تنظيف شقة ٣ غرف",
+     "price": 900,
+     "img": "assets/food/cleaning/gloves.webp"
+    },
+    {
+     "name": "غسيل كنب ٧ مقاعد",
+     "price": 600,
+     "img": "assets/food/cleaning/cloth.webp"
+    },
+    {
+     "name": "تنظيف سجاد بالبخار",
+     "price": 450,
+     "img": "assets/food/cleaning/vacuum.webp"
+    },
+    {
+     "name": "تعقيم وتطهير",
+     "price": 700,
+     "img": "assets/food/cleaning/spray.webp"
+    },
+    {
+     "name": "تنظيف مطابخ",
+     "price": 500,
+     "img": "assets/food/cleaning/sponge.webp"
+    },
+    {
+     "name": "تلميع أرضيات",
+     "price": 350,
+     "img": "assets/food/cleaning/brush.webp"
+    },
+    {
+     "name": "تنظيف خزانات مياه",
+     "price": 800
+    },
+    {
+     "name": "تنظيف واجهات زجاج",
+     "price": 1200
+    }
+   ]
+  },
+  "beauty": {
+   "items": [
+    {
+     "name": "مكياج مناسبات",
+     "price": 500,
+     "img": "assets/food/beauty/brushes.webp"
+    },
+    {
+     "name": "مكياج ناعم",
+     "price": 300,
+     "img": "assets/food/beauty/brushes2.webp"
+    },
+    {
+     "name": "تنظيف بشرة",
+     "price": 400,
+     "img": "assets/food/beauty/cream.webp"
+    },
+    {
+     "name": "تركيب رموش",
+     "price": 250,
+     "img": "assets/food/beauty/lipstick.webp"
+    },
+    {
+     "name": "رسم وتحديد شفايف",
+     "price": 150,
+     "img": "assets/food/beauty/lipstick2.webp"
+    },
+    {
+     "name": "مانيكير وباديكير",
+     "price": 200
+    },
+    {
+     "name": "تصفيف شعر",
+     "price": 250
+    },
+    {
+     "name": "مساج استرخاء",
+     "price": 350
+    }
+   ]
+  },
+  "tailor": {
+   "items": [
+    {
+     "name": "خياطة قميص",
+     "price": 450,
+     "img": "assets/food/tailor/machine.webp"
+    },
+    {
+     "name": "تضييق وتعديل مقاسات",
+     "price": 150,
+     "img": "assets/food/tailor/measure.webp"
+    },
+    {
+     "name": "تركيب سحاب",
+     "price": 80,
+     "img": "assets/food/tailor/zipper.webp"
+    },
+    {
+     "name": "تركيب أزرار",
+     "price": 60,
+     "img": "assets/food/tailor/buttons.webp"
+    },
+    {
+     "name": "تطريز بالخيط",
+     "price": 200,
+     "img": "assets/food/tailor/thread.webp"
+    },
+    {
+     "name": "خياطة سواريه",
+     "price": 1500
+    },
+    {
+     "name": "تعديل فستان",
+     "price": 300
+    },
+    {
+     "name": "كوي احترافي",
+     "price": 60
+    }
+   ]
   }
  }
 }

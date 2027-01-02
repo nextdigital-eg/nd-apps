@@ -76,7 +76,101 @@ window.DOMAIN = {
  "stock": {
   "enabled": false
  },
+ "services": [
+  {
+    "name": "خياطة قميص",
+    "price": 450,
+    "img": "../../assets/food/tailor/machine.webp",
+    "on": true
+  },
+  {
+    "name": "تضييق وتعديل مقاسات",
+    "price": 150,
+    "img": "../../assets/food/tailor/measure.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب سحاب",
+    "price": 80,
+    "img": "../../assets/food/tailor/zipper.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب أزرار",
+    "price": 60,
+    "img": "../../assets/food/tailor/buttons.webp",
+    "on": true
+  },
+  {
+    "name": "تطريز بالخيط",
+    "price": 200,
+    "img": "../../assets/food/tailor/thread.webp",
+    "on": true
+  },
+  {
+    "name": "خياطة سواريه",
+    "price": 1500,
+    "on": true
+  },
+  {
+    "name": "تعديل فستان",
+    "price": 300,
+    "on": true
+  },
+  {
+    "name": "كوي احترافي",
+    "price": 60,
+    "on": true
+  }
+],
  "seed": {
+  "services": [
+  {
+    "name": "خياطة قميص",
+    "price": 450,
+    "img": "../../assets/food/tailor/machine.webp",
+    "on": true
+  },
+  {
+    "name": "تضييق وتعديل مقاسات",
+    "price": 150,
+    "img": "../../assets/food/tailor/measure.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب سحاب",
+    "price": 80,
+    "img": "../../assets/food/tailor/zipper.webp",
+    "on": true
+  },
+  {
+    "name": "تركيب أزرار",
+    "price": 60,
+    "img": "../../assets/food/tailor/buttons.webp",
+    "on": true
+  },
+  {
+    "name": "تطريز بالخيط",
+    "price": 200,
+    "img": "../../assets/food/tailor/thread.webp",
+    "on": true
+  },
+  {
+    "name": "خياطة سواريه",
+    "price": 1500,
+    "on": true
+  },
+  {
+    "name": "تعديل فستان",
+    "price": 300,
+    "on": true
+  },
+  {
+    "name": "كوي احترافي",
+    "price": 60,
+    "on": true
+  }
+],
   "records": [
    {
     "name": "أحمد سمير",

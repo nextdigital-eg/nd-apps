@@ -455,6 +455,7 @@ function tabDefs() {
     ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
+  if (typeof svcList === 'function' && svcList().length) out.push({ k: 'svc', label: 'الخدمات', icon: TAB_ICON.list || TAB_ICON.more });
   /* أي تطبيق فيه مخزون لازم يبقى فيه تاب «بيع» */
   if (!D().sellTab && D().stock && D().stock.enabled) out.push({ k: 'sell', label: 'بيع', icon: TAB_ICON.sell });
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
@@ -654,16 +655,25 @@ function viewSell() {
     var hit = rk ? ms.filter(function (x) { return x.k === rk; })[0] : null;
     /* الموديول الأساسي بيتاخد بس لو فيه سعر فعلي — غير كده (زي مغسلة سيارات: العميل مش خدمة)
        بندوّر على موديول بأسعار حقيقية ونبيع منه */
+    /* تاب البيع بيعرض أصناف تتباع — مش سجلات أوردرات/مبيعات/حجوزات */
+    function _sellable(x) {
+      if (!x) return false;
+      var t = String(x.t || '').toLowerCase(), k = String(x.k || '').toLowerCase();
+      if (/order|sale|invoice|booking|receipt|quote/.test(k)) return false;
+      return t !== 'orders' && t !== 'sales' && t !== 'invoices' && t !== 'bookings' && t !== 'order';
+    }
     function _hasPrices(x) {
       if (!x) return false;
       var pk = x.price || (typeof st === 'function' && st().price) || 'price';
       return mrecs(x.k).some(function (r) { return num(r[pk]) > 0; });
     }
-    if (hit && _hasPrices(hit)) return hit;
-    var _priced = ms.filter(_hasPrices);
+    if (hit && _sellable(hit) && _hasPrices(hit)) return hit;
+    var _priced = ms.filter(function (x) { return _sellable(x) && _hasPrices(x); });
     var _pref = _priced.filter(function (x) { return x.t === 'stock' || x.t === 'list' || x.t === 'part'; })[0] || _priced[0];
     if (_pref) return _pref;
-    if (hit) return hit;
+    /* السجل الأساسي بتاعه أوردرات/مبيعات؟ مفيش أصناف تتباع — منعرضش أوردرات في تاب البيع */
+    if (hit && _sellable(hit)) return hit;
+    if (hit) return { k: '__nosell', t: 'stock', label: 'الأصناف', one: 'صنف', title: 'name', fields: [], price: 'price', qty: 'qty' };
     /* الأصناف مش بالضرورة في قايمة الموديولات — بنبنيها من تعريف السجل نفسه */
     if (rk) {
       return {
@@ -709,7 +719,7 @@ function viewSell() {
   });
   h += '<div class="card tight">' + (list.length ? list.slice(0, LIST_LIMIT).map(function (r) {
     var dp = dayPriceOf(r.id), price = dp != null ? dp : num(r[m.price || st().price || 'price']);
-    return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '">' +
+    return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '" data-price="' + attr(price) + '">' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +
       '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ((m.qty || (m.fields || []).some(function (f) { return f && f.k === 'qty'; })) ? ' · متاح ' + arNum(num(r[st().qty || 'qty'])) : '') + '</div></div>' +
@@ -862,6 +872,48 @@ function lastSavedText() {
 
 /* ---------- الرسم ---------- */
 var _lastScroll = 0;
+/* ---------- الخدمات والأسعار (بتظهر بس لو المحل عنده قايمة خدمات) ---------- */
+function svcList() {
+  /* قايمة الخدمات: تعديلات صاحب المحل (DB) الأول، وإلا القايمة الجاية من domain.js */
+  var a = (DB.data && DB.data.services && DB.data.services.length) ? DB.data.services : ((D() || {}).services || []);
+  if (!a || !a.length) return [];
+  return a.filter(function (x) { return x && x.name; });
+}
+function svcActive() { return svcList().filter(function (x) { return x.on !== false; }); }
+function viewSvc() {
+  var a = svcList();
+  if (!a.length) return '';
+  var on = svcActive().length;
+  var cards = a.map(function (x, i) {
+    var off = x.on === false;
+    var media = x.img
+      ? '<img src="' + attr(x.img) + '" alt="' + attr(x.name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">'
+      : '<span style="font-size:22px;font-weight:800;color:var(--brand-d);opacity:.55">' + esc((x.name || '').charAt(0)) + '</span>';
+    return '<div class="card" style="padding:10px;opacity:' + (off ? '.55' : '1') + '">' +
+      '<div style="display:flex;gap:10px;align-items:center">' +
+      '<div style="flex:0 0 64px;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--brand-soft);display:flex;align-items:center;justify-content:center">' + media + '</div>' +
+      '<div style="flex:1;min-width:0">' +
+      '<div style="font-weight:800;font-size:14.5px">' + esc(x.name) + '</div>' +
+      '<div style="font-size:13px;color:var(--brand-d);font-weight:700;margin-top:2px">' + money(Number(x.price) || 0) + '</div>' +
+      (off ? '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">موقوفة</div>' : '') +
+      '</div>' +
+      '<button class="btn ' + (off ? 'soft' : '') + '" style="padding:8px 12px;font-size:12.5px" data-svc-toggle="' + i + '" type="button">' + (off ? 'تفعيل' : 'إيقاف') + '</button>' +
+      '</div></div>';
+  }).join('');
+  return '<div class="hintline mb8">' + arNum(on) + ' خدمة شغالة من ' + arNum(a.length) + ' — العميل بيختار منها في الأوردر والسعر بيتعبّى لوحده.</div>' + cards;
+}
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-svc-toggle]') : null;
+  if (!b) return;
+  if (!(DB.data.services && DB.data.services.length)) DB.data.services = svcList().map(function (x) { return Object.assign({}, x); });
+  var arr = DB.data.services;
+  var i = Number(b.getAttribute('data-svc-toggle'));
+  if (!arr[i]) return;
+  arr[i].on = arr[i].on === false;
+  try { save(); } catch (e2) { }
+  render(true);
+});
+
 function render(keep) {
   if (UI.locked) return;
   var s = DB.settings || {};
@@ -885,7 +937,11 @@ function render(keep) {
   if (tabs.length > 5) {
     var _more = tabs.filter(function (t) { return t.k === 'more'; })[0];
     var _rep = tabs.filter(function (t) { return t.k === 'sx' || t.k === 'reports'; })[0];
-    var _rest = tabs.filter(function (t) { return t.k !== 'more' && t.k !== 'sx' && t.k !== 'reports'; }).slice(0, _rep ? 3 : (_more ? 4 : 5));
+    var _svc = tabs.filter(function (t) { return t.k === 'svc'; })[0];
+    var _keep = (_rep ? 3 : (_more ? 4 : 5)) - (_svc ? 1 : 0);
+    var _rest = tabs.filter(function (t) { return t.k !== 'more' && t.k !== 'sx' && t.k !== 'reports' && t.k !== 'svc'; }).slice(0, _keep);
+    /* تاب الخدمات بياخد مكانه جنب الرئيسية قبل أي قص */
+    if (_svc) _rest.splice(1, 0, _svc);
     if (_rep) _rest.push(_rep);
     tabs = _more ? _rest.concat([_more]) : _rest;
   }
@@ -907,6 +963,7 @@ function render(keep) {
   else if (UI.tab === 'fnbrec' && typeof fnbRecipesView === 'function') v.innerHTML = fnbRecipesView();
   else if (UI.tab === 'sx' && typeof viewSx === 'function') v.innerHTML = viewSx();
   else if (UI.tab === 'risk' && typeof viewRisk === 'function') v.innerHTML = viewRisk();
+  else if (UI.tab === 'svc') v.innerHTML = viewSvc();
   else if (UI.tab === 'campaigns') v.innerHTML = viewCampaigns();
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
   else v.innerHTML = viewMore();
