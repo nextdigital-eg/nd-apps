@@ -313,13 +313,14 @@ function certHTML(studentId, rank, total) {
   var rows = '';
   DB.subjects.forEach(function (sub) {
     var r = subjectResult(studentId, sub.id, DB.school.term);
-    rows += '<tr><td>' + esc(sub.name) + '</td><td>' + ar(r.cwScore) + '</td><td>'
-      + (r.absent ? 'غائب' : ar(r.examScore)) + '</td><td><b>' + (r.absent ? '—' : ar(r.total)) + '</b></td><td>' + esc(r.grade) + '</td></tr>';
+    rows += r.absent
+      ? '<tr style="color:#94a3b8"><td>' + esc(sub.name) + '</td><td><span style="text-decoration:line-through">' + ar(r.cwScore) + '</span></td><td>غائب</td><td><b>—</b></td><td><span style="font-size:10px">مش محسوبة</span></td></tr>'
+      : '<tr><td>' + esc(sub.name) + '</td><td>' + ar(r.cwScore) + '</td><td>' + ar(r.examScore) + '</td><td><b>' + ar(r.total) + '</b></td><td>' + esc(r.grade) + '</td></tr>';
   });
   var lastEx = DB.exams.filter(function (e) { return e.classId === s.classId && e.term === DB.school.term && e.title.indexOf('آخر') >= 0; })[0];
   var lastExamDate = lastEx ? String(lastEx.date).slice(0, 7) : '';
   var t = total || studentTotals(studentId, DB.school.term);
-  var rankTxt = rank ? 'الترتيب: ' + ar(rank) + ' من ' + ar(classStudents(s.classId).length) : '';
+  var rankTxt = rank ? 'الترتيب في المجموع الكلي: ' + ar(rank) + ' من ' + ar(classStudents(s.classId).length) : '';
   return '<div class="cert">'
     + '<div class="head"><div style="font-size:11px;text-align:center;width:70px">وزارة التربية والتعليم<br>' + esc(DB.school.admin) + '</div>'
     + '<div class="t"><h1>' + esc(DB.school.name) + '</h1><div class="s">العام الدراسي ' + ar(DB.school.year) + ' — ' + (DB.school.term === 'term1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني') + '</div></div>'

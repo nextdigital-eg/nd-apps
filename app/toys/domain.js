@@ -86,7 +86,7 @@ window.DOMAIN = {
     "min": 6
    },
    {
-    "name": "عربية لعبة",
+    "name": "عربية لعبة (مقاس صغير وكبير)",
     "img": "../../assets/food/toys/car.jpg",
     "price": 180,
     "cost": 95,
@@ -94,28 +94,12 @@ window.DOMAIN = {
     "min": 7
    },
    {
-    "name": "عربية لعبة صغيرة",
-    "img": "../../assets/food/toys/car2.jpg",
-    "price": 120,
-    "cost": 60,
-    "qty": 25,
-    "min": 8
-   },
-   {
-    "name": "دبدوب",
+    "name": "دبدوب (٣ مقاسات)",
     "img": "../../assets/food/toys/teddy.jpg",
     "price": 220,
     "cost": 110,
     "qty": 18,
     "min": 6
-   },
-   {
-    "name": "دبدوب كبير",
-    "img": "../../assets/food/toys/teddy2.jpg",
-    "price": 350,
-    "cost": 190,
-    "qty": 12,
-    "min": 4
    },
    {
     "name": "عرايس",
@@ -172,6 +156,22 @@ window.DOMAIN = {
     "cost": 110,
     "qty": 20,
     "min": 6
+   },
+   {
+    "name": "صلصال",
+    "price": 35,
+    "cost": 20,
+    "qty": 25,
+    "min": 8,
+    "img": "../../assets/food/toys/clay.webp"
+   },
+   {
+    "name": "لعبة موسيقية",
+    "price": 75,
+    "cost": 45,
+    "qty": 15,
+    "min": 5,
+    "img": "../../assets/food/toys/xylophone.webp"
    }
   ],
   "payments": [
