@@ -1,7 +1,7 @@
 /* مدرسة برو — الموديول ٢: الحسابات العامة والأقساط (وبنية الاشتراكات) */
 'use strict';
 
-var MONEY = { tab: 'overview', filter: 'all', q: '' };
+var MONEY = { tab: 'overview', filter: 'all', q: '', cmonth: '' };
 
 /* ---------- حسابات مساعدة ---------- */
 function accById(id) { return (DB.accounts || []).filter(function (a) { return a.id === id; })[0] || { name: '—', type: '—', opening: 0 }; }
@@ -139,7 +139,9 @@ function moneyOverview() {
   h += '</div></div>';
   h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="m-new-inv">+ فاتورة جديدة</button>'
     + '<button class="btn" id="m-new-exp">+ مصروف</button>'
-    + '<button class="btn soft" id="m-collect">تحصيل دفعة</button></div></div>';
+    + '<button class="btn soft" id="m-collect">تحصيل دفعة</button></div>'
+    + '<div class="btn-row" style="margin-top:8px"><button class="btn soft" data-goto-tab="treasury">تقفيل الخزينة</button>'
+    + '<button class="btn soft" data-goto-tab="journal">ميزان المراجعة</button></div></div>';
   return h;
 }
 
@@ -214,9 +216,114 @@ function moneyInstallments() {
   return h;
 }
 
+
+/* ---------- تقفيل الخزينة وميزان المراجعة ---------- */
+function closeMonth() {
+  if (MONEY.cmonth) return MONEY.cmonth;
+  var ms = monthsList();
+  return ms.length ? ms[ms.length - 1] : todayISO().slice(0, 7);
+}
+function accFlows(id, month) {
+  var a = accById(id);
+  var open = num(a.opening || 0), inn = 0, out = 0;
+  (DB.payments || []).forEach(function (p) {
+    if (p.accountId !== id) return;
+    var m = String(p.date).slice(0, 7);
+    if (m < month) open += num(p.amount); else if (m === month) inn += num(p.amount);
+  });
+  (DB.expenses || []).forEach(function (e) {
+    if (e.accountId !== id) return;
+    var m = String(e.date).slice(0, 7);
+    if (m < month) open -= num(e.amount); else if (m === month) out += num(e.amount);
+  });
+  return { open: open, inn: inn, out: out, close: open + inn - out };
+}
+function closingOf(month) {
+  return (DB.closings || []).filter(function (c) { return c.month === month; })[0] || null;
+}
+function closingSection() {
+  var month = closeMonth();
+  var closed = closingOf(month);
+  var accs = moneyAccounts();
+  var h = '<div class="sec"><div class="sec-head"><h2>تقفيل الخزينة</h2>'
+    + (closed ? '<span class="tag ok">مقفّل</span>' : '<span class="hint">لسه مفتوح</span>') + '</div>'
+    + '<div class="field"><label>شهر التقفيل</label>'
+    + '<button type="button" class="btn block" id="m-cmonth-btn" style="justify-content:space-between"><span>' + monthArFull(month) + '</span><span style="opacity:.6">تغيير</span></button>'
+    + '<input type="month" id="m-cmonth" data-arskip="1" value="' + month + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div>'
+    + '<div class="card tight" style="margin-top:10px">';
+  var tO = 0, tI = 0, tX = 0, tC = 0;
+  accs.forEach(function (a) {
+    var f = accFlows(a.id, month);
+    tO += f.open; tI += f.inn; tX += f.out; tC += f.close;
+    h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(a.type.slice(0, 2)) + '</span>'
+      + '<span class="grow"><span class="nm">' + esc(a.name) + '</span>'
+      + '<span class="sub">افتتاحي ' + money(f.open) + ' · دخل ' + money(f.inn) + ' · خرج ' + money(f.out) + '</span></span>'
+      + '<span class="end">' + money(f.close) + '</span></div>';
+  });
+  h += '<div class="list-row" style="cursor:default;background:var(--brand-soft)"><span class="av">Σ</span>'
+    + '<span class="grow"><span class="nm">الإجمالي</span>'
+    + '<span class="sub">افتتاحي ' + money(tO) + ' · دخل ' + money(tI) + ' · خرج ' + money(tX) + '</span></span>'
+    + '<span class="end">' + money(tC) + '</span></div></div>';
+  h += '<div class="btn-row" style="margin-top:10px">'
+    + (closed
+      ? '<button class="btn soft" id="m-reopen">فتح الشهر تاني</button>'
+      : '<button class="btn primary" id="m-close">تقفيل ' + monthAr(month) + '</button>')
+    + '</div>';
+  if (closed) h += '<div class="note">اتقفل في ' + fullDateAr(String(closed.at).slice(0, 10)) + ' برصيد ختامي ' + money(closed.total) + '. أي حركة جديدة بتتحسب على الشهر اللي بعده.</div>';
+  h += '</div>';
+  var prev = (DB.closings || []).slice().sort(function (a, b) { return a.month < b.month ? 1 : -1; });
+  if (prev.length) {
+    h += '<div class="sec"><div class="sec-head"><h2>تقفيلات سابقة</h2><span class="hint">' + ar(prev.length) + '</span></div><div class="card tight">';
+    prev.forEach(function (c) {
+      h += '<div class="list-row" style="cursor:default"><span class="av">✓</span>'
+        + '<span class="grow"><span class="nm">' + monthArFull(c.month) + '</span>'
+        + '<span class="sub">' + ar(c.moves) + ' حركة · اتقفل ' + fullDateAr(String(c.at).slice(0, 10)) + '</span></span>'
+        + '<span class="end">' + money(c.total) + '</span></div>';
+    });
+    h += '</div></div>';
+  }
+  return h;
+}
+
+function trialRows() {
+  var rows = [];
+  var openTotal = 0;
+  moneyAccounts().forEach(function (a) {
+    var inn = 0, out = 0;
+    (DB.payments || []).forEach(function (p) { if (p.accountId === a.id) inn += num(p.amount); });
+    (DB.expenses || []).forEach(function (e) { if (e.accountId === a.id) out += num(e.amount); });
+    openTotal += num(a.opening || 0);
+    var bal = num(a.opening || 0) + inn - out;
+    rows.push({ name: a.name, dr: inn + Math.max(0, num(a.opening || 0)), cr: out + Math.max(0, -num(a.opening || 0)), bal: bal, side: bal >= 0 ? 'مدين' : 'دائن' });
+  });
+  var rev = 0, exp = 0;
+  (DB.payments || []).forEach(function (p) { rev += num(p.amount); });
+  (DB.expenses || []).forEach(function (e) { exp += num(e.amount); });
+  rows.push({ name: 'إيرادات المصروفات الدراسية', dr: 0, cr: rev, bal: rev, side: 'دائن' });
+  rows.push({ name: 'مصروفات التشغيل', dr: exp, cr: 0, bal: exp, side: 'مدين' });
+  rows.push({ name: 'أرصدة افتتاحية / رأس المال', dr: 0, cr: openTotal, bal: openTotal, side: 'دائن' });
+  return rows;
+}
+function trialSection() {
+  var rows = trialRows();
+  var td = rows.reduce(function (a, r) { return a + r.dr; }, 0);
+  var tc = rows.reduce(function (a, r) { return a + r.cr; }, 0);
+  var diff = Math.round((td - tc) * 100) / 100;
+  var h = '<div class="sec"><div class="sec-head"><h2>ميزان المراجعة</h2>'
+    + (diff === 0 ? '<span class="tag ok">متوازن</span>' : '<span class="tag bad">فرق ' + money(Math.abs(diff)) + '</span>') + '</div>'
+    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    h += '<tr><td>' + esc(r.name) + '</td><td class="num">' + money(r.dr) + '</td><td class="num">' + money(r.cr) + '</td></tr>';
+  });
+  h += '</tbody><tfoot><tr><th>الإجمالي</th><th class="num">' + money(td) + '</th><th class="num">' + money(tc) + '</th></tr></tfoot></table></div></div>';
+  h += '<div class="note">' + (diff === 0 ? 'المدين يساوي الدائن — الدفاتر مظبوطة.' : 'في فرق ' + money(Math.abs(diff)) + ' محتاج مراجعة قيود.') + ' الأرقام محسوبة من كل التحصيلات والمصروفات والأرصدة الافتتاحية.</div></div>';
+  return h;
+}
+
 function moneyTreasury() {
   var accs = moneyAccounts();
-  var h = '<div class="sec"><div class="stat-grid">';
+  var h = closingSection();
+  h += '<div class="sec"><div class="stat-grid">';
   accs.forEach(function (a) { h += stat(a.name, money(accBalance(a.id))); });
   h += '</div></div>';
 
@@ -275,7 +382,8 @@ function moneyJournal() {
     rows.push({ date: e.date, desc: e.desc, dr: 'مصروفات التشغيل — ' + e.category, cr: accById(e.accountId).name, amount: num(e.amount), ref: e.no });
   });
   rows.sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
-  var h = '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
+  var h = trialSection();
+  h += '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
     + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المبلغ</th></tr></thead><tbody>';
   rows.slice(0, 80).forEach(function (r) {
     h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '</td><td>' + esc(r.dr) + '</td><td>' + esc(r.cr) + '</td><td class="num">' + money(r.amount) + '</td></tr>';
@@ -344,6 +452,31 @@ function bindMoney() {
   if ($('#m-new-inv')) $('#m-new-inv').onclick = newInvoiceSheet;
   if ($('#m-new-exp')) $('#m-new-exp').onclick = newExpenseSheet;
   if ($('#m-collect')) $('#m-collect').onclick = function () { collectSheet(null); };
+  $$('[data-goto-tab]').forEach(function (b) { b.onclick = function () { MONEY.tab = b.getAttribute('data-goto-tab'); renderMoney(); }; });
+  var cm = $('#m-cmonth');
+  if (cm) cm.onchange = function () { MONEY.cmonth = this.value; renderMoney(); };
+  var cmb = $('#m-cmonth-btn');
+  if (cmb && cm) cmb.onclick = function () { try { cm.showPicker(); } catch (e) { cm.style.pointerEvents = 'auto'; cm.focus(); cm.click(); } };
+  var cl = $('#m-close');
+  if (cl) cl.onclick = function () {
+    var month = closeMonth();
+    var accs = moneyAccounts();
+    var total = accs.reduce(function (a, x) { return a + accFlows(x.id, month).close; }, 0);
+    var moves = (DB.payments || []).filter(function (p) { return String(p.date).slice(0, 7) === month; }).length
+      + (DB.expenses || []).filter(function (e) { return String(e.date).slice(0, 7) === month; }).length;
+    DB.closings = DB.closings || [];
+    DB.closings.push({ id: 'cl-' + (DB.closings.length + 1), month: month, total: total, moves: moves, at: new Date().toISOString(),
+      accounts: accs.map(function (x) { var f = accFlows(x.id, month); return { id: x.id, open: f.open, inn: f.inn, out: f.out, close: f.close }; }) });
+    save();
+    toast('اتقفل شهر ' + monthAr(month) + ' برصيد ' + money(total));
+    renderMoney();
+  };
+  var ro = $('#m-reopen');
+  if (ro) ro.onclick = function () {
+    var month = closeMonth();
+    DB.closings = (DB.closings || []).filter(function (c) { return c.month !== month; });
+    save(); toast('اتفتح شهر ' + monthAr(month) + ' تاني'); renderMoney();
+  };
 }
 
 /* ---------- فاتورة: التفاصيل والتحصيل ---------- */
