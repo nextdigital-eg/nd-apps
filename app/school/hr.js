@@ -64,8 +64,10 @@ function hrToday() {
     + stat('غايب', ar(absent))
     + stat('متأخر', ar(late))
     + '</div></div>';
-  h += '<div class="sec"><div class="field"><label>تاريخ اليوم</label><input type="date" id="hr-date" value="' + date + '">'
-    + '<div class="hintline">' + fullDateAr(date) + '</div></div></div>';
+  h += '<div class="sec"><div class="field"><label>تاريخ اليوم</label>'
+    + '<button type="button" class="btn block" id="hr-date-btn" style="justify-content:space-between">'
+    + '<span>' + fullDateAr(date) + '</span><span style="opacity:.6">تغيير</span></button>'
+    + '<input type="date" id="hr-date" value="' + date + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>حضور ' + fullDateAr(date) + '</h2><span class="hint">دوس على الزرار</span></div><div class="card tight">';
   list.forEach(function (e) {
     var a = attOf(e.id, date);
@@ -106,7 +108,8 @@ function hrPayroll() {
     h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(r.emp.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(r.emp.name) + '</span>'
       + '<span class="sub">' + esc(r.emp.job) + ' · أساسي ' + money(r.base) + ' · بدل ' + money(r.allow) + '</span>'
-      + '<span class="sub">غياب ' + ar(r.abs) + ' يوم · خصم ' + money(r.ded) + ' · <b style="color:#0f172a">الصافي ' + money(r.net) + '</b></span></span>'
+      + '<span class="sub">غياب ' + ar(r.abs) + ' يوم · خصم ' + money(r.ded) + '</span>'
+      + '<span class="sub" style="color:#0f172a;font-weight:800">الصافي: <span style="white-space:nowrap">' + money(r.net) + '</span></span></span>'
       + '<button class="btn sm soft" data-pay="' + r.emp.id + '">تفاصيل</button></div>';
   });
   h += '</div></div>';
@@ -130,6 +133,10 @@ function hrStaff() {
 function bindHR() {
   var d = $('#hr-date');
   if (d) d.onchange = function () { HR.date = this.value; renderHR(); };
+  var db = $('#hr-date-btn');
+  if (db && d) db.onclick = function () {
+    try { d.showPicker(); } catch (e) { d.style.pointerEvents = 'auto'; d.focus(); d.click(); }
+  };
   var mSel = $('#hr-month'), ySel = $('#hr-year');
   if (mSel) mSel.onchange = function () { HR.month = ($('#hr-year') ? $('#hr-year').value : hrMonth().split('-')[0]) + '-' + this.value; renderHR(); };
   if (ySel) ySel.onchange = function () { HR.month = this.value + '-' + ($('#hr-month') ? $('#hr-month').value : hrMonth().split('-')[1]); renderHR(); };

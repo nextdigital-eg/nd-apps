@@ -14,7 +14,7 @@ html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;
-  font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
   -webkit-tap-highlight-color:transparent;
   padding-bottom:calc(var(--tabpad) + env(safe-area-inset-bottom,0px));
 }
