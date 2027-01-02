@@ -274,6 +274,74 @@
      "img": "assets/food/restaurant/can.jpg"
     }
    ]
+  },
+  "clothes": {
+   "name": "ملابس",
+   "slug": "clothes",
+   "app": "app/clothes/",
+   "hero": "assets/hero/clothes.jpg",
+   "items": [
+    {
+     "name": "تيشيرت قطن أبيض",
+     "price": 350,
+     "img": "assets/food/clothes/tshirt.jpg"
+    },
+    {
+     "name": "قميص بولو",
+     "price": 450,
+     "img": "assets/food/clothes/polo.jpg"
+    },
+    {
+     "name": "بنطلون جينز",
+     "price": 650,
+     "img": "assets/food/clothes/jeans.jpg"
+    },
+    {
+     "name": "بنطلون قماش",
+     "price": 520,
+     "img": "assets/food/clothes/trousers.jpg"
+    },
+    {
+     "name": "فستان سواريه",
+     "price": 950,
+     "img": "assets/food/clothes/dress.jpg"
+    },
+    {
+     "name": "جاكيت جينز",
+     "price": 780,
+     "img": "assets/food/clothes/jacket.jpg"
+    },
+    {
+     "name": "بلوفر صوف",
+     "price": 420,
+     "img": "assets/food/clothes/sweater.jpg"
+    },
+    {
+     "name": "جيبة سواريه",
+     "price": 480,
+     "img": "assets/food/clothes/skirt-red.jpg"
+    },
+    {
+     "name": "جيبة كلاسيك",
+     "price": 390,
+     "img": "assets/food/clothes/skirt-black.jpg"
+    },
+    {
+     "name": "بيجامة قطن",
+     "price": 300,
+     "img": "assets/food/clothes/pajama.jpg"
+    },
+    {
+     "name": "حزام جلد",
+     "price": 220,
+     "img": "assets/food/clothes/belt.jpg"
+    },
+    {
+     "name": "كاب قطن",
+     "price": 150,
+     "img": "assets/food/clothes/cap.jpg"
+    }
+   ]
   }
  }
 }
