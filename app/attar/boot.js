@@ -44,7 +44,8 @@ function openApp() {
 function startApp() {
   hideLock();
   if (typeof usersOn === 'function' && usersOn() && !currentUser()) { userPickSheet(); return; }
-  if (!UI.tab) UI.tab = 'store';
+  /* الديمو يفتح على المتجر أول مرة — بعد كده العميل بيتنقّل عادي */
+  if (!UI._opened) { UI._opened = 1; UI.tab = 'store'; }
   render();
 }
 function readFields(mod) {
