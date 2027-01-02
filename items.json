@@ -1036,6 +1036,10 @@
      "img": "assets/food/sports/dumbbell.jpg"
     },
     {
+     "name": "دمبل ألومنيوم ٥ كيلو",
+     "price": 450
+    },
+    {
      "name": "حبل نط",
      "price": 90,
      "img": "assets/food/sports/jump_rope.jpg"
@@ -1059,6 +1063,10 @@
      "name": "عجلة تمرين بطن",
      "price": 320,
      "img": "assets/food/sports/ab_wheel.jpg"
+    },
+    {
+     "name": "أوزان كاحل",
+     "price": 210
     },
     {
      "name": "كيتل بيل ٨ كيلو",
