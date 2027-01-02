@@ -1,3 +1,5 @@
+/* رقم جاي من money() لاتيني سايبه لاتيني — العربي للعدادات بس */
+function numText(v){ var t = String(v == null ? '' : v); return /[0-9]/.test(t) ? t : arNum(t); }
 /* ===== واجهات المصنع v2 — من نفس الكود لكل مجال ===== */
 function recWord(n) {
   var u = D().units || { one: 'سجل', many: 'سجلات' };
@@ -592,7 +594,7 @@ function viewHome() {
   if (hasShift() && !shiftOpen() && !(typeof licCanWrite === 'function' && !licCanWrite())) alerts.push({ t: 'الوردية مقفولة', n: 0, act: 'shift-open', tone: 'noshow' });
   if (alerts.length) {
     h += '<div class="alert-row">' + alerts.map(function (a) {
-      var inner = '<span class="st ' + a.tone + '">' + esc(a.t) + '</span>' + (a.n ? '<b class="mono chip-n">' + arNum(a.n) + '</b>' : '');
+      var inner = '<span class="st ' + a.tone + '">' + esc(a.t) + '</span>' + (a.n ? '<b class="mono chip-n">' + numText(a.n) + '</b>' : '');
       return a.act
         ? '<button class="alert-chip" data-a="' + attr(a.act) + '" type="button">' + inner + '</button>'
         : '<button class="alert-chip" data-a="tab" data-tab="' + attr(a.tab) + '" type="button">' + inner + '</button>';
