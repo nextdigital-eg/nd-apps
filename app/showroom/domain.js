@@ -180,15 +180,16 @@ window.DOMAIN = {
    ],
    "discount": [
     {
-     "car": "تويوتا كورولا 2022",
-     "sales": "أحمد",
-     "list": 880000,
-     "after": 860000,
-     "status": "اتطلب",
-     "price": 20000,
-     "daysAgo": 0
+      "car": "تويوتا كورولا 2022",
+      "sales": "أحمد",
+      "list": 880000,
+      "after": 860000,
+      "status": "اتطلب",
+      "price": 20000,
+      "daysAgo": 0,
+      "owner": "أ. مروة عبد العال"
     }
-   ],
+  ],
    "age": [
     {
      "name": "تويوتا كورولا ٢٠٢٢",
@@ -211,15 +212,16 @@ window.DOMAIN = {
    ],
    "installments": [
     {
-     "r": 0,
-     "car": "تويوتا كورولا 2022",
-     "plan": "تقسيط بنكي",
-     "price": 15000,
-     "everyMonths": 1,
-     "inDays": 5,
-     "visits": 3
+      "r": 0,
+      "car": "تويوتا كورولا 2022",
+      "plan": "تقسيط بنكي",
+      "price": 15000,
+      "everyMonths": 1,
+      "inDays": 5,
+      "visits": 3,
+      "owner": "أ. مروة عبد العال"
     }
-   ],
+  ],
    "tradein": [
     {
      "cname": "أ. محمود",
