@@ -75,42 +75,42 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/poultry/py_chicken.jpg",
     "name": "فراخ بيضاء كيلو",
     "price": 95,
     "cost": 74,
     "qty": 60,
     "min": 20
    },
-   {
+   { "img": "../../assets/cat/poultry/py_baladi.jpg",
     "name": "فراخ بلدي كيلو",
     "price": 165,
     "cost": 135,
     "qty": 25,
     "min": 8
    },
-   {
+   { "img": "../../assets/cat/poultry/py_eggred.jpg",
     "name": "بيض أحمر طبق",
     "price": 165,
     "cost": 145,
     "qty": 30,
     "min": 10
    },
-   {
+   { "img": "../../assets/cat/poultry/py_eggwhite.jpg",
     "name": "بيض أبيض طبق",
     "price": 155,
     "cost": 138,
     "qty": 28,
     "min": 10
    },
-   {
+   { "img": "../../assets/cat/poultry/py_chicks.jpg",
     "name": "كتاكيت عمر يوم",
     "price": 22,
     "cost": 17,
     "qty": 200,
     "min": 50
    },
-   {
+   { "img": "../../assets/cat/poultry/py_feed.jpg",
     "name": "علف نامي شيكارة",
     "price": 850,
     "cost": 760,
@@ -124,11 +124,11 @@ window.DOMAIN = {
     "qty": 9,
     "min": 4
    },
-   {
+   { "img": "../../assets/cat/poultry/py_frozen.jpg",
     "name": "فراخ مجمدة كرتونة",
     "price": 1450,
     "cost": 1280,
-    "qty": 0,
+    "qty": 15,
     "min": 3
    }
   ],
