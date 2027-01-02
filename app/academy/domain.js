@@ -8,20 +8,20 @@ window.DOMAIN = {
  "brandSoft": "#dcfce7",
  "hero": "../../assets/sectors/academy/hero.jpg",
  "units": {
-  "one": "لاعب",
-  "two": "لاعبين",
-  "many": "لاعبين"
+  "one": "طالب",
+  "two": "طلاب",
+  "many": "طلاب"
  },
  "record": {
   "key": "trainees",
-  "label": "اللاعبين",
-  "one": "لاعب",
+  "label": "الطلاب",
+  "one": "طالب",
   "title": "name",
   "sub": "phone",
   "fields": [
    {
     "k": "name",
-    "label": "اسم اللاعب",
+    "label": "اسم الطالب",
     "type": "text",
     "req": true
    },
