@@ -881,6 +881,152 @@
      "img": "assets/food/stationery/eraser.jpg"
     }
    ]
+  },
+  "sandwiches": {
+   "name": "ساندوتشات برو",
+   "slug": "sandwiches",
+   "app": "app/sandwiches/",
+   "hero": "assets/hero/sandwiches.jpg",
+   "items": [
+    {
+     "name": "ساندوتش فلافل",
+     "price": 20,
+     "img": "assets/food/sandwiches/sandwich_falafel.jpg"
+    },
+    {
+     "name": "ساندوتش شاورما",
+     "price": 75,
+     "img": "assets/food/sandwiches/sandwich_shawarma.jpg"
+    },
+    {
+     "name": "ساندوتش كبدة",
+     "price": 45
+    },
+    {
+     "name": "ساندوتش سجق",
+     "price": 40,
+     "img": "assets/food/sandwiches/sandwich_sausage.jpg"
+    },
+    {
+     "name": "برجر لحم",
+     "price": 90,
+     "img": "assets/food/sandwiches/beef_burger.jpg"
+    },
+    {
+     "name": "بطاطس مقلية",
+     "price": 35,
+     "img": "assets/food/sandwiches/french_fries.jpg"
+    },
+    {
+     "name": "عصير مانجا",
+     "price": 30,
+     "img": "assets/food/sandwiches/mango_juice.jpg"
+    },
+    {
+     "name": "مياه ٦٠٠ مل",
+     "price": 10,
+     "img": "assets/food/sandwiches/small_water_600ml.jpg"
+    },
+    {
+     "name": "سلطة صغيرة",
+     "price": 25,
+     "img": "assets/food/sandwiches/small_salad.jpg"
+    }
+   ]
+  },
+  "bakery": {
+   "name": "مخبز برو",
+   "slug": "bakery",
+   "app": "app/bakery/",
+   "hero": "assets/hero/bakery.jpg",
+   "items": [
+    {
+     "name": "عيش بلدي",
+     "price": 2,
+     "img": "assets/food/bakery/baladi_bread.jpg"
+    },
+    {
+     "name": "عيش فينو",
+     "price": 3,
+     "img": "assets/food/bakery/fino_bread.jpg"
+    },
+    {
+     "name": "كرواسون سادة",
+     "price": 12,
+     "img": "assets/food/bakery/plain_croissant.jpg"
+    },
+    {
+     "name": "كيك شوكولاتة",
+     "price": 95,
+     "img": "assets/food/bakery/chocolate_cake.jpg"
+    },
+    {
+     "name": "بسكويت برتقال",
+     "price": 45,
+     "img": "assets/food/bakery/orange_biscuits.jpg"
+    },
+    {
+     "name": "تورتة فراولة",
+     "price": 260,
+     "img": "assets/food/bakery/strawberry_cake.jpg"
+    },
+    {
+     "name": "كحك عجوة",
+     "price": 180
+    },
+    {
+     "name": "بيتيفور مشكل",
+     "price": 150,
+     "img": "assets/food/bakery/mixed_petit_four.jpg"
+    }
+   ]
+  },
+  "fish": {
+   "name": "أسماك برو",
+   "slug": "fish",
+   "app": "app/fish/",
+   "hero": "assets/hero/fish.jpg",
+   "items": [
+    {
+     "name": "بلطي",
+     "price": 85,
+     "img": "assets/food/fish/tilapia.jpg"
+    },
+    {
+     "name": "بوري",
+     "price": 140
+    },
+    {
+     "name": "قاروص",
+     "price": 190,
+     "img": "assets/food/fish/sea_bass.jpg"
+    },
+    {
+     "name": "جمبري وسط",
+     "price": 380,
+     "img": "assets/food/fish/medium_shrimp.jpg"
+    },
+    {
+     "name": "سبيط",
+     "price": 260,
+     "img": "assets/food/fish/squid.jpg"
+    },
+    {
+     "name": "كاليماري",
+     "price": 220,
+     "img": "assets/food/fish/calamari.jpg"
+    },
+    {
+     "name": "سردين",
+     "price": 90,
+     "img": "assets/food/fish/sardines.jpg"
+    },
+    {
+     "name": "ماكريل",
+     "price": 120,
+     "img": "assets/food/fish/mackerel.jpg"
+    }
+   ]
   }
  }
 }
