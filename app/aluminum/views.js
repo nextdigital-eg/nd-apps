@@ -629,7 +629,30 @@ function viewHomeSingle(m) {
 /* ---------- تاب البيع السريع ----------
    للجزار/السمك/الفراخ: البيع طول اليوم بالكيلو، مش جوه سجل الصنف. */
 function viewSell() {
-  var m = MODS()[0];
+    /* شاشة البيع لازم تبيع من موديول الأصناف — مش من أول موديول في القايمة
+     (كانت بتفتح على الموردين/الخلطات فالسعر يطلع فاضي والبيع يتوقف) */
+  var m = (function () {
+    var ms = MODS() || [];
+    var rec0 = (typeof D === 'function' && D().record) ? D().record : {};
+    var rk = rec0.key || '';
+    var hit = rk ? ms.filter(function (x) { return x.k === rk; })[0] : null;
+    if (hit) return hit;
+    /* الأصناف مش بالضرورة في قايمة الموديولات — بنبنيها من تعريف السجل نفسه */
+    if (rk) {
+      return {
+        k: rk,
+        t: 'stock',
+        label: rec0.label || 'الأصناف',
+        one: rec0.one || 'صنف',
+        title: rec0.title || 'name',
+        fields: rec0.fields || (typeof fields === 'function' ? fields() : []),
+        price: (typeof st === 'function' && st().price) || 'price',
+        qty: (typeof st === 'function' && st().qty) || 'qty'
+      };
+    }
+    var stk = ms.filter(function (x) { return typeof isStockMod === 'function' && isStockMod(x); })[0];
+    return stk || ms[0];
+  })();
   var q = (UI.sellQ || '').trim().toLowerCase();
   var list = mrecs(m.k).filter(function (r) {
     if (!q) return true;
