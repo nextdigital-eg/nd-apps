@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "tires",
- "name": "إطارات برو",
+ "name": "Omnex Tires",
  "demoName": "إطارات الأمانة",
  "sub": "إطارات وترصيص وميزان — مخزون ومقاسات وطلبات من الموبايل",
  "brand": "#334155",
@@ -258,7 +258,8 @@ window.DOMAIN = {
      "price": 300,
      "issue": "ترصيص"
     }
-   ]
+   ],
+   "short": "تركيب"
   },
   {
    "k": "purchases",
@@ -275,7 +276,8 @@ window.DOMAIN = {
     "n",
     "b",
     "g"
-   ]
+   ],
+   "short": "توريد"
   },
   {
    "k": "suppliers",
@@ -300,14 +302,16 @@ window.DOMAIN = {
      "label": "الماركات",
      "type": "text"
     }
-   ]
+   ],
+   "short": "موردين"
   },
   {
    "k": "stocktake",
    "t": "list",
    "label": "جرد",
    "one": "جرد",
-   "title": "name"
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
