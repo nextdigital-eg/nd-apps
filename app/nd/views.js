@@ -653,13 +653,19 @@ function viewSell() {
     var hit = rk ? ms.filter(function (x) { return x.k === rk; })[0] : null;
     /* الموديول الأساسي بيتاخد بس لو فيه سعر فعلي — غير كده (زي مغسلة سيارات: العميل مش خدمة)
        بندوّر على موديول بأسعار حقيقية ونبيع منه */
+    /* تاب البيع بيعرض أصناف تتباع — مش سجلات أوردرات/مبيعات/حجوزات */
+    function _sellable(x) {
+      if (!x) return false;
+      var t = String(x.t || '').toLowerCase();
+      return t !== 'orders' && t !== 'sales' && t !== 'invoices' && t !== 'bookings' && t !== 'order';
+    }
     function _hasPrices(x) {
       if (!x) return false;
       var pk = x.price || (typeof st === 'function' && st().price) || 'price';
       return mrecs(x.k).some(function (r) { return num(r[pk]) > 0; });
     }
-    if (hit && _hasPrices(hit)) return hit;
-    var _priced = ms.filter(_hasPrices);
+    if (hit && _sellable(hit) && _hasPrices(hit)) return hit;
+    var _priced = ms.filter(function (x) { return _sellable(x) && _hasPrices(x); });
     var _pref = _priced.filter(function (x) { return x.t === 'stock' || x.t === 'list' || x.t === 'part'; })[0] || _priced[0];
     if (_pref) return _pref;
     if (hit) return hit;
