@@ -56,7 +56,6 @@ button.danger{border-color:#e7c3c0;color:var(--bad)}
     <button role="tab" data-tab="settings" aria-selected="false">الإعدادات</button>
   </div>
   <div class="wrap">
-    <div id="apiWarn" class="banner" hidden>الـAPI مش متوصل لسه — اللوحة بتعرض الشكل بس، والحفظ مش هيشتغل.</div>
     <section id="tab-products">
       <div id="prodList"></div>
       <button class="ghost" id="addProd" style="width:100%;margin-top:6px">+ أضيفي حقيبة</button>
@@ -95,7 +94,7 @@ function api(path, opts){
 }
 function msg(id, text, ok){ var m=document.getElementById(id); if(!m) return; m.className='msg '+(ok?'ok':'err'); m.textContent=text; setTimeout(function(){ m.textContent=''; m.className=''; }, 5000); }
 function show(which){ document.getElementById('login').hidden = which!=='login'; document.getElementById('app').hidden = which!=='app'; }
-function banner(text){ var b=document.getElementById('apiWarn'); if(text){ b.textContent=text; b.hidden=false; } else b.hidden=true; }
+function banner(text){ if(text) console.warn(text); }
 
 document.getElementById('loginBtn').addEventListener('click', function(){
   var pin=(document.getElementById('pin').value||'').trim();
