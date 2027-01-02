@@ -64,6 +64,28 @@ window.DOMAIN = {
     "k": "exp",
     "label": "تاريخ الانتهاء",
     "type": "date"
+   },
+   {
+    "k": "weight",
+    "label": "الوزن/المقاس",
+    "type": "text"
+   },
+   {
+    "k": "whole",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "brandFree",
+    "label": "النوع الفرعي",
+    "type": "select",
+    "options": [
+     "كلاب",
+     "قطط",
+     "طيور",
+     "أسماك"
+    ]
    }
   ]
  },
@@ -94,7 +116,10 @@ window.DOMAIN = {
     "cost": 165,
     "qty": 24,
     "min": 8,
-    "inDays": 400
+    "inDays": 400,
+    "weight": "١ كجم",
+    "whole": 187,
+    "brandFree": "كلاب"
    },
    {
     "name": "أكل كلاب جاف ٣ كجم",
@@ -103,7 +128,10 @@ window.DOMAIN = {
     "cost": 380,
     "qty": 12,
     "min": 5,
-    "inDays": 500
+    "inDays": 500,
+    "weight": "٤٠٠ جم",
+    "whole": 408,
+    "brandFree": "قطط"
    },
    {
     "name": "أكل رطب قطط — علبة",
@@ -112,7 +140,10 @@ window.DOMAIN = {
     "cost": 32,
     "qty": 60,
     "min": 20,
-    "inDays": 300
+    "inDays": 300,
+    "weight": "٢ كجم",
+    "whole": 38,
+    "brandFree": "طيور"
    },
    {
     "name": "رمل قطط ٥ كجم",
@@ -121,7 +152,10 @@ window.DOMAIN = {
     "cost": 95,
     "qty": 18,
     "min": 6,
-    "inDays": 700
+    "inDays": 700,
+    "weight": "٥ كجم",
+    "whole": 110,
+    "brandFree": "أسماك"
    },
    {
     "name": "شامبو كلاب",
@@ -130,7 +164,10 @@ window.DOMAIN = {
     "cost": 110,
     "qty": 9,
     "min": 4,
-    "inDays": 600
+    "inDays": 600,
+    "weight": "١.٥ كجم",
+    "whole": 136,
+    "brandFree": "قطط"
    },
    {
     "name": "طوق ضد البراغيث",
@@ -139,7 +176,10 @@ window.DOMAIN = {
     "cost": 60,
     "qty": 15,
     "min": 5,
-    "inDays": 500
+    "inDays": 500,
+    "weight": "١ كجم",
+    "whole": 81,
+    "brandFree": "كلاب"
    },
    {
     "name": "لعبة كرة للقطط",
@@ -148,7 +188,10 @@ window.DOMAIN = {
     "cost": 30,
     "qty": 22,
     "min": 8,
-    "inDays": 900
+    "inDays": 900,
+    "weight": "٤٠٠ جم",
+    "whole": 47,
+    "brandFree": "قطط"
    },
    {
     "name": "قفص نقل صغير",
@@ -157,7 +200,10 @@ window.DOMAIN = {
     "cost": 250,
     "qty": 4,
     "min": 2,
-    "inDays": 1200
+    "inDays": 1200,
+    "weight": "٢ كجم",
+    "whole": 298,
+    "brandFree": "طيور"
    }
   ],
   "payments": [
@@ -301,6 +347,26 @@ window.DOMAIN = {
      "kind": "شامبو وأدوية",
      "terms": "كاش"
     }
+   ],
+   "rx": [
+    {
+     "pet": "لولو",
+     "med": "مضاد حيوي",
+     "dose": "½ قرص مرتين",
+     "days": 5
+    },
+    {
+     "pet": "سيمبا",
+     "med": "قطرة عين",
+     "dose": "قطرة ٣ مرات",
+     "days": 7
+    },
+    {
+     "pet": "كوكو",
+     "med": "فيتامين",
+     "dose": "٥ نقط في الماء",
+     "days": 10
+    }
    ]
   }
  },
@@ -324,7 +390,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "سعر الخدمة",
-   "wa": "أهلاً {name}، ميعاد {pet} النهاردة {time} لـ {service}. — {shop}"
+   "wa": "أهلاً {name}، ميعاد {pet} النهاردة {time} لـ {service}. — {shop}",
+   "short": "مواعيد"
   },
   {
    "k": "pets",
@@ -368,7 +435,8 @@ window.DOMAIN = {
      "k": "notes",
      "label": "ملاحظات"
     }
-   ]
+   ],
+   "short": "حيوانات"
   },
   {
    "k": "vaccines",
@@ -396,7 +464,9 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "سعر التطعيم",
-   "wa": "أهلاً {name}، تطعيم {pet} مستحق {date}. — {shop}"
+   "wa": "أهلاً {name}، تطعيم {pet} مستحق {date}. — {shop}",
+   "short": "تطعيمات",
+   "nav": false
   },
   {
    "k": "suppliers",
@@ -424,13 +494,45 @@ window.DOMAIN = {
      "k": "terms",
      "label": "السداد"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "موردين"
+  },
+  {
+   "k": "rx",
+   "t": "list",
+   "label": "الروشتات",
+   "one": "روشتة",
+   "nav": false,
+   "fields": [
+    {
+     "k": "pet",
+     "label": "الحيوان",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "med",
+     "label": "الدواء",
+     "type": "text"
+    },
+    {
+     "k": "dose",
+     "label": "الجرعة",
+     "type": "text"
+    },
+    {
+     "k": "days",
+     "label": "لمدة (يوم)",
+     "type": "num"
+    }
+   ],
+   "short": "روشتات"
   }
  ],
  "tabs": [
   "appts",
-  "pets",
-  "vaccines"
+  "pets"
  ],
  "sellTab": true
 };
