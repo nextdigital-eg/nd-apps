@@ -1,19 +1,12 @@
 window.DOMAIN = {
  "slug": "aluminum",
- "name": "ألومنيوم برو",
+ "name": "Omnex Aluminum",
  "demoName": "ألومنيوم الأمانة",
  "sub": "ورشة ألومنيوم ومطابخ — مقاسات وتركيب ومخزون من الموبايل",
  "brand": "#475569",
  "brandDark": "#334155",
  "brandSoft": "#e2e8f0",
- "hero": "../../assets/hero/aluminum.jpg",
- "cats": [
-  { "k": "kitchens", "label": "مطابخ", "img": "../../assets/cat/aluminum/kitchens.jpg" },
-  { "k": "windows", "label": "شبابيك", "img": "../../assets/cat/aluminum/windows.jpg" },
-  { "k": "doors", "label": "أبواب", "img": "../../assets/cat/aluminum/doors.jpg" },
-  { "k": "balcony", "label": "بلكونات", "img": "../../assets/cat/aluminum/balcony.jpg" },
-  { "k": "install", "label": "تركيب وورشة", "img": "../../assets/cat/aluminum/install.jpg" }
- ],
+ "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -77,6 +70,44 @@ window.DOMAIN = {
     "label": "قيمة الأوردر",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "profile",
+    "label": "نوع القطاع",
+    "type": "select",
+    "options": [
+     "ألومنيوم أبيض",
+     "ألومنيوم أسود",
+     "ألومنيوم خشبي",
+     "UPVC"
+    ]
+   },
+   {
+    "k": "glass",
+    "label": "نوع الزجاج",
+    "type": "select",
+    "options": [
+     "سيكوريت ٦ مم",
+     "سيكوريت ٨ مم",
+     "دوبل جلاس",
+     "عاكس",
+     "بدون زجاج"
+    ]
+   },
+   {
+    "k": "units",
+    "label": "عدد الوحدات",
+    "type": "num"
+   },
+   {
+    "k": "area",
+    "label": "المساحة (م²)",
+    "type": "num"
+   },
+   {
+    "k": "color",
+    "label": "اللون",
+    "type": "text"
    }
   ]
  },
@@ -88,7 +119,12 @@ window.DOMAIN = {
     "address": "سموحة — عمارة ١٢",
     "job": "شبابيك ألومنيوم",
     "size": "٣ شبابيك ١٥٠×١٢٠",
-    "total": 9600
+    "total": 9600,
+    "profile": "ألومنيوم أبيض",
+    "glass": "سيكوريت ٦ مم",
+    "units": 3,
+    "area": 6.5,
+    "color": "أبيض"
    },
    {
     "name": "منى رشدي",
@@ -96,7 +132,12 @@ window.DOMAIN = {
     "address": "سيدي جابر",
     "job": "مطبخ ألومنيوم",
     "size": "مطبخ ٣ متر",
-    "total": 24500
+    "total": 24500,
+    "profile": "ألومنيوم أسود",
+    "glass": "سيكوريت ٨ مم",
+    "units": 1,
+    "area": 9.0,
+    "color": "أسود"
    },
    {
     "name": "شركة النور",
@@ -104,7 +145,12 @@ window.DOMAIN = {
     "address": "المندرة",
     "job": "حماية وشيش",
     "size": "بلكونة ٤ متر",
-    "total": 5200
+    "total": 5200,
+    "profile": "ألومنيوم خشبي",
+    "glass": "دوبل جلاس",
+    "units": 2,
+    "area": 8.0,
+    "color": "خشبي"
    },
    {
     "name": "هشام فتحي",
@@ -112,7 +158,12 @@ window.DOMAIN = {
     "address": "العجمي",
     "job": "باب ألومنيوم",
     "size": "باب ٩٠×٢٢٠",
-    "total": 4300
+    "total": 4300,
+    "profile": "UPVC",
+    "glass": "سيكوريت ٦ مم",
+    "units": 1,
+    "area": 2.0,
+    "color": "أبيض"
    },
    {
     "name": "عيادة د. سلمى",
@@ -120,7 +171,12 @@ window.DOMAIN = {
     "address": "سموحة",
     "job": "صيانة",
     "size": "ضبط ٤ شبابيك",
-    "total": 900
+    "total": 900,
+    "profile": "ألومنيوم أبيض",
+    "glass": "بدون زجاج",
+    "units": 4,
+    "area": 3.5,
+    "color": "رمادي"
    },
    {
     "name": "مطعم البحر",
@@ -128,7 +184,12 @@ window.DOMAIN = {
     "address": "المنتزه",
     "job": "حماية وشيش",
     "size": "واجهة ٦ متر",
-    "total": 7800
+    "total": 7800,
+    "profile": "ألومنيوم أسود",
+    "glass": "عاكس",
+    "units": 2,
+    "area": 12.0,
+    "color": "أسود"
    }
   ],
   "payments": [
@@ -268,6 +329,26 @@ window.DOMAIN = {
      "qty": 60,
      "min": 25
     }
+   ],
+   "purchases": [
+    {
+     "name": "توريد قطاع أبيض",
+     "supplier": "القطاعات المصرية",
+     "item": "قطاع أبيض ٦ سم",
+     "qty": 120,
+     "cost": 330,
+     "status": "وصل المخزن",
+     "daysAgo": 2
+    },
+    {
+     "name": "توريد زجاج سيكوريت",
+     "supplier": "الألوميتال الحديث",
+     "item": "سيكوريت ٦ مم",
+     "qty": 40,
+     "cost": 420,
+     "status": "اتطلب من المورد",
+     "daysAgo": 0
+    }
    ]
   }
  },
@@ -315,6 +396,21 @@ window.DOMAIN = {
      "label": "تركيب شباك",
      "price": 300,
      "issue": "تركيب شباك"
+    },
+    {
+     "label": "صيانة وضبط",
+     "price": 250,
+     "issue": "صيانة"
+    },
+    {
+     "label": "تغيير زجاج",
+     "price": 450,
+     "issue": "تغيير زجاج"
+    },
+    {
+     "label": "زيارة مقاسات",
+     "price": 150,
+     "issue": "زيارة مقاسات"
     }
    ]
   },
@@ -384,6 +480,40 @@ window.DOMAIN = {
     {
      "k": "min",
      "label": "الحد الأدنى",
+     "type": "num"
+    }
+   ]
+  },
+  {
+   "k": "purchases",
+   "t": "flow",
+   "label": "توريد القطاعات",
+   "short": "توريد",
+   "one": "توريد",
+   "statuses": [
+    "مطلوب",
+    "اتطلب من المورد",
+    "وصل المخزن"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "g"
+   ],
+   "fields": [
+    {
+     "k": "supplier",
+     "label": "المورد",
+     "type": "text"
+    },
+    {
+     "k": "item",
+     "label": "الصنف",
+     "type": "text"
+    },
+    {
+     "k": "qty",
+     "label": "الكمية (متر)",
      "type": "num"
     }
    ]
