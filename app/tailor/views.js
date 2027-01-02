@@ -994,9 +994,21 @@ function viewSvc() {
       '<button class="btn ' + (off ? 'soft' : '') + '" style="padding:8px 12px;font-size:12.5px" data-svc-toggle="' + i + '" type="button">' + (off ? 'تفعيل' : 'إيقاف') + '</button>' +
       '</div></div>';
   }).join('');
-  return '<div class="hintline mb8">' + arNum(on) + ' خدمة شغالة من ' + arNum(a.length) + ' — العميل بيختار منها في الأوردر والسعر بيتعبّى لوحده.</div>' + cards;
+  return '<div class="hintline mb8">' + arNum(on) + ' خدمة شغالة من ' + arNum(a.length) + ' — العميل بيختار منها في الأوردر والسعر بيتعبّى لوحده.</div>' +
+    '<div class="btn-row mb8"><button class="btn primary block" data-svc-add="1" type="button">+ خدمة</button></div>' + cards;
 }
 document.addEventListener('click', function (e) {
+  var add = e.target && e.target.closest ? e.target.closest('[data-svc-add]') : null;
+  if (add) {
+    var nm = window.prompt('اسم الخدمة؟', '');
+    if (!nm) return;
+    var pr = window.prompt('السعر (جنيه)؟', '');
+    if (!(DB.data.services && DB.data.services.length)) DB.data.services = svcList().map(function (x) { return Object.assign({}, x); });
+    DB.data.services.push({ name: String(nm).trim(), price: Math.max(0, Number(pr) || 0), on: true, img: '' });
+    try { save(); } catch (e3) { }
+    render(true);
+    return;
+  }
   var b = e.target && e.target.closest ? e.target.closest('[data-svc-toggle]') : null;
   if (!b) return;
   if (!(DB.data.services && DB.data.services.length)) DB.data.services = svcList().map(function (x) { return Object.assign({}, x); });
