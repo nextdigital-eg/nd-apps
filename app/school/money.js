@@ -388,7 +388,7 @@ function moneyJournal() {
   h += '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
     + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ (جنيه)</th></tr></thead><tbody>';
   rows.slice(0, 80).forEach(function (r) {
-    h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '<div class="tbl-sub">من ' + esc(r.dr) + ' إلى ' + esc(r.cr) + '</div></td><td class="num">' + ar(Math.round(num(r.amount))) + '</td></tr>';
+    h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '<div class="tbl-sub">من ' + esc(r.dr) + ' إلى ' + esc(r.cr) + '</div></td><td class="num">' + numAr(r.amount) + '</td></tr>';
   });
   h += '</tbody></table></div></div></div>';
   h += '<div class="note">القيود بتتولد أوتوماتيك من كل تحصيل ومصروف — مفيش إدخال مزدوج مطلوب من المحاسب.</div>';
