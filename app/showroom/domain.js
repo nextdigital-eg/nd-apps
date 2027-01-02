@@ -1,16 +1,35 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/showroom.jpg',
-  cats: [
-    { k: 'zero', label: 'زيرو', img: '../../assets/cat/showroom/zero.jpg' },
-    { k: 'used', label: 'مستعمل', img: '../../assets/cat/showroom/used.jpg' },
-    { k: 'suv', label: 'دفع رباعي', img: '../../assets/cat/showroom/suv.jpg' },
-    { k: 'finance', label: 'تقسيط', img: '../../assets/cat/showroom/finance.jpg' },
-    { k: 'inspect', label: 'فحص', img: '../../assets/cat/showroom/inspect.jpg' },
-  ],
  "slug": "showroom",
  "name": "معرض سيارات برو",
  demoName: 'معرض السيارات',
  "sub": "عربيات وعملاء وتحصيل من الموبايل",
+ "cats": [
+  {
+   "k": "sedan",
+   "label": "سيدان",
+   "img": "../../assets/cat/showroom/sedan.jpg"
+  },
+  {
+   "k": "sport",
+   "label": "رياضية",
+   "img": "../../assets/cat/showroom/sport.jpg"
+  },
+  {
+   "k": "truck",
+   "label": "نقل وبيك أب",
+   "img": "../../assets/cat/showroom/truck.jpg"
+  },
+  {
+   "k": "lot",
+   "label": "المعرض",
+   "img": "../../assets/cat/showroom/lot.jpg"
+  },
+  {
+   "k": "visit",
+   "label": "استشارة بيع",
+   "img": "../../assets/cat/showroom/visit.jpg"
+  }
+ ],
  "brand": "#1c1917",
  "brandDark": "#0c0a09",
  "brandSoft": "#e7e5e4",
