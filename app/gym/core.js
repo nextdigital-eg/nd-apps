@@ -441,7 +441,7 @@ function seed() {
     var _dk = (_m0 && _m0.date) || 'since';
     if (rs.length > 2) {
       rs.forEach(function (r, i) {
-        if (i < 1) return;
+        if (i < 1) { r[_dk] = t; if (_dk !== 'since') r.since = t; return; }
         if (r.time) return;
         var _s = String(r.status || r.state || r.stage || '');
         if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|active/i.test(_s)) return;
@@ -449,7 +449,7 @@ function seed() {
         if (!back) return;
         var d = shiftISO(t, -back);
         r[_dk] = d;
-        if (_dk !== 'since' && r.since && String(r.since).slice(0, 7) === t.slice(0, 7)) r.since = d;
+        if (_dk !== 'since') r.since = d;
       });
     }
   } catch (eSpread) { }
