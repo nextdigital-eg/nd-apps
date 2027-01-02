@@ -192,6 +192,10 @@
         sub: 'اختار من ' + labelOf(sl) + '، حط في السلة، وابعت الطلب — من غير تسجيل ومن غير تحميل تطبيق.'
       },
       categories: [{ id: catId, name: labelOf(sl) }],
+      fee: Number(s.deliveryFee) || 0,
+      min: Number(s.minOrder) || 0,
+      free: Number(s.freeDeliveryOver) || 0,
+      img: String(s.img || s.logo || '').trim(),
       products: list.map(function (it) {
         return { id: it.id, name: it.name, desc: it.desc, price: it.price, cat: catId, unit: it.unit, img: (it.img || it.photo || demoImg(sl, it.name) || ''), qty: it.qty };
       })

@@ -50,6 +50,10 @@
       s: (f.shop && f.shop.tagline) || '',
       w: (f.shop && f.shop.whatsapp) || '',
       cur: 'جنيه',
+      fee: (f.shop && f.shop.deliveryFee) || 0,
+      min: (f.shop && f.shop.minOrder) || 0,
+      free: (f.shop && f.shop.freeDeliveryOver) || 0,
+      img: (f.shop && f.shop.img) || '',
       items: (f.products || []).map(function (p) {
         return { n: p.name, p: Number(p.price) || 0, d: p.desc || '', c: cats[p.cat] || '', i: (p.img || art(p.name)), q: p.qty };
       })

@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 LIVE="https://nextdigital-eg.github.io/nd-apps/engine"
 declare -A H
-for f in core modules views store-publish store reports; do
+for f in core modules views store-publish store reports store-ui; do
   [ -f "engine/$f.js" ] || continue
   H[$f]=$(sha1sum "engine/$f.js" | cut -c1-8)
   echo "engine/$f.js -> ${H[$f]}"
