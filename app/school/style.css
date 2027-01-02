@@ -115,8 +115,8 @@ table.tbl input.mk{width:74px;min-height:38px;padding:6px 8px;text-align:center;
 .tabbar button.on{color:var(--brand);background:var(--brand-soft)}
 
 /* sheet */
-.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.42);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:640px;border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.42);display:flex;align-items:flex-end;justify-content:center;padding-top:76px}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:18px 18px 0 0;max-height:calc(100vh - 76px);overflow:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .sheet h3{margin:0 0 12px;font-size:16px;font-weight:800;padding-inline-end:80px}
 .sheet .x{position:sticky;top:0;float:left;background:var(--card)}
 
