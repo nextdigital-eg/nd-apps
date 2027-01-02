@@ -85,49 +85,49 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/furniture/items/sofa_3seat.jpg",
     "name": "كنبة ٣ مقعد",
     "price": 8500,
     "cost": 6200,
     "qty": 4,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/wood_bed.jpg",
     "name": "سرير خشب ١٨٠",
     "price": 7000,
     "cost": 5100,
     "qty": 3,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/wardrobe.jpg",
     "name": "دولاب ٣ ضلفة",
     "price": 9500,
     "cost": 7000,
     "qty": 2,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/dining_table.jpg",
     "name": "ترابيزة سفرة",
     "price": 6000,
     "cost": 4300,
     "qty": 5,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/office_chair.jpg",
     "name": "كرسي مكتب",
     "price": 2200,
     "cost": 1500,
     "qty": 8,
     "min": 3
    },
-   {
+   { "img": "../../assets/cat/furniture/items/mattress.jpg",
     "name": "مرتبة ١٦٠",
     "price": 4500,
     "cost": 3200,
     "qty": 6,
     "min": 3
    },
-   {
+   { "img": "../../assets/cat/furniture/items/coffee_table.jpg",
     "name": "ترابيزة وسط",
     "price": 1800,
     "cost": 1200,
