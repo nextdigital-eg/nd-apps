@@ -201,7 +201,7 @@ function rptCardSheet(sid, month) {
     + '<br>الفترة: امتحانات ' + monthArFull(month) + ' بس — مش الشهادة السنوية</div>'
     + '<div class="stat-grid" style="margin:12px 0">'
     + stat('النسبة', m.pct == null ? '—' : pct(m.pct))
-    + stat('الترتيب', me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
+    + stat('الترتيب في امتحانات ' + monthArFull(month).split(' ')[0], me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
     + stat('عن الشهر اللي فات', d == null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d)))
     + stat('حضور الشهر', at.ratio == null ? '—' : pct(at.ratio))
     + '</div>';
@@ -295,10 +295,10 @@ function renderParentReport() {
   var h = '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + monthArFull(month) + '</span></div>'
     + '<div class="stat-grid">'
     + stat('نسبة الشهر', m.pct == null ? '—' : pct(m.pct))
-    + stat('الترتيب في الفصل', me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
+    + stat('الترتيب في امتحانات ' + monthArFull(month).split(' ')[0], me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
     + stat('عن الشهر اللي فات', d == null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d)))
     + stat('التقدير', m.pct == null ? '—' : m.grade)
-    + '</div><div class="hintline">«نسبة الشهر» = مجموع الدرجات ÷ الدرجات الكاملة للمواد اللي اترصدت · المواد اللي فيها غياب مش داخلة في الحساب · الترتيب بين طلبة الفصل اللي ليهم درجات</div>'
+    + '</div><div class="hintline">«نسبة الشهر» = مجموع الدرجات ÷ الدرجات الكاملة للمواد اللي اترصدت · المواد اللي فيها غياب مش داخلة في الحساب · الترتيب هنا على امتحانات الشهر ده بس (مش المجموع الكلي) — ترتيب المجموع الكلي في الشهادة</div>'
     + '<div class="hintline">حضور الشهر ' + (at.ratio == null ? '—' : pct(at.ratio)) + ' — ' + attLine(at) + '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>درجات ' + monthArFull(month) + '</h2></div>'
     + '<div class="card tight"><table class="tbl"><thead><tr><th>المادة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>';
