@@ -112,63 +112,63 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/food/sandwiches/snd_falafel.jpg",
     "name": "ساندوتش فلافل",
     "price": 20,
     "cost": 9,
     "qty": 60,
     "min": 20
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_shawarma.jpg",
     "name": "ساندوتش شاورما",
     "price": 75,
     "cost": 48,
     "qty": 30,
     "min": 10
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_liver.jpg",
     "name": "ساندوتش كبدة",
     "price": 45,
     "cost": 25,
     "qty": 35,
     "min": 12
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_sausage.jpg",
     "name": "ساندوتش سجق",
     "price": 40,
     "cost": 22,
     "qty": 40,
     "min": 12
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_beef_burger.jpg",
     "name": "برجر لحم",
     "price": 90,
     "cost": 58,
     "qty": 20,
     "min": 8
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_fries.jpg",
     "name": "بطاطس مقلية",
     "price": 35,
     "cost": 15,
     "qty": 45,
     "min": 15
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_mango_juice.jpg",
     "name": "عصير مانجا",
     "price": 30,
     "cost": 14,
     "qty": 25,
     "min": 10
    },
-   {
-    "name": "مياه 600 مل",
+   { "img": "../../assets/food/sandwiches/snd_water.jpg",
+    "name": "مياه ٦٠٠ مل",
     "price": 10,
     "cost": 5,
     "qty": 80,
     "min": 24
    },
-   {
+   { "img": "../../assets/food/sandwiches/snd_salad.jpg",
     "name": "سلطة صغيرة",
     "price": 25,
     "cost": 10,
@@ -181,7 +181,7 @@ window.DOMAIN = {
     "cost": 18,
     "qty": 50,
     "min": 15,
-    "img": "../../assets/food/sandwiches/cheese_sw.webp"
+    "img": "../../assets/food/sandwiches/snd_cheese.jpg"
    },
    {
     "name": "ساندوتش تونة",
@@ -189,7 +189,7 @@ window.DOMAIN = {
     "cost": 32,
     "qty": 35,
     "min": 12,
-    "img": "../../assets/food/sandwiches/tuna_sw.webp"
+    "img": "../../assets/food/sandwiches/snd_tuna.jpg"
    },
    {
     "name": "ساندوتش فراخ",
@@ -197,7 +197,7 @@ window.DOMAIN = {
     "cost": 42,
     "qty": 30,
     "min": 10,
-    "img": "../../assets/food/sandwiches/chicken_sw.webp"
+    "img": "../../assets/food/sandwiches/snd_chicken.jpg"
    }
   ],
   "payments": [
