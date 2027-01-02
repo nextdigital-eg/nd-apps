@@ -82,88 +82,104 @@ window.DOMAIN = {
   "enabled": false
  },
  "services": [
-   {
-     "name": "غسيل وكوي طقم",
-     "price": 180,
-     "img": "../../assets/food/laundry/liquid.webp"
-   },
-   {
-     "name": "غسيل بطاطين",
-     "price": 260,
-     "img": "../../assets/food/laundry/softener.webp"
-   },
-   {
-     "name": "كوي قمصان",
-     "price": 90,
-     "img": "../../assets/food/laundry/iron.webp"
-   },
-   {
-     "name": "تنظيف جاف",
-     "price": 220,
-     "img": "../../assets/food/laundry/spray.webp"
-   },
-   {
-     "name": "غسيل ستائر",
-     "price": 320,
-     "img": "../../assets/food/laundry/hangers.webp"
-   },
-   {
-     "name": "غسيل مفارش",
-     "price": 200,
-     "img": "../../assets/food/laundry/rack.webp"
-   },
-   {
-     "name": "مسحوق غسيل ٣ كيلو",
-     "price": 210,
-     "img": "../../assets/food/laundry/powder.webp"
-   },
-   {
-     "name": "غسيل أحذية",
-     "price": 120
-   }
- ],
+  {
+    "name": "غسيل وكوي طقم",
+    "price": 180,
+    "img": "../../assets/food/laundry/liquid.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل بطاطين",
+    "price": 260,
+    "img": "../../assets/food/laundry/softener.webp",
+    "on": true
+  },
+  {
+    "name": "كوي قمصان",
+    "price": 90,
+    "img": "../../assets/food/laundry/iron.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف جاف",
+    "price": 220,
+    "img": "../../assets/food/laundry/spray.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل ستائر",
+    "price": 320,
+    "img": "../../assets/food/laundry/hangers.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل مفارش",
+    "price": 200,
+    "img": "../../assets/food/laundry/rack.webp",
+    "on": true
+  },
+  {
+    "name": "مسحوق غسيل ٣ كيلو",
+    "price": 210,
+    "img": "../../assets/food/laundry/powder.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل أحذية",
+    "price": 120,
+    "on": true
+  }
+],
  "seed": {
   "services": [
-    {
-      "name": "غسيل وكوي طقم",
-      "price": 180,
-      "img": "../../assets/food/laundry/liquid.webp"
-    },
-    {
-      "name": "غسيل بطاطين",
-      "price": 260,
-      "img": "../../assets/food/laundry/softener.webp"
-    },
-    {
-      "name": "كوي قمصان",
-      "price": 90,
-      "img": "../../assets/food/laundry/iron.webp"
-    },
-    {
-      "name": "تنظيف جاف",
-      "price": 220,
-      "img": "../../assets/food/laundry/spray.webp"
-    },
-    {
-      "name": "غسيل ستائر",
-      "price": 320,
-      "img": "../../assets/food/laundry/hangers.webp"
-    },
-    {
-      "name": "غسيل مفارش",
-      "price": 200,
-      "img": "../../assets/food/laundry/rack.webp"
-    },
-    {
-      "name": "مسحوق غسيل ٣ كيلو",
-      "price": 210,
-      "img": "../../assets/food/laundry/powder.webp"
-    },
-    {
-      "name": "غسيل أحذية",
-      "price": 120
-    }
-  ],
+  {
+    "name": "غسيل وكوي طقم",
+    "price": 180,
+    "img": "../../assets/food/laundry/liquid.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل بطاطين",
+    "price": 260,
+    "img": "../../assets/food/laundry/softener.webp",
+    "on": true
+  },
+  {
+    "name": "كوي قمصان",
+    "price": 90,
+    "img": "../../assets/food/laundry/iron.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف جاف",
+    "price": 220,
+    "img": "../../assets/food/laundry/spray.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل ستائر",
+    "price": 320,
+    "img": "../../assets/food/laundry/hangers.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل مفارش",
+    "price": 200,
+    "img": "../../assets/food/laundry/rack.webp",
+    "on": true
+  },
+  {
+    "name": "مسحوق غسيل ٣ كيلو",
+    "price": 210,
+    "img": "../../assets/food/laundry/powder.webp",
+    "on": true
+  },
+  {
+    "name": "غسيل أحذية",
+    "price": 120,
+    "on": true
+  }
+],
   "records": [
    {
     "name": "منار زكي",

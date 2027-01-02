@@ -69,84 +69,100 @@ window.DOMAIN = {
   "enabled": false
  },
  "services": [
-   {
-     "name": "قص شعر رجالي",
-     "price": 80,
-   },
-   {
-     "name": "حلاقة ذقن بالموس",
-     "price": 60,
-     "img": "../../assets/food/barber/razor.webp"
-   },
-   {
-     "name": "تصفيف بالسيشوار",
-     "price": 70,
-     "img": "../../assets/food/barber/dryer.webp"
-   },
-   {
-     "name": "تمشيط وتصفيف",
-     "price": 40,
-     "img": "../../assets/food/barber/comb.webp"
-   },
-   {
-     "name": "صبغة وتلوين",
-     "price": 250,
-     "img": "../../assets/food/barber/tint.webp"
-   },
-   {
-     "name": "تنظيف بشرة",
-     "price": 180,
-     "img": "../../assets/food/barber/bowls.webp"
-   },
-   {
-     "name": "قص أطفال",
-     "price": 60
-   },
-   {
-     "name": "مساج رأس",
-     "price": 100
-   }
- ],
+  {
+    "name": "قص شعر رجالي",
+    "price": 80,
+    "on": true
+  },
+  {
+    "name": "حلاقة ذقن بالموس",
+    "price": 60,
+    "img": "../../assets/food/barber/razor.webp",
+    "on": true
+  },
+  {
+    "name": "تصفيف بالسيشوار",
+    "price": 70,
+    "img": "../../assets/food/barber/dryer.webp",
+    "on": true
+  },
+  {
+    "name": "تمشيط وتصفيف",
+    "price": 40,
+    "img": "../../assets/food/barber/comb.webp",
+    "on": true
+  },
+  {
+    "name": "صبغة وتلوين",
+    "price": 250,
+    "img": "../../assets/food/barber/tint.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف بشرة",
+    "price": 180,
+    "img": "../../assets/food/barber/bowls.webp",
+    "on": true
+  },
+  {
+    "name": "قص أطفال",
+    "price": 60,
+    "on": true
+  },
+  {
+    "name": "مساج رأس",
+    "price": 100,
+    "on": true
+  }
+],
  "seed": {
   "services": [
-    {
-      "name": "قص شعر رجالي",
-      "price": 80,
-    },
-    {
-      "name": "حلاقة ذقن بالموس",
-      "price": 60,
-      "img": "../../assets/food/barber/razor.webp"
-    },
-    {
-      "name": "تصفيف بالسيشوار",
-      "price": 70,
-      "img": "../../assets/food/barber/dryer.webp"
-    },
-    {
-      "name": "تمشيط وتصفيف",
-      "price": 40,
-      "img": "../../assets/food/barber/comb.webp"
-    },
-    {
-      "name": "صبغة وتلوين",
-      "price": 250,
-      "img": "../../assets/food/barber/tint.webp"
-    },
-    {
-      "name": "تنظيف بشرة",
-      "price": 180,
-      "img": "../../assets/food/barber/bowls.webp"
-    },
-    {
-      "name": "قص أطفال",
-      "price": 60
-    },
-    {
-      "name": "مساج رأس",
-      "price": 100
-    }
-  ],
+  {
+    "name": "قص شعر رجالي",
+    "price": 80,
+    "on": true
+  },
+  {
+    "name": "حلاقة ذقن بالموس",
+    "price": 60,
+    "img": "../../assets/food/barber/razor.webp",
+    "on": true
+  },
+  {
+    "name": "تصفيف بالسيشوار",
+    "price": 70,
+    "img": "../../assets/food/barber/dryer.webp",
+    "on": true
+  },
+  {
+    "name": "تمشيط وتصفيف",
+    "price": 40,
+    "img": "../../assets/food/barber/comb.webp",
+    "on": true
+  },
+  {
+    "name": "صبغة وتلوين",
+    "price": 250,
+    "img": "../../assets/food/barber/tint.webp",
+    "on": true
+  },
+  {
+    "name": "تنظيف بشرة",
+    "price": 180,
+    "img": "../../assets/food/barber/bowls.webp",
+    "on": true
+  },
+  {
+    "name": "قص أطفال",
+    "price": 60,
+    "on": true
+  },
+  {
+    "name": "مساج رأس",
+    "price": 100,
+    "on": true
+  }
+],
  "records": [
   {
    "name": "أيمن حسن",
