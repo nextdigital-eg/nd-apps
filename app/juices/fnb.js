@@ -124,7 +124,7 @@ function fnbBillTotal(bill) {
 }
 function fnbBillLabel(bill) {
   if (!bill) return '';
-  if (bill.tableName) return bill.tableName;
+  if (bill.tableName) return (typeof arText === 'function' ? arText(bill.tableName) : bill.tableName);
   if (bill.kind === 'delivery') return 'توصيل ' + arNum(bill.no) + (bill.customer ? ' · ' + bill.customer : '');
   return fnbT('takeaway') + ' ' + arNum(bill.no);
 }
@@ -353,7 +353,7 @@ function fnbTableCard(t) {
   var full = String(mtitle(tm, t) || '');
   /* رقم الطاولة هو البطل: «طاولة 7» بتتقري «7» كبير و«طاولة» صغيرة تحته */
   var mnum = full.match(/^(.*?)(\d+)\s*$/);
-  var big = mnum ? mnum[2] : full;
+  var big = mnum ? (typeof arNum === 'function' ? arNum(mnum[2]) : mnum[2]) : full;
   var small = mnum ? mnum[1].trim() : '';
   var seats = t.seats ? (arNum(t.seats) + ' كراسي') : '';
   return '<button class="fnb-tbl ' + cls + '" data-a="fnb-table" data-id="' + attr(t.id) + '" type="button">' +
