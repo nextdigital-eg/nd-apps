@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/radiology.jpg',
+  cats: [
+    { k: 'xray', label: 'أشعة عادية', img: '../../assets/cat/radiology/xray.jpg' },
+    { k: 'ct', label: 'مقطعية', img: '../../assets/cat/radiology/ct.jpg' },
+    { k: 'mri', label: 'رنين', img: '../../assets/cat/radiology/mri.jpg' },
+    { k: 'ultrasound', label: 'سونار', img: '../../assets/cat/radiology/ultrasound.jpg' },
+    { k: 'team', label: 'الفريق', img: '../../assets/cat/radiology/team.jpg' },
+  ],
  "slug": "radiology",
  "name": "مركز أشعة برو",
  demoName: 'مركز الأشعة',

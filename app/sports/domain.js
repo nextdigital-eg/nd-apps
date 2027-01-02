@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/sports.jpg',
+  cats: [
+    { k: 'tools', label: 'أدوات', img: '../../assets/cat/sports/tools.jpg' },
+    { k: 'wear', label: 'ملابس', img: '../../assets/cat/sports/wear.jpg' },
+    { k: 'shoes', label: 'أحذية', img: '../../assets/cat/sports/shoes.jpg' },
+    { k: 'supp', label: 'مكملات', img: '../../assets/cat/sports/supp.jpg' },
+    { k: 'gym', label: 'تجهيز جيم', img: '../../assets/cat/sports/gym.jpg' },
+  ],
  "slug": "sports",
  "name": "أدوات رياضية برو",
  demoName: 'رياضة الجسد',

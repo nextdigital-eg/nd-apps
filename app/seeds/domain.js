@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/seeds.jpg',
+  cats: [
+    { k: 'seeds', label: 'بذور', img: '../../assets/cat/seeds/seeds.jpg' },
+    { k: 'fert', label: 'أسمدة', img: '../../assets/cat/seeds/fert.jpg' },
+    { k: 'grains', label: 'تقاوي', img: '../../assets/cat/seeds/grains.jpg' },
+    { k: 'season', label: 'المواسم', img: '../../assets/cat/seeds/season.jpg' },
+    { k: 'supply', label: 'توريد', img: '../../assets/cat/seeds/supply.jpg' },
+  ],
  "slug": "seeds",
  "name": "بذور وأسمدة برو",
  demoName: 'بذور الخير',

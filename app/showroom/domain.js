@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/showroom.jpg',
+  cats: [
+    { k: 'zero', label: 'زيرو', img: '../../assets/cat/showroom/zero.jpg' },
+    { k: 'used', label: 'مستعمل', img: '../../assets/cat/showroom/used.jpg' },
+    { k: 'suv', label: 'دفع رباعي', img: '../../assets/cat/showroom/suv.jpg' },
+    { k: 'finance', label: 'تقسيط', img: '../../assets/cat/showroom/finance.jpg' },
+    { k: 'inspect', label: 'فحص', img: '../../assets/cat/showroom/inspect.jpg' },
+  ],
  "slug": "showroom",
  "name": "معرض سيارات برو",
  demoName: 'معرض السيارات',

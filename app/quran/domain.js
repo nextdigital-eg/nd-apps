@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/quran.jpg',
+  cats: [
+    { k: 'halaqat', label: 'حلقات', img: '../../assets/cat/quran/halaqat.jpg' },
+    { k: 'hifz', label: 'حفظ', img: '../../assets/cat/quran/hifz.jpg' },
+    { k: 'review', label: 'مراجعة', img: '../../assets/cat/quran/review.jpg' },
+    { k: 'teachers', label: 'الشيوخ', img: '../../assets/cat/quran/teachers.jpg' },
+    { k: 'hall', label: 'المصلى', img: '../../assets/cat/quran/hall.jpg' },
+  ],
  "slug": "quran",
  "name": "مركز تحفيظ برو",
  demoName: 'كتّاب النور',
