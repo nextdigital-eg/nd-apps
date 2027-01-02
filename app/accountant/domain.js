@@ -1,20 +1,12 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/accountant.jpg',
-  cats: [
-    { k: 'tax', label: 'ضرائب', img: '../../assets/cat/accountant/tax.jpg' },
-    { k: 'payroll', label: 'مرتبات', img: '../../assets/cat/accountant/payroll.jpg' },
-    { k: 'invoices', label: 'فواتير', img: '../../assets/cat/accountant/invoices.jpg' },
-    { k: 'audit', label: 'مراجعة', img: '../../assets/cat/accountant/audit.jpg' },
-    { k: 'clients', label: 'عملاء', img: '../../assets/cat/accountant/clients.jpg' }
-  ],
-
  "slug": "accountant",
  "name": "محاسب برو",
  "demoName": "مكتب النور للمحاسبة",
- "sub": "محاسب برو — عملاء واشتراكات وإقرارات ومستندات",
+ "sub": "عملاء واشتراكات وإقرارات ومستندات",
  "brand": "#334155",
  "brandDark": "#1e293b",
  "brandSoft": "#e2e8f0",
+ "hero": "../../assets/sectors/accounting/hero.jpg",
  "units": {
   "one": "عميل",
   "two": "عميلين",
@@ -27,69 +19,301 @@ window.DOMAIN = {
   "title": "name",
   "sub": "kind",
   "fields": [
-   { "k": "name", "label": "اسم العميل", "type": "text", "req": true },
-   { "k": "phone", "label": "الموبايل", "type": "tel" },
-   { "k": "kind", "label": "النوع", "type": "select", "options": ["فردي", "شركة", "شركة صغيرة", "مؤسسة"] },
-   { "k": "fee", "label": "الاشتراك الشهري", "type": "num", "money": true },
-   { "k": "tax", "label": "الرقم الضريبي", "type": "text" },
-   { "k": "notes", "label": "ملاحظات", "type": "text" }
+   {
+    "k": "name",
+    "label": "اسم العميل",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "kind",
+    "label": "النوع",
+    "type": "select",
+    "options": [
+     "فردي",
+     "شركة",
+     "شركة صغيرة",
+     "مؤسسة"
+    ]
+   },
+   {
+    "k": "fee",
+    "label": "الاشتراك الشهري",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "tax",
+    "label": "الرقم الضريبي",
+    "type": "text"
+   },
+   {
+    "k": "notes",
+    "label": "ملاحظات",
+    "type": "text"
+   }
   ]
  },
- "attendance": { "enabled": false },
- "payments": { "enabled": true, "label": "التحصيل" },
- "sales": { "enabled": false },
- "stock": { "enabled": false },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "التحصيل"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
  "seed": {
   "records": [
-   { "name": "شركة النور للتجارة", "phone": "01011223344", "kind": "شركة", "fee": 3500, "tax": "٥٤٢-١١٩-٨٨٧" },
-   { "name": "مطعم الأصيل", "phone": "01122334455", "kind": "شركة صغيرة", "fee": 2200, "tax": "٤٤١-٧٧٢-٣٣٠" },
-   { "name": "أ. محمود رضا", "phone": "01233445566", "kind": "فردي", "fee": 900, "tax": "" },
-   { "name": "عيادة د. سلمى", "phone": "01099887766", "kind": "مؤسسة", "fee": 2800, "tax": "٧٧١-٣٣٨-١٢٢" },
-   { "name": "ورشة الأمانة", "phone": "01155667788", "kind": "شركة صغيرة", "fee": 1800, "tax": "" },
-   { "name": "شركة دلتا للمقاولات", "phone": "01277889900", "kind": "شركة", "fee": 5000, "tax": "٢٢٣-٩٩١-٥٥٤" }
+   {
+    "name": "شركة النور للتجارة",
+    "phone": "01011223344",
+    "kind": "شركة",
+    "fee": 3500,
+    "tax": "٥٤٢-١١٩-٨٨٧"
+   },
+   {
+    "name": "مطعم الأصيل",
+    "phone": "01122334455",
+    "kind": "شركة صغيرة",
+    "fee": 2200,
+    "tax": "٤٤١-٧٧٢-٣٣٠"
+   },
+   {
+    "name": "أ. محمود رضا",
+    "phone": "01233445566",
+    "kind": "فردي",
+    "fee": 900,
+    "tax": ""
+   },
+   {
+    "name": "عيادة د. سلمى",
+    "phone": "01099887766",
+    "kind": "مؤسسة",
+    "fee": 2800,
+    "tax": "٧٧١-٣٣٨-١٢٢"
+   },
+   {
+    "name": "ورشة الأمانة",
+    "phone": "01155667788",
+    "kind": "شركة صغيرة",
+    "fee": 1800,
+    "tax": ""
+   },
+   {
+    "name": "شركة دلتا للمقاولات",
+    "phone": "01277889900",
+    "kind": "شركة",
+    "fee": 5000,
+    "tax": "٢٢٣-٩٩١-٥٥٤"
+   }
   ],
   "payments": [
-   { "r": 0, "amount": 3500, "daysAgo": 3, "note": "اشتراك يناير" },
-   { "r": 3, "amount": 2800, "daysAgo": 1, "note": "اشتراك يناير" },
-   { "r": 1, "amount": 1500, "daysAgo": 5, "note": "دفعة جزئية" }
+   {
+    "r": 0,
+    "amount": 3500,
+    "daysAgo": 3,
+    "note": "اشتراك يناير"
+   },
+   {
+    "r": 3,
+    "amount": 2800,
+    "daysAgo": 1,
+    "note": "اشتراك يناير"
+   },
+   {
+    "r": 1,
+    "amount": 1500,
+    "daysAgo": 5,
+    "note": "دفعة جزئية"
+   }
   ],
   "sales": [],
   "att": [],
   "mods": {
    "subs": [
-    { "cname": "شركة النور للتجارة", "cphone": "01011223344", "plan": "اشتراك شهري", "price": 3500, "everyMonths": 1, "inDays": 4, "visits": 0 },
-    { "cname": "مطعم الأصيل", "cphone": "01122334455", "plan": "اشتراك شهري", "price": 2200, "everyMonths": 1, "inDays": 9, "visits": 0 },
-    { "cname": "عيادة د. سلمى", "cphone": "01099887766", "plan": "اشتراك شهري", "price": 2800, "everyMonths": 1, "inDays": -3, "visits": 0 },
-    { "cname": "شركة دلتا للمقاولات", "cphone": "01277889900", "plan": "اشتراك ربع سنوي", "price": 15000, "everyMonths": 3, "inDays": 20, "visits": 0 }
+    {
+     "cname": "شركة النور للتجارة",
+     "cphone": "01011223344",
+     "plan": "اشتراك شهري",
+     "price": 3500,
+     "everyMonths": 1,
+     "inDays": 4,
+     "visits": 0
+    },
+    {
+     "cname": "مطعم الأصيل",
+     "cphone": "01122334455",
+     "plan": "اشتراك شهري",
+     "price": 2200,
+     "everyMonths": 1,
+     "inDays": 9,
+     "visits": 0
+    },
+    {
+     "cname": "عيادة د. سلمى",
+     "cphone": "01099887766",
+     "plan": "اشتراك شهري",
+     "price": 2800,
+     "everyMonths": 1,
+     "inDays": -3,
+     "visits": 0
+    },
+    {
+     "cname": "شركة دلتا للمقاولات",
+     "cphone": "01277889900",
+     "plan": "اشتراك ربع سنوي",
+     "price": 15000,
+     "everyMonths": 3,
+     "inDays": 20,
+     "visits": 0
+    }
    ],
    "declarations": [
-    { "name": "شركة النور للتجارة", "phone": "01011223344", "kind": "إقرار ضريبة القيمة المضافة", "due": "2027-01-15", "price": 800, "status": "شغال", "daysAgo": 2 },
-    { "name": "مطعم الأصيل", "phone": "01122334455", "kind": "إقرار كسب عمل", "due": "2027-01-20", "price": 600, "status": "جديد", "daysAgo": 0 },
-    { "name": "شركة دلتا للمقاولات", "phone": "01277889900", "kind": "إقرار ضريبة دخل", "due": "2027-01-31", "price": 1500, "status": "جديد", "daysAgo": 1 },
-    { "name": "عيادة د. سلمى", "phone": "01099887766", "kind": "إقرار قيمة مضافة", "due": "2026-12-31", "price": 700, "status": "اتقدم", "daysAgo": 5 }
+    {
+     "name": "شركة النور للتجارة",
+     "phone": "01011223344",
+     "kind": "إقرار ضريبة القيمة المضافة",
+     "due": "2027-01-15",
+     "price": 800,
+     "status": "شغال",
+     "daysAgo": 2
+    },
+    {
+     "name": "مطعم الأصيل",
+     "phone": "01122334455",
+     "kind": "إقرار كسب عمل",
+     "due": "2027-01-20",
+     "price": 600,
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "name": "شركة دلتا للمقاولات",
+     "phone": "01277889900",
+     "kind": "إقرار ضريبة دخل",
+     "due": "2027-01-31",
+     "price": 1500,
+     "status": "جديد",
+     "daysAgo": 1
+    },
+    {
+     "name": "عيادة د. سلمى",
+     "phone": "01099887766",
+     "kind": "إقرار قيمة مضافة",
+     "due": "2026-12-31",
+     "price": 700,
+     "status": "اتقدم",
+     "daysAgo": 5
+    }
    ],
    "tasks": [
-    { "name": "مراجعة دفاتر ديسمبر", "who": "أ. سامي", "due": "2027-01-10", "status": "شغال", "daysAgo": 1 },
-    { "name": "تسوية بنك شركة النور", "who": "أ. هدى", "due": "2027-01-08", "status": "جديد", "daysAgo": 0 },
-    { "name": "إعداد قوائم مالية ٢٠٢٦", "who": "أ. سامي", "due": "2027-02-15", "status": "جديد", "daysAgo": 0 },
-    { "name": "تسليم مستندات مطعم الأصيل", "who": "أ. هدى", "due": "2027-01-06", "status": "خلص", "daysAgo": 3 }
+    {
+     "name": "مراجعة دفاتر ديسمبر",
+     "who": "أ. سامي",
+     "due": "2027-01-10",
+     "status": "شغال",
+     "daysAgo": 1
+    },
+    {
+     "name": "تسوية بنك شركة النور",
+     "who": "أ. هدى",
+     "due": "2027-01-08",
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "name": "إعداد قوائم مالية ٢٠٢٦",
+     "who": "أ. سامي",
+     "due": "2027-02-15",
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "name": "تسليم مستندات مطعم الأصيل",
+     "who": "أ. هدى",
+     "due": "2027-01-06",
+     "status": "خلص",
+     "daysAgo": 3
+    }
    ],
    "docs": [
-    { "name": "فواتير مشتريات ديسمبر", "client": "شركة النور للتجارة", "status": "ناقص", "daysAgo": 2 },
-    { "name": "كشف حساب بنكي", "client": "مطعم الأصيل", "status": "وصل", "daysAgo": 1 },
-    { "name": "عقود إيجار", "client": "عيادة د. سلمى", "status": "وصل", "daysAgo": 4 },
-    { "name": "إيصالات مرتبات", "client": "ورشة الأمانة", "status": "ناقص", "daysAgo": 1 }
+    {
+     "name": "فواتير مشتريات ديسمبر",
+     "client": "شركة النور للتجارة",
+     "status": "ناقص",
+     "daysAgo": 2
+    },
+    {
+     "name": "كشف حساب بنكي",
+     "client": "مطعم الأصيل",
+     "status": "وصل",
+     "daysAgo": 1
+    },
+    {
+     "name": "عقود إيجار",
+     "client": "عيادة د. سلمى",
+     "status": "وصل",
+     "daysAgo": 4
+    },
+    {
+     "name": "إيصالات مرتبات",
+     "client": "ورشة الأمانة",
+     "status": "ناقص",
+     "daysAgo": 1
+    }
    ],
    "appts": [
-    { "r": 0, "dateIn": 0, "time": "11:00", "service": "مراجعة شهرية", "status": "مؤكد" },
-    { "r": 3, "dateIn": 1, "time": "16:00", "service": "توقيع إقرار", "status": "مؤكد" }
+    {
+     "r": 0,
+     "dateIn": 0,
+     "time": "11:00",
+     "service": "مراجعة شهرية",
+     "status": "مؤكد"
+    },
+    {
+     "r": 3,
+     "dateIn": 1,
+     "time": "16:00",
+     "service": "توقيع إقرار",
+     "status": "مؤكد"
+    }
    ],
    "services": [
-    { "name": "مسك دفاتر شهري", "price": 2500, "unit": "شهر" },
-    { "name": "إقرار ضريبة قيمة مضافة", "price": 800, "unit": "إقرار" },
-    { "name": "مراجعة سنوية", "price": 12000, "unit": "سنة" },
-    { "name": "تأسيس شركة", "price": 6000, "unit": "ملف" },
-    { "name": "استشارة محاسبية", "price": 500, "unit": "ساعة" }
+    {
+     "name": "مسك دفاتر شهري",
+     "price": 2500,
+     "unit": "شهر"
+    },
+    {
+     "name": "إقرار ضريبة قيمة مضافة",
+     "price": 800,
+     "unit": "إقرار"
+    },
+    {
+     "name": "مراجعة سنوية",
+     "price": 12000,
+     "unit": "سنة"
+    },
+    {
+     "name": "تأسيس شركة",
+     "price": 6000,
+     "unit": "ملف"
+    },
+    {
+     "name": "استشارة محاسبية",
+     "price": 500,
+     "unit": "ساعة"
+    }
    ]
   }
  },
@@ -103,7 +327,16 @@ window.DOMAIN = {
    "homeTitle": "اشتراكات مستحقة",
    "soonDays": 10,
    "fields": [
-    { "k": "plan", "label": "نوع الاشتراك", "type": "select", "options": ["اشتراك شهري", "اشتراك ربع سنوي", "اشتراك سنوي"] }
+    {
+     "k": "plan",
+     "label": "نوع الاشتراك",
+     "type": "select",
+     "options": [
+      "اشتراك شهري",
+      "اشتراك ربع سنوي",
+      "اشتراك سنوي"
+     ]
+    }
    ],
    "priceLabel": "قيمة الاشتراك",
    "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}"
@@ -118,14 +351,37 @@ window.DOMAIN = {
    "cust": true,
    "hint": "كل إقرار بموعده النهائي قبل ما يتأخر",
    "statuses": [
-    { "k": "جديد", "label": "جديد", "tone": "new" },
-    { "k": "شغال", "label": "شغال", "tone": "active" },
-    { "k": "اتقدم", "label": "اتقدم", "tone": "done" },
-    { "k": "متأخر", "label": "متأخر", "tone": "noshow" }
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "اتقدم",
+     "label": "اتقدم",
+     "tone": "done"
+    },
+    {
+     "k": "متأخر",
+     "label": "متأخر",
+     "tone": "noshow"
+    }
    ],
    "fields": [
-    { "k": "kind", "label": "نوع الإقرار" },
-    { "k": "due", "label": "آخر ميعاد", "type": "date" }
+    {
+     "k": "kind",
+     "label": "نوع الإقرار"
+    },
+    {
+     "k": "due",
+     "label": "آخر ميعاد",
+     "type": "date"
+    }
    ],
    "priceLabel": "أتعاب الإقرار",
    "wa": "أهلاً {name}، إقرار {kind} ميعاده {due} وحالته {status}. — {shop}"
@@ -139,13 +395,32 @@ window.DOMAIN = {
    "homeTitle": "مهام مفتوحة",
    "customer": false,
    "statuses": [
-    { "k": "جديد", "label": "جديد", "tone": "new" },
-    { "k": "شغال", "label": "شغال", "tone": "active" },
-    { "k": "خلص", "label": "خلص", "tone": "done" }
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
+     "tone": "done"
+    }
    ],
    "fields": [
-    { "k": "who", "label": "المسؤول" },
-    { "k": "due", "label": "الميعاد", "type": "date" }
+    {
+     "k": "who",
+     "label": "المسؤول"
+    },
+    {
+     "k": "due",
+     "label": "الميعاد",
+     "type": "date"
+    }
    ]
   },
   {
@@ -156,9 +431,26 @@ window.DOMAIN = {
    "customer": false,
    "hint": "اللي وصل واللي لسه ناقص من كل عميل",
    "fields": [
-    { "k": "name", "label": "المستند", "type": "text", "req": true },
-    { "k": "client", "label": "العميل" },
-    { "k": "status", "label": "الحالة", "type": "select", "options": ["وصل", "ناقص", "مرفوض"] }
+    {
+     "k": "name",
+     "label": "المستند",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "client",
+     "label": "العميل"
+    },
+    {
+     "k": "status",
+     "label": "الحالة",
+     "type": "select",
+     "options": [
+      "وصل",
+      "ناقص",
+      "مرفوض"
+     ]
+    }
    ]
   },
   {
@@ -167,7 +459,10 @@ window.DOMAIN = {
    "label": "المواعيد",
    "one": "ميعاد",
    "fields": [
-    { "k": "service", "label": "الموضوع" }
+    {
+     "k": "service",
+     "label": "الموضوع"
+    }
    ]
   },
   {
@@ -181,5 +476,9 @@ window.DOMAIN = {
    "nav": true
   }
  ],
- "tabs": ["subs", "declarations", "tasks"]
+ "tabs": [
+  "subs",
+  "declarations",
+  "tasks"
+ ]
 };
