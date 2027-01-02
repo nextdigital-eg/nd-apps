@@ -1,0 +1,50 @@
+name: Bump engine version in all apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "اسم ملف المحرك (مثال: welcome.js)"
+        required: true
+        default: welcome.js
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: ارفع رقم الإصدار في كل index.html + شغّل الحارس
+        run: |
+          set -euo pipefail
+          python3 - "${{ inputs.file }}" <<'PY'
+          import glob, hashlib, re, sys
+          name = sys.argv[1]
+          data = open('engine/' + name, 'rb').read()
+          h = hashlib.sha1(data).hexdigest()[:8]
+          print('hash', h)
+          pat = re.compile(r'(\.\./engine/' + re.escape(name) + r'\?v=)[A-Za-z0-9._-]*')
+          changed = 0
+          for p in sorted(glob.glob('app/*/index.html')):
+              s = open(p, encoding='utf-8').read()
+              n = pat.sub(lambda m: m.group(1) + h, s)
+              if n != s:
+                  open(p, 'w', encoding='utf-8').write(n)
+                  changed += 1
+          print('changed', changed)
+          PY
+          python3 tools/check-prices.py
+          git config user.name "OMNEX bot"
+          git config user.email "bot@omnexeg.com"
+          git add app/*/index.html
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "cache: نسخة المحرك ${{ inputs.file }} اتحدّثت في كل التطبيقات"
+            git push
+          fi
