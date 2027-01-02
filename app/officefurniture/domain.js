@@ -85,56 +85,56 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/furniture/items/of_desk.jpg",
     "name": "مكتب موظف",
     "price": 3500,
     "cost": 2500,
     "qty": 8,
     "min": 3
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_chair.jpg",
     "name": "كرسي مكتب شبك",
     "price": 2200,
     "cost": 1500,
     "qty": 12,
     "min": 4
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_pedestal.jpg",
     "name": "درج ملفات",
     "price": 2800,
     "cost": 2000,
     "qty": 5,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_meetingtable.jpg",
     "name": "ترابيزة اجتماعات",
     "price": 6500,
     "cost": 4800,
     "qty": 2,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_shelves.jpg",
     "name": "رفوف حائط",
     "price": 1400,
     "cost": 900,
     "qty": 10,
     "min": 3
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_cabinet.jpg",
     "name": "خزانة ملفات",
     "price": 3200,
     "cost": 2300,
     "qty": 4,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_partition.jpg",
     "name": "بارتشن مكتبي",
     "price": 4200,
     "cost": 3100,
     "qty": 6,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/furniture/items/of_meetingchair.jpg",
     "name": "كرسي اجتماعات",
     "price": 1100,
     "cost": 700,
