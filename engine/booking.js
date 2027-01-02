@@ -47,7 +47,7 @@ function bookPayload() {
     }).filter(function (x) { return x[0]; });
   }
   /* نسخة ٣: أقصر ما يمكن — أول يوم + عدد الأيام، والأوقات المشغولة بأرقام،
-     ومفاتيح بحرف واحد. اللينك ده بيتحول لـQR، فكل حرف بيتحول لبكسلات. */
+     ومفاتيح بحرف واحد. اللينك ده بيتحول لكود مسح، فكل حرف بيتحول لبكسلات. */
   var days = bookDays(num(c.days) || 5), hours = bookHours();
   var busy = bookBusy(m), busyList = [];
   days.forEach(function (d, di) {
@@ -129,7 +129,7 @@ function bookParse(str) {
 }
 function bookApply(str) {
   var j = bookParse(str);
-  if (!j) return { ok: false, err: 'الكود مش كامل — خلي العميل يبعتلك الكود من صفحته أو امسح الـQR. (رقم الحجز القصير مرجع للسؤال بس، مش كود يتلزق)' };
+  if (!j) return { ok: false, err: 'الكود مش كامل — خلي العميل يبعتلك الكود من صفحته أو امسح الكود. (رقم الحجز القصير مرجع للسؤال بس، مش كود يتلزق)' };
   var c = bookCfg() || {}, m = bookMod();
   if (!m) return { ok: false, err: 'الحجز مش متظبط في التطبيق' };
   var df = c.dateField || 'date', tf = c.timeField || 'time';

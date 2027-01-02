@@ -569,7 +569,7 @@ var I18N_MORE2 = {
   'أعلى البنود صرفًا': 'Most-used items',
   'تركيز الإيراد في أعلى ٣ — تركيز الإيراد': 'Revenue concentration in top 3 — revenue concentration',
   'تركيز الإيراد': 'Revenue concentration',
-  'Excel بيفتح في إكسل وGoogle Sheets. PDF تقرير جاهز للطباعة أو الإرسال.': 'Excel opens in Excel and Google Sheets. PDF is a print-ready report.',
+  'Excel بيفتح في إكسل وGoogle Sheets. تقرير جاهز للطباعة للطباعة أو الإرسال.': 'Excel opens in Excel and Google Sheets. PDF is a print-ready report.',
   'تذكير المستحق': 'Payment reminder'
 };
 for (var _i18m in I18N_MORE2) { if (!I18N_EN[_i18m]) I18N_EN[_i18m] = I18N_MORE2[_i18m]; }

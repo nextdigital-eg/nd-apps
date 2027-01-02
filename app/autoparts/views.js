@@ -812,7 +812,7 @@ function viewMore() {
     '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات في إكسل</button>' +
     '<button class="btn block" data-a="export-pdf" type="button">تقرير للطباعة</button></div>' +
     '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">ملف للعملاء</button></div>' +
-    '<div class="hintline mt8">ملف إكسل بيفتح في إكسل وجوجل شيتس. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
+    '<div class="hintline mt8">ملف إكسل بيفتح في إكسل وجوجل شيتس. تقرير جاهز للطباعة للطباعة أو الإرسال.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>البيانات</h2></div><div class="card">' +
     '<div class="kv"><span class="k">' + esc(D().record.label) + '</span><span class="v mono">' + arNum(recs().length) + '</span></div>' +
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +

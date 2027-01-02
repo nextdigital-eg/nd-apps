@@ -773,7 +773,7 @@ function viewMore() {
     '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات Excel</button>' +
     '<button class="btn block" data-a="export-pdf" type="button">تقرير PDF</button></div>' +
     '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">CSV للعملاء</button></div>' +
-    '<div class="hintline mt8">Excel بيفتح في إكسل وGoogle Sheets. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
+    '<div class="hintline mt8">Excel بيفتح في إكسل وGoogle Sheets. تقرير جاهز للطباعة للطباعة أو الإرسال.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>البيانات</h2></div><div class="card">' +
     '<div class="kv"><span class="k">' + esc(D().record.label) + '</span><span class="v mono">' + arNum(recs().length) + '</span></div>' +
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +
