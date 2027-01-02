@@ -95,6 +95,10 @@ function qtyWord(n, unit) {
 function qtyAr(n, unit) { return ar(n) + ' ' + qtyWord(n, unit); }
 function unitDef(unit) { return 'ال' + unitForms(unit)[0]; }
 
+function numAr(v) {
+  var n = Math.round(num(v));
+  return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+}
 function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
