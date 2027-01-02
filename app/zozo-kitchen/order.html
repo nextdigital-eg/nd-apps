@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tah
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
 .thumb{aspect-ratio:4/3;background:var(--card);display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .ph{font-size:30px;opacity:.35}
+.thumb .cattag{font-size:11.5px;font-weight:700;letter-spacing:.3px;color:rgba(212,175,55,.62);border:1px solid rgba(212,175,55,.2);background:rgba(212,175,55,.05);border-radius:999px;padding:5px 12px}
 .thumb.ph2{background:linear-gradient(160deg,var(--card),#221f19)}
 .thumb .off{position:absolute;inset:0;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--bad)}
 .ibody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
@@ -97,7 +97,7 @@ input,textarea,select{width:100%;border:1px solid #e0d5e0;border-radius:12px;pad
     </div>
     <label for="f-note">ملاحظات (اختياري)</label><input id="f-note" placeholder="من غير شطة، الشقة في الدور الثالث…">
     <button class="btn" type="button" id="sendWa">تأكيد الطلب وإرساله</button>
-    <div class="hint">الطلب بيتفتح في واتساب المطبخ برسالة جاهزة فيها رقم الطلب — تراجعها وتضغط إرسال. الدفع عند الاستلام.</div>
+    <div class="hint" id="hint">الطلب بيتفتح في واتساب المطبخ برسالة جاهزة فيها رقم الطلب — تراجعها وتضغط إرسال. الدفع عند الاستلام.</div>
     <div id="msg"></div>
   </div>
 </div></div></div>
@@ -110,9 +110,9 @@ var CFG = {
   wa: '',   /* رقم الواتساب مش مؤكد من صاحبة المطعم — فاضي لحد ما يتأكد */
   appLink: 'https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/?demo=1',
   slots: ['12:00','13:00','14:00','15:00','17:00','18:00','19:00','20:00','21:00'],
-  /* مناطق التوصيل — من صاحبة المطعم: طلوسون · أبو قير · المنتزه · سموحة */
+  /* مناطق التوصيل — من صاحبة المطعم: طوسون · أبو قير · المنتزه · سموحة */
   areas: [
-    {n:'طلوسون', f:15}, {n:'أبو قير', f:20}, {n:'المنتزه', f:25}, {n:'سموحة', f:20}
+    {n:'طوسون', f:15}, {n:'أبو قير', f:20}, {n:'المنتزه', f:25}, {n:'سموحة', f:20}
   ],
   items: [
     {n:"جلاش/رقاق (وسط)", c:"صواني", p:135, img:""},
@@ -200,11 +200,8 @@ function card(it,idx){
 }
 function thumb(it){
   if(it.img) return '<div class="thumb"><img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy"></div>';
-  /* مفيش صورة حقيقية للطبق → أيقونة طبق ذهبية، مش صورة من مطعم تاني */
-  return '<div class="thumb ph2"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">'+
-    '<path d="M3 12h18a9 9 0 0 1-18 0Z" fill="none" stroke="var(--brand)" stroke-width="1.8"/>'+
-    '<path d="M8 8c0-1.2 1-1.6 1-2.6M12 8c0-1.2 1-1.6 1-2.6M16 8c0-1.2 1-1.6 1-2.6" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>'+
-    '</svg></div>';
+  /* مفيش صورة حقيقية للطبق → لافتة القسم بهدوء، مش أيقونة مكررة على كل صنف */
+  return '<div class="thumb ph2"><span class="cattag">'+esc(it.c||'')+'</span></div>';
 }
 function b64u(o){
   var u=new TextEncoder().encode(JSON.stringify(o)), s='';
@@ -310,12 +307,31 @@ document.getElementById('sendWa').addEventListener('click',function(){
       l:CFG.items.map(function(it,i){ return CART[i]? {n:it.n, q:CART[i], p:it.p} : null; }).filter(Boolean),
       nt:note, s:sub, tt:total
     }));
-  var w=String(CFG.wa||CFG.tel||'').replace(/[^0-9]/g,'');
+  if(!CFG.wa){
+    /* مفيش واتساب مؤكد → الطلب ميتوهش: بنوريه للعميل ينسخه أو يتصل */
+    msg.innerHTML='<div class="err">الطلب جاهز برقم <span class="code">'+esc(ocode)+'</span> — بس <b>الواتساب لسه مش متفعّل</b>، فالطلب مش بيتبعت لوحده.</div>'+
+      '<textarea id="ordTxt" readonly rows="7" style="margin-top:8px;font-size:12.5px">'+esc(txt)+'</textarea>'+
+      '<button class="btn" type="button" id="copyOrd" style="background:var(--brand);color:#171307">انسخ الطلب</button>'+
+      '<a class="btn" href="tel:'+esc(CFG.tel)+'" style="background:#2b2620;color:var(--ink);text-align:center;text-decoration:none;display:block">اتصل بالمطبخ '+esc(ar(CFG.tel))+'</a>';
+    var cp=document.getElementById('copyOrd');
+    cp.addEventListener('click',function(){
+      var t=document.getElementById('ordTxt'); t.select(); t.setSelectionRange(0,99999);
+      try{ document.execCommand('copy'); cp.textContent='اتنسخ ✓'; }catch(e){ cp.textContent='اختار النص وانسخه'; }
+    });
+    try{ document.getElementById('ordTxt').scrollIntoView({block:'center'}); }catch(e){}
+    return;
+  }
+  var w=String(CFG.wa).replace(/[^0-9]/g,'');
   if(w.charAt(0)==='0') w='20'+w.slice(1);
   var url='https://wa.me/'+w+'?text='+encodeURIComponent(txt);
   msg.innerHTML='<div class="ok">طلبك رقم <span class="code">'+esc(ocode)+'</span> جاهز — بنفتح واتساب المطبخ…</div>';
   try{ window.location.href=url; }catch(e){ window.open(url,'_blank'); }
 });
+/* لو مفيش واتساب مؤكد، الصفحة تقول الحقيقة من الأول */
+if(!CFG.wa){
+  document.getElementById('hint').textContent='الطلب بيتجهّز هنا ويطلع برقم — بس الواتساب لسه مش متفعّل، فبتنسخ الطلب وتبعته للمطبخ أو تتصل. الدفع عند الاستلام.';
+  document.getElementById('sendWa').textContent='جهّز الطلب';
+}
 render();
 </script>
 </body>

@@ -106,7 +106,7 @@
       DB.settings.name = 'زوزو كيتشن — الأكل البيتي';
       DB.settings.phone = '01226976536';
       DB.settings.phone2 = '01093459086';
-      DB.settings.address = 'طلوسون بجوار معهد أبو قير — الإسكندرية';
+      DB.settings.address = 'طوسون بجوار معهد أبو قير — الإسكندرية';
       /* منيو النهاردة القديم كان مربوط بأصناف ديمو اتشالت — بنعيد بناءه من المنيو الحقيقي */
       try {
         if (DB.zozo && typeof DB.zozo === 'object') {
@@ -164,7 +164,6 @@
     'صواني': 'img/z1.jpg',
     'لحوم': 'img/z2.jpg'
   };
-  var CAT_ICON = 'M4 5h16v14H4zM8 9h8M8 13h8';
   function catStrip() {
     try {
       var v = document.getElementById('view');
@@ -179,8 +178,8 @@
           return '<div style="flex:0 0 auto;width:104px;text-align:center">' +
             (img
               ? '<img src="' + img + '" alt="' + c + '" loading="lazy" style="width:104px;height:78px;border-radius:14px;object-fit:cover;border:1px solid var(--line);display:block">'
-              : '<div style="width:104px;height:78px;border-radius:14px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;background:var(--card)">' +
-                '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + CAT_ICON + '" fill="none" stroke="var(--brand)" stroke-width="2"/></svg></div>') +
+              : '<div style="width:104px;height:78px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--card),#221f19)">' +
+                '<span style="font-size:24px;font-weight:800;color:rgba(212,175,55,.5)">' + c.charAt(0) + '</span></div>') +
             '<div style="font-size:11.5px;color:var(--ink);margin-top:4px;font-weight:700">' + c + '</div></div>';
         }).join('') + '</div>';
       var first = v.querySelector('.sec');
