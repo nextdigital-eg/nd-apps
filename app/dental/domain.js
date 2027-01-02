@@ -256,6 +256,56 @@ window.DOMAIN = {
  "sales": [],
  "att": [],
  "mods": {
+   "clients": [
+    {
+     "id": "cl1",
+     "name": "دينا ياسر",
+     "phone": "01011223344",
+     "since": "2024-03-12"
+    },
+    {
+     "id": "cl2",
+     "name": "سلمى منير",
+     "phone": "01099887766",
+     "since": "2024-07-01"
+    },
+    {
+     "id": "cl3",
+     "name": "جنى سعيد",
+     "phone": "01144556677",
+     "since": "2025-01-19"
+    },
+    {
+     "id": "cl4",
+     "name": "جودي إبراهيم",
+     "phone": "01277889900",
+     "since": "2025-04-06"
+    },
+    {
+     "id": "cl5",
+     "name": "رقية زكي",
+     "phone": "01066554433",
+     "since": "2025-08-23"
+    },
+    {
+     "id": "cl6",
+     "name": "إيمان عبد الله",
+     "phone": "01122334455",
+     "since": "2025-11-11"
+    },
+    {
+     "id": "cl7",
+     "name": "نسمة عبد الله",
+     "phone": "01288990011",
+     "since": "2026-02-17"
+    },
+    {
+     "id": "cl8",
+     "name": "ميرنا شريف",
+     "phone": "01033445566",
+     "since": "2026-06-29"
+    }
+   ],
   "procs": [
    {
     "name": "كشف وتشخيص",
@@ -286,6 +336,7 @@ window.DOMAIN = {
    {
     "r": 3,
     "patientName": "دينا ياسر",
+    "clientId": "cl1",
     "date": "2026-10-02",
     "doctor": "د. هالة منصور",
     "reason": "كشف وتشخيص",
@@ -298,6 +349,7 @@ window.DOMAIN = {
    {
     "r": 4,
     "patientName": "سلمى منير",
+    "clientId": "cl2",
     "date": "2026-09-12",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
@@ -310,6 +362,7 @@ window.DOMAIN = {
    {
     "r": 0,
     "patientName": "جنى سعيد",
+    "clientId": "cl3",
     "date": "2026-12-28",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
@@ -322,6 +375,7 @@ window.DOMAIN = {
    {
     "r": 1,
     "patientName": "جودي إبراهيم",
+    "clientId": "cl4",
     "date": "2026-12-29",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
@@ -334,6 +388,7 @@ window.DOMAIN = {
    {
     "r": 2,
     "patientName": "رقية زكي",
+    "clientId": "cl5",
     "date": "2026-12-30",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
@@ -346,6 +401,7 @@ window.DOMAIN = {
    {
     "r": 3,
     "patientName": "دينا ياسر",
+    "clientId": "cl1",
     "date": "2026-12-31",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
@@ -358,6 +414,7 @@ window.DOMAIN = {
    {
     "r": 4,
     "patientName": "إيمان عبد الله",
+    "clientId": "cl6",
     "date": "2027-01-01",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
@@ -370,6 +427,7 @@ window.DOMAIN = {
    {
     "r": 5,
     "patientName": "نسمة عبد الله",
+    "clientId": "cl7",
     "date": "2027-01-02",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
@@ -382,6 +440,7 @@ window.DOMAIN = {
    {
     "r": 6,
     "patientName": "ميرنا شريف",
+    "clientId": "cl8",
     "date": "2027-01-03",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
@@ -574,6 +633,7 @@ window.DOMAIN = {
    {
     "r": 0,
     "patientName": "جنى سعيد",
+    "clientId": "cl3",
     "date": "2026-12-29",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
@@ -586,6 +646,7 @@ window.DOMAIN = {
    {
     "r": 1,
     "patientName": "جودي إبراهيم",
+    "clientId": "cl4",
     "date": "2026-12-30",
     "doctor": "د. شيماء عادل",
     "reason": "تاج زيركون",
@@ -598,6 +659,7 @@ window.DOMAIN = {
    {
     "r": 2,
     "patientName": "رقية زكي",
+    "clientId": "cl5",
     "date": "2026-12-31",
     "doctor": "د. هالة منصور",
     "reason": "حشو ضرس",
@@ -610,6 +672,7 @@ window.DOMAIN = {
    {
     "r": 3,
     "patientName": "دينا ياسر",
+    "clientId": "cl1",
     "date": "2027-01-01",
     "doctor": "د. كريم فؤاد",
     "reason": "تنظيف جير",
@@ -622,6 +685,7 @@ window.DOMAIN = {
    {
     "r": 4,
     "patientName": "إيمان عبد الله",
+    "clientId": "cl6",
     "date": "2027-01-02",
     "doctor": "د. شيماء عادل",
     "reason": "خلع",
@@ -634,6 +698,7 @@ window.DOMAIN = {
    {
     "r": 5,
     "patientName": "نسمة عبد الله",
+    "clientId": "cl7",
     "date": "2027-01-03",
     "doctor": "د. هالة منصور",
     "reason": "علاج عصب",
@@ -646,6 +711,7 @@ window.DOMAIN = {
    {
     "r": 6,
     "patientName": "ميرنا شريف",
+    "clientId": "cl8",
     "date": "2026-12-28",
     "doctor": "د. كريم فؤاد",
     "reason": "كشف وتشخيص",
@@ -708,6 +774,7 @@ window.DOMAIN = {
    {
     "r": 0,
     "patientName": "جنى سعيد",
+    "clientId": "cl3",
     "treatment": "حشو عصب + تاج",
     "teeth": "ضرس ٦ سفلي",
     "doctor": "د. هالة منصور",
@@ -719,6 +786,7 @@ window.DOMAIN = {
    {
     "r": 1,
     "patientName": "جودي إبراهيم",
+    "clientId": "cl4",
     "treatment": "تقويم أسنان",
     "teeth": "الفك العلوي",
     "doctor": "د. كريم فؤاد",
@@ -730,6 +798,7 @@ window.DOMAIN = {
    {
     "r": 2,
     "patientName": "رقية زكي",
+    "clientId": "cl5",
     "treatment": "زراعة ضرس",
     "teeth": "ضرس ٧ علوي",
     "doctor": "د. شيماء عادل",
@@ -741,6 +810,7 @@ window.DOMAIN = {
    {
     "r": 3,
     "patientName": "دينا ياسر",
+    "clientId": "cl1",
     "treatment": "تنظيف جير",
     "teeth": "الفك السفلي",
     "doctor": "د. هالة منصور",
@@ -752,6 +822,7 @@ window.DOMAIN = {
    {
     "r": 4,
     "patientName": "إيمان عبد الله",
+    "clientId": "cl6",
     "treatment": "تاج زيركون",
     "teeth": "ضرس ٥ سفلي",
     "doctor": "د. كريم فؤاد",
@@ -763,6 +834,7 @@ window.DOMAIN = {
    {
     "r": 5,
     "patientName": "نسمة عبد الله",
+    "clientId": "cl7",
     "treatment": "تبييض أسنان",
     "teeth": "الأسنان الأمامية",
     "doctor": "د. شيماء عادل",
@@ -774,6 +846,7 @@ window.DOMAIN = {
    {
     "r": 6,
     "patientName": "ميرنا شريف",
+    "clientId": "cl8",
     "treatment": "علاج لثة",
     "teeth": "اللثة العلوية",
     "doctor": "د. هالة منصور",
@@ -952,6 +1025,7 @@ window.DOMAIN = {
    {
     "r": 0,
     "patientName": "جنى سعيد",
+    "clientId": "cl3",
     "name": "أوجمنتين ١ جم",
     "dose": "قرص كل ١٢ ساعة",
     "days": 5,
@@ -961,6 +1035,7 @@ window.DOMAIN = {
    {
     "r": 1,
     "patientName": "جودي إبراهيم",
+    "clientId": "cl4",
     "name": "بروفين ٤٠٠",
     "dose": "قرص عند الألم",
     "days": 3,
@@ -970,6 +1045,7 @@ window.DOMAIN = {
    {
     "r": 2,
     "patientName": "رقية زكي",
+    "clientId": "cl5",
     "name": "كيتوفان",
     "dose": "قرص كل ٨ ساعات",
     "days": 4,
@@ -979,6 +1055,7 @@ window.DOMAIN = {
    {
     "r": 3,
     "patientName": "دينا ياسر",
+    "clientId": "cl1",
     "name": "فلاجيل ٥٠٠",
     "dose": "قرص كل ٨ ساعات",
     "days": 7,
@@ -988,6 +1065,7 @@ window.DOMAIN = {
    {
     "r": 4,
     "patientName": "إيمان عبد الله",
+    "clientId": "cl6",
     "name": "زيثروماكس ٥٠٠",
     "dose": "قرص يوميًا",
     "days": 3,
@@ -997,6 +1075,7 @@ window.DOMAIN = {
    {
     "r": 5,
     "patientName": "نسمة عبد الله",
+    "clientId": "cl7",
     "name": "بنادول إكسترا",
     "dose": "قرص عند اللزوم",
     "days": 5,
@@ -1006,6 +1085,7 @@ window.DOMAIN = {
    {
     "r": 6,
     "patientName": "ميرنا شريف",
+    "clientId": "cl8",
     "name": "موتيليوم",
     "dose": "قرص قبل الأكل",
     "days": 3,
@@ -1268,6 +1348,7 @@ window.DOMAIN = {
     }
    ],
    "fields": [
+   {"k":"clientId","label":"العميل","type":"ref","mod":"clients"},
     {
      "k": "patientName",
      "label": "المريض"
@@ -1358,6 +1439,7 @@ window.DOMAIN = {
    "label": "الروشتات",
    "one": "روشتة",
    "fields": [
+   {"k":"clientId","label":"العميل","type":"ref","mod":"clients"},
     {
      "k": "name",
      "label": "الدواء",
@@ -1441,7 +1523,37 @@ window.DOMAIN = {
     {"k": "unit", "label": "الوحدة", "type": "text"}
    ]
   }
- ],
+,
+  {
+   "k": "clients",
+   "t": "customer",
+   "label": "العملاء",
+   "one": "عميل",
+   "title": "name",
+   "customer": true,
+   "home": true,
+   "homeTitle": "العملاء",
+   "hint": "عميل مسجل، وطلباته وسجله",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "since",
+     "label": "عميل من",
+     "type": "date"
+    }
+   ],
+   "short": "العملاء"
+  } ],
  "tabs": [
   "appts",
   "plans",
