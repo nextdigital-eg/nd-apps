@@ -344,7 +344,7 @@ function viewModList(m) {
   }
   /* تصدير وطباعة القايمة المفلترة زي ما هي على الشاشة */
   try { window.__lastList = list; } catch (e0) {}
-  h += '<div class="btn-row mt8"><button class="btn sm soft" data-a="list-csv" data-mod="' + attr(m.k) + '" type="button">Excel/CSV</button>' +
+  h += '<div class="btn-row mt8"><button class="btn sm soft" data-a="list-csv" data-mod="' + attr(m.k) + '" type="button">تصدير ملف</button>' +
     '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة A4</button></div>';
   /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
      عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
