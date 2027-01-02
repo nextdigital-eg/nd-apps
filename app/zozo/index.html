@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>مطبخ الشيف زوزو — منيو وطلب أونلاين</title>
+<meta name="description" content="مطبخ الشيف زوزو — طوسون، الإسكندرية. صواني ومحاشي وطيور. توصيل واستلام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f1;--card:#fff;--ink:#241a15;--muted:#7a6a5f;--line:#eee2d5;--acc:#b8231f;--acc2:#8f1a17;--gold:#d8b26a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,Tahoma,sans-serif;font-size:15px;line-height:1.6;padding-bottom:86px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;background:#2a1a14;color:#fff;overflow:hidden}
+.hero img{width:100%;height:190px;object-fit:cover;opacity:.55}
+.hero .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.78))}
+.hero h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px}
+.hero .tag{font-size:13px;opacity:.92;margin-top:2px}
+.hero .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;opacity:.95}
+.hero .meta span{display:inline-flex;align-items:center;gap:5px}
+.about{padding:12px 16px;font-size:13.5px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line)}
+.about b{color:var(--ink)}
+.cats{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section.cat{padding:14px 12px 4px}
+section.cat h2{font-size:17px;font-weight:900;margin:0 4px 10px;display:flex;align-items:center;gap:8px}
+section.cat h2:after{content:"";flex:1;height:1px;background:var(--line)}
+.item{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.item .pic{width:86px;height:86px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#f1e9df}
+.item .ph{width:86px;height:86px;border-radius:12px;flex:0 0 auto;background:linear-gradient(135deg,#f6ece0,#efe1d2);display:flex;align-items:center;justify-content:center;font-size:22px}
+.item .body{flex:1;min-width:0}
+.item .nm{font-weight:700;font-size:14.5px}
+.item .pr{color:var(--acc);font-weight:900;font-size:14px;margin-top:2px}
+.item .sz{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.item .sz button{border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.5px;padding:5px 10px;border-radius:10px;color:var(--ink)}
+.item .sz button.on{border-color:var(--acc);background:#fdf1ef;color:var(--acc2);font-weight:700}
+.item .add{margin-top:8px;border:0;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:13px;padding:8px 16px;border-radius:11px}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 12px;background:rgba(251,247,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .in{display:flex;gap:10px;align-items:center;max-width:520px;margin:0 auto}
+.bar .sum{flex:1;font-size:13px;color:var(--muted)}
+.bar .sum b{color:var(--ink);font-size:15px}
+.bar button{border:0;background:var(--acc);color:#fff;font-family:inherit;font-weight:800;font-size:14.5px;padding:13px 18px;border-radius:14px;min-width:132px}
+.bar button:disabled{background:#cdbfb2}
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,12,8,.5)}
+.sheet .card{position:absolute;inset-inline:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;max-height:88vh;overflow:auto;padding:16px 14px 20px}
+.sheet h3{margin:0 0 10px;font-size:17px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.li .q{color:var(--muted);font-size:12.5px}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg button{flex:1;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:11px;border-radius:12px;color:var(--ink)}
+.seg button.on{border-color:var(--acc);background:#fdf1ef;color:var(--acc2)}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:15px;margin:12px 0}
+.note{font-size:12px;color:var(--muted);margin:6px 0 12px}
+.wa{width:100%;border:0;background:#25d366;color:#fff;font-family:inherit;font-weight:900;font-size:15.5px;padding:15px;border-radius:14px}
+.foot{padding:18px 16px 26px;font-size:12.5px;color:var(--muted);text-align:center}
+.foot a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="menu">{"slug":"zozo","name":"مطبخ الشيف زوزو","tagline":"أكل بيتي مصري — توصيل واستلام","about":"مطبخ الشيف زوزو في طوسون — صواني ومحاشي وطيور، بيتطبخ بالطلب. توصيل واستلام من المحل. الأوردرات الكبيرة والمناسبات قبلها بأسبوع.","logo":"","cover":"https://images.pexels.com/photos/32351725/pexels-photo-32351725.jpeg?auto=compress&cs=tinysrgb&w=1200","logoMark":"","serviceMode":"delivery","address":"طوسون — الإسكندرية","hours":"","api":"https://nd-menu-api.wageb-eg.workers.dev","whatsapp":"201226976536","phone":"01226976536","currency":"ج.م","theme":{"accent":"#b8231f"},"deliveryFee":0,"minOrder":0,"prepTime":0,"zones":[],"payment":{"cashOnDelivery":true,"onlineUrl":""},"payments":[{"id":"cash","name":"كاش عند الاستلام","kind":"cash","enabled":true,"detail":""},{"id":"wa","name":"التوصيل بيتحدد على واتساب","kind":"cash","enabled":true,"detail":"رسوم التوصيل بتتحدد على الواتساب حسب المنطقة"}],"categories":[{"id":"sa","name":"صواني","short":"صواني"},{"id":"sl","name":"سلطات","short":"سلطات"},{"id":"lh","name":"لحوم","short":"لحوم"},{"id":"at","name":"الأطباق","short":"أطباق"},{"id":"kh","name":"الخضار","short":"خضار"},{"id":"mh","name":"محاشي","short":"محاشي"},{"id":"ty","name":"طيور","short":"طيور"},{"id":"tk","name":"طيور بالكيلو","short":"بالكيلو"}],"items":[{"id":"sa1","cat":"sa","name":"مسقعة لحمة مفرومة","price":160,"desc":"","img":"https://images.pexels.com/photos/10839494/pexels-photo-10839494.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":80},{"name":"كبير","price":190}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa2","cat":"sa","name":"مسقعة سادة","price":100,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":75},{"name":"كبير","price":130}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa3","cat":"sa","name":"بيوريه","price":110,"desc":"","img":"https://images.pexels.com/photos/14537677/pexels-photo-14537677.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":75},{"name":"كبير","price":220}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa4","cat":"sa","name":"بطاطس بالفراخ","price":225,"desc":"","img":"https://images.pexels.com/photos/14146060/pexels-photo-14146060.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة","price":200}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa5","cat":"sa","name":"رز معمر بالقشطة","price":110,"desc":"","img":"https://images.pexels.com/photos/11066836/pexels-photo-11066836.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":60},{"name":"كبير","price":220}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa6","cat":"sa","name":"تنجرسكو","price":170,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":135},{"name":"كبير","price":235}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa7","cat":"sa","name":"مكرونة بشاميل","price":170,"desc":"","img":"https://images.pexels.com/photos/1122915/pexels-photo-1122915.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":135},{"name":"كبير","price":235}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa8","cat":"sa","name":"لزانيا","price":170,"desc":"","img":"https://images.pexels.com/photos/13823542/pexels-photo-13823542.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":135},{"name":"كبير","price":235}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa9","cat":"sa","name":"جلاش","price":120,"desc":"","img":"https://images.pexels.com/photos/12664806/pexels-photo-12664806.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":85},{"name":"كبير","price":185}]}],"soldOut":false,"badge":"","qty":null},{"id":"sa10","cat":"sa","name":"رقاق","price":120,"desc":"","img":"https://images.pexels.com/photos/10935261/pexels-photo-10935261.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"صغير","price":0},{"name":"وسط","price":85},{"name":"كبير","price":185}]}],"soldOut":false,"badge":"","qty":null},{"id":"sl1","cat":"sl","name":"بطاطس مهروسة","price":20,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"sl2","cat":"sl","name":"طحينة","price":30,"desc":"","img":"https://images.pexels.com/photos/10311641/pexels-photo-10311641.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"sl3","cat":"sl","name":"فتوش","price":60,"desc":"","img":"https://images.pexels.com/photos/14774993/pexels-photo-14774993.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"sl4","cat":"sl","name":"باذنجان","price":20,"desc":"","img":"https://images.pexels.com/photos/11161415/pexels-photo-11161415.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"sl5","cat":"sl","name":"بطاطس خل وثوم","price":20,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"sl6","cat":"sl","name":"طماطم متبلة","price":20,"desc":"","img":"https://images.pexels.com/photos/1639555/pexels-photo-1639555.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"lh1","cat":"lh","name":"كفتة رز على التسوية","price":190,"desc":"","img":"https://images.pexels.com/photos/1618952/pexels-photo-1618952.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":160}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh2","cat":"lh","name":"لحمة محمرة","price":285,"desc":"","img":"https://images.pexels.com/photos/1618914/pexels-photo-1618914.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":270}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh3","cat":"lh","name":"كفتة مشوية","price":255,"desc":"","img":"https://images.pexels.com/photos/14457206/pexels-photo-14457206.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":250}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh4","cat":"lh","name":"ورقة كبدة","price":300,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":305}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh5","cat":"lh","name":"كباب حلة","price":305,"desc":"","img":"https://images.pexels.com/photos/14856484/pexels-photo-14856484.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":300}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh6","cat":"lh","name":"كفتة داوود باشا","price":255,"desc":"","img":"https://images.pexels.com/photos/12214723/pexels-photo-12214723.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":250}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh7","cat":"lh","name":"ورقة سدق","price":280,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":220}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh8","cat":"lh","name":"ستيك مشوي","price":400,"desc":"","img":"https://images.pexels.com/photos/28292008/pexels-photo-28292008.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":270}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh9","cat":"lh","name":"كبدة مشوية","price":280,"desc":"","img":"https://images.pexels.com/photos/11363276/pexels-photo-11363276.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":220}]}],"soldOut":false,"badge":"","qty":null},{"id":"lh11","cat":"lh","name":"جواوشي مصري","price":75,"desc":"","img":"https://images.pexels.com/photos/34912738/pexels-photo-34912738.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"lh12","cat":"lh","name":"جواوشي اسكندراني","price":125,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at1","cat":"at","name":"خضار سوتيه صغير","price":75,"desc":"","img":"https://images.pexels.com/photos/2291596/pexels-photo-2291596.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at2","cat":"at","name":"خضار سوتيه وسط","price":160,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at3","cat":"at","name":"طبق سمبوسك","price":65,"desc":"","img":"https://images.pexels.com/photos/12557546/pexels-photo-12557546.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at4","cat":"at","name":"كيلو سمبوسك","price":330,"desc":"","img":"https://images.pexels.com/photos/12557546/pexels-photo-12557546.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at5","cat":"at","name":"رز شعيرية","price":60,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at6","cat":"at","name":"رز أورينتال","price":70,"desc":"","img":"https://images.pexels.com/photos/4252145/pexels-photo-4252145.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"at7","cat":"at","name":"طبق محاشي ميكس","price":85,"desc":"","img":"https://images.pexels.com/photos/5626936/pexels-photo-5626936.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"kh1","cat":"kh","name":"سبانخ","price":130,"desc":"","img":"https://images.pexels.com/photos/7340942/pexels-photo-7340942.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"kh2","cat":"kh","name":"بسلة","price":140,"desc":"","img":"https://images.pexels.com/photos/12765333/pexels-photo-12765333.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"kh3","cat":"kh","name":"قلقاس","price":130,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"kh4","cat":"kh","name":"بطاطس","price":90,"desc":"","img":"https://images.pexels.com/photos/12120312/pexels-photo-12120312.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[],"soldOut":false,"badge":"","qty":null},{"id":"kh5","cat":"kh","name":"خضار فرد أي نوع","price":60,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"mh1","cat":"mh","name":"كرنب","price":90,"desc":"","img":"https://images.pexels.com/photos/11895545/pexels-photo-11895545.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":85}]}],"soldOut":false,"badge":"","qty":null},{"id":"mh2","cat":"mh","name":"ورق عنب","price":100,"desc":"","img":"https://images.pexels.com/photos/10167647/pexels-photo-10167647.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":85}]}],"soldOut":false,"badge":"","qty":null},{"id":"mh3","cat":"mh","name":"مشكل كوسة وفلفل وباذنجان","price":90,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":85}]}],"soldOut":false,"badge":"","qty":null},{"id":"mh4","cat":"mh","name":"ممبار","price":150,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":140}]}],"soldOut":false,"badge":"","qty":null},{"id":"mh5","cat":"mh","name":"كوسة أو بطاطس محشية لحمة مفرومة","price":350,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"ty1","cat":"ty","name":"فراخ مشوية","price":190,"desc":"","img":"https://images.pexels.com/photos/11414299/pexels-photo-11414299.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":165}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty2","cat":"ty","name":"فراخ محشية","price":190,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":215}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty3","cat":"ty","name":"فراخ محمرة","price":190,"desc":"","img":"https://images.pexels.com/photos/10821324/pexels-photo-10821324.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":165}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty4","cat":"ty","name":"فرخة بصل مكرمّل","price":225,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":180}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty5","cat":"ty","name":"فراخ تندوري","price":225,"desc":"","img":"https://images.pexels.com/photos/11118938/pexels-photo-11118938.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":180}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty6","cat":"ty","name":"فراخ سماق","price":225,"desc":"","img":"","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص فرخة","price":0},{"name":"فرخة كاملة","price":180}]}],"soldOut":false,"badge":"","qty":null},{"id":"ty7","cat":"ty","name":"جوز حمام","price":480,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"ty8","cat":"ty","name":"بطة كاملة مع رز أورينتال أو ورق عنب","price":900,"desc":"","img":"","options":[],"soldOut":false,"badge":"","qty":null},{"id":"tk1","cat":"tk","name":"ستربس","price":220,"desc":"","img":"https://images.pexels.com/photos/12339072/pexels-photo-12339072.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":200}]}],"soldOut":false,"badge":"","qty":null},{"id":"tk2","cat":"tk","name":"كفتة فراج","price":225,"desc":"","img":"https://images.pexels.com/photos/14457175/pexels-photo-14457175.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":195}]}],"soldOut":false,"badge":"","qty":null},{"id":"tk3","cat":"tk","name":"شيش طاووق وتندوري","price":225,"desc":"","img":"https://images.pexels.com/photos/14457194/pexels-photo-14457194.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":195}]}],"soldOut":false,"badge":"","qty":null},{"id":"tk4","cat":"tk","name":"شاورما","price":225,"desc":"","img":"https://images.pexels.com/photos/11286814/pexels-photo-11286814.jpeg?auto=compress&cs=tinysrgb&w=1200","options":[{"name":"المقاس","type":"single","choices":[{"name":"نص كيلو","price":0},{"name":"كيلو","price":195}]}],"soldOut":false,"badge":"","qty":null}],"tablesClosed":[],"service":{"delivery":true,"pickup":true,"dinein":false},"areas":[],"paused":false}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('menu').textContent);
+  var cart=[], mode='delivery';
+  var money=function(n){return Number(n).toLocaleString('en-US')+' ج.م';};
+  var el=function(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+  function price(it,ci){var o=it.options&&it.options[0];if(!o||!o.choices||!o.choices.length)return Number(it.price||0);
+    var c=o.choices[ci||0]||o.choices[0];return Number(it.price||0)+Number(c.price||0);}
+  function render(){
+    var app=document.getElementById('app'); app.innerHTML='';
+    var hero=el('div','hero');
+    if(D.cover) hero.appendChild(el('img',null,'')).src=D.cover;
+    var hw=el('div','wrap');
+    hw.appendChild(el('h1',null,D.name));
+    hw.appendChild(el('div','tag',D.tagline||''));
+    var meta=el('div','meta');
+    meta.appendChild(el('span',null,'العنوان: '+(D.address||'')));
+    meta.appendChild(el('span',null,'تليفون: '+(D.phone||'')));
+    meta.appendChild(el('span',null,'توصيل · استلام من المحل'));
+    hw.appendChild(meta);
+    hero.appendChild(hw); app.appendChild(hero);
+    if(D.about) app.appendChild(el('div','about','<b>'+D.name+'</b> — '+D.about));
+    var cats=el('div','cats');
+    D.categories.forEach(function(c,i){var b=el('button',i===0?'on':'',c.name);b.onclick=function(){
+      document.getElementById('cat-'+c.id).scrollIntoView({behavior:'smooth',block:'start'});
+      [].forEach.call(cats.children,function(x){x.classList.remove('on');}); b.classList.add('on');};
+      cats.appendChild(b);});
+    app.appendChild(cats);
+    D.categories.forEach(function(c){
+      var s=el('section','cat'); s.id='cat-'+c.id;
+      s.appendChild(el('h2',null,c.name));
+      D.items.filter(function(i){return i.cat===c.id;}).forEach(function(it){
+        var d=el('div','item');
+        if(it.img){var im=el('img','pic');im.src=it.img;im.loading='lazy';im.alt=it.name;d.appendChild(im);}
+        else d.appendChild(el('div','ph','<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b9a48f" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg>'));
+        var b=el('div','body');
+        b.appendChild(el('div','nm',it.name));
+        var pr=el('div','pr'); b.appendChild(pr);
+        var ci=0;
+        function sync(){pr.textContent=money(price(it,ci));}
+        var o=it.options&&it.options[0];
+        if(o&&o.choices&&o.choices.length>1){
+          var sz=el('div','sz');
+          o.choices.forEach(function(ch,k){var btn=el('button',k===0?'on':'',ch.name);
+            btn.onclick=function(){ci=k;[].forEach.call(sz.children,function(x){x.classList.remove('on');});btn.classList.add('on');sync();};
+            sz.appendChild(btn);});
+          b.appendChild(sz);
+        }
+        sync();
+        var add=el('button','add','أضف للسلة');
+        add.onclick=function(){
+          var o2=it.options&&it.options[0];
+          var label=o2&&o2.choices&&o2.choices[ci]?o2.choices[ci].name:'';
+          cart.push({name:it.name,size:label,price:price(it,ci)}); paint(); };
+        b.appendChild(add);
+        d.appendChild(b); s.appendChild(d);
+      });
+      app.appendChild(s);
+    });
+    var foot=el('div','foot','للاستفسار والحجز: <a href="tel:'+(D.phone||'')+'">'+(D.phone||'')+'</a> · الأوردرات الكبيرة والمناسبات قبلها بأسبوع');
+    app.appendChild(foot);
+  }
+  function paint(){
+    var old=document.getElementById('bar'); if(old) old.remove();
+    var bar=el('div','bar'); bar.id='bar';
+    var inn=el('div','in');
+    var total=cart.reduce(function(a,x){return a+x.price;},0);
+    var sum=el('div','sum',cart.length? (cart.length+' صنف · <b>'+money(total)+'</b>') : 'السلة فاضية');
+    inn.appendChild(sum);
+    var b=el('button',null,'إتمام الأوردر'); b.disabled=!cart.length; b.onclick=openSheet; inn.appendChild(b);
+    bar.appendChild(inn); document.body.appendChild(bar);
+  }
+  function openSheet(){
+    var sh=document.getElementById('sheet'); if(!sh){sh=el('div','sheet');sh.id='sheet';document.body.appendChild(sh);}
+    var total=cart.reduce(function(a,x){return a+x.price;},0);
+    var lines=cart.map(function(x){return '<div class="li"><div>'+x.name+(x.size?' <span class="q">('+x.size+')</span>':'')+'</div><div>'+money(x.price)+'</div></div>';}).join('');
+    sh.innerHTML='<div class="bg"></div><div class="card"><h3>أوردرك</h3>'+
+      (lines||'<div class="note">لسه مضفتش حاجة.</div>')+
+      '<div class="seg"><button id="m1" class="'+(mode==='delivery'?'on':'')+'">توصيل</button><button id="m2" class="'+(mode==='pickup'?'on':'')+'">استلام من المحل</button></div>'+
+      '<div class="note">'+(mode==='delivery'?'رسوم التوصيل بتتحدد على الواتساب حسب المنطقة.':'الاستلام من طوسون — الإسكندرية.')+'</div>'+
+      '<div class="tot"><span>الإجمالي</span><span>'+money(total)+'</span></div>'+
+      '<button class="wa" id="send">ابعت الأوردر على واتساب</button></div>';
+    sh.classList.add('on');
+    sh.querySelector('.bg').onclick=function(){sh.classList.remove('on');};
+    sh.querySelector('#m1').onclick=function(){mode='delivery';openSheet();};
+    sh.querySelector('#m2').onclick=function(){mode='pickup';openSheet();};
+    sh.querySelector('#send').onclick=send;
+  }
+  function send(){
+    var total=cart.reduce(function(a,x){return a+x.price;},0);
+    var L=['أوردر من '+D.name,''];
+    cart.forEach(function(x){L.push('• '+x.name+(x.size?' ('+x.size+')':'')+' — '+money(x.price));});
+    L.push('','الإجمالي: '+money(total),'الطريقة: '+(mode==='delivery'?'توصيل':'استلام من المحل'));
+    if(mode==='delivery') L.push('العنوان: ');
+    var url='https://wa.me/'+(D.whatsapp||'')+'?text='+encodeURIComponent(L.join('\n'));
+    window.open(url,'_blank');
+  }
+  render(); paint();
+})();
+</script>
+</body>
+</html>
