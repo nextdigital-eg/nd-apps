@@ -223,9 +223,12 @@ function codeText(v) {
   return s;
 }
 function money(v) {
-  /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
+  /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة.
+     السعر رقم بيتقري بدقة → أرقام لاتينية (٥٥ كانت بتتقري ٠٠ في ١٣px). */
   var n = Math.round(num(v));
-  return fmtNum(n) + (enNow() ? '\u00a0EGP' : '\u00a0جنيه');
+  var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (n < 0) s = '-' + s;
+  return s + (enNow() ? '\u00a0EGP' : '\u00a0جنيه');
 }
 function todayISO(d) { var x = d ? new Date(d) : new Date(); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); }
 function monthOf(iso) { return String(iso || '').slice(0, 7); }
