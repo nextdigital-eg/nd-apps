@@ -29,11 +29,8 @@ var TABS = [
 ];
 var MORE_ICON = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
 
-function tabsFor(role) {
-  if (role === 'parent') return TABS.filter(function (t) { return ['home', 'results', 'money', 'settings'].indexOf(t.id) >= 0; });
-  if (role === 'accountant') return TABS.filter(function (t) { return ['home', 'money', 'hr', 'settings'].indexOf(t.id) >= 0; });
-  if (role === 'teacher') return TABS.filter(function (t) { return ['home', 'students', 'control', 'results', 'academy', 'videos', 'hr', 'settings'].indexOf(t.id) >= 0; });
-  return TABS;
+function tabsFor(r) {
+  return TABS.filter(function (t) { return canSee(t.id); });
 }
 
 function boot() {
@@ -46,6 +43,11 @@ function render() {
   var route = currentRoute();
   renderTop(route);
   renderTabs(route);
+  if (!canSee(route)) {
+    var nm = { students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' }[route] || '';
+    $('#view').innerHTML = noAccess(nm);
+    return;
+  }
   if (route === 'home') renderHome();
   else if (route === 'students') renderStudents();
   else if (route === 'control') renderControl();
@@ -61,7 +63,7 @@ function render() {
 
 function renderTop(route) {
   var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
-  var rn = { admin: 'مدير المدرسة', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[role()] || '';
+  var rn = roleName(role());
   var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
   var h = '<div class="row-between"><div>'
     + '<h1>' + (route === 'home' ? esc(DB.school.name) : esc(names[route] || '')) + '</h1>'
@@ -249,24 +251,26 @@ function studentSheet(id) {
 /* ===== الإعدادات ===== */
 function renderSettings() {
   var v = $('#view');
-  var h = '<div class="sec"><div class="sec-head"><h2>الصلاحيات</h2></div><div class="card">'
+  var h = permsSection();
+  h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور</h2></div><div class="card">'
     + DB.roles.map(function (r) {
       return '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(r.name) + '</span><span class="sub">' + esc(r.desc) + '</span></span>'
         + (SESSION.role === r.id ? '<span class="tag ok">شغّال</span>' : '<button class="btn sm" data-role="' + r.id + '">تحويل</button>') + '</div>';
     }).join('')
     + '</div><div class="hintline">كل دور بيشوف اللي يخصه بس — المدرس يشوف فصوله ومادته، وولي الأمر يشوف نتيجة ابنه لوحده.</div></div>';
 
-  h += '<div class="sec"><div class="sec-head"><h2>بيانات المدرسة</h2></div><div class="card">'
-    + '<div class="field"><label>اسم المدرسة</label><input id="sc-name" value="' + esc(DB.school.name) + '"></div>'
-    + '<div class="field"><label>المدير</label><input id="sc-pr" value="' + esc(DB.school.principal) + '"></div>'
-    + '<div class="field"><label>تليفون المدرسة (لاتيني)</label><input id="sc-ph" inputmode="tel" value="' + phoneIn(DB.school.phone) + '"></div>'
-    + '<button class="btn primary" id="sc-save">حفظ البيانات</button></div></div>';
+  var canEdit = can('settings.edit');
+  h += '<div class="sec"><div class="sec-head"><h2>بيانات المدرسة</h2>' + (canEdit ? '' : '<span class="tag mut">قراءة فقط</span>') + '</div><div class="card">'
+    + '<div class="field"><label>اسم المدرسة</label><input id="sc-name" value="' + esc(DB.school.name) + '"' + (canEdit ? '' : ' disabled') + '></div>'
+    + '<div class="field"><label>المدير</label><input id="sc-pr" value="' + esc(DB.school.principal) + '"' + (canEdit ? '' : ' disabled') + '></div>'
+    + '<div class="field"><label>تليفون المدرسة (لاتيني)</label><input id="sc-ph" inputmode="tel" value="' + phoneIn(DB.school.phone) + '"' + (canEdit ? '' : ' disabled') + '></div>'
+    + (canEdit ? '<button class="btn primary" id="sc-save">حفظ البيانات</button>' : '') + '</div></div>';
 
   h += '<div class="sec"><div class="sec-head"><h2>النسخ والاسترجاع</h2></div><div class="card">'
     + '<div class="hintline" style="margin-bottom:10px">البيانات محفوظة على الجهاز ده. خد نسخة احتياطية قبل أي تحديث، وارجعها على أي جهاز تاني.</div>'
     + '<div class="btn-row"><button class="btn" id="exp">تنزيل نسخة احتياطية</button>'
-    + '<button class="btn" id="imp">استرجاع من نسخة</button>'
-    + '<button class="btn danger" id="rst">إرجاع بيانات الديمو</button></div>'
+    + (can('settings.edit') ? '<button class="btn" id="imp">استرجاع من نسخة</button>'
+      + '<button class="btn danger" id="rst">إرجاع بيانات الديمو</button>' : '') + '</div>'
     + '<input type="file" id="imp-file" accept="application/json,.json" hidden></div></div>';
 
   h += '<div class="sec"><div class="sec-head"><h2>عن المنصة</h2></div><div class="card note">'
@@ -274,10 +278,11 @@ function renderSettings() {
     + '</div></div>';
   v.innerHTML = h;
 
+  bindPerms();
   $$('[data-role]').forEach(function (b) {
     b.onclick = function () { SESSION.role = b.getAttribute('data-role'); toast('اتحوّلت لـ' + b.textContent); render(); };
   });
-  $('#sc-save').onclick = function () {
+  if ($('#sc-save')) $('#sc-save').onclick = function () {
     DB.school.name = $('#sc-name').value.trim() || DB.school.name;
     DB.school.principal = $('#sc-pr').value.trim();
     DB.school.phone = normDigits($('#sc-ph').value).replace(/\D/g, '');
@@ -290,7 +295,7 @@ function renderSettings() {
     a.download = 'madrasa-pro-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
   };
-  $('#imp').onclick = function () { $('#imp-file').click(); };
+  if ($('#imp')) $('#imp').onclick = function () { $('#imp-file').click(); };
   $('#imp-file').onchange = function (ev) {
     var f = ev.target.files[0]; if (!f) return;
     var rd = new FileReader();
@@ -303,7 +308,7 @@ function renderSettings() {
     };
     rd.readAsText(f);
   };
-  $('#rst').onclick = function () {
+  if ($('#rst')) $('#rst').onclick = function () {
     if (!confirm('هيتم إرجاع بيانات الديمو ومسح أي تعديلات. متأكد؟')) return;
     resetDemo(); toast('رجعت بيانات الديمو'); render();
   };

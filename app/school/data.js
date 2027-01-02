@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 6;
+var SEED_V = 7;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -110,7 +110,8 @@ function seedData() {
     roles: [
       { id: 'admin', name: 'مدير المدرسة', desc: 'كل الصلاحيات: كنترول، نتائج، شهادات، إعدادات' },
       { id: 'teacher', name: 'مدرس', desc: 'يرصد درجات مادته وفصوله بس' },
-      { id: 'accountant', name: 'محاسب', desc: 'الحسابات والأقساط (موديول جاي)' },
+      { id: 'accountant', name: 'محاسب', desc: 'الحسابات والأقساط وتقفيل الخزينة' },
+      { id: 'registrar', name: 'شؤون الطلبة', desc: 'الطلبة والحافلات والمكتبة والمخازن' },
       { id: 'parent', name: 'ولي أمر', desc: 'يشوف نتيجة ابنه وشهادته بس' }
     ]
   };

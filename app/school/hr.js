@@ -35,7 +35,8 @@ function renderHR() {
     { id: 'today', name: 'حضور النهاردة' },
     { id: 'payroll', name: 'المرتبات' },
     { id: 'staff', name: 'الموظفين' }
-  ];
+  ].filter(function (t) { return t.id !== 'payroll' || can('hr.payroll'); });
+  if (tabs.map(function (t) { return t.id; }).indexOf(HR.tab) < 0) HR.tab = tabs[0].id;
   var h = '<div class="chips">';
   tabs.forEach(function (t) { h += '<button class="chip' + (HR.tab === t.id ? ' on' : '') + '" data-htab="' + t.id + '">' + t.name + '</button>'; });
   h += '</div><div id="hr-body"></div>';
@@ -75,10 +76,13 @@ function hrToday() {
     h += '<div class="list-row wrap att-row" style="cursor:default"><span class="av">' + esc(initials(e.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(e.name) + '</span>'
       + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · ' + ar(a.in) + '–' + ar(a.out || '—') : '') + ' · <span style="color:#64748b">' + st + '</span></span></span>'
-      + '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
-      + '<button class="btn sm' + (st === 'حاضر' ? ' ok' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
-      + '<button class="btn sm' + (st === 'غايب' ? ' danger' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="غايب">غايب</button>'
-      + '</span></div>';
+      + (can('hr.attend')
+        ? '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
+          + '<button class="btn sm' + (st === 'حاضر' ? ' ok' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
+          + '<button class="btn sm' + (st === 'غايب' ? ' danger' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="غايب">غايب</button>'
+          + '</span>'
+        : '<span class="tag mut">' + st + '</span>')
+      + '</div>';
   });
   h += '</div></div>';
   h += '<div class="btn-row"><button class="btn ok" id="hr-all">تحضير الكل النهاردة</button></div>';

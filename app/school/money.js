@@ -138,8 +138,8 @@ function moneyOverview() {
   });
   h += '</div></div>';
   h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="m-new-inv">+ فاتورة جديدة</button>'
-    + '<button class="btn" id="m-new-exp">+ مصروف</button>'
-    + '<button class="btn soft" id="m-collect">تحصيل دفعة</button></div>'
+    + (can('money.expense') ? '<button class="btn" id="m-new-exp">+ مصروف</button>' : '')
+    + (can('money.collect') ? '<button class="btn soft" id="m-collect">تحصيل دفعة</button>' : '') + '</div>'
     + '<div class="btn-row" style="margin-top:8px"><button class="btn soft" data-goto-tab="treasury">تقفيل الخزينة</button>'
     + '<button class="btn soft" data-goto-tab="journal">ميزان المراجعة</button></div></div>';
   return h;
@@ -267,9 +267,11 @@ function closingSection() {
     + '<span class="sub">دخل ' + money(tI) + ' · خرج ' + money(tX) + '</span></span>'
     + '<span class="end">' + money(tC) + '</span></div></div>';
   h += '<div class="btn-row" style="margin-top:10px">'
-    + (closed
-      ? '<button class="btn soft" id="m-reopen">فتح الشهر تاني</button>'
-      : '<button class="btn primary" id="m-close">تقفيل ' + monthAr(month) + '</button>')
+    + (can('money.close')
+      ? (closed
+        ? '<button class="btn soft" id="m-reopen">فتح الشهر تاني</button>'
+        : '<button class="btn primary" id="m-close">تقفيل ' + monthAr(month) + '</button>')
+      : '<span class="hint">التقفيل صلاحية المدير والمحاسب بس</span>')
     + '</div>';
   if (closed) h += '<div class="note">اتقفل في ' + fullDateAr(String(closed.at).slice(0, 10)) + ' برصيد ختامي ' + money(closed.total) + '. أي حركة جديدة بتتحسب على الشهر اللي بعده.</div>';
   h += '</div>';
@@ -346,8 +348,9 @@ function moneyTreasury() {
       + '<span class="end" style="color:' + (m.in ? '#15803d' : '#b91c1c') + '">' + (m.in ? '+' : '−') + money(m.in || m.out) + '</span></div>';
   });
   h += '</div></div>';
-  h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="m-new-exp">+ مصروف</button>'
-    + '<button class="btn soft" id="m-collect">تحصيل دفعة</button></div></div>';
+  h += '<div class="sec"><div class="btn-row">'
+    + (can('money.expense') ? '<button class="btn primary" id="m-new-exp">+ مصروف</button>' : '')
+    + (can('money.collect') ? '<button class="btn soft" id="m-collect">تحصيل دفعة</button>' : '') + '</div></div>';
   return h;
 }
 
@@ -371,7 +374,8 @@ function moneyExpenses() {
       + '<span class="sub">' + ar(esc(e.no)) + ' · ' + dateAr(e.date) + ' · ' + esc(accById(e.accountId).name) + '</span></span>'
       + '<span class="end" style="color:#b91c1c">−' + money(e.amount) + '</span></div>';
   });
-  h += '</div></div><div class="sec"><div class="btn-row"><button class="btn primary" id="m-new-exp">+ مصروف جديد</button></div></div>';
+  h += '</div></div><div class="sec"><div class="btn-row">'
+    + (can('money.expense') ? '<button class="btn primary" id="m-new-exp">+ مصروف جديد</button>' : '') + '</div></div>';
   return h;
 }
 

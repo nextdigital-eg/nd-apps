@@ -82,7 +82,7 @@ function facStore() {
       h += '<div class="list-row" style="cursor:default"><span class="av">!</span>'
         + '<span class="grow"><span class="nm">' + esc(i.name) + '</span>'
         + '<span class="sub">باقي ' + qtyAr(i.qty, i.unit) + ' · الحد ' + qtyAr(i.minQty, i.unit) + '</span></span>'
-        + '<button class="btn sm soft" data-add-stock="' + i.id + '">إضافة</button></div>';
+        + (can('fac.issue') ? '<button class="btn sm soft" data-add-stock="' + i.id + '">إضافة</button>' : '') + '</div>';
     });
     h += '</div></div>';
   }
@@ -94,10 +94,13 @@ function facStore() {
       + '<span class="grow"><span class="nm">' + esc(i.name) + '</span>'
       + '<span class="sub">' + esc(i.category) + ' · سعر ' + unitDef(i.unit) + ' ' + money(i.price) + '</span>'
       + '<span class="sub">' + (lowI ? '<b style="color:#b91c1c">باقي ' + qtyAr(i.qty, i.unit) + '</b>' : 'باقي ' + qtyAr(i.qty, i.unit)) + '</span></span>'
-      + '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
-      + '<button class="btn sm" style="flex:1" data-out-stock="' + i.id + '">صرف</button>'
-      + '<button class="btn sm soft" style="flex:1" data-add-stock="' + i.id + '">إضافة</button>'
-      + '</span></div>';
+      + (can('fac.issue')
+        ? '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
+          + '<button class="btn sm" style="flex:1" data-out-stock="' + i.id + '">صرف</button>'
+          + '<button class="btn sm soft" style="flex:1" data-add-stock="' + i.id + '">إضافة</button>'
+          + '</span>'
+        : '')
+      + '</div>';
   });
   h += '</div></div>';
   return h;
