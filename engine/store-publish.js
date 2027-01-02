@@ -61,6 +61,11 @@
   }
 
   function srcKey() {
+    /* إعداد المتجر في الدومين هو المصدر الأول — مش السجل الأساسي */
+    try {
+      var c = window.DOMAIN && DOMAIN.store;
+      if (c && (c.mod || c.key)) return String(c.mod || c.key);
+    } catch (eCfg) { }
     var s = slug();
     if (SOURCE[s]) return SOURCE[s];
     if (SERVICED.indexOf(s) > -1) return 'services';
