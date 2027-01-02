@@ -44,6 +44,8 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return ARD[+d]; }); }
   function decode(str) {
     try {
       var b = str.replace(/-/g, '+').replace(/_/g, '/');
@@ -77,13 +79,13 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
   if (!d.k || !d.k.length) h += '<div class="empty">لسه مفيش كورسات منشورة</div>';
   (d.k || []).forEach(function (k) {
     h += '<div class="course"><div class="ic">' + esc((k.t || '').slice(0, 2)) + '</div>'
-      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + esc(k.n) : '') + '</div></div>'
-      + '<div class="p">' + esc(k.p ? k.p + ' جنيه' : '') + '</div></div>';
+      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + ar(k.n) + ' طالب' : '') + '</div></div>'
+      + '<div class="p">' + (k.p ? ar(k.p) + ' جنيه' : '') + '</div></div>';
   });
   h += '</div>';
   h += '<a class="cta" target="_blank" rel="noopener" href="' + wa + '">احجز مكانك على واتساب</a>';
   if (d.tel) h += '<a class="cta alt" href="tel:+2' + String(d.tel).replace(/\D/g, '') + '">اتصل بالمدرس</a>';
-  h += '<div class="foot">' + esc(d.n || '') + ' — صفحة رسمية · ' + esc(d.sch2 || '') + '</div>';
+  h += '<div class="foot">' + esc(d.n || '') + ' — صفحة رسمية للحجز</div>';
   app.innerHTML = h;
 })();
 </script>

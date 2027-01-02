@@ -7,6 +7,7 @@ var IC = {
   control: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5V21H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>',
   results: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   money: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path d="M2.5 10.5h19"/><path d="M6 15h4"/></svg>',
+  academy: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5z"/><path d="M6.5 12v5.5c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V12"/></svg>',
   settings: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 7.2l2 1.2M17.5 15.6l2 1.2M4.5 16.8l2-1.2M17.5 8.4l2-1.2"/></svg>'
 };
 var TABS = [
@@ -15,13 +16,14 @@ var TABS = [
   { id: 'control', name: 'الكنترول' },
   { id: 'results', name: 'النتيجة' },
   { id: 'money', name: 'الحسابات' },
+  { id: 'academy', name: 'الأكاديمية' },
   { id: 'settings', name: 'الإعدادات' }
 ];
 
 function tabsFor(role) {
   if (role === 'parent') return TABS.filter(function (t) { return ['home', 'results', 'money', 'settings'].indexOf(t.id) >= 0; });
   if (role === 'accountant') return TABS.filter(function (t) { return ['home', 'money', 'settings'].indexOf(t.id) >= 0; });
-  if (role === 'teacher') return TABS.filter(function (t) { return t.id !== 'money'; });
+  if (role === 'teacher') return TABS.filter(function (t) { return ['home', 'students', 'control', 'results', 'academy', 'settings'].indexOf(t.id) >= 0; });
   return TABS;
 }
 
@@ -40,11 +42,12 @@ function render() {
   else if (route === 'control') renderControl();
   else if (route === 'results') renderResults();
   else if (route === 'money') renderMoney();
+  else if (route === 'academy') renderAcademy();
   else if (route === 'settings') renderSettings();
 }
 
 function renderTop(route) {
-  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', settings: 'الإعدادات' };
+  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', settings: 'الإعدادات' };
   var rn = { admin: 'مدير المدرسة', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[role()] || '';
   var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
   var h = '<div class="row-between"><div>'
@@ -132,6 +135,7 @@ function renderHome() {
     + roadmapRow('الطلبة والفصول والحضور', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الحسابات العامة والأقساط', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الموارد البشرية والحضور', 'جاي', 'mut')
+    + roadmapRow('أكاديمية المدرس', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الحافلات', 'جاي', 'mut')
     + roadmapRow('المخازن والمكتبة والعيادة', 'جاي', 'mut')
     + '</div></div>';

@@ -72,6 +72,7 @@ function load() {
   } catch (e) { DB = null; }
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
+  if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
   if (!DB.invoices || !DB.accounts) {
     var m = seedMoney(DB.students, DB.classes);
     for (var k in m) DB[k] = m[k];
@@ -197,7 +198,7 @@ function classAvg(cid, term) {
 }
 
 /* ---------- تنقّل ---------- */
-var ROUTES = ['home', 'students', 'control', 'results', 'money', 'settings'];
+var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'settings'];
 function go(route) {
   if (ROUTES.indexOf(route) < 0) route = 'home';
   location.hash = '#/' + route;

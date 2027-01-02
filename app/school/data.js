@@ -115,6 +115,8 @@ function seedData() {
   };
   var m = seedMoney(out.students, out.classes);
   for (var k in m) out[k] = m[k];
+  var ac = seedAcademy(out.teachers, out.subjects);
+  out.academy = ac.academy;
   return out;
 }
 
@@ -214,4 +216,58 @@ function seedMoney(students, classes) {
   });
 
   return { accounts: accounts, invoices: invoices, installments: installments, payments: payments, expenses: expenses, subscriptions: subs.length ? subscriptions : [] };
+}
+
+
+/* ===== بيانات الأكاديمية (موديول ٣) ===== */
+function seedAcademy(teachers, subjects) {
+  var palettes = [
+    ['#1e3a8a', '#172554', '#dbeafe'],
+    ['#0f766e', '#0b5a54', '#ccfbf1'],
+    ['#7c3aed', '#5b21b6', '#ede9fe'],
+    ['#b45309', '#78350f', '#fef3c7'],
+    ['#0e7490', '#155e75', '#cffafe'],
+    ['#b91c1c', '#7f1d1d', '#fee2e2']
+  ];
+  var badges = ['خبرة ١٢ سنة', 'مدرسة أولى', 'خبرة ٨ سنين', 'مدرس أول', 'خبرة ١٠ سنين', 'خبرة ٧ سنين'];
+  var bios = [
+    'شرح مبسط خطوة بخطوة، متابعة أسبوعية مع ولي الأمر، وامتحانات قصيرة بعد كل درس.',
+    'تأسيس قوي من الأول، وحل تدريبات الكتاب المدرسي كاملة مع مراجعة قبل الامتحان.',
+    'حصص صغيرة (٨ طلاب كحد أقصى) عشان كل طالب ياخد حقه في الشرح.',
+    'شرح بالعامية المصرية مع أمثلة من الحياة، وواجب بيتصحح قبل الحصة اللي بعدها.',
+    'متابعة يومية على الواتساب، وتقرير شهري لمستوى الطالب.',
+    'مراجعات نهائية وامتحانات على نمط امتحان الوزارة.'
+  ];
+  var titles = {
+    ar: ['مجموعة اللغة العربية — تأسيس', 'مراجعة نحو وقواعد', 'كورس القراءة والكتابة'],
+    math: ['مجموعة الرياضيات — الأحد والثلاثاء', 'كورس تأسيس رياضيات', 'مراجعة حساب وهندسة'],
+    sci: ['مجموعة العلوم — السبت', 'كورس تجارب وعلوم', 'مراجعة علوم آخر العام'],
+    en: ['كورس إنجليزي مكثف', 'مجموعة إنجليزي — محادثة', 'تأسيس قراءة إنجليزي'],
+    ss: ['مراجعة دراسات اجتماعية', 'كورس تاريخ وجغرافيا'],
+    re: ['حفظ وتلاوة القرآن', 'مجموعة تربية دينية']
+  };
+  var schedules = ['الأحد والثلاثاء ٤–٦ م', 'السبت ١٠–١٢ ص', 'الاثنين والأربع ٥–٧ م', 'الخميس ٣–٥ م'];
+  var academy = {};
+  teachers.forEach(function (t, i) {
+    var pal = palettes[i % palettes.length];
+    var list = (titles[t.subject] || titles.ar).slice(0, 2 + (i % 2));
+    academy[t.id] = {
+      name: t.name,
+      line: (subjects.filter(function (s) { return s.id === t.subject; })[0] || {}).name || '',
+      badge: badges[i % badges.length],
+      bio: bios[i % bios.length],
+      color: pal[0], colorDark: pal[1], colorSoft: pal[2],
+      letter: t.name.replace('أ. ', '').trim().charAt(0),
+      wa: t.phone, tel: t.phone,
+      courses: list.map(function (title, j) {
+        return {
+          title: title,
+          schedule: schedules[(i + j) % schedules.length],
+          seats: String(8 + ((i + j) % 5) * 2),
+          price: 500 + ((i + j) % 4) * 150
+        };
+      })
+    };
+  });
+  return { academy: academy };
 }
