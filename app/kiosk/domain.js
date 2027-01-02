@@ -111,7 +111,7 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/food/fastfood/kk_foul.jpg",
     "name": "ساندوتش فول",
     "cat": "ساندوتشات",
     "price": 15,
@@ -123,7 +123,7 @@ window.DOMAIN = {
     "whole": 13,
     "best": "نعم"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_taameya.jpg",
     "name": "ساندوتش طعمية",
     "cat": "ساندوتشات",
     "price": 15,
@@ -135,7 +135,7 @@ window.DOMAIN = {
     "whole": 13,
     "best": "نعم"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_liver.jpg",
     "name": "ساندوتش كبدة",
     "cat": "ساندوتشات",
     "price": 35,
@@ -147,7 +147,7 @@ window.DOMAIN = {
     "whole": 30,
     "best": "نعم"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_sausage.jpg",
     "name": "ساندوتش سجق",
     "cat": "ساندوتشات",
     "price": 40,
@@ -159,7 +159,7 @@ window.DOMAIN = {
     "whole": 34,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_tea.jpg",
     "name": "شاي",
     "cat": "مشروبات",
     "price": 10,
@@ -171,7 +171,7 @@ window.DOMAIN = {
     "whole": 8,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_coffee.jpg",
     "name": "قهوة تركي",
     "cat": "مشروبات",
     "price": 20,
@@ -183,7 +183,7 @@ window.DOMAIN = {
     "whole": 17,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_water.jpg",
     "name": "مياه صغيرة",
     "cat": "مشروبات",
     "price": 10,
@@ -195,7 +195,7 @@ window.DOMAIN = {
     "whole": 8,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_pepsi.jpg",
     "name": "بيبسي كانز",
     "cat": "مشروبات",
     "price": 20,
@@ -207,7 +207,7 @@ window.DOMAIN = {
     "whole": 17,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_chips.jpg",
     "name": "شيبسي",
     "cat": "سناكس",
     "price": 15,
@@ -219,7 +219,7 @@ window.DOMAIN = {
     "whole": 13,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_biscuit.jpg",
     "name": "بسكويت",
     "cat": "حلويات",
     "price": 10,
@@ -231,7 +231,7 @@ window.DOMAIN = {
     "whole": 8,
     "best": "لا"
    },
-   {
+   { "img": "../../assets/food/fastfood/kk_combo.jpg",
     "name": "كومبو فطار (فول + شاي)",
     "cat": "كومبو",
     "price": 22,
