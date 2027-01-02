@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأسعار — Omnex</title>
+<meta name="description" content="أسعار باقات المتاجر وأنظمة إدارة المحلات: متجر مستحضرات، متجر صيدلية، والمحل الكامل. الأرقام محدثة من المصدر الرسمي.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  :root{--bg:#0b0d11;--card:#12161d;--line:#222a36;--ink:#e9edf4;--muted:#94a0b2;--gold:#d6a54a;--ok:#5ddb8e}
+  body{background:var(--bg);color:var(--ink);margin:0;font-family:"Noto Kufi Arabic","Cairo",system-ui,sans-serif}
+  .pw{max-width:1040px;margin:0 auto;padding:28px 18px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .brand{font-weight:800;font-size:18px}
+  .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:3px}
+  .top a{color:var(--gold);text-decoration:none;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  h1{font-size:27px;line-height:1.35;margin:0 0 8px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 26px;max-width:640px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column}
+  .card.mid{border-color:rgba(214,165,74,.45);box-shadow:0 0 0 1px rgba(214,165,74,.15) inset}
+  .cname{font-size:16.5px;font-weight:800}
+  .cprice{font-size:31px;font-weight:800;color:var(--gold);margin:10px 0 2px;letter-spacing:-.5px}
+  .cprice span{font-size:13px;font-weight:600;color:var(--muted);margin-inline-start:6px}
+  .calt{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:9px}
+  li{font-size:13px;line-height:1.65;color:#cfd8e6;padding-inline-start:20px;position:relative}
+  li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ok);opacity:.8}
+  .cnote{margin-top:auto;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.7}
+  .band{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:13.5px;line-height:1.85;color:#cfd8e6}
+  .band b{color:var(--gold)}
+  .foot{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.9}
+  .foot a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="pw">
+  <div class="top">
+    <div class="brand">Omnex <small>إحكام — أنظمة إدارة المحلات</small></div>
+    <a href="catalog.html">قايمة التطبيقات</a>
+  </div>
+
+  <h1>الأسعار — واضحة من غير مفاوضات</h1>
+  <p class="sub">كل باقة بتشتريها مرة، ومفيش رسوم مخفية. الأسعار اللي تحت بتتقري من ملف الأسعار نفسه، فمفيش رقم هنا بيتكتب بإيد.</p>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="band">
+    <b>التطبيقات المنفردة:</b> <span id="appPrice"></span> جنيه للتطبيق الواحد، مرة واحدة — والنسخة التجريبية مجانية بالكامل.
+  </div>
+
+  <p class="foot">الأسعار بالجنيه المصري. <a href="catalog.html">شوف التطبيقات كلها</a> وجرّب أي واحد منهم من غير تسجيل.</p>
+</div>
+
+<script src="prices.js"></script>
+<script>
+(function () {
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var list = window.ND_STORES || [];
+  var host = document.getElementById('cards');
+  host.innerHTML = list.map(function (p, i) {
+    var alt = p.alt ? '<div class="calt">أو ' + money(p.alt.setup) + ' جنيه تأسيس + ' + money(p.alt.month) + ' جنيه شهريًا</div>' : '<div class="calt">' + (p.one === 'مرة واحدة' ? 'دفعة واحدة' : '&nbsp;') + '</div>';
+    return '<div class="card' + (i === 1 ? ' mid' : '') + '">' +
+      '<div class="cname">' + p.name + '</div>' +
+      '<div class="cprice">' + money(p.total) + ' جنيه<span>' + p.one + '</span></div>' +
+      alt +
+      '<ul>' + p.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+      '<div class="cnote">' + p.note + '</div></div>';
+  }).join('');
+  document.getElementById('appPrice').textContent = money(window.ND_price ? ND_price('') : '');
+})();
+</script>
+</body>
+</html>
