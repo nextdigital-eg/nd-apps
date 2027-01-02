@@ -855,9 +855,13 @@ window.render = function (keep) {
   _render0(keep);
 };
 
-/* الرئيسية: شاشة المطبخ مش شاشة المحل */
+/* الرئيسية: شاشة المطبخ مش شاشة المحل — ومعاها بانر الصورة */
 var _viewHome0 = viewHome;
-window.viewHome = function () { return zHome(); };
+window.viewHome = function () {
+  var h = zHome();
+  if (typeof heroBand === 'function') { try { var _hb = heroBand(); if (_hb) h = '<div class="sec">' + _hb + '</div>' + h; } catch (e0) { } }
+  return h;
+};
 
 /* كارت في «المزيد» بدل كارت المطبخ القديم */
 function zMoreCard() {
