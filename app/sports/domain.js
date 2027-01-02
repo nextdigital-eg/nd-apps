@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/sports.jpg',
-  cats: [
-    { k: 'tools', label: 'أدوات', img: '../../assets/cat/sports/tools.jpg' },
-    { k: 'wear', label: 'ملابس', img: '../../assets/cat/sports/wear.jpg' },
-    { k: 'shoes', label: 'أحذية', img: '../../assets/cat/sports/shoes.jpg' },
-    { k: 'supp', label: 'مكملات', img: '../../assets/cat/sports/supp.jpg' },
-    { k: 'gym', label: 'تجهيز جيم', img: '../../assets/cat/sports/gym.jpg' },
-  ],
  "slug": "sports",
  "name": "أدوات رياضية برو",
  demoName: 'رياضة الجسد',
@@ -85,69 +77,101 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
-    "name": "دمبل ٥ كيلو",
-    "price": 450,
-    "cost": 320,
-    "qty": 12,
-    "min": 4
-   },
-   {
-    "name": "دمبل ١٠ كيلو",
-    "price": 800,
-    "cost": 600,
-    "qty": 8,
-    "min": 3
-   },
-   {
-    "name": "كابل مقاومة",
-    "price": 180,
-    "cost": 95,
-    "qty": 20,
-    "min": 6
-   },
-   {
-    "name": "سجادة يوجا",
-    "price": 350,
-    "cost": 220,
-    "qty": 10,
-    "min": 4
-   },
-   {
-    "name": "حزام رفع أثقال",
-    "price": 260,
-    "cost": 150,
-    "qty": 9,
-    "min": 4
-   },
-   {
-    "name": "قفاز تمرين",
-    "price": 140,
-    "cost": 75,
-    "qty": 25,
-    "min": 8
-   },
-   {
-    "name": "شورت رياضي",
-    "price": 220,
-    "cost": 130,
-    "qty": 18,
-    "min": 6
-   },
-   {
-    "name": "حبل نط",
-    "price": 90,
-    "cost": 45,
-    "qty": 30,
-    "min": 10
-   },
-   {
-    "name": "زجاجة مياه رياضية",
-    "price": 120,
-    "cost": 60,
-    "qty": 0,
-    "min": 10
-   }
+    {
+      "name": "دمبل حديد ١٠ كيلو",
+      "img": "../../assets/food/sports/dumbbell.jpg",
+      "price": 800,
+      "cost": 600,
+      "qty": 8,
+      "min": 3,
+      "size": "١٠ كيلو"
+    },
+    {
+      "name": "دمبل ألومنيوم ٥ كيلو",
+        "price": 450,
+      "cost": 320,
+      "qty": 12,
+      "min": 4,
+      "size": "٥ كيلو"
+    },
+    {
+      "name": "حبل نط",
+      "img": "../../assets/food/sports/jump_rope.jpg",
+      "price": 90,
+      "cost": 45,
+      "qty": 30,
+      "min": 10
+    },
+    {
+      "name": "زجاجة مياه ستانلس",
+      "img": "../../assets/food/sports/bottle.jpg",
+      "price": 260,
+      "cost": 150,
+      "qty": 15,
+      "min": 5
+    },
+    {
+      "name": "سجادة تمرين",
+      "img": "../../assets/food/sports/mat.jpg",
+      "price": 350,
+      "cost": 220,
+      "qty": 10,
+      "min": 4
+    },
+    {
+      "name": "حزام رفع أثقال",
+      "img": "../../assets/food/sports/lifting_belt.jpg",
+      "price": 260,
+      "cost": 150,
+      "qty": 9,
+      "min": 4
+    },
+    {
+      "name": "عجلة تمرين بطن",
+      "img": "../../assets/food/sports/ab_wheel.jpg",
+      "price": 320,
+      "cost": 190,
+      "qty": 7,
+      "min": 3
+    },
+    {
+      "name": "أوزان كاحل",
+        "price": 210,
+      "cost": 120,
+      "qty": 11,
+      "min": 4,
+      "size": "٢ كيلو"
+    },
+    {
+      "name": "كيتل بيل ٨ كيلو",
+      "price": 650,
+      "cost": 420,
+      "qty": 6,
+      "min": 2,
+      "size": "٨ كيلو"
+    },
+    {
+      "name": "كرة قدم",
+      "price": 400,
+      "cost": 250,
+      "qty": 14,
+      "min": 5
+    },
+    {
+      "name": "قفاز تمرين",
+      "price": 140,
+      "cost": 75,
+      "qty": 20,
+      "min": 6
+    },
+    {
+      "name": "شورت رياضي",
+      "price": 220,
+      "cost": 130,
+      "qty": 18,
+      "min": 6,
+      "size": "L · XL"
+    }
   ],
   "payments": [
    {
@@ -223,7 +247,7 @@ window.DOMAIN = {
      "cphone": "01011229955",
      "item": "حذاء رياضي",
      "reason": "مقاس",
-     "barcode": "2201",
+     "barcode": "SP-2201",
      "status": "اتبدل",
      "price": 1400,
      "daysAgo": 1
@@ -238,7 +262,7 @@ window.DOMAIN = {
    ],
    "stocktake": [
     {
-     "name": "دمبل ٥ كجم",
+     "name": "دمبل 5 كجم",
      "size": "5",
      "sys": 10,
      "counted": 9,
