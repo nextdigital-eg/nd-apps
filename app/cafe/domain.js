@@ -96,7 +96,7 @@ window.DOMAIN = {
   "records": [
    {
     "name": "قهوة تركي",
-    "img": "../../assets/food/cafe/beans.jpg",
+    "img": "../../assets/food/cafe/turkish.jpg",
     "price": 25,
     "cost": 9,
     "qty": 90,
@@ -127,21 +127,24 @@ window.DOMAIN = {
     "min": 15
    },
    {
+    "name": "آيس كوفي",
+    "img": "../../assets/food/cafe/iced.jpg",
+    "price": 65,
+    "cost": 28,
+    "qty": 25,
+    "min": 10
+   },
+   {
     "name": "شاي بالنعناع",
+    "img": "../../assets/food/cafe/tea.jpg",
     "price": 20,
     "cost": 6,
     "qty": 80,
     "min": 20
    },
    {
-    "name": "عصير مانجو",
-    "price": 65,
-    "cost": 32,
-    "qty": 18,
-    "min": 10
-   },
-   {
     "name": "كرواسون",
+    "img": "../../assets/food/cafe/croissant.jpg",
     "price": 45,
     "cost": 26,
     "qty": 12,
@@ -149,24 +152,43 @@ window.DOMAIN = {
    },
    {
     "name": "تشيز كيك",
+    "img": "../../assets/food/cafe/cheesecake.jpg",
     "price": 85,
     "cost": 52,
     "qty": 5,
     "min": 6
    },
    {
+    "name": "كيك شوكولاتة",
+    "img": "../../assets/food/cafe/chocolate-cake.jpg",
+    "price": 60,
+    "cost": 32,
+    "qty": 10,
+    "min": 6
+   },
+   {
+    "name": "ساندويتش جبنة",
+    "img": "../../assets/food/cafe/sandwich.jpg",
+    "price": 45,
+    "cost": 30,
+    "qty": 15,
+    "min": 10
+   },
+   {
+    "name": "عصير برتقال",
+    "img": "../../assets/food/cafe/orange-juice.jpg",
+    "price": 55,
+    "cost": 28,
+    "qty": 20,
+    "min": 10
+   },
+   {
     "name": "مياه ٦٠٠ مل",
+    "img": "../../assets/food/cafe/water.jpg",
     "price": 10,
     "cost": 5,
     "qty": 50,
     "min": 24
-   },
-   {
-    "name": "ساندويتش جبنة",
-    "price": 45,
-    "cost": 30,
-    "qty": 0,
-    "min": 10
    }
   ],
   "payments": [
