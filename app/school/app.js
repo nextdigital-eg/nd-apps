@@ -280,7 +280,7 @@ function renderSettings() {
 
   bindPerms();
   $$('[data-role]').forEach(function (b) {
-    b.onclick = function () { SESSION.role = b.getAttribute('data-role'); toast('اتحوّلت لـ' + b.textContent); render(); };
+    b.onclick = function () { setRole(b.getAttribute('data-role')); toast('اتحوّلت لـ' + b.textContent); render(); };
   });
   if ($('#sc-save')) $('#sc-save').onclick = function () {
     DB.school.name = $('#sc-name').value.trim() || DB.school.name;
@@ -334,7 +334,7 @@ function roleSheet() {
   sheet(h);
   $$('#sheet [data-r]').forEach(function (b) {
     b.onclick = function () {
-      SESSION.role = b.getAttribute('data-r');
+      setRole(b.getAttribute('data-r'));
       closeSheet(); render();
       toast('بقيت ' + ({ admin: 'مدير', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[SESSION.role]));
     };

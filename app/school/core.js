@@ -146,6 +146,8 @@ function load() {
   try {
     var raw = localStorage.getItem(KEY);
     if (raw) { DB = JSON.parse(raw); }
+    var rr = localStorage.getItem('school.role');
+    if (rr) SESSION.role = rr;
   } catch (e) { DB = null; }
   if (DB && DB.school && typeof SEED_V !== 'undefined' && DB.v !== SEED_V) {
     /* داتا ديمو قديمة على الجهاز — نعيد بناءها عشان الأرقام تبقى مطابقة للكود */
@@ -193,6 +195,7 @@ function cwOf(studentId, subjectId, term) {
 
 /* ---------- الصلاحيات ---------- */
 function role() { return SESSION.role; }
+function setRole(r) { SESSION.role = r; try { localStorage.setItem('school.role', r); } catch (e) {} }
 function isAdmin() { return role() === 'admin'; }
 function myTeacher() { return teacher(SESSION.teacherId) || DB.teachers[0]; }
 function visibleClasses() {
