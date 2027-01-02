@@ -359,7 +359,7 @@ function viewModList(m) {
     }).join('') + '</div>';
   }
   if (typeof branchChips === 'function') h += branchChips();
-  h += '<div class="searchbar"><input type="search" id="rq" placeholder="دوّر" value="' + attr(UI.q) + '" data-a="rec-q" aria-label="بحث في ' + attr(m.label) + '"></div>';
+  h += '<div class="searchbar"><input type="search" id="rq" placeholder="بحث" value="' + attr(UI.q) + '" data-a="rec-q" aria-label="بحث في ' + attr(m.label) + '"></div>';
   if (m.statuses.length) {
     h += '<div class="chips">' +
       '<button class="chip' + (UI.filter === 'all' || !UI.filter ? ' on' : '') + '" data-a="filter" data-id="all" type="button">الكل ' + arNum(all.length) + '</button>' +

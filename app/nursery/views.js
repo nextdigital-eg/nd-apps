@@ -487,6 +487,7 @@ function attCountLine(m) {
   if (c.late) bits.push(fmtNum(c.late) + ' متأخر');
   if (c.absent) bits.push(fmtNum(c.absent) + ' غايب');
   if (!bits.length) bits.push(fmtNum(all.length) + ' مسجل');
+  if (n > all.length) bits.push(fmtNum(n - all.length) + ' لسه');
   return bits.join(' · ') + ' من ' + arNum(n);
 }
 function attBadge(id) {
@@ -547,7 +548,7 @@ function viewHome() {
   } else {
     h += '<div class="stat-grid">' + mods.map(function (m) {
       var n = mrecs(m.k).length;
-      var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; }).length : 0;
+      var open = m.statuses.length ? mrecs(m.k).filter(function (r) { var s = statusOf(m, r); return s && s.tone === 'active'; }).length : 0;
       return '<button class="stat stat-btn" data-a="mod" data-id="' + attr(m.k) + '" type="button">' +
         '<div class="k"><svg class="sti mi" viewBox="0 0 24 24" aria-hidden="true"><path d="' + modIcon(m) + '"/></svg><span class="kl">' + esc(m.label) + '</span></div>' +
         '<div class="v mono">' + statNum(n) + (open && open < n ? ' <span class="trend">منهم ' + statNum(open) + ' شغّال</span>' : '') + '</div>' +
