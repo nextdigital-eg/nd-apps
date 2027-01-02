@@ -455,6 +455,7 @@ function tabDefs() {
     ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
+  if (typeof svcList === 'function' && svcList().length) out.push({ k: 'svc', label: 'الخدمات والأسعار', icon: TAB_ICON.list || TAB_ICON.more });
   /* أي تطبيق فيه مخزون لازم يبقى فيه تاب «بيع» */
   if (!D().sellTab && D().stock && D().stock.enabled) out.push({ k: 'sell', label: 'بيع', icon: TAB_ICON.sell });
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
@@ -869,6 +870,48 @@ function lastSavedText() {
 
 /* ---------- الرسم ---------- */
 var _lastScroll = 0;
+/* ---------- الخدمات والأسعار (بتظهر بس لو المحل عنده قايمة خدمات) ---------- */
+function svcList() {
+  /* قايمة الخدمات: تعديلات صاحب المحل (DB) الأول، وإلا القايمة الجاية من domain.js */
+  var a = (DB.data && DB.data.services && DB.data.services.length) ? DB.data.services : ((D() || {}).services || []);
+  if (!a || !a.length) return [];
+  return a.filter(function (x) { return x && x.name; });
+}
+function svcActive() { return svcList().filter(function (x) { return x.on !== false; }); }
+function viewSvc() {
+  var a = svcList();
+  if (!a.length) return '';
+  var on = svcActive().length;
+  var cards = a.map(function (x, i) {
+    var off = x.on === false;
+    var media = x.img
+      ? '<img src="' + attr(x.img) + '" alt="' + attr(x.name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">'
+      : '<span style="font-size:22px;font-weight:800;color:var(--brand-d);opacity:.55">' + esc((x.name || '').charAt(0)) + '</span>';
+    return '<div class="card" style="padding:10px;opacity:' + (off ? '.55' : '1') + '">' +
+      '<div style="display:flex;gap:10px;align-items:center">' +
+      '<div style="flex:0 0 64px;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--brand-soft);display:flex;align-items:center;justify-content:center">' + media + '</div>' +
+      '<div style="flex:1;min-width:0">' +
+      '<div style="font-weight:800;font-size:14.5px">' + esc(x.name) + '</div>' +
+      '<div style="font-size:13px;color:var(--brand-d);font-weight:700;margin-top:2px">' + money(Number(x.price) || 0) + '</div>' +
+      (off ? '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">موقوفة</div>' : '') +
+      '</div>' +
+      '<button class="btn ' + (off ? 'soft' : '') + '" style="padding:8px 12px;font-size:12.5px" data-svc-toggle="' + i + '" type="button">' + (off ? 'تفعيل' : 'إيقاف') + '</button>' +
+      '</div></div>';
+  }).join('');
+  return '<div class="hintline mb8">' + arNum(on) + ' خدمة شغالة من ' + arNum(a.length) + ' — العميل بيختار منها في الأوردر والسعر بيتعبّى لوحده.</div>' + cards;
+}
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-svc-toggle]') : null;
+  if (!b) return;
+  if (!(DB.data.services && DB.data.services.length)) DB.data.services = svcList().map(function (x) { return Object.assign({}, x); });
+  var arr = DB.data.services;
+  var i = Number(b.getAttribute('data-svc-toggle'));
+  if (!arr[i]) return;
+  arr[i].on = arr[i].on === false;
+  try { save(); } catch (e2) { }
+  render(true);
+});
+
 function render(keep) {
   if (UI.locked) return;
   var s = DB.settings || {};
@@ -892,7 +935,11 @@ function render(keep) {
   if (tabs.length > 5) {
     var _more = tabs.filter(function (t) { return t.k === 'more'; })[0];
     var _rep = tabs.filter(function (t) { return t.k === 'sx' || t.k === 'reports'; })[0];
-    var _rest = tabs.filter(function (t) { return t.k !== 'more' && t.k !== 'sx' && t.k !== 'reports'; }).slice(0, _rep ? 3 : (_more ? 4 : 5));
+    var _svc = tabs.filter(function (t) { return t.k === 'svc'; })[0];
+    var _keep = (_rep ? 3 : (_more ? 4 : 5)) - (_svc ? 1 : 0);
+    var _rest = tabs.filter(function (t) { return t.k !== 'more' && t.k !== 'sx' && t.k !== 'reports' && t.k !== 'svc'; }).slice(0, _keep);
+    /* تاب الخدمات بياخد مكانه جنب الرئيسية قبل أي قص */
+    if (_svc) _rest.splice(1, 0, _svc);
     if (_rep) _rest.push(_rep);
     tabs = _more ? _rest.concat([_more]) : _rest;
   }
@@ -914,6 +961,7 @@ function render(keep) {
   else if (UI.tab === 'fnbrec' && typeof fnbRecipesView === 'function') v.innerHTML = fnbRecipesView();
   else if (UI.tab === 'sx' && typeof viewSx === 'function') v.innerHTML = viewSx();
   else if (UI.tab === 'risk' && typeof viewRisk === 'function') v.innerHTML = viewRisk();
+  else if (UI.tab === 'svc') v.innerHTML = viewSvc();
   else if (UI.tab === 'campaigns') v.innerHTML = viewCampaigns();
   else if (UI.tab === 'reports') v.innerHTML = viewReports();
   else v.innerHTML = viewMore();

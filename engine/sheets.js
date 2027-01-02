@@ -9,6 +9,15 @@ function fieldInput(f, r, mod) {
   }
   var id = 'f-' + f.k;
   var lab = '<label for="' + attr(id) + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+  /* خدمات: لو المحل عنده قايمة خدمات، الخدمة تتختار منها والسعر يتعبّى لوحده */
+  if ((f.k === 'service' || f.type === 'service') && typeof svcActive === 'function' && svcActive().length) {
+    var _sv = svcActive(), _tid = '';
+    try { var _mf = (mfields(mod) || []).filter(function (g) { return g.money; })[0]; if (_mf) _tid = 'f-' + _mf.k; } catch (e) { }
+    return '<div class="field">' + lab + '<select id="' + attr(id) + '" data-svc="' + attr(_tid) + '">' +
+      '<option value="">— اختر الخدمة —</option>' +
+      _sv.map(function (x) { return '<option value="' + attr(x.name) + '" data-price="' + attr(Number(x.price) || 0) + '"' + (String(v) === String(x.name) ? ' selected' : '') + '>' + esc(x.name) + ' — ' + money(Number(x.price) || 0) + '</option>'; }).join('') +
+      '</select></div>';
+  }
   if (f.type === 'status' || f.type === 'select') {
     var opts = f.type === 'status' ? (mod ? mod.statuses : []).map(function (s) { return s.k; }) : (f.options || []);
     var labels = f.type === 'status' ? (mod ? mod.statuses : []).map(function (s) { return s.label; }) : opts;
@@ -412,3 +421,13 @@ document.addEventListener('input', function (e) {
     }
   }, true);
 })();
+
+/* اختيار خدمة → السعر يتعبّى في خانة القيمة، وصاحب المحل يقدر يعدّله */
+document.addEventListener('change', function (e) {
+  var s = e.target;
+  if (!s || !s.getAttribute || !s.getAttribute('data-svc')) return;
+  var tid = s.getAttribute('data-svc'); if (!tid) return;
+  var tf = document.getElementById(tid); if (!tf) return;
+  var op = s.options[s.selectedIndex]; var pr = op ? op.getAttribute('data-price') : '';
+  if (pr !== null && pr !== '') { tf.value = pr; try { tf.dispatchEvent(new Event('input', { bubbles: true })); } catch (e2) { } }
+});
