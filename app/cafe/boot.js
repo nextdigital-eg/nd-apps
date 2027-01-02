@@ -329,11 +329,14 @@ function onClick(e) {
       if (!q.ok) { showErr('sale-msg', q.err); return; }
       var pr = numField($('#f-price'), 'السعر', { min: 0 });
       if (!pr.ok) { showErr('sale-msg', pr.err); return; }
-      if (q.value > qtyOf(r)) { showErr('sale-msg', 'المتاح ' + arNum(qtyOf(r)) + ' بس'); return; }
+      /* الخدمة/المصنعية مالهاش رصيد — البيع مايتقفلش عليها. الفحص للصنف اللي ليه كمية فعلاً */
+      var _qk = (typeof st === 'function' && st().qty) ? st().qty : 'qty';
+      var _hasQty = r[_qk] !== undefined && r[_qk] !== null && r[_qk] !== '';
+      if (_hasQty && q.value > qtyOf(r)) { showErr('sale-msg', 'المتاح ' + arNum(qtyOf(r)) + ' بس'); return; }
       var pay = $('#f-pay').value, sh2 = shiftOpen();
       var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round(q.value * pr.value * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext() };
       DB.sales.push(sale);
-      r[st().qty || 'qty'] = Math.round((qtyOf(r) - q.value) * 100) / 100;
+      if (_hasQty) r[st().qty || 'qty'] = Math.round((qtyOf(r) - q.value) * 100) / 100;
       save(); closeSheet(); render();
       openSheet(sheetHead('تم البيع') + '<div class="total-box"><span>الإجمالي</span><b class="mono">' + money(sale.total) + '</b></div>' +
         '<div class="btn-row"><button class="btn primary block" data-a="receipt" data-id="' + attr(sale.id) + '" type="button">طباعة الإيصال</button>' +
