@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تطبيق إدارة مطبخ الأكل البيتي — أومنكس</title>
-<meta name="description" content="تطبيق إدارة مطبخ الأكل البيتي: منيو يومي بكميات محدودة، طلبات توصيل بعنوان ووقت، رقم طلب، وقايمة تحضير. تطبيق جاهز بـ٧٥٠ جنيه مرة واحدة، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
+<meta name="description" content="تطبيق إدارة مطبخ الأكل البيتي: منيو يومي بكميات محدودة، طلبات توصيل بعنوان ووقت، رقم طلب، وقايمة تحضير. تطبيق جاهز بسعر واحد، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
 <main class="wrap">
 
   <div class="buybox">
-    <div class="price">٧٥٠ <span class="cur">جنيه</span></div>
+    <div class="price"><span data-nd-price="zozo-kitchen"></span> <span class="cur">جنيه</span></div>
     <div class="sub">مرة واحدة — مش اشتراك. بتدفع مرة واحدة والتطبيق يبقى بتاعك على جهازك.</div>
     <div class="sub" style="margin-top:6px"><b>الدفع: فودافون كاش على ٠١٠٢٣٣٢٩٤٩٧</b> — والطلب على واتساب ٠١٠٤١٦٦٥٤٨٧.<br>دفعت قبل ٦ المغرب؟ كود التفعيل يوصلك نفس اليوم. بعد ٦؟ الصبح.</div>
     <div class="pay">
@@ -30,7 +30,7 @@
         <li>ابعت صورة التحويل على واتساب واكتب اسم التطبيق: «تطبيق زوزو كيتشن».</li>
         <li>الكود بيوصلك <b>نفس اليوم قبل ٦ المغرب</b> — بعد ٦؟ الصبح.</li>
       </ol>
-      <a class="btn buy" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8:%20%D8%B2%D9%88%D8%B2%D9%88%20%D9%83%D9%8A%D8%AA%D8%B4%D9%86%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">اشتري بـ<span data-nd-price="zozo-kitchen"></span></a>
+      <a class="btn buy" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: زوزو كيتشن" data-nd-wa-slug="zozo-kitchen">اشتري بـ<span data-nd-price="zozo-kitchen"></span></a>
       <a class="btn ghost" href="https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/?demo=1" target="_blank" rel="noopener">جرّب الأول (٧ أيام مجانًا)</a>
       <p class="pay-note">تجربة ٧ أيام قبل التفعيل · البيانات على جهازك · نسخة احتياطية بملف.</p>
     </div>
@@ -80,11 +80,11 @@
     <h3>ينفع أستخدمه لمطبخ بيتي صغير؟</h3>
     <p>أيوه — التطبيق متبني على أساس إن الكميات محدودة والمنيو بيتغيّر، مش على أساس مطعم بصالة.</p>
     <h3>السعر إيه بالظبط؟</h3>
-    <p><span data-nd-price="zozo-kitchen">٧٥٠</span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
+    <p><span data-nd-price="zozo-kitchen"></span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
   </div>
 
   <div class="actions" style="margin-bottom:26px">
-    <a class="btn buy" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8:%20%D8%B2%D9%88%D8%B2%D9%88%20%D9%83%D9%8A%D8%AA%D8%B4%D9%86%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">اشتري بـ<span data-nd-price="zozo-kitchen"></span></a>
+    <a class="btn buy" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: زوزو كيتشن" data-nd-wa-slug="zozo-kitchen">اشتري بـ<span data-nd-price="zozo-kitchen"></span></a>
     <a class="btn ghost" href="https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/?demo=1" target="_blank" rel="noopener">جرّب التطبيق</a>
   </div>
 
@@ -98,7 +98,8 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="prices.js?v=p2-350"></script>
+<script src="prices.js?v=p3-350"></script>
 <script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=ND_ar(ND_price(el.getAttribute("data-nd-price")));});document.querySelectorAll("a.btn.buy[href*=wa.me]").forEach(function(a){var sp=a.querySelector("[data-nd-price]");if(!sp)return;try{var u=new URL(a.getAttribute("href"),location.href);var t=u.searchParams.get("text")||"";var i=t.lastIndexOf("\u2014");if(i<0)return;var nm=t.slice(0,i).trim();u.searchParams.set("text",nm+" \u2014 "+ND_ar(ND_price(sp.getAttribute("data-nd-price")))+" \u062c\u0646\u064a\u0647");a.setAttribute("href",u.toString());}catch(e){}});}catch(e){}</script>
+<script>try{ND_apply()}catch(e){}</script>
 </body>
 </html>

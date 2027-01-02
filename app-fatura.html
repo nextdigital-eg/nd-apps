@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تطبيق فاتورة برو — مصانع OMNEX</title>
-<meta name="description" content="فاتورة برو: فواتير وعروض أسعار وإيصالات بالعربي مع ض.ق.م 14٪، طباعة A4 وPDF، تذكير واتساب للعميل، وتقارير ضريبة وأعمار ديون. <span data-nd-price="fatura">750</span> جنيه مرة واحدة.">
+<meta name="description" content="فاتورة برو: فواتير وعروض أسعار وإيصالات بالعربي مع ض.ق.م 14٪، طباعة A4 وPDF، تذكير واتساب للعميل، وتقارير ضريبة وأعمار ديون. <span data-nd-price="fatura"></span> جنيه مرة واحدة.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
 <main class="wrap">
 
   <div class="buybox">
-    <div class="price">750 <span class="cur">جنيه</span></div>
+    <div class="price"><span data-nd-price="fatura"></span> <span class="cur">جنيه</span></div>
     <div class="sub">مرة واحدة — مش اشتراك. بتدفع مرة واحدة والتطبيق يبقى بتاعك على جهازك.</div>
     <div class="sub" style="margin-top:6px"><b>الدفع: فودافون كاش على 01023329497</b> — والطلب على واتساب 01041665487.<br>دفعت قبل 6 المغرب؟ كود التفعيل يوصلك نفس اليوم. بعد 6؟ الصبح.</div>
     <div class="pay">
@@ -30,7 +30,7 @@
         <li>عاجبك؟ ابعت على واتساب واكتب اسمه: «فاتورة برو».</li>
         <li>بعد الدفع بيوصلك كود التفعيل، والكود بيفتح التطبيق على جهازك.</li>
       </ol>
-      <a class="btn wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8:%20%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">اطلب على واتساب</a>
+      <a class="btn wa" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: فاتورة برو" data-nd-wa-slug="fatura">اطلب على واتساب</a>
       <p class="pay-note">تجربة 7 أيام قبل التفعيل · البيانات على جهازك · نسخة احتياطية بملف.</p>
     </div>
     <div class="actions">
@@ -76,12 +76,12 @@
     <h3>الفاتورة بتنفع للضريبة؟</h3>
     <p>التطبيق بيحسب ض.ق.م ويطلع تقرير ضريبة شهري. مش مربوط بمنظومة الفاتورة الإلكترونية — لو محتاج ربط رسمي كلّمنا ونشوفه.</p>
     <h3>السعر إيه بالظبط؟</h3>
-    <p><span data-nd-price="fatura">750</span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
+    <p><span data-nd-price="fatura"></span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
   </div>
 
   <div class="actions" style="margin-bottom:26px">
     <a class="btn gold" href="https://nextdigital-eg.github.io/nd-apps/app/fatura/?demo=1" target="_blank" rel="noopener">جرّب التطبيق</a>
-    <a class="btn wa" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8:%20%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%20%E2%80%94%20%D9%A7%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87">اطلب على واتساب</a>
+    <a class="btn wa" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: فاتورة برو" data-nd-wa-slug="fatura">اطلب على واتساب</a>
     <a class="btn ghost" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">اطلب تجربة على واتساب</a>
   </div>
 
@@ -95,7 +95,8 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="prices.js?v=p2-350"></script>
-<script>try{document.querySelectorAll("[data-nd-price]").forEach(function(el){el.textContent=ND_ar(ND_price(el.getAttribute("data-nd-price")));});}catch(e){}</script>
+<script src="prices.js?v=p3-350"></script>
+
+<script>try{ND_apply()}catch(e){}</script>
 </body>
 </html>

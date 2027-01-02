@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تجارة برو — أومنكس | إحكام</title>
-<meta name="description" content="تجارة برو من أومنكس: شحنات ومستندات وعملاء وموردين. تطبيق جاهز بـ٧٥٠ جنيه مرة واحدة، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
+<meta name="description" content="تجارة برو من أومنكس: شحنات ومستندات وعملاء وموردين. تطبيق جاهز بسعر واحد، بيشتغل من غير نت، وتجرّبه قبل ما تدفع.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -20,17 +20,17 @@
 <main class="wrap">
 
   <div class="buybox">
-    <div class="price">٧٥٠ <span class="cur">جنيه</span></div>
+    <div class="price"><span data-nd-price="trade"></span> <span class="cur">جنيه</span></div>
     <div class="sub">مرة واحدة — مش اشتراك. بتدفع مرة واحدة والتطبيق يبقى بتاعك على جهازك.</div>
     <div class="sub" style="margin-top:6px"><b>الدفع: فودافون كاش على ٠١٠٢٣٣٢٩٤٩٧</b> — والطلب على واتساب ٠١٠٤١٦٦٥٤٨٧.<br>دفعت قبل ٦ المغرب؟ كود التفعيل يوصلك نفس اليوم. بعد ٦؟ الصبح.</div>
     <div class="pay">
       <div class="pay-h">إزاي تشتريه وتستلمه</div>
       <ol class="pay-steps">
-        <li>ادفع <b>٧٥٠ جنيه</b> على فودافون كاش <b>٠١٠٢٣٣٢٩٤٩٧</b>.</li>
+        <li>ادفع <b><span data-nd-price="trade"></span> جنيه</b> على فودافون كاش <b>٠١٠٢٣٣٢٩٤٩٧</b>.</li>
         <li>ابعت صورة التحويل على واتساب واكتب اسم التطبيق: «تجارة برو».</li>
         <li>الكود بيوصلك <b>نفس اليوم قبل ٦ المغرب</b> — بعد ٦؟ الصبح.</li>
       </ol>
-      <a class="btn buy" href="https://wa.me/201041665487?text=%%D8%%B9%%D8%%A7%%D9%%8A%%D8%%B2%%20%%D8%%A3%%D8%%B7%%D9%%84%%D8%%A8:%%20استيراد وتصدير برو%%20%%E2%%80%%94%%20٧٥٠%%20%%D8%%AC%%D9%%86%%D9%%8A%%D9%%87">اشتري بـ٧٥٠ جنيه</a>
+      <a class="btn buy" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: استيراد وتصدير برو" data-nd-wa-slug="trade">اشتري بـ<span data-nd-price="trade"></span> جنيه</a>
       <a class="btn ghost" href="https://nextdigital-eg.github.io/nd-apps/app/trade/?demo=1" target="_blank" rel="noopener">جرّب الأول (٧ أيام مجانًا)</a>
       <p class="pay-note">تجربة ٧ أيام قبل التفعيل · البيانات على جهازك · نسخة احتياطية بملف.</p>
     </div>
@@ -70,12 +70,12 @@
     <h3>الكود بيشتغل على كام جهاز؟</h3>
     <p>جهاز واحد. لو غيّرت الموبايل أو التابلت، كلّمنا على واتساب ونظبطها.</p>
     <h3>السعر إيه بالظبط؟</h3>
-    <p>٧٥٠ جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
+    <p><span data-nd-price="trade"></span> جنيه مرة واحدة. مفيش اشتراك شهري ولا تجديد سنوي.</p>
     
   </div>
 
   <div class="actions" style="margin-bottom:26px">
-    <a class="btn buy" href="https://wa.me/201041665487?text=%%D8%%B9%%D8%%A7%%D9%%8A%%D8%%B2%%20%%D8%%A3%%D8%%B7%%D9%%84%%D8%%A8:%%20استيراد وتصدير برو%%20%%E2%%80%%94%%20٧٥٠%%20%%D8%%AC%%D9%%86%%D9%%8A%%D9%%87">اشتري بـ٧٥٠ جنيه</a>
+    <a class="btn buy" href="https://wa.me/201041665487" data-nd-wa-msg="عايز أطلب: استيراد وتصدير برو" data-nd-wa-slug="trade">اشتري بـ<span data-nd-price="trade"></span> جنيه</a>
     <a class="btn ghost" href="https://nextdigital-eg.github.io/nd-apps/app/trade/?demo=1" target="_blank" rel="noopener">جرّب التطبيق</a>
   </div>
 
@@ -88,5 +88,7 @@
   </div>
 </footer>
 
+<script src="prices.js?v=p3-350"></script>
+<script>try{ND_apply()}catch(e){}</script>
 </body>
 </html>
