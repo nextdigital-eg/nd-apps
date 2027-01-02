@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Workshop — ورشة برو — استلام عربية وأوامر شغل وقطع غيار",
-  "short_name": "Omnex Workshop",
+  "name": "ورشة برو — ورشة برو — استلام عربية وأوامر شغل وقطع غيار",
+  "short_name": "ورشة برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

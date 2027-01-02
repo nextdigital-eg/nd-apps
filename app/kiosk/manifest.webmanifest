@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Kiosk — كشك برو — منيو سريع وكاشير ومخزون لعربية الأكل",
-  "short_name": "Omnex Kiosk",
+  "name": "كشك برو — كشك برو — منيو سريع وكاشير ومخزون لعربية الأكل",
+  "short_name": "كشك برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

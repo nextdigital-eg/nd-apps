@@ -11,7 +11,7 @@ window.DOMAIN = {
   ],
 
   slug: 'workshop',
-  name: 'Omnex Workshop', "demoName": "ورشة الأمانة",
+  name: 'ورشة برو', "demoName": "ورشة الأمانة",
   sub: 'ورشة برو — استلام عربية بالعداد وأوامر شغل وقطع غيار',
   brand: '#b45309',
   brandDark: '#92400e',

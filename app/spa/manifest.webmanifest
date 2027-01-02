@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Spa — سبا برو — مساج وجلسات وكروت اشتراك من الموبايل",
-  "short_name": "Omnex Spa",
+  "name": "سبا برو — سبا برو — مساج وجلسات وكروت اشتراك من الموبايل",
+  "short_name": "سبا برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

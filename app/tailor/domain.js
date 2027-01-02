@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "tailor",
- "name": "Omnex Tailor",
+ "name": "ترزي برو",
  "demoName": "مشغل الحرية",
  "sub": "ترزي برو — مقاسات وأوردرات ومواعيد تسليم",
  "brand": "#a21caf",

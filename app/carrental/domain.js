@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "carrental",
- "name": "Omnex Car Rental",
+ "name": "تأجير سيارات برو",
  "demoName": "أوتو رنت الإسكندرية",
  "sub": "إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
  "brand": "#0369a1",

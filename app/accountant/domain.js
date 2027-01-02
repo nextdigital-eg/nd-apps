@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "accountant",
- "name": "Omnex Accounting",
+ "name": "محاسب برو",
  "demoName": "مكتب النور للمحاسبة",
  "sub": "محاسب برو — عملاء واشتراكات وإقرارات ومستندات",
  "brand": "#334155",

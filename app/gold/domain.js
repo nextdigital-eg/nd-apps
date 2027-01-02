@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "gold",
- "name": "Omnex Gold",
+ "name": "دهب برو",
  "demoName": "مجوهرات النيل",
  "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل",
  "brand": "#a16207",

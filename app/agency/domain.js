@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "agency",
- "name": "Omnex Agency",
+ "name": "وكالة برو",
  "demoName": "استوديو نكست",
  "sub": "وكالة برو — عملاء ومشاريع وعقود ومهام الفريق",
  "brand": "#4f46e5",

@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "autoparts",
- "name": "Omnex Auto Parts",
+ "name": "قطع غيار برو",
  "demoName": "قطع غيار الأمانة",
  "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
  "brand": "#0f766e",

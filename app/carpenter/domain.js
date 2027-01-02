@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "carpenter",
- "name": "Omnex Carpenter",
+ "name": "نجار برو",
  "demoName": "نجارة الأمانة",
  "sub": "نجار برو — موبيليا وأبواب ومقاسات وتنفيذ",
  "brand": "#92400e",

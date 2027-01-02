@@ -9,7 +9,7 @@ window.DOMAIN = {
   ],
 
  "slug": "contracting",
- "name": "Omnex Contracting",
+ "name": "مقاولات برو",
  "demoName": "شركة البناء الحديث",
  "sub": "مقاولات برو — مشاريع ومراحل ومقايسات ومستخلصات",
  "brand": "#7c2d12",

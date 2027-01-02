@@ -265,8 +265,8 @@ for (var _i18k in I18N_MORE) { if (!I18N_EN[_i18k]) I18N_EN[_i18k] = I18N_MORE[_
 
 /* --- اسم ووصف التطبيق بالإنجليزي --- */
 var I18N_APP = {
-  'Omnex Electrician': 'IT Service Pro',
-  'Omnex Electrician — كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة': 'IT Service Pro — Repair jobs, parts and billing',
+  'كهربائي برو': 'IT Service Pro',
+  'كهربائي برو — كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة': 'IT Service Pro — Repair jobs, parts and billing',
   'كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة': 'Repair jobs, parts and billing'
 };
 for (var _i18a in I18N_APP) { I18N_EN[_i18a] = I18N_APP[_i18a]; }
@@ -392,8 +392,8 @@ var I18N_TERMS = {
   'الإصدار': 'Version',
   'التقارير والتصدير': 'Reports & export',
   'الحملات والواتساب': 'Campaigns & WhatsApp',
-  'بيانات Omnex Electrician': 'IT Service Pro data',
-  'تقارير Omnex Electrician': 'IT Service Pro reports'
+  'بيانات كهربائي برو': 'IT Service Pro data',
+  'تقارير كهربائي برو': 'IT Service Pro reports'
 };
 for (var _i18t in I18N_TERMS) { if (!I18N_EN[_i18t]) I18N_EN[_i18t] = I18N_TERMS[_i18t]; }
 var I18N_PAY = {

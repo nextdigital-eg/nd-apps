@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Car Rental — إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
-  "short_name": "Omnex Car Rental",
+  "name": "تأجير سيارات برو — إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
+  "short_name": "تأجير سيارات برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
