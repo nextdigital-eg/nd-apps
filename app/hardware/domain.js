@@ -94,7 +94,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "شاكوش 500 جم",
+    "name": "شاكوش ٥٠٠ جم",
     "price": 180,
     "cost": 120,
     "qty": 12,
@@ -108,14 +108,14 @@ window.DOMAIN = {
     "min": 4
    },
    {
-    "name": "مسامير 5 سم كيلو",
+    "name": "مسامير ٥ سم كيلو",
     "price": 90,
     "cost": 62,
     "qty": 25,
     "min": 8
    },
    {
-    "name": "سلك كهرباء 2 مم",
+    "name": "سلك كهرباء ٢ مم",
     "price": 340,
     "cost": 270,
     "qty": 8,
@@ -245,7 +245,7 @@ window.DOMAIN = {
    ],
    "cuts": [
     {
-     "name": "حديد 12",
+     "name": "حديد ١٢",
      "reason": "قصاصات",
      "qty": 40,
      "cost": 1600,

@@ -92,14 +92,14 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "مواسير بلاستيك 2 بوصة",
+    "name": "مواسير بلاستيك ٢ بوصة",
     "price": 120,
     "cost": 80,
     "qty": 40,
     "min": 12
    },
    {
-    "name": "كوع 2 بوصة",
+    "name": "كوع ٢ بوصة",
     "price": 25,
     "cost": 12,
     "qty": 80,
@@ -238,7 +238,7 @@ window.DOMAIN = {
    ],
    "stocktake": [
     {
-     "name": "مواسير 1 بوصة",
+     "name": "مواسير ١ بوصة",
      "sys": 60,
      "counted": 55,
      "daysAgo": 2

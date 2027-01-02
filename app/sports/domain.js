@@ -86,14 +86,14 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "دمبل 5 كيلو",
+    "name": "دمبل ٥ كيلو",
     "price": 450,
     "cost": 320,
     "qty": 12,
     "min": 4
    },
    {
-    "name": "دمبل 10 كيلو",
+    "name": "دمبل ١٠ كيلو",
     "price": 800,
     "cost": 600,
     "qty": 8,
@@ -238,7 +238,7 @@ window.DOMAIN = {
    ],
    "stocktake": [
     {
-     "name": "دمبل 5 كجم",
+     "name": "دمبل ٥ كجم",
      "size": "5",
      "sys": 10,
      "counted": 9,

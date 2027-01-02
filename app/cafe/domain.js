@@ -155,7 +155,7 @@ window.DOMAIN = {
     "min": 6
    },
    {
-    "name": "مياه 600 مل",
+    "name": "مياه ٦٠٠ مل",
     "price": 10,
     "cost": 5,
     "qty": 50,
@@ -225,31 +225,31 @@ window.DOMAIN = {
   "mods": {
    "tables": [
     {
-     "name": "طاولة 1",
+     "name": "طاولة ١",
      "seats": 4,
      "zone": "داخلي",
      "status": "مشغولة"
     },
     {
-     "name": "طاولة 2",
+     "name": "طاولة ٢",
      "seats": 2,
      "zone": "داخلي",
      "status": "فاضية"
     },
     {
-     "name": "طاولة 3",
+     "name": "طاولة ٣",
      "seats": 4,
      "zone": "خارجي",
      "status": "محجوزة"
     },
     {
-     "name": "طاولة 4",
+     "name": "طاولة ٤",
      "seats": 6,
      "zone": "خارجي",
      "status": "فاضية"
     },
     {
-     "name": "روف 1",
+     "name": "روف ١",
      "seats": 4,
      "zone": "روف",
      "status": "مشغولة"

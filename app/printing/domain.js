@@ -187,7 +187,7 @@ window.DOMAIN = {
    ],
    "paper": [
     {
-     "name": "كوشيه 250",
+     "name": "كوشيه ٢٥٠",
      "supplier": "ورق الشرق",
      "qty": 6,
      "min": 10,
@@ -195,7 +195,7 @@ window.DOMAIN = {
      "price": 0
     },
     {
-     "name": "ورق 300 جرام",
+     "name": "ورق ٣٠٠ جرام",
      "supplier": "ورق الشرق",
      "qty": 4,
      "min": 5,
@@ -369,9 +369,9 @@ window.DOMAIN = {
   {"seed": [
     {"name": "طباعة A4 أبيض وأسود", "price": 1},
     {"name": "طباعة A4 ملونة", "price": 3},
-    {"name": "كارت شخصي — 100", "price": 250},
+    {"name": "كارت شخصي — ١٠٠", "price": 250},
     {"name": "بنر — متر", "price": 120},
-    {"name": "كتالوج 8 صفحات", "price": 900}
+    {"name": "كتالوج ٨ صفحات", "price": 900}
    ], 
    "k": "procs",
    "t": "part",
