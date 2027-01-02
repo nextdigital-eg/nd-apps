@@ -706,6 +706,17 @@ function viewSell() {
       var pk = x.price || (typeof st === 'function' && st().price) || 'price';
       return mrecs(x.k).some(function (r) { return num(r[pk]) > 0; });
     }
+    /* الأصناف هي المرجع للبيع حتى لو مش مسجلة كموديول — الخامات/الخلطات مش بديل عنها */
+    var _rk = rec0.key || '';
+    if (!hit && _rk && !/order|sale|invoice|booking|receipt|quote/i.test(_rk)) {
+      var _arr0 = (DB.data[_rk] || []);
+      var _pk0 = rec0.price || (typeof st === 'function' && st().price) || 'price';
+      if (_arr0.some(function (r) { return num(r[_pk0]) > 0 || num(r.price) > 0; })) {
+        return { k: _rk, t: 'stock', label: rec0.label || 'الأصناف', one: rec0.one || 'صنف',
+          title: rec0.title || 'name', fields: rec0.fields || [], price: _pk0,
+          qty: (typeof st === 'function' && st().qty) || 'qty' };
+      }
+    }
     if (hit && _sellable(hit) && _hasPrices(hit)) return hit;
     var _priced = ms.filter(function (x) { return _sellable(x) && _hasPrices(x); });
     var _pref = _priced.filter(function (x) { return x.t === 'stock' || x.t === 'list' || x.t === 'part'; })[0] || _priced[0];
