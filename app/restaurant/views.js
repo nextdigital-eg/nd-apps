@@ -738,7 +738,6 @@ function viewSell() {
     var _out = (_qty !== null && _qty <= 0);
     return '<div class="list-row"' + (_out ? ' aria-disabled="true" style="opacity:.55"' : ' data-a="sell-pick" data-id="' + attr(r.id) + '" data-price="' + attr(price) + '"') + '>' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
-      (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +
       '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ((m.qty || (m.fields || []).some(function (f) { return f && f.k === 'qty'; })) ? ' · متاح ' + arNum(num(r[st().qty || 'qty'])) : '') + '</div></div>' +
       (_out ? '<span class="btn sm" aria-hidden="true" style="opacity:.7">خلص</span>' : '<span class="btn sm primary" aria-hidden="true">بيع</span>') + '</div>';
