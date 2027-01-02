@@ -10,6 +10,8 @@ var IC = {
   academy: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5z"/><path d="M6.5 12v5.5c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3V12"/></svg>',
   videos: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>',
   hr: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c0-3.9 3.4-6.4 7.5-6.4s7.5 2.5 7.5 6.4"/></svg>',
+  fac: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a1.6 1.6 0 0 1 1.6-1.6H20z"/></svg>',
+  bus: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>',
   settings: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 7.2l2 1.2M17.5 15.6l2 1.2M4.5 16.8l2-1.2M17.5 8.4l2-1.2"/></svg>'
 };
 var TABS = [
@@ -21,8 +23,11 @@ var TABS = [
   { id: 'academy', name: 'الأكاديمية' },
   { id: 'videos', name: 'الفيديوهات' },
   { id: 'hr', name: 'الموظفين' },
+  { id: 'bus', name: 'الحافلات' },
+  { id: 'fac', name: 'المكتبة والمخازن' },
   { id: 'settings', name: 'الإعدادات' }
 ];
+var MORE_ICON = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
 
 function tabsFor(role) {
   if (role === 'parent') return TABS.filter(function (t) { return ['home', 'results', 'money', 'settings'].indexOf(t.id) >= 0; });
@@ -49,11 +54,13 @@ function render() {
   else if (route === 'academy') renderAcademy();
   else if (route === 'videos') renderVideos();
   else if (route === 'hr') renderHR();
+  else if (route === 'bus') renderBus();
+  else if (route === 'fac') renderFac();
   else if (route === 'settings') renderSettings();
 }
 
 function renderTop(route) {
-  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', settings: 'الإعدادات' };
+  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = { admin: 'مدير المدرسة', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[role()] || '';
   var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
   var h = '<div class="row-between"><div>'
@@ -68,14 +75,34 @@ function renderTop(route) {
 }
 
 function renderTabs(route) {
-  var tabs = tabsFor(role());
-  var h = tabs.map(function (t) {
+  var all = tabsFor(role());
+  var main = all.slice(0, 5);
+  var extra = all.slice(5);
+  var h = main.map(function (t) {
     return '<button data-tab="' + t.id + '" class="' + (route === t.id ? 'on' : '') + '"><span class="ic">' + IC[t.id] + '</span>' + t.name + '</button>';
   }).join('');
+  if (extra.length) {
+    var inExtra = extra.some(function (t) { return t.id === route; });
+    h += '<button data-more="1" class="' + (inExtra ? 'on' : '') + '"><span class="ic">' + MORE_ICON + '</span>المزيد</button>';
+  }
   $('#tabbar').innerHTML = h;
-  $('#tabbar').style.gridTemplateColumns = 'repeat(' + tabs.length + ',1fr)';
   $$('#tabbar [data-tab]').forEach(function (b) {
     b.onclick = function () { go(b.getAttribute('data-tab')); };
+  });
+  var mb = $('#tabbar [data-more]');
+  if (mb) mb.onclick = function () { moreSheet(extra, route); };
+}
+
+function moreSheet(extra, route) {
+  var h = '<h3>المزيد</h3>';
+  extra.forEach(function (t) {
+    h += '<button class="list-row" data-go="' + t.id + '"><span class="av">' + (IC[t.id] || '') + '</span>'
+      + '<span class="grow"><span class="nm">' + esc(t.name) + '</span></span>'
+      + (route === t.id ? '<span class="tag ok">شغّال</span>' : '') + '</button>';
+  });
+  sheet(h);
+  $$('#sheet [data-go]').forEach(function (b) {
+    b.onclick = function () { closeSheet(); go(b.getAttribute('data-go')); };
   });
 }
 
@@ -144,8 +171,8 @@ function renderHome() {
     + roadmapRow('أكاديمية المدرس', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الفيديو المحمي', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الموارد البشرية والحضور', 'شغّال دلوقتي', 'ok')
-    + roadmapRow('الحافلات', 'جاي', 'mut')
-    + roadmapRow('المخازن والمكتبة والعيادة', 'جاي', 'mut')
+    + roadmapRow('الحافلات', 'شغّال دلوقتي', 'ok')
+
     + '</div></div>';
 
   v.innerHTML = h;
@@ -338,3 +365,14 @@ renderResults = function () {
 };
 
 boot();
+
+
+/* يخلي كل حقول التاريخ عربية تلقائيًا بعد أي رسم */
+(function () {
+  function boot() {
+    arDateUI(document);
+    new MutationObserver(function () { arDateUI(document); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

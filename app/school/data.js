@@ -16,6 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
+var SEED_V = 5;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -124,6 +125,14 @@ function seedData() {
   out.employees = hr.employees;
   out.attendance = hr.attendance;
   out.deductions = hr.deductions;
+  var fc = seedFacilities(out.students);
+  out.books = fc.books; out.loans = fc.loans; out.stockItems = fc.stockItems;
+  out.stockMoves = fc.stockMoves; out.clinicVisits = fc.clinicVisits;
+  var bs = seedBus(out.students);
+  out.busRoutes = bs.busRoutes;
+  out.busSubs = bs.busSubs;
+  out.busAttendance = bs.busAttendance;
+  out.v = SEED_V;
   return out;
 }
 
@@ -352,4 +361,95 @@ function seedHR(teachers) {
     { id: 'ded-2', empId: 'emp-7', month: today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0'), type: 'تأمينات', amount: 320, note: 'حصة التأمينات' }
   ];
   return { employees: employees, attendance: attendance, deductions: deductions };
+}
+
+
+/* ===== الحافلات (موديول ٦) ===== */
+function seedBus(students) {
+  var busRoutes = [
+    { id: 'rt-1', name: 'العجمي — البيطاش', driver: 'أ. رجب محمود', supervisor: 'أ. أميرة نبيل', plate: 'أ ب ج ١٢٣٤', capacity: '24', price: 600, time: '٦:٣٠ ص', stops: ['العجمي', 'البيطاش', 'الهانوفيل', 'المدرسة'] },
+    { id: 'rt-2', name: 'سيدي بشر — فيكتوريا', driver: 'أ. سمير فتحي', supervisor: 'أ. نهى كمال', plate: 'د هـ و ٥٦٧٨', capacity: '22', price: 650, time: '٦:٤٥ ص', stops: ['سيدي بشر', 'فيكتوريا', 'كليوباترا', 'المدرسة'] },
+    { id: 'rt-3', name: 'محرم بك — العطارين', driver: 'أ. عادل رشدي', supervisor: 'أ. سمر يوسف', plate: 'ط ي ك ٩٠١٢', capacity: '20', price: 550, time: '٦:٢٠ ص', stops: ['محرم بك', 'العطارين', 'المنشية', 'المدرسة'] }
+  ];
+  var month = new Date().toISOString().slice(0, 7);
+  var busSubs = [], busAttendance = [];
+  var picks = students.slice(0, 21);
+  picks.forEach(function (s, i) {
+    var r = busRoutes[i % 3];
+    busSubs.push({
+      id: 'bsub-' + (i + 1), studentId: s.id, routeId: r.id, month: month,
+      price: r.price, paid: i % 4 !== 0
+    });
+  });
+  var today = new Date();
+  for (var d = 0; d < 3; d++) {
+    var day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - d);
+    var iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
+    busSubs.forEach(function (sub, i) {
+      var r = (i + d) % 9;
+      busAttendance.push({
+        id: 'batt-' + iso + '-' + sub.id, routeId: sub.routeId, studentId: sub.studentId, date: iso,
+        status: r === 0 ? 'غايب' : r === 1 ? 'نزل' : 'ركب'
+      });
+    });
+  }
+  return { busRoutes: busRoutes, busSubs: busSubs, busAttendance: busAttendance };
+}
+
+
+/* ===== المكتبة والمخازن والعيادة (موديول ٧) ===== */
+function seedFacilities(students) {
+  var books = [
+    ['قصص الأنبياء', 'أحمد بهجت', 'دين', 6], ['الأيام', 'طه حسين', 'عربي', 4],
+    ['رياضيات رابع ابتدائي', 'وزارة التربية والتعليم', 'رياضيات', 12], ['العلوم للصف الخامس', 'وزارة التربية والتعليم', 'علوم', 10],
+    ['حكايات جدتي', 'يعقوب الشاروني', 'عربي', 5], ['أطلس العالم المصور', 'دار المعارف', 'دراسات', 3],
+    ['إنجليزي للصف الرابع', 'دار أكسفورد', 'إنجليزي', 8], ['القراءة العربية الميسرة', 'مصطفى محمود', 'عربي', 7],
+    ['عالم الحيوان للأطفال', 'دار الشروق', 'علوم', 5], ['قصص القرآن للأطفال', 'محمود المصري', 'دين', 9],
+    ['الهندسة ببساطة', 'مجدي صادق', 'رياضيات', 4], ['رحلات في الجغرافيا', 'أنيس منصور', 'دراسات', 3]
+  ].map(function (b, i) { return { id: 'bk-' + (i + 1), title: b[0], author: b[1], subject: b[2], copies: b[3] }; });
+
+  var loans = [];
+  students.slice(0, 9).forEach(function (s, i) {
+    loans.push({
+      id: 'ln-' + (i + 1), bookId: books[i % books.length].id, studentId: s.id,
+      date: shiftDaysISO(todayISO(), -(6 + i * 3)), dueDate: shiftDaysISO(todayISO(), 8 - i * 3),
+      returned: i > 6
+    });
+  });
+
+  var stockItems = [
+    ['ورق تصوير مقاس أ٤', 'قرطاسية', 'رزمة', 40, 15, 85], ['حبر طابعة أسود', 'قرطاسية', 'خرطوشة', 6, 4, 320],
+    ['طباشير', 'وسائل', 'علبة', 12, 10, 25], ['مناديل ورقية', 'نظافة', 'كرتونة', 8, 5, 180],
+    ['صابون سائل', 'نظافة', 'جالون', 4, 6, 95], ['لمبات موفرة للكهرباء', 'صيانة', 'لمبة', 22, 10, 45],
+    ['أقلام سبورة', 'وسائل', 'علبة', 3, 5, 60], ['كراسات ٤٠ ورقة', 'قرطاسية', 'رزمة', 30, 20, 120],
+    ['شاش عرض', 'صيانة', 'قطعة', 2, 1, 1500], ['مطهر أرضيات', 'نظافة', 'جالون', 5, 4, 140]
+  ].map(function (x, i) { return { id: 'it-' + (i + 1), name: x[0], category: x[1], unit: x[2], qty: x[3], minQty: x[4], price: x[5] }; });
+
+  var stockMoves = [
+    { id: 'mv-1', itemId: 'it-1', type: 'صرف', qty: 5, date: shiftDaysISO(todayISO(), -2), note: 'امتحانات الفصل' },
+    { id: 'mv-2', itemId: 'it-2', type: 'صرف', qty: 2, date: shiftDaysISO(todayISO(), -4), note: 'طباعة نتائج' },
+    { id: 'mv-3', itemId: 'it-6', type: 'إضافة', qty: 10, date: shiftDaysISO(todayISO(), -6), note: 'شراء من المورد' }
+  ];
+
+  var complaints = [
+    ['صداع', '37.1', 'كمادات ومسكن'], ['مغص', '37.4', 'دواء مغص ومراقبة'],
+    ['جرح في الركبة', '36.9', 'تطهير وضمادة'], ['حرارة', '38.6', 'خافض حرارة واتصال بولي الأمر'],
+    ['نزيف من الأنف', '37.0', 'إسعافات أولية'], ['دوخة', '37.2', 'راحة ووجبة خفيفة'],
+    ['حساسية جلدية', '37.3', 'كريم ومراقبة'], ['ألم في الأسنان', '37.0', 'كمادات واتصال بولي الأمر']
+  ];
+  var clinicVisits = complaints.map(function (c, i) {
+    return {
+      id: 'cv-' + (i + 1), studentId: students[(i * 4) % students.length].id,
+      date: shiftDaysISO(todayISO(), i < 2 ? 0 : -(i + 1)),
+      complaint: c[0], temp: c[1], action: c[2], nurse: 'د. شيماء عبد اللطيف',
+      follow: i % 4 === 1
+    };
+  });
+
+  return { books: books, loans: loans, stockItems: stockItems, stockMoves: stockMoves, clinicVisits: clinicVisits };
+}
+function shiftDaysISO(iso, n) {
+  var p = String(iso).split('-').map(Number);
+  var d = new Date(p[0], p[1] - 1, p[2] + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
