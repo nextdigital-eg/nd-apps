@@ -52,6 +52,8 @@ function numField(el, label, opts) {
 document.addEventListener('input', function (e) {
   var t = e.target;
   if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA')) return;
+  /* خانات الفلوس والكمية بتفضل عربي — القاعدة: اللي بيتعرض للعميل عربي */
+  if (t.id === 'f-qty' || t.id === 'f-price' || t.id === 'f-amount' || t.id === 'f-fee') return;
   var v = t.value;
   if (typeof v !== 'string' || !/[\u0660-\u0669\u06F0-\u06F9\u066B\u066C]/.test(v)) return;
   var pos = t.selectionStart, before = v.length;

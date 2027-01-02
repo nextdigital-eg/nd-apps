@@ -46,7 +46,7 @@ var SX_CONF = {
 function sxCfg() { var d = (typeof D === 'function' ? D() : {}) || {}; return d.sx || SX_CONF; }
 function sxOn() { return !!sxCfg().enabled; }
 function sxT(k, def) { var c = sxCfg().terms || {}; return c[k] || def; }
-function sxE(x) { return (typeof esc === 'function' ? esc(String(x == null ? '' : x)) : String(x == null ? '' : x)); }
+function sxE(x) { var s = String(x == null ? '' : x); if (typeof arText === 'function') s = arText(s); return (typeof esc === 'function' ? esc(s) : s); }
 function sxN(x) { var n = Number(x); if (isFinite(n)) return n; return (typeof num === 'function' ? (Number(num(x)) || 0) : 0); }
 function sxM(n) { n = sxN(n); return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
 function sxA(n) { return (typeof arNum === 'function' ? arNum(n) : String(n)); }
@@ -191,6 +191,21 @@ function sxTypes(key, def) {
     '<div class="card"><div class="tiny muted">التصنيف من خانة «' + sxE(f) + '» في كل حالة.</div></div></div>';
 }
 
+/* تاريخ السجل: من الحقول المعتادة، ولو مفيش من الـid نفسه — عشان شارت الشهور يقرا الديمو */
+function sxRecDate(r) {
+  if (!r) return null;
+  var keys = ['since', 'date', 'at', 'day', 'visit', 'last', 'when', 'created', 'ts', 'time', 'd'];
+  for (var i = 0; i < keys.length; i++) {
+    var v = r[keys[i]];
+    if (v && /^\d{4}-\d{2}-\d{2}/.test(String(v))) return String(v);
+  }
+  var m = String(r.id || '').split('-')[1] || '';
+  if (m.length >= 8) {
+    var t = parseInt(m.slice(0, 8), 36);
+    if (isFinite(t) && t > 1000000000000) return new Date(t).toISOString().slice(0, 10);
+  }
+  return null;
+}
 /* ٤) حركة آخر ٦ شهور */
 function sxMonthly(key, def) {
   var rs = sxSrc(), now = new Date(), out = [], i, m, rs2, cnt, val, d;
@@ -198,12 +213,12 @@ function sxMonthly(key, def) {
     var st = new Date(now.getFullYear(), now.getMonth() - i, 1), en = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
     cnt = 0; val = 0;
     for (m = 0; m < rs.length; m++) {
-      d = rs[m].since || rs[m].date || rs[m].at;
+      d = (typeof sxRecDate === 'function' ? sxRecDate(rs[m]) : (rs[m].since || rs[m].date || rs[m].at));
       if (!d) continue;
       var t = new Date(String(d).length <= 10 ? String(d) + 'T12:00:00' : d).getTime();
       if (t >= st.getTime() && t < en.getTime()) { cnt++; val += sxVal(rs[m]); }
     }
-    out.push({ n: String(st.getMonth() + 1) + '/' + String(st.getFullYear()).slice(2), v: val, t: sxA(cnt) + ' حالة · ' + sxM(val) + ' جنيه' });
+    out.push({ n: (typeof monthName === 'function' ? monthName(st.getMonth()) : String(st.getMonth() + 1)) + ' ' + (typeof arNum === 'function' ? arNum(st.getFullYear()) : st.getFullYear()), v: val, t: sxA(cnt) + ' حالة · ' + sxM(val) + ' جنيه' });
   }
   var head = sxHead(key, def, 'آخر ٦ شهور');
   if (!rs.length) return sxEmpty(head, 'مفيش حالات مسجلة.');
