@@ -313,11 +313,11 @@ function trialSection() {
   var diff = Math.round((td - tc) * 100) / 100;
   var h = '<div class="sec"><div class="sec-head"><h2>ميزان المراجعة</h2>'
     + (diff === 0 ? '<span class="tag ok">متوازن</span>' : '<span class="tag bad">فرق ' + money(Math.abs(diff)) + '</span>') + '</div>'
-    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>';
+    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>الحساب</th><th>مدين (جنيه)</th><th>دائن (جنيه)</th></tr></thead><tbody>';
   rows.forEach(function (r) {
-    h += '<tr><td>' + esc(r.name) + '</td><td class="num">' + money(r.dr) + '</td><td class="num">' + money(r.cr) + '</td></tr>';
+    h += '<tr><td>' + esc(r.name) + '</td><td class="num">' + numAr(r.dr) + '</td><td class="num">' + numAr(r.cr) + '</td></tr>';
   });
-  h += '</tbody><tfoot><tr><th>الإجمالي</th><th class="num">' + money(td) + '</th><th class="num">' + money(tc) + '</th></tr></tfoot></table></div></div>';
+  h += '</tbody><tfoot><tr><th>الإجمالي</th><th class="num">' + numAr(td) + '</th><th class="num">' + numAr(tc) + '</th></tr></tfoot></table></div></div>';
   h += '<div class="note">' + (diff === 0 ? 'المدين يساوي الدائن — الدفاتر مظبوطة.' : 'في فرق ' + money(Math.abs(diff)) + ' محتاج مراجعة قيود.') + ' الأرقام محسوبة من كل التحصيلات والمصروفات والأرصدة الافتتاحية.</div></div>';
   return h;
 }
