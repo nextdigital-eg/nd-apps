@@ -202,7 +202,7 @@ function rowSub(m, r, isList) {
     var sv = String(r[m.sub]);
     /* التقنيع للأرقام اللي شكلها موبايل بس — مش لأي رقم في النص */
     var isPhone = /(^|\D)(01\d{9}|\u0660\u0661[\u0660-\u0669]{9})(\D|$)/.test(sv);
-    parts.push(isList && isPhone && typeof maskVal === 'function' ? maskVal(sv) : sv);
+    parts.push(isList && isPhone && typeof maskVal === 'function' ? maskVal(sv) : (typeof prettyCode === 'function' ? prettyCode(sv) : sv));
   }
   (m.fields || []).forEach(function (f) {
     if (parts.length >= 2) return;
@@ -674,7 +674,7 @@ function viewModRec(m, id) {
     else if (f.type === 'num') shown = v == null || v === '' ? '—' : arNum(v);
     else if (f.type === 'status') return;
     else if (f.type === 'select' && (v === 'true' || v === 'false')) shown = v === 'true' ? 'أيوه' : 'لأ';
-    else shown = v == null || v === '' ? '—' : String(v);
+    else shown = v == null || v === '' ? '—' : arNumText(prettyCode(String(v)));
     h += '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v' + (f.type === 'num' || f.money || f.type === 'tel' ? ' mono' : '') + '">' + esc(shown) + '</span></div>';
   });
   /* الإجمالي المحسوب: سعر × كمية — بيظهر بس لو الاتنين متسجلين */

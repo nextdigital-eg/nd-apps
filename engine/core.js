@@ -157,6 +157,38 @@ function unitWord(n, m) {
 }
 function countLabel(n, m) { return arNum(n) + ' ' + unitWord(n, m); }
 
+
+/* أكواد دفعات/تشغيلات تتعرض عربي وقت العرض بس.
+   أكواد الموديلات وأسماء المنتجات (R410 · A52 · B-221 · G-108) بتفضل زي ما هي. */
+function prettyCode(v) {
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return s;
+  var m1 = s.match(/^B-(\d{4})-(\d{1,5})$/i);
+  if (m1) return 'دفعة ' + arNum(parseInt(m1[2], 10));
+  var m2 = s.match(/^L-(\d{1,5})$/i);
+  if (m2) return 'تشغيلة ' + arNum(parseInt(m2[1], 10));
+  return s;
+}
+
+
+/* أرقام عربية في النصوص الحرة — مع ترك أي رقم ملتصق بحرف لاتيني (كود منتج) زي ما هو */
+function arNumText(v) {
+  var t = String(v == null ? '' : v), out = '', i = 0;
+  while (i < t.length) {
+    var ch = t.charAt(i);
+    if (ch >= '0' && ch <= '9') {
+      var j = i;
+      while (j < t.length && ((t.charAt(j) >= '0' && t.charAt(j) <= '9') || (t.charAt(j) === '.' && t.charAt(j + 1) >= '0' && t.charAt(j + 1) <= '9'))) j++;
+      var before = i > 0 ? t.charAt(i - 1) : '', after = t.charAt(j) || '';
+      var isCode = (/[A-Za-z]/.test(before) && /[A-Za-z]/.test(before)) || /[A-Za-z]/.test(before) || /[A-Za-z]/.test(after);
+      var run = t.slice(i, j);
+      if (!isCode) { var o = ''; for (var k = 0; k < run.length; k++) { var c = run.charAt(k); o += (c >= '0' && c <= '9') ? '٠١٢٣٤٥٦٧٨٩'.charAt(+c) : c; } run = o; }
+      out += run; i = j;
+    } else { out += ch; i++; }
+  }
+  return out;
+}
+
 function money(v) {
   /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
   var n = Math.round(num(v));
