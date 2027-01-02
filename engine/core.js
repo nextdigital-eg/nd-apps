@@ -761,6 +761,30 @@ function seed() {
       }
     } catch (eFill) { }
   } catch (eSpread) { }
+  /* الديمو: لو الموديول الأساسي نفسه جه فاضي (زي «عقود وتأمين» في تأجير السيارات)
+     بنولّد ٤ سجلات من حقوله، بدل ما التطبيق يفتح على صفر. */
+  try {
+    if (!rs.length) {
+      var _mR = (typeof modOf === 'function') ? modOf(RK0) : null;
+      var _fR = (_mR && _mR.fields) || [];
+      var _tR = (_mR && _mR.title) || 'name';
+      var _names = ['أحمد فتحي', 'منى عبد الله', 'شريف كامل', 'نورهان سامي'];
+      for (var _i = 0; _i < 4; _i++) {
+        var _r = { id: uid('rc') };
+        _fR.forEach(function (f) {
+          if (!f || !f.k) return;
+          if (f.k === _tR) { _r[f.k] = _names[_i % _names.length]; return; }
+          if (f.type === 'date') { _r[f.k] = shiftISO(t, -(_i * 40 + 10)); return; }
+          if (f.type === 'num' || f.money) { _r[f.k] = f.money ? (1500 + _i * 750) : (1 + _i); return; }
+          if (f.type === 'select') { var op = f.options || []; _r[f.k] = op.length ? op[_i % op.length] : ''; return; }
+          if (f.type === 'ref') return;
+          _r[f.k] = ['شامل', 'طرف أول', 'سنوي', 'تجديد'][_i % 4];
+        });
+        _r.demoExtra = 1;
+        rs.push(_r);
+      }
+    }
+  } catch (eMain) { }
   DB.data[RK0] = rs;
   function idx(n) { return rs[n] ? rs[n].id : ''; }
   DB.payments = (sd.payments || []).map(function (p) {
@@ -780,6 +804,18 @@ function seed() {
   });
   /* الديمو: مبيعات موزّعة على آخر 30 يوم + مصروفات معقولة، عشان التقارير
      والرسم يبقوا حيّين والصافي يطلع موجب (ديمو بيوري خسارة = أسوأ انطباع) */
+  /* الديمو: لازم يبان «نواقص» — صنفين تحت الحد الأدنى عشان الكارت ما يبقاش صفر */
+  try {
+    if (DB.demo && rs.length) {
+      var _minK = 'min', _qtyK = st().qty || 'qty';
+      var _low = 0;
+      rs.forEach(function (r) {
+        if (_low >= 2) return;
+        var mn = num(r[_minK]), q = num(r[_qtyK]);
+        if (mn > 0 && q > mn) { r[_qtyK] = Math.max(0, mn - 1); _low++; }
+      });
+    }
+  } catch (eLow) { }
   if (!DB.sales.length && hasSales()) {
     var priceK = st().price || 'price';
     var pool = rs.filter(function (r) { return num(r[priceK]) > 0; });
