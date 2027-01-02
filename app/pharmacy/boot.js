@@ -337,7 +337,12 @@ function onClick(e) {
       if (!pr.ok) { showErr('sale-msg', pr.err); return; }
       if (q.value > qtyOf(r)) { showErr('sale-msg', 'المتاح ' + arNum(qtyOf(r)) + ' بس'); return; }
       var pay = $('#f-pay').value, sh2 = shiftOpen();
-      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round(q.value * pr.value * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext() };
+      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round((q.value * pr.value + (($('#f-dlv') || {}).checked ? (num(($('#f-fee') || {}).value) || 0) : 0)) * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext(),
+        kind: (($('#f-dlv') || {}).checked ? 'delivery' : 'counter'),
+        customer: (($('#f-cname') || {}).value || '').trim(),
+        phone: String((($('#f-cphone') || {}).value || '')).replace(/[^\d+]/g, ''),
+        address: (($('#f-caddr') || {}).value || '').trim(),
+        fee: (($('#f-dlv') || {}).checked ? (num(($('#f-fee') || {}).value) || 0) : 0) };
       DB.sales.push(sale);
       r[st().qty || 'qty'] = Math.round((qtyOf(r) - q.value) * 100) / 100;
       save(); closeSheet(); render();
@@ -877,8 +882,15 @@ function onClick(e) {
 }
 function updSaleTotal() {
   var q = num(($('#f-qty') || {}).value), p = num(($('#f-price') || {}).value);
+  var dl = document.getElementById('f-dlv');
+  var fee = (dl && dl.checked) ? (num(($('#f-fee') || {}).value) || 0) : 0;
   var box = document.getElementById('sale-total');
-  if (box) box.innerHTML = '<span>الإجمالي</span><b class="mono">' + money(q * p) + '</b>';
+  if (box) box.innerHTML = '<span>الإجمالي' + (fee ? ' (شامل توصيل ' + money(fee) + ')' : '') + '</span><b class="mono">' + money(q * p + fee) + '</b>';
+}
+function dlvToggle(el) {
+  var box = document.getElementById('dlv-box');
+  if (box) box.hidden = !(el && el.checked);
+  try { updSaleTotal(); } catch (e) { }
 }
 function onChange(e) {
   var el = e.target.closest('[data-a]');
@@ -1020,3 +1032,18 @@ function boot() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+
+/* توصيل على البيع: الشيك بوكس يفتح بيانات العميل، والرسوم تدخل في الإجمالي */
+document.addEventListener('change', function (e) {
+  if (!e.target || e.target.id !== 'f-dlv') return;
+  var box = document.getElementById('dlv-box');
+  if (box) box.hidden = !e.target.checked;
+  try { updSaleTotal(); } catch (e0) { }
+}, true);
+document.addEventListener('input', function (e) {
+  if (!e.target || e.target.id !== 'f-fee') return;
+  try { updSaleTotal(); } catch (e0) { }
+}, true);
+
+/* التطبيق ده بيوصّل — بيفتح خيار التوصيل في شاشة البيع */
+window.ND_DELIVERY = true;

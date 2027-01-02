@@ -72,6 +72,14 @@ function saleSheet(id, pre) {
       : '') +
     '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(pre.qty != null ? pre.qty : 1) + '"></div>' +
     '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice) + '"></div></div>' +
+    /* توصيل: عميل وعنوان ورسوم — بتتضاف على إجمالي البيع */
+    '<div class="field"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="f-dlv" data-a="dlv-toggle"> توصيل للعميل</label></div>' +
+    '<div id="dlv-box" hidden>' +
+      '<div class="field"><label for="f-cname">اسم العميل</label><input id="f-cname" value=""></div>' +
+      '<div class="field"><label for="f-cphone">الموبايل</label><input id="f-cphone" type="tel" inputmode="numeric" dir="ltr" value=""></div>' +
+      '<div class="field"><label for="f-caddr">العنوان</label><input id="f-caddr" value=""></div>' +
+      '<div class="field"><label for="f-fee">رسوم التوصيل</label><input id="f-fee" inputmode="numeric" dir="ltr" value="15"></div>' +
+    '</div>' +
     '<div id="sale-total" class="total-box"><span>الإجمالي</span><b class="mono">—</b></div>' +
     '<div class="field"><label for="f-pay">الدفع</label><select id="f-pay"><option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option><option value="credit">على الحساب</option></select></div>' +
     '<div id="sale-msg" class="hintline" role="alert" aria-live="polite"></div>' +
