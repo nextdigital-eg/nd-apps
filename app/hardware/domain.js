@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/hardware.jpg',
-  cats: [
-    { k: 'tools', label: 'عدة يدوية', img: '../../assets/cat/hardware/tools.jpg' },
-    { k: 'paint', label: 'دهانات', img: '../../assets/cat/hardware/paint.jpg' },
-    { k: 'screws', label: 'مسامير', img: '../../assets/cat/hardware/screws.jpg' },
-    { k: 'ladder', label: 'سلالم', img: '../../assets/cat/hardware/ladder.jpg' },
-    { k: 'garden', label: 'عدة زراعة', img: '../../assets/cat/hardware/garden.jpg' }
-  ],
-
  "slug": "hardware",
  "name": "حدايد برو",
  demoName: 'أدوات البناء',
@@ -93,76 +84,98 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
-    "name": "شاكوش ٥٠٠ جم",
-    "price": 180,
-    "cost": 120,
-    "qty": 12,
-    "min": 4
-   },
-   {
-    "name": "مفك صليبة طقم",
-    "price": 150,
-    "cost": 95,
-    "qty": 10,
-    "min": 4
-   },
-   {
-    "name": "مسامير ٥ سم كيلو",
-    "price": 90,
-    "cost": 62,
-    "qty": 25,
-    "min": 8
-   },
-   {
-    "name": "سلك كهرباء ٢ مم",
-    "price": 340,
-    "cost": 270,
-    "qty": 8,
-    "min": 3
-   },
-   {
-    "name": "مفتاح إنجليزي",
-    "price": 220,
-    "cost": 150,
-    "qty": 6,
-    "min": 3
-   },
-   {
-    "name": "شريط لحام",
-    "price": 25,
-    "cost": 12,
-    "qty": 60,
-    "min": 20
-   },
-   {
-    "name": "صنبور مياه",
-    "price": 130,
-    "cost": 85,
-    "qty": 14,
-    "min": 5
-   },
-   {
-    "name": "قفل باب",
-    "price": 260,
-    "cost": 180,
-    "qty": 5,
-    "min": 4
-   },
-   {
-    "name": "منشار حديد",
-    "price": 190,
-    "cost": 130,
-    "qty": 4,
-    "min": 3
-   },
-   {
-    "name": "مسطرين",
-    "price": 95,
-    "cost": 55,
-    "qty": 0,
-    "min": 6
-   }
+    {
+      "name": "لمبات ليد ٩ وات",
+      "img": "../../assets/food/hardware/bulb.jpg",
+      "price": 45,
+      "cost": 25,
+      "qty": 40,
+      "min": 10
+    },
+    {
+      "name": "مقبض باب",
+      "img": "../../assets/food/hardware/handle.jpg",
+      "price": 120,
+      "cost": 70,
+      "qty": 14,
+      "min": 5
+    },
+    {
+      "name": "قفل باب",
+      "img": "../../assets/food/hardware/lock.jpg",
+      "price": 130,
+      "cost": 80,
+      "qty": 18,
+      "min": 6
+    },
+    {
+      "name": "زرادية",
+      "img": "../../assets/food/hardware/pliers.jpg",
+      "price": 150,
+      "cost": 90,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "طقم مفكات",
+      "img": "../../assets/food/hardware/screwdriver.jpg",
+      "price": 95,
+      "cost": 55,
+      "qty": 15,
+      "min": 5
+    },
+    {
+      "name": "مسامير صاج كيلو",
+      "img": "../../assets/food/hardware/screws.jpg",
+      "price": 60,
+      "cost": 40,
+      "qty": 25,
+      "min": 8
+    },
+    {
+      "name": "شريط قياس ٥ متر",
+      "img": "../../assets/food/hardware/tape.jpg",
+      "price": 55,
+      "cost": 30,
+      "qty": 20,
+      "min": 6
+    },
+    {
+      "name": "مفتاح إنجليزي ١٤",
+      "img": "../../assets/food/hardware/wrench.jpg",
+      "price": 210,
+      "cost": 140,
+      "qty": 8,
+      "min": 3
+    },
+    {
+      "name": "شاكوش ٥٠٠ جم",
+      "price": 180,
+      "cost": 120,
+      "qty": 12,
+      "min": 4
+    },
+    {
+      "name": "منشار حديد",
+      "price": 140,
+      "cost": 90,
+      "qty": 7,
+      "min": 3
+    },
+    {
+      "name": "مثقاب كهربائي",
+      "price": 1200,
+      "cost": 900,
+      "qty": 5,
+      "min": 2
+    },
+    {
+      "name": "صنبور مياه",
+      "price": 130,
+      "cost": 85,
+      "qty": 14,
+      "min": 5
+    }
   ],
   "payments": [
    {
@@ -245,7 +258,7 @@ window.DOMAIN = {
    ],
    "cuts": [
     {
-     "name": "حديد ١٢",
+     "name": "حديد 12",
      "reason": "قصاصات",
      "qty": 40,
      "cost": 1600,
