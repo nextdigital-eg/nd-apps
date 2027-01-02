@@ -41,19 +41,29 @@ function studentMonth(sid, month) {
     var mk = markOf(e.id, sid) || {};
     var has = mk.absent || (mk.mark !== '' && mk.mark != null);
     if (!has) return;
-    var val = mk.absent ? 0 : num(mk.mark);
-    if (mk.absent) absentExams++;
-    total += val; max += num(e.max);
     var k = e.subject;
-    if (!subs[k]) subs[k] = { subject: k, name: subj(k).name, mark: 0, max: 0, absent: false };
+    if (!subs[k]) subs[k] = { subject: k, name: subj(k).name, mark: 0, max: 0, absent: false, absentCount: 0, counted: 0 };
+    if (mk.absent) {
+      /* الغياب مش صفر: بيتشال من حساب النسبة والترتيب */
+      absentExams++;
+      subs[k].absent = true;
+      subs[k].absentCount++;
+      rows.push({ exam: e, mark: null, max: num(e.max), absent: true, counted: false });
+      return;
+    }
+    var val = num(mk.mark);
+    total += val; max += num(e.max);
     subs[k].mark += val; subs[k].max += num(e.max);
-    if (mk.absent) subs[k].absent = true;
-    rows.push({ exam: e, mark: mk.absent ? null : val, max: num(e.max), absent: !!mk.absent });
+    subs[k].counted++;
+    rows.push({ exam: e, mark: val, max: num(e.max), absent: false, counted: true });
   });
   var p = max ? Math.round(total * 1000 / max) / 10 : null;
+  var subjectRows = Object.keys(subs).map(function (k) { return subs[k]; });
+  var countedSubs = subjectRows.filter(function (x) { return x.max > 0; }).length;
+  var absentSubs = subjectRows.filter(function (x) { return x.absent; }).map(function (x) { return x.name; });
   return {
     student: s, rows: rows, total: total, max: max, pct: p, absentExams: absentExams, exams: ex.length,
-    subjects: Object.keys(subs).map(function (k) { return subs[k]; }),
+    subjects: subjectRows, countedSubs: countedSubs, absentSubs: absentSubs,
     grade: p == null ? '—' : gradeOf(p)
   };
 }
@@ -180,12 +190,18 @@ function rptCardSheet(sid, month) {
   h += '<div class="card tight" style="margin-bottom:12px"><table class="tbl"><thead><tr>'
     + '<th>المادة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>';
   m.subjects.forEach(function (x) {
-    h += '<tr><td>' + esc(x.name) + '</td><td class="num">' + (x.absent && x.mark === 0 ? 'غائب' : ar(x.mark)) + '</td>'
-      + '<td class="num">' + ar(x.max) + '</td><td class="num">' + pct(x.max ? Math.round(x.mark * 1000 / x.max) / 10 : 0) + '</td></tr>';
+    if (x.max === 0) {
+      h += '<tr><td>' + esc(x.name) + '</td><td colspan="3"><span class="tag mut">غائب — مش محسوبة</span></td></tr>';
+      return;
+    }
+    h += '<tr><td>' + esc(x.name) + (x.absent ? ' <span class="tag mut">غائب في امتحان</span>' : '') + '</td>'
+      + '<td class="num">' + ar(x.mark) + '</td><td class="num">' + ar(x.max) + '</td>'
+      + '<td class="num">' + pct(Math.round(x.mark * 1000 / x.max) / 10) + '</td></tr>';
   });
   if (!m.subjects.length) h += '<tr><td colspan="4">مفيش درجات الشهر ده</td></tr>';
   h += '</tbody></table></div>';
-  if (m.absentExams) h += '<div class="note" style="margin-bottom:10px">غاب عن ' + qtyAr(m.absentExams, 'امتحان') + ' الشهر ده — الدرجة محسوبة صفر.</div>';
+  h += '<div class="note" style="margin-bottom:10px">محسوبة على ' + qtyAr(m.countedSubs, 'مادة')
+    + (m.absentSubs.length ? ' — ' + m.absentSubs.join(' · ') + ' غياب' : '') + ' · الغياب مش صفر ومش بيتحسب في النسبة ولا في الترتيب.</div>';
   h += '<div class="btn-row">'
     + '<a class="btn ok" href="' + waHref(m.student.phone, rptMsg(m, month, me, d)) + '" target="_blank" rel="noopener">واتساب لولي الأمر</a>'
     + '<a class="btn soft" href="' + phoneHref(m.student.phone) + '">اتصال</a>'
@@ -199,7 +215,10 @@ function rptMsg(m, month, me, d) {
   lines.push('تقرير ' + m.student.name + ' — ' + monthArFull(month));
   lines.push('النسبة ' + (m.pct == null ? '—' : pct(m.pct)) + (me ? ' · الترتيب ' + ar(me.rank) + ' من ' + ar(classMonth(m.student.classId, month).markedCount) : ''));
   if (d != null) lines.push(d >= 0 ? 'أحسن من الشهر اللي فات بـ ' + pct(Math.abs(d)) : 'أقل من الشهر اللي فات بـ ' + pct(Math.abs(d)));
-  m.subjects.forEach(function (x) { lines.push(x.name + ': ' + (x.absent && x.mark === 0 ? 'غائب' : ar(x.mark)) + ' من ' + ar(x.max)); });
+  m.subjects.forEach(function (x) {
+    lines.push(x.name + ': ' + (x.max === 0 ? 'غائب (مش محسوبة)' : ar(x.mark) + ' من ' + ar(x.max)));
+  });
+  if (m.absentSubs.length) lines.push('محسوبة على ' + m.countedSubs + ' مواد');
   lines.push('— ' + DB.school.name);
   return lines.join('\n');
 }
@@ -259,15 +278,23 @@ function renderParentReport() {
     + stat('الترتيب في الفصل', me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
     + stat('عن الشهر اللي فات', d == null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d)))
     + stat('التقدير', m.pct == null ? '—' : m.grade)
-    + '</div><div class="hintline">«نسبة الشهر» = مجموع درجات امتحانات الشهر ÷ مجموع الدرجات الكاملة · الترتيب بين طلبة الفصل اللي ليهم درجات</div></div>';
+    + '</div><div class="hintline">«نسبة الشهر» = مجموع الدرجات ÷ الدرجات الكاملة للمواد اللي اترصدت · المواد اللي فيها غياب مش داخلة في الحساب · الترتيب بين طلبة الفصل اللي ليهم درجات</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>درجات ' + monthArFull(month) + '</h2></div>'
     + '<div class="card tight"><table class="tbl"><thead><tr><th>المادة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>';
   m.subjects.forEach(function (x) {
-    h += '<tr><td>' + esc(x.name) + '</td><td class="num">' + (x.absent && x.mark === 0 ? 'غائب' : ar(x.mark)) + '</td>'
-      + '<td class="num">' + ar(x.max) + '</td><td class="num">' + pct(x.max ? Math.round(x.mark * 1000 / x.max) / 10 : 0) + '</td></tr>';
+    if (x.max === 0) {
+      h += '<tr><td>' + esc(x.name) + '</td><td colspan="3"><span class="tag mut">غائب — مش محسوبة</span></td></tr>';
+      return;
+    }
+    h += '<tr><td>' + esc(x.name) + (x.absent ? ' <span class="tag mut">غائب في امتحان</span>' : '') + '</td>'
+      + '<td class="num">' + ar(x.mark) + '</td><td class="num">' + ar(x.max) + '</td>'
+      + '<td class="num">' + pct(Math.round(x.mark * 1000 / x.max) / 10) + '</td></tr>';
   });
   if (!m.subjects.length) h += '<tr><td colspan="4">مفيش درجات الشهر ده</td></tr>';
-  h += '</tbody></table></div></div>';
+  h += '</tbody></table></div>'
+    + '<div class="note">محسوبة على ' + qtyAr(m.countedSubs, 'مادة')
+    + (m.absentSubs.length ? ' — ' + m.absentSubs.join(' · ') + ' غياب' : '')
+    + ' · الغياب مش صفر: بيتشال من النسبة والترتيب، وبيتعرض «غائب» بدل ما يتحسب صفر.</div></div>';
   h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="p-cert">شهادة الترم</button>'
     + '<button class="btn" id="p-cmp">مقارنة بالشهر اللي فات</button></div></div>';
   $('#view').innerHTML = h;

@@ -314,7 +314,7 @@ function certHTML(studentId, rank, total) {
   DB.subjects.forEach(function (sub) {
     var r = subjectResult(studentId, sub.id, DB.school.term);
     rows += '<tr><td>' + esc(sub.name) + '</td><td>' + ar(r.cwScore) + '</td><td>'
-      + (r.absent ? 'غائب' : ar(r.examScore)) + '</td><td><b>' + ar(r.total) + '</b></td><td>' + esc(r.grade) + '</td></tr>';
+      + (r.absent ? 'غائب' : ar(r.examScore)) + '</td><td><b>' + (r.absent ? '—' : ar(r.total)) + '</b></td><td>' + esc(r.grade) + '</td></tr>';
   });
   var t = total || studentTotals(studentId, DB.school.term);
   var rankTxt = rank ? 'الترتيب: ' + ar(rank) + ' من ' + ar(classStudents(s.classId).length) : '';
@@ -324,9 +324,9 @@ function certHTML(studentId, rank, total) {
     + '<div style="font-size:11px;text-align:center;width:70px">شهادة<br>نتيجة</div></div>'
     + '<h2>شهادة نتيجة الطالب</h2>'
     + '<div class="who">الاسم: <b>' + esc(s.name) + '</b> · كود الطالب: ' + ar(s.code) + ' · ' + esc(cls(s.classId).name) + '</div>'
-    + '<table><thead><tr><th>المادة</th><th>أعمال السنة (٢٠)</th><th>الامتحان (٨٠)</th><th>المجموع (١٠٠)</th><th>التقدير</th></tr></thead><tbody>'
+    + '<table><thead><tr><th>المادة</th><th>أعمال السنة (٢٠)</th><th>الامتحان (٨٠)</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>'
     + rows + '</tbody></table>'
-    + '<div class="tot">المجموع الكلي: ' + ar(t.total) + ' من ' + ar(t.max) + ' · النسبة ' + pct(t.pct) + ' · التقدير ' + esc(t.grade) + (t.pass ? ' · <span style="color:#15803d">ناجح</span>' : ' · <span style="color:#b91c1c">له دور ثاني</span>') + (rankTxt ? ' · ' + rankTxt : '') + '</div>'
+    + '<div class="tot">المجموع الكلي: ' + ar(t.total) + ' من ' + ar(t.max) + ' · النسبة ' + pct(t.pct) + ' · التقدير ' + esc(t.grade) + (t.pass ? ' · <span style="color:#15803d">ناجح</span>' : ' · <span style="color:#b91c1c">له دور ثاني</span>') + (rankTxt ? ' · ' + rankTxt : '') + (t.absent && t.absent.length ? ' · <span style="font-size:11px">مش محسوب: ' + esc(t.absent.join(' · ')) + ' (غياب)</span>' : '') + '</div>'
     + '<div class="sign"><div><div class="ln">رائد الفصل</div></div><div><div class="ln">شؤون الطلبة</div></div><div><div class="ln">مدير المدرسة<br>' + esc(DB.school.principal) + '</div></div></div>'
     + '<div class="foot">شهادة صادرة من منصة مدرسة برو — ' + ar(new Date().toLocaleDateString('en-GB').split('/').reverse().join('/')) + '</div>'
     + '</div>';
