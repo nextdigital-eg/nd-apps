@@ -350,7 +350,8 @@ function exBlocked() {
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search);
 /* الديمو بيحمل اسم نشاط محايد — اسم المنتج بتاعنا مش بيظهر جوه الديمو */
 if (DEMO) { try {
-  if (window.DOMAIN) DOMAIN.name = DOMAIN.demoName || 'ديمو';
+  /* لو التطبيق مالوش demoName (زي nd — منتجنا نفسه) بيفضل اسمه الحقيقي، مش «ديمو» */
+  if (window.DOMAIN) DOMAIN.name = DOMAIN.demoName || DOMAIN.name || 'ديمو';
   document.title = (window.DOMAIN && DOMAIN.name) || 'ديمو';
 } catch (e0) { } }
 function KEY() { return 'factory.' + D().slug + '.v1' + (DEMO ? '.demo' : ''); }
