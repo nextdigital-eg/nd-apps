@@ -101,42 +101,36 @@ window.DOMAIN = {
   "records": [
    {
     "name": "تويوتا كورولا",
-    "img": "../../assets/cars/showroom/corolla.jpg",
     "phone": "01011223344",
     "model": "2019",
     "price": 950000
    },
    {
     "name": "هيونداي إلنترا",
-    "img": "../../assets/cars/showroom/elantra.jpg",
     "phone": "01277889900",
     "model": "2021",
     "price": 1250000
    },
    {
     "name": "كيا سيراتو",
-    "img": "../../assets/cars/showroom/cerato.jpg",
     "phone": "01155667788",
     "model": "2018",
     "price": 820000
    },
    {
     "name": "نيسان صني",
-    "img": "../../assets/cars/showroom/sunny.jpg",
     "phone": "01555443322",
     "model": "2020",
     "price": 780000
    },
    {
     "name": "شيفروليه أوبترا",
-    "img": "../../assets/cars/showroom/optra.jpg",
     "phone": "01099887766",
     "model": "2017",
     "price": 650000
    },
    {
     "name": "بي واي دي",
-    "img": "../../assets/cars/showroom/byd.jpg",
     "phone": "01233445566",
     "model": "2023",
     "price": 1450000
