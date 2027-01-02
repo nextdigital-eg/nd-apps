@@ -207,7 +207,7 @@ window.DOMAIN = {
     {
      "cname": "سباك المحطة",
      "cphone": "01011225544",
-     "items": "20 متر مواسير PPR + 10 كوع",
+     "items": "٢٠ متر مواسير PPR + ١٠ كوع",
      "site": "عمارة المنتزه",
      "discount": 10,
      "status": "اتجهز",
@@ -219,7 +219,7 @@ window.DOMAIN = {
     {
      "cname": "سباك المحطة",
      "cphone": "01011225544",
-     "item": "كوع 1 بوصة",
+     "item": "كوع ١ بوصة",
      "reason": "زيادة شغل",
      "qty": 4,
      "status": "اتبدل",
@@ -230,7 +230,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "مواسير النيل",
-     "items": "100 متر مواسير",
+     "items": "١٠٠ متر مواسير",
      "total": 14000,
      "status": "وصل",
      "daysAgo": 4

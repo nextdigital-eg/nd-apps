@@ -229,7 +229,7 @@ window.DOMAIN = {
     {
      "cname": "مقاولات النصر",
      "cphone": "01011223300",
-     "items": "2 طن حديد 12 + 50 كيس أسمنت",
+     "items": "٢ طن حديد ١٢ + ٥٠ كيس أسمنت",
      "site": "برج سموحة",
      "discount": 8,
      "status": "اتجهز",
@@ -239,7 +239,7 @@ window.DOMAIN = {
     {
      "cname": "م. سامي",
      "cphone": "01122334411",
-     "items": "20 متر مواسير + محابس",
+     "items": "٢٠ متر مواسير + محابس",
      "site": "فيلا العجمي",
      "discount": 5,
      "status": "جديد",
@@ -250,7 +250,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "حديد الدلتا",
-     "items": "10 طن حديد",
+     "items": "١٠ طن حديد",
      "total": 380000,
      "status": "وصل",
      "daysAgo": 5
@@ -258,7 +258,7 @@ window.DOMAIN = {
    ],
    "cuts": [
     {
-     "name": "حديد 12",
+     "name": "حديد ١٢",
      "reason": "قصاصات",
      "qty": 40,
      "cost": 1600,
@@ -277,7 +277,7 @@ window.DOMAIN = {
     {
      "name": "حديد الدلتا",
      "phone": "01000339944",
-     "terms": "30 يوم"
+     "terms": "٣٠ يوم"
     },
     {
      "name": "أسمنت النيل",
