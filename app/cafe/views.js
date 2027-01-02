@@ -446,6 +446,8 @@ function tabDefs() {
     ]);
   }
   var out = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }];
+  /* أي تطبيق فيه مخزون لازم يبقى فيه تاب «بيع» */
+  if (!D().sellTab && D().stock && D().stock.enabled) out.push({ k: 'sell', label: 'بيع', icon: TAB_ICON.sell });
   if (typeof fnbOn === 'function' && fnbOn()) out.push({ k: 'fnb', label: (D().fnb && D().fnb.short) || 'الصالة', icon: 'M3 10h18M6 10V6h12v4M6 10v11M18 10v11' });
   picks.forEach(function (m) { out.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
   if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: TAB_ICON.chart || TAB_ICON.reports || TAB_ICON.more });
