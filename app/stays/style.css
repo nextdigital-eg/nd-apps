@@ -347,6 +347,7 @@ body.en .sec-head h2 { font-size: 15px; }
 .stat .k .kl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stat .sti{width:15px;height:15px;flex:0 0 auto;opacity:.75}
 .stat .trend{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800;margin-inline-start:6px;vertical-align:middle}
+.stat .trend{white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
 .stat .trend svg{width:8px;height:8px;fill:currentColor}
 .stat .trend.up{color:#15803d}
 .stat .trend.down{color:#b91c1c}
