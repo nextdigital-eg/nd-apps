@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 13;
+var SEED_V = 14;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -156,12 +156,16 @@ function seedMoney(students, classes) {
   var methods = ['نقدي', 'تحويل بنكي', 'محفظة إلكترونية', 'شيك'];
   var invN = 0, payN = 0;
   students.forEach(function (st, i) {
-    var total = st.classId === 'c51' ? 5200 : 4500;
+    var base = st.classId === 'c51' ? 5200 : 4500;
+    /* تنويع الديمو: كل طالب بمبلغ واستحقاق مختلف شوية */
+    var total = base + (i % 5) * 300 - (i % 3) * 150;
+    var dDay = String(12 + (i % 16)).padStart(2, '0');
+    var invDay = String(3 + (i % 6)).padStart(2, '0');
     var invId = 'inv-' + (++invN);
     var no = 'ف-' + String(1001 + invN);
     invoices.push({
       id: invId, no: no, studentId: st.id, classId: st.classId,
-      date: '2026-09-05', dueDate: '2026-09-20', term: 'term1',
+      date: '2026-09-' + invDay, dueDate: '2026-09-' + dDay, term: 'term1',
       items: [
         { desc: 'مصروفات الفصل الدراسي الأول', amount: total - 700 },
         { desc: 'أنشطة ووسائل تعليمية', amount: 700 }
@@ -170,9 +174,9 @@ function seedMoney(students, classes) {
     });
     /* خطة تقسيط: 3 أقساط 40% / 30% / 30% */
     var p1 = Math.round(total * 0.4), p2 = Math.round(total * 0.3), p3 = total - p1 - p2;
-    installments.push({ id: invId + '-a1', invoiceId: invId, no: 1, dueDate: '2026-09-20', amount: p1 });
-    installments.push({ id: invId + '-a2', invoiceId: invId, no: 2, dueDate: '2026-11-20', amount: p2 });
-    installments.push({ id: invId + '-a3', invoiceId: invId, no: 3, dueDate: '2027-01-20', amount: p3 });
+    installments.push({ id: invId + '-a1', invoiceId: invId, no: 1, dueDate: '2026-09-' + dDay, amount: p1 });
+    installments.push({ id: invId + '-a2', invoiceId: invId, no: 2, dueDate: '2026-11-' + dDay, amount: p2 });
+    installments.push({ id: invId + '-a3', invoiceId: invId, no: 3, dueDate: '2027-01-' + dDay, amount: p3 });
 
     var roll = rnd();
     var paidRatio = roll < 0.45 ? 1 : roll < 0.72 ? 0.7 : roll < 0.88 ? 0.4 : 0;
