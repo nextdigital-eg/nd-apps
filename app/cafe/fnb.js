@@ -119,11 +119,14 @@ function fnbLineUnit(line) {
 }
 function fnbLineTotal(line) { return fnbR2(fnbLineUnit(line) * num(line.qty)); }
 function fnbBillTotal(bill) {
-  return fnbR2((bill && bill.lines ? bill.lines : []).reduce(function (s, l) { return s + fnbLineTotal(l); }, 0));
+  var items = fnbR2((bill && bill.lines ? bill.lines : []).reduce(function (s, l) { return s + fnbLineTotal(l); }, 0));
+  return fnbR2(items + (num(bill && bill.fee) || 0));
 }
 function fnbBillLabel(bill) {
   if (!bill) return '';
-  return bill.tableName ? bill.tableName : (fnbT('takeaway') + ' ' + arNum(bill.no));
+  if (bill.tableName) return bill.tableName;
+  if (bill.kind === 'delivery') return 'توصيل ' + arNum(bill.no) + (bill.customer ? ' · ' + bill.customer : '');
+  return fnbT('takeaway') + ' ' + arNum(bill.no);
 }
 function fnbBillById(id) {
   var list = fnbDB().bills;
@@ -151,6 +154,8 @@ function fnbNewBill(opts) {
   var bill = {
     id: uid('fb'), no: f.seq++, tableId: opts.tableId || '', tableName: opts.tableName || '', pickup: opts.pickup || '',
     guests: num(opts.guests) || 1, waiter: opts.waiter || '', openedAt: new Date().toISOString(),
+    kind: opts.kind || 'takeaway', customer: opts.customer || '', phone: opts.phone || '',
+    address: opts.address || '', fee: num(opts.fee) || 0,
     status: 'open', lines: [], pay: '', total: 0
   };
   f.bills.push(bill);
@@ -402,6 +407,12 @@ function viewFnbBill(bill) {
     '<div class="card"><div class="kv"><span class="k">أفراد</span><span class="v mono">' + arNum(bill.guests) + '</span></div>' +
     (bill.pickup ? '<div class="kv"><span class="k">وقت الاستلام</span><span class="v mono">' + esc(fmtTime(bill.pickup)) + '</span></div>' : '') +
     (bill.waiter ? '<div class="kv"><span class="k">الويتر</span><span class="v">' + esc(bill.waiter) + '</span></div>' : '') +
+    (bill.kind === 'delivery'
+      ? '<div class="kv"><span class="k">العميل</span><span class="v">' + esc(bill.customer || '') + '</span></div>' +
+        '<div class="kv"><span class="k">الموبايل</span><span class="v mono" dir="ltr">' + esc(bill.phone || '') + '</span></div>' +
+        '<div class="kv"><span class="k">العنوان</span><span class="v">' + esc(bill.address || '') + '</span></div>' +
+        '<div class="kv"><span class="k">رسوم التوصيل</span><span class="v mono">' + money(bill.fee || 0) + '</span></div>'
+      : '') +
     '<div class="kv"><span class="k">الإجمالي</span><span class="v mono">' + money(total) + '</span></div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>الأصناف</h2><span class="hint">' + arNum((bill.lines || []).length) + '</span></div><div class="card tight">' +
     ((bill.lines || []).length ? bill.lines.map(function (l) {
@@ -473,7 +484,17 @@ function fnbNewBillSheet(tableId) {
   var t = tm && tableId ? mrec(tm.k, tableId) : null;
   openSheet(sheetHead(t ? fnbT('bill') + ' ' + mtitle(tm, t) : fnbT('newOrder')) +
     '<div class="field"><label for="fb-g">عدد الأفراد</label><input id="fb-g" inputmode="numeric" value="' + (t ? attr(num(t.seats) || 1) : '1') + '"></div>' +
-    (t ? '' : '<div class="field"><label for="fb-p">وقت الاستلام (٢٤ ساعة)</label><input id="fb-p" type="text" inputmode="numeric" dir="ltr" placeholder="14:30" value="' + attr(fnbDefaultPickup()) + '"></div>') +
+    (t ? '' :
+      /* نوع الطلب: تيك أواي ولا توصيل — التوصيل بياخد عميل وعنوان ورسوم */
+      '<div class="field"><label for="fb-kind">نوع الطلب</label><select id="fb-kind" data-a="fnb-kind">' +
+        '<option value="takeaway">تيك أواي</option><option value="delivery">توصيل</option></select></div>' +
+      '<div id="fb-dlv" hidden>' +
+        '<div class="field"><label for="fb-name">اسم العميل</label><input id="fb-name" value=""></div>' +
+        '<div class="field"><label for="fb-phone">الموبايل</label><input id="fb-phone" type="tel" inputmode="numeric" dir="ltr" value=""></div>' +
+        '<div class="field"><label for="fb-addr">العنوان</label><input id="fb-addr" value=""></div>' +
+        '<div class="field"><label for="fb-fee">رسوم التوصيل</label><input id="fb-fee" inputmode="numeric" dir="ltr" placeholder="15" value="15"></div>' +
+      '</div>' +
+      '<div class="field"><label for="fb-p">وقت الاستلام (٢٤ ساعة)</label><input id="fb-p" type="text" inputmode="numeric" dir="ltr" placeholder="14:30" value="' + attr(fnbDefaultPickup()) + '"></div>') +
     '<div class="field"><label for="fb-w">الويتر (اختياري)</label><input id="fb-w" value=""></div>' +
     '<div class="btn-row"><button class="btn primary block" data-a="fnb-new-do" data-id="' + attr(tableId || '') + '" type="button">افتح الفاتورة</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>', 'فاتورة جديدة');
@@ -608,7 +629,18 @@ function fnbAct(a, id, mk, el) {
       var tmm = fnbTablesMod(), tname = '';
       if (parts[0] && tmm) { var tr = mrec(tmm.k, parts[0]); tname = tr ? mtitle(tmm, tr) : ''; }
       var pk = fnbNormPickup(($('#fb-p') || {}).value);
-      var b = fnbNewBill({ tableId: parts[0] || '', tableName: tname, guests: g, waiter: w, pickup: pk });
+      /* طلب توصيل: عميل وعنوان ورسوم — الرسوم بتتضاف على إجمالي الفاتورة */
+      var kindEl = $('#fb-kind'), kind = kindEl ? String(kindEl.value || 'takeaway') : 'takeaway';
+      var cust = '', cphone = '', caddr = '', fee = 0;
+      if (kind === 'delivery') {
+        cust = (($('#fb-name') || {}).value || '').trim();
+        cphone = String((($('#fb-phone') || {}).value || '')).replace(/[^\d+]/g, '');
+        caddr = (($('#fb-addr') || {}).value || '').trim();
+        fee = num(($('#fb-fee') || {}).value) || 0;
+        if (!cust || !cphone) { toast('التوصيل محتاج اسم العميل والموبايل', true); return true; }
+      }
+      var b = fnbNewBill({ tableId: parts[0] || '', tableName: tname, guests: g, waiter: w, pickup: pk,
+        kind: kind, customer: cust, phone: cphone, address: caddr, fee: fee });
       /* الطاولة تتعلّم إنها مشغولة */
       if (tmm && parts[0] && tmm.statuses && tmm.statuses.length) {
         var rr = mrec(tmm.k, parts[0]);
@@ -744,6 +776,14 @@ function fnbAct(a, id, mk, el) {
   return false;
 }
 /* بحث المنيو */
+/* نوع الطلب: توصيل يفتح بيانات العميل والعنوان والرسوم */
+document.addEventListener('change', function (e) {
+  var el = e.target;
+  if (!el || el.getAttribute('data-a') !== 'fnb-kind') return;
+  var box = document.getElementById('fb-dlv');
+  if (box) box.hidden = el.value !== 'delivery';
+}, true);
+
 function fnbSearchInput(v) { FNB.q = v; if (document.querySelector('[data-a="fnb-pick"]')) fnbMenuSheet((FNB._billForMenu || '')); }
 
 
