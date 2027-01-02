@@ -226,15 +226,15 @@ function attReportHTML() {
     + stat('أيام الدراسة المسجلة', ar(dayCount))
     + stat('غياب الشهر', ar(tot.absent))
     + stat('إذن', ar(tot.excused))
-    + '</div><div class="hintline">النسبة = (حاضر + متأخر) ÷ كل التسجيلات · الشهر ' + monthArFull(month) + '</div></div>';
+    + '</div><div class="hintline">«اتحضروا» = عدد الطلبة اللي اتسجل حضورهم في الشهر · النسبة = (حاضر + متأخر) ÷ اتحضروا · الشهر ' + monthArFull(month) + '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>كل صف لوحده</h2><span class="hint">' + ar(rows.length) + ' صف</span></div>'
     + '<div class="card tight"><div class="grid-scroll"><table class="tbl"><thead><tr>'
-    + '<th>الصف</th><th>طلبة</th><th>حاضر</th><th>غايب</th><th>إذن</th><th>النسبة</th></tr></thead><tbody>';
+    + '<th>الصف</th><th>طلبة</th><th>اتحضروا</th><th>حاضر</th><th>غايب</th><th>إذن</th><th>النسبة</th></tr></thead><tbody>';
   rows.forEach(function (r) {
-    h += '<tr><td>' + esc(r.c.name) + '</td><td>' + ar(r.students) + '</td><td>' + ar(r.present) + '</td>'
+    h += '<tr><td>' + esc(r.c.name) + '</td><td>' + ar(r.students) + '</td><td>' + ar(r.days) + '</td><td>' + ar(r.present) + '</td>'
       + '<td>' + ar(r.absent) + '</td><td>' + ar(r.excused) + '</td><td>' + (r.ratio == null ? '—' : pct(r.ratio)) + '</td></tr>';
   });
-  h += '<tr><td><b>المجموع</b></td><td><b>' + ar(tot.students) + '</b></td><td><b>' + ar(tot.present) + '</b></td>'
+  h += '<tr><td><b>المجموع</b></td><td><b>' + ar(tot.students) + '</b></td><td><b>' + ar(tot.days) + '</b></td><td><b>' + ar(tot.present) + '</b></td>'
     + '<td><b>' + ar(tot.absent) + '</b></td><td><b>' + ar(tot.excused) + '</b></td><td><b>' + (tot.ratio == null ? '—' : pct(tot.ratio)) + '</b></td></tr>';
   h += '</tbody></table></div></div></div>';
   if (top.length) {
@@ -265,14 +265,16 @@ function renderParentAtt() {
   var s = stu(sid);
   var m = attMonthStats(sid, attMonth());
   var h = '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + monthArFull(attMonth()) + '</span></div>'
+    + '<div class="card" style="margin-bottom:10px"><div class="nm" style="font-size:14px">حضور هذا الشهر — ' + monthArFull(attMonth()) + '</div>'
+    + '<div class="sub">الأرقام دي على الشهر بس، مش كل السنة</div></div>'
     + '<div class="stat-grid">'
-    + stat('أيام اتحضّرت', ar(m.days))
+    + stat('أيام الشهر المسجلة', ar(m.days))
     + stat('حضر', ar(m.present))
     + stat('غاب', ar(m.absent))
     + stat('نسبة الحضور', m.ratio == null ? '—' : pct(m.ratio))
-    + '</div><div class="hintline">إذن بعذر ' + ar(m.excused) + ' · متأخر ' + ar(m.late) + ' · النسبة = اللي حضر ÷ أيام التحضير</div></div>';
+    + '</div><div class="hintline">إذن بعذر ' + ar(m.excused) + ' · متأخر ' + ar(m.late) + ' · النسبة = اللي حضر ÷ أيام الشهر المسجلة</div></div>';
   var last = attLastDays(sid, 10);
-  h += '<div class="sec"><div class="sec-head"><h2>آخر ١٠ أيام</h2></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>آخر ١٠ أيام مسجلة</h2><span class="hint">كل الشهور</span></div><div class="card tight">';
   if (!last.length) h += '<div class="list-row" style="cursor:default"><span class="grow"><span class="sub">مفيش تسجيل لسه</span></span></div>';
   last.forEach(function (r) {
     var t = r.status === 'غايب' ? 'bad' : r.status === 'إذن' ? 'mut' : r.status === 'متأخر' ? 'warn' : 'ok';
@@ -350,6 +352,7 @@ function attStudentSheet(sid) {
   var last = attLastDays(sid, 10);
   var h = '<h3>' + esc(s.name) + '</h3>'
     + '<div class="note">' + esc(cls(s.classId).name) + ' · كود ' + ar(s.code) + ' · ولي الأمر: ' + esc(s.guardian) + ' · ' + phone(s.phone) + '</div>'
+    + '<div class="card" style="margin:10px 0"><div class="nm" style="font-size:14px">حضور هذا الشهر — ' + monthArFull(attMonth()) + '</div></div>'
     + '<div class="stat-grid" style="margin:12px 0">'
     + stat('حضور', ar(m.present)) + stat('غياب', ar(m.absent))
     + stat('إذن', ar(m.excused)) + stat('نسبة الحضور', m.ratio == null ? '—' : pct(m.ratio))
@@ -397,13 +400,13 @@ function printMonthReport() {
     var cnt = { 'حاضر': 0, 'متأخر': 0, 'إذن': 0, 'غايب': 0 };
     recs.forEach(function (r) { if (cnt[r.status] != null) cnt[r.status]++; });
     var present = cnt['حاضر'] + cnt['متأخر'];
-    return { c: c, n: ids.length, present: present, absent: cnt['غايب'], excused: cnt['إذن'], ratio: recs.length ? Math.round(present * 1000 / recs.length) / 10 : null };
+    return { c: c, n: ids.length, days: recs.length, present: present, absent: cnt['غايب'], excused: cnt['إذن'], ratio: recs.length ? Math.round(present * 1000 / recs.length) / 10 : null };
   });
   $('#printArea').innerHTML = '<div class="cert"><div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
     + '<div class="s">تقرير حضور — ' + monthArFull(month) + '</div></div></div>'
-    + '<table><tbody><tr><td><b>الصف</b></td><td><b>طلبة</b></td><td><b>حاضر</b></td><td><b>غايب</b></td><td><b>إذن</b></td><td><b>النسبة</b></td></tr>'
+    + '<table><tbody><tr><td><b>الصف</b></td><td><b>طلبة</b></td><td><b>اتحضروا</b></td><td><b>حاضر</b></td><td><b>غايب</b></td><td><b>إذن</b></td><td><b>النسبة</b></td></tr>'
     + rows.map(function (r) {
-      return '<tr><td>' + esc(r.c.name) + '</td><td>' + ar(r.n) + '</td><td>' + ar(r.present) + '</td><td>'
+      return '<tr><td>' + esc(r.c.name) + '</td><td>' + ar(r.n) + '</td><td>' + ar(r.days) + '</td><td>' + ar(r.present) + '</td><td>'
         + ar(r.absent) + '</td><td>' + ar(r.excused) + '</td><td>' + (r.ratio == null ? '—' : pct(r.ratio)) + '</td></tr>';
     }).join('')
     + '</tbody></table>'
