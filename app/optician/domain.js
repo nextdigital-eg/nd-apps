@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/optician.jpg',
-  cats: [
-    { k: 'medical', label: 'نظارات طبية', img: '../../assets/cat/optician/medical.jpg' },
-    { k: 'sun', label: 'نظارات شمسية', img: '../../assets/cat/optician/sun.jpg' },
-    { k: 'lenses', label: 'عدسات لاصقة', img: '../../assets/cat/optician/lenses.jpg' },
-    { k: 'exam', label: 'فحص نظر', img: '../../assets/cat/optician/exam.jpg' },
-    { k: 'frames', label: 'إطارات', img: '../../assets/cat/optician/frames.jpg' }
-  ],
-
  "slug": "optician",
  "name": "نظارات برو",
  demoName: 'نظارات الرؤية',
@@ -57,17 +48,17 @@ window.DOMAIN = {
    },
    {
     "k": "sph",
-    "label": "قوة العدسة",
+    "label": "مقاس العين (SPH)",
     "type": "text"
    },
    {
     "k": "cyl",
-    "label": "الاستجماتيزم",
+    "label": "CYL",
     "type": "text"
    },
    {
     "k": "axis",
-    "label": "المحور",
+    "label": "AXIS",
     "type": "text"
    }
   ]
@@ -92,60 +83,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "نظارة طبية رجالي",
+    "name": "نظارة طبية كلاسيك",
     "price": 850,
     "cost": 560,
     "qty": 12,
-    "min": 4
+    "min": 4,
+    "sph": "−١٫٠٠",
+    "cyl": "−٠٫٥٠",
+    "axis": "٩٠",
+    "img": "../../assets/food/optician/glasses.webp"
    },
    {
-    "name": "نظارة طبية حريمي",
-    "price": 900,
-    "cost": 600,
+    "name": "نظارة شمس موديل",
+    "price": 950,
+    "cost": 620,
     "qty": 10,
-    "min": 4
+    "min": 3,
+    "img": "../../assets/food/optician/sun.webp"
    },
    {
-    "name": "نظارة شمس رجالي",
-    "price": 650,
-    "cost": 420,
-    "qty": 8,
-    "min": 3
+    "name": "إطار خفيف",
+    "price": 600,
+    "cost": 380,
+    "qty": 15,
+    "min": 5,
+    "img": "../../assets/food/optician/frames.webp"
    },
    {
-    "name": "نظارة شمس حريمي",
-    "price": 700,
-    "cost": 450,
-    "qty": 6,
-    "min": 3
+    "name": "إطار معدني",
+    "price": 780,
+    "cost": 500,
+    "qty": 9,
+    "min": 3,
+    "img": "../../assets/food/optician/frames2.webp"
+   },
+   {
+    "name": "نظارة قراءة",
+    "price": 450,
+    "cost": 280,
+    "qty": 20,
+    "min": 6,
+    "sph": "+١٫٥٠",
+    "img": "../../assets/food/optician/reading.webp"
+   },
+   {
+    "name": "نظارة أطفال",
+    "price": 500,
+    "cost": 320,
+    "qty": 14,
+    "min": 5,
+    "img": "../../assets/food/optician/glasses2.webp"
+   },
+   {
+    "name": "محلول عدسات",
+    "price": 120,
+    "cost": 85,
+    "qty": 30,
+    "min": 10,
+    "img": "../../assets/food/optician/solution.webp"
+   },
+   {
+    "name": "عدسة مكبرة",
+    "price": 180,
+    "cost": 110,
+    "qty": 12,
+    "min": 4,
+    "img": "../../assets/food/optician/magnifier.webp"
    },
    {
     "name": "عدسات لاصقة شهرية",
     "price": 350,
-    "cost": 220,
-    "qty": 20,
+    "cost": 250,
+    "qty": 18,
     "min": 6
    },
    {
-    "name": "عدسات ملونة",
-    "price": 450,
-    "cost": 300,
-    "qty": 9,
-    "min": 4
+    "name": "علبة نظارة",
+    "price": 90,
+    "cost": 55,
+    "qty": 25,
+    "min": 8
    },
    {
-    "name": "جراب نظارة",
-    "price": 60,
-    "cost": 25,
-    "qty": 30,
-    "min": 10
+    "name": "قماشة تنظيف",
+    "price": 25,
+    "cost": 12,
+    "qty": 60,
+    "min": 20
    },
    {
-    "name": "عدسة بلوريك",
-    "price": 250,
-    "cost": 160,
-    "qty": 0,
-    "min": 6
+    "name": "مقياس نظر",
+    "price": 1500,
+    "cost": 1100,
+    "qty": 3,
+    "min": 1
    }
   ],
   "payments": [
@@ -236,7 +267,7 @@ window.DOMAIN = {
    ],
    "lens": [
     {
-     "name": "-٢.٠٠",
+     "name": "-2.00",
      "kind": "بلو لايت",
      "qty": 2,
      "min": 4,
@@ -244,7 +275,7 @@ window.DOMAIN = {
      "price": 350
     },
     {
-     "name": "-٢.٢٥",
+     "name": "-2.25",
      "kind": "بلو لايت",
      "qty": 3,
      "min": 3,
@@ -252,7 +283,7 @@ window.DOMAIN = {
      "price": 350
     },
     {
-     "name": "+١.٥٠",
+     "name": "+1.50",
      "kind": "متعددة البؤر",
      "qty": 1,
      "min": 2,
@@ -265,7 +296,7 @@ window.DOMAIN = {
      "r": 0,
      "frame": "فريم تيتانيوم",
      "lens": "بلو لايت -2.00",
-     "rx": "قصر نظر ٢٫٠٠ / استجماتيزم ٠٫٧٥",
+     "rx": "SPH -2.00 / CYL -0.75",
      "lab": "معمل النور",
      "status": "في المعمل",
      "price": 1800,
@@ -308,19 +339,19 @@ window.DOMAIN = {
     },
     {
      "k": "sph",
-     "label": "قوة العدسة"
+     "label": "SPH"
     },
     {
      "k": "cyl",
-     "label": "الاستجماتيزم"
+     "label": "CYL"
     },
     {
      "k": "axis",
-     "label": "المحور"
+     "label": "AXIS"
     },
     {
      "k": "add",
-     "label": "إضافة القراءة"
+     "label": "ADD"
     }
    ]
   },
