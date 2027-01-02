@@ -499,6 +499,18 @@ function viewHome() {
     if (low) alerts.push({ t: 'نواقص', n: low, tab: 'mod:' + (mods[0] || {}).k, tone: 'booked' });
     if (near) alerts.push({ t: 'قرب ينتهي', n: near, tab: 'mod:' + (mods[0] || {}).k, tone: 'booked' });
   }
+  /* أوردرات عدّت تاريخ التسليم المتوقع ولسه مفتوحة */
+  var _tkM = mods.filter(function (m) { return m.k === 'tickets'; })[0];
+  if (_tkM) {
+    var _today = todayISO();
+    var _late = mrecs('tickets').filter(function (r) {
+      var st2 = statusOf(_tkM, r);
+      if (!st2 || st2.tone === 'done' || st2.tone === 'cancel') return false;
+      var pr = String(r.promised || '').slice(0, 10);
+      return !!pr && pr < _today;
+    });
+    if (_late.length) alerts.push({ t: 'متأخر عن التسليم', n: _late.length, tab: 'mod:tickets', tone: 'noshow' });
+  }
   if (typeof domainIndicators === 'function') {
     domainIndicators().forEach(function (x) { alerts.push({ t: x.t, n: x.n, tab: 'mod:' + x.mod, tone: x.tone }); });
   }
@@ -554,6 +566,15 @@ function viewHome() {
             return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(k2) + '</div></div><span class="mono">' + fmtNum(_by[k2]) + ' قطعة</span></div>';
           }).join('') + '</div></div>';
       }
+    }
+    /* التالف والهالك: الموديول مش في التاب بار، فالمدخل من هنا */
+    var _wm = mods.filter(function (m) { return m.k === 'waste'; })[0];
+    if (_wm) {
+      var _wr = mrecs('waste');
+      var _wc = _wr.reduce(function (a, r) { return a + (Number(r.comp) || 0); }, 0);
+      h += '<div class="sec"><div class="sec-head"><h2>التالف والهالك</h2><span class="hint">' + fmtNum(_wr.length) + ' بند</span></div><div class="card">' +
+        '<div class="kv"><span class="k">تعويضات العملا</span><span class="v mono">' + money(_wc) + '</span></div>' +
+        '<div class="btn-row mt8"><button class="btn block" data-a="mod" data-id="waste" type="button">افتح شاشة التالف</button></div></div></div>';
     }
     h += attSectionHTML(attModule());
     var recent = [];
