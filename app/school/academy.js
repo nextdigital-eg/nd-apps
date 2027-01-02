@@ -11,6 +11,13 @@ var ACAD_COLORS = [
   { c: '#0e7490', cd: '#155e75', cs: '#cffafe', name: 'أزرق' }
 ];
 
+function studentsWord(n) {
+  n = num(n);
+  if (n === 1) return 'طالب واحد';
+  if (n === 2) return 'طالبان';
+  if (n >= 3 && n <= 10) return 'طلاب';
+  return 'طالب';
+}
 function acadTeacherId() {
   if (role() === 'teacher') return myTeacher().id;
   if (!ACAD.teacherId) ACAD.teacherId = (DB.teachers[0] || {}).id;
@@ -76,8 +83,8 @@ function renderAcademy() {
     + '<div class="two"><div class="field"><label>السطر التاني</label><input id="a-line" value="' + esc(a.line) + '"></div>'
     + '<div class="field"><label>شارة (اختياري)</label><input id="a-badge" value="' + esc(a.badge) + '" placeholder="مثال: خبرة ١٢ سنة"></div></div>'
     + '<div class="field"><label>نبذة</label><textarea id="a-bio" rows="3" placeholder="اكتب سطرين عن أسلوب الشرح والمواعيد">' + esc(a.bio) + '</textarea></div>'
-    + '<div class="two"><div class="field"><label>واتساب الحجز (لاتيني)</label><input id="a-wa" inputmode="tel" value="' + esc(phone(a.wa)) + '"></div>'
-    + '<div class="field"><label>تليفون (لاتيني)</label><input id="a-tel" inputmode="tel" value="' + esc(phone(a.tel)) + '"></div></div>'
+    + '<div class="two"><div class="field"><label>واتساب الحجز (لاتيني)</label><input id="a-wa" inputmode="tel" value="' + esc(phoneIn(a.wa)) + '"></div>'
+    + '<div class="field"><label>تليفون (لاتيني)</label><input id="a-tel" inputmode="tel" value="' + esc(phoneIn(a.tel)) + '"></div></div>'
     + '<div class="field"><label>حرف اللوجو</label><input id="a-letter" maxlength="2" value="' + esc(a.letter) + '" style="width:90px"></div>'
     + '<div class="field"><label>لون الأكاديمية</label><div class="swatches">';
   ACAD_COLORS.forEach(function (c) {
@@ -90,9 +97,9 @@ function renderAcademy() {
   h += '<div class="sec"><div class="sec-head"><h2>الكورسات والمجموعات</h2><span class="hint">' + ar((a.courses || []).length) + '</span></div><div class="card tight">';
   if (!(a.courses || []).length) h += '<div class="empty">لسه مفيش كورسات — ضيف أول واحد</div>';
   (a.courses || []).forEach(function (c, i) {
-    h += '<div class="list-row" style="cursor:default"><span class="av">' + ar(i + 1) + '</span>'
+    h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + ar(i + 1) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(c.title) + '</span>'
-      + '<span class="sub">' + esc(c.schedule || '') + (c.seats ? ' · ' + esc(c.seats) + ' طالب' : '') + (c.price ? ' · ' + money(c.price) : '') + '</span></span>'
+      + '<span class="sub">' + esc(c.schedule || '') + (c.seats ? ' · ' + ar(c.seats) + ' ' + studentsWord(c.seats) : '') + (c.price ? ' · ' + money(c.price) : '') + '</span></span>'
       + '<button class="btn sm" data-edit-c="' + i + '">تعديل</button>'
       + '<button class="btn sm danger" data-del-c="' + i + '">حذف</button></div>';
   });
