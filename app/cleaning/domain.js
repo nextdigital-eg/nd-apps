@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/cleaning.jpg',
-  cats: [
-    { k: 'home', label: 'تنظيف منازل', img: '../../assets/cat/cleaning/home.jpg' },
-    { k: 'windows', label: 'شبابيك', img: '../../assets/cat/cleaning/windows.jpg' },
-    { k: 'sofa', label: 'كنب', img: '../../assets/cat/cleaning/sofa.jpg' },
-    { k: 'floors', label: 'أرضيات', img: '../../assets/cat/cleaning/floors.jpg' },
-    { k: 'supplies', label: 'أدوات نظافة', img: '../../assets/cat/cleaning/supplies.jpg' }
-  ],
-
  "slug": "cleaning",
  "name": "شركة تنظيف برو",
  demoName: 'شركة النظافة الذهبية',
@@ -75,12 +66,92 @@ window.DOMAIN = {
  "stock": {
   "enabled": false
  },
+ "services": [
+   {
+     "name": "تنظيف شقة ٣ غرف",
+     "price": 900,
+     "img": "../../assets/food/cleaning/gloves.webp"
+   },
+   {
+     "name": "غسيل كنب ٧ مقاعد",
+     "price": 600,
+     "img": "../../assets/food/cleaning/cloth.webp"
+   },
+   {
+     "name": "تنظيف سجاد بالبخار",
+     "price": 450,
+     "img": "../../assets/food/cleaning/vacuum.webp"
+   },
+   {
+     "name": "تعقيم وتطهير",
+     "price": 700,
+     "img": "../../assets/food/cleaning/spray.webp"
+   },
+   {
+     "name": "تنظيف مطابخ",
+     "price": 500,
+     "img": "../../assets/food/cleaning/sponge.webp"
+   },
+   {
+     "name": "تلميع أرضيات",
+     "price": 350,
+     "img": "../../assets/food/cleaning/brush.webp"
+   },
+   {
+     "name": "تنظيف خزانات مياه",
+     "price": 800
+   },
+   {
+     "name": "تنظيف واجهات زجاج",
+     "price": 1200
+   }
+ ],
  "seed": {
+  "services": [
+    {
+      "name": "تنظيف شقة ٣ غرف",
+      "price": 900,
+      "img": "../../assets/food/cleaning/gloves.webp"
+    },
+    {
+      "name": "غسيل كنب ٧ مقاعد",
+      "price": 600,
+      "img": "../../assets/food/cleaning/cloth.webp"
+    },
+    {
+      "name": "تنظيف سجاد بالبخار",
+      "price": 450,
+      "img": "../../assets/food/cleaning/vacuum.webp"
+    },
+    {
+      "name": "تعقيم وتطهير",
+      "price": 700,
+      "img": "../../assets/food/cleaning/spray.webp"
+    },
+    {
+      "name": "تنظيف مطابخ",
+      "price": 500,
+      "img": "../../assets/food/cleaning/sponge.webp"
+    },
+    {
+      "name": "تلميع أرضيات",
+      "price": 350,
+      "img": "../../assets/food/cleaning/brush.webp"
+    },
+    {
+      "name": "تنظيف خزانات مياه",
+      "price": 800
+    },
+    {
+      "name": "تنظيف واجهات زجاج",
+      "price": 1200
+    }
+  ],
   "records": [
    {
     "name": "طه فؤاد",
     "phone": "01011223344",
-    "service": "تنظيف شقة ٣ غرف",
+    "service": "تنظيف شقة 3 غرف",
     "total": 1200
    },
    {
