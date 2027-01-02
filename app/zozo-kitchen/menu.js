@@ -126,6 +126,7 @@
       } catch (e2) { }
       /* الملاحظة على شاشة الأطباق: التكلفة تقديرية */
       try {
+        if (typeof DOMAIN !== 'undefined' && DOMAIN) DOMAIN.hero = 'img/z9.jpg';   /* صورة حقيقية من مطبخ زوزو بدل صورة عامة */
         if (typeof DOMAIN !== 'undefined' && DOMAIN) DOMAIN.costNote = 'التكلفة تقديرية (٥٥٪ من السعر) — ادخل تكلفة كل طبق من هنا عشان الربح يبقى حقيقي.';
         if (typeof MODS === 'function') {
           MODS().forEach(function (mm) { if (mm && mm.k === 'dishes') mm.costNote = (typeof DOMAIN !== 'undefined' && DOMAIN.costNote) || ''; });
@@ -144,6 +145,35 @@
   if (typeof _seed === 'function') {
     window.seed = function () { var r = _seed.apply(this, arguments); apply(); return r; };
   }
+  /* ===== صور الأقسام: صور حقيقية من مطبخ زوزو بس =====
+     اللي ملهاش صورة حقيقية بياخد أيقونة ذهبية — ممنوع صورة من مطعم تاني. */
+  var CAT_IMG = {
+    'صواني': 'img/z1.jpg',
+    'لحوم': 'img/z2.jpg'
+  };
+  var CAT_ICON = 'M4 5h16v14H4zM8 9h8M8 13h8';
+  function catStrip() {
+    try {
+      var v = document.getElementById('view');
+      if (!v || v.querySelector('.zz-cats')) return;
+      if (!/منيو (النهاردة|بكرة)/.test(v.textContent || '')) return;
+      var cats = [];
+      try { (DB.data.dishes || []).forEach(function (d) { if (d.cat && cats.indexOf(d.cat) < 0) cats.push(d.cat); }); } catch (e) { }
+      if (!cats.length) return;
+      var strip = '<div class="zz-cats" style="display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px">' +
+        cats.map(function (c) {
+          var img = CAT_IMG[c];
+          return '<div style="flex:0 0 auto;width:104px;text-align:center">' +
+            (img
+              ? '<img src="' + img + '" alt="' + c + '" loading="lazy" style="width:104px;height:78px;border-radius:14px;object-fit:cover;border:1px solid var(--line);display:block">'
+              : '<div style="width:104px;height:78px;border-radius:14px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;background:var(--card)">' +
+                '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + CAT_ICON + '" fill="none" stroke="var(--brand)" stroke-width="2"/></svg></div>') +
+            '<div style="font-size:11.5px;color:var(--ink);margin-top:4px;font-weight:700">' + c + '</div></div>';
+        }).join('') + '</div>';
+      var first = v.querySelector('.sec');
+      if (first && first.parentNode) first.parentNode.insertBefore((function () { var d = document.createElement('div'); d.innerHTML = strip; return d.firstChild; })(), first);
+    } catch (e) { }
+  }
   /* ملاحظة التكلفة التقديرية تظهر فوق شاشة الأطباق نفسها (مش في تقرير) */
   function injectNote() {
     try {
@@ -157,7 +187,7 @@
       v.insertBefore(d, v.firstChild);
     } catch (e) { }
   }
-  try { new MutationObserver(injectNote).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { apply(); injectNote(); }, 0); });
-  else setTimeout(function () { apply(); injectNote(); }, 0);
+  try { new MutationObserver(function () { injectNote(); catStrip(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { apply(); injectNote(); catStrip(); }, 0); });
+  else setTimeout(function () { apply(); injectNote(); catStrip(); }, 0);
 })();
