@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "nuts",
- "name": "Omnex Nuts",
+ "name": "مكسرات برو",
  "demoName": "مكسرات الأمانة",
  "sub": "مكسرات وياميش بالكيلو — مخزون وطلبات من الموبايل",
  "brand": "#a16207",
