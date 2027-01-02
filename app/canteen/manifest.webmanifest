@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Canteen — ساندوتشات ومشروبات ومبيعات سريعة من الموبايل",
-  "short_name": "Omnex Canteen",
+  "name": "كانتين برو — ساندوتشات ومشروبات ومبيعات سريعة من الموبايل",
+  "short_name": "كانتين برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
