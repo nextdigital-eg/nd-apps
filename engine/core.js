@@ -1093,6 +1093,29 @@ function download(name, data, mime) {
    ============================================================ */
 /* ---------- هيرو بصورة حقيقية ----------
    الصورة من بيانات التطبيق (`hero`). مفيش صورة = مفيش هيرو. */
+
+/* أقسام الرئيسية: بتفتح شاشة البيع مفلترة على القسم */
+document.addEventListener('click', function (e) {
+  var el = e.target && e.target.closest ? e.target.closest('[data-a="cat-go"]') : null;
+  if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  var q = el.getAttribute('data-q') || '';
+  try {
+    /* لو مفيش صنف بالاسم ده، منفلترش على الفاضي — نعرض كل الأصناف */
+    var rk0 = (D().record || {}).key || '';
+    if (q && rk0 && typeof mrecs === 'function') {
+      var hit0 = (mrecs(rk0) || []).filter(function (r) {
+        return (String(r.name || r.title || '') + ' ' + String(r.car || '') + ' ' + String(r.kind || '')).indexOf(q) > -1;
+      });
+      if (!hit0.length) q = '';
+    }
+    UI.tab = 'sell'; UI.rec = null; UI.mod = '';
+    UI.sellQ = q; UI.q = q;
+    if (typeof render === 'function') render();
+    window.scrollTo(0, 0);
+  } catch (e0) { }
+}, true);
+
 function catStrip() {
   var d = (typeof D === 'function') ? (D() || {}) : {};
   var c = d.cats || [];
@@ -1101,10 +1124,11 @@ function catStrip() {
   for (var i = 0; i < c.length; i++) {
     var x = c[i];
     if (!x || !x.img) continue;
-    h += '<div class="cat-c" style="flex:0 0 128px;scroll-snap-align:start">' +
+    /* القسم بيفتح شاشة البيع مفلترة على اسمه — الشريط كان صورة سايبة من غير وظيفة */
+    h += '<button class="cat-c" type="button" data-a="cat-go" data-q="' + attr(x.label || x.k || '') + '" style="flex:0 0 128px;scroll-snap-align:start;border:0;background:transparent;padding:0;cursor:pointer;font:inherit;text-align:center">' +
       '<img src="' + attr(x.img) + '" alt="' + esc(x.label || '') + '" loading="lazy" style="width:128px;height:92px;object-fit:cover;border-radius:14px;display:block;background:#eef2f7">' +
       '<div style="font:600 12px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:5px;text-align:center;color:#334155">' + esc(x.label || '') + '</div>' +
-      '</div>';
+      '</button>';
   }
   h += '</div>';
   return h;

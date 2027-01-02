@@ -341,7 +341,12 @@ function onClick(e) {
       var _hasQty = r[_qk] !== undefined && r[_qk] !== null && r[_qk] !== '';
       if (_hasQty && q.value > qtyOf(r)) { showErr('sale-msg', 'المتاح ' + arNum(qtyOf(r)) + ' بس'); return; }
       var pay = $('#f-pay').value, sh2 = shiftOpen();
-      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round(q.value * pr.value * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext() };
+      var sale = { id: uid('sl'), at: new Date().toISOString(), date: todayISO(), recId: r.id, recName: recTitle(r), qty: q.value, price: pr.value, cost: num(r[st().cost || 'cost']), total: Math.round((q.value * pr.value + ((($('#f-dlv') || {}).checked || (window.ND_DLV && window.ND_DLV.on)) ? (num(($('#f-fee') || {}).value) || (window.ND_DLV && window.ND_DLV.fee) || 0) : 0)) * 100) / 100, pay: pay, shift: sh2 ? sh2.id : '', no: invSeqNext(),
+        kind: ((($('#f-dlv') || {}).checked || (window.ND_DLV && window.ND_DLV.on)) ? 'delivery' : 'counter'),
+        customer: ((($('#f-cname') || {}).value || (window.ND_DLV && window.ND_DLV.cust) || '')).trim(),
+        phone: String((($('#f-cphone') || {}).value || (window.ND_DLV && window.ND_DLV.phone) || '')).replace(/[^\d+]/g, ''),
+        address: ((($('#f-caddr') || {}).value || (window.ND_DLV && window.ND_DLV.addr) || '')).trim(),
+        fee: ((($('#f-dlv') || {}).checked || (window.ND_DLV && window.ND_DLV.on)) ? (num(($('#f-fee') || {}).value) || (window.ND_DLV && window.ND_DLV.fee) || 0) : 0) };
       DB.sales.push(sale);
       if (_hasQty) r[st().qty || 'qty'] = Math.round((qtyOf(r) - q.value) * 100) / 100;
       save(); closeSheet(); render();
@@ -878,8 +883,10 @@ function onClick(e) {
 }
 function updSaleTotal() {
   var q = num(($('#f-qty') || {}).value), p = num(($('#f-price') || {}).value);
+  var fee = ((($('#f-dlv') || {}).checked || (window.ND_DLV && window.ND_DLV.on))
+    ? (num(($('#f-fee') || {}).value) || (window.ND_DLV && window.ND_DLV.fee) || 0) : 0);
   var box = document.getElementById('sale-total');
-  if (box) box.innerHTML = '<span>الإجمالي</span><b class="mono">' + money(q * p) + '</b>';
+  if (box) box.innerHTML = '<span>الإجمالي' + (fee ? ' (شامل توصيل ' + money(fee) + ')' : '') + '</span><b class="mono">' + money(q * p + fee) + '</b>';
 }
 function onChange(e) {
   var el = e.target.closest('[data-a]');
@@ -1019,3 +1026,6 @@ function boot() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+
+/* التطبيق ده بيوصّل — بيفتح خيار التوصيل في شاشة البيع */
+window.ND_DELIVERY = true;
