@@ -1,577 +1,493 @@
 window.DOMAIN = {
- "slug": "stays",
- "name": "شاليهات برو",
- "demoName": "شاليهات الأمل",
- "sub": "شاليهات ووحدات إيجار بالليلة والمواسم",
- "brand": "#0e7490",
- "brandDark": "#155e75",
- "brandSoft": "#cffafe",
- "hero": "../../assets/sectors/stays/hero.jpg",
- "units": {
-  "one": "وحدة",
-  "two": "وحدتين",
-  "many": "وحدات"
- },
- "record": {
-  "key": "units",
-  "label": "الوحدات",
-  "one": "وحدة",
-  "title": "name",
-  "sub": "place",
-  "fields": [
-   {
-    "k": "name",
-    "label": "اسم الوحدة",
-    "type": "text",
-    "req": true
-   },
-   {
-    "k": "place",
-    "label": "المكان",
-    "type": "text"
-   },
-   {
-    "k": "kind",
-    "label": "النوع",
-    "type": "select",
-    "options": [
-     "شاليه",
-     "شقة مصيف",
-     "استوديو",
-     "غرفة فندق",
-     "فيلا"
-    ]
-   },
-   {
-    "k": "capacity",
-    "label": "عدد الأفراد",
-    "type": "num"
-   },
-   {
-    "k": "price",
-    "label": "سعر الليلة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "minNights",
-    "label": "أقل عدد ليالي",
-    "type": "num"
-   },
-   {
-    "k": "phone",
-    "label": "موبايل المالك",
-    "type": "tel"
-   },
-   {
-    "k": "amenities",
-    "label": "المرافق",
-    "type": "select",
-    "options": [
-     "مسبح",
-     "بحر",
-     "واي فاي",
-     "تكييف",
-     "مطبخ",
-     "جراج"
-    ]
-   },
-   {
-    "k": "cleanFee",
-    "label": "رسوم النظافة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "depositAmt",
-    "label": "تأمين الوحدة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "floor",
-    "label": "الدور",
-    "type": "text"
-   }
-  ]
- },
+ "slug": "autoparts",
+ "name": "قطع غيار برو",
+ "demoName": "قطع غيار الأمانة",
+ "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
+ "brand": "#0f766e",
+ "brandDark": "#115e59",
+ "brandSoft": "#ccfbf1",
+ "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
  "payments": {
   "enabled": true,
-  "label": "العربون والدفعات"
+  "label": "الدفعات"
  },
  "sales": {
-  "enabled": false
+  "enabled": true
  },
  "stock": {
-  "enabled": false
+  "enabled": true
+ },
+ "units": {
+  "one": "قطعة",
+  "two": "قطعتين",
+  "many": "قطع"
+ },
+ "record": {
+  "key": "items",
+  "label": "قطع الغيار",
+  "one": "قطعة",
+  "title": "name",
+  "sub": "car",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم القطعة",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "car",
+    "label": "الموديل",
+    "type": "text"
+   },
+   {
+    "k": "oem",
+    "label": "الكود",
+    "type": "text"
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "kind",
+    "label": "نوع القطعة",
+    "type": "select",
+    "options": [
+     "أصلي",
+     "بديل",
+     "استيراد"
+    ]
+   },
+   {
+    "k": "warranty",
+    "label": "الضمان (شهور)",
+    "type": "num"
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "side",
+    "label": "ناحية التركيب",
+    "type": "select",
+    "options": [
+     "يمين",
+     "شمال",
+     "أمامي",
+     "خلفي",
+     "عام"
+    ]
+   }
+  ]
  },
  "seed": {
   "records": [
    {
-    "name": "شاليه مارينا ١",
-    "place": "مارينا العلمين",
-    "kind": "شاليه",
-    "capacity": 6,
-    "price": 3500,
-    "minNights": 2,
-    "phone": "01011223344",
-    "amenities": "بحر",
-    "cleanFee": 300,
-    "depositAmt": 1000,
-    "floor": "الأول"
+    "name": "فلتر زيت كورولا",
+    "car": "تويوتا كورولا 2014-2019",
+    "oem": "90915-YZZE1",
+    "price": 180,
+    "cost": 120,
+    "qty": 40,
+    "min": 10,
+    "img": "i1.jpg",
+    "kind": "أصلي",
+    "warranty": 12,
+    "side": "يمين",
+    "wholesale": 153
    },
    {
-    "name": "شاليه مارينا ٢",
-    "place": "مارينا العلمين",
-    "kind": "شاليه",
-    "capacity": 8,
-    "price": 4200,
-    "minNights": 2,
-    "phone": "01011223344",
-    "amenities": "مسبح",
-    "cleanFee": 250,
-    "depositAmt": 800,
-    "floor": "الثاني"
+    "name": "تيل فرامل أمامي",
+    "car": "هيونداي إلنترا",
+    "oem": "58101-2DA00",
+    "price": 650,
+    "cost": 480,
+    "qty": 14,
+    "min": 6,
+    "img": "i2.jpg",
+    "kind": "بديل",
+    "warranty": 6,
+    "side": "عام",
+    "wholesale": 552
    },
    {
-    "name": "شقة سيدي بشر",
-    "place": "الإسكندرية",
-    "kind": "شقة مصيف",
-    "capacity": 4,
-    "price": 1800,
-    "minNights": 3,
-    "phone": "01122334455",
-    "amenities": "واي فاي",
-    "cleanFee": 200,
-    "depositAmt": 500,
-    "floor": "الأرضي"
+    "name": "بوجيهات (طقم)",
+    "car": "متعدد",
+    "oem": "BKR6E-11",
+    "price": 420,
+    "cost": 300,
+    "qty": 22,
+    "min": 8,
+    "img": "i3.jpg",
+    "kind": "استيراد",
+    "warranty": 3,
+    "side": "شمال",
+    "wholesale": 357
    },
    {
-    "name": "استوديو العجمي",
-    "place": "العجمي",
-    "kind": "استوديو",
-    "capacity": 2,
-    "price": 1200,
-    "minNights": 2,
-    "phone": "01233445566",
-    "amenities": "تكييف",
-    "cleanFee": 350,
-    "depositAmt": 1200,
-    "floor": "الثالث"
+    "name": "بطارية 70 أمبير",
+    "car": "متعدد",
+    "oem": "70AH",
+    "price": 2600,
+    "cost": 2150,
+    "qty": 7,
+    "min": 4,
+    "img": "i4.jpg",
+    "kind": "أصلي",
+    "warranty": 12,
+    "side": "أمامي",
+    "wholesale": 2210
    },
    {
-    "name": "فيلا الساحل الشمالي",
-    "place": "سيدي عبد الرحمن",
-    "kind": "فيلا",
-    "capacity": 12,
-    "price": 9500,
-    "minNights": 3,
-    "phone": "01099887766",
-    "amenities": "بحر",
-    "cleanFee": 300,
-    "depositAmt": 1000,
-    "floor": "الأول"
-   },
-   {
-    "name": "غرفة فندق الأمل",
-    "place": "العلمين",
-    "kind": "غرفة فندق",
-    "capacity": 2,
-    "price": 2200,
-    "minNights": 1,
-    "phone": "01155667788",
-    "amenities": "بحر",
-    "cleanFee": 300,
-    "depositAmt": 1000,
-    "floor": "الأول"
+    "name": "طلمبة بنزين",
+    "car": "فيات 128",
+    "oem": "FP-128",
+    "price": 900,
+    "cost": 700,
+    "qty": 5,
+    "min": 3,
+    "img": "i5.jpg",
+    "kind": "بديل",
+    "warranty": 6,
+    "side": "خلفي",
+    "wholesale": 765
    }
   ],
-  "payments": [
+  "sales": [
    {
     "r": 0,
-    "amount": 3500,
-    "daysAgo": 2,
-    "note": "عربون حجز"
+    "qty": 3,
+    "daysAgo": 1
+   },
+   {
+    "r": 1,
+    "qty": 2,
+    "daysAgo": 2
    },
    {
     "r": 2,
-    "amount": 2000,
-    "daysAgo": 1,
-    "note": "عربون"
+    "qty": 4,
+    "daysAgo": 4
    }
   ],
-  "sales": [],
-  "att": [],
   "mods": {
-   "bookings": [
+   "orders": [
     {
-     "name": "أحمد الشريف",
-     "phone": "01011223355",
-     "unit": "شاليه مارينا ١",
-     "from": "2027-01-08",
-     "to": "2027-01-11",
-     "guests": 5,
-     "source": "فيسبوك",
-     "price": 10500,
-     "status": "محجوز",
-     "daysAgo": 3,
-     "deposit": 800,
-     "note": "وصول بعد العصر"
-    },
-    {
-     "name": "منى عبد الله",
-     "phone": "01122334466",
-     "unit": "شقة سيدي بشر",
-     "from": "2027-01-15",
-     "to": "2027-01-19",
-     "guests": 4,
-     "source": "واتساب",
-     "price": 7200,
-     "status": "عربون",
-     "daysAgo": 1,
-     "deposit": 1200,
-     "note": "عربية معاهم"
-    },
-    {
-     "name": "كريم فؤاد",
-     "phone": "01233445577",
-     "unit": "فيلا الساحل الشمالي",
-     "from": "2027-02-01",
-     "to": "2027-02-05",
-     "guests": 10,
-     "source": "توصية",
-     "price": 38000,
-     "status": "استفسار",
-     "daysAgo": 0,
-     "deposit": 600,
-     "note": "مطلوب سرير زيادة"
-    },
-    {
-     "name": "سارة منير",
-     "phone": "01099887700",
-     "unit": "استوديو العجمي",
-     "from": "2027-01-03",
-     "to": "2027-01-05",
-     "guests": 2,
-     "source": "منصة",
-     "price": 2400,
-     "status": "دخل",
-     "daysAgo": 5,
-     "deposit": 900,
-     "note": "عايزين تنظيف قبل الوصول"
-    },
-    {
-     "name": "حسام الدين",
-     "phone": "01155667711",
-     "unit": "شاليه مارينا ٢",
-     "from": "2026-12-28",
-     "to": "2026-12-31",
-     "guests": 7,
-     "source": "فيسبوك",
-     "price": 12600,
-     "status": "خرج",
-     "daysAgo": 6
-    }
-   ],
-   "seasons": [
-    {
-     "name": "الصيف — أغسطس",
-     "from": "2027-08-01",
-     "to": "2027-08-31",
-     "price": 6000,
-     "note": "أعلى موسم"
-    },
-    {
-     "name": "عيد الأضحى",
-     "from": "2027-05-20",
-     "to": "2027-05-28",
-     "price": 5500,
-     "note": "٥ ليالي كحد أدنى"
-    },
-    {
-     "name": "ربيع — مارس",
-     "from": "2027-03-01",
-     "to": "2027-03-31",
-     "price": 2600,
-     "note": "موسم هادي"
-    },
-    {
-     "name": "شتا — ديسمبر",
-     "from": "2026-12-01",
-     "to": "2027-01-31",
-     "price": 3200,
-     "note": "سعر الليلة"
-    }
-   ],
-   "cleaning": [
-    {
-     "name": "شاليه مارينا ١",
-     "note": "تنظيف بعد الخروج",
-     "price": 250,
-     "status": "شغال",
-     "daysAgo": 0
-    },
-    {
-     "name": "شقة سيدي بشر",
-     "note": "تغيير مفروشات",
-     "price": 180,
-     "status": "مطلوب",
-     "daysAgo": 0
-    },
-    {
-     "name": "فيلا الساحل الشمالي",
-     "note": "صيانة مسبح",
+     "cname": "ورشة الأمانة",
+     "cphone": "01099887766",
+     "items": "فلتر زيت + بوجيهات",
+     "car": "كورولا ٢٠١٧",
+     "status": "جديد",
      "price": 600,
-     "status": "خلص",
+     "daysAgo": 0
+    },
+    {
+     "cname": "عمرو ميكانيكا",
+     "cphone": "01155667788",
+     "items": "تيل فرامل أمامي",
+     "car": "إلنترا ٢٠٢٠",
+     "status": "اتجهز",
+     "price": 650,
+     "daysAgo": 1
+    },
+    {
+     "cname": "مركز الصفا",
+     "cphone": "01277889900",
+     "items": "بطارية ٧٠ أمبير",
+     "car": "سيراتو",
+     "status": "اتسلّم",
+     "price": 2600,
+     "daysAgo": 3
+    }
+   ],
+   "purchases": [
+    {
+     "name": "توريد فلاتر وبوجيهات",
+     "qty": 40,
+     "cost": 120,
+     "status": "وصل",
      "daysAgo": 2
     }
    ],
-   "owners": [
+   "suppliers": [
     {
-     "name": "الحاج محمود",
-     "phone": "01000223344",
-     "units": "مارينا ١ و٢",
-     "pct": 15
+     "name": "الأهرام لقطع الغيار",
+     "phone": "01098765432"
     },
     {
-     "name": "أ. هالة",
-     "phone": "01111334455",
-     "units": "شقة سيدي بشر",
-     "pct": 10
-    },
-    {
-     "name": "م. طارق",
-     "phone": "01222445566",
-     "units": "فيلا الساحل",
-     "pct": 12
+     "name": "التقوى للتوريدات",
+     "phone": "01233445566"
     }
    ],
-   "payments": [
+   "stocktake": [
     {
-     "cname": "شقة سيدي بشر",
+     "name": "جرد يناير",
+     "items": 5,
+     "diff": -1,
+     "daysAgo": 4
+    }
+   ],
+   "requests": [
+    {
+     "cname": "ورشة الأمانة",
      "cphone": "01011223344",
-     "unit": "شقة سيدي بشر",
-     "plan": "عربون الحجز",
-     "price": 1500,
-     "everyMonths": 1,
-     "inDays": 3,
-     "visits": 0
+     "items": "كمبروسر تكييف",
+     "part": "كمبروسر تكييف",
+     "oem": "88310-02340",
+     "car": "تويوتا كورولا ٢٠١٦",
+     "vin": "JTDBR32E40J012345",
+     "status": "اتكلم مع المورد",
+     "price": 4200,
+     "daysAgo": 1
     },
     {
-     "cname": "شاليه مارينا ١",
+     "cname": "محمد سيد",
      "cphone": "01122334455",
-     "unit": "شاليه مارينا ١",
-     "plan": "باقي الإيجار",
-     "price": 9500,
-     "everyMonths": 1,
-     "inDays": 9,
-     "visits": 0
+     "items": "طرمبة بنزين",
+     "part": "طرمبة بنزين",
+     "oem": "23220-0T050",
+     "car": "كيا سيراتو ٢٠١٧",
+     "vin": "KNAFK41ABHK123456",
+     "status": "مطلوب",
+     "price": 2600,
+     "daysAgo": 0
     },
     {
-     "cname": "فيلا الساحل الشمالي",
+     "cname": "ورشة النور",
      "cphone": "01233445566",
-     "unit": "فيلا الساحل الشمالي",
-     "plan": "تأمين الوحدة",
-     "price": 1200,
-     "everyMonths": 1,
-     "inDays": 1,
-     "visits": 0
+     "items": "ردياتير",
+     "part": "ردياتير",
+     "oem": "16400-28650",
+     "car": "هيونداي إلنترا ٢٠١٥",
+     "vin": "KMHD35LH5FU234567",
+     "status": "وصل",
+     "price": 3100,
+     "daysAgo": 3
+    }
+   ],
+   "returns": [
+    {
+     "cname": "أحمد فتحي",
+     "cphone": "01099887766",
+     "items": "فلتر زيت",
+     "part": "فلتر زيت كورولا",
+     "reason": "المقاس مش مطابق",
+     "status": "اتقبل",
+     "price": 180,
+     "daysAgo": 2
+    },
+    {
+     "cname": "ورشة السلام",
+     "cphone": "01155667788",
+     "items": "تيل فرامل",
+     "part": "تيل فرامل أمامي",
+     "reason": "العميل غيّر رأيه",
+     "status": "اتفحص",
+     "price": 750,
+     "daysAgo": 1
     }
    ]
-  }
+  },
+  "payments": [],
+  "att": []
  },
  "mods": [
   {
-   "k": "bookings",
+   "k": "orders",
    "t": "flow",
-   "label": "الحجوزات",
-   "one": "حجز",
-   "home": true,
-   "homeTitle": "حجوزات مفتوحة",
-   "cust": true,
-   "hint": "استفسار → عربون → محجوز → دخل → خرج",
+   "label": "طلبات الورش",
+   "one": "طلب",
+   "icon": "job",
+   "kpi": "open",
+   "kpiLabel": "طلبات مفتوحة",
    "statuses": [
-    {
-     "k": "استفسار",
-     "label": "استفسار",
-     "tone": "new"
-    },
-    {
-     "k": "عربون",
-     "label": "عربون",
-     "tone": "active"
-    },
-    {
-     "k": "محجوز",
-     "label": "محجوز",
-     "tone": "active"
-    },
-    {
-     "k": "دخل",
-     "label": "دخل",
-     "tone": "active"
-    },
-    {
-     "k": "خرج",
-     "label": "خرج",
-     "tone": "done"
-    },
-    {
-     "k": "اتلغى",
-     "label": "اتلغى",
-     "tone": "cancel"
-    }
+    "جديد",
+    "اتجهز",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "b",
+    "g"
    ],
    "fields": [
     {
-     "k": "unit",
-     "label": "الوحدة"
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
     },
     {
-     "k": "from",
-     "label": "من تاريخ",
-     "type": "date"
-    },
-    {
-     "k": "to",
-     "label": "إلى تاريخ",
-     "type": "date"
-    },
-    {
-     "k": "guests",
-     "label": "عدد الأفراد",
-     "type": "num"
-    },
-    {
-     "k": "source",
-     "label": "جاي من",
-     "type": "select",
-     "options": [
-      "فيسبوك",
-      "واتساب",
-      "توصية",
-      "منصة حجز",
-      "لافتة"
-     ]
-    },
-    {
-     "k": "deposit",
-     "label": "العربون",
-     "type": "num",
-     "money": true
+     "k": "car",
+     "label": "العربية",
+     "type": "text"
     },
     {
      "k": "note",
-     "label": "ملاحظة",
+     "label": "القطعة",
+     "type": "text"
+    },
+    {
+     "k": "vin",
+     "label": "رقم الشاسيه",
+     "type": "text"
+    },
+    {
+     "k": "plate",
+     "label": "رقم اللوحة",
      "type": "text"
     }
    ],
-   "priceLabel": "قيمة الحجز",
-   "wa": "أهلاً {name}، حجز {item} عندنا حالته: {status}. من {from} لـ {to}. الإجمالي {price}. — {shop}",
+   "deviceLabel": "الطلب",
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "short": "الورش",
    "quick": [
     {
-     "label": "حجز ليلة",
-     "price": 1900,
-     "issue": "ليلة"
+     "label": "استبدال قطعة",
+     "price": 0,
+     "issue": "استبدال"
     },
     {
-     "label": "حجز أسبوع",
-     "price": 11000,
-     "issue": "أسبوع"
+     "label": "طلب قطعة غير متوفرة",
+     "price": 0,
+     "issue": "طلب توريد"
     }
-   ],
-   "short": "حجوزات"
+   ]
   },
   {
-   "k": "seasons",
-   "t": "list",
-   "label": "المواسم والأسعار",
-   "one": "موسم",
-   "customer": false,
-   "home": true,
-   "homeTitle": "مواسم قريبة",
-   "hint": "كل موسم بأسعاره وتواريخه",
-   "fields": [
-    {
-     "k": "name",
-     "label": "اسم الموسم",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "from",
-     "label": "من",
-     "type": "date"
-    },
-    {
-     "k": "to",
-     "label": "إلى",
-     "type": "date"
-    },
-    {
-     "k": "price",
-     "label": "سعر الليلة",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "note",
-     "label": "ملاحظة"
-    }
-   ],
-   "short": "مواسم"
-  },
-  {
-   "k": "cleaning",
+   "k": "requests",
    "t": "flow",
-   "label": "تجهيز وصيانة",
-   "one": "مهمة",
-   "home": true,
-   "homeTitle": "مهام التجهيز",
+   "label": "طلبات قطع",
+   "short": "طلبات",
+   "one": "طلب",
    "statuses": [
-    {
-     "k": "مطلوب",
-     "label": "مطلوب",
-     "tone": "new"
-    },
-    {
-     "k": "شغال",
-     "label": "شغال",
-     "tone": "active"
-    },
-    {
-     "k": "خلص",
-     "label": "خلص",
-     "tone": "done"
-    }
+    "مطلوب",
+    "اتكلم مع المورد",
+    "وصل",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "b",
+    "g"
    ],
    "fields": [
     {
-     "k": "note",
-     "label": "الشغل المطلوب"
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
     },
     {
-     "k": "who",
-     "label": "المسؤول"
+     "k": "part",
+     "label": "اسم القطعة",
+     "type": "text"
+    },
+    {
+     "k": "oem",
+     "label": "كود القطعة",
+     "type": "text"
+    },
+    {
+     "k": "car",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "vin",
+     "label": "رقم الشاسيه",
+     "type": "text"
     }
-   ],
-   "priceLabel": "التكلفة",
-   "nav": false,
-   "short": "تجهيز"
+   ]
   },
   {
-   "k": "owners",
+   "k": "returns",
+   "t": "flow",
+   "label": "مرتجعات",
+   "short": "مرتجع",
+   "one": "مرتجع",
+   "statuses": [
+    "مطلوب",
+    "اتفحص",
+    "اتقبل",
+    "مرفوض"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "g",
+    "r"
+   ],
+   "fields": [
+    {
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
+    },
+    {
+     "k": "part",
+     "label": "القطعة",
+     "type": "text"
+    },
+    {
+     "k": "reason",
+     "label": "السبب",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "purchases",
+   "t": "flow",
+   "label": "التوريد",
+   "one": "توريد",
+   "icon": "box",
+   "statuses": [
+    "مطلوب",
+    "وصل",
+    "مدفوع"
+   ],
+   "chips": [
+    "n",
+    "b",
+    "g"
+   ],
+   "short": "توريد"
+  },
+  {
+   "k": "suppliers",
    "t": "list",
-   "label": "الملاك والنسب",
-   "one": "مالك",
-   "customer": false,
+   "label": "الموردين",
+   "one": "مورد",
+   "title": "name",
    "fields": [
     {
      "k": "name",
-     "label": "اسم المالك",
+     "label": "المورد",
      "type": "text",
      "req": true
     },
@@ -579,53 +495,21 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
-    },
-    {
-     "k": "units",
-     "label": "الوحدات"
-    },
-    {
-     "k": "pct",
-     "label": "نسبة المالك %",
-     "type": "num"
     }
    ],
-   "nav": false,
-   "short": "ملاك"
+   "short": "موردين"
   },
   {
-   "k": "payments",
-   "t": "recur",
-   "label": "عربون وأقساط",
-   "one": "دفعة",
-   "home": true,
-   "homeTitle": "دفعات مستحقة",
-   "soonDays": 7,
-   "fields": [
-    {
-     "k": "unit",
-     "label": "الوحدة"
-    },
-    {
-     "k": "plan",
-     "label": "نوع الدفعة",
-     "type": "select",
-     "options": [
-      "عربون",
-      "باقي الحساب",
-      "تأمين"
-     ]
-    }
-   ],
-   "priceLabel": "قيمة الدفعة",
-   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}",
-   "nav": false,
-   "short": "مدفوعات"
+   "k": "stocktake",
+   "t": "list",
+   "label": "جرد",
+   "one": "جرد",
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
-  "bookings",
-  "seasons",
-  "cleaning"
+  "orders",
+  "purchases"
  ]
 };

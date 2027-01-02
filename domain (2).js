@@ -1,489 +1,396 @@
 window.DOMAIN = {
- "slug": "halls",
- "name": "قاعات برو",
- "demoName": "قاعة الأفراح الكبرى",
- "sub": "قاعات برو — قاعات ومناسبات وحجز وعربون وباقات",
- "brand": "#be123c",
- "brandDark": "#9f1239",
- "brandSoft": "#ffe4e6",
- "hero": "../../assets/sectors/halls/hero.jpg",
- "units": {
-  "one": "قاعة",
-  "two": "قاعتين",
-  "many": "قاعات"
- },
- "record": {
-  "key": "halls",
-  "label": "القاعات",
-  "one": "قاعة",
-  "title": "name",
-  "sub": "place",
-  "fields": [
-   {
-    "k": "name",
-    "label": "اسم القاعة",
-    "type": "text",
-    "req": true
-   },
-   {
-    "k": "place",
-    "label": "المكان",
-    "type": "text"
-   },
-   {
-    "k": "capacity",
-    "label": "السعة (فرد)",
-    "type": "num"
-   },
-   {
-    "k": "price",
-    "label": "سعر الليلة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "deposit",
-    "label": "العربون",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "phone",
-    "label": "موبايل الحجز",
-    "type": "tel"
-   },
-   {
-    "k": "kind",
-    "label": "نوع القاعة",
-    "type": "select",
-    "options": [
-     "قاعة أفراح",
-     "قاعة مؤتمرات",
-     "حديقة مناسبات",
-     "قاعة صغيرة"
-    ]
-   },
-   {
-    "k": "equip",
-    "label": "تجهيزات القاعة",
-    "type": "select",
-    "options": [
-     "كوشة",
-     "إضاءة",
-     "صوت",
-     "تكييف",
-     "شاشة عرض"
-    ]
-   },
-   {
-    "k": "catering",
-    "label": "البوفيه",
-    "type": "select",
-    "options": [
-     "بوفيه مفتوح",
-     "وجبات كاملة",
-     "مشروبات وحلويات",
-     "بدون"
-    ]
-   },
-   {
-    "k": "hours",
-    "label": "مدة الحجز",
-    "type": "text"
-   }
-  ]
- },
+ "slug": "oils",
+ "name": "زيوت برو",
+ "demoName": "زيوت الأمانة",
+ "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
+ "brand": "#b45309",
+ "brandDark": "#92400e",
+ "brandSoft": "#fef3c7",
+ "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
  "payments": {
   "enabled": true,
-  "label": "العربون والدفعات"
+  "label": "الدفعات"
  },
  "sales": {
-  "enabled": false
+  "enabled": true
  },
  "stock": {
-  "enabled": false
+  "enabled": true
+ },
+ "units": {
+  "one": "برميل",
+  "two": "برميلين",
+  "many": "براميل"
+ },
+ "record": {
+  "key": "items",
+  "label": "الزيوت والفلاتر",
+  "one": "صنف",
+  "title": "name",
+  "sub": "grade",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم الصنف",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "grade",
+    "label": "اللزوجة / المقاس",
+    "type": "text"
+   },
+   {
+    "k": "brand",
+    "label": "الماركة",
+    "type": "text"
+   },
+   {
+    "k": "price",
+    "label": "سعر البيع",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "cost",
+    "label": "سعر الشراء",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "num"
+   },
+   {
+    "k": "min",
+    "label": "الحد الأدنى",
+    "type": "num"
+   },
+   {
+    "k": "oiltype",
+    "label": "نوع الزيت",
+    "type": "select",
+    "options": [
+     "تخليقي كامل",
+     "نصف تخليقي",
+     "معدني"
+    ]
+   },
+   {
+    "k": "api",
+    "label": "درجة الزيت",
+    "type": "text"
+   },
+   {
+    "k": "volume",
+    "label": "سعة العبوة",
+    "type": "select",
+    "options": [
+     "١ لتر",
+     "٤ لتر",
+     "٥ لتر",
+     "برميل ٢٠ لتر"
+    ]
+   },
+   {
+    "k": "usefor",
+    "label": "الاستخدام",
+    "type": "select",
+    "options": [
+     "موتور",
+     "فتيس",
+     "فرامل",
+     "هيدروليك"
+    ]
+   },
+   {
+    "k": "km",
+    "label": "يكفي كم كيلومتر",
+    "type": "num"
+   }
+  ]
  },
  "seed": {
   "records": [
    {
-    "name": "القاعة الكبرى",
-    "place": "سموحة",
-    "capacity": 400,
-    "price": 18000,
-    "deposit": 5000,
-    "phone": "01011223344",
-    "kind": "قاعة أفراح",
-    "equip": "كوشة",
-    "catering": "بوفيه مفتوح",
-    "hours": "٦ ساعات"
+    "name": "زيت موبيل ١ — ٥ لتر",
+    "grade": "5W-30",
+    "brand": "موبيل",
+    "price": 1450,
+    "cost": 1150,
+    "qty": 18,
+    "min": 5,
+    "img": "i1.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN",
+    "volume": "٥ لتر",
+    "usefor": "موتور",
+    "km": 10000
    },
    {
-    "name": "قاعة الياسمين",
-    "place": "سموحة",
-    "capacity": 200,
-    "price": 11000,
-    "deposit": 3000,
-    "phone": "01011223344",
-    "kind": "قاعة مؤتمرات",
-    "equip": "شاشة عرض",
-    "catering": "وجبات كاملة",
-    "hours": "٤ ساعات"
+    "name": "زيت شل هيليكس — ٤ لتر",
+    "grade": "10W-40",
+    "brand": "شل",
+    "price": 980,
+    "cost": 760,
+    "qty": 24,
+    "min": 6,
+    "img": "i2.jpg",
+    "oiltype": "نصف تخليقي",
+    "api": "SL",
+    "volume": "٤ لتر",
+    "usefor": "موتور",
+    "km": 7000
    },
    {
-    "name": "قاعة الحديقة",
-    "place": "العجمي",
-    "capacity": 120,
-    "price": 7500,
-    "deposit": 2000,
-    "phone": "01122334455",
-    "kind": "حديقة مناسبات",
-    "equip": "إضاءة",
-    "catering": "مشروبات وحلويات",
-    "hours": "١٠ ساعات"
+    "name": "زيت توتال — ٤ لتر",
+    "grade": "5W-40",
+    "brand": "توتال",
+    "price": 1120,
+    "cost": 880,
+    "qty": 12,
+    "min": 4,
+    "img": "i3.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN Plus",
+    "volume": "١ لتر",
+    "usefor": "موتور",
+    "km": 10000
    },
    {
-    "name": "قاعة المؤتمرات",
-    "place": "سيدي جابر",
-    "capacity": 80,
-    "price": 4500,
-    "deposit": 1500,
-    "phone": "01233445566",
-    "kind": "قاعة صغيرة",
-    "equip": "صوت",
-    "catering": "بوفيه مفتوح",
-    "hours": "٣ ساعات"
+    "name": "فلتر زيت كورولا",
+    "grade": "90915",
+    "brand": "تويوتا",
+    "price": 180,
+    "cost": 120,
+    "qty": 40,
+    "min": 10,
+    "img": "i4.jpg",
+    "oiltype": "معدني",
+    "api": "SF",
+    "volume": "برميل ٢٠ لتر",
+    "usefor": "موتور",
+    "km": 5000
+   },
+   {
+    "name": "فلتر هواء إلنترا",
+    "grade": "28113",
+    "brand": "هيونداي",
+    "price": 240,
+    "cost": 170,
+    "qty": 22,
+    "min": 8,
+    "img": "i5.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "ATF",
+    "volume": "١ لتر",
+    "usefor": "فتيس",
+    "km": 60000
    }
   ],
-  "payments": [
+  "sales": [
    {
     "r": 0,
-    "amount": 5000,
-    "daysAgo": 2,
-    "note": "عربون فرح"
+    "qty": 2,
+    "daysAgo": 1
    },
    {
-    "r": 2,
-    "amount": 2000,
-    "daysAgo": 1,
-    "note": "عربون كتب كتاب"
+    "r": 1,
+    "qty": 3,
+    "daysAgo": 2
+   },
+   {
+    "r": 3,
+    "qty": 4,
+    "daysAgo": 3
    }
   ],
-  "sales": [],
+  "payments": [],
   "att": [],
   "mods": {
-   "bookings": [
+   "change": [
     {
-     "name": "أحمد ومريم",
-     "phone": "01011223355",
-     "hall": "القاعة الكبرى",
-     "date": "2027-02-14",
-     "guests": 350,
-     "package": "باقة الفرح الكاملة",
-     "price": 42000,
-     "status": "محجوز",
-     "daysAgo": 4,
-     "from": "٧ م",
-     "to": "١ ص",
-     "deposit": 5000,
-     "notes": "فرقة موسيقى"
+     "cname": "محمد سيد",
+     "cphone": "01011223344",
+     "items": "تغيير زيت موبيل ٥ لتر + فلتر",
+     "car": "كورولا ٢٠١٨",
+     "status": "اتعمل",
+     "price": 1630,
+     "daysAgo": 0
     },
     {
-     "name": "سلمى حسن",
-     "phone": "01122334466",
-     "hall": "قاعة الياسمين",
-     "date": "2027-01-22",
-     "guests": 180,
-     "package": "باقة كتب كتاب",
-     "price": 16000,
-     "status": "عربون",
-     "daysAgo": 2,
-     "from": "١٠ ص",
-     "to": "٢ م",
-     "deposit": 3000,
-     "notes": "مؤتمر شركة"
+     "cname": "هدى كمال",
+     "cphone": "01122334455",
+     "items": "تغيير زيت شل ٤ لتر",
+     "car": "إلنترا ٢٠٢١",
+     "status": "شغال",
+     "price": 980,
+     "daysAgo": 0
     },
     {
-     "name": "شركة النور",
-     "phone": "01233445577",
-     "hall": "قاعة المؤتمرات",
-     "date": "2027-01-12",
-     "guests": 60,
-     "package": "باقة مؤتمر",
-     "price": 9000,
-     "status": "استفسار",
-     "daysAgo": 0,
-     "from": "٦ م",
-     "to": "١٢ ص",
-     "deposit": 6000,
-     "notes": "فرح عائلي"
-    },
-    {
-     "name": "كريم ونهى",
-     "phone": "01099887700",
-     "hall": "قاعة الحديقة",
-     "date": "2027-03-05",
-     "guests": 110,
-     "package": "باقة عقيقة",
-     "price": 12000,
-     "status": "معاينة",
-     "daysAgo": 1,
-     "from": "٢ م",
-     "to": "٥ م",
-     "deposit": 2000,
-     "notes": "عقد قران"
-    },
-    {
-     "name": "أ. فاطمة",
-     "phone": "01155667711",
-     "hall": "قاعة الياسمين",
-     "date": "2026-12-30",
-     "guests": 150,
-     "package": "باقة كتب كتاب",
-     "price": 15000,
-     "status": "اتأكد",
-     "daysAgo": 8
+     "cname": "تاكسي النور",
+     "cphone": "01233445566",
+     "items": "زيت + فلتر هواء",
+     "car": "لانوس",
+     "status": "اتسلّم",
+     "price": 1220,
+     "daysAgo": 2
     }
    ],
-   "packages": [
+   "purchases": [
     {
-     "name": "باقة الفرح الكاملة",
-     "includes": "قاعة + ديكور + دي جي + ضيافة",
-     "price": 42000
-    },
-    {
-     "name": "باقة كتب كتاب",
-     "includes": "قاعة + ديكور + تصوير",
-     "price": 16000
-    },
-    {
-     "name": "باقة عقيقة",
-     "includes": "قاعة + ضيافة + توزيعات",
-     "price": 12000
-    },
-    {
-     "name": "باقة مؤتمر",
-     "includes": "قاعة + شاشة + صوت + بوفيه",
-     "price": 9000
+     "name": "توريد زيت 5W-30",
+     "qty": 12,
+     "cost": 1150,
+     "status": "وصل",
+     "daysAgo": 1
     }
    ],
-   "services": [
+   "suppliers": [
     {
-     "name": "تصوير فوتوغرافي",
-     "provider": "استوديو لايت",
-     "price": 4500
+     "name": "الشرق للزيوت",
+     "phone": "01099887766"
     },
     {
-     "name": "دي جي",
-     "provider": "دي جي كريم",
-     "price": 3000
-    },
-    {
-     "name": "ضيافة إضافية (فرد)",
-     "provider": "مطبخ القاعة",
-     "price": 120
-    },
-    {
-     "name": "توزيعات وشوكولاتة",
-     "provider": "شوكو لاين",
-     "price": 2500
-    },
-    {
-     "name": "كوشة وديكور",
-     "provider": "ديكور الأمل",
-     "price": 6000
+     "name": "موبيل مصر",
+     "phone": "01155667788"
     }
    ],
-   "staff": [
+   "stocktake": [
     {
-     "name": "أستاذ رجب",
-     "phone": "01000223344",
-     "role": "مدير القاعة"
-    },
-    {
-     "name": "أم محمد",
-     "phone": "01111334455",
-     "role": "مسؤول الضيافة"
-    },
-    {
-     "name": "مصطفى",
-     "phone": "01222445566",
-     "role": "فني صوت وإضاءة"
+     "name": "جرد يناير",
+     "items": 5,
+     "diff": 0,
+     "daysAgo": 3
     }
    ],
-   "payments": [
+   "procs": [
     {
-     "cname": "منى عبد الرحمن",
-     "cphone": "01099887766",
-     "hall": "قاعة النخبة",
-     "plan": "عربون الحجز",
-     "price": 5000,
-     "everyMonths": 1,
-     "inDays": 2,
-     "visits": 0
+     "name": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "unit": "عربية"
     },
     {
-     "cname": "شركة دلتا للتجارة",
-     "cphone": "01188776655",
-     "hall": "قاعة المؤتمرات",
-     "plan": "باقي الحجز",
-     "price": 13000,
-     "everyMonths": 1,
-     "inDays": 12,
-     "visits": 0
+     "name": "باقة زيت + فلتر",
+     "price": 620,
+     "unit": "عربية"
     },
     {
-     "cname": "كريم فؤاد",
-     "cphone": "01277665544",
-     "hall": "حديقة المناسبات",
-     "plan": "عربون الحجز",
-     "price": 4000,
-     "everyMonths": 1,
-     "inDays": 5,
-     "visits": 0
+     "name": "فلتر زيت أصلي",
+     "price": 180,
+     "unit": "فلتر"
+    },
+    {
+     "name": "تغيير زيت فتيس",
+     "price": 600,
+     "unit": "عربية"
+    },
+    {
+     "name": "تغيير زيت فرامل",
+     "price": 250,
+     "unit": "عربية"
+    },
+    {
+     "name": "مصنعية تغيير زيت",
+     "price": 80,
+     "unit": "عربية"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "bookings",
+   "k": "change",
    "t": "flow",
-   "label": "حجوزات المناسبات",
-   "one": "حجز",
-   "home": true,
-   "homeTitle": "حجوزات مفتوحة",
-   "cust": true,
-   "hint": "استفسار → معاينة → عربون → محجوز → اتأكد",
+   "label": "تغيير زيت",
+   "one": "أمر تغيير",
+   "icon": "job",
+   "kpi": "open",
+   "kpiLabel": "أوامر مفتوحة",
    "statuses": [
-    {
-     "k": "استفسار",
-     "label": "استفسار",
-     "tone": "new"
-    },
-    {
-     "k": "معاينة",
-     "label": "معاينة",
-     "tone": "active"
-    },
-    {
-     "k": "عربون",
-     "label": "عربون",
-     "tone": "active"
-    },
-    {
-     "k": "محجوز",
-     "label": "محجوز",
-     "tone": "active"
-    },
-    {
-     "k": "اتأكد",
-     "label": "اتأكد",
-     "tone": "done"
-    },
-    {
-     "k": "اتلغى",
-     "label": "اتلغى",
-     "tone": "cancel"
-    }
+    "جديد",
+    "شغال",
+    "اتعمل",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "g",
+    "b"
    ],
    "fields": [
     {
-     "k": "hall",
-     "label": "القاعة"
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref"
     },
     {
-     "k": "date",
-     "label": "تاريخ المناسبة",
-     "type": "date"
+     "k": "car",
+     "label": "العربية",
+     "type": "text"
     },
     {
-     "k": "guests",
-     "label": "عدد الأفراد",
+     "k": "note",
+     "label": "الشغل",
+     "type": "text"
+    },
+    {
+     "k": "plate",
+     "label": "رقم اللوحة",
+     "type": "text"
+    },
+    {
+     "k": "km",
+     "label": "عداد الكيلومتر",
      "type": "num"
     },
     {
-     "k": "package",
-     "label": "الباقة"
-    },
-    {
-     "k": "from",
-     "label": "من الساعة",
-     "type": "text"
-    },
-    {
-     "k": "to",
-     "label": "لحد الساعة",
-     "type": "text"
-    },
-    {
-     "k": "deposit",
-     "label": "العربون",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "notes",
-     "label": "ملاحظات",
-     "type": "text"
+     "k": "nextkm",
+     "label": "التغيير القادم عند (كم)",
+     "type": "num"
     }
    ],
-   "priceLabel": "قيمة الحجز",
-   "wa": "أهلاً {name}، حجز {hall} يوم {date} حالته: {status}. الإجمالي {price}. — {shop}",
+   "deviceLabel": "العربية",
+   "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}",
+   "short": "تغيير زيت",
    "quick": [
     {
-     "label": "حجز قاعة كاملة",
-     "price": 18000,
-     "issue": "قاعة"
+     "label": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "issue": "باقة تغيير زيت"
     },
     {
-     "label": "حجز نصف قاعة",
-     "price": 9500,
-     "issue": "نصف"
+     "label": "فلتر زيت",
+     "price": 180,
+     "issue": "فلتر زيت"
+    },
+    {
+     "label": "تغيير زيت فتيس",
+     "price": 600,
+     "issue": "زيت فتيس"
+    },
+    {
+     "label": "تغيير زيت فرامل",
+     "price": 250,
+     "issue": "زيت فرامل"
     }
-   ],
-   "short": "حجوزات"
+   ]
   },
   {
-   "k": "packages",
+   "k": "procs",
    "t": "part",
-   "label": "الباقات",
+   "label": "الباقات والأسعار",
+   "short": "باقات",
    "one": "باقة",
-   "nav": true,
    "title": "name",
    "price": "price",
-   "priceLabel": "سعر الباقة",
-   "home": true,
-   "homeTitle": "باقات المناسبات",
-   "fields": [
-    {
-     "k": "name",
-     "label": "اسم الباقة",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "price",
-     "label": "السعر",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "includes",
-     "label": "بتشمل إيه",
-     "type": "text"
-    }
-   ],
-   "short": "باقات"
-  },
-  {
-   "k": "services",
-   "t": "list",
-   "label": "خدمات المناسبة",
-   "one": "خدمة",
-   "customer": false,
+   "priceLabel": "السعر",
+   "nav": true,
    "fields": [
     {
      "k": "name",
@@ -492,58 +399,46 @@ window.DOMAIN = {
      "req": true
     },
     {
-     "k": "provider",
-     "label": "مقدّم الخدمة"
-    },
-    {
      "k": "price",
      "label": "السعر",
      "type": "num",
      "money": true
-    }
-   ],
-   "nav": false,
-   "short": "خدمات"
-  },
-  {
-   "k": "payments",
-   "t": "recur",
-   "label": "عربون وأقساط",
-   "one": "دفعة",
-   "home": true,
-   "homeTitle": "دفعات مستحقة",
-   "soonDays": 7,
-   "fields": [
-    {
-     "k": "hall",
-     "label": "القاعة"
     },
     {
-     "k": "plan",
-     "label": "نوع الدفعة",
-     "type": "select",
-     "options": [
-      "عربون",
-      "قبل المناسبة",
-      "باقي الحساب"
-     ]
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
     }
-   ],
-   "priceLabel": "قيمة الدفعة",
-   "wa": "أهلاً {name}، دفعة {hall} مستحقة {date} بمبلغ {price}. — {shop}",
-   "nav": false,
-   "short": "مدفوعات"
+   ]
   },
   {
-   "k": "staff",
+   "k": "purchases",
+   "t": "flow",
+   "label": "التوريد",
+   "one": "توريد",
+   "icon": "box",
+   "statuses": [
+    "مطلوب",
+    "وصل",
+    "مدفوع"
+   ],
+   "chips": [
+    "n",
+    "b",
+    "g"
+   ],
+   "short": "توريد"
+  },
+  {
+   "k": "suppliers",
    "t": "list",
-   "label": "فريق القاعة",
-   "one": "موظف",
-   "customer": false,
+   "label": "الموردين",
+   "one": "مورد",
+   "title": "name",
    "fields": [
     {
      "k": "name",
-     "label": "الاسم",
+     "label": "المورد",
      "type": "text",
      "req": true
     },
@@ -551,19 +446,21 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
-    },
-    {
-     "k": "role",
-     "label": "الدور"
     }
    ],
-   "nav": false,
-   "short": "فريق"
+   "short": "موردين"
+  },
+  {
+   "k": "stocktake",
+   "t": "list",
+   "label": "جرد",
+   "one": "جرد",
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
-  "bookings",
-  "packages",
-  "payments"
+  "change",
+  "purchases"
  ]
 };

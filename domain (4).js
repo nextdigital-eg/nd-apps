@@ -1,69 +1,12 @@
 window.DOMAIN = {
- "slug": "carrental",
- "name": "إيجار سيارات برو",
- "demoName": "أوتو رنت الإسكندرية",
- "sub": "إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
- "brand": "#0369a1",
- "brandDark": "#075985",
- "brandSoft": "#e0f2fe",
- "hero": "../../assets/sectors/carrental/hero.jpg",
- "units": {
-  "one": "عقد",
-  "two": "عقدين",
-  "many": "عقود"
- },
- "record": {
-  "key": "contracts",
-  "label": "عقود الإيجار",
-  "one": "عقد",
-  "title": "name",
-  "sub": "car",
-  "fields": [
-   {
-    "k": "name",
-    "label": "اسم المستأجر",
-    "type": "text",
-    "req": true
-   },
-   {
-    "k": "phone",
-    "label": "الموبايل",
-    "type": "tel"
-   },
-   {
-    "k": "car",
-    "label": "العربية",
-    "type": "text"
-   },
-   {
-    "k": "from",
-    "label": "من تاريخ",
-    "type": "date"
-   },
-   {
-    "k": "to",
-    "label": "إلى تاريخ",
-    "type": "date"
-   },
-   {
-    "k": "days",
-    "label": "عدد الأيام",
-    "type": "num"
-   },
-   {
-    "k": "total",
-    "label": "قيمة العقد",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "deposit",
-    "label": "التأمين",
-    "type": "num",
-    "money": true
-   }
-  ]
- },
+ "slug": "aluminum",
+ "name": "ألومنيوم برو",
+ "demoName": "ألومنيوم الأمانة",
+ "sub": "ورشة ألومنيوم ومطابخ — مقاسات وتركيب ومخزون من الموبايل",
+ "brand": "#475569",
+ "brandDark": "#334155",
+ "brandSoft": "#e2e8f0",
+ "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -77,61 +20,196 @@ window.DOMAIN = {
  "stock": {
   "enabled": false
  },
+ "units": {
+  "one": "أوردر",
+  "two": "أوردرين",
+  "many": "أوردرات"
+ },
+ "record": {
+  "key": "orders",
+  "label": "أوردرات الشغل",
+  "one": "أوردر",
+  "title": "name",
+  "sub": "phone",
+  "fields": [
+   {
+    "k": "name",
+    "label": "اسم العميل",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "address",
+    "label": "العنوان",
+    "type": "text"
+   },
+   {
+    "k": "job",
+    "label": "نوع الشغل",
+    "type": "select",
+    "options": [
+     "شبابيك ألومنيوم",
+     "مطبخ ألومنيوم",
+     "باب ألومنيوم",
+     "حماية وشيش",
+     "صيانة"
+    ]
+   },
+   {
+    "k": "size",
+    "label": "المقاسات",
+    "type": "text"
+   },
+   {
+    "k": "total",
+    "label": "قيمة الأوردر",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "profile",
+    "label": "نوع القطاع",
+    "type": "select",
+    "options": [
+     "ألومنيوم أبيض",
+     "ألومنيوم أسود",
+     "ألومنيوم خشبي",
+     "بولي فينيل"
+    ]
+   },
+   {
+    "k": "glass",
+    "label": "نوع الزجاج",
+    "type": "select",
+    "options": [
+     "سيكوريت ٦ مم",
+     "سيكوريت ٨ مم",
+     "دوبل جلاس",
+     "عاكس",
+     "بدون زجاج"
+    ]
+   },
+   {
+    "k": "units",
+    "label": "عدد الوحدات",
+    "type": "num"
+   },
+   {
+    "k": "area",
+    "label": "المساحة (م²)",
+    "type": "num"
+   },
+   {
+    "k": "color",
+    "label": "اللون",
+    "type": "text"
+   }
+  ]
+ },
  "seed": {
   "records": [
    {
-    "name": "أحمد الشريف",
+    "name": "سامي عبد الله",
     "phone": "01011223344",
-    "car": "تويوتا كورولا ٢٠٢٢",
-    "from": "2027-01-03",
-    "to": "2027-01-06",
-    "days": 3,
-    "total": 4500,
-    "deposit": 3000
+    "address": "سموحة — عمارة ١٢",
+    "job": "شبابيك ألومنيوم",
+    "size": "٣ شبابيك ١٥٠×١٢٠",
+    "total": 9600,
+    "profile": "ألومنيوم أبيض",
+    "glass": "سيكوريت ٦ مم",
+    "units": 3,
+    "area": 6.5,
+    "color": "أبيض"
    },
    {
-    "name": "منى عبد الله",
+    "name": "منى رشدي",
     "phone": "01122334455",
-    "car": "هيونداي إلنترا ٢٠٢١",
-    "from": "2027-01-05",
-    "to": "2027-01-12",
-    "days": 7,
-    "total": 9100,
-    "deposit": 3000
+    "address": "سيدي جابر",
+    "job": "مطبخ ألومنيوم",
+    "size": "مطبخ ٣ متر",
+    "total": 24500,
+    "profile": "ألومنيوم أسود",
+    "glass": "سيكوريت ٨ مم",
+    "units": 1,
+    "area": 9.0,
+    "color": "أسود"
    },
    {
-    "name": "شركة النيل",
+    "name": "شركة النور",
     "phone": "01233445566",
-    "car": "فان تويوتا هايس",
-    "from": "2027-01-10",
-    "to": "2027-01-20",
-    "days": 10,
-    "total": 22000,
-    "deposit": 5000
+    "address": "المندرة",
+    "job": "حماية وشيش",
+    "size": "بلكونة ٤ متر",
+    "total": 5200,
+    "profile": "ألومنيوم خشبي",
+    "glass": "دوبل جلاس",
+    "units": 2,
+    "area": 8.0,
+    "color": "خشبي"
    },
    {
-    "name": "كريم فؤاد",
+    "name": "هشام فتحي",
     "phone": "01099887766",
-    "car": "كيا سيراتو ٢٠٢٠",
-    "from": "2026-12-28",
-    "to": "2026-12-31",
-    "days": 3,
-    "total": 3900,
-    "deposit": 2500
+    "address": "العجمي",
+    "job": "باب ألومنيوم",
+    "size": "باب ٩٠×٢٢٠",
+    "total": 4300,
+    "profile": "بولي فينيل",
+    "glass": "سيكوريت ٦ مم",
+    "units": 1,
+    "area": 2.0,
+    "color": "أبيض"
+   },
+   {
+    "name": "عيادة د. سلمى",
+    "phone": "01155667788",
+    "address": "سموحة",
+    "job": "صيانة",
+    "size": "ضبط ٤ شبابيك",
+    "total": 900,
+    "profile": "ألومنيوم أبيض",
+    "glass": "بدون زجاج",
+    "units": 4,
+    "area": 3.5,
+    "color": "رمادي"
+   },
+   {
+    "name": "مطعم البحر",
+    "phone": "01277889900",
+    "address": "المنتزه",
+    "job": "حماية وشيش",
+    "size": "واجهة ٦ متر",
+    "total": 7800,
+    "profile": "ألومنيوم أسود",
+    "glass": "عاكس",
+    "units": 2,
+    "area": 12.0,
+    "color": "أسود"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 4500,
-    "daysAgo": 2,
-    "note": "دفع مقدم"
-   },
-   {
-    "r": 1,
     "amount": 3000,
     "daysAgo": 1,
-    "note": "تأمين"
+    "note": "مقدم"
+   },
+   {
+    "r": 2,
+    "amount": 1500,
+    "daysAgo": 3,
+    "note": "مقدم"
+   },
+   {
+    "r": 5,
+    "amount": 2500,
+    "daysAgo": 0,
+    "note": "دفعة"
    }
   ],
   "sales": [],
@@ -139,277 +217,155 @@ window.DOMAIN = {
   "mods": {
    "jobs": [
     {
-     "r": 0,
-     "device": "تويوتا كورولا ٢٠٢٢",
-     "unitId": "#1",
-     "issue": "تسليم للعميل",
-     "tech": "محمد",
-     "price": 0,
-     "dueIn": 1,
-     "status": "جديد",
-     "daysAgo": 0
-    },
-    {
-     "r": 1,
-     "device": "هيونداي إلنترا ٢٠٢١",
-     "unitId": "#2",
-     "issue": "استلام من العميل",
-     "tech": "سيد",
-     "price": 0,
-     "dueIn": 4,
-     "status": "جديد",
-     "daysAgo": 0
-    },
-    {
-     "r": 3,
-     "device": "كيا سيراتو ٢٠٢٠",
-     "unitId": "#4",
-     "issue": "غسيل وتنظيف قبل التسليم",
-     "tech": "مصطفى",
-     "price": 120,
-     "dueIn": 0,
+     "cname": "سامي عبد الله",
+     "cphone": "01011223344",
+     "items": "شبابيك ألومنيوم ٣ قطع",
+     "site": "سموحة",
      "status": "شغال",
+     "price": 9600,
      "daysAgo": 1
     },
     {
-     "r": 2,
-     "device": "فان تويوتا هايس",
-     "unitId": "#3",
-     "issue": "فحص قبل التسليم",
-     "tech": "محمد",
-     "price": 0,
-     "status": "جاهز",
+     "cname": "منى رشدي",
+     "cphone": "01122334455",
+     "items": "مطبخ ألومنيوم ٣ متر",
+     "site": "سيدي جابر",
+     "status": "جديد",
+     "price": 24500,
+     "daysAgo": 0
+    },
+    {
+     "cname": "شركة النور",
+     "cphone": "01233445566",
+     "items": "حماية وشيش بلكونة",
+     "site": "المندرة",
+     "status": "مستني قطع",
+     "price": 5200,
      "daysAgo": 2
     }
    ],
-   "units": [
+   "suppliers": [
     {
-     "customerId": "#0",
-     "brand": "تويوتا",
-     "model": "كورولا ٢٠٢٢",
-     "serial": "س ط ص ٤٢٨١",
-     "year": "٢٠٢٢",
-     "trans": "أوتوماتيك",
-     "fuel": "بنزين",
-     "rate": 1500,
-     "insExp": "٣٠ يونيو ٢٠٢٧",
-     "licExp": "١ فبراير ٢٠٢٨",
-     "km": "٤٢٬٠٠٠ كم"
+     "name": "القطاعات المصرية",
+     "phone": "01001234567"
     },
     {
-     "customerId": "#1",
-     "brand": "هيونداي",
-     "model": "إلنترا ٢٠٢١",
-     "serial": "أ ب ج ١١٩٢",
-     "year": "٢٠٢١",
-     "trans": "أوتوماتيك",
-     "fuel": "بنزين",
-     "rate": 1300,
-     "insExp": "١٥ سبتمبر ٢٠٢٧",
-     "licExp": "٢٠ يوليو ٢٠٢٧",
-     "km": "٦٨٬٥٠٠ كم"
-    },
-    {
-     "customerId": "#2",
-     "brand": "تويوتا",
-     "model": "هايس فان",
-     "serial": "ر ن م ٧٧٣٤",
-     "year": "٢٠٢٣",
-     "trans": "مانيوال",
-     "fuel": "سولار",
-     "rate": 900,
-     "insExp": "١٠ مارس ٢٠٢٧",
-     "licExp": "٥ مايو ٢٠٢٧",
-     "km": "٢١٬٣٠٠ كم"
-    },
-    {
-     "customerId": "#3",
-     "brand": "كيا",
-     "model": "سيراتو ٢٠٢٠",
-     "serial": "م ك ل ٣٣٥٥",
-     "year": "٢٠٢٠",
-     "trans": "أوتوماتيك",
-     "fuel": "هايبرد",
-     "rate": 1800,
-     "insExp": "٣١ ديسمبر ٢٠٢٧",
-     "licExp": "١٨ نوفمبر ٢٠٢٧",
-     "km": "٩٩٬٠٠٠ كم"
+     "name": "الألوميتال الحديث",
+     "phone": "01122334455"
     }
    ],
-   "contracts": [
+   "procs": [
     {
-     "r": 0,
-     "every": 3,
-     "nextIn": 4,
-     "price": 3000,
-     "visits": 1,
-     "kind": "تأمين شامل",
-     "provider": "شركة الدلتا للتأمين",
-     "start": "١ يناير ٢٠٢٧",
-     "end": "٣١ ديسمبر ٢٠٢٧"
+     "name": "شباك ألومنيوم (المتر)",
+     "price": 1200,
+     "unit": "متر"
     },
     {
-     "r": 1,
-     "every": 6,
-     "nextIn": 12,
-     "price": 2500,
-     "visits": 1,
-     "kind": "ترخيص",
-     "provider": "وحدة المرور",
-     "start": "١ فبراير ٢٠٢٧",
-     "end": "١ فبراير ٢٠٢٨"
+     "name": "مطبخ ألومنيوم (المتر)",
+     "price": 2800,
+     "unit": "متر"
+    },
+    {
+     "name": "باب ألومنيوم",
+     "price": 4300,
+     "unit": "باب"
+    },
+    {
+     "name": "حماية وشيش (المتر)",
+     "price": 950,
+     "unit": "متر"
+    },
+    {
+     "name": "تركيب وشبك ناموسية",
+     "price": 650,
+     "unit": "قطعة"
+    },
+    {
+     "name": "زيارة مقاسات",
+     "price": 150,
+     "unit": "زيارة"
     }
    ],
    "parts": [
     {
-     "name": "تغيير زيت (خدمة)",
-     "qty": 1,
-     "min": 0,
-     "cost": 900,
-     "price": 1200,
-     "supplier": "مركز الخدمة"
+     "name": "قطاع ألومنيوم أبيض",
+     "price": 420,
+     "cost": 330,
+     "qty": 46,
+     "min": 20
     },
     {
-     "name": "غسيل وتنظيف",
-     "qty": 1,
-     "min": 0,
-     "cost": 60,
-     "price": 120,
-     "supplier": "مغسلة الجوار"
+     "name": "قطاع ألومنيوم أسود",
+     "price": 470,
+     "cost": 370,
+     "qty": 28,
+     "min": 15
     },
     {
-     "name": "تأمين شامل (شهر)",
-     "qty": 1,
-     "min": 0,
-     "cost": 1800,
-     "price": 2200,
-     "supplier": "شركة التأمين"
+     "name": "زجاج سيكوريت ٦ مل",
+     "price": 520,
+     "cost": 420,
+     "qty": 18,
+     "min": 10
+    },
+    {
+     "name": "شبك ناموسية",
+     "price": 180,
+     "cost": 120,
+     "qty": 34,
+     "min": 15
+    },
+    {
+     "name": "أوكرال (زوج)",
+     "price": 260,
+     "cost": 190,
+     "qty": 22,
+     "min": 10
+    },
+    {
+     "name": "سيلكون ومحابس",
+     "price": 90,
+     "cost": 55,
+     "qty": 60,
+     "min": 25
     }
    ],
-   "appts": [
+   "purchases": [
     {
-     "r": 0,
-     "dateIn": 0,
-     "time": "11:00",
-     "service": "تسليم عربية",
-     "status": "مؤكد"
+     "name": "توريد قطاع أبيض",
+     "supplier": "القطاعات المصرية",
+     "item": "قطاع أبيض ٦ سم",
+     "qty": 120,
+     "cost": 330,
+     "status": "وصل المخزن",
+     "daysAgo": 2
     },
     {
-     "r": 1,
-     "dateIn": 2,
-     "time": "17:00",
-     "service": "استلام عربية",
-     "status": "مؤكد"
-    }
-   ],
-   "staff": [
-    {
-     "name": "محمد مسؤول التسليم",
-     "phone": "01099887766",
-     "role": "تسليم واستلام",
-     "pct": 5
-    },
-    {
-     "name": "سيد المتابعة",
-     "phone": "01155667788",
-     "role": "متابعة العقود",
-     "pct": 5
+     "name": "توريد زجاج سيكوريت",
+     "supplier": "الألوميتال الحديث",
+     "item": "سيكوريت ٦ مم",
+     "qty": 40,
+     "cost": 420,
+     "status": "اتطلب من المورد",
+     "daysAgo": 0
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "units",
-   "t": "asset",
-   "label": "الأسطول",
-   "one": "عربية",
-   "icon": "asset",
-   "title": "model",
-   "home": true,
-   "homeTitle": "الأسطول",
-   "fields": [
-    {
-     "k": "customerId",
-     "label": "العميل",
-     "type": "ref",
-     "ref": "records"
-    },
-    {
-     "k": "brand",
-     "label": "الماركة",
-     "type": "text"
-    },
-    {
-     "k": "model",
-     "label": "الموديل",
-     "type": "text"
-    },
-    {
-     "k": "serial",
-     "label": "رقم اللوحة",
-     "type": "text"
-    },
-    {
-     "k": "year",
-     "label": "سنة الصنع",
-     "type": "text"
-    },
-    {
-     "k": "trans",
-     "label": "نوع النقل",
-     "type": "select",
-     "options": [
-      "أوتوماتيك",
-      "مانيوال"
-     ]
-    },
-    {
-     "k": "fuel",
-     "label": "الوقود",
-     "type": "select",
-     "options": [
-      "بنزين",
-      "سولار",
-      "كهرباء",
-      "هايبرد"
-     ]
-    },
-    {
-     "k": "rate",
-     "label": "سعر اليوم",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "insExp",
-     "label": "انتهاء التأمين",
-     "type": "text"
-    },
-    {
-     "k": "licExp",
-     "label": "انتهاء الترخيص",
-     "type": "text"
-    },
-    {
-     "k": "km",
-     "label": "العداد (كم)",
-     "type": "text"
-    }
-   ],
-   "short": "الأسطول"
-  },
-  {
    "k": "jobs",
    "t": "job",
-   "label": "تسليم واستلام",
-   "one": "مهمة",
+   "label": "أوردرات الشغل",
+   "short": "أوردرات",
+   "one": "أوردر",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "مهمة مفتوحة",
+   "kpiLabel": "أوردر مفتوح",
    "statuses": [
     "جديد",
     "شغال",
+    "مستني قطع",
     "جاهز",
     "اتسلّم"
    ],
@@ -417,121 +373,175 @@ window.DOMAIN = {
     "n",
     "y",
     "b",
+    "b",
     "g"
    ],
+   "warrantyDays": 365,
    "fields": [
     {
      "k": "unitId",
-     "label": "العربية",
-     "type": "ref",
-     "mod": "units"
-    },
-    {
-     "k": "fuel",
-     "label": "الوقود عند التسليم",
-     "type": "select",
-     "options": [
-      "فاضي",
-      "ربع",
-      "نص",
-      "تلات تربع",
-      "مليان"
-     ]
-    },
-    {
-     "k": "km",
-     "label": "العداد",
-     "type": "num"
+     "label": "العميل",
+     "type": "ref"
     }
    ],
-   "deviceLabel": "العربية",
-   "wa": "أهلاً {name}، عربية {device} جاهزة للتسليم {due}. — {shop}",
-   "short": "تسليم",
-   "title": "device"
-  },
-  {
-   "k": "contracts",
-   "t": "contract",
-   "label": "تجديد وتأمين",
-   "one": "عقد",
-   "icon": "contract",
-   "kpi": "urgent",
-   "kpiLabel": "مستحق قريب",
-   "every": 3,
-   "home": true,
-   "homeTitle": "تأمين وصيانة مستحقة",
-   "nav": false,
-   "short": "عقود",
-   "fields": [
+   "deviceLabel": "الشغل",
+   "wa": "أهلاً {name}، أوردر {device} حالته: {status}. وعد التنفيذ {due}. القيمة {price}. — {shop}",
+   "quick": [
     {
-     "k": "kind",
-     "label": "النوع",
-     "type": "select",
-     "options": [
-      "تأمين شامل",
-      "تأمين طرف ثالث",
-      "ترخيص",
-      "عقد إيجار"
-     ]
+     "label": "زيارة مقاس",
+     "price": 150,
+     "issue": "زيارة مقاسات"
     },
     {
-     "k": "provider",
-     "label": "الجهة",
-     "type": "text"
+     "label": "تركيب شباك",
+     "price": 300,
+     "issue": "تركيب شباك"
+    },
+    {
+     "label": "صيانة وضبط",
+     "price": 250,
+     "issue": "صيانة"
+    },
+    {
+     "label": "تغيير زجاج",
+     "price": 450,
+     "issue": "تغيير زجاج"
+    },
+    {
+     "label": "زيارة مقاسات",
+     "price": 150,
+     "issue": "زيارة مقاسات"
+    }
+   ]
+  },
+  {
+   "k": "procs",
+   "t": "part",
+   "label": "الخدمات والأسعار",
+   "short": "خدمات",
+   "one": "خدمة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الخدمة",
+     "type": "text",
+     "req": true
     },
     {
      "k": "price",
-     "label": "المبلغ",
+     "label": "السعر",
      "type": "num",
      "money": true
     },
     {
-     "k": "start",
-     "label": "من",
-     "type": "text"
-    },
-    {
-     "k": "end",
-     "label": "إلى",
+     "k": "unit",
+     "label": "الوحدة",
      "type": "text"
     }
-   ],
-   "title": "kind"
+   ]
   },
   {
    "k": "parts",
    "t": "part",
-   "label": "خدمات ومصاريف",
-   "one": "خدمة",
+   "label": "المستلزمات",
+   "short": "مستلزمات",
+   "one": "صنف",
    "icon": "part",
    "kpi": "value",
-   "kpiLabel": "قيمة الخدمات",
-   "nav": false,
-   "short": "مصاريف"
+   "kpiLabel": "قيمة المخزون",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الصنف",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "سعر البيع",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "cost",
+     "label": "التكلفة",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "qty",
+     "label": "المتاح",
+     "type": "num"
+    },
+    {
+     "k": "min",
+     "label": "الحد الأدنى",
+     "type": "num"
+    }
+   ]
   },
   {
-   "k": "appts",
-   "t": "appt",
-   "label": "مواعيد التسليم",
-   "one": "ميعاد",
-   "icon": "appt",
-   "nav": false,
-   "short": "مواعيد",
-   "title": "service"
+   "k": "purchases",
+   "t": "flow",
+   "label": "توريد القطاعات",
+   "short": "توريد",
+   "one": "توريد",
+   "statuses": [
+    "مطلوب",
+    "اتطلب من المورد",
+    "وصل المخزن"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "g"
+   ],
+   "fields": [
+    {
+     "k": "supplier",
+     "label": "المورد",
+     "type": "text"
+    },
+    {
+     "k": "item",
+     "label": "الصنف",
+     "type": "text"
+    },
+    {
+     "k": "qty",
+     "label": "الكمية (متر)",
+     "type": "num"
+    }
+   ]
   },
   {
-   "k": "staff",
-   "t": "staff",
-   "label": "الفريق",
-   "one": "موظف",
-   "icon": "staff",
-   "nav": false,
-   "short": "فريق"
+   "k": "suppliers",
+   "t": "list",
+   "label": "الموردين",
+   "short": "موردين",
+   "one": "مورد",
+   "title": "name",
+   "fields": [
+    {
+     "k": "name",
+     "label": "المورد",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    }
+   ]
   }
  ],
  "tabs": [
-  "units",
   "jobs",
-  "contracts"
+  "procs"
  ]
 };
