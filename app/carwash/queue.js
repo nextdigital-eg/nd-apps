@@ -24,7 +24,7 @@ function cwRows() {
     if (done) return;
     var o = orders[t.r] || {};
     var row = {
-      id: t.id, plate: String(t.plate || '—'), model: String(t.model || ''),
+      id: t.id, oid: String(o.id || ''), plate: String(t.plate || '—'), model: String(t.model || ''),
       pkg: String(t.package || ''), worker: String(t.worker || 'من غير عامل'),
       status: s, price: num(t.price),
       name: String(o.name || t.name || ''), phone: String(o.phone || t.phone || ''),
@@ -32,6 +32,8 @@ function cwRows() {
       waited: cwWaitMin(t), since: String(t.since || '').slice(0, 10)
     };
     row.late = !row.ready && row.waited !== null && row.waited >= 90;
+    row.paid = row.oid ? cwPaidOf(row.oid) : 0;
+    row.left = Math.max(0, row.price - row.paid);
     out.push(row);
   });
   out.sort(function (a, b) { return (b.ready ? 1 : 0) - (a.ready ? 1 : 0); });
@@ -152,6 +154,72 @@ function cwDay() {
   };
 }
 
+
+/* ---------- العربون: دفعة مقدّمة على العربية بتتسجل في الخزينة زي أي تحصيل ---------- */
+function cwPaidOf(oid) {
+  if (!oid) return 0;
+  return (DB.payments || []).filter(function (p) { return p.recId === oid; })
+    .reduce(function (a, p) { return a + num(p.amount); }, 0);
+}
+
+function cwDepPct() {
+  var pay = D().payments || {};
+  var dep = pay.deposit || {};
+  var pct = num(dep.pct);
+  return pct > 0 && pct <= 100 ? pct : 30;
+}
+
+function cwDepSheet(oid) {
+  var o = (typeof rec === 'function') ? rec(oid) : {};
+  var price = num(o.total) || num(o.price);
+  var paid = cwPaidOf(oid);
+  var left = Math.max(0, price - paid);
+  var sug = Math.round(left * cwDepPct() / 100);
+  if (sug <= 0) sug = left;
+  var h = sheetHead('تحصيل عربون');
+  h += '<div class="note mb8">' + esc(String(o.name || o.plate || 'العربية')) + ' — الإجمالي ' + money(price) + ' · مدفوع ' + money(paid) + ' · الباقي ' + money(left) + '</div>';
+  if (left <= 0) {
+    h += '<div class="card"><div class="tiny muted">العربية مدفوعة بالكامل — مفيش باقي.</div></div>' +
+      '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">تمام</button></div>';
+    openSheet(h); return;
+  }
+  h += '<div class="field"><label for="dep-amt">مبلغ العربون</label><input id="dep-amt" inputmode="decimal" value="' + attr(sug) + '">' +
+    '<div class="note">المقترح ' + arNum(cwDepPct()) + '٪ من الباقي — تقدر تغيّره.</div></div>' +
+    '<div class="field"><label for="dep-pm">طريقة الدفع</label><select id="dep-pm">' +
+    '<option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>' +
+    '<div class="field"><label for="dep-note">ملاحظة (اختياري)</label><input id="dep-note" value="عربون"></div>' +
+    '<div id="dep-msg" class="hintline" role="alert" aria-live="polite"></div>' +
+    '<div class="btn-row"><button class="btn primary block" data-a="cw-dep-save" data-id="' + attr(oid) + '" type="button">سجّل العربون</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">إلغاء</button></div>';
+  openSheet(h, 'تحصيل عربون');
+}
+
+function cwDepSave(oid) {
+  var o = (typeof rec === 'function') ? rec(oid) : {};
+  var price = num(o.total) || num(o.price);
+  var paid = cwPaidOf(oid);
+  var left = Math.max(0, price - paid);
+  var el = document.getElementById('dep-amt');
+  var amt = num(el ? el.value : 0);
+  var msg = document.getElementById('dep-msg');
+  if (!(amt > 0)) { if (msg) { msg.textContent = 'اكتب مبلغ أكبر من صفر'; msg.className = 'hintline bad'; } return; }
+  if (amt > left) { if (msg) { msg.textContent = 'الباقي على العربية ' + money(left) + ' بس'; msg.className = 'hintline bad'; } return; }
+  var sh = (typeof shiftOpen === 'function') ? shiftOpen() : null;
+  DB.payments = DB.payments || [];
+  DB.payments.push({
+    id: (typeof uid === 'function' ? uid('py') : 'py' + Date.now()),
+    recId: oid, amount: amt,
+    date: (typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10)),
+    note: (document.getElementById('dep-note') || {}).value || 'عربون',
+    pay: (document.getElementById('dep-pm') || {}).value || 'cash',
+    shift: sh ? sh.id : ''
+  });
+  if (typeof save === 'function') save({ quiet: true });
+  if (typeof toast === 'function') toast('العربون اتسجل: ' + money(amt));
+  if (typeof render === 'function') render();
+  cwSheet();
+}
+
 function cwStats() {
   var rows = cwRows();
   return {
@@ -195,6 +263,8 @@ function cwSheet() {
       '<div class="l-sub">' + esc(r.pkg || '—') + ' · ' + esc(r.worker) + ' · ' + money(r.price) + (r.waited !== null ? ' · ' + cwWaitLabel(r.waited) : '') + '</div>' +
       (r.name ? '<div class="l-sub">' + esc(r.name) + '</div>' : '') + '</div>' +
       '<span class="st ' + (r.ready ? 'done' : (r.late ? 'noshow' : 'new')) + '">' + esc(r.late ? 'متأخرة' : (r.status || '—')) + '</span></div>' +
+      (r.paid ? '<div class="l-sub">مدفوع ' + money(r.paid) + ' · الباقي ' + money(r.left) + '</div>' : '') +
+      (r.oid ? '<div class="btn-row mt6"><button class="btn soft block" data-a="cw-dep" data-id="' + attr(r.oid) + '" type="button">تحصيل عربون</button></div>' : '') +
       (r.phone ? '<div class="btn-row mt6"><a class="btn ok block" href="https://wa.me/2' + esc(r.phone.replace(/^0/, '')) + '?text=' + encodeURIComponent(cwText(r)) + '" target="_blank" rel="noopener">' + esc(cwWaLabel(r)) + '</a></div>' : '') +
       '</div>';
   });

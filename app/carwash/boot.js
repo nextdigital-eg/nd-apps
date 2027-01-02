@@ -111,6 +111,8 @@ function onClick(e) {
   if (a === 'cw-sheet') { cwSheet(); return true; }
   if (a === 'cw-print') { cwPrint(); return true; }
   if (a === 'cw-staff') { cwStaffSheet(); return true; }
+  if (a === 'cw-dep') { cwDepSheet(id); return true; }
+  if (a === 'cw-dep-save') { cwDepSave(id); return true; }
   if (a === 'cw-staff-print') { cwStaffPrint(); return true; }
   if (a === 'sx-refresh') { render(); return true; }
   if (typeof fnbAct === 'function' && fnbAct(a, id, mk, el)) return;

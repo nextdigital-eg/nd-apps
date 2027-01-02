@@ -47,6 +47,17 @@ function paySheet(id) {
   var r = rec(id), t = totals(r);
   return openSheet(sheetHead('تسجيل دفعة') +
     '<div class="note mb8">' + esc(recTitle(r)) + ' — المستحق ' + money(t.due) + '</div>' +
+    (function () {
+      var dep = (D().payments || {}).deposit || {};
+      if (!dep.enabled || !(t.due > 0)) return '';
+      var pct = num(dep.pct);
+      var sug = pct > 0 && pct <= 100 ? Math.round(t.due * pct / 100) : num(dep.amount);
+      if (!(sug > 0)) return '';
+      if (sug > t.due) sug = t.due;
+      return '<div class="note mb8"><b>' + esc(dep.label || 'عربون') + ': ' + money(sug) + '</b>' +
+        (pct > 0 ? ' (' + arNum(pct) + '٪ من المستحق)' : '') +
+        ' <button class="btn sm soft" data-a="dep-fill" data-amt="' + attr(sug) + '" type="button">استخدمه</button></div>';
+    })() +
     '<div class="field"><label for="f-amount">المبلغ</label><input id="f-amount" inputmode="decimal" value=""></div>' +
     '<div class="field"><label for="f-date">التاريخ</label><input id="f-date" type="date" value="' + todayISO() + '"></div>' +
     '<div class="field"><label for="f-pm">الدفع</label><select id="f-pm"><option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>' +
@@ -357,3 +368,21 @@ document.addEventListener('input', function (e) {
   else if (t.id === 'f-caddr') window.ND_DLV.addr = t.value;
   else if (t.id === 'f-fee') { window.ND_DLV.fee = (typeof num === 'function' ? num(t.value) : Number(t.value)) || 0; try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { } }
 }, true);
+
+
+/* العربون: زرار «استخدمه» بيحط المبلغ المقترح في خانة الدفعة — الترشيح بيتحسب من المستحق */
+(function () {
+  if (window.__ndDepFill) return;
+  window.__ndDepFill = 1;
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-a="dep-fill"]') : null;
+    if (!el) return;
+    e.preventDefault();
+    var inp = document.getElementById('f-amount');
+    if (inp) {
+      inp.value = el.getAttribute('data-amt') || '';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.focus();
+    }
+  }, true);
+})();
