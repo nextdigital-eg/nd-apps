@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7e22ce">
+<title>موافقة على أمر شغل</title>
+<style>
+:root{--brand:#7e22ce;--brand-d:#6b21a8;--brand-soft:#f3e8ff;--ink:#0f172a;--muted:#64748b;--line:#e4ebee;--bg:#f4f7f8;--ok:#7e22ce;--ok-soft:#f3e8ff;--bad:#b91c1c;--bad-soft:#fee2e2}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tahoma,system-ui,-apple-system,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.head{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.head .shop{font-size:13px;opacity:.9}
+.head h1{margin:2px 0 0;font-size:19px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.kv{display:flex;justify-content:space-between;gap:10px;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted)}
+.kv .v{text-align:left;min-width:0;overflow-wrap:anywhere}
+.kv .v{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#0f172a;color:#fff;padding:8px 6px;font-size:12.5px;text-align:right}
+td{padding:8px 6px;border-bottom:1px solid #e2e8f0}
+.c{text-align:center}
+.tot{margin-top:10px}
+.tot .r{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.tot .r.g{border:0;border-top:2px solid #0f172a;margin-top:4px;padding-top:8px;font-size:18px;font-weight:800}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.no{background:var(--bad-soft);color:var(--bad);border:1px solid #fca5a5}
+textarea{width:100%;border:1px solid #dbe3ec;border-radius:12px;padding:10px;font:inherit;min-height:70px}
+.code{background:#0f172a;color:#fff;border-radius:12px;padding:12px;font-size:11.5px;word-break:break-all;overflow-wrap:anywhere;max-width:100%;direction:ltr;text-align:left;margin-top:10px}
+.head .call{display:inline-block;margin:4px 6px 0;padding:7px 14px;border-radius:999px;background:var(--ok-soft);color:#6b21a8;font-weight:700;font-size:13px;text-decoration:none}.head .call.wa{background:#f3e8ff;color:#6b21a8}
+.note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:14px;text-align:center;font-weight:700}
+.done{background:var(--ok-soft);color:#6b21a8;border-radius:12px;padding:14px;text-align:center;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="card">جاري التحميل…</div></div>
+<script>
+function ar(v){return String(v==null?'':v);}
+var ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'],ARDY=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],ARDW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function ad(v){return String(v==null?'':v);}   /* أرقام لاتينية زي باقي التطبيقات */
+function pad2(n){return (n<10?'0':'')+n;}
+function adate(iso){
+  var s=String(iso||''); if(!s) return '';
+  var d=new Date(s.indexOf('T')>0?s:s+'T12:00:00');
+  if(isNaN(d.getTime())) return ad(s);
+  var out=ARDW[d.getDay()]+'، '+ad(d.getDate())+' '+ARDY[d.getMonth()]+' '+ad(d.getFullYear());
+  if(s.indexOf('T')>0){var h=d.getHours(),m=d.getMinutes();out+=' في '+ad(pad2(h%12===0?12:h%12)+':'+pad2(m))+' '+(h<12?'ص':'م');}
+  return out;
+}
+function money(v){var n=Math.round(Number(v||0)*100)/100;return ad(n.toLocaleString('en-US'))+'\u00a0ج.م';}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
+function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+var D=null;
+try{ D=JSON.parse(b64dec(new URLSearchParams(location.search).get('d'))); }catch(e){ D=null; }
+var box=document.getElementById('app');
+if(!D||!D.id){ box.innerHTML='<div class="err">اللينك ده مش مظبوط أو ناقص.<br>اطلب من المحل يبعتلك اللينك تاني.</div>'; }
+else {
+  var rows=(D.it||[]).map(function(x,i){
+    return '<tr><td class="c">'+ad(i+1)+'</td><td>'+esc(x.n)+'</td><td class="c">'+ad(x.q)+'</td><td class="c">'+money(x.p)+'</td><td class="c">'+money(x.q*x.p)+'</td></tr>';
+  }).join('');
+  box.innerHTML =
+   '<div class="head"><div class="shop">'+esc(D.w)+'</div><h1>أمر شغل '+esc(D.n)+'</h1>'+
+     (String(D.ph||'').replace(/[^0-9]/g,'')?'<a class="call" href="tel:'+esc(D.ph)+'">اتصل بالمحل</a> <a class="call wa" href="https://wa.me/'+(function(p){p=String(p).replace(/[^0-9]/g,'');return p.indexOf('20')===0?p:'20'+p.replace(/^0/,'');})(D.ph)+'">واتساب</a>':'')+
+   '</div>'+
+   '<div class="card">'+
+     '<div class="kv"><span class="k">العميل</span><span class="v">'+esc(D.c||'—')+'</span></div>'+
+     (D.car?'<div class="kv"><span class="k">العربية</span><span class="v">'+esc(D.car)+'</span></div>':'')+
+     '<div class="kv"><span class="k">التاريخ</span><span class="v">'+esc(adate(D.at))+'</span></div>'+
+   '</div>'+
+   '<div class="card"><table><thead><tr><th class="c">#</th><th>الصنف</th><th class="c">كمية</th><th class="c">سعر</th><th class="c">إجمالي</th></tr></thead><tbody>'+
+     (rows||'<tr><td colspan="5" class="c">مفيش بنود</td></tr>')+'</tbody></table>'+
+     '<div class="tot">'+
+       '<div class="r"><span>الإجمالي قبل الضريبة</span><b>'+money(D.sub)+'</b></div>'+
+       (D.disc?'<div class="r"><span>الخصم</span><b>− '+money(D.disc)+'</b></div>':'')+
+       '<div class="r"><span>الضريبة '+ad(D.taxPct)+'٪</span><b>'+money(D.tax)+'</b></div>'+
+       '<div class="r g"><span>الإجمالي</span><b>'+money(D.tot)+'</b></div>'+
+     '</div>'+
+   '</div>'+
+   '<div class="card" id="ask">'+
+     '<div style="font-weight:800;margin-bottom:6px">موافق على أمر الشغل ده؟</div>'+
+     '<textarea id="nt" placeholder="ملاحظة (اختياري) — مثلاً: وافق بس استنى لما أعدي"></textarea>'+
+     '<button class="btn ok" id="yes">موافق</button>'+
+     '<button class="btn no" id="no">مش موافق</button>'+
+   '</div>'+
+   '<div class="note">الصفحة دي بتعرض أمر الشغل بس — مفيش بيانات شخصية تانية.</div>';
+  function send(ok){
+    var code='APV-'+b64enc(JSON.stringify({id:D.id,ok:!!ok,note:(document.getElementById('nt')||{}).value||'',at:new Date().toISOString()}));
+    var msg='رد على أمر شغل '+D.n+': '+(ok?'موافق':'مش موافق');
+    box.innerHTML='<div class="done">'+(ok?'<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" style=\"vertical-align:-3px\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> تم تسجيل موافقتك':'تم تسجيل رفضك')+'</div>'+
+      '<div class="card"><div class="kv"><span class="k">أمر الشغل</span><span class="v">'+esc(D.n)+'</span></div>'+
+      '<div style="font-weight:800;margin:10px 0 4px">ابعت الكود ده للمحل على واتساب</div>'+
+      '<div class="code" id="cd">'+esc(code)+'</div>'+
+      '<button class="btn ok" id="wa">ابعته على واتساب</button>'+
+      '<button class="btn no" id="cp">انسخ الكود</button>'+
+      '<div class="note">المحل هيلزق الكود في التطبيق فتظهر الموافقة عنده.</div></div>';
+    document.getElementById('wa').onclick=function(){
+      var ph=String(D.ph||'').replace(/[^0-9]/g,'');
+      var url='https://wa.me/'+(ph?(ph.indexOf('20')===0?ph:'20'+ph.replace(/^0/,'')):'')+'?text='+encodeURIComponent(msg+'\n'+code);
+      location.href=url;
+    };
+    document.getElementById('cp').onclick=function(){
+      var t=document.getElementById('cd').textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){document.getElementById('cp').textContent='اتنسخ ';}).catch(function(){});}
+    };
+  }
+  document.getElementById('yes').onclick=function(){send(true);};
+  document.getElementById('no').onclick=function(){send(false);};
+}
+</script>
+</body>
+</html>
