@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/bags.jpg',
-  cats: [
-    { k: 'hand', label: 'شنط حريمي', img: '../../assets/cat/bags/hand.jpg' },
-    { k: 'wallets', label: 'محافظ', img: '../../assets/cat/bags/wallets.jpg' },
-    { k: 'travel', label: 'شنط سفر', img: '../../assets/cat/bags/travel.jpg' },
-    { k: 'shoulder', label: 'شنط كتف', img: '../../assets/cat/bags/shoulder.jpg' },
-    { k: 'cards', label: 'كروت وأكياس', img: '../../assets/cat/bags/cards.jpg' },
-  ],
  "slug": "bags",
  "name": "Omnex Bags",
  "demoName": "شنط الأمانة",
@@ -77,6 +69,50 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "size",
+    "label": "المقاس",
+    "type": "select",
+    "options": [
+     "صغير",
+     "وسط",
+     "كبير",
+     "لاب توب"
+    ]
+   },
+   {
+    "k": "brand",
+    "label": "الماركة",
+    "type": "text"
+   },
+   {
+    "k": "sku",
+    "label": "كود الصنف (SKU)",
+    "type": "text"
+   },
+   {
+    "k": "capacity",
+    "label": "السعة (لتر)",
+    "type": "num"
+   },
+   {
+    "k": "collection",
+    "label": "الكولكشن",
+    "type": "select",
+    "options": [
+     "كلاسيك",
+     "صيفي",
+     "مدرسة",
+     "سفر",
+     "رسمي"
+    ]
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
    }
   ]
  },
@@ -90,7 +126,13 @@ window.DOMAIN = {
     "cost": 850,
     "qty": 12,
     "min": 4,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "size": "وسط",
+    "collection": "كلاسيك",
+    "capacity": 8,
+    "sku": "BG-101",
+    "brand": "",
+    "wholesale": 1000
    },
    {
     "name": "شنطة يد سهرة",
@@ -100,7 +142,13 @@ window.DOMAIN = {
     "cost": 520,
     "qty": 18,
     "min": 5,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "size": "كبير",
+    "collection": "كلاسيك",
+    "capacity": 12,
+    "sku": "BG-102",
+    "brand": "",
+    "wholesale": 624
    },
    {
     "name": "توتة كبيرة",
@@ -110,7 +158,13 @@ window.DOMAIN = {
     "cost": 280,
     "qty": 26,
     "min": 8,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "size": "صغير",
+    "collection": "صيفي",
+    "capacity": 3,
+    "sku": "BG-103",
+    "brand": "",
+    "wholesale": 360
    },
    {
     "name": "شنطة ظهر",
@@ -120,7 +174,13 @@ window.DOMAIN = {
     "cost": 690,
     "qty": 9,
     "min": 3,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "size": "وسط",
+    "collection": "رسمي",
+    "capacity": 6,
+    "sku": "BG-104",
+    "brand": "",
+    "wholesale": 784
    },
    {
     "name": "كروس صغيرة",
@@ -130,7 +190,13 @@ window.DOMAIN = {
     "cost": 340,
     "qty": 20,
     "min": 6,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "size": "كبير",
+    "collection": "صيفي",
+    "capacity": 10,
+    "sku": "BG-105",
+    "brand": "",
+    "wholesale": 416
    }
   ],
   "sales": [
@@ -205,6 +271,28 @@ window.DOMAIN = {
      "diff": 0,
      "daysAgo": 3
     }
+   ],
+   "collections": [
+    {
+     "name": "كلاسيك جلد",
+     "season": "طول السنة",
+     "note": "أعلى مبيعًا"
+    },
+    {
+     "name": "صيفي قماش",
+     "season": "صيف ٢٠٢٧",
+     "note": "ألوان فاتحة"
+    },
+    {
+     "name": "مدرسة",
+     "season": "سبتمبر",
+     "note": "مقاسات كبيرة"
+    },
+    {
+     "name": "سفر",
+     "season": "طول السنة",
+     "note": "مع جيوب لاب توب"
+    }
    ]
   }
  },
@@ -238,10 +326,64 @@ window.DOMAIN = {
      "k": "note",
      "label": "الموديل",
      "type": "text"
+    },
+    {
+     "k": "color",
+     "label": "اللون المطلوب",
+     "type": "text"
+    },
+    {
+     "k": "gift",
+     "label": "تغليف هدية",
+     "type": "select",
+     "options": [
+      "بدون",
+      "بوكس",
+      "شنطة هدية"
+     ]
     }
    ],
    "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "quick": [
+    {
+     "label": "تغليف هدية",
+     "price": 50,
+     "issue": "تغليف هدية"
+    },
+    {
+     "label": "تعديل شنطة",
+     "price": 120,
+     "issue": "تعديل"
+    }
+   ]
+  },
+  {
+   "k": "collections",
+   "t": "list",
+   "label": "الكولكشنات",
+   "short": "كولكشن",
+   "one": "كولكشن",
+   "title": "name",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الكولكشن",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "season",
+     "label": "الموسم",
+     "type": "text"
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
