@@ -92,12 +92,12 @@ function renderHome() {
     h += '<div class="sec"><div class="sec-head"><h2>محتاج شغل النهاردة</h2></div>';
     if (pending) {
       h += '<div class="card"><div class="list-row" style="border:0;padding:0;background:none" id="alert-pending">'
-        + '<span class="av">📝</span><span class="grow"><span class="nm">' + ar(pending) + ' امتحان مستني رصد</span>'
+        + '<span class="av">!</span><span class="grow"><span class="nm">' + ar(pending) + ' امتحان مستني رصد</span>'
         + '<span class="sub">افتح الكنترول ورصد الدرجات</span></span><span class="end">›</span></div></div>';
     }
     if (weak.length) {
       h += '<div class="card"><div class="list-row" style="border:0;padding:0;background:none" id="alert-weak">'
-        + '<span class="av">⚠️</span><span class="grow"><span class="nm">' + ar(weak.length) + ' طالب محتاج متابعة</span>'
+        + '<span class="av">؟</span><span class="grow"><span class="nm">' + ar(weak.length) + ' طالب محتاج متابعة</span>'
         + '<span class="sub">' + esc(weak.slice(0, 3).map(function (w) { return w.s.name.split(' ')[0]; }).join(' · ')) + '</span></span><span class="end">›</span></div></div>';
     }
     if (!pending && !weak.length) h += '<div class="card empty">كل حاجة متظبطة النهاردة 👌</div>';
@@ -107,7 +107,7 @@ function renderHome() {
   h += '<div class="sec"><div class="sec-head"><h2>فصول المدرسة</h2><span class="hint">' + ar(DB.classes.length) + ' فصل</span></div><div class="card tight">';
   visibleClasses().forEach(function (c) {
     var studs = classStudents(c.id);
-    h += '<button class="list-row" data-class="' + c.id + '"><span class="av">' + ar(c.name.replace(/[^\d]/g, '')) + '</span>'
+    h += '<button class="list-row" data-class="' + c.id + '"><span class="av">' + esc((c.name.split('/')[1] || 'ف').trim()) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(c.name) + '</span>'
       + '<span class="sub">' + ar(studs.length) + ' طالب · ' + esc(c.room) + ' · ' + esc(c.teacher) + '</span></span>'
       + '<span class="end">' + pct(classAvg(c.id, DB.school.term)) + '</span></button>';
