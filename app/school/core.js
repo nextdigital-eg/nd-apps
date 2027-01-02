@@ -22,7 +22,7 @@ function money(v) {
   if (Math.abs(n - Math.round(n)) < 0.005) n = Math.round(n);
   var s = (Math.abs(n - Math.round(n)) < 0.005 ? String(Math.round(n)) : n.toFixed(2));
   var parts = s.split('.');
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return ar(parts.join('٫')) + ' جنيه';
 }
 function monthArFull(m) {
@@ -107,7 +107,7 @@ function unitDef(unit) { return 'ال' + unitForms(unit)[0]; }
 
 function numAr(v) {
   var n = Math.round(num(v));
-  return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+  return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
 }
 function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
