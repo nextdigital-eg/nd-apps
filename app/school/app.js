@@ -71,11 +71,19 @@ function render() {
   else if (route === 'settings') renderSettings();
 }
 
+function examWait(n) {
+  var v = Math.abs(Math.round(num(n)));
+  if (v === 1) return 'امتحان مستني رصد';
+  if (v === 2) return 'امتحانين مستنيين رصد';
+  if (v >= 3 && v <= 10) return 'امتحانات مستنية رصد';
+  return 'امتحان مستني رصد';
+}
+
 function renderTop(route) {
   var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = roleName(role());
   var sub = route === 'home'
-    ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + ' · ' + rn
+    ? ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + ' · ' + rn
     : esc(names[route] || '') + ' · ' + rn;
   var h = '<div class="row-between"><div>'
     + '<h1>' + esc(DB.school.name) + '</h1>'
@@ -140,7 +148,7 @@ function renderHome() {
   var h = '<div class="sec"><div class="stat-grid">'
     + stat('الطلبة', ar(DB.students.length))
     + stat('الفصول', ar(DB.classes.length))
-    + stat('امتحانات اترصدت', ar(done))
+    + stat('امتحانات اكتمل رصدها', ar(done), 'من ' + ar(DB.exams.filter(function (e) { return e.term === DB.school.term; }).length))
     + stat('متوسط المدرسة', pct(avgAll))
     + '</div></div>';
   if (role() === 'admin' || role() === 'accountant') {
@@ -154,7 +162,7 @@ function renderHome() {
     h += '<div class="sec"><div class="sec-head"><h2>محتاج شغل النهاردة</h2></div>';
     if (pending) {
       h += '<div class="card"><div class="list-row" style="border:0;padding:0;background:none" id="alert-pending">'
-        + '<span class="av">!</span><span class="grow"><span class="nm">' + ar(pending) + ' امتحان مستني رصد</span>'
+        + '<span class="av">!</span><span class="grow"><span class="nm">' + ar(pending) + ' ' + examWait(pending) + '</span>'
         + '<span class="sub">افتح الكنترول ورصد الدرجات</span></span><span class="end">›</span></div></div>';
     }
     if (weak.length) {

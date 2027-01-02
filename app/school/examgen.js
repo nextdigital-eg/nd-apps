@@ -7,6 +7,12 @@ function qLevelName(l) { return ({ easy: 'سهل', medium: 'متوسط', hard: '
 function qTypeName(t) { return ({ mcq: 'اختيار من متعدد', tf: 'صح أو غلط', short: 'إجابة قصيرة' })[t] || t; }
 function qLevelMarks(l) { return ({ easy: 1, medium: 2, hard: 3 })[l] || 1; }
 function bank(subjectId) { return (DB.qbank || []).filter(function (q) { return !subjectId || q.subject === subjectId; }); }
+function bankUnits(subjectId) {
+  var out = [];
+  bank(subjectId).forEach(function (q) { if (out.indexOf(q.unit) < 0) out.push(q.unit); });
+  return out;
+}
+function bankPool(subjectId, unit) { return bank(subjectId).filter(function (q) { return !unit || q.unit === unit; }); }
 function genExams() { return DB.genExams || []; }
 function genById(id) { return genExams().filter(function (e) { return e.id === id; })[0] || null; }
 function genTotal(ex) { return (ex.questions || []).reduce(function (a, q) { return a + (q.marks || 0); }, 0); }
@@ -70,7 +76,7 @@ function renderExamGen() {
       h += '<button class="list-row" data-gen-open="' + e.id + '">'
         + '<span class="av">' + ar(subj(e.subject).name.slice(0, 2)) + '</span>'
         + '<span class="grow"><span class="nm">' + esc(e.title) + '</span>'
-        + '<span class="sub">' + esc(cls(e.classId).name) + ' · ' + qtyAr((e.questions || []).length, 'سؤال')
+        + '<span class="sub">' + esc(cls(e.classId).name) + (e.unit ? ' · ' + esc(e.unit) : '') + ' · ' + qtyAr((e.questions || []).length, 'سؤال')
         + ' · من ' + ar(genTotal(e)) + ' · ' + ar(e.minutes) + ' دقيقة'
         + (at ? ' · اتحل ' + ar(at) + '/' + ar(classStudents(e.classId).length) : '') + '</span></span>'
         + '<span class="end"><span class="tag mut">ورقة</span></span></button>';
@@ -138,6 +144,7 @@ function genNewSheet() {
     + '<div class="field"><label>المادة</label><select id="g-sub">'
     + DB.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === GEN.subjectId ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('')
     + '</select></div>'
+    + '<div class="field"><label>الوحدة</label><select id="g-unit"></select></div>'
     + '<div class="field"><label>عنوان الورقة</label><input id="g-title" value="امتحان مولّد"></div>'
     + '<div class="field"><label>عدد الأسئلة</label><input id="g-n" inputmode="numeric" value="10"></div>'
     + '<div class="field"><label>المدة (دقيقة)</label><input id="g-min" inputmode="numeric" value="45"></div>'
@@ -146,21 +153,29 @@ function genNewSheet() {
     + '<button class="btn primary block" id="g-go" style="margin-top:10px">ولّد الورقة</button>';
   sheet(h);
   arDateUI($('#sheet'));
+  function fillUnits() {
+    var sel = $('#g-unit'), sub = $('#g-sub').value;
+    sel.innerHTML = '<option value="">كل الوحدات</option>' + bankUnits(sub).map(function (u) {
+      return '<option value="' + esc(u) + '">' + esc(u) + ' (' + ar(bankPool(sub, u).length) + ')</option>';
+    }).join('');
+  }
+  fillUnits();
   function preview() {
     var n = Math.max(3, Math.min(30, num($('#g-n').value) || 10));
     var mix = genMix(n);
-    var pool = bank($('#g-sub').value);
+    var pool = bankPool($('#g-sub').value, $('#g-unit').value);
     var marks = mix.easy * 1 + mix.medium * 2 + mix.hard * 3;
     $('#g-preview').innerHTML = 'التوزيع: ' + ar(mix.easy) + ' سهل · ' + ar(mix.medium) + ' متوسط · ' + ar(mix.hard) + ' صعب'
-      + ' — الدرجة الكلية ' + ar(marks) + ' — البنك فيه ' + qtyAr(pool.length, 'سؤال') + ' للمادة دي.';
+      + ' — الدرجة الكلية ' + ar(marks) + ' — ' + ($('#g-unit').value ? 'الوحدة دي فيها ' : 'البنك فيه ') + qtyAr(pool.length, 'سؤال') + '.';
   }
-  ['#g-n', '#g-sub'].forEach(function (s) { $(s).oninput = preview; $(s).onchange = preview; });
+  ['#g-n', '#g-unit'].forEach(function (s) { $(s).oninput = preview; $(s).onchange = preview; });
+  $('#g-sub').onchange = function () { fillUnits(); preview(); };
   preview();
   $('#g-go').onclick = function () {
     var sub = $('#g-sub').value, n = Math.max(3, Math.min(30, num($('#g-n').value) || 10));
     var ex = generateExam({
       classId: $('#g-cls').value, subject: sub, title: ($('#g-title').value.trim() && $('#g-title').value.trim() !== 'امتحان مولّد') ? $('#g-title').value.trim() : ('امتحان مولّد — ' + subj(sub).name),
-      n: n, minutes: Math.max(10, num($('#g-min').value) || 45), date: $('#g-date').value || new Date().toISOString().slice(0, 10)
+      n: n, unit: $('#g-unit').value, minutes: Math.max(10, num($('#g-min').value) || 45), date: $('#g-date').value || new Date().toISOString().slice(0, 10)
     });
     if (!ex) return;
     closeSheet();
@@ -170,7 +185,7 @@ function genNewSheet() {
 }
 function generateExam(o) {
   var mix = genMix(o.n);
-  var pool = bank(o.subject);
+  var pool = bankPool(o.subject, o.unit);
   var picked = [];
   ['easy', 'medium', 'hard'].forEach(function (lv) {
     var want = mix[lv];
@@ -181,13 +196,13 @@ function generateExam(o) {
   if (picked.length < o.n) {
     shuffle(pool.filter(function (q) { return picked.indexOf(q) < 0; })).slice(0, o.n - picked.length).forEach(function (q) { picked.push(q); });
   }
-  if (!picked.length) { toast('البنك مفيهوش أسئلة للمادة دي'); return null; }
+  if (!picked.length) { toast(o.unit ? 'الوحدة دي مفيهاش أسئلة في البنك' : 'البنك مفيهوش أسئلة للمادة دي'); return null; }
   picked = shuffle(picked).slice(0, o.n);
   var id = 'gx-' + Date.now().toString(36);
   var examRowId = 'e-' + Date.now().toString(36);
   var ex = {
     id: id, examRowId: examRowId, classId: o.classId, subject: o.subject, term: DB.school.term,
-    title: o.title, date: o.date, minutes: o.minutes, createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    title: o.title, unit: o.unit || '', date: o.date, minutes: o.minutes, createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
     createdBy: (currentUser() || {}).name || '',
     questions: picked.map(function (q) { return { qid: q.id, marks: qLevelMarks(q.level), level: q.level, type: q.type }; })
   };
@@ -207,7 +222,7 @@ function openGen(id, withKey) {
 function paperBody(ex, withKey) {
   var subs = subj(ex.subject).name;
   var head = '<div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
-    + '<div class="s">امتحان ' + esc(subs) + ' — ' + esc(cls(ex.classId).name) + ' — ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني')
+    + '<div class="s">امتحان ' + esc(subs) + (ex.unit ? ' (' + esc(ex.unit) + ')' : '') + ' — ' + esc(cls(ex.classId).name) + ' — ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني')
     + ' — ' + fullDateAr(ex.date) + '</div>'
     + '<div class="s">الزمن: ' + ar(ex.minutes) + ' دقيقة · الدرجة الكلية: ' + ar(genTotal(ex)) + '</div></div></div>';
   var st = '<div class="paper-id">الاسم: ................................................ &nbsp; الصف: ' + esc(cls(ex.classId).name.replace(/^الصف\s+/, '')) + ' &nbsp; التاريخ: ' + fullDateAr(ex.date) + '</div>';
