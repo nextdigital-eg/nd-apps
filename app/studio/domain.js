@@ -65,6 +65,49 @@ window.DOMAIN = {
     "label": "قيمة الحجز",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "duration",
+    "label": "مدة الجلسة",
+    "type": "select",
+    "options": [
+     "ساعة",
+     "ساعتين",
+     "نص يوم",
+     "يوم كامل"
+    ]
+   },
+   {
+    "k": "photos",
+    "label": "عدد الصور المسلّمة",
+    "type": "num"
+   },
+   {
+    "k": "place",
+    "label": "مكان التصوير",
+    "type": "select",
+    "options": [
+     "استوديو ١",
+     "استوديو ٢",
+     "خارجي",
+     "مكان العميل"
+    ]
+   },
+   {
+    "k": "delivery",
+    "label": "طريقة التسليم",
+    "type": "select",
+    "options": [
+     "رابط أونلاين",
+     "فلاشة",
+     "ألبوم مطبوع"
+    ]
+   },
+   {
+    "k": "deposit",
+    "label": "العربون",
+    "type": "num",
+    "money": true
    }
   ]
  },
@@ -75,35 +118,60 @@ window.DOMAIN = {
     "phone": "01011223344",
     "address": "بورتريه",
     "size": "السبت ٤ م",
-    "total": 1800
+    "total": 1800,
+    "duration": "ساعة",
+    "photos": 10,
+    "place": "استوديو ١",
+    "delivery": "رابط أونلاين",
+    "deposit": 600
    },
    {
     "name": "أحمد ومريم",
     "phone": "01122334455",
     "address": "عرس",
     "size": "الجمعة ٦ م",
-    "total": 9500
+    "total": 9500,
+    "duration": "يوم كامل",
+    "photos": 300,
+    "place": "خارجي",
+    "delivery": "ألبوم مطبوع",
+    "deposit": 3000
    },
    {
     "name": "براند حلا",
     "phone": "01233445566",
     "address": "منتجات",
     "size": "الأحد ١١ ص",
-    "total": 3200
+    "total": 3200,
+    "duration": "ساعتين",
+    "photos": 20,
+    "place": "استوديو ٢",
+    "delivery": "رابط أونلاين",
+    "deposit": 1000
    },
    {
     "name": "سلمى فؤاد",
     "phone": "01099887766",
     "address": "فاشون",
     "size": "التلات ٢ م",
-    "total": 2500
+    "total": 2500,
+    "duration": "ساعة",
+    "photos": 15,
+    "place": "استوديو ١",
+    "delivery": "فلاشة",
+    "deposit": 800
    },
    {
     "name": "شركة ريف",
     "phone": "01155667788",
     "address": "فيديو",
     "size": "الخميس ١٠ ص",
-    "total": 7200
+    "total": 7200,
+    "duration": "نص يوم",
+    "photos": 40,
+    "place": "مكان العميل",
+    "delivery": "فلاشة",
+    "deposit": 2500
    }
   ],
   "payments": [
@@ -186,12 +254,19 @@ window.DOMAIN = {
    ],
    "team": [
     {
-     "name": "مصور — كريم",
-     "phone": "01001112233"
+     "name": "كريم",
+     "phone": "01001112233",
+     "role": "مصور"
     },
     {
-     "name": "مصور — هدى",
-     "phone": "01199887766"
+     "name": "هدى",
+     "phone": "01199887766",
+     "role": "مصور"
+    },
+    {
+     "name": "سارة",
+     "phone": "01011229988",
+     "role": "مكياج"
     }
    ]
   }
@@ -240,6 +315,21 @@ window.DOMAIN = {
      "label": "تعديل صور",
      "price": 150,
      "issue": "تعديل صور"
+    },
+    {
+     "label": "مكياج",
+     "price": 700,
+     "issue": "مكياج"
+    },
+    {
+     "label": "تغيير خلفية",
+     "price": 250,
+     "issue": "تغيير خلفية"
+    },
+    {
+     "label": "ألبوم مطبوع",
+     "price": 1200,
+     "issue": "ألبوم"
     }
    ]
   },
@@ -291,6 +381,17 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "role",
+     "label": "الدور",
+     "type": "select",
+     "options": [
+      "مصور",
+      "مساعد",
+      "مكياج",
+      "مونتاج"
+     ]
     }
    ]
   }
