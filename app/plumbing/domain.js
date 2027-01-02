@@ -151,7 +151,7 @@ window.DOMAIN = {
     "name": "شريط تفلون",
     "price": 15,
     "cost": 6,
-    "qty": 0,
+    "qty": 60,
     "min": 20
    }
   ],
