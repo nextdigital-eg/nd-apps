@@ -52,7 +52,8 @@ function sxFieldLabel(k) {
 }
 function sxE(x) { var s = String(x == null ? '' : x); if (typeof arText === 'function') s = arText(s); return (typeof esc === 'function' ? esc(s) : s); }
 function sxN(x) { var n = Number(x); if (isFinite(n)) return n; return (typeof num === 'function' ? (Number(num(x)) || 0) : 0); }
-function sxM(n) { n = sxN(n); return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
+/* sxM = فلوس: أرقام لاتينية (٥ بتترسم دايرة زي ٠ في الأرقام الهندية) */
+function sxM(n) { n = sxN(n); var v = Math.round(n); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function sxA(n) { return (typeof arNum === 'function' ? arNum(n) : String(n)); }
 function sxPc(n) { return sxA(Math.round(sxN(n))) + '%'; }
 function sxStat(k, v) { return '<div class="stat"><div class="k">' + sxE(k) + '</div><div class="v mono">' + v + '</div></div>'; }
