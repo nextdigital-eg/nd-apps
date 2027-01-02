@@ -417,3 +417,6 @@ body.en .sec-head h2 { font-size: 15px; }
 .sc-l b{font-size:12px;color:var(--muted);font-weight:700}
 .sc-l span{font-size:15px;font-weight:800;color:var(--ink)}
 .sc-b{background:var(--brand);color:#17120b;font-weight:800;font-size:13px;padding:10px 14px;border-radius:11px;text-decoration:none;white-space:nowrap}
+
+/* الهوية النحاسية تتفرض على أي لون جاي من الدومين */
+:root, html[data-theme="light"], html[data-theme="dark"]{--brand:#c8873f !important;--brand-d:#e6b070 !important;--brand-soft:#2a2016 !important}
