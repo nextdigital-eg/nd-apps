@@ -436,5 +436,32 @@ window.DOMAIN = {
  "tabs": [
   "orders",
   "purchases"
+ ],
+ "cats": [
+  {
+   "k": "women",
+   "label": "شنط حريمي",
+   "img": "../../assets/cat/bags/women.jpg"
+  },
+  {
+   "k": "men",
+   "label": "شنط رجالي",
+   "img": "../../assets/cat/bags/men.jpg"
+  },
+  {
+   "k": "back",
+   "label": "شنط ظهر",
+   "img": "../../assets/cat/bags/back.jpg"
+  },
+  {
+   "k": "travel",
+   "label": "شنط سفر",
+   "img": "../../assets/cat/bags/travel.jpg"
+  },
+  {
+   "k": "display",
+   "label": "المعروضات",
+   "img": "../../assets/cat/bags/display.jpg"
+  }
  ]
 };
