@@ -104,7 +104,7 @@ window.DOMAIN = {
    {
     "name": "شيماء السيد",
     "phone": "01099887766",
-    "service": "نقل شقة 3 غرف",
+    "service": "نقل شقة ٣ غرف",
     "total": 3200
    },
    {
@@ -184,13 +184,13 @@ window.DOMAIN = {
    ],
    "fleet": [
     {
-     "name": "جامبو 1",
+     "name": "جامبو ١",
      "plate": "أ ب ج 456",
      "driver": "صابر",
      "capacity": 8
     },
     {
-     "name": "جامبو 2",
+     "name": "جامبو ٢",
      "plate": "د هـ و 789",
      "driver": "رجب",
      "capacity": 10

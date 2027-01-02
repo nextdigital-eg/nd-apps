@@ -92,7 +92,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بلاستيك أبيض 9 لتر",
+    "name": "بلاستيك أبيض ٩ لتر",
     "price": 480,
     "cost": 380,
     "qty": 20,
@@ -113,7 +113,7 @@ window.DOMAIN = {
     "min": 3
    },
    {
-    "name": "معجون سيلر 10 كيلو",
+    "name": "معجون سيلر ١٠ كيلو",
     "price": 320,
     "cost": 240,
     "qty": 15,
@@ -127,7 +127,7 @@ window.DOMAIN = {
     "min": 12
    },
    {
-    "name": "فرشاة 4 بوصة",
+    "name": "فرشاة ٤ بوصة",
     "price": 60,
     "cost": 30,
     "qty": 35,
@@ -148,7 +148,7 @@ window.DOMAIN = {
     "min": 15
    },
    {
-    "name": "تنر 1 لتر",
+    "name": "تنر ١ لتر",
     "price": 120,
     "cost": 85,
     "qty": 0,
@@ -233,7 +233,7 @@ window.DOMAIN = {
    ],
    "calc": [
     {
-     "name": "شقة 120 متر",
+     "name": "شقة ١٢٠ متر",
      "area": 120,
      "coats": 2,
      "liters": 60,

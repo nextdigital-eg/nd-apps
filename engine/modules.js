@@ -88,6 +88,8 @@ function mfields(m) { return m.fields || []; }
 function mtitle(m, r) {
   if (!r) return 'بدون اسم';
   var v = r[m.title];
+  /* المعرّفات الداخلية (rc-… · sl-…) مش أسماء — لو حقل العنوان فيه معرّف، نكمل لاسم حقيقي */
+  if (/^(rc|sl|fb|py|br|unit|u)-/i.test(String(v == null ? '' : v).trim())) v = '';
   if (v === undefined || v === null || String(v).trim() === '') {
     /* احتياطي: أول حقل نصي فيه قيمة، وبعده رقم المستند — عشان مايطلعش سطر «بدون اسم» */
     var fs2 = m.fields || [];
@@ -95,7 +97,8 @@ function mtitle(m, r) {
       var f = fs2[i], x = r[f.k];
       /* ما ناخدش معرّف داخلي (rc-… / sl-…) كلقب للمستند — بيطلع لاتيني في ورقة عربية */
       if (/^(rc|sl|fb|py|br)-/.test(String(x || ''))) continue;
-      if ((f.type === 'text' || f.type === 'tel' || !f.type) && x !== undefined && x !== null && String(x).trim() !== '') { v = x; break; }
+      if (f.type === 'ref' && x) { try { var rl = refLabel(f, x); if (rl && !/^(rc|sl|fb|py|br)-/i.test(String(rl))) { v = rl; break; } } catch (e0) { } }
+      if ((f.type === 'text' || f.type === 'tel' || !f.type) && x !== undefined && x !== null && String(x).trim() !== '' && !/^(rc|sl|fb|py|br)-/i.test(String(x))) { v = x; break; }
     }
     if (v === undefined || v === null || String(v).trim() === '') {
       var dd = m.date ? r[m.date] : '';

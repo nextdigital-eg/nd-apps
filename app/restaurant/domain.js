@@ -167,7 +167,7 @@ window.DOMAIN = {
     "min": 8
    },
    {
-    "name": "مياه 600 مل",
+    "name": "مياه ٦٠٠ مل",
     "img": "../../assets/food/restaurant/water.jpg",
     "price": 10,
     "cost": 5,
@@ -239,25 +239,25 @@ window.DOMAIN = {
   "mods": {
    "tables": [
     {
-     "name": "طاولة 1",
+     "name": "طاولة ١",
      "seats": 4,
      "zone": "داخلي",
      "status": "مشغولة"
     },
     {
-     "name": "طاولة 2",
+     "name": "طاولة ٢",
      "seats": 4,
      "zone": "داخلي",
      "status": "فاضية"
     },
     {
-     "name": "طاولة 3",
+     "name": "طاولة ٣",
      "seats": 6,
      "zone": "خارجي",
      "status": "محجوزة"
     },
     {
-     "name": "طاولة 4",
+     "name": "طاولة ٤",
      "seats": 2,
      "zone": "خارجي",
      "status": "فاضية"

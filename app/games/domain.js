@@ -207,7 +207,7 @@ window.DOMAIN = {
    "warranty": [
     {
      "r": 0,
-     "device": "بلايستيشن 5",
+     "device": "بلايستيشن ٥",
      "serial": "88112",
      "until": "2027-02-01",
      "agent": "سوني مصر",
@@ -249,7 +249,7 @@ window.DOMAIN = {
     {
      "cname": "أ. كريم",
      "cphone": "01122336644",
-     "device": "بلايستيشن 4",
+     "device": "بلايستيشن ٤",
      "serial": "1120",
      "fault": "بيتسخن ويقفل",
      "tech": "مصطفى",
