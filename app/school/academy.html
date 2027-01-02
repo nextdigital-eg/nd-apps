@@ -46,6 +46,13 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
   }
   var ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return ARD[+d]; }); }
+  function studentsWord(n) {
+    n = Number(n) || 0;
+    if (n === 1) return 'طالب واحد';
+    if (n === 2) return 'طالبان';
+    if (n >= 3 && n <= 10) return 'طلاب';
+    return 'طالب';
+  }
   function decode(str) {
     try {
       var b = str.replace(/-/g, '+').replace(/_/g, '/');
@@ -79,7 +86,7 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
   if (!d.k || !d.k.length) h += '<div class="empty">لسه مفيش كورسات منشورة</div>';
   (d.k || []).forEach(function (k) {
     h += '<div class="course"><div class="ic">' + esc((k.t || '').slice(0, 2)) + '</div>'
-      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + ar(k.n) + ' طالب' : '') + '</div></div>'
+      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + ar(k.n) + ' ' + studentsWord(k.n) : '') + '</div></div>'
       + '<div class="p">' + (k.p ? ar(k.p) + ' جنيه' : '') + '</div></div>';
   });
   h += '</div>';

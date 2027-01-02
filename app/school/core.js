@@ -29,9 +29,12 @@ function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
   var s = normDigits(v).replace(/\D/g, '');
-  if (s.length === 11) return s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
-  return s;
+  var out = s;
+  if (s.length === 11) out = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  /* عزل LTR عشان الرقم مايتقلبش في نص عربي */
+  return '\u2066' + out + '\u2069';
 }
+function phoneIn(v) { return phone(v).replace(/[\u2066\u2069]/g, ''); }
 function phoneHref(v) { return 'tel:+2' + normDigits(v).replace(/\D/g, ''); }
 function waHref(v, txt) {
   var p = normDigits(v).replace(/\D/g, '');

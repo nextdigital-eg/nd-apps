@@ -224,7 +224,7 @@ function renderSettings() {
   h += '<div class="sec"><div class="sec-head"><h2>بيانات المدرسة</h2></div><div class="card">'
     + '<div class="field"><label>اسم المدرسة</label><input id="sc-name" value="' + esc(DB.school.name) + '"></div>'
     + '<div class="field"><label>المدير</label><input id="sc-pr" value="' + esc(DB.school.principal) + '"></div>'
-    + '<div class="field"><label>تليفون المدرسة (لاتيني)</label><input id="sc-ph" inputmode="tel" value="' + phone(DB.school.phone) + '"></div>'
+    + '<div class="field"><label>تليفون المدرسة (لاتيني)</label><input id="sc-ph" inputmode="tel" value="' + phoneIn(DB.school.phone) + '"></div>'
     + '<button class="btn primary" id="sc-save">حفظ البيانات</button></div></div>';
 
   h += '<div class="sec"><div class="sec-head"><h2>النسخ والاسترجاع</h2></div><div class="card">'
