@@ -92,6 +92,21 @@ function permsSection() {
 
 var PERMS = { role: '' };
 
+/* عرض للقراءة بس — لغير المدير */
+function myPermsSection() {
+  var p = permsOf(role());
+  var tabsOn = PERM_TAB_LIST.filter(function (t) { return p.tabs.indexOf(t.id) >= 0; }).map(function (t) { return t.name; });
+  var actsOn = PERM_ACTIONS.filter(function (a) { return !!p[a.id]; }).map(function (a) { return a.name; });
+  var h = '<div class="sec"><div class="sec-head"><h2>صلاحياتي</h2><span class="tag mut">قراءة فقط</span></div><div class="card">'
+    + '<div class="sub" style="font-weight:800;margin-bottom:6px">الشاشات</div>'
+    + '<div class="chips wrap2" style="margin-bottom:12px">' + tabsOn.map(function (n) { return '<span class="chip">' + esc(n) + '</span>'; }).join('') + '</div>'
+    + '<div class="sub" style="font-weight:800;margin-bottom:6px">الأفعال</div>'
+    + (actsOn.length ? '<div class="chips wrap2">' + actsOn.map(function (n) { return '<span class="chip">' + esc(n) + '</span>'; }).join('') + '</div>'
+      : '<div class="empty">مفيش أفعال إدارية لدورك</div>')
+    + '<div class="note">تعديل الصلاحيات لمدير المدرسة بس.</div></div></div>';
+  return h;
+}
+
 function bindPerms() {
   $$('[data-perm-role]').forEach(function (b) {
     b.onclick = function () { PERMS.role = b.getAttribute('data-perm-role'); render(); };

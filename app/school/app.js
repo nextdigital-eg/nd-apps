@@ -263,7 +263,7 @@ function renderSettings() {
   var v = $('#view');
   var h = '<div class="sec"><div class="row-between" style="align-items:center"><div><div class="nm">' + esc((currentUser() || {}).name || '') + '</div><div class="sub">' + esc(roleName(role())) + '</div></div>'
     + (isDemo() ? '<span class="tag warn">وضع العرض</span>' : '<button class="btn sm soft" id="do-logout">خروج</button>') + '</div></div>';
-  h += permsSection();
+  h += isAdmin() ? permsSection() : myPermsSection();
   if (isAdmin()) h += usersSection();
   if (isDemo()) h += '<div class="sec"><div class="sec-head"><h2>تبديل الدور (وضع العرض)</h2><span class="tag warn">ديمو</span></div><div class="card">'
     + DB.roles.map(function (r) {
@@ -291,8 +291,7 @@ function renderSettings() {
     + '</div></div>';
   v.innerHTML = h;
 
-  bindPerms();
-  if (isAdmin()) bindUsers();
+  if (isAdmin()) { bindPerms(); bindUsers(); }
   if ($('#do-logout')) $('#do-logout').onclick = function () { logout(); };
   $$('[data-role]').forEach(function (b) {
     b.onclick = function () { setRole(b.getAttribute('data-role')); toast('اتحوّلت لـ' + b.textContent); render(); };
