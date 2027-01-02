@@ -1,14 +1,17 @@
 /* مصدر الأسعار الوحيد — السعر بيتغيّر من هنا وبس.
    أي صفحة بتعرض سعر أو بتبعت سعر في رسالة واتساب لازم تقرا من هنا.
    القرار النهائي (٢ يناير ٢٠٢٧): ٣٥٠ جنيه لكل تطبيق، مرة واحدة، مفيش اشتراك شهري.
-   (كان ٧٥٠ هنا قبل كده وده كان غلط — ٣٥٠ هو السعر المعتمد.)
+   (السعر القديم اتشال — ٣٥٠ هو السعر المعتمد.)
    لو احتاجنا سعر مختلف لتطبيق معيّن، بيتكتب هنا وبس — مش في صفحة. */
-window.ND_PRICES = {"currency": "جنيه", "def": 350, "apps": {}};
+window.ND_PRICES = {"currency": "جنيه", "def": 350, "apps": {"zozo-kitchen": 1500}};
 window.ND_price = function (slug) {
   var p = window.ND_PRICES || {}, k = String(slug || '').trim();
   if (p.apps && Object.prototype.hasOwnProperty.call(p.apps, k)) return p.apps[k];
   return p.def;
 };
+/* منتج منيو المطاعم (زوزو كيتشن) — السعر المعتمد ٢ يناير ٢٠٢٧:
+   ١٥٠٠ مرة واحدة + ٥٠٠ تجديد سنوي، أو ١٩٩ شهري بدون تأسيس. السعر القديم اتشال خلاص. */
+window.ND_MENU = { once: 1500, year: 500, month: 199 };
 window.ND_ar = function (n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 };
@@ -58,6 +61,11 @@ window.ND_apply = function (root) {
   for (i = 0; i < els.length; i++) {
     var el = els[i];
     el.textContent = ND_ar(ND_price(el.getAttribute('data-nd-price') || ''));
+  }
+  var menus = root.querySelectorAll('[data-nd-menu]');
+  for (i = 0; i < menus.length; i++) {
+    var mk = menus[i].getAttribute('data-nd-menu') || '';
+    if (window.ND_MENU && ND_MENU[mk] != null) menus[i].textContent = ND_ar(ND_MENU[mk]);
   }
   var links = root.querySelectorAll('a[href*="wa.me/' + ND_WA_NUMBER + '"]');
   for (i = 0; i < links.length; i++) {
