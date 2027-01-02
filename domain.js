@@ -1,11 +1,11 @@
 window.DOMAIN = {
- "slug": "autoparts",
- "name": "قطع غيار برو",
- "demoName": "قطع غيار الأمانة",
- "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
- "brand": "#0f766e",
- "brandDark": "#115e59",
- "brandSoft": "#ccfbf1",
+ "slug": "oils",
+ "name": "زيوت برو",
+ "demoName": "زيوت الأمانة",
+ "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
+ "brand": "#b45309",
+ "brandDark": "#92400e",
+ "brandSoft": "#fef3c7",
  "hero": "hero.jpg",
  "attendance": {
   "enabled": false
@@ -21,31 +21,31 @@ window.DOMAIN = {
   "enabled": true
  },
  "units": {
-  "one": "قطعة",
-  "two": "قطعتين",
-  "many": "قطع"
+  "one": "برميل",
+  "two": "برميلين",
+  "many": "براميل"
  },
  "record": {
   "key": "items",
-  "label": "قطع الغيار",
-  "one": "قطعة",
+  "label": "الزيوت والفلاتر",
+  "one": "صنف",
   "title": "name",
-  "sub": "car",
+  "sub": "grade",
   "fields": [
    {
     "k": "name",
-    "label": "اسم القطعة",
+    "label": "اسم الصنف",
     "type": "text",
     "req": true
    },
    {
-    "k": "car",
-    "label": "الموديل",
+    "k": "grade",
+    "label": "اللزوجة / المقاس",
     "type": "text"
    },
    {
-    "k": "oem",
-    "label": "الكود",
+    "k": "brand",
+    "label": "الماركة",
     "type": "text"
    },
    {
@@ -71,269 +71,257 @@ window.DOMAIN = {
     "type": "num"
    },
    {
-    "k": "kind",
-    "label": "نوع القطعة",
+    "k": "oiltype",
+    "label": "نوع الزيت",
     "type": "select",
     "options": [
-     "أصلي",
-     "بديل",
-     "استيراد"
+     "تخليقي كامل",
+     "نصف تخليقي",
+     "معدني"
     ]
    },
    {
-    "k": "warranty",
-    "label": "الضمان (شهور)",
+    "k": "api",
+    "label": "درجة الزيت",
+    "type": "text"
+   },
+   {
+    "k": "volume",
+    "label": "سعة العبوة",
+    "type": "select",
+    "options": [
+     "١ لتر",
+     "٤ لتر",
+     "٥ لتر",
+     "برميل ٢٠ لتر"
+    ]
+   },
+   {
+    "k": "usefor",
+    "label": "الاستخدام",
+    "type": "select",
+    "options": [
+     "موتور",
+     "فتيس",
+     "فرامل",
+     "هيدروليك"
+    ]
+   },
+   {
+    "k": "km",
+    "label": "يكفي كم كيلومتر",
     "type": "num"
-   },
-   {
-    "k": "wholesale",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "side",
-    "label": "ناحية التركيب",
-    "type": "select",
-    "options": [
-     "يمين",
-     "شمال",
-     "أمامي",
-     "خلفي",
-     "عام"
-    ]
    }
   ]
  },
  "seed": {
   "records": [
    {
+    "name": "زيت موبيل ١ — ٥ لتر",
+    "grade": "5W-30",
+    "brand": "موبيل",
+    "price": 1450,
+    "cost": 1150,
+    "qty": 18,
+    "min": 5,
+    "img": "i1.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN",
+    "volume": "٥ لتر",
+    "usefor": "موتور",
+    "km": 10000
+   },
+   {
+    "name": "زيت شل هيليكس — ٤ لتر",
+    "grade": "10W-40",
+    "brand": "شل",
+    "price": 980,
+    "cost": 760,
+    "qty": 24,
+    "min": 6,
+    "img": "i2.jpg",
+    "oiltype": "نصف تخليقي",
+    "api": "SL",
+    "volume": "٤ لتر",
+    "usefor": "موتور",
+    "km": 7000
+   },
+   {
+    "name": "زيت توتال — ٤ لتر",
+    "grade": "5W-40",
+    "brand": "توتال",
+    "price": 1120,
+    "cost": 880,
+    "qty": 12,
+    "min": 4,
+    "img": "i3.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN Plus",
+    "volume": "١ لتر",
+    "usefor": "موتور",
+    "km": 10000
+   },
+   {
     "name": "فلتر زيت كورولا",
-    "car": "تويوتا كورولا 2014-2019",
-    "oem": "90915-YZZE1",
+    "grade": "90915",
+    "brand": "تويوتا",
     "price": 180,
     "cost": 120,
     "qty": 40,
     "min": 10,
-    "img": "i1.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "يمين",
-    "wholesale": 153
+    "img": "i4.jpg",
+    "oiltype": "معدني",
+    "api": "SF",
+    "volume": "برميل ٢٠ لتر",
+    "usefor": "موتور",
+    "km": 5000
    },
    {
-    "name": "تيل فرامل أمامي",
-    "car": "هيونداي إلنترا",
-    "oem": "58101-2DA00",
-    "price": 650,
-    "cost": 480,
-    "qty": 14,
-    "min": 6,
-    "img": "i2.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "عام",
-    "wholesale": 552
-   },
-   {
-    "name": "بوجيهات (طقم)",
-    "car": "متعدد",
-    "oem": "BKR6E-11",
-    "price": 420,
-    "cost": 300,
+    "name": "فلتر هواء إلنترا",
+    "grade": "28113",
+    "brand": "هيونداي",
+    "price": 240,
+    "cost": 170,
     "qty": 22,
     "min": 8,
-    "img": "i3.jpg",
-    "kind": "استيراد",
-    "warranty": 3,
-    "side": "شمال",
-    "wholesale": 357
-   },
-   {
-    "name": "بطارية 70 أمبير",
-    "car": "متعدد",
-    "oem": "70AH",
-    "price": 2600,
-    "cost": 2150,
-    "qty": 7,
-    "min": 4,
-    "img": "i4.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "أمامي",
-    "wholesale": 2210
-   },
-   {
-    "name": "طلمبة بنزين",
-    "car": "فيات 128",
-    "oem": "FP-128",
-    "price": 900,
-    "cost": 700,
-    "qty": 5,
-    "min": 3,
     "img": "i5.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "خلفي",
-    "wholesale": 765
+    "oiltype": "تخليقي كامل",
+    "api": "ATF",
+    "volume": "١ لتر",
+    "usefor": "فتيس",
+    "km": 60000
    }
   ],
   "sales": [
    {
     "r": 0,
-    "qty": 3,
+    "qty": 2,
     "daysAgo": 1
    },
    {
     "r": 1,
-    "qty": 2,
+    "qty": 3,
     "daysAgo": 2
    },
    {
-    "r": 2,
+    "r": 3,
     "qty": 4,
-    "daysAgo": 4
+    "daysAgo": 3
    }
   ],
+  "payments": [],
+  "att": [],
   "mods": {
-   "orders": [
+   "change": [
     {
-     "cname": "ورشة الأمانة",
-     "cphone": "01099887766",
-     "items": "فلتر زيت + بوجيهات",
-     "car": "كورولا ٢٠١٧",
-     "status": "جديد",
-     "price": 600,
+     "cname": "محمد سيد",
+     "cphone": "01011223344",
+     "items": "تغيير زيت موبيل ٥ لتر + فلتر",
+     "car": "كورولا ٢٠١٨",
+     "status": "اتعمل",
+     "price": 1630,
      "daysAgo": 0
     },
     {
-     "cname": "عمرو ميكانيكا",
-     "cphone": "01155667788",
-     "items": "تيل فرامل أمامي",
-     "car": "إلنترا ٢٠٢٠",
-     "status": "اتجهز",
-     "price": 650,
-     "daysAgo": 1
+     "cname": "هدى كمال",
+     "cphone": "01122334455",
+     "items": "تغيير زيت شل ٤ لتر",
+     "car": "إلنترا ٢٠٢١",
+     "status": "شغال",
+     "price": 980,
+     "daysAgo": 0
     },
     {
-     "cname": "مركز الصفا",
-     "cphone": "01277889900",
-     "items": "بطارية ٧٠ أمبير",
-     "car": "سيراتو",
+     "cname": "تاكسي النور",
+     "cphone": "01233445566",
+     "items": "زيت + فلتر هواء",
+     "car": "لانوس",
      "status": "اتسلّم",
-     "price": 2600,
-     "daysAgo": 3
+     "price": 1220,
+     "daysAgo": 2
     }
    ],
    "purchases": [
     {
-     "name": "توريد فلاتر وبوجيهات",
-     "qty": 40,
-     "cost": 120,
+     "name": "توريد زيت 5W-30",
+     "qty": 12,
+     "cost": 1150,
      "status": "وصل",
-     "daysAgo": 2
+     "daysAgo": 1
     }
    ],
    "suppliers": [
     {
-     "name": "الأهرام لقطع الغيار",
-     "phone": "01098765432"
+     "name": "الشرق للزيوت",
+     "phone": "01099887766"
     },
     {
-     "name": "التقوى للتوريدات",
-     "phone": "01233445566"
+     "name": "موبيل مصر",
+     "phone": "01155667788"
     }
    ],
    "stocktake": [
     {
      "name": "جرد يناير",
      "items": 5,
-     "diff": -1,
-     "daysAgo": 4
-    }
-   ],
-   "requests": [
-    {
-     "cname": "ورشة الأمانة",
-     "cphone": "01011223344",
-     "items": "كمبروسر تكييف",
-     "part": "كمبروسر تكييف",
-     "oem": "88310-02340",
-     "car": "تويوتا كورولا ٢٠١٦",
-     "vin": "JTDBR32E40J012345",
-     "status": "اتكلم مع المورد",
-     "price": 4200,
-     "daysAgo": 1
-    },
-    {
-     "cname": "محمد سيد",
-     "cphone": "01122334455",
-     "items": "طرمبة بنزين",
-     "part": "طرمبة بنزين",
-     "oem": "23220-0T050",
-     "car": "كيا سيراتو ٢٠١٧",
-     "vin": "KNAFK41ABHK123456",
-     "status": "مطلوب",
-     "price": 2600,
-     "daysAgo": 0
-    },
-    {
-     "cname": "ورشة النور",
-     "cphone": "01233445566",
-     "items": "ردياتير",
-     "part": "ردياتير",
-     "oem": "16400-28650",
-     "car": "هيونداي إلنترا ٢٠١٥",
-     "vin": "KMHD35LH5FU234567",
-     "status": "وصل",
-     "price": 3100,
+     "diff": 0,
      "daysAgo": 3
     }
    ],
-   "returns": [
+   "procs": [
     {
-     "cname": "أحمد فتحي",
-     "cphone": "01099887766",
-     "items": "فلتر زيت",
-     "part": "فلتر زيت كورولا",
-     "reason": "المقاس مش مطابق",
-     "status": "اتقبل",
-     "price": 180,
-     "daysAgo": 2
+     "name": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "unit": "عربية"
     },
     {
-     "cname": "ورشة السلام",
-     "cphone": "01155667788",
-     "items": "تيل فرامل",
-     "part": "تيل فرامل أمامي",
-     "reason": "العميل غيّر رأيه",
-     "status": "اتفحص",
-     "price": 750,
-     "daysAgo": 1
+     "name": "باقة زيت + فلتر",
+     "price": 620,
+     "unit": "عربية"
+    },
+    {
+     "name": "فلتر زيت أصلي",
+     "price": 180,
+     "unit": "فلتر"
+    },
+    {
+     "name": "تغيير زيت فتيس",
+     "price": 600,
+     "unit": "عربية"
+    },
+    {
+     "name": "تغيير زيت فرامل",
+     "price": 250,
+     "unit": "عربية"
+    },
+    {
+     "name": "مصنعية تغيير زيت",
+     "price": 80,
+     "unit": "عربية"
     }
    ]
-  },
-  "payments": [],
-  "att": []
+  }
  },
  "mods": [
   {
-   "k": "orders",
+   "k": "change",
    "t": "flow",
-   "label": "طلبات الورش",
-   "one": "طلب",
+   "label": "تغيير زيت",
+   "one": "أمر تغيير",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "طلبات مفتوحة",
+   "kpiLabel": "أوامر مفتوحة",
    "statuses": [
     "جديد",
-    "اتجهز",
+    "شغال",
+    "اتعمل",
     "اتسلّم"
    ],
    "chips": [
     "n",
-    "b",
-    "g"
+    "y",
+    "g",
+    "b"
    ],
    "fields": [
     {
@@ -348,114 +336,77 @@ window.DOMAIN = {
     },
     {
      "k": "note",
-     "label": "القطعة",
-     "type": "text"
-    },
-    {
-     "k": "vin",
-     "label": "رقم الشاسيه",
+     "label": "الشغل",
      "type": "text"
     },
     {
      "k": "plate",
      "label": "رقم اللوحة",
      "type": "text"
+    },
+    {
+     "k": "km",
+     "label": "عداد الكيلومتر",
+     "type": "num"
+    },
+    {
+     "k": "nextkm",
+     "label": "التغيير القادم عند (كم)",
+     "type": "num"
     }
    ],
-   "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
-   "short": "الورش",
+   "deviceLabel": "العربية",
+   "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}",
+   "short": "تغيير زيت",
    "quick": [
     {
-     "label": "استبدال قطعة",
-     "price": 0,
-     "issue": "استبدال"
+     "label": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "issue": "باقة تغيير زيت"
     },
     {
-     "label": "طلب قطعة غير متوفرة",
-     "price": 0,
-     "issue": "طلب توريد"
+     "label": "فلتر زيت",
+     "price": 180,
+     "issue": "فلتر زيت"
+    },
+    {
+     "label": "تغيير زيت فتيس",
+     "price": 600,
+     "issue": "زيت فتيس"
+    },
+    {
+     "label": "تغيير زيت فرامل",
+     "price": 250,
+     "issue": "زيت فرامل"
     }
    ]
   },
   {
-   "k": "requests",
-   "t": "flow",
-   "label": "طلبات قطع",
-   "short": "طلبات",
-   "one": "طلب",
-   "statuses": [
-    "مطلوب",
-    "اتكلم مع المورد",
-    "وصل",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "b",
-    "g"
-   ],
+   "k": "procs",
+   "t": "part",
+   "label": "الباقات والأسعار",
+   "short": "باقات",
+   "one": "باقة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
    "fields": [
     {
-     "k": "unitId",
-     "label": "العميل",
-     "type": "ref"
+     "k": "name",
+     "label": "الخدمة",
+     "type": "text",
+     "req": true
     },
     {
-     "k": "part",
-     "label": "اسم القطعة",
-     "type": "text"
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
     },
     {
-     "k": "oem",
-     "label": "كود القطعة",
-     "type": "text"
-    },
-    {
-     "k": "car",
-     "label": "الموديل",
-     "type": "text"
-    },
-    {
-     "k": "vin",
-     "label": "رقم الشاسيه",
-     "type": "text"
-    }
-   ]
-  },
-  {
-   "k": "returns",
-   "t": "flow",
-   "label": "مرتجعات",
-   "short": "مرتجع",
-   "one": "مرتجع",
-   "statuses": [
-    "مطلوب",
-    "اتفحص",
-    "اتقبل",
-    "مرفوض"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "g",
-    "r"
-   ],
-   "fields": [
-    {
-     "k": "unitId",
-     "label": "العميل",
-     "type": "ref"
-    },
-    {
-     "k": "part",
-     "label": "القطعة",
-     "type": "text"
-    },
-    {
-     "k": "reason",
-     "label": "السبب",
+     "k": "unit",
+     "label": "الوحدة",
      "type": "text"
     }
    ]
@@ -509,7 +460,7 @@ window.DOMAIN = {
   }
  ],
  "tabs": [
-  "orders",
+  "change",
   "purchases"
  ]
 };
