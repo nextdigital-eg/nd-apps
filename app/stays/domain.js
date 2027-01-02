@@ -62,6 +62,36 @@ window.DOMAIN = {
     "k": "phone",
     "label": "موبايل المالك",
     "type": "tel"
+   },
+   {
+    "k": "amenities",
+    "label": "المرافق",
+    "type": "select",
+    "options": [
+     "مسبح",
+     "بحر",
+     "واي فاي",
+     "تكييف",
+     "مطبخ",
+     "جراج"
+    ]
+   },
+   {
+    "k": "cleanFee",
+    "label": "رسوم النظافة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "depositAmt",
+    "label": "تأمين الوحدة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "floor",
+    "label": "الدور",
+    "type": "text"
    }
   ]
  },
@@ -87,7 +117,11 @@ window.DOMAIN = {
     "capacity": 6,
     "price": 3500,
     "minNights": 2,
-    "phone": "01011223344"
+    "phone": "01011223344",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
    },
    {
     "name": "شاليه مارينا ٢",
@@ -96,7 +130,11 @@ window.DOMAIN = {
     "capacity": 8,
     "price": 4200,
     "minNights": 2,
-    "phone": "01011223344"
+    "phone": "01011223344",
+    "amenities": "مسبح",
+    "cleanFee": 250,
+    "depositAmt": 800,
+    "floor": "الثاني"
    },
    {
     "name": "شقة سيدي بشر",
@@ -105,7 +143,11 @@ window.DOMAIN = {
     "capacity": 4,
     "price": 1800,
     "minNights": 3,
-    "phone": "01122334455"
+    "phone": "01122334455",
+    "amenities": "واي فاي",
+    "cleanFee": 200,
+    "depositAmt": 500,
+    "floor": "الأرضي"
    },
    {
     "name": "استوديو العجمي",
@@ -114,7 +156,11 @@ window.DOMAIN = {
     "capacity": 2,
     "price": 1200,
     "minNights": 2,
-    "phone": "01233445566"
+    "phone": "01233445566",
+    "amenities": "تكييف",
+    "cleanFee": 350,
+    "depositAmt": 1200,
+    "floor": "الثالث"
    },
    {
     "name": "فيلا الساحل الشمالي",
@@ -123,7 +169,11 @@ window.DOMAIN = {
     "capacity": 12,
     "price": 9500,
     "minNights": 3,
-    "phone": "01099887766"
+    "phone": "01099887766",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
    },
    {
     "name": "غرفة فندق الأمل",
@@ -132,7 +182,11 @@ window.DOMAIN = {
     "capacity": 2,
     "price": 2200,
     "minNights": 1,
-    "phone": "01155667788"
+    "phone": "01155667788",
+    "amenities": "بحر",
+    "cleanFee": 300,
+    "depositAmt": 1000,
+    "floor": "الأول"
    }
   ],
   "payments": [
@@ -163,7 +217,9 @@ window.DOMAIN = {
      "source": "فيسبوك",
      "price": 10500,
      "status": "محجوز",
-     "daysAgo": 3
+     "daysAgo": 3,
+     "deposit": 800,
+     "note": "وصول بعد العصر"
     },
     {
      "name": "منى عبد الله",
@@ -175,7 +231,9 @@ window.DOMAIN = {
      "source": "واتساب",
      "price": 7200,
      "status": "عربون",
-     "daysAgo": 1
+     "daysAgo": 1,
+     "deposit": 1200,
+     "note": "عربية معاهم"
     },
     {
      "name": "كريم فؤاد",
@@ -187,7 +245,9 @@ window.DOMAIN = {
      "source": "توصية",
      "price": 38000,
      "status": "استفسار",
-     "daysAgo": 0
+     "daysAgo": 0,
+     "deposit": 600,
+     "note": "مطلوب سرير زيادة"
     },
     {
      "name": "سارة منير",
@@ -199,7 +259,9 @@ window.DOMAIN = {
      "source": "منصة",
      "price": 2400,
      "status": "دخل",
-     "daysAgo": 5
+     "daysAgo": 5,
+     "deposit": 900,
+     "note": "عايزين تنظيف قبل الوصول"
     },
     {
      "name": "حسام الدين",
@@ -286,6 +348,38 @@ window.DOMAIN = {
      "units": "فيلا الساحل",
      "pct": 12
     }
+   ],
+   "payments": [
+    {
+     "cname": "شقة سيدي بشر",
+     "cphone": "01011223344",
+     "unit": "شقة سيدي بشر",
+     "plan": "عربون الحجز",
+     "price": 1500,
+     "everyMonths": 1,
+     "inDays": 3,
+     "visits": 0
+    },
+    {
+     "cname": "شاليه مارينا ١",
+     "cphone": "01122334455",
+     "unit": "شاليه مارينا ١",
+     "plan": "باقي الإيجار",
+     "price": 9500,
+     "everyMonths": 1,
+     "inDays": 9,
+     "visits": 0
+    },
+    {
+     "cname": "فيلا الساحل الشمالي",
+     "cphone": "01233445566",
+     "unit": "فيلا الساحل الشمالي",
+     "plan": "تأمين الوحدة",
+     "price": 1200,
+     "everyMonths": 1,
+     "inDays": 1,
+     "visits": 0
+    }
    ]
   }
  },
@@ -362,10 +456,34 @@ window.DOMAIN = {
       "منصة حجز",
       "لافتة"
      ]
+    },
+    {
+     "k": "deposit",
+     "label": "العربون",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
     }
    ],
    "priceLabel": "قيمة الحجز",
-   "wa": "أهلاً {name}، حجز {item} عندنا حالته: {status}. من {from} لـ {to}. الإجمالي {price}. — {shop}"
+   "wa": "أهلاً {name}، حجز {item} عندنا حالته: {status}. من {from} لـ {to}. الإجمالي {price}. — {shop}",
+   "quick": [
+    {
+     "label": "حجز ليلة",
+     "price": 1900,
+     "issue": "ليلة"
+    },
+    {
+     "label": "حجز أسبوع",
+     "price": 11000,
+     "issue": "أسبوع"
+    }
+   ],
+   "short": "حجوزات"
   },
   {
    "k": "seasons",
@@ -403,7 +521,8 @@ window.DOMAIN = {
      "k": "note",
      "label": "ملاحظة"
     }
-   ]
+   ],
+   "short": "مواسم"
   },
   {
    "k": "cleaning",
@@ -439,7 +558,9 @@ window.DOMAIN = {
      "label": "المسؤول"
     }
    ],
-   "priceLabel": "التكلفة"
+   "priceLabel": "التكلفة",
+   "nav": false,
+   "short": "تجهيز"
   },
   {
    "k": "owners",
@@ -468,7 +589,9 @@ window.DOMAIN = {
      "label": "نسبة المالك %",
      "type": "num"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "ملاك"
   },
   {
    "k": "payments",
@@ -495,7 +618,9 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الدفعة",
-   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}",
+   "nav": false,
+   "short": "مدفوعات"
   }
  ],
  "tabs": [
