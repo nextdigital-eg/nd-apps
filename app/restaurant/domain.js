@@ -1,8 +1,8 @@
 window.DOMAIN = {
   hero: '../../assets/hero/hero-restaurant.jpg',
   cats: [
-    { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary-big.jpg' },
-    { k: 'shawarma', label: 'شاورما', img: '../../assets/food/restaurant/shawarma-chicken.jpg' },
+    { k: 'koshary', label: 'أطباق شرقية', img: '../../assets/food/restaurant/vine-leaves.jpg' },
+    { k: 'shawarma', label: 'ساندويتشات', img: '../../assets/food/restaurant/shawarma-meat.jpg' },
     { k: 'burger', label: 'برجر', img: '../../assets/food/restaurant/burger.jpg' },
     { k: 'grill', label: 'مشاوي', img: '../../assets/food/restaurant/grilled-chicken.jpg' },
     { k: 'salad', label: 'سلطات ومقبلات', img: '../../assets/food/restaurant/salad.jpg' },
