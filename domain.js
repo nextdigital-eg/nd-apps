@@ -88,8 +88,7 @@ window.DOMAIN = {
     },
     {
       "name": "دمبل ألومنيوم ٥ كيلو",
-      "img": "../../assets/food/sports/dumbbell_alu.jpg",
-      "price": 450,
+        "price": 450,
       "cost": 320,
       "qty": 12,
       "min": 4,
@@ -137,8 +136,7 @@ window.DOMAIN = {
     },
     {
       "name": "أوزان كاحل",
-      "img": "../../assets/food/sports/ankle_weights.jpg",
-      "price": 210,
+        "price": 210,
       "cost": 120,
       "qty": 11,
       "min": 4,
