@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/gifts.jpg',
-  cats: [
-    { k: 'boxes', label: 'بوكسات هدايا', img: '../../assets/cat/gifts/boxes.jpg' },
-    { k: 'teddy', label: 'دباديب', img: '../../assets/cat/gifts/teddy.jpg' },
-    { k: 'chocolate', label: 'شوكولاتة', img: '../../assets/cat/gifts/chocolate.jpg' },
-    { k: 'cards', label: 'كروت معايدة', img: '../../assets/cat/gifts/cards.jpg' },
-    { k: 'wrap', label: 'تغليف هدايا', img: '../../assets/cat/gifts/wrap.jpg' }
-  ],
-
  "slug": "gifts",
  "name": "هدايا برو",
  demoName: 'هدايا المناسبات',
@@ -94,73 +85,99 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بوكس هدايا كبير",
-    "price": 350,
-    "cost": 220,
-    "qty": 15,
-    "min": 5
-   },
-   {
-    "name": "بوكس هدايا صغير",
+    "name": "علبة هدايا",
+    "img": "../../assets/food/gifts/box.jpg",
     "price": 180,
-    "cost": 110,
-    "qty": 22,
-    "min": 8
-   },
-   {
-    "name": "دبدوب وسط",
-    "price": 220,
-    "cost": 140,
-    "qty": 12,
-    "min": 5
-   },
-   {
-    "name": "لعبة سيارة",
-    "price": 150,
     "cost": 90,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "شمعة معطرة",
+    "img": "../../assets/food/gifts/candle.jpg",
+    "price": 220,
+    "cost": 110,
     "qty": 18,
     "min": 6
    },
    {
-    "name": "طقم أكواب",
-    "price": 280,
-    "cost": 180,
-    "qty": 8,
-    "min": 4
-   },
-   {
-    "name": "شمع معطر",
-    "price": 95,
-    "cost": 55,
-    "qty": 25,
+    "name": "مج سيراميك",
+    "img": "../../assets/food/gifts/mug.jpg",
+    "price": 150,
+    "cost": 70,
+    "qty": 24,
     "min": 8
    },
    {
-    "name": "كارت معايدة",
-    "price": 25,
-    "cost": 10,
-    "qty": 60,
-    "min": 20
-   },
-   {
-    "name": "بالونات طقم",
-    "price": 60,
-    "cost": 30,
+    "name": "بالونات",
+    "img": "../../assets/food/gifts/balloons.jpg",
+    "price": 90,
+    "cost": 35,
     "qty": 30,
     "min": 10
    },
    {
-    "name": "لعبة تعليمية",
-    "price": 320,
-    "cost": 210,
-    "qty": 6,
+    "name": "دبدوب",
+    "img": "../../assets/food/gifts/teddy.jpg",
+    "price": 350,
+    "cost": 180,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "كارت معايدة",
+    "img": "../../assets/food/gifts/card.jpg",
+    "price": 40,
+    "cost": 15,
+    "qty": 40,
+    "min": 12
+   },
+   {
+    "name": "إطار صور",
+    "img": "../../assets/food/gifts/frame.jpg",
+    "price": 200,
+    "cost": 90,
+    "qty": 16,
+    "min": 5
+   },
+   {
+    "name": "سلسلة مفاتيح",
+    "img": "../../assets/food/gifts/keychain.jpg",
+    "price": 75,
+    "cost": 30,
+    "qty": 35,
+    "min": 10
+   },
+   {
+    "name": "محفظة جلد",
+    "img": "../../assets/food/gifts/wallet.jpg",
+    "price": 420,
+    "cost": 240,
+    "qty": 12,
     "min": 4
    },
    {
-    "name": "بوكيه ورد صناعي",
+    "name": "دفتر ملاحظات",
+    "img": "../../assets/food/gifts/notebook.jpg",
+    "price": 110,
+    "cost": 50,
+    "qty": 28,
+    "min": 8
+   },
+   {
+    "name": "مزهرية صغيرة",
+    "img": "../../assets/food/gifts/vase.jpg",
+    "price": 160,
+    "cost": 80,
+    "qty": 18,
+    "min": 6
+   },
+   {
+    "name": "علبة شوكولاتة",
+    "img": "../../assets/food/gifts/chocolate.jpg",
     "price": 260,
-    "cost": 150,
-    "qty": 0,
+    "cost": 140,
+    "qty": 14,
     "min": 5
    }
   ],
