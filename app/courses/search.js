@@ -1,3 +1,5 @@
+/* رقم جاي من money() لاتيني سايبه لاتيني — التحويل للعربي للعدادات بس */
+function numText(v){ var t = String(v == null ? '' : v); return /[0-9]/.test(t) ? t : arNum(t); }
 /* ============================================================
    search.js — بحث شامل أوفلاين
    ------------------------------------------------------------
@@ -126,7 +128,7 @@ function bellSheet() {
     (items.length
       ? '<div class="card tight">' + items.map(function (x) {
           return '<div class="list-row" data-a="tab" data-tab="' + attr(x.tab) + '"><div class="l-main"><div class="l-title">' + esc(x.t) + '</div></div>' +
-            '<span class="st ' + attr(x.tone) + '">' + arNum(x.n) + '</span></div>';
+            '<span class="st ' + attr(x.tone) + '">' + numText(x.n) + '</span></div>';
         }).join('') + '</div>'
       : '<div class="hintline center">مفيش تنبيهات دلوقتي — كل حاجة تحت السيطرة.</div>') +
     '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">تم</button></div>', 'التنبيهات');
