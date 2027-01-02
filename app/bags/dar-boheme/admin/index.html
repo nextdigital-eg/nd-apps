@@ -75,19 +75,18 @@ var CFG = {
   slug: 'darboheme',
   paths: {
     login:    '/api/{slug}/admin/login',
-    data:     '/api/{slug}/data',
     store:    '/api/{slug}/store',
     orders:   '/api/{slug}/admin/orders',
-    upload:   '/api/{slug}/upload',
-    mutProducts: '/api/{slug}/mut?op=products',
-    mutSettings: '/api/{slug}/mut?op=settings'
+    products: '/api/{slug}/admin/products',
+    settings: '/api/{slug}/admin/settings',
+    image:    '/api/{slug}/admin/image'
   }
 };
 function ep(name){ return CFG.api + CFG.paths[name].replace('{slug}', CFG.slug); }
 /* ============================================= */
 
 var TOKEN = localStorage.getItem('db_admin_token') || '';
-var STATE = { settings: {}, products: [], readOnly: false };
+var STATE = { settings: {}, products: [], deleted: [], readOnly: false };
 function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs){for(var k in attrs){ if(k==='class') e.className=attrs[k]; else e.setAttribute(k, attrs[k]); }} if(html!=null) e.innerHTML=html; return e; }
 function api(path, opts){
   opts=opts||{}; opts.headers=opts.headers||{};
@@ -133,22 +132,12 @@ function toApi(p){
   return { id:p.id, name:p.name, price:Number(p.price)||0, cat:'حقائب يد', desc:desc, img:p.img||'', stock:Number(p.stock)||3, hidden:p.available===false, sizes:sizes };
 }
 function loadStore(){
-  api(ep('data')).then(function(r){
-    var d = r.data || r;
+  api(ep('store')).then(function(d){
     STATE.readOnly = false; banner('');
     STATE.settings = { name:d.name||'', latin:'', sub:d.tagline||'', whatsapp:d.whatsapp||'', currency:d.currency||'د.م.', logoColor:'#8a5a3b' };
     STATE.products = (d.products||[]).map(fromApi);
     renderProducts(); renderSettings();
-  }).catch(function(e){
-    // الـ/data لسه مقفول: نعرض بيانات المتجر العامة للقراءة فقط
-    api(ep('store')).then(function(d){
-      STATE.readOnly = true;
-      banner('التعديل من اللوحة لسه مش مفتوح على الـAPI (الحفظ بيرجع ' + (e.status||'401') + '). اللي ظاهر تحت هو بيانات المتجر الحالية — أول ما الوكيل يفتح /data و/mut الحفظ هيشتغل من غير أي تعديل عندي.');
-      STATE.settings = { name:d.name||'', latin:'', sub:d.tagline||'', whatsapp:d.whatsapp||'', currency:d.currency||'د.م.', logoColor:'#8a5a3b' };
-      STATE.products = (d.products||[]).map(fromApi);
-      renderProducts(); renderSettings();
-    }).catch(function(e2){ banner('مش قادر أحمّل بيانات المتجر: ' + e2.message); });
-  });
+  }).catch(function(e){ banner('مش قادر أحمّل بيانات المتجر: ' + e.message); });
 }
 function loadOrders(){
   var box=document.getElementById('orderList');
@@ -185,7 +174,7 @@ function renderProducts(){
       if(!file.files || !file.files[0]) return;
       msg('storeMsg','جارٍ رفع الصورة…', true);
       compress(file.files[0]).then(function(dataUrl){
-        return api(ep('upload'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ data:dataUrl }) });
+        return api(ep('image'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ data:dataUrl }) });
       }).then(function(j){
         p.img = j.url || j.path || j.dataUrl;
         if(!p.img) throw new Error(j.error || 'فشل الرفع');
@@ -195,7 +184,7 @@ function renderProducts(){
     up.appendChild(file); row.appendChild(up);
     var del=el('div'); del.appendChild(el('label',null,'حذف'));
     var db=el('button',{class:'ghost danger'},'حذف الحقيبة');
-    db.addEventListener('click', function(){ if(confirm('تحذف '+p.name+'؟')){ STATE.products.splice(idx,1); renderProducts(); } });
+    db.addEventListener('click', function(){ if(confirm('تحذف '+p.name+'؟')){ if(!p._new && STATE.deleted) STATE.deleted.push(p.id); STATE.products.splice(idx,1); renderProducts(); } });
     del.appendChild(db); row.appendChild(del); card.appendChild(row);
     box.appendChild(card);
   });
@@ -222,13 +211,19 @@ function compress(file){
 }
 document.getElementById('addProd').addEventListener('click', function(){
   if(STATE.readOnly) return;
-  STATE.products.push({ id:'p'+Date.now().toString(36), name:'', price:160, color:'', sizes:['مقاس واحد'], img:'', desc:'', available:true });
+  STATE.products.push({ id:'p'+Date.now().toString(36), name:'', price:160, color:'', sizes:['مقاس واحد'], img:'', desc:'', available:true, _new:true });
   renderProducts();
 });
 document.getElementById('saveStore').addEventListener('click', function(){
-  if(STATE.readOnly){ msg('storeMsg','الحفظ لسه مش مفتوح على الـAPI.',false); return; }
-  api(ep('mutProducts'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ products: STATE.products.map(toApi) }) })
-    .then(function(){ msg('storeMsg','اتحفظ. التغيير ظاهر في المتجر.',true); })
+  var jobs = [];
+  STATE.deleted.forEach(function(id){ jobs.push(api(ep('products') + '?id=' + encodeURIComponent(id), { method:'DELETE' })); });
+  STATE.products.forEach(function(p){
+    var body = toApi(p);
+    if (p._new) jobs.push(api(ep('products'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) }).then(function(r){ if(r.item && r.item.id){ p.id=r.item.id; p._new=false; } }));
+    else jobs.push(api(ep('products'), { method:'PUT', headers:{'content-type':'application/json'}, body:JSON.stringify(body) }));
+  });
+  if(!jobs.length){ msg('storeMsg','مفيش تغييرات.',true); return; }
+  Promise.all(jobs).then(function(){ STATE.deleted=[]; msg('storeMsg','اتحفظ. التغيير ظاهر في المتجر.',true); loadStore(); })
     .catch(function(e){ msg('storeMsg','تعذّر الحفظ: '+e.message,false); });
 });
 function renderSettings(){
@@ -242,9 +237,8 @@ function renderSettings(){
   document.getElementById('saveSettings').disabled = STATE.readOnly;
 }
 document.getElementById('saveSettings').addEventListener('click', function(){
-  if(STATE.readOnly){ msg('settingsMsg','الحفظ لسه مش مفتوح على الـAPI.',false); return; }
-  var s=STATE.settings;
-  api(ep('mutSettings'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ name:s.name, tagline:s.sub, whatsapp:s.whatsapp, currency:s.currency }) })
+  var st = STATE.settings;
+  api(ep('settings'), { method:'PUT', headers:{'content-type':'application/json'}, body:JSON.stringify({ name:st.name, tagline:st.sub, whatsapp:st.whatsapp, currency:st.currency }) })
     .then(function(){ msg('settingsMsg','اتحفظ.',true); })
     .catch(function(e){ msg('settingsMsg','تعذّر الحفظ: '+e.message,false); });
 });
@@ -262,6 +256,8 @@ function renderOrders(list){
       d.appendChild(line);
     });
     var tot=el('div',{class:'i'}); tot.appendChild(document.createTextNode('الإجمالي: ')); tot.appendChild(el('strong',{dir:'ltr'}, String(o.total||0))); d.appendChild(tot);
+    var del=el('button',{class:'ghost danger'},'حذف'); del.addEventListener('click', function(){ if(confirm('تحذف الأوردر #'+(o.ticket||'')+'؟')){ api(ep('orders') + '?id=' + encodeURIComponent(o.id), { method:'DELETE' }).then(loadOrders).catch(function(e){ alert('تعذّر الحذف: '+e.message); }); } });
+    d.appendChild(del);
     box.appendChild(d);
   });
 }
