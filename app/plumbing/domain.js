@@ -91,56 +91,56 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/plumbing/pl_pipe.jpg",
     "name": "مواسير بلاستيك ٢ بوصة",
     "price": 120,
     "cost": 80,
     "qty": 40,
     "min": 12
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_elbow.jpg",
     "name": "كوع ٢ بوصة",
     "price": 25,
     "cost": 12,
     "qty": 80,
     "min": 25
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_valve.jpg",
     "name": "محبس مياه",
     "price": 180,
     "cost": 110,
     "qty": 25,
     "min": 8
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_mixer.jpg",
     "name": "خلاط حوض",
     "price": 450,
     "cost": 320,
     "qty": 12,
     "min": 4
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_siphon.jpg",
     "name": "سيفون",
     "price": 320,
     "cost": 210,
     "qty": 15,
     "min": 5
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_hose.jpg",
     "name": "خرطوم دش",
     "price": 90,
     "cost": 45,
     "qty": 30,
     "min": 10
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_pump.jpg",
     "name": "طلمبة مياه",
     "price": 2800,
     "cost": 2200,
     "qty": 3,
     "min": 2
    },
-   {
+   { "img": "../../assets/cat/plumbing/pl_heater.jpg",
     "name": "سخان كهربائي",
     "price": 3600,
     "cost": 2900,
