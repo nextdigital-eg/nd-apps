@@ -79,12 +79,12 @@ function renderMoney() {
     { id: 'overview', name: 'نظرة عامة' },
     { id: 'invoices', name: 'الفواتير' },
     { id: 'installments', name: 'الأقساط' },
-    { id: 'treasury', name: 'الخزينة والبنوك' },
+    { id: 'treasury', name: 'الخزينة' },
     { id: 'expenses', name: 'المصروفات' },
     { id: 'journal', name: 'القيود' },
     { id: 'subs', name: 'الاشتراكات' }
   ];
-  var h = '<div class="chips" style="margin-bottom:12px">';
+  var h = '<div class="chips wrap2" style="margin-bottom:12px">';
   tabs.forEach(function (t) {
     h += '<button class="chip' + (MONEY.tab === t.id ? ' on' : '') + '" data-mtab="' + t.id + '">' + t.name + '</button>';
   });
@@ -255,14 +255,16 @@ function closingSection() {
   accs.forEach(function (a) {
     var f = accFlows(a.id, month);
     tO += f.open; tI += f.inn; tX += f.out; tC += f.close;
-    h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(a.type.slice(0, 2)) + '</span>'
+    h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(a.type.slice(0, 2)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(a.name) + '</span>'
-      + '<span class="sub">افتتاحي ' + money(f.open) + ' · دخل ' + money(f.inn) + ' · خرج ' + money(f.out) + '</span></span>'
+      + '<span class="sub">افتتاحي ' + money(f.open) + '</span>'
+      + '<span class="sub">دخل ' + money(f.inn) + ' · خرج ' + money(f.out) + '</span></span>'
       + '<span class="end">' + money(f.close) + '</span></div>';
   });
-  h += '<div class="list-row" style="cursor:default;background:var(--brand-soft)"><span class="av">Σ</span>'
+  h += '<div class="list-row wrap" style="cursor:default;background:var(--brand-soft)"><span class="av">Σ</span>'
     + '<span class="grow"><span class="nm">الإجمالي</span>'
-    + '<span class="sub">افتتاحي ' + money(tO) + ' · دخل ' + money(tI) + ' · خرج ' + money(tX) + '</span></span>'
+    + '<span class="sub">افتتاحي ' + money(tO) + '</span>'
+    + '<span class="sub">دخل ' + money(tI) + ' · خرج ' + money(tX) + '</span></span>'
     + '<span class="end">' + money(tC) + '</span></div></div>';
   h += '<div class="btn-row" style="margin-top:10px">'
     + (closed
@@ -384,9 +386,9 @@ function moneyJournal() {
   rows.sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
   var h = trialSection();
   h += '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
-    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المبلغ</th></tr></thead><tbody>';
+    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl tbl-tight"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ (جنيه)</th></tr></thead><tbody>';
   rows.slice(0, 80).forEach(function (r) {
-    h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '</td><td>' + esc(r.dr) + '</td><td>' + esc(r.cr) + '</td><td class="num">' + money(r.amount) + '</td></tr>';
+    h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '<div class="tbl-sub">من ' + esc(r.dr) + ' إلى ' + esc(r.cr) + '</div></td><td class="num">' + ar(Math.round(num(r.amount))) + '</td></tr>';
   });
   h += '</tbody></table></div></div></div>';
   h += '<div class="note">القيود بتتولد أوتوماتيك من كل تحصيل ومصروف — مفيش إدخال مزدوج مطلوب من المحاسب.</div>';
