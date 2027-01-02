@@ -51,6 +51,45 @@ window.DOMAIN = {
     "k": "phone",
     "label": "موبايل الحجز",
     "type": "tel"
+   },
+   {
+    "k": "kind",
+    "label": "نوع القاعة",
+    "type": "select",
+    "options": [
+     "قاعة أفراح",
+     "قاعة مؤتمرات",
+     "حديقة مناسبات",
+     "قاعة صغيرة"
+    ]
+   },
+   {
+    "k": "equip",
+    "label": "تجهيزات القاعة",
+    "type": "select",
+    "options": [
+     "كوشة",
+     "إضاءة",
+     "صوت",
+     "تكييف",
+     "شاشة عرض"
+    ]
+   },
+   {
+    "k": "catering",
+    "label": "البوفيه",
+    "type": "select",
+    "options": [
+     "بوفيه مفتوح",
+     "وجبات كاملة",
+     "مشروبات وحلويات",
+     "بدون"
+    ]
+   },
+   {
+    "k": "hours",
+    "label": "مدة الحجز",
+    "type": "text"
    }
   ]
  },
@@ -75,7 +114,11 @@ window.DOMAIN = {
     "capacity": 400,
     "price": 18000,
     "deposit": 5000,
-    "phone": "01011223344"
+    "phone": "01011223344",
+    "kind": "قاعة أفراح",
+    "equip": "كوشة",
+    "catering": "بوفيه مفتوح",
+    "hours": "٦ ساعات"
    },
    {
     "name": "قاعة الياسمين",
@@ -83,7 +126,11 @@ window.DOMAIN = {
     "capacity": 200,
     "price": 11000,
     "deposit": 3000,
-    "phone": "01011223344"
+    "phone": "01011223344",
+    "kind": "قاعة مؤتمرات",
+    "equip": "شاشة عرض",
+    "catering": "وجبات كاملة",
+    "hours": "٤ ساعات"
    },
    {
     "name": "قاعة الحديقة",
@@ -91,7 +138,11 @@ window.DOMAIN = {
     "capacity": 120,
     "price": 7500,
     "deposit": 2000,
-    "phone": "01122334455"
+    "phone": "01122334455",
+    "kind": "حديقة مناسبات",
+    "equip": "إضاءة",
+    "catering": "مشروبات وحلويات",
+    "hours": "١٠ ساعات"
    },
    {
     "name": "قاعة المؤتمرات",
@@ -99,7 +150,11 @@ window.DOMAIN = {
     "capacity": 80,
     "price": 4500,
     "deposit": 1500,
-    "phone": "01233445566"
+    "phone": "01233445566",
+    "kind": "قاعة صغيرة",
+    "equip": "صوت",
+    "catering": "بوفيه مفتوح",
+    "hours": "٣ ساعات"
    }
   ],
   "payments": [
@@ -129,7 +184,11 @@ window.DOMAIN = {
      "package": "باقة الفرح الكاملة",
      "price": 42000,
      "status": "محجوز",
-     "daysAgo": 4
+     "daysAgo": 4,
+     "from": "٧ م",
+     "to": "١ ص",
+     "deposit": 5000,
+     "notes": "فرقة موسيقى"
     },
     {
      "name": "سلمى حسن",
@@ -140,7 +199,11 @@ window.DOMAIN = {
      "package": "باقة كتب كتاب",
      "price": 16000,
      "status": "عربون",
-     "daysAgo": 2
+     "daysAgo": 2,
+     "from": "١٠ ص",
+     "to": "٢ م",
+     "deposit": 3000,
+     "notes": "مؤتمر شركة"
     },
     {
      "name": "شركة النور",
@@ -151,7 +214,11 @@ window.DOMAIN = {
      "package": "باقة مؤتمر",
      "price": 9000,
      "status": "استفسار",
-     "daysAgo": 0
+     "daysAgo": 0,
+     "from": "٦ م",
+     "to": "١٢ ص",
+     "deposit": 6000,
+     "notes": "فرح عائلي"
     },
     {
      "name": "كريم ونهى",
@@ -162,7 +229,11 @@ window.DOMAIN = {
      "package": "باقة عقيقة",
      "price": 12000,
      "status": "معاينة",
-     "daysAgo": 1
+     "daysAgo": 1,
+     "from": "٢ م",
+     "to": "٥ م",
+     "deposit": 2000,
+     "notes": "عقد قران"
     },
     {
      "name": "أ. فاطمة",
@@ -241,6 +312,38 @@ window.DOMAIN = {
      "phone": "01222445566",
      "role": "فني صوت وإضاءة"
     }
+   ],
+   "payments": [
+    {
+     "cname": "منى عبد الرحمن",
+     "cphone": "01099887766",
+     "hall": "قاعة النخبة",
+     "plan": "عربون الحجز",
+     "price": 5000,
+     "everyMonths": 1,
+     "inDays": 2,
+     "visits": 0
+    },
+    {
+     "cname": "شركة دلتا للتجارة",
+     "cphone": "01188776655",
+     "hall": "قاعة المؤتمرات",
+     "plan": "باقي الحجز",
+     "price": 13000,
+     "everyMonths": 1,
+     "inDays": 12,
+     "visits": 0
+    },
+    {
+     "cname": "كريم فؤاد",
+     "cphone": "01277665544",
+     "hall": "حديقة المناسبات",
+     "plan": "عربون الحجز",
+     "price": 4000,
+     "everyMonths": 1,
+     "inDays": 5,
+     "visits": 0
+    }
    ]
   }
  },
@@ -304,10 +407,44 @@ window.DOMAIN = {
     {
      "k": "package",
      "label": "الباقة"
+    },
+    {
+     "k": "from",
+     "label": "من الساعة",
+     "type": "text"
+    },
+    {
+     "k": "to",
+     "label": "لحد الساعة",
+     "type": "text"
+    },
+    {
+     "k": "deposit",
+     "label": "العربون",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "notes",
+     "label": "ملاحظات",
+     "type": "text"
     }
    ],
    "priceLabel": "قيمة الحجز",
-   "wa": "أهلاً {name}، حجز {hall} يوم {date} حالته: {status}. الإجمالي {price}. — {shop}"
+   "wa": "أهلاً {name}، حجز {hall} يوم {date} حالته: {status}. الإجمالي {price}. — {shop}",
+   "quick": [
+    {
+     "label": "حجز قاعة كاملة",
+     "price": 18000,
+     "issue": "قاعة"
+    },
+    {
+     "label": "حجز نصف قاعة",
+     "price": 9500,
+     "issue": "نصف"
+    }
+   ],
+   "short": "حجوزات"
   },
   {
    "k": "packages",
@@ -338,7 +475,8 @@ window.DOMAIN = {
      "label": "بتشمل إيه",
      "type": "text"
     }
-   ]
+   ],
+   "short": "باقات"
   },
   {
    "k": "services",
@@ -363,7 +501,9 @@ window.DOMAIN = {
      "type": "num",
      "money": true
     }
-   ]
+   ],
+   "nav": false,
+   "short": "خدمات"
   },
   {
    "k": "payments",
@@ -390,7 +530,9 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الدفعة",
-   "wa": "أهلاً {name}، دفعة {hall} مستحقة {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، دفعة {hall} مستحقة {date} بمبلغ {price}. — {shop}",
+   "nav": false,
+   "short": "مدفوعات"
   },
   {
    "k": "staff",
@@ -414,7 +556,9 @@ window.DOMAIN = {
      "k": "role",
      "label": "الدور"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "فريق"
   }
  ],
  "tabs": [
