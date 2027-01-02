@@ -22,7 +22,7 @@ function money(v) {
   var s = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
   var parts = s.split('.');
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts.join('.') + ' ج.م';
+  return parts.join('.') + ' جنيه';
 }
 function pct(v) { return (Math.round(num(v) * 10) / 10).toString() + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
@@ -71,6 +71,11 @@ function load() {
   } catch (e) { DB = null; }
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
+  if (!DB.invoices || !DB.accounts) {
+    var m = seedMoney(DB.students, DB.classes);
+    for (var k in m) DB[k] = m[k];
+    save();
+  }
   if (!DB.weights) DB.weights = { coursework: 20, exam: 80 };
 }
 function save() {
@@ -191,7 +196,7 @@ function classAvg(cid, term) {
 }
 
 /* ---------- تنقّل ---------- */
-var ROUTES = ['home', 'students', 'control', 'results', 'settings'];
+var ROUTES = ['home', 'students', 'control', 'results', 'money', 'settings'];
 function go(route) {
   if (ROUTES.indexOf(route) < 0) route = 'home';
   location.hash = '#/' + route;

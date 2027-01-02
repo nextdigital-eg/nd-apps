@@ -6,6 +6,7 @@ var IC = {
   students: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M16.5 5.6a3 3 0 0 1 0 5.8"/><path d="M18 14.6c2.2.5 3.7 2.2 3.7 4.6"/></svg>',
   control: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5V21H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>',
   results: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  money: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path d="M2.5 10.5h19"/><path d="M6 15h4"/></svg>',
   settings: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 7.2l2 1.2M17.5 15.6l2 1.2M4.5 16.8l2-1.2M17.5 8.4l2-1.2"/></svg>'
 };
 var TABS = [
@@ -13,11 +14,14 @@ var TABS = [
   { id: 'students', name: 'الطلبة' },
   { id: 'control', name: 'الكنترول' },
   { id: 'results', name: 'النتيجة' },
+  { id: 'money', name: 'الحسابات' },
   { id: 'settings', name: 'الإعدادات' }
 ];
 
 function tabsFor(role) {
-  if (role === 'parent') return TABS.filter(function (t) { return t.id === 'home' || t.id === 'results' || t.id === 'settings'; });
+  if (role === 'parent') return TABS.filter(function (t) { return ['home', 'results', 'money', 'settings'].indexOf(t.id) >= 0; });
+  if (role === 'accountant') return TABS.filter(function (t) { return ['home', 'money', 'settings'].indexOf(t.id) >= 0; });
+  if (role === 'teacher') return TABS.filter(function (t) { return t.id !== 'money'; });
   return TABS;
 }
 
@@ -35,11 +39,12 @@ function render() {
   else if (route === 'students') renderStudents();
   else if (route === 'control') renderControl();
   else if (route === 'results') renderResults();
+  else if (route === 'money') renderMoney();
   else if (route === 'settings') renderSettings();
 }
 
 function renderTop(route) {
-  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', settings: 'الإعدادات' };
+  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', settings: 'الإعدادات' };
   var rn = { admin: 'مدير المدرسة', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[role()] || '';
   var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
   var h = '<div class="row-between"><div>'
@@ -81,12 +86,20 @@ function renderHome() {
   });
   var avgAll = DB.classes.reduce(function (a, c) { return a + classAvg(c.id, DB.school.term); }, 0) / (DB.classes.length || 1);
 
+  var collected = (DB.payments || []).reduce(function (a, p) { return a + num(p.amount); }, 0);
+  var outstanding = Math.max(0, (DB.invoices || []).reduce(function (a, i) { return a + num(i.total); }, 0) - collected);
   var h = '<div class="sec"><div class="stat-grid">'
     + stat('الطلبة', ar(DB.students.length))
     + stat('الفصول', ar(DB.classes.length))
     + stat('امتحانات اترصدت', ar(done))
     + stat('متوسط المدرسة', pct(avgAll))
     + '</div></div>';
+  if (role() === 'admin' || role() === 'accountant') {
+    h += '<div class="sec"><div class="stat-grid">'
+      + stat('اتحصل من المصروفات', money(collected))
+      + stat('متأخرات على الأهالي', money(outstanding))
+      + '</div></div>';
+  }
 
   if (role() !== 'parent') {
     h += '<div class="sec"><div class="sec-head"><h2>محتاج شغل النهاردة</h2></div>';
@@ -117,7 +130,7 @@ function renderHome() {
   h += '<div class="sec"><div class="sec-head"><h2>خطة المنصة</h2><span class="hint">٦ موديولات</span></div><div class="card">'
     + roadmapRow('الكنترول والامتحانات', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الطلبة والفصول والحضور', 'شغّال دلوقتي', 'ok')
-    + roadmapRow('الحسابات العامة والأقساط', 'جاي', 'mut')
+    + roadmapRow('الحسابات العامة والأقساط', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الموارد البشرية والحضور', 'جاي', 'mut')
     + roadmapRow('الحافلات', 'جاي', 'mut')
     + roadmapRow('المخازن والمكتبة والعيادة', 'جاي', 'mut')

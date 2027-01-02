@@ -88,7 +88,7 @@ function seedData() {
     });
   });
 
-  return {
+  var out = {
     school: {
       name: 'مدرسة النور الابتدائية',
       admin: 'إدارة غرب الإسكندرية',
@@ -113,4 +113,105 @@ function seedData() {
       { id: 'parent', name: 'ولي أمر', desc: 'يشوف نتيجة ابنه وشهادته بس' }
     ]
   };
+  var m = seedMoney(out.students, out.classes);
+  for (var k in m) out[k] = m[k];
+  return out;
+}
+
+/* ===== بيانات الموديول ٢: الحسابات والأقساط (وبنية الاشتراكات للأكاديمية) ===== */
+function seedMoney(students, classes) {
+  var rnd = _rnd(77001122);
+  var accounts = [
+    { id: 'acc-cash', name: 'خزينة المدرسة', type: 'خزينة', opening: 45000 },
+    { id: 'acc-bank', name: 'بنك مصر — الحساب الجاري', type: 'بنك', opening: 185000, number: '1002345678' },
+    { id: 'acc-rev', name: 'إيرادات المصروفات الدراسية', type: 'إيراد', ledger: true },
+    { id: 'acc-exp', name: 'مصروفات التشغيل', type: 'مصروف', ledger: true }
+  ];
+  var invoices = [], installments = [], payments = [], expenses = [], subscriptions = [];
+  var methods = ['نقدي', 'تحويل بنكي', 'محفظة إلكترونية', 'شيك'];
+  var invN = 0, payN = 0;
+  students.forEach(function (st, i) {
+    var total = st.classId === 'c51' ? 5200 : 4500;
+    var invId = 'inv-' + (++invN);
+    var no = 'INV-2027-' + String(1000 + invN);
+    invoices.push({
+      id: invId, no: no, studentId: st.id, classId: st.classId,
+      date: '2026-09-05', dueDate: '2026-09-20', term: 'term1',
+      items: [
+        { desc: 'مصروفات الفصل الدراسي الأول', amount: total - 700 },
+        { desc: 'أنشطة ووسائل تعليمية', amount: 700 }
+      ],
+      total: total
+    });
+    /* خطة تقسيط: 3 أقساط 40% / 30% / 30% */
+    var p1 = Math.round(total * 0.4), p2 = Math.round(total * 0.3), p3 = total - p1 - p2;
+    installments.push({ id: invId + '-a1', invoiceId: invId, no: 1, dueDate: '2026-09-20', amount: p1 });
+    installments.push({ id: invId + '-a2', invoiceId: invId, no: 2, dueDate: '2026-11-20', amount: p2 });
+    installments.push({ id: invId + '-a3', invoiceId: invId, no: 3, dueDate: '2027-01-20', amount: p3 });
+
+    var roll = rnd();
+    var paidRatio = roll < 0.45 ? 1 : roll < 0.72 ? 0.7 : roll < 0.88 ? 0.4 : 0;
+    if (paidRatio > 0) {
+      var amount = Math.round(total * paidRatio / 50) * 50;
+      var first = Math.min(amount, p1);
+      payments.push({
+        id: 'pay-' + (++payN), no: 'REC-' + String(1000 + payN), invoiceId: invId, studentId: st.id,
+        date: '2026-09-' + String(10 + (i % 15)).padStart(2, '0'),
+        amount: first, method: methods[i % methods.length],
+        accountId: i % 3 === 0 ? 'acc-bank' : 'acc-cash', note: 'القسط الأول'
+      });
+      if (amount > first) {
+        payments.push({
+          id: 'pay-' + (++payN), no: 'REC-' + String(1000 + payN), invoiceId: invId, studentId: st.id,
+          date: '2026-11-' + String(8 + (i % 18)).padStart(2, '0'),
+          amount: amount - first, method: methods[(i + 2) % methods.length],
+          accountId: i % 4 === 0 ? 'acc-bank' : 'acc-cash', note: 'القسط التاني'
+        });
+      }
+    }
+  });
+
+  var expSeed = [
+    ['2026-09-28', 'مرتبات', 'مرتبات شهر سبتمبر — 9 موظفين', 64000, 'acc-bank'],
+    ['2026-10-05', 'كهرباء ومياه', 'فاتورة الكهرباء — سبتمبر', 3850, 'acc-cash'],
+    ['2026-10-12', 'صيانة', 'صيانة دورات المياه بالدور الأول', 2400, 'acc-cash'],
+    ['2026-10-20', 'مستلزمات', 'أدوات مكتبية وورق تصوير', 1950, 'acc-cash'],
+    ['2026-10-29', 'مرتبات', 'مرتبات شهر أكتوبر — 9 موظفين', 64000, 'acc-bank'],
+    ['2026-11-06', 'مواصلات', 'اشتراك أتوبيس المدرسة — نوفمبر', 7200, 'acc-bank'],
+    ['2026-11-15', 'أنشطة', 'رحلة الصف الرابع لحدائق أنطونيادس', 4600, 'acc-cash'],
+    ['2026-11-24', 'نظافة', 'مستلزمات نظافة شهرية', 1250, 'acc-cash'],
+    ['2026-11-29', 'مرتبات', 'مرتبات شهر نوفمبر — 9 موظفين', 64000, 'acc-bank'],
+    ['2026-12-04', 'صيانة', 'إصلاح سبورات ذكية — فصل رابع/ب', 3100, 'acc-cash'],
+    ['2026-12-11', 'كهرباء ومياه', 'فاتورة المياه — نوفمبر', 1680, 'acc-cash'],
+    ['2026-12-18', 'مستلزمات', 'طباعة أوراق الامتحانات', 2750, 'acc-cash'],
+    ['2026-12-27', 'أنشطة', 'حفل نهاية الفصل — تجهيزات', 5400, 'acc-cash'],
+    ['2026-12-29', 'مرتبات', 'مرتبات شهر ديسمبر — 9 موظفين', 64000, 'acc-bank']
+  ];
+  expSeed.forEach(function (e, i) {
+    expenses.push({ id: 'exp-' + (i + 1), no: 'EXP-' + String(1001 + i), date: e[0], category: e[1], desc: e[2], amount: e[3], accountId: e[4] });
+  });
+
+  /* اشتراكات — الطبقة اللي هتركب عليها الأكاديمية والدفع */
+  var subs = [
+    ['s3', 'مجموعة الرياضيات — الأحد والثلاثاء', 'أ. منى عبد الغني', '2026-10-01', '2026-12-31', 600],
+    ['s7', 'مجموعة الرياضيات — الأحد والثلاثاء', 'أ. منى عبد الغني', '2026-10-01', '2026-12-31', 600],
+    ['s12', 'كورس تأسيس عربي', 'أ. سعاد منير', '2026-10-15', '2027-01-15', 750],
+    ['s18', 'كورس تأسيس عربي', 'أ. سعاد منير', '2026-10-15', '2027-01-15', 750],
+    ['s21', 'مجموعة العلوم — السبت', 'أ. شريف عادل', '2026-11-01', '2027-01-31', 500],
+    ['s26', 'كورس إنجليزي مكثف', 'أ. نهى سمير', '2026-11-01', '2027-02-01', 900],
+    ['s30', 'كورس إنجليزي مكثف', 'أ. نهى سمير', '2026-11-01', '2027-02-01', 900],
+    ['s33', 'مجموعة العلوم — السبت', 'أ. شريف عادل', '2026-11-01', '2027-01-31', 500],
+    ['s5', 'مراجعة دراسات اجتماعية', 'أ. ياسر فهمي', '2026-12-01', '2027-01-15', 400],
+    ['s15', 'مراجعة دراسات اجتماعية', 'أ. ياسر فهمي', '2026-12-01', '2027-01-15', 400]
+  ];
+  subs.forEach(function (x, i) {
+    var inv = invoices.filter(function (v) { return v.studentId === x[0]; })[0];
+    subscriptions.push({
+      id: 'sub-' + (i + 1), studentId: x[0], title: x[1], teacher: x[2],
+      from: x[3], to: x[4], price: x[5], invoiceId: inv ? inv.id : '',
+      status: new Date(x[4]) >= new Date('2027-01-02') ? 'ساري' : 'منتهي'
+    });
+  });
+
+  return { accounts: accounts, invoices: invoices, installments: installments, payments: payments, expenses: expenses, subscriptions: subs.length ? subscriptions : [] };
 }
