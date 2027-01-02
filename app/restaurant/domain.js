@@ -1,7 +1,7 @@
 window.DOMAIN = {
   hero: '../../assets/hero/hero-restaurant.jpg',
   cats: [
-    { k: 'koshary', label: 'أطباق شرقية', img: '../../assets/food/restaurant/vine-leaves.jpg' },
+    { k: 'koshary', label: 'كشري', img: '../../assets/food/restaurant/koshary.jpg' },
     { k: 'shawarma', label: 'ساندويتشات', img: '../../assets/food/restaurant/shawarma-meat.jpg' },
     { k: 'burger', label: 'برجر', img: '../../assets/food/restaurant/burger.jpg' },
     { k: 'grill', label: 'مشاوي', img: '../../assets/food/restaurant/grilled-chicken.jpg' },
@@ -103,12 +103,12 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "ورق عنب محشي",
-    "img": "../../assets/food/restaurant/vine-leaves.jpg",
-    "price": 70,
-    "cost": 45,
-    "qty": 25,
-    "min": 8
+    "name": "كشري كبير",
+    "img": "../../assets/food/restaurant/koshary.jpg",
+    "price": 55,
+    "cost": 32,
+    "qty": 40,
+    "min": 10
    },
    {
     "name": "أرز أبيض",
@@ -192,7 +192,7 @@ window.DOMAIN = {
    },
    {
     "name": "مشروب غازي كانز",
-    "img": "../../assets/food/restaurant/soda.jpg",
+    "img": "../../assets/food/restaurant/can.jpg",
     "price": 15,
     "cost": 8,
     "qty": 36,
