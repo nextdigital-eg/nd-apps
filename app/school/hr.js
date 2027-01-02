@@ -68,16 +68,15 @@ function hrToday() {
     + '<button type="button" class="btn block" id="hr-date-btn" style="justify-content:space-between">'
     + '<span>' + fullDateAr(date) + '</span><span style="opacity:.6">تغيير</span></button>'
     + '<input type="date" id="hr-date" value="' + date + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
-  h += '<div class="sec"><div class="sec-head"><h2>حضور ' + fullDateAr(date) + '</h2><span class="hint">دوس على الزرار</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>حضور ' + fullDateAr(date) + '</h2><span class="hint">' + ar(present) + ' حاضر · ' + ar(absent) + ' غايب · ' + ar(late) + ' متأخر</span></div><div class="card tight">';
   list.forEach(function (e) {
     var a = attOf(e.id, date);
     var st = a ? a.status : 'لسه';
-    h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(e.name)) + '</span>'
+    h += '<div class="list-row wrap att-row" style="cursor:default"><span class="av">' + esc(initials(e.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(e.name) + '</span>'
-      + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · من ' + ar(a.in) + ' لـ' + ar(a.out || '—') : '') + '</span>'
-      + '<span class="sub" style="color:#64748b">الحالة: ' + st + '</span></span>'
-      + '<button class="btn sm ok" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
-      + '<button class="btn sm danger" data-att="' + e.id + '" data-st="غايب">غايب</button></div>';
+      + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · ' + ar(a.in) + '–' + ar(a.out || '—') : '') + ' · <span style="color:#64748b">' + st + '</span></span></span>'
+      + '<button class="btn sm ' + (st === 'حاضر' ? 'ok' : '') + '" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
+      + '<button class="btn sm ' + (st === 'غايب' ? 'danger' : '') + '" data-att="' + e.id + '" data-st="غايب">غايب</button></div>';
   });
   h += '</div></div>';
   h += '<div class="btn-row"><button class="btn ok" id="hr-all">تحضير الكل النهاردة</button></div>';

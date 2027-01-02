@@ -22,8 +22,10 @@ var TABS = [
   { id: 'academy', name: 'الأكاديمية' },
   { id: 'videos', name: 'الفيديوهات' },
   { id: 'hr', name: 'الموظفين' },
+  { id: 'bus', name: 'الحافلات' },
   { id: 'settings', name: 'الإعدادات' }
 ];
+var MORE_ICON = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
 
 function tabsFor(role) {
   if (role === 'parent') return TABS.filter(function (t) { return ['home', 'results', 'money', 'settings'].indexOf(t.id) >= 0; });
@@ -50,11 +52,12 @@ function render() {
   else if (route === 'academy') renderAcademy();
   else if (route === 'videos') renderVideos();
   else if (route === 'hr') renderHR();
+  else if (route === 'bus') renderBus();
   else if (route === 'settings') renderSettings();
 }
 
 function renderTop(route) {
-  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', settings: 'الإعدادات' };
+  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', settings: 'الإعدادات' };
   var rn = { admin: 'مدير المدرسة', teacher: 'مدرس', accountant: 'محاسب', parent: 'ولي أمر' }[role()] || '';
   var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
   var h = '<div class="row-between"><div>'
@@ -69,14 +72,34 @@ function renderTop(route) {
 }
 
 function renderTabs(route) {
-  var tabs = tabsFor(role());
-  var h = tabs.map(function (t) {
+  var all = tabsFor(role());
+  var main = all.slice(0, 5);
+  var extra = all.slice(5);
+  var h = main.map(function (t) {
     return '<button data-tab="' + t.id + '" class="' + (route === t.id ? 'on' : '') + '"><span class="ic">' + IC[t.id] + '</span>' + t.name + '</button>';
   }).join('');
+  if (extra.length) {
+    var inExtra = extra.some(function (t) { return t.id === route; });
+    h += '<button data-more="1" class="' + (inExtra ? 'on' : '') + '"><span class="ic">' + MORE_ICON + '</span>المزيد</button>';
+  }
   $('#tabbar').innerHTML = h;
-  $('#tabbar').style.gridTemplateColumns = 'repeat(' + tabs.length + ',1fr)';
   $$('#tabbar [data-tab]').forEach(function (b) {
     b.onclick = function () { go(b.getAttribute('data-tab')); };
+  });
+  var mb = $('#tabbar [data-more]');
+  if (mb) mb.onclick = function () { moreSheet(extra, route); };
+}
+
+function moreSheet(extra, route) {
+  var h = '<h3>المزيد</h3>';
+  extra.forEach(function (t) {
+    h += '<button class="list-row" data-go="' + t.id + '"><span class="av">' + (IC[t.id] || '') + '</span>'
+      + '<span class="grow"><span class="nm">' + esc(t.name) + '</span></span>'
+      + (route === t.id ? '<span class="tag ok">شغّال</span>' : '') + '</button>';
+  });
+  sheet(h);
+  $$('#sheet [data-go]').forEach(function (b) {
+    b.onclick = function () { closeSheet(); go(b.getAttribute('data-go')); };
   });
 }
 
@@ -145,7 +168,7 @@ function renderHome() {
     + roadmapRow('أكاديمية المدرس', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الفيديو المحمي', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الموارد البشرية والحضور', 'شغّال دلوقتي', 'ok')
-    + roadmapRow('الحافلات', 'جاي', 'mut')
+    + roadmapRow('الحافلات', 'شغّال دلوقتي', 'ok')
     + roadmapRow('المخازن والمكتبة والعيادة', 'جاي', 'mut')
     + '</div></div>';
 

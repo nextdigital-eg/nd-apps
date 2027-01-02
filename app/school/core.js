@@ -91,6 +91,7 @@ function load() {
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
   if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
+  if (!DB.busRoutes) { var bs = seedBus(DB.students); DB.busRoutes = bs.busRoutes; DB.busSubs = bs.busSubs; DB.busAttendance = bs.busAttendance; save(); }
   if (!DB.employees) { var hr = seedHR(DB.teachers); DB.employees = hr.employees; DB.attendance = hr.attendance; DB.deductions = hr.deductions; save(); }
   if (!DB.videos) { DB.videos = seedVideos(DB.teachers, DB.academy || {}).videos; DB.videoLinks = DB.videoLinks || []; save(); }
   if (!DB.invoices || !DB.accounts) {
@@ -218,7 +219,7 @@ function classAvg(cid, term) {
 }
 
 /* ---------- تنقّل ---------- */
-var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'settings'];
+var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'settings'];
 function go(route) {
   if (ROUTES.indexOf(route) < 0) route = 'home';
   location.hash = '#/' + route;
