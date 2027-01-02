@@ -931,12 +931,15 @@ function toast(msg, bad) {
   el.textContent = msg;
   el.className = 'toast' + (bad ? ' bad' : '');
   el.hidden = false;
-  /* التنبيه تحت خالص فوق التاب بار: مايتدفنش تحت البانر ولا يغطي اسم التطبيق */
+  /* التنبيه فوق تحت شريط الحالة: مكانه ما يغطيش زرار أساسي في الشاشة (كان بيقعد
+     فوق «تقفيل الفاتورة» والزرار يبان مقصوص) */
   try {
-    var tb = document.getElementById('tabbar') || document.querySelector('.tabbar');
-    var off = (tb && tb.offsetHeight) ? Math.round(tb.getBoundingClientRect().height) + 12 : 14;
-    el.style.top = 'auto';
-    el.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + ' + off + 'px)';
+    var sb = document.getElementById('sysbar');
+    var dh = document.getElementById('nd-demo-flag');
+    var hd = document.getElementById('topbar');
+    var top = (sb && !sb.hidden ? sb.offsetHeight : 0) + (dh ? dh.offsetHeight : 0) + (hd ? hd.offsetHeight : 0) + 10;
+    el.style.bottom = 'auto';
+    el.style.top = 'calc(env(safe-area-inset-top,0px) + ' + top + 'px)';
   } catch (e) { }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { el.hidden = true; }, bad ? 4200 : 2600);

@@ -337,7 +337,9 @@ function fnbAge(iso) {
   var d = new Date(iso || Date.now());
   if (isNaN(d.getTime())) return '';
   var m = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
-  return m < 60 ? arNum(m) + ' د' : arNum(Math.floor(m / 60)) + ' س ' + arNum(m % 60) + ' د';
+  /* أقل من دقيقة: مفيش شيب «٠ د» — الشيب بيظهر بس لما يبقى فيه وقت فعلي */
+  if (m < 1) return '';
+  return m < 60 ? 'فاتح من ' + arNum(m) + ' د' : 'فاتح من ' + arNum(Math.floor(m / 60)) + ' س ' + arNum(m % 60) + ' د';
 }
 
 /* ============================================================
@@ -359,7 +361,7 @@ function fnbTableCard(t) {
     '<span class="fnb-tbl-badge">' + esc(stt || 'فاضية') + '</span>' +
     (small ? '<span class="fnb-tbl-lbl">' + esc(small) + '</span>' : '') +
     '<span class="fnb-tbl-n">' + esc(big) + '</span>' +
-    '<span class="fnb-tbl-s">' + (bill ? money(fnbBillTotal(bill)) + ' · ' + fnbAge(bill.openedAt) : esc(seats)) + '</span>' +
+    '<span class="fnb-tbl-s">' + (bill ? money(fnbBillTotal(bill)) + (fnbAge(bill.openedAt) ? ' · ' + fnbAge(bill.openedAt) : '') : esc(seats)) + '</span>' +
     '</button>';
 }
 function viewFnb() {
@@ -403,7 +405,8 @@ function viewFnb() {
 }
 function viewFnbBill(bill) {
   var total = fnbBillTotal(bill);
-  var h = '<div class="sec"><div class="sec-head"><h2>' + esc(fnbBillLabel(bill)) + '</h2><span class="hint">' + fnbAge(bill.openedAt) + '</span></div>' +
+  var _age = fnbAge(bill.openedAt);
+  var h = '<div class="sec"><div class="sec-head"><h2>' + esc(fnbBillLabel(bill)) + '</h2>' + (_age ? '<span class="hint">' + _age + '</span>' : '') + '</div>' +
     '<div class="card"><div class="kv"><span class="k">أفراد</span><span class="v mono">' + arNum(bill.guests) + '</span></div>' +
     (bill.pickup ? '<div class="kv"><span class="k">وقت الاستلام</span><span class="v mono">' + esc(fmtTime(bill.pickup)) + '</span></div>' : '') +
     (bill.waiter ? '<div class="kv"><span class="k">الويتر</span><span class="v">' + esc(bill.waiter) + '</span></div>' : '') +
