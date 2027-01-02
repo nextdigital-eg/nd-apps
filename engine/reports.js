@@ -209,6 +209,31 @@ function viewReportsSmart() {
       }).join('') + '</div></div>';
   }
 
+  /* إنتاجية الفنيين — تظهر بس في التطبيقات اللي عندها «أوامر شغل» عليها مهندس مسؤول */
+  if (typeof mrecs === 'function') {
+    var _rng = periodRange(kind), _ok = inRangeOf(_rng), _tech = {}, _hasEng = false;
+    mrecs('jobs').forEach(function (j) {
+      if (!_ok(j.dateIn || j.date)) return;
+      var nm = String(j.engineer || '').trim();
+      if (!nm) return;
+      _hasEng = true;
+      var t = _tech[nm] || (_tech[nm] = { n: 0, done: 0, v: 0 });
+      t.n++; if (j.status === 'delivered') t.done++;
+      t.v += num(j.total || j.price || 0);
+    });
+    var _rows = Object.keys(_tech).map(function (nm) {
+      return { name: nm, n: _tech[nm].n, done: _tech[nm].done, v: Math.round(_tech[nm].v) };
+    }).sort(function (a, b) { return b.v - a.v; });
+    if (_hasEng && _rows.length) {
+      h += '<div class="sec"><div class="sec-head"><h2>إنتاجية الفنيين</h2><span class="hint">' + esc(_rng.label) + '</span></div><div class="card tight">' +
+        _rows.map(function (x) {
+          return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div>' +
+            '<div class="l-sub">' + fmtNum(x.n) + ' أمر شغل · ' + fmtNum(x.done) + ' متسلّم</div></div>' +
+            '<span class="mono">' + fmtNum(x.v) + ' ج.م</span></div>';
+        }).join('') + '</div></div>';
+    }
+  }
+
   h += '<div class="sec"><div class="sec-head"><h2>مصروفات الفترة</h2><span class="hint">' + fmtNum(s.exp) + ' ج.م</span></div><div class="card">' +
     (s.expList.length
       ? '<div class="card tight mb8">' + s.expList.map(function (x) {
