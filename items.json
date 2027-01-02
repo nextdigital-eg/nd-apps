@@ -1407,6 +1407,315 @@
      "price": 60
     }
    ]
+  },
+  "gold": {
+   "items": [
+    {
+     "name": "خاتم سوليتير",
+     "price": 4850,
+     "img": "assets/food/gold/ring.webp"
+    },
+    {
+     "name": "خاتم زفاف كلاسيك",
+     "price": 4350,
+     "img": "assets/food/gold/ring2.webp"
+    },
+    {
+     "name": "سلسلة قلب",
+     "price": 3200,
+     "img": "assets/food/gold/necklace.webp"
+    },
+    {
+     "name": "سلسلة دلاية",
+     "price": 2800,
+     "img": "assets/food/gold/necklace2.webp"
+    },
+    {
+     "name": "حلق ذهب",
+     "price": 1900,
+     "img": "assets/food/gold/earrings.webp"
+    },
+    {
+     "name": "إسورة ذهب",
+     "price": 4200,
+     "img": "assets/food/gold/bracelet.webp"
+    },
+    {
+     "name": "إسورة موديل",
+     "price": 3600,
+     "img": "assets/food/gold/bracelet2.webp"
+    },
+    {
+     "name": "طقم كامل",
+     "price": 9500,
+     "img": "assets/food/gold/set.webp"
+    },
+    {
+     "name": "طقم عقد وحلق",
+     "price": 4200,
+     "img": "assets/food/gold/set2.webp"
+    },
+    {
+     "name": "خاتم شبكة",
+     "price": 5200
+    },
+    {
+     "name": "سبيكة ٥ جرام",
+     "price": 22000
+    },
+    {
+     "name": "سلسلة رجالي",
+     "price": 4100
+    }
+   ]
+  },
+  "optician": {
+   "items": [
+    {
+     "name": "نظارة طبية كلاسيك",
+     "price": 850,
+     "img": "assets/food/optician/glasses.webp"
+    },
+    {
+     "name": "نظارة شمس موديل",
+     "price": 950,
+     "img": "assets/food/optician/sun.webp"
+    },
+    {
+     "name": "إطار خفيف",
+     "price": 600,
+     "img": "assets/food/optician/frames.webp"
+    },
+    {
+     "name": "إطار معدني",
+     "price": 780,
+     "img": "assets/food/optician/frames2.webp"
+    },
+    {
+     "name": "نظارة قراءة",
+     "price": 450,
+     "img": "assets/food/optician/reading.webp"
+    },
+    {
+     "name": "نظارة أطفال",
+     "price": 500,
+     "img": "assets/food/optician/glasses2.webp"
+    },
+    {
+     "name": "محلول عدسات",
+     "price": 120,
+     "img": "assets/food/optician/solution.webp"
+    },
+    {
+     "name": "عدسة مكبرة",
+     "price": 180,
+     "img": "assets/food/optician/magnifier.webp"
+    },
+    {
+     "name": "عدسات لاصقة شهرية",
+     "price": 350
+    },
+    {
+     "name": "علبة نظارة",
+     "price": 90
+    },
+    {
+     "name": "قماشة تنظيف",
+     "price": 25
+    },
+    {
+     "name": "مقياس نظر",
+     "price": 1500
+    }
+   ]
+  },
+  "attar": {
+   "items": [
+    {
+     "name": "عسل جبلي كيلو",
+     "price": 650,
+     "img": "assets/food/attar/honey.webp"
+    },
+    {
+     "name": "قرفة عيدان",
+     "price": 180,
+     "img": "assets/food/attar/cinnamon.webp"
+    },
+    {
+     "name": "حبة البركة",
+     "price": 120,
+     "img": "assets/food/attar/blackseed.webp"
+    },
+    {
+     "name": "مكسرات مشكل كيلو",
+     "price": 420,
+     "img": "assets/food/attar/nuts.webp"
+    },
+    {
+     "name": "تين مجفف كيلو",
+     "price": 350,
+     "img": "assets/food/attar/figs.webp"
+    },
+    {
+     "name": "كركديه",
+     "price": 150,
+     "img": "assets/food/attar/hibiscus.webp"
+    },
+    {
+     "name": "زنجبيل",
+     "price": 90,
+     "img": "assets/food/attar/ginger.webp"
+    },
+    {
+     "name": "فلفل أسود",
+     "price": 140,
+     "img": "assets/food/attar/pepper.webp"
+    },
+    {
+     "name": "كمون مطحون",
+     "price": 130,
+     "img": "assets/food/attar/cumin.webp"
+    },
+    {
+     "name": "زعتر بلدي",
+     "price": 110,
+     "img": "assets/food/attar/thyme.webp"
+    },
+    {
+     "name": "أعشاب مشكلة",
+     "price": 160,
+     "img": "assets/food/attar/herbs.webp"
+    },
+    {
+     "name": "قرفة مطحونة",
+     "price": 170,
+     "img": "assets/food/attar/cinnamon2.webp"
+    }
+   ]
+  },
+  "bags": {
+   "items": [
+    {
+     "name": "شنطة كتف جلد",
+     "price": 1250,
+     "img": "assets/food/bags/handbag.webp"
+    },
+    {
+     "name": "شنطة يد كبيرة",
+     "price": 1450,
+     "img": "assets/food/bags/handbag2.webp"
+    },
+    {
+     "name": "شنطة ظهر",
+     "price": 950,
+     "img": "assets/food/bags/backpack.webp"
+    },
+    {
+     "name": "شنطة سفر",
+     "price": 3200,
+     "img": "assets/food/bags/suitcase.webp"
+    },
+    {
+     "name": "شنطة قماش",
+     "price": 380,
+     "img": "assets/food/bags/tote.webp"
+    },
+    {
+     "name": "شنطة كتف بناتي",
+     "price": 520,
+     "img": "assets/food/bags/tote2.webp"
+    },
+    {
+     "name": "محفظة جلد",
+     "price": 450,
+     "img": "assets/food/bags/wallet.webp"
+    },
+    {
+     "name": "محفظة كروت",
+     "price": 280,
+     "img": "assets/food/bags/wallet2.webp"
+    },
+    {
+     "name": "حزام جلد",
+     "price": 350
+    },
+    {
+     "name": "شنطة لابتوب",
+     "price": 1100
+    },
+    {
+     "name": "حقيبة مستلزمات",
+     "price": 400
+    },
+    {
+     "name": "ميدالية مفاتيح جلد",
+     "price": 120
+    }
+   ]
+  },
+  "spa": {
+   "items": [
+    {
+     "name": "مساج استرخائي ٦٠ دقيقة",
+     "price": 450,
+     "img": "assets/food/spa/oil.webp"
+    },
+    {
+     "name": "مساج بالحجر الساخن",
+     "price": 550,
+     "img": "assets/food/spa/stones.webp"
+    },
+    {
+     "name": "مساج سويدي",
+     "price": 500,
+     "img": "assets/food/spa/oil2.webp"
+    },
+    {
+     "name": "مساج بالزيوت العطرية",
+     "price": 480,
+     "img": "assets/food/spa/aromatic.webp"
+    },
+    {
+     "name": "تقشير للجسم",
+     "price": 350,
+     "img": "assets/food/spa/scrub.webp"
+    },
+    {
+     "name": "حمام مغربي",
+     "price": 400,
+     "img": "assets/food/spa/salt.webp"
+    },
+    {
+     "name": "ماسك طين",
+     "price": 250,
+     "img": "assets/food/spa/clay.webp"
+    },
+    {
+     "name": "جلسة شمع واسترخاء",
+     "price": 300,
+     "img": "assets/food/spa/candle.webp"
+    },
+    {
+     "name": "لف بالأزهار",
+     "price": 320,
+     "img": "assets/food/spa/flowers.webp"
+    },
+    {
+     "name": "زيت أرغان للجسم",
+     "price": 220,
+     "img": "assets/food/spa/argan.webp"
+    },
+    {
+     "name": "جلسة بخور",
+     "price": 180,
+     "img": "assets/food/spa/incense.webp"
+    },
+    {
+     "name": "باكدج الروب والمنشفة",
+     "price": 120,
+     "img": "assets/food/spa/towel.webp"
+    }
+   ]
   }
  }
 }
