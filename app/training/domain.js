@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/training.jpg',
+  cats: [
+    { k: 'lectures', label: 'محاضرات', img: '../../assets/cat/training/lectures.jpg' },
+    { k: 'halls', label: 'قاعات', img: '../../assets/cat/training/halls.jpg' },
+    { k: 'certs', label: 'شهادات', img: '../../assets/cat/training/certs.jpg' },
+    { k: 'trainers', label: 'مدربين', img: '../../assets/cat/training/trainers.jpg' },
+    { k: 'workshops', label: 'ورش', img: '../../assets/cat/training/workshops.jpg' },
+  ],
  "slug": "training",
  "name": "مركز تدريب برو",
  demoName: 'مركز التدريب',

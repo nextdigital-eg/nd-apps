@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/vet.jpg',
+  cats: [
+    { k: 'exam', label: 'كشف', img: '../../assets/cat/vet/exam.jpg' },
+    { k: 'vaccine', label: 'تطعيم', img: '../../assets/cat/vet/vaccine.jpg' },
+    { k: 'cats', label: 'قطط', img: '../../assets/cat/vet/cats.jpg' },
+    { k: 'checkup', label: 'متابعة', img: '../../assets/cat/vet/checkup.jpg' },
+    { k: 'team', label: 'الفريق', img: '../../assets/cat/vet/team.jpg' },
+  ],
  "slug": "vet",
  "name": "عيادة بيطرية برو",
  demoName: 'عيادة الحيوانات',

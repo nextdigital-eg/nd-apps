@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/stays.jpg',
+  cats: [
+    { k: 'chalets', label: 'شاليهات', img: '../../assets/cat/stays/chalets.jpg' },
+    { k: 'rooms', label: 'وحدات', img: '../../assets/cat/stays/rooms.jpg' },
+    { k: 'pools', label: 'مسابح', img: '../../assets/cat/stays/pools.jpg' },
+    { k: 'furnished', label: 'مفروشة', img: '../../assets/cat/stays/furnished.jpg' },
+    { k: 'prep', label: 'تجهيز وصيانة', img: '../../assets/cat/stays/prep.jpg' },
+  ],
  "slug": "stays",
  "name": "مصيف برو",
  "demoName": "شاليهات الأمل",

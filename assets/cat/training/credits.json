@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "8197534",
+  "author": "Yan Krukau",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/8197534/"
+ },
+ "lectures.jpg": {
+  "file": "34526416",
+  "author": "mickael ange konan",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/34526416/"
+ },
+ "halls.jpg": {
+  "file": "39204813",
+  "author": "Vitaly Gariev",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/39204813/"
+ },
+ "certs.jpg": {
+  "file": "37012315",
+  "author": "Nacho Gomez",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/37012315/"
+ },
+ "trainers.jpg": {
+  "file": "5816300",
+  "author": "Antoni Shkraba",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/5816300/"
+ },
+ "workshops.jpg": {
+  "file": "7648472",
+  "author": "RDNE Stock project",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7648472/"
+ }
+}

@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/translation.jpg',
+  cats: [
+    { k: 'docs', label: 'مستندات', img: '../../assets/cat/translation/docs.jpg' },
+    { k: 'translators', label: 'مترجمين', img: '../../assets/cat/translation/translators.jpg' },
+    { k: 'online', label: 'أونلاين', img: '../../assets/cat/translation/online.jpg' },
+    { k: 'delivery', label: 'تسليم', img: '../../assets/cat/translation/delivery.jpg' },
+    { k: 'review', label: 'مراجعة', img: '../../assets/cat/translation/review.jpg' },
+  ],
  "slug": "translation",
  "name": "مكتب ترجمة برو",
  demoName: 'مكتب الترجمة',

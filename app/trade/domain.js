@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/trade.jpg',
+  cats: [
+    { k: 'sea', label: 'شحن بحري', img: '../../assets/cat/trade/sea.jpg' },
+    { k: 'warehouse', label: 'مخازن', img: '../../assets/cat/trade/warehouse.jpg' },
+    { k: 'docs', label: 'مستندات', img: '../../assets/cat/trade/docs.jpg' },
+    { k: 'supply', label: 'توريد', img: '../../assets/cat/trade/supply.jpg' },
+    { k: 'trucks', label: 'شاحنات', img: '../../assets/cat/trade/trucks.jpg' },
+  ],
  "slug": "trade",
  "name": "تجارة برو",
  "demoName": "النيل للتجارة الدولية",
