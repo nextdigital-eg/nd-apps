@@ -94,7 +94,7 @@ function addExamSheet() {
     + '</select></div>'
     + '<div class="two"><div class="field"><label>النوع</label><select id="f-type"><option>تحريري</option><option>شفوي</option><option>عملي</option></select></div>'
     + '<div class="field"><label>الدرجة من</label><input id="f-max" inputmode="numeric" value="80"></div></div>'
-    + '<div class="two"><div class="field"><label>العنوان</label><input id="f-title" value="امتحان آخر الفصل"></div>'
+    + '<div class="two"><div class="field"><label>العنوان</label><input id="f-title" value="امتحان آخر الترم"></div>'
     + '<div class="field"><label>التاريخ</label><input id="f-date" type="date" value="2027-01-14"></div></div>'
     + '<div class="btn-row"><button class="btn primary block" id="f-save">حفظ الامتحان</button></div>';
   sheet(h);
@@ -219,7 +219,7 @@ function openCoursework() {
   h += '</tbody></table></div></div>'
     + '<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="cw-save">حفظ أعمال السنة</button>'
     + '<button class="btn" id="cw-back">رجوع للكنترول</button></div>'
-    + '<div class="hintline">أعمال السنة بتتحسب مع امتحان آخر الفصل: ' + ar(DB.weights.coursework) + ' + ' + ar(DB.weights.exam) + ' = ١٠٠</div>';
+    + '<div class="hintline">أعمال السنة بتتحسب مع امتحان آخر الترم: ' + ar(DB.weights.coursework) + ' + ' + ar(DB.weights.exam) + ' = ١٠٠</div>';
   $('#view').innerHTML = h;
 
   $$('[data-cws]').forEach(function (b) {
@@ -270,7 +270,7 @@ function renderResults() {
   });
   h += '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>ترتيب الفصل — ' + esc(cls(cid).name) + '</h2>'
-    + '<span class="hint">' + esc(DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني') + '</span></div>'
+    + '<span class="hint">' + esc(DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + '</span></div>'
     + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr>'
     + '<th>#</th><th>الطالب</th><th>المجموع</th><th>النسبة</th><th>التقدير</th><th>الحالة</th><th></th></tr></thead><tbody>';
   rows.forEach(function (r) {

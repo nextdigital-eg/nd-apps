@@ -75,7 +75,7 @@ function renderTop(route) {
   var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = roleName(role());
   var sub = route === 'home'
-    ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني') + ' · ' + rn
+    ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + ' · ' + rn
     : esc(names[route] || '') + ' · ' + rn;
   var h = '<div class="row-between"><div>'
     + '<h1>' + esc(DB.school.name) + '</h1>'

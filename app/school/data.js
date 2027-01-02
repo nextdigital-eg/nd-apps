@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 11;
+var SEED_V = 12;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -67,9 +67,9 @@ function seedData() {
   classes.forEach(function (c) {
     subjects.forEach(function (sub) {
       var ex1 = 'e' + (++eid);
-      exams.push({ id: ex1, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان نصف الفصل', type: 'تحريري', date: '2026-11-12', max: 80 });
+      exams.push({ id: ex1, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان نصف الترم', type: 'تحريري', date: '2026-11-12', max: 80 });
       var ex2 = 'e' + (++eid);
-      exams.push({ id: ex2, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان آخر الفصل', type: 'تحريري', date: '2026-12-21', max: 80 });
+      exams.push({ id: ex2, classId: c.id, subject: sub.id, term: 'term1', title: 'امتحان آخر الترم', type: 'تحريري', date: '2026-12-21', max: 80 });
       var skip = (c.id === 'c51' && (sub.id === 'ss' || sub.id === 're'));
       if (skip) return;
       students.filter(function (s) { return s.classId === c.id; }).forEach(function (s) {
@@ -487,7 +487,7 @@ function seedQBank() {
   return [
     /* عربي */
     q('ar', 1, 'easy', 'mcq', 'النحو', 'كلمة (مدرسة) نوعها إيه؟', ['اسم', 'فعل', 'حرف', 0]),
-    q('ar', 2, 'easy', 'tf', 'النحو', 'الفعل بيدل على حدث وزمن.', true),
+    q('ar', 2, 'easy', 'tf', 'النحو', 'الفعل يدل على حدث وزمن.', true),
     q('ar', 3, 'easy', 'short', 'المفردات', 'اكتب مضاد كلمة (كبير).', ['صغير', 'ضئيل']),
     q('ar', 4, 'medium', 'mcq', 'النحو', '(الطلاب يكتبون الدرس) — نوع الجملة؟', ['فعلية', 'اسمية', 'شبه جملة', 0]),
     q('ar', 5, 'medium', 'short', 'الصرف', 'اجمع كلمة (كتاب).', ['كتب', 'كتابات']),
@@ -557,7 +557,7 @@ function seedGen(qbank) {
   var total = questions.reduce(function (a, q) { return a + q.marks; }, 0);
   var ex = {
     id: 'gx-demo1', examRowId: 'e-gx-demo1', classId: 'c41', subject: 'ar', term: 'term1',
-    title: 'امتحان مولّد — عربي', date: '2026-12-10', minutes: 45,
+    title: 'امتحان مولّد — عربي', date: new Date().toISOString().slice(0, 10), minutes: 45,
     createdAt: '2026-12-05 09:20', createdBy: 'سامية عبد الحكيم', questions: questions
   };
   var rows = [
@@ -569,6 +569,6 @@ function seedGen(qbank) {
     var q = questions.filter(function (x) { return x.qid === r.qid; })[0];
     return a + (r.ok && q ? q.marks : 0);
   }, 0);
-  var att = { id: 'ga-demo1', examId: 'gx-demo1', examRowId: 'e-gx-demo1', studentId: 's1', at: '2026-12-10 10:05', score: score, total: total, rows: rows };
-  return { exams: [ex], attempts: [att], examRow: { id: 'e-gx-demo1', classId: 'c41', subject: 'ar', term: 'term1', title: 'امتحان مولّد — عربي', type: 'مولّد', date: '2026-12-10', max: total, genExamId: 'gx-demo1' } };
+  var att = { id: 'ga-demo1', examId: 'gx-demo1', examRowId: 'e-gx-demo1', studentId: 's1', at: new Date().toISOString().slice(0, 10) + ' 10:05', score: score, total: total, rows: rows };
+  return { exams: [ex], attempts: [att], examRow: { id: 'e-gx-demo1', classId: 'c41', subject: 'ar', term: 'term1', title: 'امتحان مولّد — عربي', type: 'مولّد', date: new Date().toISOString().slice(0, 10), max: total, genExamId: 'gx-demo1' } };
 }

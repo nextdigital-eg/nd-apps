@@ -159,7 +159,7 @@ function genNewSheet() {
   $('#g-go').onclick = function () {
     var sub = $('#g-sub').value, n = Math.max(3, Math.min(30, num($('#g-n').value) || 10));
     var ex = generateExam({
-      classId: $('#g-cls').value, subject: sub, title: $('#g-title').value.trim() || 'امتحان مولّد',
+      classId: $('#g-cls').value, subject: sub, title: ($('#g-title').value.trim() && $('#g-title').value.trim() !== 'امتحان مولّد') ? $('#g-title').value.trim() : ('امتحان مولّد — ' + subj(sub).name),
       n: n, minutes: Math.max(10, num($('#g-min').value) || 45), date: $('#g-date').value || new Date().toISOString().slice(0, 10)
     });
     if (!ex) return;
@@ -207,10 +207,10 @@ function openGen(id, withKey) {
 function paperBody(ex, withKey) {
   var subs = subj(ex.subject).name;
   var head = '<div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
-    + '<div class="s">امتحان ' + esc(subs) + ' — ' + esc(cls(ex.classId).name) + ' — ' + (DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني')
+    + '<div class="s">امتحان ' + esc(subs) + ' — ' + esc(cls(ex.classId).name) + ' — ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني')
     + ' — ' + fullDateAr(ex.date) + '</div>'
     + '<div class="s">الزمن: ' + ar(ex.minutes) + ' دقيقة · الدرجة الكلية: ' + ar(genTotal(ex)) + '</div></div></div>';
-  var st = '<div class="paper-id">الاسم: ................................................ &nbsp; الفصل: ' + esc(cls(ex.classId).name) + ' &nbsp; التاريخ: ' + fullDateAr(ex.date) + '</div>';
+  var st = '<div class="paper-id">الاسم: ................................................ &nbsp; الصف: ' + esc(cls(ex.classId).name.replace(/^الصف\s+/, '')) + ' &nbsp; التاريخ: ' + fullDateAr(ex.date) + '</div>';
   var body = (ex.questions || []).map(function (it, i) {
     var q = qById(it.qid);
     if (!q) return '';
@@ -272,7 +272,7 @@ function renderGenSolve() {
   var v = $('#view');
   var h = '<div class="sec"><div class="row-between" style="align-items:center"><div>'
     + '<div class="nm" style="font-size:15px">' + esc(ex.title) + ' — حل على المنصة</div>'
-    + '<div class="sub">الدرجة بتتحسب لوحدها من نموذج الإجابة</div></div>'
+    + '<div class="sub">نفس الورقة المطبوعة — ' + qtyAr((ex.questions || []).length, 'سؤال') + ' · من ' + ar(genTotal(ex)) + ' · الدرجة بتتحسب لوحدها من نموذج الإجابة</div></div>'
     + '<button class="btn sm soft" id="s-back">← رجوع</button></div></div>';
   h += '<div class="sec"><div class="field"><label>الطالب</label><select id="s-stud">'
     + '<option value="">اختار الطالب</option>'
@@ -343,13 +343,14 @@ function renderGenSolve() {
 }
 function renderGenResult() {
   var r = GEN.result;
+  var ex = genById(GEN.examId) || {};
   if (!r) { GEN.mode = 'list'; return renderExamGen(); }
   var v = $('#view');
   var st = stu(r.att.studentId);
   var pctv = r.att.total ? Math.round((r.att.score / r.att.total) * 100) : 0;
   var h = '<div class="sec"><div class="row-between" style="align-items:center"><div>'
     + '<div class="nm" style="font-size:15px">نتيجة ' + esc(st ? st.name : '') + '</div>'
-    + '<div class="sub">اتصححت لوحدها واتسجلت في الكنترول</div></div>'
+    + '<div class="sub">' + esc(ex.title) + ' · اتصححت لوحدها واتسجلت في الكنترول</div></div>'
     + '<button class="btn sm soft" id="r-back">← رجوع</button></div></div>';
   h += '<div class="sec"><div class="stat-grid">'
     + stat('الدرجة', ar(r.att.score) + ' من ' + ar(r.att.total))
