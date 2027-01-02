@@ -143,7 +143,9 @@ function openExam(examId) {
 
   $('#view').innerHTML = h;
 
+  var lastMk = null;
   $$('#view input.mk').forEach(function (inp) {
+    inp.addEventListener('focus', function () { lastMk = inp; });
     inp.addEventListener('input', function () {
       var raw = normDigits(inp.value).replace(/[^\d.]/g, '');
       if (num(raw) > num(e.max)) raw = String(e.max);
@@ -154,11 +156,12 @@ function openExam(examId) {
   if (saveBtn) saveBtn.onclick = function () { saveMarks(e); };
   var absBtn = $('#mark-absent');
   if (absBtn) absBtn.onclick = function () {
-    var focused = document.activeElement;
-    if (focused && focused.classList && focused.classList.contains('mk')) {
-      focused.classList.toggle('abs'); focused.value = '';
-      toast('اتحدد غياب — اضغط حفظ');
-    } else { toast('اختار خانة الطالب الأول', true); }
+    if (lastMk) {
+      lastMk.classList.toggle('abs');
+      if (lastMk.classList.contains('abs')) lastMk.value = '';
+      toast(lastMk.classList.contains('abs') ? 'اتحدد غياب — اضغط حفظ' : 'اتشال الغياب');
+      lastMk.focus();
+    } else { toast('دوس على خانة الطالب الأول', true); }
   };
   $('#exam-pdf').onclick = function () { printMarksSheet(e); };
   $('#back-ctrl').onclick = function () { renderControl(); };

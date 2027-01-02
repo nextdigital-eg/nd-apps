@@ -168,7 +168,7 @@ function studentTotals(studentId, term) {
 function classRanking(cid, term) {
   var rows = classStudents(cid).map(function (s) {
     var t = studentTotals(s.id, term);
-    return { student: s, total: t.total, pct: t.pct, grade: t.grade, pass: t.pass, failed: t.failed };
+    return { student: s, total: t.total, max: t.max, pct: t.pct, grade: t.grade, pass: t.pass, failed: t.failed };
   });
   rows.sort(function (a, b) { return b.total - a.total; });
   var rank = 0, prev = null, seen = 0;
