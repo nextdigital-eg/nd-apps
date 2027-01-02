@@ -94,8 +94,10 @@ function facStore() {
       + '<span class="grow"><span class="nm">' + esc(i.name) + '</span>'
       + '<span class="sub">' + esc(i.category) + ' · ' + money(i.price) + ' للـ' + esc(i.unit) + '</span>'
       + '<span class="sub">' + (lowI ? '<b style="color:#b91c1c">باقي ' + ar(i.qty) + '</b>' : 'باقي ' + ar(i.qty)) + ' ' + esc(i.unit) + '</span></span>'
-      + '<button class="btn sm" data-out-stock="' + i.id + '">صرف</button>'
-      + '<button class="btn sm soft" data-add-stock="' + i.id + '">إضافة</button></div>';
+      + '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
+      + '<button class="btn sm" style="flex:1" data-out-stock="' + i.id + '">صرف</button>'
+      + '<button class="btn sm soft" style="flex:1" data-add-stock="' + i.id + '">إضافة</button>'
+      + '</span></div>';
   });
   h += '</div></div>';
   return h;
@@ -183,7 +185,7 @@ function visitSheet() {
     + DB.students.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + ' — ' + esc(cls(s.classId).name) + '</option>'; }).join('')
     + '</select></div>'
     + '<div class="two"><div class="field"><label>الشكوى</label><input id="v-comp" placeholder="صداع / مغص / جرح"></div>'
-    + '<div class="field"><label>الحرارة</label><input id="v-temp" inputmode="decimal" placeholder="37.2"></div></div>'
+    + '<div class="field"><label>الحرارة</label><input id="v-temp" inputmode="decimal" placeholder="٣٧٫٢"></div></div>'
     + '<div class="field"><label>الإجراء</label><input id="v-act" placeholder="كمادات · مسكن · اتصال بولي الأمر"></div>'
     + '<div class="two"><div class="field"><label>التاريخ</label><input id="v-date" type="date" value="' + todayISO() + '"></div>'
     + '<div class="field"><label>متابعة؟</label><select id="v-follow"><option value="">خرج</option><option value="1">يحتاج متابعة</option></select></div></div>'
@@ -194,7 +196,7 @@ function visitSheet() {
     if (!comp) { toast('اكتب الشكوى', true); return; }
     DB.clinicVisits.push({
       id: uid('visit'), studentId: $('#v-stu').value, date: $('#v-date').value,
-      complaint: comp, temp: normDigits($('#v-temp').value), action: $('#v-act').value.trim() || 'إسعافات أولية',
+      complaint: comp, temp: normDigits($('#v-temp').value).replace('٫', '.'), action: $('#v-act').value.trim() || 'إسعافات أولية',
       nurse: 'د. شيماء عبد اللطيف', follow: !!$('#v-follow').value
     });
     if (save()) { closeSheet(); toast('اتسجلت الزيارة'); renderFac(); }
