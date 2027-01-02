@@ -457,7 +457,7 @@ function demoSpreadDates() {
       var d = shiftISO(t, -back);
       r[dk] = d; if (dk !== 'since') r.since = d;
     });
-    if (arr.length < 14) {
+    if (arr.length < 40) {
       for (var mi = 0; mi < 6; mi++) {
         var md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - mi);
         var ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);

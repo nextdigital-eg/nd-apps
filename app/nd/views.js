@@ -441,6 +441,7 @@ function tabDefs() {
   if (D().sellTab) {
     var out2 = [{ k: 'home', label: 'الرئيسية', icon: TAB_ICON.home }, sellTab];
     picks.forEach(function (m) { out2.push({ k: 'mod:' + m.k, label: tabLabel(m), icon: modIcon(m) }); });
+    if (typeof sxOn === 'function' && sxOn()) out2.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: (TAB_ICON.rep || TAB_ICON.more) });
     out2.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
     return dedupeTabIcons(out2);
   }
@@ -650,6 +651,17 @@ function viewSell() {
     var rec0 = (typeof D === 'function' && D().record) ? D().record : {};
     var rk = rec0.key || '';
     var hit = rk ? ms.filter(function (x) { return x.k === rk; })[0] : null;
+    /* الموديول الأساسي بيتاخد بس لو فيه سعر فعلي — غير كده (زي مغسلة سيارات: العميل مش خدمة)
+       بندوّر على موديول بأسعار حقيقية ونبيع منه */
+    function _hasPrices(x) {
+      if (!x) return false;
+      var pk = x.price || (typeof st === 'function' && st().price) || 'price';
+      return mrecs(x.k).some(function (r) { return num(r[pk]) > 0; });
+    }
+    if (hit && _hasPrices(hit)) return hit;
+    var _priced = ms.filter(_hasPrices);
+    var _pref = _priced.filter(function (x) { return x.t === 'stock' || x.t === 'list' || x.t === 'part'; })[0] || _priced[0];
+    if (_pref) return _pref;
     if (hit) return hit;
     /* الأصناف مش بالضرورة في قايمة الموديولات — بنبنيها من تعريف السجل نفسه */
     if (rk) {
@@ -681,12 +693,25 @@ function viewSell() {
       '<div id="sell-msg" class="hintline" role="status" aria-live="polite"></div></div></div>';
   }
   h += '<div class="searchbar"><input type="search" id="sq" placeholder="دوّر على صنف أو امسح باركود" value="' + attr(UI.sellQ || '') + '" data-a="sell-q" aria-label="بحث في الأصناف"></div>';
+  /* قايمة البيع خدمات/أصناف بس: أي صف من غير سعر (زي سجل عميل) بيتشال */
+  list = (list || []).filter(function (r) {
+    var _dp = dayPriceOf(r.id), _p = _dp != null ? _dp : num(r[m.price || st().price || 'price']);
+    return _p > 0;
+  });
+  /* صنف متكرر بنفس الاسم والسعر بيتعرض مرة واحدة */
+  var _seenSell = {};
+  list = list.filter(function (r) {
+    var _dp2 = dayPriceOf(r.id), _p2 = _dp2 != null ? _dp2 : num(r[m.price || st().price || 'price']);
+    var key = mtitle(m, r) + '|' + _p2;
+    if (_seenSell[key]) return false;
+    _seenSell[key] = 1; return true;
+  });
   h += '<div class="card tight">' + (list.length ? list.slice(0, LIST_LIMIT).map(function (r) {
     var dp = dayPriceOf(r.id), price = dp != null ? dp : num(r[m.price || st().price || 'price']);
     return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '">' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +
-      '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ' · متاح ' + arNum(num(r[st().qty || 'qty'])) + '</div></div>' +
+      '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ((m.qty || (m.fields || []).some(function (f) { return f && f.k === 'qty'; })) ? ' · متاح ' + arNum(num(r[st().qty || 'qty'])) : '') + '</div></div>' +
       '<span class="btn sm primary" aria-hidden="true">بيع</span></div>';
   }).join('') : '<div class="empty">مفيش أصناف مطابقة</div>') + '</div>';
   h += '<div class="btn-row mt8"><button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button></div>';

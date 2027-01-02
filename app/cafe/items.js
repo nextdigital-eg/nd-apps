@@ -29,7 +29,7 @@
   function bitsOf(r) {
     var b = [money(r.price || 0)];
     if (r.cost !== '' && r.cost != null) b.push('تكلفة ' + money(r.cost));
-    if (r.qty !== '' && r.qty != null) b.push('متاح ' + num(r.qty));
+    if (r.qty !== '' && r.qty != null) b.push('متاح ' + (typeof arNum === 'function' ? arNum(num(r.qty)) : num(r.qty)));
     return b.join(' · ');
   }
   function label() { return (D().record || {}).label || 'الأصناف'; }

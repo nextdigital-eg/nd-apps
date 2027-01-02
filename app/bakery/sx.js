@@ -44,6 +44,10 @@ var SX_CONF = {
 function sxCfg() { var d = (typeof D === 'function' ? D() : {}) || {}; return d.sx || SX_CONF; }
 function sxOn() { return true; }   /* تاب التقارير موحّد في كل التطبيقات — الأقسام الفاضية بتقول «لسه مفيش بيانات» */
 function sxT(k, def) { var c = sxCfg().terms || {}; return c[k] || def; }
+function sxFieldLabel(k) {
+  var M = { group: 'المجموعة', course: 'الكورس', class: 'الفصل', subject: 'المادة', activity: 'النشاط', specialty: 'التخصص', service: 'الخدمة', case: 'الحالة', diagnosis: 'التشخيص', test: 'الفحص', animal: 'النوع', type: 'النوع', kind: 'النوع', unit: 'الوحدة', supplier: 'المورد', category: 'القسم', halaqa: 'الحلقة' };
+  return M[k] || k;
+}
 function sxE(x) { var s = String(x == null ? '' : x); if (typeof arText === 'function') s = arText(s); return (typeof esc === 'function' ? esc(s) : s); }
 function sxN(x) { var n = Number(x); if (isFinite(n)) return n; return (typeof num === 'function' ? (Number(num(x)) || 0) : 0); }
 function sxM(n) { n = sxN(n); return (typeof groupNum === 'function' ? groupNum(Math.round(n)) : String(Math.round(n))); }
@@ -186,7 +190,7 @@ function sxTypes(key, def) {
   if (!f) return sxEmpty(head, 'مفيش تصنيف مسجل للحالات.');
   var list = sxGroup(rs, function (r) { return r[f]; }, sxVal);
   return '<div class="sec">' + head + sxBars(list.slice(0, 10), 'جنيه') +
-    '<div class="card"><div class="tiny muted">التصنيف من خانة «' + sxE(f) + '» في كل حالة.</div></div></div>';
+    '<div class="card"><div class="tiny muted">التصنيف من خانة «' + sxE(sxFieldLabel(f)) + '» في كل حالة.</div></div></div>';
 }
 
 /* تاريخ السجل: من الحقول المعتادة، ولو مفيش من الـid نفسه — عشان شارت الشهور يقرا الديمو */
