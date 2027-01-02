@@ -544,6 +544,18 @@ function viewHome() {
       mrecs(m.k).forEach(function (r) { recent.push({ m: m, r: r, d: String(r[m.date] || r.since || '').slice(0, 10) }); });
     });
     recent.sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+    if (typeof cwDay === 'function') {
+      var _cd = cwDay();
+      h += '<div class="sec"><div class="sec-head"><h2>النهاردة في المغسلة</h2><span class="hint">' + esc(fullDate(todayISO())) + '</span></div><div class="card">' +
+        '<div class="kv"><span class="k">عربيات دخلت النهاردة</span><span class="v mono">' + arNum(_cd.cars) + '</span></div>' +
+        '<div class="kv"><span class="k">اتسلّمت</span><span class="v mono">' + arNum(_cd.done) + '</span></div>' +
+        '<div class="kv"><span class="k">لسه في المغسلة</span><span class="v mono">' + arNum(_cd.open) + '</span></div>' +
+        '<div class="kv"><span class="k">إيراد المتسلّم</span><span class="v mono">' + money(_cd.rev) + '</span></div>' +
+        '<div class="kv"><span class="k">شغل لسه مفتوح</span><span class="v mono">' + money(_cd.openRev) + '</span></div>' +
+        '<div class="kv"><span class="k">متوسط الفاتورة</span><span class="v mono">' + (_cd.done ? money(_cd.avg) : '—') + '</span></div>' +
+        (_cd.top ? '<div class="kv"><span class="k">أكتر خدمة</span><span class="v mono">' + esc(_cd.top) + ' · ' + arNum(_cd.topN) + '</span></div>' : '') +
+        '</div></div>';
+    }
     h += '<div class="sec"><div class="sec-head"><h2>تقفيل اليوم</h2></div><div class="card"><div class="btn-row"><button class="btn primary block" data-a="day-close" type="button">اقفل يومي</button></div></div></div>';
     h += '<div class="sec"><div class="sec-head"><h2>آخر الحركة</h2></div><div class="card tight">' +
       (recent.length ? recent.slice(0, 8).map(function (x) {

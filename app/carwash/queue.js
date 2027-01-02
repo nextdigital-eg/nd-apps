@@ -116,6 +116,42 @@ function cwStaffPrint() {
   setTimeout(function () { try { w.print(); } catch (e) { } }, 300);
 }
 
+
+/* أرقام النهاردة: عربيات دخلت، اتسلّمت، الإيراد، المتوسط، وأكثر خدمة */
+function cwTodayRows() {
+  var today = (typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10));
+  var list = (typeof mrecs === 'function' ? mrecs('tickets') : []) || [];
+  return list.filter(function (t) {
+    var iso = String(t.createdAt || '');
+    if (iso) return iso.slice(0, 10) === today;
+    if (t.since) return String(t.since).slice(0, 10) === today;
+    return num(t.daysAgo) === 0;
+  });
+}
+
+function cwDay() {
+  var list = cwTodayRows(), done = [], byPkg = {};
+  list.forEach(function (t) {
+    var s = String(t.status || ''), isDone = false, i;
+    for (i = 0; i < CW_DONE.length; i++) if (s.indexOf(CW_DONE[i]) === 0) isDone = true;
+    var pkg = String(t.package || '—');
+    byPkg[pkg] = (byPkg[pkg] || 0) + 1;
+    if (isDone) done.push(t);
+  });
+  var rev = done.reduce(function (a, t) { return a + num(t.price); }, 0);
+  var openRev = list.reduce(function (a, t) {
+    var s2 = String(t.status || ''), d2 = false, i2;
+    for (i2 = 0; i2 < CW_DONE.length; i2++) if (s2.indexOf(CW_DONE[i2]) === 0) d2 = true;
+    return a + (d2 ? 0 : num(t.price));
+  }, 0);
+  var top = '', topN = 0;
+  Object.keys(byPkg).forEach(function (k) { if (byPkg[k] > topN) { topN = byPkg[k]; top = k; } });
+  return {
+    cars: list.length, done: done.length, open: list.length - done.length,
+    rev: rev, openRev: openRev, avg: done.length ? rev / done.length : 0, top: top, topN: topN
+  };
+}
+
 function cwStats() {
   var rows = cwRows();
   return {
@@ -130,7 +166,15 @@ function cwStats() {
 
 function cwText(r) {
   var nm = (DB.settings && DB.settings.name) ? DB.settings.name : (D().name || 'المغسلة');
-  return 'أهلاً ' + (r.name || '') + '،\nعربيتك ' + r.plate + ' خلصت في ' + nm + '.\nتقدر تيجي تستلمها.';
+  if (r.ready) return 'أهلاً ' + (r.name || '') + '،\nعربيتك ' + r.plate + ' جاهزة في ' + nm + '.\nتقدر تيجي تستلمها.';
+  if (r.washing) return 'أهلاً ' + (r.name || '') + '،\nبدأنا غسيل عربيتك ' + r.plate + ' في ' + nm + '.\nهكلمك أول ما تخلص.';
+  return 'أهلاً ' + (r.name || '') + '،\nعربيتك ' + r.plate + ' في الدور عند ' + nm + '.\nهبدأ فيها على طول.';
+}
+
+function cwWaLabel(r) {
+  if (r.ready) return 'ابعتله: عربيتك جاهزة';
+  if (r.washing) return 'ابعتله: بدأنا الغسيل';
+  return 'ابعتله: العربية في الدور';
 }
 
 function cwSheet() {
@@ -151,7 +195,7 @@ function cwSheet() {
       '<div class="l-sub">' + esc(r.pkg || '—') + ' · ' + esc(r.worker) + ' · ' + money(r.price) + (r.waited !== null ? ' · ' + cwWaitLabel(r.waited) : '') + '</div>' +
       (r.name ? '<div class="l-sub">' + esc(r.name) + '</div>' : '') + '</div>' +
       '<span class="st ' + (r.ready ? 'done' : (r.late ? 'noshow' : 'new')) + '">' + esc(r.late ? 'متأخرة' : (r.status || '—')) + '</span></div>' +
-      (r.phone ? '<div class="btn-row mt6"><a class="btn ok block" href="https://wa.me/2' + esc(r.phone.replace(/^0/, '')) + '?text=' + encodeURIComponent(cwText(r)) + '" target="_blank" rel="noopener">ابعتله عربيتك جاهزة</a></div>' : '') +
+      (r.phone ? '<div class="btn-row mt6"><a class="btn ok block" href="https://wa.me/2' + esc(r.phone.replace(/^0/, '')) + '?text=' + encodeURIComponent(cwText(r)) + '" target="_blank" rel="noopener">' + esc(cwWaLabel(r)) + '</a></div>' : '') +
       '</div>';
   });
   h += '<div class="btn-row mt12"><button class="btn block" data-a="cw-staff" type="button">إنتاجية الفريق</button>' +
