@@ -1,0 +1,115 @@
+{
+ "fastfood": [
+  {
+   "name": "برجر لحم",
+   "price": 95,
+   "img": "assets/food/fastfood/burger.webp"
+  },
+  {
+   "name": "دبل برجر",
+   "price": 140,
+   "img": "assets/food/fastfood/burger2.webp"
+  },
+  {
+   "name": "فرايز",
+   "price": 35,
+   "img": "assets/food/fastfood/fries.webp"
+  },
+  {
+   "name": "هوت دوج",
+   "price": 55,
+   "img": "assets/food/fastfood/hotdog.webp"
+  },
+  {
+   "name": "هوت دوج مزدوج",
+   "price": 85,
+   "img": "assets/food/fastfood/hotdog2.webp"
+  },
+  {
+   "name": "ناجتس ٦ قطع",
+   "price": 70,
+   "img": "assets/food/fastfood/nuggets.webp"
+  },
+  {
+   "name": "بيتزا مارجريتا",
+   "price": 130,
+   "img": "assets/food/fastfood/pizza.webp"
+  },
+  {
+   "name": "بيتزا مشكلة",
+   "price": 165,
+   "img": "assets/food/fastfood/pizza2.webp"
+  },
+  {
+   "name": "راب فراخ",
+   "price": 85,
+   "img": "assets/food/fastfood/wrap.webp"
+  },
+  {
+   "name": "وجبة كومبو",
+   "price": 155
+  },
+  {
+   "name": "كولا وسط",
+   "price": 20
+  },
+  {
+   "name": "مياه ٦٠٠ مل",
+   "price": 10
+  }
+ ],
+ "grill": [
+  {
+   "name": "كفتة مشوية",
+   "price": 320,
+   "img": "assets/food/grill/kofta.webp"
+  },
+  {
+   "name": "مشكل مشاوي",
+   "price": 480,
+   "img": "assets/food/grill/mixedgrill.webp"
+  },
+  {
+   "name": "ريش ضاني",
+   "price": 520,
+   "img": "assets/food/grill/ribs.webp"
+  },
+  {
+   "name": "سجق مشوي",
+   "price": 280,
+   "img": "assets/food/grill/sausage.webp"
+  },
+  {
+   "name": "شيش طاووق",
+   "price": 360
+  },
+  {
+   "name": "كباب لحم",
+   "price": 420
+  },
+  {
+   "name": "حمام مشوي",
+   "price": 300
+  },
+  {
+   "name": "فراخ مشوية",
+   "price": 220
+  },
+  {
+   "name": "كبدة إسكندراني",
+   "price": 260
+  },
+  {
+   "name": "طرب مشوي",
+   "price": 340
+  },
+  {
+   "name": "عيش بلدي",
+   "price": 5
+  },
+  {
+   "name": "طحينة وسلطة",
+   "price": 35
+  }
+ ]
+}
