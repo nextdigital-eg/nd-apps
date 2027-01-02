@@ -88,7 +88,7 @@ window.DOMAIN = {
     "name": "علبة هدايا",
     "img": "../../assets/food/gifts/box.jpg",
     "price": 180,
-    "cost": 90,
+    "cost": 99,
     "qty": 20,
     "min": 6
    },
@@ -96,89 +96,81 @@ window.DOMAIN = {
     "name": "شمعة معطرة",
     "img": "../../assets/food/gifts/candle.jpg",
     "price": 220,
-    "cost": 110,
-    "qty": 18,
+    "cost": 121,
+    "qty": 20,
     "min": 6
    },
    {
     "name": "مج سيراميك",
     "img": "../../assets/food/gifts/mug.jpg",
     "price": 150,
-    "cost": 70,
-    "qty": 24,
-    "min": 8
+    "cost": 82,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "بالونات",
     "img": "../../assets/food/gifts/balloons.jpg",
     "price": 90,
-    "cost": 35,
-    "qty": 30,
-    "min": 10
+    "cost": 49,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "دبدوب",
     "img": "../../assets/food/gifts/teddy.jpg",
     "price": 350,
-    "cost": 180,
-    "qty": 10,
-    "min": 3
+    "cost": 192,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "كارت معايدة",
     "img": "../../assets/food/gifts/card.jpg",
     "price": 40,
-    "cost": 15,
-    "qty": 40,
-    "min": 12
+    "cost": 22,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "إطار صور",
     "img": "../../assets/food/gifts/frame.jpg",
     "price": 200,
-    "cost": 90,
-    "qty": 16,
-    "min": 5
+    "cost": 110,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "سلسلة مفاتيح",
     "img": "../../assets/food/gifts/keychain.jpg",
     "price": 75,
-    "cost": 30,
-    "qty": 35,
-    "min": 10
+    "cost": 41,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "محفظة جلد",
     "img": "../../assets/food/gifts/wallet.jpg",
     "price": 420,
-    "cost": 240,
-    "qty": 12,
-    "min": 4
+    "cost": 231,
+    "qty": 20,
+    "min": 6
    },
    {
     "name": "دفتر ملاحظات",
     "img": "../../assets/food/gifts/notebook.jpg",
     "price": 110,
-    "cost": 50,
-    "qty": 28,
-    "min": 8
-   },
-   {
-    "name": "مزهرية صغيرة",
-    "img": "../../assets/food/gifts/vase.jpg",
-    "price": 160,
-    "cost": 80,
-    "qty": 18,
+    "cost": 60,
+    "qty": 20,
     "min": 6
    },
    {
-    "name": "علبة شوكولاتة",
-    "img": "../../assets/food/gifts/chocolate.jpg",
-    "price": 260,
-    "cost": 140,
-    "qty": 14,
-    "min": 5
+    "name": "مزهرية زجاج",
+    "img": "../../assets/food/gifts/vase.jpg",
+    "price": 160,
+    "cost": 88,
+    "qty": 20,
+    "min": 6
    }
   ],
   "payments": [
