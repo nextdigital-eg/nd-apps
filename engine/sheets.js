@@ -81,8 +81,8 @@ function saleSheet(id, pre) {
         '<button class="btn soft" data-a="scan-read" data-id="' + attr(id) + '" type="button">اقرأ</button></div>' +
         '<div id="scan-msg" class="hintline" role="status" aria-live="polite"></div></div>'
       : '') +
-    '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(pre.qty != null ? pre.qty : 1) + '"></div>' +
-    '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice) + '"></div></div>' +
+    '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(arNum(pre.qty != null ? pre.qty : 1)) + '"></div>' +
+    '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice === '' ? '' : arNum(basePrice)) + '"></div></div>' +
     /* توصيل على البيع — بيظهر بس في التطبيقات اللي بتوصّل (ND_DELIVERY) */
     (window.ND_DELIVERY
       ? '<div class="field"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="f-dlv"> توصيل للعميل</label></div>' +
@@ -90,7 +90,7 @@ function saleSheet(id, pre) {
           '<div class="field"><label for="f-cname">اسم العميل</label><input id="f-cname" value=""></div>' +
           '<div class="field"><label for="f-cphone">الموبايل</label><input id="f-cphone" type="tel" inputmode="numeric" dir="ltr" value=""></div>' +
           '<div class="field"><label for="f-caddr">العنوان</label><input id="f-caddr" value=""></div>' +
-          '<div class="field"><label for="f-fee">رسوم التوصيل</label><input id="f-fee" inputmode="numeric" dir="ltr" value="15"></div>' +
+          '<div class="field"><label for="f-fee">رسوم التوصيل</label><input id="f-fee" inputmode="numeric" value="١٥"></div>' +
         '</div>'
       : '') +
     '<div id="sale-total" class="total-box"><span>الإجمالي</span><b class="mono">—</b></div>' +
@@ -147,7 +147,7 @@ function receiptHTML(saleId) {
   var stt = DB.settings || {};
   return '<div class="receipt"><h2>' + esc(stt.name || D().name) + '</h2>' +
     '<div>' + esc(stt.address || '') + (stt.phone ? ' · ' + esc(stt.phone) : '') + '</div><hr>' +
-    '<div><b>فاتورة رقم: ' + esc(invSeqOf(s)) + '</b></div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
+    '<div><b>فاتورة رقم: ' + esc((typeof arNum === 'function' ? arNum(String(invSeqOf(s)).replace(/[^0-9]/g, '') || invSeqOf(s)) : invSeqOf(s))) + '</b></div><div>التاريخ: ' + esc(fullDate(s.date)) + '</div>' +
     '<div>' + esc(s.recName) + '</div><hr>' +
     '<div>' + arNum(s.qty) + ' × ' + money(s.price) + '</div><hr><div><b>الإجمالي: ' + money(s.total) + '</b></div>' +
     '<div>' + payLabel(s.pay) + '</div><hr><div>شكرًا لتعاملكم معانا</div></div>';
@@ -360,6 +360,16 @@ document.addEventListener('change', function (e) {
   var b = document.getElementById('dlv-box');
   if (b) b.hidden = !e.target.checked;
   try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { }
+}, true);
+/* الإجمالي المعروض في شاشة البيع بيتحدّث مع الكمية أو السعر —
+   كان بيقف على قيمة أول رسم (كمية ١) لأن مستمع التطبيق بيخرج قبل ما يوصل للسطر ده */
+document.addEventListener('input', function (e) {
+  var t = e.target; if (!t || !t.id) return;
+  if (t.id === 'f-qty' || t.id === 'f-price') { try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { } }
+}, true);
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.id) return;
+  if (t.id === 'f-qty' || t.id === 'f-price') { try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { } }
 }, true);
 document.addEventListener('input', function (e) {
   var t = e.target; if (!t) return;

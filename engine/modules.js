@@ -173,6 +173,7 @@ function customerMod() {
 function arText(v) {
   var t = String(v == null ? '' : v);
   try { if (typeof prettyCode === 'function') t = prettyCode(t); } catch (e) { }
+  try { if (typeof codeText === 'function') t = codeText(t); } catch (e) { }
   try { if (typeof arNumText === 'function') t = arNumText(t); } catch (e) { }
   return t;
 }
@@ -368,7 +369,7 @@ function viewModList(m) {
   /* تصدير وطباعة القايمة المفلترة زي ما هي على الشاشة */
   try { window.__lastList = list; } catch (e0) {}
   h += '<div class="btn-row mt8"><button class="btn sm soft" data-a="list-csv" data-mod="' + attr(m.k) + '" type="button">تصدير ملف</button>' +
-    '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة A4</button></div>';
+    '<button class="btn sm soft" data-a="list-print" data-mod="' + attr(m.k) + '" type="button">طباعة أ٤</button></div>';
   /* الفوتر: العدد الكلي الأول (٥ لوحده بيتقري صح)، والمعروض بس لما يختلف —
      عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
   /* سطر العدّ: عدد + اسم الوحدة + الإجمالي لو الموديول فيه فلوس — بدل «التالف والهالك 3» المقلوب */
@@ -386,7 +387,7 @@ function viewModList(m) {
     esc(countLabel(all.length, m)) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') +
     (_sum ? ' · ' + (typeof money === 'function' ? money(_sum) : String(_sum)) : '') + '</div>';
   /* شرح الموديول تحت القايمة (زي «تحذير استرشادي — راجع الطبيب») */
-  if (m.hint) h += '<div class="hintline center mt4">' + esc(m.hint) + '</div>';
+  if (m.hint) h += '<div class="hintline center mt4">' + esc(arText(m.hint)) + '</div>';
   return h;
 }
 

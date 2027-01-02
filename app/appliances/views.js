@@ -923,6 +923,6 @@ function render(keep) {
 /* سطر الإصدار — للمطور والدعم بس، مش على وش التطبيق */
 function appVersionLine() {
   /* واجهة العميل: الإصدار والمحرّك بس — مفيش hash بناء ولا أي رقم داخلي */
-  var v = (typeof APP_VER !== 'undefined') ? APP_VER : '';
-  return (typeof enNow === 'function' && enNow() ? 'Version ' : 'الإصدار ') + (typeof APP_REL !== 'undefined' ? APP_REL : '3.7') + (v ? ((typeof enNow === 'function' && enNow()) ? ' · engine ' : ' · محرّك ') + v : '');
+  var v = (typeof APP_VER !== 'undefined' && APP_VER !== '') ? (typeof arNum === 'function' ? arNum(APP_VER) : APP_VER) : '';
+  return (typeof enNow === 'function' && enNow() ? 'Version ' : 'الإصدار ') + (typeof arNum === 'function' ? arNum(typeof APP_REL !== 'undefined' ? APP_REL : '3.7') : (typeof APP_REL !== 'undefined' ? APP_REL : '3.7')) + (v ? ((typeof enNow === 'function' && enNow()) ? ' · engine ' : ' · محرّك ') + v : '');
 }

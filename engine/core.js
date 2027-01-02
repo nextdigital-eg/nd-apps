@@ -199,6 +199,17 @@ function arNumText(v) {
     return tok.replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
   });
 }
+/* أكواد الدفعات جوه نص حر: «تشغيلة B-2026-105» ← «تشغيلة ١٠٥» · و«B-2026-101» لوحده ← «دفعة ١٠١» */
+function codeText(v) {
+  var s = String(v == null ? '' : v);
+  s = s.replace(/B-(\d{4})-(\d{1,5})/g, function (all, y, n, off, str) {
+    var before = str.slice(Math.max(0, off - 12), off);
+    var hasWord = /(دفعة|تشغيلة)\s*$/.test(before);
+    return (hasWord ? '' : 'دفعة ') + arNum(parseInt(n, 10));
+  });
+  s = s.replace(/(دفعة|تشغيلة)\s*L-(\d{1,5})/g, function (all, w, n) { return w + ' ' + arNum(parseInt(n, 10)); });
+  return s;
+}
 function money(v) {
   /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
   var n = Math.round(num(v));

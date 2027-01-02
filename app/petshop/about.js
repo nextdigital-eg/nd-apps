@@ -12,7 +12,7 @@
         return '<div class="kv"><span class="k" style="flex:1">' + f + '</span><span class="v" style="color:#c2410c">✓</span></div>';
       }).join('') + '</div>' +
       '<div class="hintline mt8"><b>' + (_en ? 'For:' : 'لمين:') + '</b> ' + _who + '</div></div></div>' +
-      '<div class="sec"><div class="card"><div class="kv"><span class="k">السعر</span><span class="v mono">' + C.price + ' جنيه مرة واحدة</span></div>' +
+      '<div class="sec"><div class="card"><div class="kv"><span class="k">السعر</span><span class="v mono">' + (typeof arNum === 'function' ? arNum(C.price) : C.price) + ' جنيه مرة واحدة</span></div>' +
       '<div class="kv"><span class="k">التجربة</span><span class="v">مجانًا</span></div>' +
       '<div class="btn-row mt12"><a class="btn primary block" href="' + C.order + '" target="_blank" rel="noopener">اطلب النسخة الكاملة</a></div>' +
       '<div class="hintline mt8">التطبيق شغال على جهازك من غير إنترنت. بياناتك مش بتطلع لأي سيرفر.</div></div></div>';
