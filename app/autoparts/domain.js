@@ -7,6 +7,33 @@ window.DOMAIN = {
  "brandDark": "#115e59",
  "brandSoft": "#ccfbf1",
  "hero": "hero.jpg",
+ "cats": [
+  {
+   "k": "brakes",
+   "label": "فرامل",
+   "img": "../../assets/cat/autoparts/brakes.jpg"
+  },
+  {
+   "k": "filters",
+   "label": "فلاتر",
+   "img": "../../assets/cat/autoparts/filters.jpg"
+  },
+  {
+   "k": "susp",
+   "label": "مساعدين",
+   "img": "../../assets/cat/autoparts/susp.jpg"
+  },
+  {
+   "k": "elec",
+   "label": "كهربا وبطاريات",
+   "img": "../../assets/cat/autoparts/elec.jpg"
+  },
+  {
+   "k": "parts",
+   "label": "قطع عامة",
+   "img": "../../assets/cat/autoparts/parts.jpg"
+  }
+ ],
  "attendance": {
   "enabled": false
  },
