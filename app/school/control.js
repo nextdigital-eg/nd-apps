@@ -302,7 +302,7 @@ function renderResults() {
     + '<button class="btn" id="res-back">رجوع للكنترول</button></div></div>';
   $('#view').innerHTML = h;
   $$('[data-rcls]').forEach(function (b) { b.onclick = function () { CTRL.classId = b.getAttribute('data-rcls'); renderResults(); }; });
-  $$('[data-cert]').forEach(function (b) { b.onclick = function () { openCert(b.getAttribute('data-cert')); }; });
+  $$('[data-cert]').forEach(function (b) { b.onclick = function () { certPreview(b.getAttribute('data-cert')); }; });
   $('#print-all').onclick = function () { printCerts(cid); };
   $('#res-back').onclick = function () { go('control'); };
 }
@@ -316,6 +316,8 @@ function certHTML(studentId, rank, total) {
     rows += '<tr><td>' + esc(sub.name) + '</td><td>' + ar(r.cwScore) + '</td><td>'
       + (r.absent ? 'غائب' : ar(r.examScore)) + '</td><td><b>' + (r.absent ? '—' : ar(r.total)) + '</b></td><td>' + esc(r.grade) + '</td></tr>';
   });
+  var lastEx = DB.exams.filter(function (e) { return e.classId === s.classId && e.term === DB.school.term && e.title.indexOf('آخر') >= 0; })[0];
+  var lastExamDate = lastEx ? String(lastEx.date).slice(0, 7) : '';
   var t = total || studentTotals(studentId, DB.school.term);
   var rankTxt = rank ? 'الترتيب: ' + ar(rank) + ' من ' + ar(classStudents(s.classId).length) : '';
   return '<div class="cert">'
@@ -323,6 +325,7 @@ function certHTML(studentId, rank, total) {
     + '<div class="t"><h1>' + esc(DB.school.name) + '</h1><div class="s">العام الدراسي ' + ar(DB.school.year) + ' — ' + (DB.school.term === 'term1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني') + '</div></div>'
     + '<div style="font-size:11px;text-align:center;width:70px">شهادة<br>نتيجة</div></div>'
     + '<h2>شهادة نتيجة الطالب</h2>'
+    + '<div style="font-size:11px;text-align:center;margin:-4px 0 8px">الفترة: أعمال السنة + امتحان آخر الترم' + (lastExamDate ? ' (' + monthArFull(lastExamDate) + ')' : '') + ' — مش امتحانات شهر</div>'
     + '<div class="who">الاسم: <b>' + esc(s.name) + '</b> · كود الطالب: ' + ar(s.code) + ' · ' + esc(cls(s.classId).name) + '</div>'
     + '<table><thead><tr><th>المادة</th><th>أعمال السنة (٢٠)</th><th>الامتحان (٨٠)</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>'
     + rows + '</tbody></table>'
