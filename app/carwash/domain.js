@@ -142,46 +142,50 @@ window.DOMAIN = {
   "mods": {
    "tickets": [
     {
-     "r": 0,
-     "plate": "أ ب ج 123",
-     "model": "تويوتا كورولا",
-     "package": "غسيل كامل",
-     "worker": "محمد",
-     "status": "بتتغسل",
-     "price": 120,
-     "daysAgo": 0
+      "r": 0,
+      "plate": "أ ب ج 123",
+      "model": "تويوتا كورولا",
+      "package": "غسيل كامل",
+      "worker": "محمد",
+      "status": "بتتغسل",
+      "price": 120,
+      "daysAgo": 0,
+      "owner": "أ. مروة عبد العال"
     },
     {
-     "r": 1,
-     "plate": "د هـ و 456",
-     "model": "هيونداي إلنترا",
-     "package": "تلميع",
-     "worker": "حسن",
-     "status": "تشطيب",
-     "price": 350,
-     "daysAgo": 0
+      "r": 1,
+      "plate": "د هـ و 456",
+      "model": "هيونداي إلنترا",
+      "package": "تلميع",
+      "worker": "حسن",
+      "status": "تشطيب",
+      "price": 350,
+      "daysAgo": 0,
+      "owner": "أ. أحمد شوقي"
     },
     {
-     "r": 2,
-     "plate": "س ص ع 789",
-     "model": "نيسان صني",
-     "package": "غسيل خارجي",
-     "worker": "محمد",
-     "status": "جاهزة",
-     "price": 70,
-     "daysAgo": 0
+      "r": 2,
+      "plate": "س ص ع 789",
+      "model": "نيسان صني",
+      "package": "غسيل خارجي",
+      "worker": "محمد",
+      "status": "جاهزة",
+      "price": 70,
+      "daysAgo": 0,
+      "owner": "أ. نورا حجازي"
     }
-   ],
+  ],
    "appts": [
     {
-     "r": 3,
-     "plate": "ط ي ك 222",
-     "package": "غسيل + تلميع",
-     "time": "15:00",
-     "status": "مؤكد",
-     "daysAgo": 0
+      "r": 3,
+      "plate": "ط ي ك 222",
+      "package": "غسيل + تلميع",
+      "time": "15:00",
+      "status": "مؤكد",
+      "daysAgo": 0,
+      "owner": "أ. مروة عبد العال"
     }
-   ],
+  ],
    "prices": [
     {
      "name": "غسيل خارجي",

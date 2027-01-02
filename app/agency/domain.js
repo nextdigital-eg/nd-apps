@@ -130,6 +130,44 @@ window.DOMAIN = {
   "sales": [],
   "att": [],
   "mods": {
+  "clients": [
+   {
+    "id": "cl1",
+    "name": "كافيه سمارت",
+    "phone": "01011223344",
+    "since": "2025-03-01"
+   },
+   {
+    "id": "cl2",
+    "name": "مطعم النخيل",
+    "phone": "01099887766",
+    "since": "2025-06-15"
+   },
+   {
+    "id": "cl3",
+    "name": "صيدلية العافية",
+    "phone": "01144556677",
+    "since": "2025-09-02"
+   },
+   {
+    "id": "cl4",
+    "name": "جيم باور",
+    "phone": "01277889900",
+    "since": "2026-01-20"
+   },
+   {
+    "id": "cl5",
+    "name": "براند أزياء نون",
+    "phone": "01066554433",
+    "since": "2026-04-11"
+   },
+   {
+    "id": "cl6",
+    "name": "عيادة سمايل",
+    "phone": "01122334455",
+    "since": "2026-08-05"
+   }
+  ],
    "jobs": [
     {
      "r": 0,
@@ -222,27 +260,33 @@ window.DOMAIN = {
    ],
    "contracts": [
     {
-     "r": 0,
-     "every": 1,
-     "nextIn": 4,
-     "price": 6000,
-     "visits": 0
+      "r": 0,
+      "name": "كافيه سمارت",
+      "clientId": "cl1",
+      "every": 1,
+      "nextIn": 4,
+      "price": 6000,
+      "visits": 0
     },
     {
-     "r": 1,
-     "every": 1,
-     "nextIn": 9,
-     "price": 4500,
-     "visits": 0
+      "r": 1,
+      "name": "مطعم النخيل",
+      "clientId": "cl2",
+      "every": 1,
+      "nextIn": 9,
+      "price": 4500,
+      "visits": 0
     },
     {
-     "r": 4,
-     "every": 1,
-     "nextIn": -2,
-     "price": 3500,
-     "visits": 0
+      "r": 4,
+      "name": "صيدلية العافية",
+      "clientId": "cl3",
+      "every": 1,
+      "nextIn": -2,
+      "price": 3500,
+      "visits": 0
     }
-   ],
+  ],
    "parts": [
     {
      "name": "باقة سوشيال ميديا (شهر)",
@@ -486,7 +530,12 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "عقود مستحقة",
    "nav": false,
-   "short": "عقود"
+   "short": "عقود",
+   "fields": [
+    {"k": "name", "label": "اسم العميل", "type": "text", "req": true},
+    {"k": "clientId", "label": "العميل", "type": "ref", "mod": "clients"},
+    {"k": "price", "label": "قيمة العقد", "type": "num", "money": true}
+   ]
   },
   {
    "k": "parts",
@@ -553,7 +602,8 @@ window.DOMAIN = {
     }
    ],
    "short": "مهام"
-  }
+  },
+  {"k": "clients", "t": "customer", "label": "العملاء", "one": "عميل", "title": "name", "customer": true, "home": true, "homeTitle": "العملاء", "hint": "عميل الوكالة وعقوده", "fields": [{"k": "name", "label": "الاسم", "type": "text", "req": true}, {"k": "phone", "label": "الموبايل", "type": "tel"}, {"k": "since", "label": "عميل من", "type": "date"}], "short": "العملاء"}
  ],
  "tabs": [
   "jobs",

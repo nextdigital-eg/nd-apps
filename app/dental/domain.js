@@ -342,7 +342,7 @@ window.DOMAIN = {
     "reason": "كشف وتشخيص",
     "duration": 30,
     "price": 200,
-    "time": "11:00",
+    "time": "11:10",
     "status": "تم",
     "daysAgo": 90
    },
@@ -355,7 +355,7 @@ window.DOMAIN = {
     "reason": "تنظيف جير",
     "duration": 45,
     "price": 600,
-    "time": "12:30",
+    "time": "12:40",
     "status": "تم",
     "daysAgo": 110
    },
@@ -433,7 +433,7 @@ window.DOMAIN = {
     "reason": "تاج زيركون",
     "duration": 60,
     "price": 500,
-    "time": "12:15",
+    "time": "12:25",
     "status": "مؤكد",
     "daysAgo": 2
    },
@@ -506,7 +506,7 @@ window.DOMAIN = {
     "reason": "تاج زيركون",
     "duration": 60,
     "price": 800,
-    "time": "14:45",
+    "time": "14:55",
     "status": "مؤكد",
     "daysAgo": 1
    },
@@ -578,7 +578,7 @@ window.DOMAIN = {
     "reason": "تاج زيركون",
     "duration": 60,
     "price": 2500,
-    "time": "16:15",
+    "time": "16:25",
     "status": "حضر",
     "daysAgo": 0
    },
@@ -614,7 +614,7 @@ window.DOMAIN = {
     "reason": "خلع",
     "duration": 60,
     "price": 500,
-    "time": "16:00",
+    "time": "16:10",
     "status": "مؤكد",
     "daysAgo": 3
    },
@@ -691,7 +691,7 @@ window.DOMAIN = {
     "reason": "خلع",
     "duration": 60,
     "price": 800,
-    "time": "18:30",
+    "time": "18:40",
     "status": "مؤكد",
     "daysAgo": 2
    },
