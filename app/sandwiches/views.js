@@ -411,6 +411,14 @@ function dedupeTabIcons(list) {
     }
     if (pick) { t.icon = pick; seen[pick] = 1; }
   });
+  /* أقصى ٥ عناصر في الشريط — الزيادة تروح جوه «المزيد» */
+  if (list.length > 5) {
+    var keep = [], moreTab = null;
+    list.forEach(function (t) { if (t.k === 'more') moreTab = t; else if (keep.length < 4) keep.push(t); });
+    if (!moreTab) moreTab = { k: 'more', label: 'المزيد', icon: TAB_ICON.more };
+    list = keep.concat([moreTab]);
+  }
+
   return list;
 }
 function tabDefs() {
