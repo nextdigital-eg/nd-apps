@@ -239,6 +239,18 @@ function photoFieldHTML(r) {
     '</div><div class="hintline">صورة واحدة للصنف — بتتصغّر لوحدها وبتتحفظ مع بيانات المحل.</div></div>';
 }
 (function () {
+  function imgBudgetUsed() {
+    var tot = 0;
+    try {
+      if (typeof MODS !== 'function') return 0;
+      MODS().forEach(function (m) {
+        (typeof mrecs === 'function' ? mrecs(m.k) : []).forEach(function (r) {
+          if (r && typeof r.img === 'string' && r.img.indexOf('data:') === 0) tot += r.img.length;
+        });
+      });
+    } catch (e) { }
+    return tot;
+  }
   function sheetRec() {
     var sv = document.querySelector('[data-a="save-rec"]');
     if (!sv) return null;
@@ -261,12 +273,24 @@ function photoFieldHTML(r) {
     fr.onload = function () {
       var im = new Image();
       im.onload = function () {
-        var w = im.width, h = im.height, mx = 900;
+        var w = im.width, h = im.height, mx = 800;
         if (w > mx || h > mx) { var k = Math.min(mx / w, mx / h); w = Math.round(w * k); h = Math.round(h * k); }
         var c = document.createElement('canvas'); c.width = w; c.height = h;
         c.getContext('2d').drawImage(im, 0, 0, w, h);
-        var out = '';
-        try { out = c.toDataURL('image/jpeg', 0.82); } catch (e) { out = String(fr.result || ''); }
+        /* حدّ صارم: ٩٠ ألف حرف للصورة الواحدة — بننزّل الجودة لحد ما تدخل،
+           وبعدها نصغّر المقاس. صورة واحدة كبيرة مش هتاكل مساحة المحل كله. */
+        var out = '', qs = [0.82, 0.7, 0.6, 0.5, 0.42];
+        for (var qi = 0; qi < qs.length; qi++) {
+          try { out = c.toDataURL('image/jpeg', qs[qi]); } catch (e) { out = ''; }
+          if (!out) break;
+          if (out.length <= 90000) break;
+        }
+        if (out && out.length > 90000) {
+          var k2 = 0.7, w2 = Math.max(240, Math.round(w * k2)), h2 = Math.max(240, Math.round(h * k2));
+          var c2 = document.createElement('canvas'); c2.width = w2; c2.height = h2;
+          c2.getContext('2d').drawImage(im, 0, 0, w2, h2);
+          try { out = c2.toDataURL('image/jpeg', 0.6); } catch (e) { }
+        }
         cb(out);
       };
       im.onerror = function () { cb(''); };
@@ -291,6 +315,13 @@ function photoFieldHTML(r) {
     var hit = sheetRec(); if (!hit || !hit.r) return;
     shrink(el.files[0], function (data) {
       if (!data) { if (typeof toast === 'function') toast('الصورة مش مقروءة — جرّب صورة تانية', true); return; }
+      /* ميزانية صور المحل: ٢.٢ مليون حرف تقريبًا — بعدها بنرفض بدل ما نملّي مساحة المتصفح
+         (المساحة مليانة معناها آخر حفظ ممكن يفشل، وده أخطر من صورة ناقصة). */
+      var used = imgBudgetUsed() - (hit.r.img ? String(hit.r.img).length : 0);
+      if (used + data.length > 2200000) {
+        if (typeof toast === 'function') toast('مساحة الصور قربت تخلص — امسح صور أصناف مش مستخدمة الأول', true);
+        return;
+      }
       hit.r.img = data;
       if (typeof save === 'function') save();
       if (typeof render === 'function') render();

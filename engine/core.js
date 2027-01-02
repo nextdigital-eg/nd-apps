@@ -360,8 +360,9 @@ function save(opts) {
     var json = JSON.stringify(DB);
     try { localStorage.setItem(KEY(), json); }
     catch (e1) {
-      /* مساحة اتنفدت: نمسح النسخ القديمة ونجرب تاني قبل ما نستسلم */
-      try { SNAPS().forEach(function (k) { localStorage.removeItem(k); }); } catch (e2) { }
+      /* مساحة اتنفدت: بنمسح الملفات التالفة المحفوظة بس — النسخ الاحتياطية عمرها ما تتمسح
+         عشان مساحة، لأنها آخر شبكة أمان لبيانات المحل. لو المساحة لسه مش كفاية بنقول للمستخدم ينزّل نسخة. */
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(KEY() + '.corrupt.') === 0) localStorage.removeItem(k); }); } catch (e2) { }
       try { localStorage.setItem(KEY(), json); }
       catch (e3) {
         SAVE_STATE = { at: Date.now(), ok: false, msg: 'المتصفح رافض يحفظ — المساحة مليانة. نزّل نسخة احتياطية دلوقتي.' };

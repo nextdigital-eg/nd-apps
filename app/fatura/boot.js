@@ -886,17 +886,36 @@ function onChange(e) {
     if (!f) return;
     var rd = new FileReader();
     rd.onload = function () {
-      var db = null;
-      try {
-        var raw = JSON.parse(String(rd.result));
-        db = normalizeDB(raw && raw.db ? raw.db : raw);
-      } catch (err) { db = null; }
+      var db = null, raw = null;
+      try { raw = JSON.parse(String(rd.result)); } catch (err) { raw = null; }
+      var pack = raw && raw.db ? raw.db : raw;
+      var fileApp = String((raw && (raw.app || raw.slug)) || (pack && pack.meta && pack.meta.app) || '');
+      var myApp = (typeof D === 'function' && D().slug) || '';
+      /* نسخة تطبيق تاني مش بتترجع هنا — ولو الملف مش مبصوم باسم التطبيق بنفحص المخطط */
+      if (fileApp && myApp && fileApp !== myApp) {
+        toast('النسخة دي بتاعة تطبيق تاني (' + fileApp + ') — اترفضت', true); el.value = ''; return;
+      }
+      try { db = normalizeDB(pack); } catch (err) { db = null; }
       if (!db) { toast('الملف مش نسخة صحيحة', true); el.value = ''; return; }
       var keys = Object.keys(db.data || {});
       if (!keys.length) { toast('النسخة دي فاضية', true); el.value = ''; return; }
+      if (!fileApp) {
+        var known = {};
+        (typeof MODS === 'function' ? MODS() : []).forEach(function (m) { known[m.k] = 1; });
+        var badK = keys.filter(function (k) { return !known[k]; });
+        if (badK.length) { toast('النسخة دي مش متوافقة مع التطبيق ده — اترفضت', true); el.value = ''; return; }
+      }
       if (!confirm('هيتم استرجاع النسخة دي مكان البيانات الحالية. هنحفظ نسخة من بياناتك الحالية الأول. نكمل؟')) { el.value = ''; return; }
+      /* التفعيل والمستخدمين/PIN بتوع الجهاز ده مابيتغيّروش باسترجاع ملف */
+      var keepPin = (DB && DB.meta) ? DB.meta.pin : null;
+      var keepUsers = (DB && DB.users) ? DB.users : null;
       snapshot(true);
-      DB = db; migrate(); UI.rec = null; UI.mod = ''; startApp();
+      DB = db; migrate();
+      DB.meta = DB.meta || {};
+      DB.meta.pin = keepPin;
+      if (keepUsers) DB.users = keepUsers;
+      save({ quiet: true });
+      UI.rec = null; UI.mod = ''; startApp();
       toast('النسخة اترجعت');
     };
     rd.readAsText(f, 'utf-8'); el.value = '';

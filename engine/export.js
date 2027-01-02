@@ -396,9 +396,16 @@ function exportPDF() {
 }
 
 /* ---------- CSV ---------- */
+/* تعقيم CSV: أي خانة تبدأ بـ = + @ أو tab/CR بتتسبق بعلامة اقتباس عشان Excel
+   ما ينفّذهاش كمعادلة. الأرقام السالبة (-5) بتفضل رقم عادي. */
+function csvCell(x) {
+  var s = String(x == null ? '' : x);
+  if (/^[=+@\t\r]/.test(s) || /^-(?!\d)/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
 function csvText(rows) {
   return '\ufeff' + rows.map(function (row) {
-    return row.map(function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; }).join(',');
+    return row.map(csvCell).join(',');
   }).join('\r\n');
 }
 function exportCSV() {
