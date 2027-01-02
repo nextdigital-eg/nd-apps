@@ -39,6 +39,30 @@ window.DOMAIN = {
     "k": "notes",
     "label": "ملاحظات (حساسية / ضغط)",
     "type": "text"
+   },
+   {
+    "k": "gender",
+    "label": "النوع",
+    "type": "select",
+    "options": [
+     "سيدة",
+     "رجل"
+    ]
+   },
+   {
+    "k": "member",
+    "label": "العضوية",
+    "type": "select",
+    "options": [
+     "عادية",
+     "فضية",
+     "ذهبية"
+    ]
+   },
+   {
+    "k": "health",
+    "label": "ملاحظات صحية",
+    "type": "text"
    }
   ]
  },
@@ -62,31 +86,46 @@ window.DOMAIN = {
     "name": "منى عبد الرحمن",
     "phone": "01011223344",
     "prefer": "مساج استرخائي ٦٠",
-    "notes": "ضغط منخفض"
+    "notes": "ضغط منخفض",
+    "gender": "سيدة",
+    "member": "ذهبية",
+    "health": "حساسية زيوت"
    },
    {
     "name": "هالة سمير",
     "phone": "01122334455",
     "prefer": "مساج بالأحجار",
-    "notes": ""
+    "notes": "",
+    "gender": "رجل",
+    "member": "فضية",
+    "health": "ضغط مرتفع"
    },
    {
     "name": "أحمد فتحي",
     "phone": "01233445566",
     "prefer": "مساج رياضي",
-    "notes": "إصابة قديمة في الكتف"
+    "notes": "إصابة قديمة في الكتف",
+    "gender": "سيدة",
+    "member": "عادية",
+    "health": "لا يوجد"
    },
    {
     "name": "سارة منير",
     "phone": "01099887766",
     "prefer": "تنظيف بشرة",
-    "notes": "بشرة حساسة"
+    "notes": "بشرة حساسة",
+    "gender": "سيدة",
+    "member": "ذهبية",
+    "health": "حامل"
    },
    {
     "name": "نيفين رضا",
     "phone": "01155667788",
     "prefer": "كارت ١٠ جلسات",
-    "notes": ""
+    "notes": "",
+    "gender": "رجل",
+    "member": "عادية",
+    "health": "لا يوجد"
    }
   ],
   "payments": [
@@ -134,7 +173,9 @@ window.DOMAIN = {
      "time": "13:00",
      "service": "مساج استرخائي ٦٠",
      "status": "مؤكد",
-     "who": "أ. هدى"
+     "who": "أ. هدى",
+     "room": "كابينة ١",
+     "therapist": "هبة"
     },
     {
      "r": 1,
@@ -142,7 +183,9 @@ window.DOMAIN = {
      "time": "16:00",
      "service": "مساج بالأحجار",
      "status": "مؤكد",
-     "who": "أ. منال"
+     "who": "أ. منال",
+     "room": "كابينة ٢",
+     "therapist": "سارة"
     },
     {
      "r": 2,
@@ -150,7 +193,9 @@ window.DOMAIN = {
      "time": "18:30",
      "service": "مساج رياضي",
      "status": "مؤكد",
-     "who": "أ. كريم"
+     "who": "أ. كريم",
+     "room": "كابينة ٣",
+     "therapist": "منى"
     },
     {
      "r": 3,
@@ -158,7 +203,9 @@ window.DOMAIN = {
      "time": "12:00",
      "service": "تنظيف بشرة",
      "status": "مؤكد",
-     "who": "أ. سلمى"
+     "who": "أ. سلمى",
+     "room": "كابينة ١",
+     "therapist": "هبة"
     }
    ],
    "cards": [
@@ -169,7 +216,9 @@ window.DOMAIN = {
      "price": 4500,
      "everyMonths": 1,
      "inDays": 20,
-     "visits": 6
+     "visits": 6,
+     "left": 3,
+     "expiry": "٣٠ يونيو"
     },
     {
      "cname": "هالة سمير",
@@ -178,39 +227,53 @@ window.DOMAIN = {
      "price": 2500,
      "everyMonths": 1,
      "inDays": 12,
-     "visits": 3
+     "visits": 3,
+     "left": 6,
+     "expiry": "٣١ يوليو"
     }
    ],
    "services": [
     {
      "name": "مساج استرخائي ٦٠ دقيقة",
      "price": 600,
-     "mins": 60
+     "mins": 60,
+     "kind": "مساج",
+     "sessions": 1
     },
     {
      "name": "مساج استرخائي ٩٠ دقيقة",
      "price": 850,
-     "mins": 90
+     "mins": 90,
+     "kind": "عناية بالبشرة",
+     "sessions": 1
     },
     {
      "name": "مساج بالأحجار الساخنة",
      "price": 750,
-     "mins": 75
+     "mins": 75,
+     "kind": "ساونا",
+     "sessions": 1
     },
     {
      "name": "مساج رياضي",
      "price": 700,
-     "mins": 60
+     "mins": 60,
+     "kind": "بخار",
+     "sessions": 1
     },
     {
      "name": "تنظيف بشرة عميق",
      "price": 500,
-     "mins": 45
+     "mins": 45,
+     "kind": "عناية بالشعر",
+     "sessions": 1
     },
     {
      "name": "حمام مغربي",
      "price": 650,
-     "mins": 60
+     "mins": 60,
+     "kind": "مساج",
+     "sessions": 1
     }
    ],
    "staff": [
@@ -251,9 +314,32 @@ window.DOMAIN = {
     {
      "k": "who",
      "label": "الأخصائي"
+    },
+    {
+     "k": "room",
+     "label": "الكابينة",
+     "type": "text"
+    },
+    {
+     "k": "therapist",
+     "label": "الأخصائي",
+     "type": "text"
     }
    ],
-   "wa": "أهلاً {name}، ميعادك {date} الساعة {time} لـ {service}. — {shop}"
+   "wa": "أهلاً {name}، ميعادك {date} الساعة {time} لـ {service}. — {shop}",
+   "quick": [
+    {
+     "label": "جلسة مساج ٦٠ د",
+     "price": 450,
+     "issue": "مساج"
+    },
+    {
+     "label": "تنظيف بشرة",
+     "price": 600,
+     "issue": "بشرة"
+    }
+   ],
+   "short": "مواعيد"
   },
   {
    "k": "cards",
@@ -279,10 +365,21 @@ window.DOMAIN = {
      "k": "visits",
      "label": "الجلسات المتاحة",
      "type": "num"
+    },
+    {
+     "k": "left",
+     "label": "الجلسات المتبقية",
+     "type": "num"
+    },
+    {
+     "k": "expiry",
+     "label": "ينتهي في",
+     "type": "text"
     }
    ],
    "priceLabel": "قيمة الكارت",
-   "wa": "أهلاً {name}، رصيد كارت {pack} باقي له {visits} جلسة. — {shop}"
+   "wa": "أهلاً {name}، رصيد كارت {pack} باقي له {visits} جلسة. — {shop}",
+   "short": "كروت"
   },
   {
    "k": "services",
@@ -292,7 +389,7 @@ window.DOMAIN = {
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true,
+   "nav": false,
    "fields": [
     {
      "k": "name",
@@ -310,8 +407,26 @@ window.DOMAIN = {
      "k": "mins",
      "label": "المدة (دقيقة)",
      "type": "num"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الخدمة",
+     "type": "select",
+     "options": [
+      "مساج",
+      "عناية بالبشرة",
+      "ساونا",
+      "بخار",
+      "عناية بالشعر"
+     ]
+    },
+    {
+     "k": "sessions",
+     "label": "عدد الجلسات",
+     "type": "num"
     }
-   ]
+   ],
+   "short": "خدمات"
   },
   {
    "k": "staff",
@@ -340,7 +455,9 @@ window.DOMAIN = {
      "label": "نسبة الأخصائي %",
      "type": "num"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "فريق"
   }
  ],
  "tabs": [
