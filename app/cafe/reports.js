@@ -181,25 +181,25 @@ function viewReportsSmart() {
     '</div>';
 
   h += '<div class="stat-grid">' +
-    '<div class="stat"><div class="k">مبيعات</div><div class="v mono">' + fmtNum(s.revenue) + ' جنيه</div></div>' +
-    '<div class="stat"><div class="k">تحصيل</div><div class="v mono">' + fmtNum(s.collected) + ' جنيه</div></div>' +
-    '<div class="stat"><div class="k">مصروف (تكلفة + مصروفات)</div><div class="v mono">' + fmtNum(s.cost + s.exp) + ' جنيه</div></div>' +
-    '<div class="stat"><div class="k">صافي</div><div class="v mono">' + fmtNum(s.net) + ' جنيه</div></div>' +
+    '<div class="stat"><div class="k">مبيعات</div><div class="v mono">' + money(s.revenue) + '</div></div>' +
+    '<div class="stat"><div class="k">تحصيل</div><div class="v mono">' + money(s.collected) + '</div></div>' +
+    '<div class="stat"><div class="k">مصروف (تكلفة + مصروفات)</div><div class="v mono">' + money(s.cost + s.exp) + '</div></div>' +
+    '<div class="stat"><div class="k">صافي</div><div class="v mono">' + money(s.net) + '</div></div>' +
     '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + fmtNum(s.count) + '</div></div>' +
     '</div>';
   h += '<div class="hintline mt8">الصافي = مبيعات + تحصيل − مصروف.' +
-    (s.settled ? ' فيه ' + fmtNum(s.settled) + ' جنيه من التحصيل تسديد لمبيعات آجلة مسجّلة — اتحسبت مرة واحدة ومش بتتضاف تاني في الصافي.' : '') +
+    (s.settled ? ' فيه ' + money(s.settled) + ' من التحصيل تسديد لمبيعات آجلة مسجّلة — اتحسبت مرة واحدة ومش بتتضاف تاني في الصافي.' : '') +
     '</div>';
 
   if (s.expUnalloc) {
-    h += '<div class="hintline mt8">مصاريف عامة غير موزعة على فرع: ' + fmtNum(s.expUnalloc) + ' جنيه — بتتحسب في «كل الفروع» بس.</div>';
+    h += '<div class="hintline mt8">مصاريف عامة غير موزعة على فرع: ' + money(s.expUnalloc) + ' — بتتحسب في «كل الفروع» بس.</div>';
   }
   h += '<div class="sec"><div class="sec-head"><h2>حركة ' + esc(s.rng.short) + '</h2></div><div class="card"><canvas id="rep-chart" class="rep-chart" height="140"></canvas></div></div>';
 
   if (s.topCust.length) {
     h += '<div class="sec"><div class="sec-head"><h2>أعلى 5 ' + ((D().record && D().record.label) ? String(D().record.label).replace(/^ال/, '') : 'عملاء') + '</h2></div><div class="card tight">' +
       s.topCust.map(function (x) {
-        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + fmtNum(x.v) + ' جنيه</span></div>';
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + money(x.v) + '</span></div>';
       }).join('') + '</div></div>';
   }
   if (s.topSvc.length) {
@@ -209,7 +209,7 @@ function viewReportsSmart() {
       }).join('') + '</div></div>';
   }
 
-  h += '<div class="sec"><div class="sec-head"><h2>مصروفات الفترة</h2><span class="hint">' + fmtNum(s.exp) + ' جنيه</span></div><div class="card">' +
+  h += '<div class="sec"><div class="sec-head"><h2>مصروفات الفترة</h2><span class="hint">' + money(s.exp) + '</span></div><div class="card">' +
     (s.expList.length
       ? '<div class="card tight mb8">' + s.expList.map(function (x) {
           return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.label || 'مصروف') + '</div><div class="l-sub">' + esc(fullDate(x.date)) + '</div></div>' +
