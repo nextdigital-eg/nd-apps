@@ -434,6 +434,25 @@ function seed() {
     });
   }
   var rs = mk(sd.records, 'rc', (typeof modOf === 'function') ? modOf(D().record.key) : null);
+  /* الديمو: نوزّع السجلات القديمة على آخر ٦ شهور عشان شرايط الشهور في التقارير تبان فيها حركة.
+     بنسيب أول سجلين النهاردة وبنسيب أي موعد بساعة أو حالة مفتوحة. */
+  try {
+    var _m0 = (typeof modOf === 'function') ? modOf(D().record.key) : null;
+    var _dk = (_m0 && _m0.date) || 'since';
+    if (rs.length > 2) {
+      rs.forEach(function (r, i) {
+        if (i < 1) return;
+        if (r.time) return;
+        var _s = String(r.status || r.state || r.stage || '');
+        if (/جديد|منتظر|مفتوح|شغال|open|new|wait|pending|active/i.test(_s)) return;
+        var back = Math.round(30 + ((i - 1) % 5) * 29.5) + (i % 4);
+        if (!back) return;
+        var d = shiftISO(t, -back);
+        r[_dk] = d;
+        if (_dk !== 'since' && r.since && String(r.since).slice(0, 7) === t.slice(0, 7)) r.since = d;
+      });
+    }
+  } catch (eSpread) { }
   DB.data[D().record.key] = rs;
   function idx(n) { return rs[n] ? rs[n].id : ''; }
   DB.payments = (sd.payments || []).map(function (p) {
@@ -452,7 +471,7 @@ function seed() {
     var priceK = st().price || 'price';
     var pool = rs.filter(function (r) { return num(r[priceK]) > 0; });
     if (pool.length) {
-      var DAYS_BACK = 30, N = Math.max(16, Math.min(24, pool.length * 4));
+      var DAYS_BACK = 170, N = Math.max(30, Math.min(48, pool.length * 6));
       for (var i2 = 0; i2 < N; i2++) {
         var rr2 = pool[i2 % pool.length];
         var back = Math.floor((i2 * 7) % DAYS_BACK);
