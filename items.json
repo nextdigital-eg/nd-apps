@@ -1085,6 +1085,60 @@
      "price": 220
     }
    ]
+  },
+  "autoparts": {
+   "items": [
+    {
+     "name": "فلتر زيت",
+     "price": 100
+    },
+    {
+     "name": "فلتر هواء",
+     "price": 140
+    },
+    {
+     "name": "بوجيهات (طقم 4)",
+     "price": 300
+    },
+    {
+     "name": "تيل فرامل أمامي (طقم محور)",
+     "price": 450
+    },
+    {
+     "name": "مساحات أمامية طقم قطعتين 24/18",
+     "price": 600
+    },
+    {
+     "name": "بطارية 60 أمبير/ساعة",
+     "price": 3700,
+     "img": "assets/food/spare-parts/battery.jpg"
+    },
+    {
+     "name": "زيت موتور 4 لتر 20W-50",
+     "price": 900
+    },
+    {
+     "name": "سير كاتينة",
+     "price": 600,
+     "img": "assets/food/spare-parts/timing-belt.jpg"
+    },
+    {
+     "name": "لمبة H4 12V 60/55W",
+     "price": 120
+    },
+    {
+     "name": "طقم كلاكس",
+     "price": 300
+    },
+    {
+     "name": "مرايا",
+     "price": 320
+    },
+    {
+     "name": "طرمبة بنزين",
+     "price": 850
+    }
+   ]
   }
  }
 }

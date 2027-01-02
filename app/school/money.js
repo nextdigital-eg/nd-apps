@@ -423,6 +423,12 @@ function moneyReport() {
       + '<span class="sub">' + qtyAr(pays.filter(function (p) { return p.method === k; }).length, 'دفعة') + '</span></span>'
       + '<span class="end">' + money(byMethod[k]) + '</span></div>';
   });
+  if (mkeys.length) {
+    var msum = mkeys.reduce(function (a, k) { return a + byMethod[k]; }, 0);
+    h += '<div class="list-row" style="cursor:default;background:#f8fafc"><span class="grow"><span class="nm">المجموع</span>'
+      + '<span class="sub">' + (Math.abs(msum - inn) < 0.5 ? 'مطابق لإجمالي المتحصل ✓' : 'فرق ' + money(msum - inn)) + '</span></span>'
+      + '<span class="end"><b>' + money(msum) + '</b></span></div>';
+  }
   h += '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>المصروفات بالبند</h2></div><div class="card tight">';
   var ckeys = Object.keys(byCat);
@@ -431,6 +437,12 @@ function moneyReport() {
     h += '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(k) + '</span></span>'
       + '<span class="end" style="color:#b91c1c">−' + money(byCat[k]) + '</span></div>';
   });
+  if (ckeys.length) {
+    var csum = ckeys.reduce(function (a, k) { return a + byCat[k]; }, 0);
+    h += '<div class="list-row" style="cursor:default;background:#f8fafc"><span class="grow"><span class="nm">المجموع</span>'
+      + '<span class="sub">' + (Math.abs(csum - out) < 0.5 ? 'مطابق لإجمالي المصروفات ✓' : 'فرق ' + money(csum - out)) + '</span></span>'
+      + '<span class="end"><b>' + money(csum) + '</b></span></div>';
+  }
   h += '</div></div>';
   h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="rep-print">طباعة تقرير الشهر</button></div>'
     + '<div class="note">التقرير بيجمع كل دفعات الشهر وكل مصروفاته، والصافي = اتحصل − مصروف. المتأخرات بتتحسب على كل الفترات لحد النهاردة.</div></div>';
@@ -666,7 +678,7 @@ function renderParentMoney() {
   var s = stu(sid);
   var invs = (DB.invoices || []).filter(function (i) { return i.studentId === sid; });
   var h = '<div class="sec"><div class="stat-grid">'
-    + stat('إجمالي المصروفات', money(invs.reduce(function (a, i) { return a + num(i.total); }, 0)))
+    + stat('إجمالي الفواتير', money(invs.reduce(function (a, i) { return a + num(i.total); }, 0)))
     + stat('اتدفع', money(invs.reduce(function (a, i) { return a + invPaid(i); }, 0)))
     + stat('الباقي', money(invs.reduce(function (a, i) { return a + invRemaining(i); }, 0)))
     + stat('فواتير', ar(invs.length))
@@ -674,7 +686,7 @@ function renderParentMoney() {
   h += '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2></div><div class="card tight">';
   invs.forEach(function (inv) {
     var st = invStatus(inv);
-    h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(inv.no.slice(-4)) + '</span>'
+    h += '<div class="list-row" style="cursor:default"><span class="av">' + ar(inv.no.replace(/[^0-9]/g, '')) + '</span>'
       + '<span class="grow"><span class="nm">' + ar(esc(inv.no)) + '</span>'
       + '<span class="sub">استحقاق ' + dateAr(inv.dueDate) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + '</span></span>'
       + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></div>';
