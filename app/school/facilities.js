@@ -116,7 +116,7 @@ function facClinic() {
   h += '<div class="sec"><div class="sec-head"><h2>سجل الزيارات</h2></div><div class="card tight">';
   visits.slice(0, 30).forEach(function (v) {
     var s = stu(v.studentId);
-    h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(s.name)) + '</span>'
+    h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(initials(s.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(s.name) + ' — ' + esc(v.complaint) + '</span>'
       + '<span class="sub">' + esc(cls(s.classId).name) + ' · ' + fullDateAr(v.date) + ' · ' + esc(v.action) + '</span>'
       + (v.temp ? '<span class="sub">حرارة ' + ar(String(v.temp).replace('.', '٫')) + ' · ' + esc(v.nurse || '') + '</span>' : '') + '</span>'
