@@ -70,8 +70,8 @@ function saleSheet(id, pre) {
         '<button class="btn soft" data-a="scan-read" data-id="' + attr(id) + '" type="button">اقرأ</button></div>' +
         '<div id="scan-msg" class="hintline" role="status" aria-live="polite"></div></div>'
       : '') +
-    '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(pre.qty != null ? pre.qty : 1) + '"></div>' +
-    '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice) + '"></div></div>' +
+    '<div class="two"><div class="field"><label for="f-qty">الكمية' + (scale.enabled ? ' (كجم)' : '') + '</label><input id="f-qty" inputmode="decimal" value="' + attr(typeof arNum === 'function' ? arNum(pre.qty != null ? pre.qty : 1) : (pre.qty != null ? pre.qty : 1)) + '"></div>' +
+    '<div class="field"><label for="f-price">السعر</label><input id="f-price" inputmode="decimal" value="' + attr(basePrice === '' ? '' : (typeof arNum === 'function' ? arNum(basePrice) : basePrice)) + '"></div></div>' +
     '<div id="sale-total" class="total-box"><span>الإجمالي</span><b class="mono">—</b></div>' +
     '<div class="field"><label for="f-pay">الدفع</label><select id="f-pay"><option value="cash">كاش</option><option value="wallet">فودافون كاش</option><option value="instapay">إنستاباي</option><option value="credit">على الحساب</option></select></div>' +
     '<div id="sale-msg" class="hintline" role="alert" aria-live="polite"></div>' +

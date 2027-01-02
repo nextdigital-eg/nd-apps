@@ -363,8 +363,24 @@ document.addEventListener('change', function (e) {
 }, true);
 /* الإجمالي المعروض في شاشة البيع بيتحدّث مع الكمية أو السعر —
    كان بيقف على قيمة أول رسم (كمية ١) لأن مستمع التطبيق بيخرج قبل ما يوصل للسطر ده */
+/* أي رقم بيتكتب في خانات الفلوس/الكمية بيتعرض عربي زي باقي الشاشة — والقارئ بيتعامل مع العربي عادي */
+function arNumInput(el) {
+  if (!el) return;
+  if (typeof enNow === 'function' && enNow()) return;
+  var v = String(el.value == null ? '' : el.value), out = '', changed = false;
+  for (var i = 0; i < v.length; i++) {
+    var c = v.charAt(i);
+    if (c >= '0' && c <= '9') { out += '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+c); changed = true; }
+    else out += c;
+  }
+  if (!changed) return;
+  var atEnd = (el.selectionStart == null) || (el.selectionEnd === v.length);
+  el.value = out;
+  try { if (atEnd) el.setSelectionRange(out.length, out.length); } catch (e1) { }
+}
 document.addEventListener('input', function (e) {
   var t = e.target; if (!t || !t.id) return;
+  if (t.id === 'f-qty' || t.id === 'f-price' || t.id === 'f-amount' || t.id === 'f-fee') arNumInput(t);
   if (t.id === 'f-qty' || t.id === 'f-price') { try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { } }
 }, true);
 document.addEventListener('change', function (e) {
