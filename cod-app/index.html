@@ -194,7 +194,7 @@ footer a{color:var(--brand-dark)}
       <a href="../experts-app/">مصنع الخبراء <b>199</b></a>
       <a href="../wajeb/">واجب <b>79/شهر</b></a>
     </div>
-    <a class="mp-cat" href="../catalog.html">كتالوج الـ٦٣ تطبيق ←</a>
+    <a class="mp-cat" href="../catalog.html">كتالوج الـ<span data-cat-total>التطبيقات</span> ←</a>
   </nav>
 
   <footer>
@@ -203,5 +203,11 @@ footer a{color:var(--brand-dark)}
   </footer>
 
 </div>
+<script>/* رقم الكتالوج من مصدر واحد: عدد الكروت في catalog.html نفسه */
+(function(){try{fetch('../catalog.html',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+var n=(t.match(/class="cat-card"/g)||[]).length; if(!n)return;
+var ar=String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
+document.querySelectorAll('[data-cat-total]').forEach(function(e){e.textContent=ar+' تطبيق';});
+}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
