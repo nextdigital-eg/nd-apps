@@ -70,6 +70,32 @@ window.DOMAIN = {
     "label": "قيمة الحجز",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "pax",
+    "label": "عدد المسافرين",
+    "type": "num"
+   },
+   {
+    "k": "cls",
+    "label": "الفئة",
+    "type": "select",
+    "options": [
+     "اقتصادي",
+     "بزنس",
+     "ستاندرد",
+     "ديلوكس"
+    ]
+   },
+   {
+    "k": "passport",
+    "label": "انتهاء الجواز",
+    "type": "text"
+   },
+   {
+    "k": "nights",
+    "label": "عدد الليالي",
+    "type": "num"
    }
   ]
  },
@@ -81,7 +107,11 @@ window.DOMAIN = {
     "address": "شرم الشيخ",
     "job": "باكدج سياحي",
     "size": "١٢–١٦ يناير",
-    "total": 28000
+    "total": 28000,
+    "pax": 4,
+    "cls": "ستاندرد",
+    "nights": 5,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
     "name": "كريم الديب",
@@ -89,7 +119,11 @@ window.DOMAIN = {
     "address": "دبي",
     "job": "طيران",
     "size": "٢٢ يناير",
-    "total": 14500
+    "total": 14500,
+    "pax": "١",
+    "cls": "اقتصادي",
+    "nights": 0,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
     "name": "هدى صلاح",
@@ -97,7 +131,11 @@ window.DOMAIN = {
     "address": "إسطنبول",
     "job": "فندق",
     "size": "٥ ليال",
-    "total": 9800
+    "total": 9800,
+    "pax": 2,
+    "cls": "ديلوكس",
+    "nights": 5,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
     "name": "محمد عرفة",
@@ -105,7 +143,11 @@ window.DOMAIN = {
     "address": "العمرة",
     "job": "عمرة",
     "size": "فبراير",
-    "total": 34000
+    "total": 34000,
+    "pax": 3,
+    "cls": "اقتصادي",
+    "nights": 4,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
     "name": "سارة نبيل",
@@ -113,7 +155,11 @@ window.DOMAIN = {
     "address": "شنغن",
     "job": "تأشيرة",
     "size": "تقديم ٢٠ يناير",
-    "total": 4500
+    "total": 4500,
+    "pax": 1,
+    "cls": "بزنس",
+    "nights": 0,
+    "passport": "ساري حتى ٢٠٢٨"
    }
   ],
   "payments": [
@@ -203,6 +249,28 @@ window.DOMAIN = {
      "name": "فنادق البحر الأحمر",
      "phone": "01122334455"
     }
+   ],
+   "visa": [
+    {
+     "name": "جواز سفر ساري ٦ شهور",
+     "country": "شنغن",
+     "note": "+ صور شخصية"
+    },
+    {
+     "name": "كشف حساب ٦ شهور",
+     "country": "شنغن",
+     "note": "مصدق من البنك"
+    },
+    {
+     "name": "حجز فندق وطيران",
+     "country": "شنغن",
+     "note": "مؤكد"
+    },
+    {
+     "name": "تأمين سفر",
+     "country": "شنغن",
+     "note": "تغطية ٣٠ ألف يورو"
+    }
    ]
   }
  },
@@ -250,6 +318,16 @@ window.DOMAIN = {
      "label": "إلغاء حجز",
      "price": 0,
      "issue": "طلب إلغاء"
+    },
+    {
+     "label": "تأمين سفر",
+     "price": 900,
+     "issue": "تأمين سفر"
+    },
+    {
+     "label": "استخراج تأشيرة",
+     "price": 4500,
+     "issue": "تأشيرة"
     }
    ]
   },
@@ -279,6 +357,33 @@ window.DOMAIN = {
     {
      "k": "unit",
      "label": "الوحدة",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "visa",
+   "t": "list",
+   "label": "مستندات التأشيرة",
+   "short": "تأشيرات",
+   "one": "مستند",
+   "title": "name",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المستند",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "country",
+     "label": "الدولة",
+     "type": "text"
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
      "type": "text"
     }
    ]
