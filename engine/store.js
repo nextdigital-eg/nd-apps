@@ -59,7 +59,7 @@
       free: (f.shop && f.shop.freeDeliveryOver) || 0,
       img: (f.shop && f.shop.img) || '',
       items: (f.products || []).map(function (p) {
-        return { n: p.name, p: Number(p.price) || 0, d: p.desc || '', c: cats[p.cat] || '', i: (p.img || art(p.name)), q: p.qty };
+        return { n: p.name, p: Number(p.price) || 0, ask: !!(p.ask || !(Number(p.price) > 0)), d: p.desc || '', c: cats[p.cat] || '', i: (p.img || art(p.name)), q: p.qty };
       })
     };
     return out;
