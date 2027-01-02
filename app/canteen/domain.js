@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "canteen",
- "name": "Omnex Canteen",
+ "name": "كانتين برو",
  "demoName": "كانتين الأمانة",
  "sub": "ساندوتشات ومشروبات ومبيعات سريعة من الموبايل",
  "brand": "#0d9488",
