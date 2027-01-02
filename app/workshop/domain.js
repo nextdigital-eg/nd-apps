@@ -1507,7 +1507,7 @@ window.DOMAIN = {
 },
   payments: { enabled: true, label: 'الدفعات' },
   sales: { enabled: true },
-  stock: { enabled: false },
+  stock: { enabled: true, qty: 'qty', price: 'price', cost: 'cost', min: 'min' },
   attendance: { enabled: false },
   shift: false,
   warrantyMonths: 6,
