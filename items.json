@@ -138,6 +138,132 @@
      "img": "assets/food/cafe/water.jpg"
     }
    ]
+  },
+  "pharmacy": {
+   "name": "صيدلية",
+   "slug": "pharmacy",
+   "app": "app/pharmacy/",
+   "hero": "assets/hero/pharmacy.jpg",
+   "items": [
+    {
+     "name": "كمامة طبية ٥٠ قطعة",
+     "price": 95,
+     "img": "assets/food/pharmacy/mask.jpg"
+    },
+    {
+     "name": "كبسولات مضاد حيوي",
+     "price": 120,
+     "img": "assets/food/pharmacy/capsules.jpg"
+    },
+    {
+     "name": "شريط مسكن للصداع",
+     "price": 25,
+     "img": "assets/food/pharmacy/blister.jpg"
+    },
+    {
+     "name": "مسكن أقراص",
+     "price": 45,
+     "img": "assets/food/pharmacy/painkiller.jpg"
+    },
+    {
+     "name": "فيتامين سي جامي",
+     "price": 210,
+     "img": "assets/food/pharmacy/vitgummy.jpg"
+    },
+    {
+     "name": "بخاخ أنف",
+     "price": 85,
+     "img": "assets/food/pharmacy/nasal.jpg"
+    },
+    {
+     "name": "مرهم موضعي",
+     "price": 55,
+     "img": "assets/food/pharmacy/ointment.jpg"
+    },
+    {
+     "name": "مطهر يدين ٢٥٠ مل",
+     "price": 75,
+     "img": "assets/food/pharmacy/antiseptic.jpg"
+    },
+    {
+     "name": "قطن طبي",
+     "price": 30,
+     "img": "assets/food/pharmacy/cotton.jpg"
+    },
+    {
+     "name": "أعواد قطنية",
+     "price": 20,
+     "img": "assets/food/pharmacy/swabs.jpg"
+    },
+    {
+     "name": "جهاز ضغط رقمي",
+     "price": 850,
+     "img": "assets/food/pharmacy/bp.jpg"
+    },
+    {
+     "name": "ترمومتر طبي",
+     "price": 180,
+     "img": "assets/food/pharmacy/thermometer.jpg"
+    }
+   ]
+  },
+  "restaurant": {
+   "name": "مطعم",
+   "slug": "restaurant",
+   "app": "app/restaurant/",
+   "hero": "assets/hero/restaurant.jpg",
+   "items": [
+    {
+     "name": "كشري كبير",
+     "price": 55,
+     "img": "assets/food/restaurant/koshary-big.jpg"
+    },
+    {
+     "name": "كشري صغير",
+     "price": 40,
+     "img": "assets/food/restaurant/koshary-small.jpg"
+    },
+    {
+     "name": "شاورما فراخ",
+     "price": 95,
+     "img": "assets/food/restaurant/shawarma-chicken.jpg"
+    },
+    {
+     "name": "شاورما لحمة",
+     "price": 120,
+     "img": "assets/food/restaurant/shawarma-meat.jpg"
+    },
+    {
+     "name": "برجر دوبل",
+     "price": 140,
+     "img": "assets/food/restaurant/burger.jpg"
+    },
+    {
+     "name": "فراخ مشوية ربع",
+     "price": 130,
+     "img": "assets/food/restaurant/grilled-chicken.jpg"
+    },
+    {
+     "name": "بطاطس مقلية",
+     "price": 35,
+     "img": "assets/food/restaurant/fries.jpg"
+    },
+    {
+     "name": "سلطة كبيرة",
+     "price": 30,
+     "img": "assets/food/restaurant/salad.jpg"
+    },
+    {
+     "name": "مياه ٦٠٠ مل",
+     "price": 10,
+     "img": "assets/food/restaurant/water.jpg"
+    },
+    {
+     "name": "بيبسي كانز",
+     "price": 20,
+     "img": "assets/food/restaurant/soda.jpg"
+    }
+   ]
   }
  }
 }
