@@ -81,6 +81,23 @@ function classMonth(cid, month) {
   var avg = marked.length ? Math.round(marked.reduce(function (a, r) { return a + r.pct; }, 0) / marked.length * 10) / 10 : null;
   return { rows: marked, all: all, avg: avg, count: ss.length, markedCount: marked.length, month: month };
 }
+function monthAttendance(sid, month, m) {
+  var att = attMonthStats(sid, month);
+  var ex = m || studentMonth(sid, month);
+  var examTotal = ex.rows.length;
+  var examAttended = ex.rows.filter(function (r) { return !r.absent; }).length;
+  var days = att.days, present = att.present;
+  var total = days + examTotal, ok = present + examAttended;
+  return {
+    days: days, present: present, examTotal: examTotal, examAttended: examAttended,
+    absentSubs: ex.absentSubs, total: total, ok: ok,
+    ratio: total ? Math.round(ok * 1000 / total) / 10 : null
+  };
+}
+function attLine(a) {
+  return 'حصص: ' + ar(a.present) + ' من ' + ar(a.days) + ' · امتحانات: ' + ar(a.examAttended) + ' من ' + ar(a.examTotal)
+    + (a.absentSubs.length ? ' (غايب: ' + a.absentSubs.join(' · ') + ')' : '');
+}
 function rptDelta(sid, month) {
   var cur = studentMonth(sid, month), pv = studentMonth(sid, rptPrev(month));
   if (cur.pct == null || pv.pct == null) return null;
@@ -178,14 +195,15 @@ function rptCardSheet(sid, month) {
   var cm = classMonth(m.student.classId, month);
   var me = cm.rows.filter(function (r) { return r.student.id === sid; })[0];
   var d = rptDelta(sid, month);
-  var att = attMonthStats(sid, month);
+  var at = monthAttendance(sid, month, m);
   var h = '<h3>' + esc(m.student.name) + '</h3>'
-    + '<div class="note">' + esc(cls(m.student.classId).name) + ' · ' + monthArFull(month) + ' · ولي الأمر: ' + esc(m.student.guardian) + '</div>'
+    + '<div class="note">' + esc(cls(m.student.classId).name) + ' · ' + monthArFull(month) + ' · ولي الأمر: ' + esc(m.student.guardian)
+    + '<br>الفترة: امتحانات ' + monthArFull(month) + ' بس — مش الشهادة السنوية</div>'
     + '<div class="stat-grid" style="margin:12px 0">'
     + stat('النسبة', m.pct == null ? '—' : pct(m.pct))
     + stat('الترتيب', me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
     + stat('عن الشهر اللي فات', d == null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d)))
-    + stat('حضور الشهر', att.days ? pct(att.ratio) : '—')
+    + stat('حضور الشهر', at.ratio == null ? '—' : pct(at.ratio))
     + '</div>';
   h += '<div class="card tight" style="margin-bottom:12px"><table class="tbl"><thead><tr>'
     + '<th>المادة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>';
@@ -200,6 +218,7 @@ function rptCardSheet(sid, month) {
   });
   if (!m.subjects.length) h += '<tr><td colspan="4">مفيش درجات الشهر ده</td></tr>';
   h += '</tbody></table></div>';
+  h += '<div class="hintline" style="margin-bottom:8px">' + attLine(at) + ' · النسبة دي على الحصص والامتحانات مع بعض</div>';
   h += '<div class="note" style="margin-bottom:10px">محسوبة على ' + qtyAr(m.countedSubs, 'مادة')
     + (m.absentSubs.length ? ' — ' + m.absentSubs.join(' · ') + ' غياب' : '') + ' · الغياب مش صفر ومش بيتحسب في النسبة ولا في الترتيب.</div>';
   h += '<div class="btn-row">'
@@ -272,13 +291,15 @@ function renderParentReport() {
   var cm = classMonth(s.classId, month);
   var me = cm.rows.filter(function (r) { return r.student.id === sid; })[0];
   var d = rptDelta(sid, month);
+  var at = monthAttendance(sid, month, m);
   var h = '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + monthArFull(month) + '</span></div>'
     + '<div class="stat-grid">'
     + stat('نسبة الشهر', m.pct == null ? '—' : pct(m.pct))
     + stat('الترتيب في الفصل', me ? ar(me.rank) + ' من ' + ar(cm.markedCount) : '—')
     + stat('عن الشهر اللي فات', d == null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d)))
     + stat('التقدير', m.pct == null ? '—' : m.grade)
-    + '</div><div class="hintline">«نسبة الشهر» = مجموع الدرجات ÷ الدرجات الكاملة للمواد اللي اترصدت · المواد اللي فيها غياب مش داخلة في الحساب · الترتيب بين طلبة الفصل اللي ليهم درجات</div></div>';
+    + '</div><div class="hintline">«نسبة الشهر» = مجموع الدرجات ÷ الدرجات الكاملة للمواد اللي اترصدت · المواد اللي فيها غياب مش داخلة في الحساب · الترتيب بين طلبة الفصل اللي ليهم درجات</div>'
+    + '<div class="hintline">حضور الشهر ' + (at.ratio == null ? '—' : pct(at.ratio)) + ' — ' + attLine(at) + '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>درجات ' + monthArFull(month) + '</h2></div>'
     + '<div class="card tight"><table class="tbl"><thead><tr><th>المادة</th><th>الدرجة</th><th>من</th><th>النسبة</th></tr></thead><tbody>';
   m.subjects.forEach(function (x) {
@@ -298,7 +319,7 @@ function renderParentReport() {
   h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="p-cert">شهادة الترم</button>'
     + '<button class="btn" id="p-cmp">مقارنة بالشهر اللي فات</button></div></div>';
   $('#view').innerHTML = h;
-  if ($('#p-cert')) $('#p-cert').onclick = function () { openCert(sid); };
+  if ($('#p-cert')) $('#p-cert').onclick = function () { certPreview(sid); };
   if ($('#p-cmp')) $('#p-cmp').onclick = function () { RPT.tab = 'cmp'; renderParentCompare(sid); };
 }
 
@@ -342,4 +363,79 @@ function bindRptCmp() {
   $$('[data-rcard2]').forEach(function (b) {
     b.onclick = function () { rptCardSheet(b.getAttribute('data-rcard2'), rptMonth()); };
   });
+}
+
+/* ---------- الشهادة: معاينة + PDF + واتساب ---------- */
+function certPreview(sid) {
+  var s = stu(sid);
+  var rows = classRanking(s.classId, DB.school.term);
+  var r = rows.filter(function (x) { return x.student.id === sid; })[0];
+  var h = '<h3>شهادة ' + esc(s.name) + '</h3>'
+    + '<div class="note" style="margin-bottom:8px">الفترة: أعمال السنة + امتحان آخر الترم — دي غير كارت الشهر (اللي بيحسب امتحانات شهر واحد).</div>'
+    + '<div id="cert-prev">' + certHTML(sid, r ? r.rank : 0) + '</div>'
+    + '<div class="btn-row" style="margin-top:10px">'
+    + '<button class="btn primary" id="cert-pdf">تحميل PDF</button>'
+    + '<button class="btn ok" id="cert-wa">إرسال واتساب</button>'
+    + '<button class="btn" id="cert-print">طباعة</button>'
+    + '<button class="btn" id="cert-x">إغلاق</button></div>'
+    + '<div class="hintline" id="cert-state"></div>';
+  sheet(h);
+  if ($('#cert-x')) $('#cert-x').onclick = closeSheet;
+  if ($('#cert-print')) $('#cert-print').onclick = function () {
+    $('#printArea').innerHTML = $('#cert-prev').innerHTML;
+    $('#printArea').hidden = false;
+    window.print();
+    setTimeout(function () { $('#printArea').hidden = true; }, 400);
+  };
+  if ($('#cert-pdf')) $('#cert-pdf').onclick = function () { certPDF(sid, false); };
+  if ($('#cert-wa')) $('#cert-wa').onclick = function () { certPDF(sid, true); };
+}
+
+function certState(txt) { var el = $('#cert-state'); if (el) el.innerHTML = txt; }
+
+function certPDF(sid, share) {
+  var s = stu(sid);
+  var node = $('#cert-prev');
+  if (!node) return;
+  certState('بنجهّز الشهادة…');
+  var go = function () {
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:fixed;top:0;left:-10000px;width:760px;background:#fff;padding:12px;z-index:-1';
+    wrap.innerHTML = node.innerHTML;
+    document.body.appendChild(wrap);
+    html2canvas(wrap, { scale: 2, backgroundColor: '#ffffff', logging: false, width: 760 }).then(function (canvas) {
+      var img = canvas.toDataURL('image/jpeg', 0.92);
+      var jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      var pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+      var w = 210, hgt = canvas.height * w / canvas.width;
+      pdf.addImage(img, 'JPEG', 0, 0, w, Math.min(hgt, 297));
+      var fname = 'شهادة-' + s.name + '.pdf';
+      if (share) {
+        var blob = pdf.output('blob');
+        var file = null;
+        try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) { file = null; }
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: fname, text: 'شهادة ' + s.name + ' — ' + DB.school.name })
+            .then(function () { certState('اتبعتت من قايمة المشاركة.'); })
+            .catch(function () { certState('اتلغت المشاركة.'); });
+          return;
+        }
+        pdf.save(fname);
+        certState('اتحمّلت الشهادة — افتح واتساب وارفق الملف من التنزيلات.');
+        window.open(waHref(s.phone, 'شهادة ' + s.name + ' — ' + DB.school.name), '_blank');
+        return;
+      }
+      pdf.save(fname);
+      certState('اتحمّلت: ' + fname);
+      wrap.parentNode && wrap.parentNode.removeChild(wrap);
+    }).catch(function (e) {
+      wrap.parentNode && wrap.parentNode.removeChild(wrap);
+      certState('تعذر تجهيز الشهادة: ' + esc(e.message || e));
+    });
+  };
+  if (typeof html2canvas === 'undefined' || !(window.jspdf || window.jsPDF)) {
+    certState('مكتبة الـPDF مش محمّلة — استخدم «طباعة» و«حفظ كـ PDF».');
+    return;
+  }
+  go();
 }
