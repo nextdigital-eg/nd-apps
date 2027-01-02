@@ -81,7 +81,7 @@ function facStore() {
     low.forEach(function (i) {
       h += '<div class="list-row" style="cursor:default"><span class="av">!</span>'
         + '<span class="grow"><span class="nm">' + esc(i.name) + '</span>'
-        + '<span class="sub">باقي ' + ar(i.qty) + ' ' + esc(i.unit) + ' · الحد ' + ar(i.minQty) + '</span></span>'
+        + '<span class="sub">باقي ' + qtyAr(i.qty, i.unit) + ' · الحد ' + qtyAr(i.minQty, i.unit) + '</span></span>'
         + '<button class="btn sm soft" data-add-stock="' + i.id + '">إضافة</button></div>';
     });
     h += '</div></div>';
@@ -92,8 +92,8 @@ function facStore() {
     var lowI = num(i.qty) <= num(i.minQty);
     h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(i.name.slice(0, 2)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(i.name) + '</span>'
-      + '<span class="sub">' + esc(i.category) + ' · ' + money(i.price) + ' للـ' + esc(i.unit) + '</span>'
-      + '<span class="sub">' + (lowI ? '<b style="color:#b91c1c">باقي ' + ar(i.qty) + '</b>' : 'باقي ' + ar(i.qty)) + ' ' + esc(i.unit) + '</span></span>'
+      + '<span class="sub">' + esc(i.category) + ' · سعر ' + unitDef(i.unit) + ' ' + money(i.price) + '</span>'
+      + '<span class="sub">' + (lowI ? '<b style="color:#b91c1c">باقي ' + qtyAr(i.qty, i.unit) + '</b>' : 'باقي ' + qtyAr(i.qty, i.unit)) + '</span></span>'
       + '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
       + '<button class="btn sm" style="flex:1" data-out-stock="' + i.id + '">صرف</button>'
       + '<button class="btn sm soft" style="flex:1" data-add-stock="' + i.id + '">إضافة</button>'
@@ -163,7 +163,7 @@ function stockSheet(itemId, kind) {
   var it = (DB.stockItems || []).filter(function (x) { return x.id === itemId; })[0];
   if (!it) return;
   var h = '<h3>' + kind + ': ' + esc(it.name) + '</h3>'
-    + '<div class="note">الباقي دلوقتي ' + ar(it.qty) + ' ' + esc(it.unit) + '</div>'
+    + '<div class="note">الباقي دلوقتي ' + qtyAr(it.qty, it.unit) + '</div>'
     + '<div class="two"><div class="field"><label>الكمية</label><input id="s-qty" inputmode="numeric" value="1"></div>'
     + '<div class="field"><label>التاريخ</label><input id="s-date" type="date" value="' + todayISO() + '"></div></div>'
     + '<div class="field"><label>ملاحظة</label><input id="s-note" placeholder="مثال: صرف لفصل رابع/أ"></div>'

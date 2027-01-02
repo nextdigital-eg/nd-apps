@@ -54,8 +54,9 @@ function busOverview() {
     var n = routeStudents(r.id).length;
     h += '<button class="list-row" data-broute="' + r.id + '"><span class="av">' + esc(r.name.slice(0, 2)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(r.name) + '</span>'
-      + '<span class="sub">' + esc(r.driver) + ' · مشرف: ' + esc(r.supervisor) + ' · ' + esc(r.plate) + '</span>'
-      + '<span class="sub">' + ar(n) + ' مشترك · ' + money(routeRevenue(r.id)) + '</span></span>'
+      + '<span class="sub">سواق: ' + esc(r.driver) + ' · لوحة ' + esc(r.plate) + '</span>'
+      + '<span class="sub">مشرف: ' + esc(r.supervisor) + '</span>'
+      + '<span class="sub">' + ar(n) + (n === 1 ? ' مشترك' : ' مشتركين') + ' · ' + money(routeRevenue(r.id)) + '</span></span>'
       + '<span class="end">' + ar(n) + '/' + ar(r.capacity) + '</span></button>';
   });
   h += '</div></div>';

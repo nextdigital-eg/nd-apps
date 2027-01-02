@@ -67,6 +67,34 @@ function arDateUI(root) {
   });
 }
 
+
+/* عدّ عربي للوحدات: ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد */
+var UNIT_FORMS = {
+  'رزمة': ['رزمة', 'رزمتين', 'رزم'],
+  'خرطوشة': ['خرطوشة', 'خرطوشتين', 'خراطيش'],
+  'علبة': ['علبة', 'علبتين', 'علب'],
+  'كرتونة': ['كرتونة', 'كرتونتين', 'كراتين'],
+  'جالون': ['جالون', 'جالونين', 'جالونات'],
+  'لمبة': ['لمبة', 'لمبتين', 'لمبات'],
+  'قطعة': ['قطعة', 'قطعتين', 'قطع'],
+  'كرسي': ['كرسي', 'كرسيين', 'كراسي'],
+  'كتاب': ['كتاب', 'كتابين', 'كتب']
+};
+function unitForms(u) {
+  var k = String(u || '').trim();
+  if (UNIT_FORMS[k]) return UNIT_FORMS[k];
+  return [k, k + 'ين', k + 'ات'];
+}
+function qtyWord(n, unit) {
+  var f = unitForms(unit), v = Math.abs(Math.round(num(n)));
+  if (v === 1) return f[0];
+  if (v === 2) return f[1];
+  if (v >= 3 && v <= 10) return f[2];
+  return f[0];
+}
+function qtyAr(n, unit) { return ar(n) + ' ' + qtyWord(n, unit); }
+function unitDef(unit) { return 'ال' + unitForms(unit)[0]; }
+
 function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
