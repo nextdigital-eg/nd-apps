@@ -1,11 +1,11 @@
 window.DOMAIN = {
- "slug": "canteen",
- "name": "كانتين برو",
- "demoName": "كانتين الأمانة",
- "sub": "ساندوتشات ومشروبات ومبيعات سريعة من الموبايل",
- "brand": "#0d9488",
- "brandDark": "#0f766e",
- "brandSoft": "#ccfbf1",
+ "slug": "tires",
+ "name": "إطارات برو",
+ "demoName": "إطارات الأمانة",
+ "sub": "إطارات وترصيص وميزان — مخزون ومقاسات وطلبات من الموبايل",
+ "brand": "#334155",
+ "brandDark": "#1e293b",
+ "brandSoft": "#e2e8f0",
  "hero": "hero.jpg",
  "attendance": {
   "enabled": false
@@ -21,33 +21,32 @@ window.DOMAIN = {
   "enabled": true
  },
  "units": {
-  "one": "صنف",
-  "two": "صنفين",
-  "many": "أصناف"
+  "one": "إطار",
+  "two": "إطارين",
+  "many": "إطارات"
  },
  "record": {
   "key": "items",
-  "label": "المنيو",
-  "one": "صنف",
+  "label": "الإطارات",
+  "one": "إطار",
   "title": "name",
-  "sub": "category",
+  "sub": "size",
   "fields": [
    {
     "k": "name",
-    "label": "اسم الصنف",
+    "label": "اسم الإطار",
     "type": "text",
     "req": true
    },
    {
-    "k": "category",
-    "label": "القسم",
-    "type": "select",
-    "options": [
-     "ساندوتشات",
-     "مشروبات",
-     "سناكس",
-     "حلويات"
-    ]
+    "k": "size",
+    "label": "المقاس",
+    "type": "text"
+   },
+   {
+    "k": "brand",
+    "label": "الماركة",
+    "type": "text"
    },
    {
     "k": "price",
@@ -72,220 +71,284 @@ window.DOMAIN = {
     "type": "num"
    },
    {
-    "k": "unit",
-    "label": "الوحدة",
+    "k": "cond",
+    "label": "نوع الإطار",
     "type": "select",
     "options": [
-     "حبة",
-     "ساندوتش",
-     "علبة",
-     "كوب"
+     "جديد",
+     "مستعمل مضمون"
     ]
    },
    {
-    "k": "wholesale",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "expiry",
-    "label": "الصلاحية (أيام)",
+    "k": "year",
+    "label": "سنة الصنع",
     "type": "num"
    },
    {
-    "k": "hot",
-    "label": "الأكثر مبيعًا",
-    "type": "select",
-    "options": [
-     "لا",
-     "نعم"
-    ]
+    "k": "tread",
+    "label": "عمق النقشة (مم)",
+    "type": "num"
+   },
+   {
+    "k": "warranty",
+    "label": "الضمان (شهور)",
+    "type": "num"
+   },
+   {
+    "k": "car",
+    "label": "يناسب عربية",
+    "type": "text"
    }
   ]
  },
  "seed": {
   "records": [
    {
-    "name": "ساندوتش جبنة",
-    "category": "ساندوتشات",
-    "price": 25,
-    "cost": 14,
-    "qty": 40,
-    "min": 10,
+    "name": "إطار 195/65 R15",
+    "size": "195/65 R15",
+    "brand": "بريدجستون",
+    "price": 1850,
+    "cost": 1500,
+    "qty": 24,
+    "min": 6,
     "img": "i1.jpg",
-    "unit": "ساندوتش",
-    "hot": "نعم",
-    "expiry": 3,
-    "wholesale": 21
+    "cond": "جديد",
+    "year": 2025,
+    "tread": 8,
+    "warranty": 12,
+    "car": "تويوتا · هيونداي · نيسان"
    },
    {
-    "name": "ساندوتش تونة",
-    "category": "ساندوتشات",
-    "price": 35,
-    "cost": 22,
-    "qty": 30,
-    "min": 10,
+    "name": "إطار 205/55 R16",
+    "size": "205/55 R16",
+    "brand": "ميشلان",
+    "price": 2400,
+    "cost": 1950,
+    "qty": 16,
+    "min": 4,
     "img": "i2.jpg",
-    "unit": "كوب",
-    "hot": "نعم",
-    "expiry": 1,
-    "wholesale": 29
+    "cond": "جديد",
+    "year": 2024,
+    "tread": 7,
+    "warranty": 10,
+    "car": "كيا · سبورتاج"
    },
    {
-    "name": "عصير مانجا",
-    "category": "مشروبات",
-    "price": 20,
-    "cost": 12,
-    "qty": 48,
-    "min": 12,
+    "name": "إطار 225/45 R17",
+    "size": "225/45 R17",
+    "brand": "كونتيننتال",
+    "price": 3100,
+    "cost": 2600,
+    "qty": 8,
+    "min": 4,
     "img": "i3.jpg",
-    "unit": "حبة",
-    "hot": "لا",
-    "expiry": 30,
-    "wholesale": 17
+    "cond": "مستعمل مضمون",
+    "year": 2023,
+    "tread": 5,
+    "warranty": 3,
+    "car": "فيات · أوبترا"
    },
    {
-    "name": "شيبسي",
-    "category": "سناكس",
-    "price": 15,
-    "cost": 9,
-    "qty": 60,
-    "min": 20,
+    "name": "إطار 265/70 R16",
+    "size": "265/70 R16",
+    "brand": "يوكوهاما",
+    "price": 3400,
+    "cost": 2800,
+    "qty": 6,
+    "min": 4,
     "img": "i4.jpg",
-    "unit": "علبة",
-    "hot": "لا",
-    "expiry": 60,
-    "wholesale": 12
+    "cond": "جديد",
+    "year": 2025,
+    "tread": 8,
+    "warranty": 12,
+    "car": "كل الموديلات"
    },
    {
-    "name": "بسكويت شوكولاتة",
-    "category": "حلويات",
-    "price": 18,
-    "cost": 11,
-    "qty": 36,
-    "min": 12,
+    "name": "إطار 185/70 R14",
+    "size": "185/70 R14",
+    "brand": "نيكسن",
+    "price": 1450,
+    "cost": 1150,
+    "qty": 30,
+    "min": 8,
     "img": "i5.jpg",
-    "unit": "ساندوتش",
-    "hot": "لا",
-    "expiry": 3,
-    "wholesale": 15
+    "cond": "جديد",
+    "year": 2024,
+    "tread": 7,
+    "warranty": 10,
+    "car": "كل الموديلات"
    }
   ],
   "sales": [
    {
     "r": 0,
-    "qty": 12,
+    "qty": 2,
     "daysAgo": 1
    },
    {
-    "r": 2,
-    "qty": 20,
-    "daysAgo": 1
-   },
-   {
-    "r": 3,
-    "qty": 25,
+    "r": 1,
+    "qty": 4,
     "daysAgo": 2
+   },
+   {
+    "r": 4,
+    "qty": 2,
+    "daysAgo": 3
    }
   ],
-  "payments": [],
-  "att": [],
   "mods": {
-   "orders": [
+   "fit": [
     {
-     "cname": "فصل ٣/٢",
+     "cname": "محمد سيد",
      "cphone": "01011223344",
-     "items": "١٠ ساندوتش جبنة + ١٠ عصير",
-     "status": "اتجهز",
-     "price": 450,
+     "items": "فك وتركيب ٢ إطار 195/65",
+     "plate": "س ن ص ٤٥٢",
+     "status": "ترصيص",
+     "price": 200,
      "daysAgo": 0
     },
     {
-     "cname": "مستر أحمد",
+     "cname": "ورشة النور",
      "cphone": "01122334455",
-     "items": "٥ ساندوتش تونة",
+     "items": "ميزان زوايا ٤ فرد",
+     "plate": "ر ط ب ١١٨",
      "status": "جديد",
-     "price": 175,
+     "price": 150,
      "daysAgo": 0
     },
     {
-     "cname": "ورشة الصيانة",
+     "cname": "أحمد فتحي",
      "cphone": "01233445566",
-     "items": "٢٠ شيبسي + ١٠ بسكويت",
+     "items": "تركيب ٤ إطار 205/55",
+     "plate": "ع م د ٧٧١",
      "status": "اتسلّم",
-     "price": 480,
-     "daysAgo": 1
+     "price": 400,
+     "daysAgo": 2
     }
    ],
    "purchases": [
     {
-     "name": "توريد شيبسي وعصاير",
-     "qty": 100,
-     "cost": 9,
-     "status": "وصل",
+     "name": "توريد بريدجستون 195/65",
+     "qty": 12,
+     "cost": 1500,
+     "status": "وصل المخزن",
      "daysAgo": 1
     }
    ],
    "suppliers": [
     {
-     "name": "توزيع الأمانة",
-     "phone": "01099887766"
+     "name": "شركة الإطارات المصرية",
+     "phone": "01001234567",
+     "brands": "بريدجستون · ميشلان"
     },
     {
-     "name": "مخبز الصفا",
-     "phone": "01155667788"
+     "name": "النور للتوريدات",
+     "phone": "01122334455",
+     "brands": "نيكسن · يوكوهاما"
     }
    ],
    "stocktake": [
     {
-     "name": "جرد يومي",
+     "name": "جرد يناير",
      "items": 5,
-     "diff": -2,
-     "daysAgo": 0
+     "diff": 0,
+     "daysAgo": 3
     }
    ],
-   "combos": [
+   "fitment": [
     {
-     "name": "كومبو فطار",
-     "price": 45,
-     "includes": "ساندوتش + شاي + بسكويت"
+     "name": "تويوتا كورولا ٢٠٢٠",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
     },
     {
-     "name": "كومبو غدا",
-     "price": 70,
-     "includes": "ساندوتش كبير + عصير"
+     "name": "هيونداي إلنترا ٢٠١٩",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
     },
     {
-     "name": "كومبو سناك",
-     "price": 25,
-     "includes": "شيبسي + مياه"
+     "name": "نيسان صني ٢٠٢١",
+     "size": "185/65 R15",
+     "rim": 15,
+     "press": "2.2"
     },
     {
-     "name": "كومبو حلو",
-     "price": 35,
-     "includes": "كيك + نسكافيه"
+     "name": "شيفروليه أوبترا ٢٠١٨",
+     "size": "195/65 R15",
+     "rim": 15,
+     "press": "2.2"
+    },
+    {
+     "name": "كيا سبورتاج ٢٠٢٢",
+     "size": "225/60 R17",
+     "rim": 17,
+     "press": "2.4"
+    },
+    {
+     "name": "فيات تيبو ٢٠٢٠",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
+    }
+   ],
+   "procs": [
+    {
+     "name": "تركيب إطار جنط ١٣–١٤",
+     "price": 60,
+     "unit": "إطار"
+    },
+    {
+     "name": "تركيب إطار جنط ١٥–١٦",
+     "price": 80,
+     "unit": "إطار"
+    },
+    {
+     "name": "تركيب إطار جنط ١٧+",
+     "price": 110,
+     "unit": "إطار"
+    },
+    {
+     "name": "ترصيص فردة",
+     "price": 75,
+     "unit": "فردة"
+    },
+    {
+     "name": "ميزان زوايا (٤ فرد)",
+     "price": 150,
+     "unit": "عربية"
+    },
+    {
+     "name": "تدوير إطارات",
+     "price": 100,
+     "unit": "عربية"
     }
    ]
-  }
+  },
+  "payments": [],
+  "att": []
  },
  "mods": [
   {
-   "k": "orders",
+   "k": "fit",
    "t": "flow",
-   "label": "طلبات",
-   "short": "طلبات",
-   "one": "طلب",
+   "label": "تركيب وترصيص",
+   "one": "أمر تركيب",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "طلبات مفتوحة",
+   "kpiLabel": "أوامر مفتوحة",
    "statuses": [
     "جديد",
-    "اتجهز",
+    "فك وتركيب",
+    "ترصيص",
+    "ميزان",
     "اتسلّم"
    ],
    "chips": [
     "n",
+    "y",
+    "b",
     "b",
     "g"
    ],
@@ -296,51 +359,85 @@ window.DOMAIN = {
      "type": "ref"
     },
     {
-     "k": "note",
-     "label": "الأصناف",
+     "k": "plate",
+     "label": "رقم العربية",
      "type": "text"
     },
     {
-     "k": "shift",
-     "label": "الوردية",
-     "type": "select",
-     "options": [
-      "صباحية",
-      "مسائية"
-     ]
-    },
-    {
-     "k": "extra",
-     "label": "إضافات",
+     "k": "note",
+     "label": "الشغل",
      "type": "text"
     }
    ],
-   "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "deviceLabel": "العربية",
+   "wa": "أهلاً {name}، أمر تركيب {device} حالته: {status}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "جبنة إضافية",
-     "price": 5,
-     "issue": "إضافة جبنة"
+     "label": "تركيب ٢ إطار",
+     "price": 200,
+     "issue": "فك وتركيب"
     },
     {
-     "label": "وجبة كومبو",
-     "price": 45,
-     "issue": "كومبو"
+     "label": "ترصيص ٤ فرد",
+     "price": 300,
+     "issue": "ترصيص"
     },
     {
-     "label": "شاي/قهوة",
-     "price": 10,
-     "issue": "مشروب"
+     "label": "ميزان زوايا",
+     "price": 150,
+     "issue": "ميزان زوايا"
+    },
+    {
+     "label": "تدوير إطارات",
+     "price": 100,
+     "issue": "تدوير إطارات"
+    },
+    {
+     "label": "فحص إطار",
+     "price": 50,
+     "issue": "فحص إطار"
+    }
+   ],
+   "short": "تركيب"
+  },
+  {
+   "k": "fitment",
+   "t": "list",
+   "label": "دليل المقاسات",
+   "short": "مقاسات",
+   "one": "موديل",
+   "title": "name",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الموديل",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "size",
+     "label": "المقاس",
+     "type": "text"
+    },
+    {
+     "k": "rim",
+     "label": "الجنط",
+     "type": "num"
+    },
+    {
+     "k": "press",
+     "label": "ضغط الهوا (بار)",
+     "type": "text"
     }
    ]
   },
   {
-   "k": "combos",
+   "k": "procs",
    "t": "part",
-   "label": "الوجبات الكومبو",
-   "short": "كومبو",
-   "one": "كومبو",
+   "label": "خدمات وأسعار",
+   "short": "خدمات",
+   "one": "خدمة",
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
@@ -348,7 +445,7 @@ window.DOMAIN = {
    "fields": [
     {
      "k": "name",
-     "label": "اسم الكومبو",
+     "label": "الخدمة",
      "type": "text",
      "req": true
     },
@@ -359,8 +456,8 @@ window.DOMAIN = {
      "money": true
     },
     {
-     "k": "includes",
-     "label": "بيشمل",
+     "k": "unit",
+     "label": "الوحدة",
      "type": "text"
     }
    ]
@@ -369,25 +466,24 @@ window.DOMAIN = {
    "k": "purchases",
    "t": "flow",
    "label": "التوريد",
-   "short": "توريد",
    "one": "توريد",
    "icon": "box",
    "statuses": [
     "مطلوب",
-    "وصل",
+    "وصل المخزن",
     "مدفوع"
    ],
    "chips": [
     "n",
     "b",
     "g"
-   ]
+   ],
+   "short": "توريد"
   },
   {
    "k": "suppliers",
    "t": "list",
    "label": "الموردين",
-   "short": "موردين",
    "one": "مورد",
    "title": "name",
    "fields": [
@@ -401,20 +497,26 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "brands",
+     "label": "الماركات",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "موردين"
   },
   {
    "k": "stocktake",
    "t": "list",
    "label": "جرد",
-   "short": "جرد",
    "one": "جرد",
-   "title": "name"
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
-  "orders",
+  "fit",
   "purchases"
  ]
 };

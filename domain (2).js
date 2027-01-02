@@ -1,392 +1,344 @@
 window.DOMAIN = {
- "slug": "oils",
- "name": "زيوت برو",
- "demoName": "زيوت الأمانة",
- "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
- "brand": "#b45309",
- "brandDark": "#92400e",
- "brandSoft": "#fef3c7",
+ "slug": "studio",
+ "name": "استوديو برو",
+ "demoName": "استوديو الأمانة",
+ "sub": "استوديو تصوير — حجز جلسات وباكدجات ومدفوعات من الموبايل",
+ "brand": "#9d174d",
+ "brandDark": "#831843",
+ "brandSoft": "#fce7f3",
  "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "المدفوعات"
  },
  "sales": {
-  "enabled": true
+  "enabled": false
  },
  "stock": {
-  "enabled": true
+  "enabled": false
  },
  "units": {
-  "one": "برميل",
-  "two": "برميلين",
-  "many": "براميل"
+  "one": "حجز",
+  "two": "حجزين",
+  "many": "حجوزات"
  },
  "record": {
-  "key": "items",
-  "label": "الزيوت والفلاتر",
-  "one": "صنف",
+  "key": "bookings",
+  "label": "حجوزات الجلسات",
+  "one": "حجز",
   "title": "name",
-  "sub": "grade",
+  "sub": "phone",
   "fields": [
    {
     "k": "name",
-    "label": "اسم الصنف",
+    "label": "اسم العميل",
     "type": "text",
     "req": true
    },
    {
-    "k": "grade",
-    "label": "اللزوجة / المقاس",
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "address",
+    "label": "نوع الجلسة",
+    "type": "select",
+    "options": [
+     "بورتريه",
+     "عرس",
+     "منتجات",
+     "فاشون",
+     "فيديو"
+    ]
+   },
+   {
+    "k": "size",
+    "label": "الميعاد",
     "type": "text"
    },
    {
-    "k": "brand",
-    "label": "الماركة",
-    "type": "text"
-   },
-   {
-    "k": "price",
-    "label": "سعر البيع",
+    "k": "total",
+    "label": "قيمة الحجز",
     "type": "num",
     "money": true
    },
    {
-    "k": "cost",
-    "label": "سعر الشراء",
+    "k": "duration",
+    "label": "مدة الجلسة",
+    "type": "select",
+    "options": [
+     "ساعة",
+     "ساعتين",
+     "نص يوم",
+     "يوم كامل"
+    ]
+   },
+   {
+    "k": "photos",
+    "label": "عدد الصور المسلّمة",
+    "type": "num"
+   },
+   {
+    "k": "place",
+    "label": "مكان التصوير",
+    "type": "select",
+    "options": [
+     "استوديو ١",
+     "استوديو ٢",
+     "خارجي",
+     "مكان العميل"
+    ]
+   },
+   {
+    "k": "delivery",
+    "label": "طريقة التسليم",
+    "type": "select",
+    "options": [
+     "رابط أونلاين",
+     "فلاشة",
+     "ألبوم مطبوع"
+    ]
+   },
+   {
+    "k": "deposit",
+    "label": "العربون",
     "type": "num",
     "money": true
-   },
-   {
-    "k": "qty",
-    "label": "الكمية",
-    "type": "num"
-   },
-   {
-    "k": "min",
-    "label": "الحد الأدنى",
-    "type": "num"
-   },
-   {
-    "k": "oiltype",
-    "label": "نوع الزيت",
-    "type": "select",
-    "options": [
-     "تخليقي كامل",
-     "نصف تخليقي",
-     "معدني"
-    ]
-   },
-   {
-    "k": "api",
-    "label": "درجة الزيت",
-    "type": "text"
-   },
-   {
-    "k": "volume",
-    "label": "سعة العبوة",
-    "type": "select",
-    "options": [
-     "١ لتر",
-     "٤ لتر",
-     "٥ لتر",
-     "برميل ٢٠ لتر"
-    ]
-   },
-   {
-    "k": "usefor",
-    "label": "الاستخدام",
-    "type": "select",
-    "options": [
-     "موتور",
-     "فتيس",
-     "فرامل",
-     "هيدروليك"
-    ]
-   },
-   {
-    "k": "km",
-    "label": "يكفي كم كيلومتر",
-    "type": "num"
    }
   ]
  },
  "seed": {
   "records": [
    {
-    "name": "زيت موبيل ١ — ٥ لتر",
-    "grade": "5W-30",
-    "brand": "موبيل",
-    "price": 1450,
-    "cost": 1150,
-    "qty": 18,
-    "min": 5,
-    "img": "i1.jpg",
-    "oiltype": "تخليقي كامل",
-    "api": "SN",
-    "volume": "٥ لتر",
-    "usefor": "موتور",
-    "km": 10000
+    "name": "نورا سامي",
+    "phone": "01011223344",
+    "address": "بورتريه",
+    "size": "السبت ٤ م",
+    "total": 1800,
+    "duration": "ساعة",
+    "photos": 10,
+    "place": "استوديو ١",
+    "delivery": "رابط أونلاين",
+    "deposit": 600
    },
    {
-    "name": "زيت شل هيليكس — ٤ لتر",
-    "grade": "10W-40",
-    "brand": "شل",
-    "price": 980,
-    "cost": 760,
-    "qty": 24,
-    "min": 6,
-    "img": "i2.jpg",
-    "oiltype": "نصف تخليقي",
-    "api": "SL",
-    "volume": "٤ لتر",
-    "usefor": "موتور",
-    "km": 7000
+    "name": "أحمد ومريم",
+    "phone": "01122334455",
+    "address": "عرس",
+    "size": "الجمعة ٦ م",
+    "total": 9500,
+    "duration": "يوم كامل",
+    "photos": 300,
+    "place": "خارجي",
+    "delivery": "ألبوم مطبوع",
+    "deposit": 3000
    },
    {
-    "name": "زيت توتال — ٤ لتر",
-    "grade": "5W-40",
-    "brand": "توتال",
-    "price": 1120,
-    "cost": 880,
-    "qty": 12,
-    "min": 4,
-    "img": "i3.jpg",
-    "oiltype": "تخليقي كامل",
-    "api": "SN Plus",
-    "volume": "١ لتر",
-    "usefor": "موتور",
-    "km": 10000
+    "name": "براند حلا",
+    "phone": "01233445566",
+    "address": "منتجات",
+    "size": "الأحد ١١ ص",
+    "total": 3200,
+    "duration": "ساعتين",
+    "photos": 20,
+    "place": "استوديو ٢",
+    "delivery": "رابط أونلاين",
+    "deposit": 1000
    },
    {
-    "name": "فلتر زيت كورولا",
-    "grade": "90915",
-    "brand": "تويوتا",
-    "price": 180,
-    "cost": 120,
-    "qty": 40,
-    "min": 10,
-    "img": "i4.jpg",
-    "oiltype": "معدني",
-    "api": "SF",
-    "volume": "برميل ٢٠ لتر",
-    "usefor": "موتور",
-    "km": 5000
+    "name": "سلمى فؤاد",
+    "phone": "01099887766",
+    "address": "فاشون",
+    "size": "التلات ٢ م",
+    "total": 2500,
+    "duration": "ساعة",
+    "photos": 15,
+    "place": "استوديو ١",
+    "delivery": "فلاشة",
+    "deposit": 800
    },
    {
-    "name": "فلتر هواء إلنترا",
-    "grade": "28113",
-    "brand": "هيونداي",
-    "price": 240,
-    "cost": 170,
-    "qty": 22,
-    "min": 8,
-    "img": "i5.jpg",
-    "oiltype": "تخليقي كامل",
-    "api": "ATF",
-    "volume": "١ لتر",
-    "usefor": "فتيس",
-    "km": 60000
+    "name": "شركة ريف",
+    "phone": "01155667788",
+    "address": "فيديو",
+    "size": "الخميس ١٠ ص",
+    "total": 7200,
+    "duration": "نص يوم",
+    "photos": 40,
+    "place": "مكان العميل",
+    "delivery": "فلاشة",
+    "deposit": 2500
    }
   ],
-  "sales": [
+  "payments": [
    {
     "r": 0,
-    "qty": 2,
-    "daysAgo": 1
+    "amount": 600,
+    "daysAgo": 2,
+    "note": "مقدم"
    },
    {
     "r": 1,
-    "qty": 3,
-    "daysAgo": 2
-   },
-   {
-    "r": 3,
-    "qty": 4,
-    "daysAgo": 3
+    "amount": 3000,
+    "daysAgo": 1,
+    "note": "مقدم"
    }
   ],
-  "payments": [],
+  "sales": [],
   "att": [],
   "mods": {
-   "change": [
+   "jobs": [
     {
-     "cname": "محمد سيد",
+     "cname": "نورا سامي",
      "cphone": "01011223344",
-     "items": "تغيير زيت موبيل ٥ لتر + فلتر",
-     "car": "كورولا ٢٠١٨",
-     "status": "اتعمل",
-     "price": 1630,
-     "daysAgo": 0
-    },
-    {
-     "cname": "هدى كمال",
-     "cphone": "01122334455",
-     "items": "تغيير زيت شل ٤ لتر",
-     "car": "إلنترا ٢٠٢١",
-     "status": "شغال",
-     "price": 980,
-     "daysAgo": 0
-    },
-    {
-     "cname": "تاكسي النور",
-     "cphone": "01233445566",
-     "items": "زيت + فلتر هواء",
-     "car": "لانوس",
-     "status": "اتسلّم",
-     "price": 1220,
-     "daysAgo": 2
-    }
-   ],
-   "purchases": [
-    {
-     "name": "توريد زيت 5W-30",
-     "qty": 12,
-     "cost": 1150,
-     "status": "وصل",
+     "items": "جلسة بورتريه ١٠ صور",
+     "site": "استوديو ١",
+     "status": "مجدول",
+     "price": 1800,
      "daysAgo": 1
-    }
-   ],
-   "suppliers": [
-    {
-     "name": "الشرق للزيوت",
-     "phone": "01099887766"
     },
     {
-     "name": "موبيل مصر",
-     "phone": "01155667788"
-    }
-   ],
-   "stocktake": [
+     "cname": "أحمد ومريم",
+     "cphone": "01122334455",
+     "items": "تصوير عرس كامل",
+     "site": "فندق",
+     "status": "شغال",
+     "price": 9500,
+     "daysAgo": 0
+    },
     {
-     "name": "جرد يناير",
-     "items": 5,
-     "diff": 0,
+     "cname": "براند حلا",
+     "cphone": "01233445566",
+     "items": "تصوير منتجات ٢٠ صورة",
+     "site": "استوديو ٢",
+     "status": "تسليم",
+     "price": 3200,
      "daysAgo": 3
     }
    ],
    "procs": [
     {
-     "name": "باقة تغيير زيت ٥ لتر",
-     "price": 450,
-     "unit": "عربية"
+     "name": "جلسة بورتريه",
+     "price": 1800,
+     "unit": "جلسة"
     },
     {
-     "name": "باقة زيت + فلتر",
-     "price": 620,
-     "unit": "عربية"
+     "name": "باكدج عرس كامل",
+     "price": 9500,
+     "unit": "يوم"
     },
     {
-     "name": "فلتر زيت أصلي",
-     "price": 180,
-     "unit": "فلتر"
+     "name": "تصوير منتجات (٢٠ صورة)",
+     "price": 3200,
+     "unit": "باكدج"
     },
     {
-     "name": "تغيير زيت فتيس",
-     "price": 600,
-     "unit": "عربية"
+     "name": "جلسة فاشون",
+     "price": 2500,
+     "unit": "جلسة"
     },
     {
-     "name": "تغيير زيت فرامل",
-     "price": 250,
-     "unit": "عربية"
+     "name": "فيديو ريلز",
+     "price": 3500,
+     "unit": "فيديو"
     },
     {
-     "name": "مصنعية تغيير زيت",
-     "price": 80,
-     "unit": "عربية"
+     "name": "تعديل إضافي",
+     "price": 150,
+     "unit": "صورة"
+    }
+   ],
+   "team": [
+    {
+     "name": "كريم",
+     "phone": "01001112233",
+     "role": "مصور"
+    },
+    {
+     "name": "هدى",
+     "phone": "01199887766",
+     "role": "مصور"
+    },
+    {
+     "name": "سارة",
+     "phone": "01011229988",
+     "role": "مكياج"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "change",
-   "t": "flow",
-   "label": "تغيير زيت",
-   "one": "أمر تغيير",
+   "k": "jobs",
+   "t": "job",
+   "label": "حجوزات الجلسات",
+   "short": "حجوزات",
+   "one": "حجز",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "أوامر مفتوحة",
+   "kpiLabel": "حجز مفتوح",
    "statuses": [
-    "جديد",
+    "مجدول",
     "شغال",
-    "اتعمل",
-    "اتسلّم"
+    "تسليم",
+    "اتسلّم",
+    "ملغي"
    ],
    "chips": [
     "n",
     "y",
+    "b",
     "g",
-    "b"
+    "r"
    ],
+   "warrantyDays": 30,
    "fields": [
     {
      "k": "unitId",
      "label": "العميل",
      "type": "ref"
-    },
-    {
-     "k": "car",
-     "label": "العربية",
-     "type": "text"
-    },
-    {
-     "k": "note",
-     "label": "الشغل",
-     "type": "text"
-    },
-    {
-     "k": "plate",
-     "label": "رقم اللوحة",
-     "type": "text"
-    },
-    {
-     "k": "km",
-     "label": "عداد الكيلومتر",
-     "type": "num"
-    },
-    {
-     "k": "nextkm",
-     "label": "التغيير القادم عند (كم)",
-     "type": "num"
     }
    ],
-   "deviceLabel": "العربية",
-   "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}",
-   "short": "تغيير زيت",
+   "deviceLabel": "الجلسة",
+   "wa": "أهلاً {name}، حجز {device} حالته: {status}. الميعاد {due}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "باقة تغيير زيت ٥ لتر",
-     "price": 450,
-     "issue": "باقة تغيير زيت"
+     "label": "جلسة إضافية",
+     "price": 900,
+     "issue": "جلسة إضافية"
     },
     {
-     "label": "فلتر زيت",
-     "price": 180,
-     "issue": "فلتر زيت"
+     "label": "تعديل صور",
+     "price": 150,
+     "issue": "تعديل صور"
     },
     {
-     "label": "تغيير زيت فتيس",
-     "price": 600,
-     "issue": "زيت فتيس"
+     "label": "مكياج",
+     "price": 700,
+     "issue": "مكياج"
     },
     {
-     "label": "تغيير زيت فرامل",
+     "label": "تغيير خلفية",
      "price": 250,
-     "issue": "زيت فرامل"
+     "issue": "تغيير خلفية"
+    },
+    {
+     "label": "ألبوم مطبوع",
+     "price": 1200,
+     "issue": "ألبوم"
     }
    ]
   },
   {
    "k": "procs",
    "t": "part",
-   "label": "الباقات والأسعار",
-   "short": "باقات",
-   "one": "باقة",
+   "label": "الباكدجات والأسعار",
+   "short": "باكدجات",
+   "one": "باكدج",
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
@@ -394,7 +346,7 @@ window.DOMAIN = {
    "fields": [
     {
      "k": "name",
-     "label": "الخدمة",
+     "label": "اسم الباكدج",
      "type": "text",
      "req": true
     },
@@ -412,33 +364,16 @@ window.DOMAIN = {
    ]
   },
   {
-   "k": "purchases",
-   "t": "flow",
-   "label": "التوريد",
-   "one": "توريد",
-   "icon": "box",
-   "statuses": [
-    "مطلوب",
-    "وصل",
-    "مدفوع"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "g"
-   ],
-   "short": "توريد"
-  },
-  {
-   "k": "suppliers",
+   "k": "team",
    "t": "list",
-   "label": "الموردين",
-   "one": "مورد",
+   "label": "فريق التصوير",
+   "short": "الفريق",
+   "one": "عضو",
    "title": "name",
    "fields": [
     {
      "k": "name",
-     "label": "المورد",
+     "label": "الاسم",
      "type": "text",
      "req": true
     },
@@ -446,21 +381,23 @@ window.DOMAIN = {
      "k": "phone",
      "label": "الموبايل",
      "type": "tel"
+    },
+    {
+     "k": "role",
+     "label": "الدور",
+     "type": "select",
+     "options": [
+      "مصور",
+      "مساعد",
+      "مكياج",
+      "مونتاج"
+     ]
     }
-   ],
-   "short": "موردين"
-  },
-  {
-   "k": "stocktake",
-   "t": "list",
-   "label": "جرد",
-   "one": "جرد",
-   "title": "name",
-   "short": "جرد"
+   ]
   }
  ],
  "tabs": [
-  "change",
-  "purchases"
+  "jobs",
+  "procs"
  ]
 };

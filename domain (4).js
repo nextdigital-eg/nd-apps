@@ -1,12 +1,12 @@
 window.DOMAIN = {
- "slug": "aluminum",
- "name": "ألومنيوم برو",
- "demoName": "ألومنيوم الأمانة",
- "sub": "ورشة ألومنيوم ومطابخ — مقاسات وتركيب ومخزون من الموبايل",
- "brand": "#475569",
- "brandDark": "#334155",
- "brandSoft": "#e2e8f0",
- "hero": "hero.jpg",
+ "slug": "electrician",
+ "name": "كهربائي برو",
+ "demoName": "كهرباء الأمانة",
+ "sub": "كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة",
+ "brand": "#ca8a04",
+ "brandDark": "#a16207",
+ "brandSoft": "#fef9c3",
+ "hero": "../../assets/sectors/electrician/hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -53,61 +53,18 @@ window.DOMAIN = {
     "label": "نوع الشغل",
     "type": "select",
     "options": [
-     "شبابيك ألومنيوم",
-     "مطبخ ألومنيوم",
-     "باب ألومنيوم",
-     "حماية وشيش",
-     "صيانة"
+     "عطل كهرباء",
+     "تركيب لوحة",
+     "تمديدات شقة",
+     "صيانة دورية",
+     "إنارة"
     ]
-   },
-   {
-    "k": "size",
-    "label": "المقاسات",
-    "type": "text"
    },
    {
     "k": "total",
     "label": "قيمة الأوردر",
     "type": "num",
     "money": true
-   },
-   {
-    "k": "profile",
-    "label": "نوع القطاع",
-    "type": "select",
-    "options": [
-     "ألومنيوم أبيض",
-     "ألومنيوم أسود",
-     "ألومنيوم خشبي",
-     "بولي فينيل"
-    ]
-   },
-   {
-    "k": "glass",
-    "label": "نوع الزجاج",
-    "type": "select",
-    "options": [
-     "سيكوريت ٦ مم",
-     "سيكوريت ٨ مم",
-     "دوبل جلاس",
-     "عاكس",
-     "بدون زجاج"
-    ]
-   },
-   {
-    "k": "units",
-    "label": "عدد الوحدات",
-    "type": "num"
-   },
-   {
-    "k": "area",
-    "label": "المساحة (م²)",
-    "type": "num"
-   },
-   {
-    "k": "color",
-    "label": "اللون",
-    "type": "text"
    }
   ]
  },
@@ -117,99 +74,50 @@ window.DOMAIN = {
     "name": "سامي عبد الله",
     "phone": "01011223344",
     "address": "سموحة — عمارة ١٢",
-    "job": "شبابيك ألومنيوم",
-    "size": "٣ شبابيك ١٥٠×١٢٠",
-    "total": 9600,
-    "profile": "ألومنيوم أبيض",
-    "glass": "سيكوريت ٦ مم",
-    "units": 3,
-    "area": 6.5,
-    "color": "أبيض"
+    "job": "عطل كهرباء",
+    "total": 450
    },
    {
     "name": "منى رشدي",
     "phone": "01122334455",
     "address": "سيدي جابر",
-    "job": "مطبخ ألومنيوم",
-    "size": "مطبخ ٣ متر",
-    "total": 24500,
-    "profile": "ألومنيوم أسود",
-    "glass": "سيكوريت ٨ مم",
-    "units": 1,
-    "area": 9.0,
-    "color": "أسود"
+    "job": "تمديدات شقة",
+    "total": 8500
    },
    {
     "name": "شركة النور",
     "phone": "01233445566",
     "address": "المندرة",
-    "job": "حماية وشيش",
-    "size": "بلكونة ٤ متر",
-    "total": 5200,
-    "profile": "ألومنيوم خشبي",
-    "glass": "دوبل جلاس",
-    "units": 2,
-    "area": 8.0,
-    "color": "خشبي"
+    "job": "تركيب لوحة",
+    "total": 3200
    },
    {
     "name": "هشام فتحي",
     "phone": "01099887766",
     "address": "العجمي",
-    "job": "باب ألومنيوم",
-    "size": "باب ٩٠×٢٢٠",
-    "total": 4300,
-    "profile": "بولي فينيل",
-    "glass": "سيكوريت ٦ مم",
-    "units": 1,
-    "area": 2.0,
-    "color": "أبيض"
+    "job": "إنارة خارجية",
+    "total": 1800
    },
    {
     "name": "عيادة د. سلمى",
     "phone": "01155667788",
     "address": "سموحة",
-    "job": "صيانة",
-    "size": "ضبط ٤ شبابيك",
-    "total": 900,
-    "profile": "ألومنيوم أبيض",
-    "glass": "بدون زجاج",
-    "units": 4,
-    "area": 3.5,
-    "color": "رمادي"
-   },
-   {
-    "name": "مطعم البحر",
-    "phone": "01277889900",
-    "address": "المنتزه",
-    "job": "حماية وشيش",
-    "size": "واجهة ٦ متر",
-    "total": 7800,
-    "profile": "ألومنيوم أسود",
-    "glass": "عاكس",
-    "units": 2,
-    "area": 12.0,
-    "color": "أسود"
+    "job": "صيانة دورية",
+    "total": 900
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 3000,
+    "amount": 300,
     "daysAgo": 1,
-    "note": "مقدم"
+    "note": "دفعة"
    },
    {
     "r": 2,
     "amount": 1500,
     "daysAgo": 3,
     "note": "مقدم"
-   },
-   {
-    "r": 5,
-    "amount": 2500,
-    "daysAgo": 0,
-    "note": "دفعة"
    }
   ],
   "sales": [],
@@ -217,137 +125,198 @@ window.DOMAIN = {
   "mods": {
    "jobs": [
     {
-     "cname": "سامي عبد الله",
-     "cphone": "01011223344",
-     "items": "شبابيك ألومنيوم ٣ قطع",
-     "site": "سموحة",
+     "name": "سامي عبد الله",
+     "device": "عطل في لوحة الشقة",
+     "issue": "قاطع بيقطع",
+     "tech": "أسطى كريم",
+     "price": 450,
+     "dueIn": 0,
      "status": "شغال",
-     "price": 9600,
-     "daysAgo": 1
+     "daysAgo": 1,
+     "kind": "عطل كهرباء",
+     "points": 0,
+     "wire": "٢.٥ مم",
+     "floor": "الدور الثالث"
     },
     {
-     "cname": "منى رشدي",
-     "cphone": "01122334455",
-     "items": "مطبخ ألومنيوم ٣ متر",
-     "site": "سيدي جابر",
+     "name": "منى رشدي",
+     "device": "تمديدات شقة ١٤٠م",
+     "issue": "تمديدات كاملة",
+     "tech": "أسطى كريم",
+     "price": 8500,
+     "dueIn": 5,
      "status": "جديد",
-     "price": 24500,
-     "daysAgo": 0
+     "daysAgo": 0,
+     "kind": "تمديد شقة",
+     "points": 6,
+     "wire": "٢.٥ مم",
+     "floor": "الدور الأول"
     },
     {
-     "cname": "شركة النور",
-     "cphone": "01233445566",
-     "items": "حماية وشيش بلكونة",
-     "site": "المندرة",
+     "name": "شركة النور",
+     "device": "لوحة توزيع جديدة",
+     "issue": "تركيب لوحة",
+     "tech": "م. طارق",
+     "price": 3200,
+     "dueIn": 2,
      "status": "مستني قطع",
-     "price": 5200,
-     "daysAgo": 2
-    }
-   ],
-   "suppliers": [
-    {
-     "name": "القطاعات المصرية",
-     "phone": "01001234567"
-    },
-    {
-     "name": "الألوميتال الحديث",
-     "phone": "01122334455"
+     "daysAgo": 2,
+     "kind": "لوحة قواطع",
+     "points": 0,
+     "wire": "٤ مم",
+     "floor": "البدروم"
     }
    ],
    "procs": [
     {
-     "name": "شباك ألومنيوم (المتر)",
-     "price": 1200,
-     "unit": "متر"
-    },
-    {
-     "name": "مطبخ ألومنيوم (المتر)",
-     "price": 2800,
-     "unit": "متر"
-    },
-    {
-     "name": "باب ألومنيوم",
-     "price": 4300,
-     "unit": "باب"
-    },
-    {
-     "name": "حماية وشيش (المتر)",
-     "price": 950,
-     "unit": "متر"
-    },
-    {
-     "name": "تركيب وشبك ناموسية",
-     "price": 650,
-     "unit": "قطعة"
-    },
-    {
-     "name": "زيارة مقاسات",
-     "price": 150,
+     "name": "زيارة فحص",
+     "price": 200,
      "unit": "زيارة"
+    },
+    {
+     "name": "تركيب نقطة إنارة",
+     "price": 180,
+     "unit": "نقطة"
+    },
+    {
+     "name": "تركيب لوحة توزيع",
+     "price": 2500,
+     "unit": "لوحة"
+    },
+    {
+     "name": "تمديدات شقة (نقطة)",
+     "price": 150,
+     "unit": "نقطة"
     }
    ],
    "parts": [
     {
-     "name": "قطاع ألومنيوم أبيض",
-     "price": 420,
-     "cost": 330,
-     "qty": 46,
-     "min": 20
+     "name": "قاطع ٣٢ أمبير",
+     "qty": 12,
+     "min": 4,
+     "cost": 180,
+     "price": 280,
+     "supplier": "الكهرباء الحديثة"
     },
     {
-     "name": "قطاع ألومنيوم أسود",
-     "price": 470,
-     "cost": 370,
-     "qty": 28,
-     "min": 15
+     "name": "سلك ٢ مم (لفة)",
+     "qty": 6,
+     "min": 3,
+     "cost": 900,
+     "price": 1300,
+     "supplier": "الكهرباء الحديثة"
     },
     {
-     "name": "زجاج سيكوريت ٦ مل",
-     "price": 520,
-     "cost": 420,
-     "qty": 18,
-     "min": 10
-    },
-    {
-     "name": "شبك ناموسية",
-     "price": 180,
-     "cost": 120,
-     "qty": 34,
-     "min": 15
-    },
-    {
-     "name": "أوكرال (زوج)",
-     "price": 260,
-     "cost": 190,
-     "qty": 22,
-     "min": 10
-    },
-    {
-     "name": "سيلكون ومحابس",
-     "price": 90,
-     "cost": 55,
-     "qty": 60,
-     "min": 25
+     "name": "مفتاح إنارة",
+     "qty": 30,
+     "min": 10,
+     "cost": 35,
+     "price": 70,
+     "supplier": "الأدوات"
     }
    ],
-   "purchases": [
+   "appts": [
     {
-     "name": "توريد قطاع أبيض",
-     "supplier": "القطاعات المصرية",
-     "item": "قطاع أبيض ٦ سم",
-     "qty": 120,
-     "cost": 330,
-     "status": "وصل المخزن",
-     "daysAgo": 2
+     "r": 0,
+     "dateIn": 0,
+     "time": "10:00",
+     "service": "فحص عطل",
+     "status": "مؤكد"
     },
     {
-     "name": "توريد زجاج سيكوريت",
-     "supplier": "الألوميتال الحديث",
-     "item": "سيكوريت ٦ مم",
+     "r": 3,
+     "dateIn": 1,
+     "time": "13:00",
+     "service": "تركيب إنارة",
+     "status": "مؤكد"
+    }
+   ],
+   "contracts": [
+    {
+     "r": 2,
+     "every": 6,
+     "nextIn": 10,
+     "price": 1200,
+     "visits": 1
+    }
+   ],
+   "staff": [
+    {
+     "name": "أسطى كريم",
+     "phone": "01099887766",
+     "role": "كهربائي منازل",
+     "pct": 20
+    },
+    {
+     "name": "م. طارق",
+     "phone": "01155667788",
+     "role": "لوحات وتمديدات",
+     "pct": 15
+    }
+   ],
+   "quotes": [
+    {
+     "name": "تمديد نقطة إنارة",
+     "qty": 6,
+     "price": 180,
+     "unit": "نقطة"
+    },
+    {
+     "name": "لوحة قواطع ١٢ خط",
+     "qty": 1,
+     "price": 2400,
+     "unit": "لوحة"
+    },
+    {
+     "name": "سلك ٢.٥ مم",
      "qty": 40,
-     "cost": 420,
-     "status": "اتطلب من المورد",
-     "daysAgo": 0
+     "price": 22,
+     "unit": "متر"
+    },
+    {
+     "name": "تركيب سبوت ٧ وات",
+     "qty": 8,
+     "price": 150,
+     "unit": "سبوت"
+    }
+   ],
+   "checks": [
+    {
+     "name": "لوحة القواطع",
+     "result": "سليم",
+     "note": "الربط محكم"
+    },
+    {
+     "name": "الأرضي",
+     "result": "محتاج تغيير",
+     "note": "قضيب الأرضي صدأ"
+    },
+    {
+     "name": "قاطع التسريب",
+     "result": "سليم",
+     "note": "اتجرب واشتغل"
+    },
+    {
+     "name": "أسلاك المطبخ",
+     "result": "خطر",
+     "note": "سلك ١.٥ على حمل ٤ مم"
+    }
+   ],
+   "plans": [
+    {
+     "name": "باقة زيارتين في السنة",
+     "visits": 2,
+     "price": 1200
+    },
+    {
+     "name": "باقة ٤ زيارات",
+     "visits": 4,
+     "price": 2000
+    },
+    {
+     "name": "باقة طوارئ غير محدودة",
+     "visits": 12,
+     "price": 3500
     }
    ]
   }
@@ -357,7 +326,6 @@ window.DOMAIN = {
    "k": "jobs",
    "t": "job",
    "label": "أوردرات الشغل",
-   "short": "أوردرات",
    "one": "أوردر",
    "icon": "job",
    "kpi": "open",
@@ -376,54 +344,83 @@ window.DOMAIN = {
     "b",
     "g"
    ],
-   "warrantyDays": 365,
+   "warrantyDays": 90,
    "fields": [
     {
      "k": "unitId",
      "label": "العميل",
      "type": "ref"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الشغل",
+     "type": "select",
+     "options": [
+      "عطل كهرباء",
+      "تمديد شقة",
+      "لوحة قواطع",
+      "إنارة",
+      "صيانة دورية",
+      "طوارئ"
+     ]
+    },
+    {
+     "k": "points",
+     "label": "عدد النقاط",
+     "type": "num"
+    },
+    {
+     "k": "wire",
+     "label": "مقاس السلك",
+     "type": "select",
+     "options": [
+      "١.٥ مم",
+      "٢.٥ مم",
+      "٤ مم",
+      "٦ مم"
+     ]
+    },
+    {
+     "k": "floor",
+     "label": "الدور / علامة المكان",
+     "type": "text"
     }
    ],
    "deviceLabel": "الشغل",
    "wa": "أهلاً {name}، أوردر {device} حالته: {status}. وعد التنفيذ {due}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "زيارة مقاس",
-     "price": 150,
-     "issue": "زيارة مقاسات"
+     "label": "طوارئ كهرباء",
+     "price": 350,
+     "issue": "عطل طوارئ"
     },
     {
-     "label": "تركيب شباك",
-     "price": 300,
-     "issue": "تركيب شباك"
+     "label": "معاينة ومقايسة",
+     "price": 200,
+     "issue": "معاينة"
     },
     {
-     "label": "صيانة وضبط",
+     "label": "تركيب لمبة",
+     "price": 120,
+     "issue": "تركيب لمبة"
+    },
+    {
+     "label": "تركيب قاطع",
      "price": 250,
-     "issue": "صيانة"
-    },
-    {
-     "label": "تغيير زجاج",
-     "price": 450,
-     "issue": "تغيير زجاج"
-    },
-    {
-     "label": "زيارة مقاسات",
-     "price": 150,
-     "issue": "زيارة مقاسات"
+     "issue": "تركيب قاطع"
     }
-   ]
+   ],
+   "title": "device",
+   "short": "أوردرات"
   },
   {
    "k": "procs",
    "t": "part",
    "label": "الخدمات والأسعار",
-   "short": "خدمات",
    "one": "خدمة",
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true,
    "fields": [
     {
      "k": "name",
@@ -442,13 +439,14 @@ window.DOMAIN = {
      "label": "الوحدة",
      "type": "text"
     }
-   ]
+   ],
+   "short": "خدمات",
+   "nav": false
   },
   {
    "k": "parts",
    "t": "part",
    "label": "المستلزمات",
-   "short": "مستلزمات",
    "one": "صنف",
    "icon": "part",
    "kpi": "value",
@@ -481,67 +479,167 @@ window.DOMAIN = {
      "k": "min",
      "label": "الحد الأدنى",
      "type": "num"
-    }
-   ]
-  },
-  {
-   "k": "purchases",
-   "t": "flow",
-   "label": "توريد القطاعات",
-   "short": "توريد",
-   "one": "توريد",
-   "statuses": [
-    "مطلوب",
-    "اتطلب من المورد",
-    "وصل المخزن"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "g"
-   ],
-   "fields": [
-    {
-     "k": "supplier",
-     "label": "المورد",
-     "type": "text"
     },
     {
-     "k": "item",
-     "label": "الصنف",
-     "type": "text"
+     "k": "kind",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "قاطع",
+      "سلك",
+      "مفتاح",
+      "لمبة",
+      "مواسير",
+      "لوحة"
+     ]
     },
     {
-     "k": "qty",
-     "label": "الكمية (متر)",
-     "type": "num"
+     "k": "amp",
+     "label": "الأمبير",
+     "type": "select",
+     "options": [
+      "١٠ أمبير",
+      "١٦ أمبير",
+      "٣٢ أمبير",
+      "٦٣ أمبير"
+     ]
+    },
+    {
+     "k": "size",
+     "label": "المقاس",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "القطع"
   },
   {
-   "k": "suppliers",
+   "k": "appts",
+   "t": "appt",
+   "label": "زيارات",
+   "one": "زيارة",
+   "icon": "appt",
+   "home": true,
+   "homeTitle": "زيارات النهاردة",
+   "short": "زيارات"
+  },
+  {
+   "k": "contracts",
+   "t": "contract",
+   "label": "عقود الصيانة",
+   "one": "عقد",
+   "icon": "contract",
+   "kpi": "urgent",
+   "kpiLabel": "عقود مستحقة",
+   "every": 6,
+   "short": "عقود",
+   "nav": false
+  },
+  {
+   "k": "staff",
+   "t": "staff",
+   "label": "الفنيين",
+   "one": "فني",
+   "icon": "staff",
+   "short": "فنيين",
+   "nav": false
+  },
+  {
+   "k": "quotes",
    "t": "list",
-   "label": "الموردين",
-   "short": "موردين",
-   "one": "مورد",
-   "title": "name",
+   "label": "مقايسات",
+   "one": "بند",
    "fields": [
     {
      "k": "name",
-     "label": "المورد",
+     "label": "البند",
      "type": "text",
      "req": true
     },
     {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "سعر الوحدة",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "مقايسات",
+   "nav": false
+  },
+  {
+   "k": "checks",
+   "t": "list",
+   "label": "فحص كهرباء",
+   "one": "بند فحص",
+   "fields": [
+    {
+     "k": "name",
+     "label": "بند الفحص",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "result",
+     "label": "النتيجة",
+     "type": "select",
+     "options": [
+      "سليم",
+      "محتاج تغيير",
+      "خطر"
+     ]
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
+    }
+   ],
+   "short": "فحص",
+   "nav": false
+  },
+  {
+   "k": "plans",
+   "t": "part",
+   "label": "باقات الصيانة",
+   "one": "باقة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "سعر السنة",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الباقة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "visits",
+     "label": "عدد الزيارات",
+     "type": "num"
+    },
+    {
+     "k": "price",
+     "label": "سعر السنة",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "short": "باقات",
+   "nav": false
   }
  ],
  "tabs": [
   "jobs",
-  "procs"
+  "appts",
+  "parts"
  ]
 };

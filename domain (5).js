@@ -1,381 +1,386 @@
 window.DOMAIN = {
- "slug": "bags",
- "name": "شنط برو",
- "demoName": "شنط الأمانة",
- "sub": "شنط وحقائب ومخزون وطلبات من الموبايل",
- "brand": "#7c3aed",
- "brandDark": "#5b21b6",
- "brandSoft": "#ede9fe",
+ "slug": "govservices",
+ "name": "خدمات حكومية برو",
+ "demoName": "خدمات الأمانة",
+ "sub": "مكتب خدمات حكومية — استخراج أوراق وشهادات ومتابعة من الموبايل",
+ "brand": "#1d4ed8",
+ "brandDark": "#1e3a8a",
+ "brandSoft": "#dbeafe",
  "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "المدفوعات"
  },
  "sales": {
-  "enabled": true
+  "enabled": false
  },
  "stock": {
-  "enabled": true
+  "enabled": false
  },
  "units": {
-  "one": "شنطة",
-  "two": "شنطتين",
-  "many": "شنط"
+  "one": "طلب",
+  "two": "طلبين",
+  "many": "طلبات"
  },
  "record": {
-  "key": "items",
-  "label": "الموديلات",
-  "one": "شنطة",
+  "key": "requests",
+  "label": "طلبات العملاء",
+  "one": "طلب",
   "title": "name",
-  "sub": "color",
+  "sub": "phone",
   "fields": [
    {
     "k": "name",
-    "label": "اسم الموديل",
+    "label": "اسم العميل",
     "type": "text",
     "req": true
    },
    {
-    "k": "color",
-    "label": "اللون",
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "address",
+    "label": "الملاحظات",
     "type": "text"
    },
    {
-    "k": "material",
-    "label": "الخامة",
-    "type": "text"
-   },
-   {
-    "k": "price",
-    "label": "سعر البيع",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "cost",
-    "label": "سعر الشراء",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "qty",
-    "label": "الكمية",
-    "type": "num"
-   },
-   {
-    "k": "min",
-    "label": "الحد الأدنى",
-    "type": "num"
+    "k": "job",
+    "label": "نوع الخدمة",
+    "type": "select",
+    "options": [
+     "شهادة ميلاد",
+     "بطاقة رقم قومي",
+     "تجديد جواز",
+     "تصديق أوراق",
+     "سجل تجاري",
+     "توكيل"
+    ]
    },
    {
     "k": "size",
-    "label": "المقاس",
-    "type": "select",
-    "options": [
-     "صغير",
-     "وسط",
-     "كبير",
-     "لاب توب"
-    ]
-   },
-   {
-    "k": "brand",
-    "label": "الماركة",
+    "label": "رقم الطلب",
     "type": "text"
    },
    {
-    "k": "sku",
-    "label": "كود الصنف",
-    "type": "text"
+    "k": "total",
+    "label": "قيمة الطلب",
+    "type": "num",
+    "money": true
    },
    {
-    "k": "capacity",
-    "label": "السعة (لتر)",
+    "k": "duration",
+    "label": "المدة المتوقعة (أيام)",
     "type": "num"
    },
    {
-    "k": "collection",
-    "label": "الكولكشن",
+    "k": "authority",
+    "label": "جهة الإصدار",
     "type": "select",
     "options": [
-     "كلاسيك",
-     "صيفي",
-     "مدرسة",
-     "سفر",
-     "رسمي"
+     "الأحوال المدنية",
+     "الجوازات",
+     "الخارجية",
+     "السجل التجاري",
+     "الشهر العقاري"
     ]
    },
    {
-    "k": "wholesale",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
+    "k": "rep",
+    "label": "المندوب المسؤول",
+    "type": "text"
+   },
+   {
+    "k": "renewal",
+    "label": "تجديد بعد",
+    "type": "text"
    }
   ]
  },
  "seed": {
   "records": [
    {
-    "name": "شنطة كتف جلد",
-    "color": "أسود",
-    "material": "جلد طبيعي",
-    "price": 1250,
-    "cost": 850,
-    "qty": 12,
-    "min": 4,
-    "img": "i1.jpg",
-    "size": "وسط",
-    "collection": "كلاسيك",
-    "capacity": 8,
-    "sku": "BG-101",
-    "brand": "",
-    "wholesale": 1000
+    "name": "أمينة حسن",
+    "phone": "01011223344",
+    "address": "محتاجة ٣ نسخ",
+    "job": "شهادة ميلاد",
+    "size": "G-1042",
+    "total": 350,
+    "duration": 3,
+    "authority": "الأحوال المدنية",
+    "rep": "طارق",
+    "renewal": "١٠ سنين"
    },
    {
-    "name": "شنطة يد سهرة",
-    "color": "تيل",
-    "material": "جلد صناعي",
-    "price": 780,
-    "cost": 520,
-    "qty": 18,
-    "min": 5,
-    "img": "i2.jpg",
-    "size": "كبير",
-    "collection": "كلاسيك",
-    "capacity": 12,
-    "sku": "BG-102",
-    "brand": "",
-    "wholesale": 624
+    "name": "وليد صابر",
+    "phone": "01122334455",
+    "address": "تجديد منتهي",
+    "job": "بطاقة رقم قومي",
+    "size": "G-1043",
+    "total": 600,
+    "duration": 7,
+    "authority": "الأحوال المدنية",
+    "rep": "سيد",
+    "renewal": "١٠ سنين"
    },
    {
-    "name": "توتة كبيرة",
-    "color": "بيج",
-    "material": "قماش",
-    "price": 450,
-    "cost": 280,
-    "qty": 26,
-    "min": 8,
-    "img": "i3.jpg",
-    "size": "صغير",
-    "collection": "صيفي",
-    "capacity": 3,
-    "sku": "BG-103",
-    "brand": "",
-    "wholesale": 360
+    "name": "نجلاء مرسي",
+    "phone": "01233445566",
+    "address": "جواز ٢٠١٩",
+    "job": "تجديد جواز",
+    "size": "G-1044",
+    "total": 1500,
+    "duration": 10,
+    "authority": "الجوازات",
+    "rep": "طارق",
+    "renewal": "١٠ سنين"
    },
    {
-    "name": "شنطة ظهر",
-    "color": "بني",
-    "material": "جلد طبيعي",
-    "price": 980,
-    "cost": 690,
-    "qty": 9,
-    "min": 3,
-    "img": "i4.jpg",
-    "size": "وسط",
-    "collection": "رسمي",
-    "capacity": 6,
-    "sku": "BG-104",
-    "brand": "",
-    "wholesale": 784
+    "name": "شركة الصفا",
+    "phone": "01099887766",
+    "address": "عقد توريد",
+    "job": "تصديق أوراق",
+    "size": "G-1045",
+    "total": 900,
+    "duration": 2,
+    "authority": "الخارجية",
+    "rep": "سيد",
+    "renewal": "—"
    },
    {
-    "name": "كروس صغيرة",
-    "color": "أحمر",
-    "material": "جلد صناعي",
-    "price": 520,
-    "cost": 340,
-    "qty": 20,
-    "min": 6,
-    "img": "i5.jpg",
-    "size": "كبير",
-    "collection": "صيفي",
-    "capacity": 10,
-    "sku": "BG-105",
-    "brand": "",
-    "wholesale": 416
+    "name": "عمرو زكي",
+    "phone": "01155667788",
+    "address": "توكيل بيع",
+    "job": "توكيل",
+    "size": "G-1046",
+    "total": 1100,
+    "duration": 5,
+    "authority": "الشهر العقاري",
+    "rep": "طارق",
+    "renewal": "—"
    }
   ],
-  "sales": [
+  "payments": [
    {
     "r": 0,
-    "qty": 1,
-    "daysAgo": 1
+    "amount": 350,
+    "daysAgo": 1,
+    "note": "مدفوع"
    },
    {
     "r": 2,
-    "qty": 3,
-    "daysAgo": 2
-   },
-   {
-    "r": 1,
-    "qty": 2,
-    "daysAgo": 4
+    "amount": 700,
+    "daysAgo": 2,
+    "note": "مقدم"
    }
   ],
-  "payments": [],
+  "sales": [],
   "att": [],
   "mods": {
-   "orders": [
+   "jobs": [
     {
-     "cname": "نورهان سامي",
+     "cname": "أمينة حسن",
      "cphone": "01011223344",
-     "items": "شنطة كتف جلد أسود",
-     "status": "اتجهز",
-     "price": 1250,
-     "daysAgo": 0
+     "items": "شهادة ميلاد مميكنة ×٣",
+     "site": "مكتب الأحوال",
+     "status": "تحت التنفيذ",
+     "price": 350,
+     "daysAgo": 1
     },
     {
-     "cname": "سارة فؤاد",
+     "cname": "وليد صابر",
      "cphone": "01122334455",
-     "items": "توتة بيج + كروس أحمر",
-     "status": "جديد",
-     "price": 970,
+     "items": "تجديد بطاقة رقم قومي",
+     "site": "الأحوال المدنية",
+     "status": "مستني ورق",
+     "price": 600,
      "daysAgo": 0
     },
     {
-     "cname": "هدى منير",
-     "cphone": "01233445566",
-     "items": "شنطة سهرة تيل",
-     "status": "اتسلّم",
-     "price": 780,
+     "cname": "شركة الصفا",
+     "cphone": "01099887766",
+     "items": "تصديق عقد توريد",
+     "site": "الخارجية",
+     "status": "جاهز",
+     "price": 900,
      "daysAgo": 2
     }
    ],
-   "purchases": [
+   "procs": [
     {
-     "name": "توريد شنط جلد",
-     "qty": 12,
-     "cost": 850,
-     "status": "وصل",
-     "daysAgo": 1
+     "name": "شهادة ميلاد (نسخة)",
+     "price": 120,
+     "unit": "نسخة"
+    },
+    {
+     "name": "استخراج بطاقة رقم قومي",
+     "price": 600,
+     "unit": "طلب"
+    },
+    {
+     "name": "تجديد جواز سفر",
+     "price": 1500,
+     "unit": "طلب"
+    },
+    {
+     "name": "تصديق أوراق",
+     "price": 300,
+     "unit": "ورقة"
+    },
+    {
+     "name": "سجل تجاري",
+     "price": 2200,
+     "unit": "طلب"
+    },
+    {
+     "name": "توكيل عام",
+     "price": 1100,
+     "unit": "توكيل"
     }
    ],
-   "suppliers": [
+   "reps": [
     {
-     "name": "القاهرة للجلود",
-     "phone": "01099887766"
+     "name": "مندوب — طارق",
+     "phone": "01001112233"
     },
     {
-     "name": "بيت الشنط",
-     "phone": "01155667788"
+     "name": "مندوب — سيد",
+     "phone": "01199887766"
     }
    ],
-   "stocktake": [
+   "docs": [
     {
-     "name": "جرد يناير",
-     "items": 5,
-     "diff": 0,
-     "daysAgo": 3
-    }
-   ],
-   "collections": [
-    {
-     "name": "كلاسيك جلد",
-     "season": "طول السنة",
-     "note": "أعلى مبيعًا"
+     "name": "صورة البطاقة + الأصل",
+     "for": "بطاقة رقم قومي",
+     "note": "لازم الأصل للفرع"
     },
     {
-     "name": "صيفي قماش",
-     "season": "صيف ٢٠٢٧",
-     "note": "ألوان فاتحة"
+     "name": "شهادة ميلاد مميكنة",
+     "for": "جواز سفر",
+     "note": "حديثة"
     },
     {
-     "name": "مدرسة",
-     "season": "سبتمبر",
-     "note": "مقاسات كبيرة"
+     "name": "٤ صور شخصية ٤×٦",
+     "for": "جواز سفر",
+     "note": "خلفية بيضاء"
     },
     {
-     "name": "سفر",
-     "season": "طول السنة",
-     "note": "مع جيوب لاب توب"
+     "name": "عقد موثق",
+     "for": "تصديق أوراق",
+     "note": "+ صورة الشركة"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "orders",
-   "t": "flow",
-   "label": "طلبات",
+   "k": "jobs",
+   "t": "job",
+   "label": "الطلبات الجارية",
    "short": "طلبات",
    "one": "طلب",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "طلبات مفتوحة",
+   "kpiLabel": "طلب مفتوح",
    "statuses": [
     "جديد",
-    "اتجهز",
+    "تحت التنفيذ",
+    "مستني ورق",
+    "جاهز",
     "اتسلّم"
    ],
    "chips": [
     "n",
+    "y",
+    "y",
     "b",
     "g"
    ],
+   "warrantyDays": 0,
    "fields": [
     {
      "k": "unitId",
-     "label": "العميلة",
+     "label": "العميل",
      "type": "ref"
-    },
-    {
-     "k": "note",
-     "label": "الموديل",
-     "type": "text"
-    },
-    {
-     "k": "color",
-     "label": "اللون المطلوب",
-     "type": "text"
-    },
-    {
-     "k": "gift",
-     "label": "تغليف هدية",
-     "type": "select",
-     "options": [
-      "بدون",
-      "بوكس",
-      "شنطة هدية"
-     ]
     }
    ],
    "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. الموعد المتوقع {due}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "تغليف هدية",
-     "price": 50,
-     "issue": "تغليف هدية"
+     "label": "استعجال الطلب",
+     "price": 100,
+     "issue": "استعجال"
     },
     {
-     "label": "تعديل شنطة",
+     "label": "نسخة إضافية",
      "price": 120,
-     "issue": "تعديل"
+     "issue": "نسخة إضافية"
+    },
+    {
+     "label": "استعجال",
+     "price": 100,
+     "issue": "استعجال"
+    },
+    {
+     "label": "ترجمة معتمدة",
+     "price": 350,
+     "issue": "ترجمة"
     }
    ]
   },
   {
-   "k": "collections",
+   "k": "procs",
+   "t": "part",
+   "label": "الخدمات والأسعار",
+   "short": "خدمات",
+   "one": "خدمة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الخدمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "docs",
    "t": "list",
-   "label": "الكولكشنات",
-   "short": "كولكشن",
-   "one": "كولكشن",
+   "label": "المستندات المطلوبة",
+   "short": "مستندات",
+   "one": "مستند",
    "title": "name",
    "nav": true,
    "fields": [
     {
      "k": "name",
-     "label": "اسم الكولكشن",
+     "label": "المستند",
      "type": "text",
      "req": true
     },
     {
-     "k": "season",
-     "label": "الموسم",
+     "k": "for",
+     "label": "لخدمة",
      "type": "text"
     },
     {
@@ -386,34 +391,16 @@ window.DOMAIN = {
    ]
   },
   {
-   "k": "purchases",
-   "t": "flow",
-   "label": "التوريد",
-   "short": "توريد",
-   "one": "توريد",
-   "icon": "box",
-   "statuses": [
-    "مطلوب",
-    "وصل",
-    "مدفوع"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "g"
-   ]
-  },
-  {
-   "k": "suppliers",
+   "k": "reps",
    "t": "list",
-   "label": "الموردين",
-   "short": "موردين",
-   "one": "مورد",
+   "label": "المناديب",
+   "short": "مناديب",
+   "one": "مندوب",
    "title": "name",
    "fields": [
     {
      "k": "name",
-     "label": "المورد",
+     "label": "الاسم",
      "type": "text",
      "req": true
     },
@@ -423,18 +410,10 @@ window.DOMAIN = {
      "type": "tel"
     }
    ]
-  },
-  {
-   "k": "stocktake",
-   "t": "list",
-   "label": "جرد",
-   "short": "جرد",
-   "one": "جرد",
-   "title": "name"
   }
  ],
  "tabs": [
-  "orders",
-  "purchases"
+  "jobs",
+  "procs"
  ]
 };

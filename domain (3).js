@@ -1,12 +1,12 @@
 window.DOMAIN = {
- "slug": "carpenter",
- "name": "نجار برو",
- "demoName": "نجارة الأمانة",
- "sub": "موبيليا وأبواب ومقاسات وتنفيذ",
- "brand": "#92400e",
- "brandDark": "#78350f",
- "brandSoft": "#fef3c7",
- "hero": "../../assets/sectors/carpenter/hero.jpg",
+ "slug": "travel",
+ "name": "سفر برو",
+ "demoName": "وكالة الأمانة للسفر",
+ "sub": "وكالة سفر — حجوزات طيران وفنادق وتأشيرات من الموبايل",
+ "brand": "#0e7490",
+ "brandDark": "#155e75",
+ "brandSoft": "#cffafe",
+ "hero": "hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -21,20 +21,20 @@ window.DOMAIN = {
   "enabled": false
  },
  "units": {
-  "one": "أوردر",
-  "two": "أوردرين",
-  "many": "أوردرات"
+  "one": "حجز",
+  "two": "حجزين",
+  "many": "حجوزات"
  },
  "record": {
-  "key": "orders",
-  "label": "أوردرات النجارة",
-  "one": "أوردر",
+  "key": "bookings",
+  "label": "حجوزات السفر",
+  "one": "حجز",
   "title": "name",
-  "sub": "item",
+  "sub": "phone",
   "fields": [
    {
     "k": "name",
-    "label": "اسم العميل",
+    "label": "اسم المسافر",
     "type": "text",
     "req": true
    },
@@ -44,72 +44,136 @@ window.DOMAIN = {
     "type": "tel"
    },
    {
-    "k": "item",
-    "label": "القطعة",
+    "k": "address",
+    "label": "الوجهة",
     "type": "text"
    },
    {
-    "k": "material",
-    "label": "الخامة",
+    "k": "job",
+    "label": "نوع الحجز",
     "type": "select",
     "options": [
-     "كونتر",
-     "ألواح مضغوطة",
-     "خشب زان",
-     "أرو"
+     "طيران",
+     "فندق",
+     "باكدج سياحي",
+     "تأشيرة",
+     "عمرة"
     ]
    },
    {
+    "k": "size",
+    "label": "التواريخ",
+    "type": "text"
+   },
+   {
     "k": "total",
-    "label": "قيمة الأوردر",
+    "label": "قيمة الحجز",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "pax",
+    "label": "عدد المسافرين",
+    "type": "num"
+   },
+   {
+    "k": "cls",
+    "label": "الفئة",
+    "type": "select",
+    "options": [
+     "اقتصادي",
+     "بزنس",
+     "ستاندرد",
+     "ديلوكس"
+    ]
+   },
+   {
+    "k": "passport",
+    "label": "انتهاء الجواز",
+    "type": "text"
+   },
+   {
+    "k": "nights",
+    "label": "عدد الليالي",
+    "type": "num"
    }
   ]
  },
  "seed": {
   "records": [
    {
-    "name": "أ. محمود",
+    "name": "عائلة منصور",
     "phone": "01011223344",
-    "item": "مطبخ أرو",
-    "material": "أرو",
-    "total": 85000
+    "address": "شرم الشيخ",
+    "job": "باكدج سياحي",
+    "size": "١٢–١٦ يناير",
+    "total": 28000,
+    "pax": 4,
+    "cls": "ستاندرد",
+    "nights": 5,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
-    "name": "منى عبد الله",
+    "name": "كريم الديب",
     "phone": "01122334455",
-    "item": "دولاب غرفة نوم",
-    "material": "كونتر",
-    "total": 32000
+    "address": "دبي",
+    "job": "طيران",
+    "size": "٢٢ يناير",
+    "total": 14500,
+    "pax": "١",
+    "cls": "اقتصادي",
+    "nights": 0,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
-    "name": "شركة النور",
+    "name": "هدى صلاح",
     "phone": "01233445566",
-    "item": "١٢ باب شقة",
-    "material": "خشب زان",
-    "total": 48000
+    "address": "إسطنبول",
+    "job": "فندق",
+    "size": "٥ ليال",
+    "total": 9800,
+    "pax": 2,
+    "cls": "ديلوكس",
+    "nights": 5,
+    "passport": "ساري حتى ٢٠٢٨"
    },
    {
-    "name": "هشام فتحي",
+    "name": "محمد عرفة",
     "phone": "01099887766",
-    "item": "مكتبة تلفزيون",
-    "material": "ألواح مضغوطة",
-    "total": 12000
+    "address": "العمرة",
+    "job": "عمرة",
+    "size": "فبراير",
+    "total": 34000,
+    "pax": 3,
+    "cls": "اقتصادي",
+    "nights": 4,
+    "passport": "ساري حتى ٢٠٢٨"
+   },
+   {
+    "name": "سارة نبيل",
+    "phone": "01155667788",
+    "address": "شنغن",
+    "job": "تأشيرة",
+    "size": "تقديم ٢٠ يناير",
+    "total": 4500,
+    "pax": 1,
+    "cls": "بزنس",
+    "nights": 0,
+    "passport": "ساري حتى ٢٠٢٨"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 30000,
-    "daysAgo": 3,
+    "amount": 8000,
+    "daysAgo": 2,
     "note": "مقدم"
    },
    {
-    "r": 2,
-    "amount": 20000,
+    "r": 3,
+    "amount": 10000,
     "daysAgo": 1,
-    "note": "دفعة"
+    "note": "مقدم"
    }
   ],
   "sales": [],
@@ -117,168 +181,95 @@ window.DOMAIN = {
   "mods": {
    "jobs": [
     {
-     "name": "أ. محمود",
-     "device": "مطبخ أرو",
-     "issue": "تنفيذ",
-     "tech": "أسطى سيد",
-     "price": 85000,
-     "dueIn": 12,
-     "status": "قص وتجميع",
-     "daysAgo": 4,
-     "kind": "دولاب",
-     "wood": "كونتر",
-     "dims": "١٨٠×٦٠×٢٢٠",
-     "qty": 1,
-     "finish": "ورنيش مطفي",
-     "installDay": "السبت"
+     "cname": "عائلة منصور",
+     "cphone": "01011223344",
+     "items": "باكدج شرم ٤ أيام",
+     "site": "شرم الشيخ",
+     "status": "مؤكد",
+     "price": 28000,
+     "daysAgo": 1
     },
     {
-     "name": "منى عبد الله",
-     "device": "دولاب غرفة نوم",
-     "issue": "تنفيذ",
-     "tech": "أسطى سيد",
-     "price": 32000,
-     "dueIn": 6,
-     "status": "دهان",
-     "daysAgo": 2,
-     "kind": "مطبخ",
-     "wood": "ألواح مضغوطة",
-     "dims": "٣٢٠×٦٠×٢٢٠",
-     "qty": 1,
-     "finish": "دهان دوكو",
-     "installDay": "الثلاثاء"
+     "cname": "كريم الديب",
+     "cphone": "01122334455",
+     "items": "تذكرة القاهرة–دبي",
+     "site": "دبي",
+     "status": "مستني تأكيد",
+     "price": 14500,
+     "daysAgo": 0
     },
     {
-     "name": "شركة النور",
-     "device": "١٢ باب شقة",
-     "issue": "تنفيذ",
-     "tech": "أسطى رمضان",
-     "price": 48000,
-     "dueIn": 9,
-     "status": "جديد",
-     "daysAgo": 0,
-     "kind": "باب",
-     "wood": "موسكي",
-     "dims": "٩٠×٢٠٠",
-     "qty": 2,
-     "finish": "ورنيش لامع",
-     "installDay": "الأحد"
-    }
-   ],
-   "units": [
-    {
-     "customerId": "#0",
-     "kind": "دولاب",
-     "dims": "١٨٠×٦٠×٢٢٠",
-     "wood": "كونتر",
-     "finish": "ورنيش مطفي",
-     "warrantyYears": 2
-    },
-    {
-     "customerId": "#1",
-     "kind": "دولاب",
-     "dims": "١٨٠×٦٠×٢٢٠",
-     "wood": "كونتر",
-     "finish": "ورنيش مطفي",
-     "warrantyYears": 2
-    }
-   ],
-   "parts": [
-    {
-     "name": "لوح كونتر ١٨مم",
-     "qty": 24,
-     "min": 8,
-     "cost": 900,
-     "price": 1200
-    },
-    {
-     "name": "لوح مضغوط",
-     "qty": 15,
-     "min": 6,
-     "cost": 700,
-     "price": 950
-    },
-    {
-     "name": "مفصلات (طقم)",
-     "qty": 40,
-     "min": 15,
-     "cost": 35,
-     "price": 70
-    }
-   ],
-   "appts": [
-    {
-     "r": 0,
-     "dateIn": 0,
-     "time": "12:00",
-     "service": "قياس مطبخ",
-     "status": "مؤكد"
-    }
-   ],
-   "staff": [
-    {
-     "name": "أسطى سيد",
-     "phone": "01099887766",
-     "role": "نجار موبيليا",
-     "pct": 20
-    },
-    {
-     "name": "أسطى رمضان",
-     "phone": "01155667788",
-     "role": "أبواب وديكور",
-     "pct": 18
-    }
-   ],
-   "quotes": [
-    {
-     "name": "دولاب ٣ ضلفة كونتر",
-     "qty": 1,
-     "unit": "قطعة",
-     "price": 9500
-    },
-    {
-     "name": "متر طول مطبخ ألمنيوم",
-     "qty": 4,
-     "unit": "متر",
-     "price": 2200
-    },
-    {
-     "name": "باب شقة موسكي",
-     "qty": 2,
-     "unit": "باب",
-     "price": 3800
-    },
-    {
-     "name": "تركيب ودهان",
-     "qty": 1,
-     "unit": "شغل",
-     "price": 2500
-    }
-   ],
-   "stages": [
-    {
-     "name": "قص الألواح",
-     "worker": "أسطى رجب",
-     "status": "خلص",
-     "note": "كونتر ١٨ مم"
-    },
-    {
-     "name": "تجميع الدولاب",
-     "worker": "أسطى سيد",
+     "cname": "سارة نبيل",
+     "cphone": "01155667788",
+     "items": "ملف تأشيرة شنغن",
+     "site": "القنصلية",
      "status": "شغال",
-     "note": "٣ ضلفة"
+     "price": 4500,
+     "daysAgo": 2
+    }
+   ],
+   "procs": [
+    {
+     "name": "تذكرة طيران (حتى)",
+     "price": 14500,
+     "unit": "تذكرة"
     },
     {
-     "name": "دهان وورنيش",
-     "worker": "أسطى منير",
-     "status": "لسه",
-     "note": "ورنيش مطفي"
+     "name": "باكدج شرم ٤ أيام",
+     "price": 28000,
+     "unit": "فرد"
     },
     {
-     "name": "تركيب في الشقة",
-     "worker": "فريق التركيب",
-     "status": "لسه",
-     "note": "الدور الرابع"
+     "name": "حجز فندق ليلة",
+     "price": 1900,
+     "unit": "ليلة"
+    },
+    {
+     "name": "ملف تأشيرة شنغن",
+     "price": 4500,
+     "unit": "ملف"
+    },
+    {
+     "name": "باكدج عمرة",
+     "price": 34000,
+     "unit": "فرد"
+    },
+    {
+     "name": "تأمين سفر",
+     "price": 900,
+     "unit": "فرد"
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "شركة الطيران — مكتب القاهرة",
+     "phone": "01001234567"
+    },
+    {
+     "name": "فنادق البحر الأحمر",
+     "phone": "01122334455"
+    }
+   ],
+   "visa": [
+    {
+     "name": "جواز سفر ساري ٦ شهور",
+     "country": "شنغن",
+     "note": "+ صور شخصية"
+    },
+    {
+     "name": "كشف حساب ٦ شهور",
+     "country": "شنغن",
+     "note": "مصدق من البنك"
+    },
+    {
+     "name": "حجز فندق وطيران",
+     "country": "شنغن",
+     "note": "مؤكد"
+    },
+    {
+     "name": "تأمين سفر",
+     "country": "شنغن",
+     "note": "تغطية ٣٠ ألف يورو"
     }
    ]
   }
@@ -287,311 +278,140 @@ window.DOMAIN = {
   {
    "k": "jobs",
    "t": "job",
-   "label": "التنفيذ",
-   "one": "أوردر",
+   "label": "حجوزات السفر",
+   "short": "حجوزات",
+   "one": "حجز",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "أوردر مفتوح",
+   "kpiLabel": "حجز مفتوح",
    "statuses": [
     "جديد",
-    "قص وتجميع",
-    "دهان",
-    "جاهز",
-    "اتسلّم"
+    "مستني تأكيد",
+    "مؤكد",
+    "مسافر",
+    "خلص"
    ],
    "chips": [
     "n",
     "y",
     "b",
-    "b",
+    "g",
     "g"
    ],
+   "warrantyDays": 0,
    "fields": [
     {
      "k": "unitId",
-     "label": "العميل",
-     "type": "ref",
-     "mod": "units"
-    },
-    {
-     "k": "kind",
-     "label": "نوع الشغل",
-     "type": "select",
-     "options": [
-      "مطبخ",
-      "دولاب",
-      "باب",
-      "سرير",
-      "مكتب",
-      "صيانة"
-     ]
-    },
-    {
-     "k": "wood",
-     "label": "نوع الخشب",
-     "type": "select",
-     "options": [
-      "كونتر",
-      "موسكي",
-      "زان",
-      "أبيض",
-      "ألواح مضغوطة"
-     ]
-    },
-    {
-     "k": "dims",
-     "label": "المقاس (طول×عرض×ارتفاع)",
-     "type": "text"
-    },
-    {
-     "k": "qty",
-     "label": "عدد الوحدات",
-     "type": "num"
-    },
-    {
-     "k": "finish",
-     "label": "التشطيب",
-     "type": "select",
-     "options": [
-      "ورنيش لامع",
-      "ورنيش مطفي",
-      "دهان دوكو",
-      "بدون"
-     ]
-    },
-    {
-     "k": "installDay",
-     "label": "يوم التركيب",
-     "type": "text"
+     "label": "المسافر",
+     "type": "ref"
     }
    ],
-   "deviceLabel": "القطعة",
-   "wa": "أهلاً {name}، {device} حالته: {status}. وعد التسليم {due}. — {shop}",
-   "title": "device",
+   "deviceLabel": "الحجز",
+   "wa": "أهلاً {name}، حجز {device} حالته: {status}. التواريخ {due}. القيمة {price}. — {shop}",
    "quick": [
     {
-     "label": "قياس وبروفة",
-     "price": 150,
-     "issue": "قياس"
+     "label": "تعديل موعد",
+     "price": 0,
+     "issue": "تعديل موعد"
     },
     {
-     "label": "تركيب باب",
-     "price": 400,
-     "issue": "تركيب باب"
+     "label": "إلغاء حجز",
+     "price": 0,
+     "issue": "طلب إلغاء"
     },
     {
-     "label": "إصلاح دولاب",
-     "price": 300,
-     "issue": "صيانة"
+     "label": "تأمين سفر",
+     "price": 900,
+     "issue": "تأمين سفر"
+    },
+    {
+     "label": "استخراج تأشيرة",
+     "price": 4500,
+     "issue": "تأشيرة"
     }
-   ],
-   "short": "أوردرات"
+   ]
   },
   {
-   "k": "units",
-   "t": "asset",
-   "label": "القطع والمقاسات",
-   "one": "قطعة",
-   "icon": "asset",
-   "title": "brand",
-   "fields": [
-    {
-     "k": "customerId",
-     "label": "العميل",
-     "type": "ref"
-    },
-    {
-     "k": "kind",
-     "label": "القطعة",
-     "type": "select",
-     "options": [
-      "مطبخ",
-      "دولاب",
-      "باب",
-      "سرير",
-      "مكتب"
-     ]
-    },
-    {
-     "k": "dims",
-     "label": "المقاس",
-     "type": "text"
-    },
-    {
-     "k": "wood",
-     "label": "الخشب",
-     "type": "select",
-     "options": [
-      "كونتر",
-      "موسكي",
-      "زان",
-      "أبيض",
-      "ألواح مضغوطة"
-     ]
-    },
-    {
-     "k": "finish",
-     "label": "التشطيب",
-     "type": "text"
-    },
-    {
-     "k": "warrantyYears",
-     "label": "ضمان (سنة)",
-     "type": "num"
-    }
-   ],
-   "short": "القطع"
-  },
-  {
-   "k": "parts",
+   "k": "procs",
    "t": "part",
-   "label": "الخامات",
-   "one": "خامة",
-   "icon": "part",
-   "kpi": "value",
-   "kpiLabel": "قيمة المخزون",
+   "label": "الباكدجات والأسعار",
+   "short": "باكدجات",
+   "one": "باكدج",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
    "fields": [
     {
      "k": "name",
-     "label": "الخامة",
+     "label": "اسم الخدمة",
      "type": "text",
      "req": true
     },
     {
      "k": "price",
-     "label": "سعر البيع",
+     "label": "السعر",
      "type": "num",
      "money": true
-    },
-    {
-     "k": "cost",
-     "label": "التكلفة",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "qty",
-     "label": "المتاح",
-     "type": "num"
-    },
-    {
-     "k": "min",
-     "label": "الحد الأدنى",
-     "type": "num"
-    },
-    {
-     "k": "kind",
-     "label": "النوع",
-     "type": "select",
-     "options": [
-      "لوح كونتر",
-      "لوح موسكي",
-      "زان",
-      "ألواح مضغوطة",
-      "أكسسوار",
-      "دهان"
-     ]
-    },
-    {
-     "k": "size",
-     "label": "المقاس/السُمك",
-     "type": "text"
-    }
-   ],
-   "short": "الخامات"
-  },
-  {
-   "k": "appts",
-   "t": "appt",
-   "label": "قياسات وبروفات",
-   "one": "ميعاد",
-   "icon": "appt",
-   "home": true,
-   "homeTitle": "مواعيد النهاردة",
-   "nav": false,
-   "short": "مواعيد"
-  },
-  {
-   "k": "staff",
-   "t": "staff",
-   "label": "الورشة",
-   "one": "نجار",
-   "icon": "staff",
-   "nav": false,
-   "short": "صنايعية"
-  },
-  {
-   "k": "quotes",
-   "t": "list",
-   "label": "مقايسة النجارة",
-   "one": "بند",
-   "nav": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "البند",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "qty",
-     "label": "الكمية",
-     "type": "num"
     },
     {
      "k": "unit",
      "label": "الوحدة",
      "type": "text"
-    },
-    {
-     "k": "price",
-     "label": "سعر الوحدة",
-     "type": "num",
-     "money": true
     }
-   ],
-   "short": "مقايسة"
+   ]
   },
   {
-   "k": "stages",
+   "k": "visa",
    "t": "list",
-   "label": "تشغيل الورشة",
-   "one": "مرحلة",
-   "nav": false,
+   "label": "مستندات التأشيرة",
+   "short": "تأشيرات",
+   "one": "مستند",
+   "title": "name",
+   "nav": true,
    "fields": [
     {
      "k": "name",
-     "label": "المرحلة",
+     "label": "المستند",
      "type": "text",
      "req": true
     },
     {
-     "k": "worker",
-     "label": "الصنايعي",
+     "k": "country",
+     "label": "الدولة",
      "type": "text"
-    },
-    {
-     "k": "status",
-     "label": "الحالة",
-     "type": "select",
-     "options": [
-      "لسه",
-      "شغال",
-      "خلص"
-     ]
     },
     {
      "k": "note",
      "label": "ملاحظة",
      "type": "text"
     }
-   ],
-   "short": "الورشة"
+   ]
+  },
+  {
+   "k": "suppliers",
+   "t": "list",
+   "label": "الموردين",
+   "short": "موردين",
+   "one": "مورد",
+   "title": "name",
+   "fields": [
+    {
+     "k": "name",
+     "label": "المورد",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    }
+   ]
   }
  ],
  "tabs": [
   "jobs",
-  "units",
-  "parts"
+  "procs"
  ]
 };

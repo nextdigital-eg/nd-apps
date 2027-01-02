@@ -1,11 +1,11 @@
 window.DOMAIN = {
- "slug": "autoparts",
- "name": "قطع غيار برو",
- "demoName": "قطع غيار الأمانة",
- "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
- "brand": "#0f766e",
- "brandDark": "#115e59",
- "brandSoft": "#ccfbf1",
+ "slug": "nuts",
+ "name": "مكسرات برو",
+ "demoName": "مكسرات الأمانة",
+ "sub": "مكسرات وياميش بالكيلو — مخزون وطلبات من الموبايل",
+ "brand": "#a16207",
+ "brandDark": "#854d0e",
+ "brandSoft": "#fef9c3",
  "hero": "hero.jpg",
  "attendance": {
   "enabled": false
@@ -21,36 +21,31 @@ window.DOMAIN = {
   "enabled": true
  },
  "units": {
-  "one": "قطعة",
-  "two": "قطعتين",
-  "many": "قطع"
+  "one": "كيلو",
+  "two": "كيلو",
+  "many": "كيلو"
  },
  "record": {
   "key": "items",
-  "label": "قطع الغيار",
-  "one": "قطعة",
+  "label": "الأصناف",
+  "one": "صنف",
   "title": "name",
-  "sub": "car",
+  "sub": "kind",
   "fields": [
    {
     "k": "name",
-    "label": "اسم القطعة",
+    "label": "اسم الصنف",
     "type": "text",
     "req": true
    },
    {
-    "k": "car",
-    "label": "الموديل",
-    "type": "text"
-   },
-   {
-    "k": "oem",
-    "label": "الكود",
+    "k": "kind",
+    "label": "النوع",
     "type": "text"
    },
    {
     "k": "price",
-    "label": "سعر البيع",
+    "label": "سعر الكيلو",
     "type": "num",
     "money": true
    },
@@ -62,7 +57,7 @@ window.DOMAIN = {
    },
    {
     "k": "qty",
-    "label": "الكمية",
+    "label": "الكمية (كيلو)",
     "type": "num"
    },
    {
@@ -71,18 +66,41 @@ window.DOMAIN = {
     "type": "num"
    },
    {
-    "k": "kind",
-    "label": "نوع القطعة",
+    "k": "weight",
+    "label": "الوزن",
     "type": "select",
     "options": [
-     "أصلي",
-     "بديل",
-     "استيراد"
+     "٢٥٠ جم",
+     "٥٠٠ جم",
+     "كيلو",
+     "٢ كيلو"
     ]
    },
    {
-    "k": "warranty",
-    "label": "الضمان (شهور)",
+    "k": "roast",
+    "label": "التحميص",
+    "type": "select",
+    "options": [
+     "نيء",
+     "محمص سادة",
+     "محمص مملح",
+     "محمر بالعسل"
+    ]
+   },
+   {
+    "k": "kilo",
+    "label": "سعر الكيلو",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "fresh",
+    "label": "تاريخ التحميص",
+    "type": "text"
+   },
+   {
+    "k": "expiry",
+    "label": "الصلاحية (شهور)",
     "type": "num"
    },
    {
@@ -90,237 +108,190 @@ window.DOMAIN = {
     "label": "سعر الجملة",
     "type": "num",
     "money": true
-   },
-   {
-    "k": "side",
-    "label": "ناحية التركيب",
-    "type": "select",
-    "options": [
-     "يمين",
-     "شمال",
-     "أمامي",
-     "خلفي",
-     "عام"
-    ]
    }
   ]
  },
  "seed": {
   "records": [
    {
-    "name": "فلتر زيت كورولا",
-    "car": "تويوتا كورولا 2014-2019",
-    "oem": "90915-YZZE1",
-    "price": 180,
-    "cost": 120,
-    "qty": 40,
-    "min": 10,
-    "img": "i1.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "يمين",
-    "wholesale": 153
-   },
-   {
-    "name": "تيل فرامل أمامي",
-    "car": "هيونداي إلنترا",
-    "oem": "58101-2DA00",
-    "price": 650,
-    "cost": 480,
-    "qty": 14,
-    "min": 6,
-    "img": "i2.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "عام",
-    "wholesale": 552
-   },
-   {
-    "name": "بوجيهات (طقم)",
-    "car": "متعدد",
-    "oem": "BKR6E-11",
+    "name": "لوز محمص",
+    "kind": "لوز",
     "price": 420,
-    "cost": 300,
-    "qty": 22,
-    "min": 8,
-    "img": "i3.jpg",
-    "kind": "استيراد",
-    "warranty": 3,
-    "side": "شمال",
+    "cost": 340,
+    "qty": 18,
+    "min": 5,
+    "img": "i1.jpg",
+    "weight": "٥٠٠ جم",
+    "roast": "محمص مملح",
+    "kilo": 840,
+    "fresh": "يناير",
+    "expiry": 6,
     "wholesale": 357
    },
    {
-    "name": "بطارية 70 أمبير",
-    "car": "متعدد",
-    "oem": "70AH",
-    "price": 2600,
-    "cost": 2150,
-    "qty": 7,
+    "name": "فستق حلبي",
+    "kind": "فستق",
+    "price": 620,
+    "cost": 520,
+    "qty": 10,
     "min": 4,
-    "img": "i4.jpg",
-    "kind": "أصلي",
-    "warranty": 12,
-    "side": "أمامي",
-    "wholesale": 2210
+    "img": "i2.jpg",
+    "weight": "كيلو",
+    "roast": "محمص سادة",
+    "kilo": 780,
+    "fresh": "يناير",
+    "expiry": 6,
+    "wholesale": 527
    },
    {
-    "name": "طلمبة بنزين",
-    "car": "فيات 128",
-    "oem": "FP-128",
-    "price": 900,
-    "cost": 700,
-    "qty": 5,
-    "min": 3,
+    "name": "زبيب أحمر",
+    "kind": "زبيب",
+    "price": 260,
+    "cost": 190,
+    "qty": 22,
+    "min": 6,
+    "img": "i3.jpg",
+    "weight": "٢٥٠ جم",
+    "roast": "محمر بالعسل",
+    "kilo": 960,
+    "fresh": "ديسمبر",
+    "expiry": 4,
+    "wholesale": 221
+   },
+   {
+    "name": "كاجو",
+    "kind": "كاجو",
+    "price": 560,
+    "cost": 460,
+    "qty": 14,
+    "min": 5,
+    "img": "i4.jpg",
+    "weight": "٥٠٠ جم",
+    "roast": "نيء",
+    "kilo": 700,
+    "fresh": "يناير",
+    "expiry": 8,
+    "wholesale": 476
+   },
+   {
+    "name": "مكسرات مشكلة",
+    "kind": "مشكل",
+    "price": 480,
+    "cost": 390,
+    "qty": 16,
+    "min": 5,
     "img": "i5.jpg",
-    "kind": "بديل",
-    "warranty": 6,
-    "side": "خلفي",
-    "wholesale": 765
+    "weight": "كيلو",
+    "roast": "محمص مملح",
+    "kilo": 650,
+    "fresh": "يناير",
+    "expiry": 6,
+    "wholesale": 408
    }
   ],
   "sales": [
    {
     "r": 0,
-    "qty": 3,
+    "qty": 2,
     "daysAgo": 1
    },
    {
-    "r": 1,
-    "qty": 2,
+    "r": 2,
+    "qty": 3,
     "daysAgo": 2
    },
    {
-    "r": 2,
-    "qty": 4,
-    "daysAgo": 4
+    "r": 3,
+    "qty": 1,
+    "daysAgo": 3
    }
   ],
+  "payments": [],
+  "att": [],
   "mods": {
    "orders": [
     {
-     "cname": "ورشة الأمانة",
-     "cphone": "01099887766",
-     "items": "فلتر زيت + بوجيهات",
-     "car": "كورولا ٢٠١٧",
-     "status": "جديد",
-     "price": 600,
+     "cname": "منى رشدي",
+     "cphone": "01011223344",
+     "items": "لوز ١ كيلو + كاجو نص",
+     "status": "اتجهز",
+     "price": 700,
      "daysAgo": 0
     },
     {
-     "cname": "عمرو ميكانيكا",
-     "cphone": "01155667788",
-     "items": "تيل فرامل أمامي",
-     "car": "إلنترا ٢٠٢٠",
-     "status": "اتجهز",
-     "price": 650,
-     "daysAgo": 1
+     "cname": "شركة النور",
+     "cphone": "01122334455",
+     "items": "مكسرات مشكلة ٣ كيلو",
+     "status": "جديد",
+     "price": 1440,
+     "daysAgo": 0
     },
     {
-     "cname": "مركز الصفا",
-     "cphone": "01277889900",
-     "items": "بطارية ٧٠ أمبير",
-     "car": "سيراتو",
+     "cname": "هشام فتحي",
+     "cphone": "01233445566",
+     "items": "فستق كيلو",
      "status": "اتسلّم",
-     "price": 2600,
-     "daysAgo": 3
+     "price": 620,
+     "daysAgo": 2
     }
    ],
    "purchases": [
     {
-     "name": "توريد فلاتر وبوجيهات",
-     "qty": 40,
-     "cost": 120,
+     "name": "توريد لوز وكاجو",
+     "qty": 20,
+     "cost": 340,
      "status": "وصل",
-     "daysAgo": 2
+     "daysAgo": 1
     }
    ],
    "suppliers": [
     {
-     "name": "الأهرام لقطع الغيار",
-     "phone": "01098765432"
+     "name": "ياميش رمضان",
+     "phone": "01099887766"
     },
     {
-     "name": "التقوى للتوريدات",
-     "phone": "01233445566"
+     "name": "الشرق للمكسرات",
+     "phone": "01155667788"
     }
    ],
    "stocktake": [
     {
      "name": "جرد يناير",
      "items": 5,
-     "diff": -1,
-     "daysAgo": 4
-    }
-   ],
-   "requests": [
-    {
-     "cname": "ورشة الأمانة",
-     "cphone": "01011223344",
-     "items": "كمبروسر تكييف",
-     "part": "كمبروسر تكييف",
-     "oem": "88310-02340",
-     "car": "تويوتا كورولا ٢٠١٦",
-     "vin": "JTDBR32E40J012345",
-     "status": "اتكلم مع المورد",
-     "price": 4200,
-     "daysAgo": 1
-    },
-    {
-     "cname": "محمد سيد",
-     "cphone": "01122334455",
-     "items": "طرمبة بنزين",
-     "part": "طرمبة بنزين",
-     "oem": "23220-0T050",
-     "car": "كيا سيراتو ٢٠١٧",
-     "vin": "KNAFK41ABHK123456",
-     "status": "مطلوب",
-     "price": 2600,
-     "daysAgo": 0
-    },
-    {
-     "cname": "ورشة النور",
-     "cphone": "01233445566",
-     "items": "ردياتير",
-     "part": "ردياتير",
-     "oem": "16400-28650",
-     "car": "هيونداي إلنترا ٢٠١٥",
-     "vin": "KMHD35LH5FU234567",
-     "status": "وصل",
-     "price": 3100,
+     "diff": 0,
      "daysAgo": 3
     }
    ],
-   "returns": [
+   "mixes": [
     {
-     "cname": "أحمد فتحي",
-     "cphone": "01099887766",
-     "items": "فلتر زيت",
-     "part": "فلتر زيت كورولا",
-     "reason": "المقاس مش مطابق",
-     "status": "اتقبل",
-     "price": 180,
-     "daysAgo": 2
+     "name": "خلطة الأمانة",
+     "price": 480,
+     "mix": "لوز · كاجو · بندق · فستق"
     },
     {
-     "cname": "ورشة السلام",
-     "cphone": "01155667788",
-     "items": "تيل فرامل",
-     "part": "تيل فرامل أمامي",
-     "reason": "العميل غيّر رأيه",
-     "status": "اتفحص",
-     "price": 750,
-     "daysAgo": 1
+     "name": "خلطة المكسرات المشكلة",
+     "price": 420,
+     "mix": "فول سوداني · لوز · بندق"
+    },
+    {
+     "name": "خلطة الهدايا",
+     "price": 560,
+     "mix": "كاجو · فستق · لوز مقشر"
+    },
+    {
+     "name": "خلطة طاقة",
+     "price": 390,
+     "mix": "لوز · زبيب · عين جمل"
     }
    ]
-  },
-  "payments": [],
-  "att": []
+  }
  },
  "mods": [
   {
    "k": "orders",
    "t": "flow",
-   "label": "طلبات الورش",
+   "label": "طلبات",
+   "short": "طلبات",
    "one": "طلب",
    "icon": "job",
    "kpi": "open",
@@ -342,120 +313,67 @@ window.DOMAIN = {
      "type": "ref"
     },
     {
-     "k": "car",
-     "label": "العربية",
-     "type": "text"
-    },
-    {
      "k": "note",
-     "label": "القطعة",
+     "label": "الأصناف",
      "type": "text"
     },
     {
-     "k": "vin",
-     "label": "رقم الشاسيه",
+     "k": "weight",
+     "label": "الوزن المطلوب",
      "type": "text"
     },
     {
-     "k": "plate",
-     "label": "رقم اللوحة",
-     "type": "text"
+     "k": "pack",
+     "label": "نوع العبوة",
+     "type": "select",
+     "options": [
+      "كيس",
+      "برطمان",
+      "علبة هدية"
+     ]
     }
    ],
    "deviceLabel": "الطلب",
    "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
-   "short": "الورش",
    "quick": [
     {
-     "label": "استبدال قطعة",
-     "price": 0,
-     "issue": "استبدال"
+     "label": "تعبئة علبة هدية",
+     "price": 60,
+     "issue": "علبة هدية"
     },
     {
-     "label": "طلب قطعة غير متوفرة",
-     "price": 0,
-     "issue": "طلب توريد"
+     "label": "تقطيع/تحميص زيادة",
+     "price": 40,
+     "issue": "تحميص زيادة"
     }
    ]
   },
   {
-   "k": "requests",
-   "t": "flow",
-   "label": "طلبات قطع",
-   "short": "طلبات",
-   "one": "طلب",
-   "statuses": [
-    "مطلوب",
-    "اتكلم مع المورد",
-    "وصل",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "b",
-    "g"
-   ],
+   "k": "mixes",
+   "t": "part",
+   "label": "الخلطات",
+   "short": "خلطات",
+   "one": "خلطة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "سعر الكيلو",
+   "nav": true,
    "fields": [
     {
-     "k": "unitId",
-     "label": "العميل",
-     "type": "ref"
+     "k": "name",
+     "label": "اسم الخلطة",
+     "type": "text",
+     "req": true
     },
     {
-     "k": "part",
-     "label": "اسم القطعة",
-     "type": "text"
+     "k": "price",
+     "label": "سعر الكيلو",
+     "type": "num",
+     "money": true
     },
     {
-     "k": "oem",
-     "label": "كود القطعة",
-     "type": "text"
-    },
-    {
-     "k": "car",
-     "label": "الموديل",
-     "type": "text"
-    },
-    {
-     "k": "vin",
-     "label": "رقم الشاسيه",
-     "type": "text"
-    }
-   ]
-  },
-  {
-   "k": "returns",
-   "t": "flow",
-   "label": "مرتجعات",
-   "short": "مرتجع",
-   "one": "مرتجع",
-   "statuses": [
-    "مطلوب",
-    "اتفحص",
-    "اتقبل",
-    "مرفوض"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "g",
-    "r"
-   ],
-   "fields": [
-    {
-     "k": "unitId",
-     "label": "العميل",
-     "type": "ref"
-    },
-    {
-     "k": "part",
-     "label": "القطعة",
-     "type": "text"
-    },
-    {
-     "k": "reason",
-     "label": "السبب",
+     "k": "mix",
+     "label": "المكونات",
      "type": "text"
     }
    ]
@@ -464,6 +382,7 @@ window.DOMAIN = {
    "k": "purchases",
    "t": "flow",
    "label": "التوريد",
+   "short": "توريد",
    "one": "توريد",
    "icon": "box",
    "statuses": [
@@ -475,13 +394,13 @@ window.DOMAIN = {
     "n",
     "b",
     "g"
-   ],
-   "short": "توريد"
+   ]
   },
   {
    "k": "suppliers",
    "t": "list",
    "label": "الموردين",
+   "short": "موردين",
    "one": "مورد",
    "title": "name",
    "fields": [
@@ -496,16 +415,15 @@ window.DOMAIN = {
      "label": "الموبايل",
      "type": "tel"
     }
-   ],
-   "short": "موردين"
+   ]
   },
   {
    "k": "stocktake",
    "t": "list",
    "label": "جرد",
+   "short": "جرد",
    "one": "جرد",
-   "title": "name",
-   "short": "جرد"
+   "title": "name"
   }
  ],
  "tabs": [
