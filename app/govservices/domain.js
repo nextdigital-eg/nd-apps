@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "govservices",
- "name": "Omnex Services",
+ "name": "خدمات حكومية برو",
  "demoName": "خدمات الأمانة",
  "sub": "مكتب خدمات حكومية — استخراج أوراق وشهادات ومتابعة من الموبايل",
  "brand": "#1d4ed8",
