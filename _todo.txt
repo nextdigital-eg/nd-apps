@@ -1,5 +1,7 @@
-sandwiches: 8/9 seeded items have a usable image. "ساندوتش كبدة" is left without img because the preferred-source search did not find a clean, exact liver-sandwich photo. The existing name and price remain in the JSON block.
-bakery: 7/8 seeded items have images. كحك عجوة is left without img: available photo candidates were either watermarked, not date-specific, or lacked a verified suitable license.
-fish: 7/8 seeded items have images. بوري is left without img: the exact-species ice photo required ShareAlike attribution not supported visibly in the current item display; available no-text Pexels photos did not verify the species.
-Image rules for all sectors: no watermark or signature; no readable text, price, price board, or sign anywhere in the photo. If a clean, correctly matched image cannot be found, leave img unset.
-No new products or prices were added. items.json itself was not edited.
+جولة تانية للقطاع sports:
+- كيتل بيل ٨ كيلو: من غير صورة — مكتبات Pexels/Wikimedia مفيهاش صورة نظيفة (كلها عليها رقم الكيلو أو خلفية غامقة).
+- كرة قدم: من غير صورة — كل النتايج على عشب غامق أو فيها لاعبين.
+- قفاز تمرين: من غير صورة — كل القفازات عليها لوجو براند.
+- شورت رياضي: من غير صورة — الموديل مرفوض، والمفرود مش موجود نضيف.
+- سجادة تمرين: الصورة على عشب مش سطح فاتح — مقبولة مؤقتًا.
+- أوزان كاحل: عليها رقم صغير على القطعة.
