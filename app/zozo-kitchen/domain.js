@@ -82,18 +82,18 @@ window.DOMAIN = {
   ],
   "seed": {
     "records": [
-      { "img": "../../assets/food/restaurant/zz_mahshi.jpg", "name": "محشي كرنب", "cat": "محاشي", "price": 65, "cost": 38, "prep": 25 },
-      { "img": "../../assets/food/restaurant/zz_molokhia.jpg", "name": "ملوخية بالفراخ", "cat": "طواجن", "price": 85, "cost": 52, "prep": 30 },
-      { "img": "../../assets/food/restaurant/zz_kofta.jpg", "name": "كفتة داود باشا", "cat": "مشويات", "price": 95, "cost": 60, "prep": 30 },
-      { "img": "../../assets/food/restaurant/zz_tajin.jpg", "name": "طاجن بطاطس باللحمة", "cat": "طواجن", "price": 90, "cost": 58, "prep": 35 },
-      { "img": "../../assets/food/restaurant/zz_bamya.jpg", "name": "بامية باللحمة", "cat": "طواجن", "price": 80, "cost": 50, "prep": 30 },
-      { "img": "../../assets/food/restaurant/zz_moussaka.jpg", "name": "مسقعة باللحمة المفرومة", "cat": "طواجن", "price": 55, "cost": 30, "prep": 25 },
-      { "img": "../../assets/food/restaurant/zz_liver.jpg", "name": "كبدة إسكندراني", "cat": "مشويات", "price": 75, "cost": 45, "prep": 20 },
-      { "img": "../../assets/food/restaurant/zz_hawawshi.jpg", "name": "حواوشي بلدي", "cat": "مشويات", "price": 45, "cost": 25, "prep": 15 },
-      { "img": "../../assets/food/restaurant/zz_shakshuka.jpg", "name": "شكشوكة بالجبنة", "cat": "طواجن", "price": 40, "cost": 20, "prep": 15 },
-      { "img": "../../assets/food/restaurant/zz_ricepudding.jpg", "name": "رز بلبن", "cat": "حلو شرقي", "price": 30, "cost": 14, "prep": 10 },
-      { "img": "../../assets/food/restaurant/zz_omali.jpg", "name": "أم علي", "cat": "حلو شرقي", "price": 40, "cost": 18, "prep": 15 },
-      { "img": "../../assets/food/restaurant/zz_salad.jpg", "name": "سلطة بلدي", "cat": "سلطات", "price": 25, "cost": 10, "prep": 8 }
+      { "name": "محشي كرنب", "cat": "محاشي", "price": 65, "cost": 38, "prep": 25 },
+      { "name": "ملوخية بالفراخ", "cat": "طواجن", "price": 85, "cost": 52, "prep": 30 },
+      { "name": "كفتة داود باشا", "cat": "مشويات", "price": 95, "cost": 60, "prep": 30 },
+      { "name": "طاجن بطاطس باللحمة", "cat": "طواجن", "price": 90, "cost": 58, "prep": 35 },
+      { "name": "بامية باللحمة", "cat": "طواجن", "price": 80, "cost": 50, "prep": 30 },
+      { "name": "مسقعة باللحمة المفرومة", "cat": "طواجن", "price": 55, "cost": 30, "prep": 25 },
+      { "name": "كبدة إسكندراني", "cat": "مشويات", "price": 75, "cost": 45, "prep": 20 },
+      { "name": "حواوشي بلدي", "cat": "مشويات", "price": 45, "cost": 25, "prep": 15 },
+      { "name": "شكشوكة بالجبنة", "cat": "طواجن", "price": 40, "cost": 20, "prep": 15 },
+      { "name": "رز بلبن", "cat": "حلو شرقي", "price": 30, "cost": 14, "prep": 10 },
+      { "name": "أم علي", "cat": "حلو شرقي", "price": 40, "cost": 18, "prep": 15 },
+      { "name": "سلطة بلدي", "cat": "سلطات", "price": 25, "cost": 10, "prep": 8 }
     ],
     "mods": {
       "customers": [
