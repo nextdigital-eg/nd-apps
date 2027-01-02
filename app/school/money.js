@@ -69,7 +69,7 @@ function monthAr(m) {
   var p = String(m).split('-');
   return (names[Number(p[1]) - 1] || '') + ' ' + p[0];
 }
-function dateAr(iso) { return String(iso || '').split('-').reverse().join('/'); }
+function dateAr(iso) { return ar(String(iso || '').split('-').reverse().join('/')); }
 
 /* ---------- الشاشة الرئيسية للموديول ---------- */
 function renderMoney() {
