@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدومين والاستضافة — OMNEX</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="أومنكس بتحجز الدومين باسمك، بتربطه على موقعك أو تطبيقك، وبتدير التجديد والشهادة والبريد كل سنة.">
+<meta property="og:title" content="دومينك واستضافتك في إيد واحدة — OMNEX">
+<meta property="og:description" content="الدومين باسمك، الربط، شهادة SSL، استضافة مجانية، ومتابعة التجديد. خدمة من أومنكس.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://omnexeg.com/domains/">
+<style>
+:root{
+  --bg:#0b1220; --surface:#111c2e; --surface-2:#16223a; --gold:#d8b76a; --gold-soft:#e6c77f;
+  --ink:#f3f6fb; --ink-2:rgba(243,246,251,.74); --ink-3:rgba(243,246,251,.52);
+  --line:rgba(243,246,251,.14); --line-soft:rgba(243,246,251,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px;
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-size:17px;color:var(--ink);font-weight:700;line-height:1.3}
+.brand span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#0b1220;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+.btn:hover{background:var(--gold-soft)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.ghost:hover{background:rgba(243,246,251,.06)}
+section{padding:56px 0}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:34px;line-height:1.35;margin:0 0 16px;letter-spacing:-.01em;font-weight:700}
+.hero p{font-size:17px;color:var(--ink-2);margin:0;max-width:46ch}
+.chips{display:grid;grid-template-columns:1fr;gap:1px;margin:32px 0 0;background:var(--line-soft);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chip{background:var(--surface);padding:18px 20px}
+.chip b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}
+.chip span{font-size:13.5px;color:var(--ink-2)}
+h2{font-size:24px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--ink-2);margin:0 0 28px;font-size:15.5px;max-width:60ch}
+.grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.item{background:var(--surface);padding:18px 20px}
+.item b{display:block;font-size:15.5px;margin-bottom:4px}
+.item span{color:var(--ink-2);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.card.featured{border-color:var(--gold);box-shadow:0 0 0 1px rgba(216,183,106,.25) inset}
+.card h3{margin:0 0 4px;font-size:18px}
+.card .tag{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(216,183,106,.45);border-radius:999px;padding:2px 10px;margin-bottom:14px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:10px 0;border-top:1px solid var(--line-soft);font-size:14.5px;color:var(--ink-2);display:flex;gap:10px}
+.card li:first-child{border-top:0}
+.card li i{color:var(--gold);font-style:normal;flex:none}
+.card .note{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
+.callout{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.callout h3{margin:0 0 14px;font-size:17px}
+.callout ul{margin:0;padding-inline-start:20px;color:var(--ink-2);font-size:14.5px}
+.callout li{padding:6px 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+details+details{margin-top:0}
+summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--ink-2);font-size:14.5px}
+.cta{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:32px 24px;text-align:center}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--ink-2);margin:0 auto 22px;max-width:44ch;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media (min-width:720px){
+  .wrap{padding:0 28px}
+  .hero h1{font-size:46px;max-width:22ch}
+  .hero p{font-size:18px}
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  section{padding:72px 0}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#top" aria-label="OMNEX">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 27V13l16 14V13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span><b>OMNEX</b><span>Business systems</span></span>
+    </a>
+    <a class="btn" href="https://wa.me/201041665487">كلّمنا على واتساب</a>
+  </header>
+
+  <section class="hero" id="top">
+    <h1>دومينك واستضافتك في إيد واحدة</h1>
+    <p>بنحجز الدومين باسمك، بنربطه على موقعك أو تطبيق إدارة المحل، وبنشيل عنك التجديد والشهادة والبريد. إنت بتدير شغلك، وإحنا بنخلي اسمك شغال على النت.</p>
+    <div class="chips">
+      <div class="chip"><b>إحنا اللي بنعمل الشغل</b><span>اللي عمل الموقع هو اللي بيدير الدومين</span></div>
+      <div class="chip"><b>تذكير قبل التجديد</b><span>بنكلمك قبل المعاد بشهر</span></div>
+      <div class="chip"><b>مفيش تجديد تلقائي</b><span>بنجدد بعد موافقتك إنت</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اللي بتاخده</h2>
+    <p class="lead">كل بند من دول بيتعمل مرة واحدة عند التسجيل، وبيتكرر كل سنة مع التجديد.</p>
+    <div class="grid">
+      <div class="item"><b>الدومين باسمك</b><span>.com مسجل ببياناتك إنت، مش باسمنا</span></div>
+      <div class="item"><b>ربط الموقع أو التطبيق</b><span>نحط الدومين على موقعك أو تطبيق إدارة المحل، ويشتغل على طول</span></div>
+      <div class="item"><b>شهادة SSL</b><span>القفل وhttps، مجانًا مع الاستضافة عندنا</span></div>
+      <div class="item"><b>الاستضافة</b><span>موقعك أو تطبيقك شغال على استضافة مجانية عندنا، من غير سيرفر تدفعله</span></div>
+      <div class="item"><b>البريد الاحترافي</b><span>info@اسمك.com بدل الجيميل — اختياري وله تكلفته</span></div>
+      <div class="item"><b>متابعة التجديد</b><span>بنفكرك قبل المعاد بشهر، وبنجدد بعد موافقتك</span></div>
+      <div class="item"><b>نسخة احتياطية</b><span>نسخة من موقعك محفوظة، ونرجعها في أي وقت</span></div>
+      <div class="item"><b>متابعة على واتساب</b><span>رقم واحد للدعم، مش تذاكر ولا انتظار</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>الباقات</h2>
+    <p class="lead">تلات باقات سنوية. التلاتة فيهم الدومين .com باسمك، والربط، وشهادة SSL، وتذكير قبل التجديد. الفرق في باقي البنود.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">باقة 1</span>
+        <h3>دومين + ربط</h3>
+        <ul>
+          <li><i>◆</i> دومين .com باسمك</li>
+          <li><i>◆</i> ربط موقع واحد أو تطبيق</li>
+          <li><i>◆</i> شهادة SSL</li>
+          <li><i>◆</i> تذكير بالتجديد</li>
+          <li><i>◆</i> نسخة احتياطية شهرية</li>
+        </ul>
+        <p class="note">مناسبة لو الموقع أو التطبيق بتاعك جاهز وعايز اسم يشتغل.</p>
+      </div>
+      <div class="card featured">
+        <span class="tag">باقة 2</span>
+        <h3>دومين + بريد</h3>
+        <ul>
+          <li><i>◆</i> كل اللي في باقة 1</li>
+          <li><i>◆</i> صندوق بريد احترافي info@اسمك.com</li>
+          <li><i>◆</i> 5 أسماء بديلة زي sales و support</li>
+          <li><i>◆</i> تحديث للموقع مرة في السنة</li>
+        </ul>
+        <p class="note">اللي بيبعت عرض سعر بإيميل باسمه بيبان شركة، مش صفحة فيسبوك.</p>
+      </div>
+      <div class="card">
+        <span class="tag">باقة 3</span>
+        <h3>إدارة كاملة</h3>
+        <ul>
+          <li><i>◆</i> كل اللي في باقة 2</li>
+          <li><i>◆</i> لحد 3 مواقع أو تطبيقات</li>
+          <li><i>◆</i> نسخة احتياطية أسبوعية</li>
+          <li><i>◆</i> تحديثين في السنة</li>
+          <li><i>◆</i> متابعة التجديد على واتساب</li>
+        </ul>
+        <p class="note">لصاحب أكتر من نشاط أو فرع.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px">السعر بيتحدد على حسب الباقة وعدد المواقع اللي هتستضيفها، وبنبعته على واتساب. مفيش تجديد تلقائي من غير موافقتك.</p>
+    <a class="btn" href="https://wa.me/201041665487">اطلب السعر على واتساب</a>
+  </section>
+
+  <section>
+    <h2>ليه معانا</h2>
+    <div class="grid">
+      <div class="item"><b>المسجّل بيبيع الاسم وبس</b><span>بعد الدفع إنت اللي تربط الدومين وتظبط الشهادة وتدور على حد يجاوبك لو حصلت مشكلة.</span></div>
+      <div class="item"><b>إحنا بنعمل ده أصلًا لمواقعك</b><span>المواقع والتطبيقات اللي بنبنيها بتشتغل على نفس الاستضافة، فالدومين آخر خطوة في نفس الشغل مش مشروع لوحده.</span></div>
+      <div class="item"><b>اسم واحد ورقم واحد</b><span>اللي عمل الموقع هو اللي بيدير الدومين. مش هتتنقل بين شركة تصميم وشركة استضافة ومسجّل.</span></div>
+      <div class="item"><b>الاسم ملكك</b><span>الدومين مسجل ببياناتك، وقفل النقل بيتشال بطلب منك، فتقدر تنقله لأي شركة وقت ما تحب.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>قبل ما تختار</h2>
+    <div class="callout">
+      <h3>حاجات لازم تعرفها</h3>
+      <ul>
+        <li>إحنا مش مسجّل معتمد للدومينات. بنشتري الدومين من مسجّل مصري بالجنيه وباسمك، وبنديره لك.</li>
+        <li>الاستضافة اللي بنستخدمها مجانية وبتشغّل مواقع وتطبيقات ثابتة. لو محتاج ووردبريس أو قاعدة بيانات، الاستضافة المدفوعة بتتكلف لوحدها، من 2,500 جنيه في السنة عند مزود مصري.</li>
+        <li>البريد الاحترافي مش مجاني: بيبدأ من حوالي 10 جنيه في الشهر للصندوق.</li>
+        <li>لو مجددتش في المعاد، الدومين بيقف بعد تاريخه والموقع بيقف معاه. بنقدر نسترجعه في أول 30 يوم برسوم استرجاع، وبعد كده بيبقى متاح لأي حد.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>أسئلة بتتكرر</h2>
+    <details><summary>الدومين بيبقى باسم مين؟</summary><p>باسمك إنت، ببياناتك. إحنا بنحتفظ ببيانات الإدارة عندنا عشان نقدر نجدد في المعاد ونظبط الربط.</p></details>
+    <details><summary>أقدر أنقل الدومين لشركة تانية؟</summary><p>أيوه. الدومين ملكك، وقفل النقل بيتشال بطلب منك في نفس اليوم.</p></details>
+    <details><summary>الاستضافة بتتكلف كام؟</summary><p>الاستضافة اللي بنستخدمها مجانية للمواقع والتطبيقات اللي بنعملها. التكلفة السنوية الحقيقية هي الدومين.</p></details>
+    <details><summary>بتشتغلوا على أي امتدادات؟</summary><p>.com و.net و.org. النطاقات المصرية .com.eg بتحتاج سجل تجاري ومستندات، وبنعملها لو المستندات موجودة.</p></details>
+    <details><summary>الأسعار فين؟</summary><p>السعر بيتحدد على حسب الباقة وعدد المواقع. بنبعته على واتساب بعد ما نعرف احتياجك.</p></details>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>الخطوة الجاية</h2>
+      <p>ابعتلنا اسم النشاط والاسم اللي عايزه على النت، وبنرد عليك بالباقة والسعر ولو الاسم متاح.</p>
+      <a class="btn" href="https://wa.me/201041665487">كلّمنا على واتساب</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>OMNEX — أنظمة إدارة الأعمال</span>
+      <span>آخر تحديث: 2 يناير 2027</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
