@@ -71,6 +71,33 @@ window.DOMAIN = {
     "label": "قيمة الطلب",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "duration",
+    "label": "المدة المتوقعة (أيام)",
+    "type": "num"
+   },
+   {
+    "k": "authority",
+    "label": "جهة الإصدار",
+    "type": "select",
+    "options": [
+     "الأحوال المدنية",
+     "الجوازات",
+     "الخارجية",
+     "السجل التجاري",
+     "الشهر العقاري"
+    ]
+   },
+   {
+    "k": "rep",
+    "label": "المندوب المسؤول",
+    "type": "text"
+   },
+   {
+    "k": "renewal",
+    "label": "تجديد بعد",
+    "type": "text"
    }
   ]
  },
@@ -82,7 +109,11 @@ window.DOMAIN = {
     "address": "محتاجة ٣ نسخ",
     "job": "شهادة ميلاد",
     "size": "G-1042",
-    "total": 350
+    "total": 350,
+    "duration": 3,
+    "authority": "الأحوال المدنية",
+    "rep": "طارق",
+    "renewal": "١٠ سنين"
    },
    {
     "name": "وليد صابر",
@@ -90,7 +121,11 @@ window.DOMAIN = {
     "address": "تجديد منتهي",
     "job": "بطاقة رقم قومي",
     "size": "G-1043",
-    "total": 600
+    "total": 600,
+    "duration": 7,
+    "authority": "الأحوال المدنية",
+    "rep": "سيد",
+    "renewal": "١٠ سنين"
    },
    {
     "name": "نجلاء مرسي",
@@ -98,7 +133,11 @@ window.DOMAIN = {
     "address": "جواز ٢٠١٩",
     "job": "تجديد جواز",
     "size": "G-1044",
-    "total": 1500
+    "total": 1500,
+    "duration": 10,
+    "authority": "الجوازات",
+    "rep": "طارق",
+    "renewal": "١٠ سنين"
    },
    {
     "name": "شركة الصفا",
@@ -106,7 +145,11 @@ window.DOMAIN = {
     "address": "عقد توريد",
     "job": "تصديق أوراق",
     "size": "G-1045",
-    "total": 900
+    "total": 900,
+    "duration": 2,
+    "authority": "الخارجية",
+    "rep": "سيد",
+    "renewal": "—"
    },
    {
     "name": "عمرو زكي",
@@ -114,7 +157,11 @@ window.DOMAIN = {
     "address": "توكيل بيع",
     "job": "توكيل",
     "size": "G-1046",
-    "total": 1100
+    "total": 1100,
+    "duration": 5,
+    "authority": "الشهر العقاري",
+    "rep": "طارق",
+    "renewal": "—"
    }
   ],
   "payments": [
@@ -204,6 +251,28 @@ window.DOMAIN = {
      "name": "مندوب — سيد",
      "phone": "01199887766"
     }
+   ],
+   "docs": [
+    {
+     "name": "صورة البطاقة + الأصل",
+     "for": "بطاقة رقم قومي",
+     "note": "لازم الأصل للفرع"
+    },
+    {
+     "name": "شهادة ميلاد مميكنة",
+     "for": "جواز سفر",
+     "note": "حديثة"
+    },
+    {
+     "name": "٤ صور شخصية ٤×٦",
+     "for": "جواز سفر",
+     "note": "خلفية بيضاء"
+    },
+    {
+     "name": "عقد موثق",
+     "for": "تصديق أوراق",
+     "note": "+ صورة الشركة"
+    }
    ]
   }
  },
@@ -251,6 +320,16 @@ window.DOMAIN = {
      "label": "نسخة إضافية",
      "price": 120,
      "issue": "نسخة إضافية"
+    },
+    {
+     "label": "استعجال",
+     "price": 100,
+     "issue": "استعجال"
+    },
+    {
+     "label": "ترجمة معتمدة",
+     "price": 350,
+     "issue": "ترجمة"
     }
    ]
   },
@@ -280,6 +359,33 @@ window.DOMAIN = {
     {
      "k": "unit",
      "label": "الوحدة",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "docs",
+   "t": "list",
+   "label": "المستندات المطلوبة",
+   "short": "مستندات",
+   "one": "مستند",
+   "title": "name",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المستند",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "for",
+     "label": "لخدمة",
+     "type": "text"
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
      "type": "text"
     }
    ]
