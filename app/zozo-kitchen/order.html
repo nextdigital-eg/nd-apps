@@ -16,6 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tah
 .head .shop{font-size:12.5px;opacity:.9}
 .head h1{margin:4px 0 2px;font-size:21px;line-height:1.3}
 .head .sub{font-size:12.5px;opacity:.92}
+.head .meta a{color:var(--brand);text-decoration:none;font-weight:700}
 .head .meta{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .head .meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:700}
 .chips{display:flex;gap:7px;flex-wrap:wrap;padding:2px 2px 10px}
@@ -104,12 +105,14 @@ input,textarea,select{width:100%;border:1px solid #e0d5e0;border-radius:12px;pad
 var CFG = {
   name: 'زوزو كيتشن',
   sub: 'أكل بيتي — توصيل فقط · طوسون، الإسكندرية',
-  wa: '01226976536',
+  tel: '01226976536',
+  tel2: '01093459086',
+  wa: '',   /* رقم الواتساب مش مؤكد من صاحبة المطعم — فاضي لحد ما يتأكد */
   appLink: 'https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/?demo=1',
   slots: ['12:00','13:00','14:00','15:00','17:00','18:00','19:00','20:00','21:00'],
+  /* مناطق التوصيل — من صاحبة المطعم: طلوسون · أبو قير · المنتزه · سموحة */
   areas: [
-    {n:'سيدي بشر', f:15}, {n:'سموحة', f:20}, {n:'كليوباترا', f:15},
-    {n:'سبورتنج', f:20}, {n:'العجمي', f:30}, {n:'المنتزه', f:25}
+    {n:'طلوسون', f:15}, {n:'أبو قير', f:20}, {n:'المنتزه', f:25}, {n:'سموحة', f:20}
   ],
   items: [
     {n:"جلاش/رقاق (وسط)", c:"صواني", p:135, img:""},
@@ -212,7 +215,10 @@ function render(){
   var l=list();
   app.innerHTML =
     '<div class="head"><div class="shop">أكل بيتي</div><h1>'+esc(CFG.name)+'</h1><div class="sub">'+esc(CFG.sub)+'</div>'+
-      '<div class="meta"><span>توصيل داخل إسكندرية</span><span>الدفع عند الاستلام</span><span>كميات محدودة يوميًا</span></div></div>'+
+      '<div class="meta"><span>توصيل داخل إسكندرية</span><span>الدفع عند الاستلام</span><span>كميات محدودة يوميًا</span></div>'+
+      '<div class="meta"><a href="tel:'+esc(CFG.tel)+'">تليفون: '+esc(ar(CFG.tel))+'</a>'+
+      (CFG.tel2?('<a href="tel:'+esc(CFG.tel2)+'">تليفون ٢: '+esc(ar(CFG.tel2))+'</a>'):'')+
+      '<span>واتساب: قيد التأكيد</span></div></div>'+
     '<div class="chips"><button class="chip'+(CAT==='all'?' on':'')+'" type="button" data-cat="all">الكل</button>'+
       cats.map(function(c){ return '<button class="chip'+(CAT===c?' on':'')+'" type="button" data-cat="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+
     '</div>'+
@@ -304,7 +310,7 @@ document.getElementById('sendWa').addEventListener('click',function(){
       l:CFG.items.map(function(it,i){ return CART[i]? {n:it.n, q:CART[i], p:it.p} : null; }).filter(Boolean),
       nt:note, s:sub, tt:total
     }));
-  var w=String(CFG.wa||'').replace(/[^0-9]/g,'');
+  var w=String(CFG.wa||CFG.tel||'').replace(/[^0-9]/g,'');
   if(w.charAt(0)==='0') w='20'+w.slice(1);
   var url='https://wa.me/'+w+'?text='+encodeURIComponent(txt);
   msg.innerHTML='<div class="ok">طلبك رقم <span class="code">'+esc(ocode)+'</span> جاهز — بنفتح واتساب المطبخ…</div>';
