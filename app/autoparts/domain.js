@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/autoparts.jpg',
+  cats: [
+    { k: 'engine', label: 'محرك', img: '../../assets/cat/autoparts/engine.jpg' },
+    { k: 'brakes', label: 'فرامل', img: '../../assets/cat/autoparts/brakes.jpg' },
+    { k: 'electric', label: 'كهرباء', img: '../../assets/cat/autoparts/electric.jpg' },
+    { k: 'workshop', label: 'ورشة', img: '../../assets/cat/autoparts/workshop.jpg' },
+    { k: 'parts', label: 'قطع صغيرة', img: '../../assets/cat/autoparts/parts.jpg' },
+  ],
  "slug": "autoparts",
  "name": "قطع غيار برو",
  "demoName": "قطع غيار الأمانة",

@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/nuts.jpg',
+  cats: [
+    { k: 'mix', label: 'فستق', img: '../../assets/cat/nuts/mix.jpg' },
+    { k: 'almond', label: 'لوز', img: '../../assets/cat/nuts/almond.jpg' },
+    { k: 'pistachio', label: 'كاجو', img: '../../assets/cat/nuts/pistachio.jpg' },
+    { k: 'roasted', label: 'محمصات', img: '../../assets/cat/nuts/roasted.jpg' },
+    { k: 'gift', label: 'علب هدايا', img: '../../assets/cat/nuts/gift.jpg' },
+  ],
  "slug": "nuts",
  "name": "Omnex Nuts",
  "demoName": "مكسرات الأمانة",

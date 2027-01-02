@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/tires.jpg',
+  cats: [
+    { k: 'new', label: 'إطارات جديدة', img: '../../assets/cat/tires/new.jpg' },
+    { k: 'fit', label: 'تركيب', img: '../../assets/cat/tires/fit.jpg' },
+    { k: 'balance', label: 'ترصيص', img: '../../assets/cat/tires/balance.jpg' },
+    { k: 'rims', label: 'جنوط', img: '../../assets/cat/tires/rims.jpg' },
+    { k: 'change', label: 'استبدال', img: '../../assets/cat/tires/change.jpg' },
+  ],
  "slug": "tires",
  "name": "إطارات برو",
  "demoName": "إطارات الأمانة",

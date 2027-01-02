@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/bags.jpg',
+  cats: [
+    { k: 'hand', label: 'شنط حريمي', img: '../../assets/cat/bags/hand.jpg' },
+    { k: 'wallets', label: 'محافظ', img: '../../assets/cat/bags/wallets.jpg' },
+    { k: 'travel', label: 'شنط سفر', img: '../../assets/cat/bags/travel.jpg' },
+    { k: 'shoulder', label: 'شنط كتف', img: '../../assets/cat/bags/shoulder.jpg' },
+    { k: 'cards', label: 'كروت وأكياس', img: '../../assets/cat/bags/cards.jpg' },
+  ],
  "slug": "bags",
  "name": "Omnex Bags",
  "demoName": "شنط الأمانة",

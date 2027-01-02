@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "13065691",
+  "author": "Daniel Andraski",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/13065691/"
+ },
+ "oil.jpg": {
+  "file": "35899861",
+  "author": "Mirа Fialkova",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/35899861/"
+ },
+ "change.jpg": {
+  "file": "6870319",
+  "author": "Gustavo Fring",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/6870319/"
+ },
+ "filters.jpg": {
+  "file": "36281957",
+  "author": "Dextar Studio ™",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/36281957/"
+ },
+ "express.jpg": {
+  "file": "8986132",
+  "author": "Artem Podrez",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/8986132/"
+ },
+ "supply.jpg": {
+  "file": "15730185",
+  "author": "Alimurat Üral",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/15730185/"
+ }
+}

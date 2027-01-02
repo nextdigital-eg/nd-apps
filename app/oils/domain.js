@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/oils.jpg',
+  cats: [
+    { k: 'oil', label: 'زيوت وإضافات', img: '../../assets/cat/oils/oil.jpg' },
+    { k: 'change', label: 'تغيير زيت', img: '../../assets/cat/oils/change.jpg' },
+    { k: 'filters', label: 'فلاتر', img: '../../assets/cat/oils/filters.jpg' },
+    { k: 'express', label: 'خدمة سريعة', img: '../../assets/cat/oils/express.jpg' },
+    { k: 'supply', label: 'توريد', img: '../../assets/cat/oils/supply.jpg' },
+  ],
  "slug": "oils",
  "name": "زيوت برو",
  "demoName": "زيوت الأمانة",
