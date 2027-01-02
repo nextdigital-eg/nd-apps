@@ -214,9 +214,9 @@
    "hero": "assets/hero/restaurant.jpg",
    "items": [
     {
-     "name": "ورق عنب محشي",
-     "price": 70,
-     "img": "assets/food/restaurant/vine-leaves.jpg"
+     "name": "كشري كبير",
+     "price": 55,
+     "img": "assets/food/restaurant/koshary.jpg"
     },
     {
      "name": "أرز أبيض",
@@ -271,7 +271,7 @@
     {
      "name": "مشروب غازي كانز",
      "price": 15,
-     "img": "assets/food/restaurant/soda.jpg"
+     "img": "assets/food/restaurant/can.jpg"
     }
    ]
   }
