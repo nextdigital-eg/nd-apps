@@ -443,6 +443,7 @@ function tabDefs() {
   if (typeof sxOn === 'function' && sxOn()) out.push({ k: 'sx', label: (sxCfg().terms && sxCfg().terms.title) || 'تقارير', icon: TAB_ICON.more });
   if (typeof riskOn === 'function' && riskOn()) out.push({ k: 'risk', label: (D().ext && D().ext.risk ? D().ext.risk.label : 'في خطر') || 'في خطر', icon: TAB_ICON.alert });
   out.push({ k: 'more', label: 'المزيد', icon: TAB_ICON.more });
+  if (out.length > 6) { out = [out[0]].concat(out.slice(1, 5)).concat([out[out.length - 1]]); }
   return dedupeTabIcons(out);
 }
 
