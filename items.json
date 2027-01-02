@@ -883,10 +883,6 @@
    ]
   },
   "sandwiches": {
-   "name": "ساندوتشات برو",
-   "slug": "sandwiches",
-   "app": "app/sandwiches/",
-   "hero": "assets/hero/sandwiches.jpg",
    "items": [
     {
      "name": "ساندوتش فلافل",
@@ -931,14 +927,25 @@
      "name": "سلطة صغيرة",
      "price": 25,
      "img": "assets/food/sandwiches/small_salad.jpg"
+    },
+    {
+     "name": "ساندوتش جبنة",
+     "price": 35,
+     "img": "assets/food/sandwiches/cheese_sw.webp"
+    },
+    {
+     "name": "ساندوتش تونة",
+     "price": 55,
+     "img": "assets/food/sandwiches/tuna_sw.webp"
+    },
+    {
+     "name": "ساندوتش فراخ",
+     "price": 70,
+     "img": "assets/food/sandwiches/chicken_sw.webp"
     }
    ]
   },
   "bakery": {
-   "name": "مخبز برو",
-   "slug": "bakery",
-   "app": "app/bakery/",
-   "hero": "assets/hero/bakery.jpg",
    "items": [
     {
      "name": "عيش بلدي",
@@ -978,14 +985,30 @@
      "name": "بيتيفور مشكل",
      "price": 150,
      "img": "assets/food/bakery/mixed_petit_four.jpg"
+    },
+    {
+     "name": "كرواسون شوكولاتة",
+     "price": 18,
+     "img": "assets/food/bakery/crois_choc.webp"
+    },
+    {
+     "name": "دونات",
+     "price": 15,
+     "img": "assets/food/bakery/donut.webp"
+    },
+    {
+     "name": "توست",
+     "price": 25,
+     "img": "assets/food/bakery/toast.webp"
+    },
+    {
+     "name": "مافن",
+     "price": 20,
+     "img": "assets/food/bakery/muffin.webp"
     }
    ]
   },
   "fish": {
-   "name": "أسماك برو",
-   "slug": "fish",
-   "app": "app/fish/",
-   "hero": "assets/hero/fish.jpg",
    "items": [
     {
      "name": "بلطي",
@@ -1025,6 +1048,24 @@
      "name": "ماكريل",
      "price": 120,
      "img": "assets/food/fish/mackerel.jpg"
+    },
+    {
+     "name": "سمك كامل طازج",
+     "price": 130,
+     "img": "assets/food/fish/wholefish.webp"
+    },
+    {
+     "name": "سمك صغير طازج",
+     "price": 95,
+     "img": "assets/food/fish/smallfish.webp"
+    },
+    {
+     "name": "رنجة",
+     "price": 160
+    },
+    {
+     "name": "فسيخ",
+     "price": 220
     }
    ]
   },

@@ -320,7 +320,9 @@ function D() { return window.DOMAIN || {}; }
    في الديمو أو في التجربة قبل التفعيل: مفيش تصدير ولا كشوف أرقام.
    الداتا بتتخزن على جهاز صاحب المحل، بس مش بتطلع منه قبل ما يفعّل. */
 function exAllowed() {
-  try { if (typeof DEMO !== 'undefined' && DEMO) return false; } catch (e) { }
+  /* الديمو بيسمح بالتصدير: العميل بيجرّب قبل ما يدفع، والتصدير جزء من المنتج.
+     (قبل كده كان مقفول في الديمو فكان بيبان «زرار ميت» — مفيش ملف ومفيش رسالة) */
+  try { if (typeof DEMO !== 'undefined' && DEMO) return true; } catch (e) { }
   try { if (typeof licActive === 'function' && !licActive()) return false; } catch (e) { }
   return true;
 }

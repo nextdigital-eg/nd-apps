@@ -1,12 +1,38 @@
 window.DOMAIN = {
   hero: '../../assets/hero/sandwiches.jpg',
   cats: [
-    { k: 'shawarma', label: 'شاورما', img: '../../assets/cat/sandwiches/shawarma.jpg' },
-    { k: 'burger', label: 'برجر', img: '../../assets/cat/sandwiches/burger.jpg' },
-    { k: 'falafel', label: 'فلافل وطعمية', img: '../../assets/cat/sandwiches/falafel.jpg' },
-    { k: 'fries', label: 'بطاطس', img: '../../assets/cat/sandwiches/fries.jpg' },
-    { k: 'drinks', label: 'مشروبات', img: '../../assets/cat/sandwiches/drinks.jpg' }
+    { k: 'shawarma', label: 'شاورما', img: '../../assets/food/sandwiches/sandwich_shawarma.jpg' },
+    { k: 'burger', label: 'برجر', img: '../../assets/food/sandwiches/beef_burger.jpg' },
+    { k: 'falafel', label: 'فلافل وطعمية', img: '../../assets/food/sandwiches/sandwich_falafel.jpg' },
+    { k: 'fries', label: 'بطاطس', img: '../../assets/food/sandwiches/french_fries.jpg' },
+    { k: 'drinks', label: 'مشروبات', img: '../../assets/food/sandwiches/mango_juice.jpg' }
   ],
+  itemImages: {
+    "ساندوتش فلافل": {
+      "img": "../../assets/food/sandwiches/sandwich_falafel.jpg"
+    },
+    "ساندوتش شاورما": {
+      "img": "../../assets/food/sandwiches/sandwich_shawarma.jpg"
+    },
+    "ساندوتش سجق": {
+      "img": "../../assets/food/sandwiches/sandwich_sausage.jpg"
+    },
+    "برجر لحم": {
+      "img": "../../assets/food/sandwiches/beef_burger.jpg"
+    },
+    "بطاطس مقلية": {
+      "img": "../../assets/food/sandwiches/french_fries.jpg"
+    },
+    "عصير مانجا": {
+      "img": "../../assets/food/sandwiches/mango_juice.jpg"
+    },
+    "مياه ٦٠٠ مل": {
+      "img": "../../assets/food/sandwiches/small_water_600ml.jpg"
+    },
+    "سلطة صغيرة": {
+      "img": "../../assets/food/sandwiches/small_salad.jpg"
+    }
+  },
 
  "slug": "sandwiches",
  "name": "ساندوتشات برو",
@@ -148,6 +174,30 @@ window.DOMAIN = {
     "cost": 10,
     "qty": 0,
     "min": 10
+   },
+   {
+    "name": "ساندوتش جبنة",
+    "price": 35,
+    "cost": 18,
+    "qty": 50,
+    "min": 15,
+    "img": "../../assets/food/sandwiches/cheese_sw.webp"
+   },
+   {
+    "name": "ساندوتش تونة",
+    "price": 55,
+    "cost": 32,
+    "qty": 35,
+    "min": 12,
+    "img": "../../assets/food/sandwiches/tuna_sw.webp"
+   },
+   {
+    "name": "ساندوتش فراخ",
+    "price": 70,
+    "cost": 42,
+    "qty": 30,
+    "min": 10,
+    "img": "../../assets/food/sandwiches/chicken_sw.webp"
    }
   ],
   "payments": [

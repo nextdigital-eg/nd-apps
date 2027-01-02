@@ -1,12 +1,35 @@
 window.DOMAIN = {
   hero: '../../assets/hero/fish.jpg',
   cats: [
-    { k: 'fresh', label: 'سمك طازج', img: '../../assets/cat/fish/fresh.jpg' },
-    { k: 'shrimp', label: 'جمبري', img: '../../assets/cat/fish/shrimp.jpg' },
+    { k: 'fresh', label: 'سمك طازج', img: '../../assets/food/fish/tilapia.jpg' },
+    { k: 'shrimp', label: 'جمبري', img: '../../assets/food/fish/medium_shrimp.jpg' },
     { k: 'crab', label: 'كابوريا', img: '../../assets/cat/fish/crab.jpg' },
     { k: 'shellfish', label: 'محار', img: '../../assets/cat/fish/shellfish.jpg' },
     { k: 'frozen', label: 'سمك مجمد', img: '../../assets/cat/fish/frozen.jpg' }
   ],
+  itemImages: {
+    "بلطي": {
+      "img": "../../assets/food/fish/tilapia.jpg"
+    },
+    "قاروص": {
+      "img": "../../assets/food/fish/sea_bass.jpg"
+    },
+    "جمبري وسط": {
+      "img": "../../assets/food/fish/medium_shrimp.jpg"
+    },
+    "سبيط": {
+      "img": "../../assets/food/fish/squid.jpg"
+    },
+    "كاليماري": {
+      "img": "../../assets/food/fish/calamari.jpg"
+    },
+    "سردين": {
+      "img": "../../assets/food/fish/sardines.jpg"
+    },
+    "ماكريل": {
+      "img": "../../assets/food/fish/mackerel.jpg"
+    }
+  },
 
  "slug": "fish",
  "name": "أسماك برو",
@@ -131,6 +154,36 @@ window.DOMAIN = {
     "cost": 90,
     "qty": 0,
     "min": 6
+   },
+   {
+    "name": "سمك كامل طازج",
+    "price": 130,
+    "cost": 100,
+    "qty": 20,
+    "min": 6,
+    "img": "../../assets/food/fish/wholefish.webp"
+   },
+   {
+    "name": "سمك صغير طازج",
+    "price": 95,
+    "cost": 70,
+    "qty": 25,
+    "min": 8,
+    "img": "../../assets/food/fish/smallfish.webp"
+   },
+   {
+    "name": "رنجة",
+    "price": 160,
+    "cost": 120,
+    "qty": 15,
+    "min": 5
+   },
+   {
+    "name": "فسيخ",
+    "price": 220,
+    "cost": 170,
+    "qty": 10,
+    "min": 4
    }
   ],
   "payments": [
