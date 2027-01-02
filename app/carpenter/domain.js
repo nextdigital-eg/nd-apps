@@ -1,20 +1,12 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/carpenter.jpg',
-  cats: [
-    { k: 'doors', label: 'أبواب', img: '../../assets/cat/carpenter/doors.jpg' },
-    { k: 'kitchens', label: 'مطابخ', img: '../../assets/cat/carpenter/kitchens.jpg' },
-    { k: 'wardrobe', label: 'دواليب', img: '../../assets/cat/carpenter/wardrobe.jpg' },
-    { k: 'furniture', label: 'أثاث خشب', img: '../../assets/cat/carpenter/furniture.jpg' },
-    { k: 'tools', label: 'عدد وورشة', img: '../../assets/cat/carpenter/tools.jpg' },
-  ],
-
  "slug": "carpenter",
  "name": "نجار برو",
  "demoName": "نجارة الأمانة",
- "sub": "نجار برو — موبيليا وأبواب ومقاسات وتنفيذ",
+ "sub": "موبيليا وأبواب ومقاسات وتنفيذ",
  "brand": "#92400e",
  "brandDark": "#78350f",
  "brandSoft": "#fef3c7",
+ "hero": "../../assets/sectors/carpenter/hero.jpg",
  "attendance": {
   "enabled": false
  },
@@ -62,7 +54,7 @@ window.DOMAIN = {
     "type": "select",
     "options": [
      "كونتر",
-     "خشب مضغوط",
+     "MDF",
      "خشب زان",
      "أرو"
     ]
@@ -102,7 +94,7 @@ window.DOMAIN = {
     "name": "هشام فتحي",
     "phone": "01099887766",
     "item": "مكتبة تلفزيون",
-    "material": "خشب مضغوط",
+    "material": "MDF",
     "total": 12000
    }
   ],
@@ -132,7 +124,13 @@ window.DOMAIN = {
      "price": 85000,
      "dueIn": 12,
      "status": "قص وتجميع",
-     "daysAgo": 4
+     "daysAgo": 4,
+     "kind": "دولاب",
+     "wood": "كونتر",
+     "dims": "١٨٠×٦٠×٢٢٠",
+     "qty": 1,
+     "finish": "ورنيش مطفي",
+     "installDay": "السبت"
     },
     {
      "name": "منى عبد الله",
@@ -142,7 +140,13 @@ window.DOMAIN = {
      "price": 32000,
      "dueIn": 6,
      "status": "دهان",
-     "daysAgo": 2
+     "daysAgo": 2,
+     "kind": "مطبخ",
+     "wood": "MDF",
+     "dims": "٣٢٠×٦٠×٢٢٠",
+     "qty": 1,
+     "finish": "دهان دوكو",
+     "installDay": "الثلاثاء"
     },
     {
      "name": "شركة النور",
@@ -152,29 +156,31 @@ window.DOMAIN = {
      "price": 48000,
      "dueIn": 9,
      "status": "جديد",
-     "daysAgo": 0
+     "daysAgo": 0,
+     "kind": "باب",
+     "wood": "موسكي",
+     "dims": "٩٠×٢٠٠",
+     "qty": 2,
+     "finish": "ورنيش لامع",
+     "installDay": "الأحد"
     }
    ],
    "units": [
     {
      "customerId": "#0",
-     "brand": "مطبخ أرو",
-     "model": "أرو",
-     "serial": "101",
-     "btu": "٣٢٠×٢٤٠",
-     "gasType": "لاكيه",
-     "installDate": "2027-01-01",
-     "warrantyYears": 12
+     "kind": "دولاب",
+     "dims": "١٨٠×٦٠×٢٢٠",
+     "wood": "كونتر",
+     "finish": "ورنيش مطفي",
+     "warrantyYears": 2
     },
     {
      "customerId": "#1",
-     "brand": "دولاب",
-     "model": "كونتر",
-     "serial": "102",
-     "btu": "٢٠٠×٦٠",
-     "gasType": "دهان",
-     "installDate": "2027-01-02",
-     "warrantyYears": 12
+     "kind": "دولاب",
+     "dims": "١٨٠×٦٠×٢٢٠",
+     "wood": "كونتر",
+     "finish": "ورنيش مطفي",
+     "warrantyYears": 2
     }
    ],
    "parts": [
@@ -186,7 +192,7 @@ window.DOMAIN = {
      "price": 1200
     },
     {
-     "name": "لوح خشب مضغوط",
+     "name": "لوح MDF",
      "qty": 15,
      "min": 6,
      "cost": 700,
@@ -222,6 +228,58 @@ window.DOMAIN = {
      "role": "أبواب وديكور",
      "pct": 18
     }
+   ],
+   "quotes": [
+    {
+     "name": "دولاب ٣ ضلفة كونتر",
+     "qty": 1,
+     "unit": "قطعة",
+     "price": 9500
+    },
+    {
+     "name": "متر طول مطبخ ألمنيوم",
+     "qty": 4,
+     "unit": "متر",
+     "price": 2200
+    },
+    {
+     "name": "باب شقة موسكي",
+     "qty": 2,
+     "unit": "باب",
+     "price": 3800
+    },
+    {
+     "name": "تركيب ودهان",
+     "qty": 1,
+     "unit": "شغل",
+     "price": 2500
+    }
+   ],
+   "stages": [
+    {
+     "name": "قص الألواح",
+     "worker": "أسطى رجب",
+     "status": "خلص",
+     "note": "كونتر ١٨ مم"
+    },
+    {
+     "name": "تجميع الدولاب",
+     "worker": "أسطى سيد",
+     "status": "شغال",
+     "note": "٣ ضلفة"
+    },
+    {
+     "name": "دهان وورنيش",
+     "worker": "أسطى منير",
+     "status": "لسه",
+     "note": "ورنيش مطفي"
+    },
+    {
+     "name": "تركيب في الشقة",
+     "worker": "فريق التركيب",
+     "status": "لسه",
+     "note": "الدور الرابع"
+    }
    ]
   }
  },
@@ -254,11 +312,80 @@ window.DOMAIN = {
      "label": "العميل",
      "type": "ref",
      "mod": "units"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الشغل",
+     "type": "select",
+     "options": [
+      "مطبخ",
+      "دولاب",
+      "باب",
+      "سرير",
+      "مكتب",
+      "صيانة"
+     ]
+    },
+    {
+     "k": "wood",
+     "label": "نوع الخشب",
+     "type": "select",
+     "options": [
+      "كونتر",
+      "موسكي",
+      "زان",
+      "أبيض",
+      "MDF"
+     ]
+    },
+    {
+     "k": "dims",
+     "label": "المقاس (طول×عرض×ارتفاع)",
+     "type": "text"
+    },
+    {
+     "k": "qty",
+     "label": "عدد الوحدات",
+     "type": "num"
+    },
+    {
+     "k": "finish",
+     "label": "التشطيب",
+     "type": "select",
+     "options": [
+      "ورنيش لامع",
+      "ورنيش مطفي",
+      "دهان دوكو",
+      "بدون"
+     ]
+    },
+    {
+     "k": "installDay",
+     "label": "يوم التركيب",
+     "type": "text"
     }
    ],
    "deviceLabel": "القطعة",
    "wa": "أهلاً {name}، {device} حالته: {status}. وعد التسليم {due}. — {shop}",
-   "title": "device"
+   "title": "device",
+   "quick": [
+    {
+     "label": "قياس وبروفة",
+     "price": 150,
+     "issue": "قياس"
+    },
+    {
+     "label": "تركيب باب",
+     "price": 400,
+     "issue": "تركيب باب"
+    },
+    {
+     "label": "إصلاح دولاب",
+     "price": 300,
+     "issue": "صيانة"
+    }
+   ],
+   "short": "أوردرات"
   },
   {
    "k": "units",
@@ -271,45 +398,49 @@ window.DOMAIN = {
     {
      "k": "customerId",
      "label": "العميل",
-     "type": "ref",
-     "mod": "orders"
+     "type": "ref"
     },
     {
-     "k": "brand",
+     "k": "kind",
      "label": "القطعة",
-     "type": "text"
+     "type": "select",
+     "options": [
+      "مطبخ",
+      "دولاب",
+      "باب",
+      "سرير",
+      "مكتب"
+     ]
     },
     {
-     "k": "model",
-     "label": "الخامة",
-     "type": "text"
-    },
-    {
-     "k": "serial",
-     "label": "رقم الأوردر",
-     "type": "text"
-    },
-    {
-     "k": "btu",
+     "k": "dims",
      "label": "المقاس",
      "type": "text"
     },
     {
-     "k": "gasType",
+     "k": "wood",
+     "label": "الخشب",
+     "type": "select",
+     "options": [
+      "كونتر",
+      "موسكي",
+      "زان",
+      "أبيض",
+      "MDF"
+     ]
+    },
+    {
+     "k": "finish",
      "label": "التشطيب",
      "type": "text"
     },
     {
-     "k": "installDate",
-     "label": "تاريخ الاستلام",
-     "type": "date"
-    },
-    {
      "k": "warrantyYears",
-     "label": "ضمان (شهور)",
+     "label": "ضمان (سنة)",
      "type": "num"
     }
-   ]
+   ],
+   "short": "القطع"
   },
   {
    "k": "parts",
@@ -347,8 +478,27 @@ window.DOMAIN = {
      "k": "min",
      "label": "الحد الأدنى",
      "type": "num"
+    },
+    {
+     "k": "kind",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "لوح كونتر",
+      "لوح موسكي",
+      "زان",
+      "MDF",
+      "أكسسوار",
+      "دهان"
+     ]
+    },
+    {
+     "k": "size",
+     "label": "المقاس/السُمك",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "الخامات"
   },
   {
    "k": "appts",
@@ -357,14 +507,86 @@ window.DOMAIN = {
    "one": "ميعاد",
    "icon": "appt",
    "home": true,
-   "homeTitle": "مواعيد النهاردة"
+   "homeTitle": "مواعيد النهاردة",
+   "nav": false,
+   "short": "مواعيد"
   },
   {
    "k": "staff",
    "t": "staff",
    "label": "الورشة",
    "one": "نجار",
-   "icon": "staff"
+   "icon": "staff",
+   "nav": false,
+   "short": "صنايعية"
+  },
+  {
+   "k": "quotes",
+   "t": "list",
+   "label": "مقايسة النجارة",
+   "one": "بند",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "البند",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
+    },
+    {
+     "k": "price",
+     "label": "سعر الوحدة",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "short": "مقايسة"
+  },
+  {
+   "k": "stages",
+   "t": "list",
+   "label": "تشغيل الورشة",
+   "one": "مرحلة",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المرحلة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "worker",
+     "label": "الصنايعي",
+     "type": "text"
+    },
+    {
+     "k": "status",
+     "label": "الحالة",
+     "type": "select",
+     "options": [
+      "لسه",
+      "شغال",
+      "خلص"
+     ]
+    },
+    {
+     "k": "note",
+     "label": "ملاحظة",
+     "type": "text"
+    }
+   ],
+   "short": "الورشة"
   }
  ],
  "tabs": [
