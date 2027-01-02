@@ -48,7 +48,7 @@
       n: (f.shop && f.shop.name) || (typeof shopName === 'function' ? shopName() : ''),
       s: (f.shop && f.shop.tagline) || '',
       w: (f.shop && f.shop.whatsapp) || '',
-      cur: 'جنيه',
+      cur: 'ج.م',
       items: (f.products || []).map(function (p) {
         return { n: p.name, p: Number(p.price) || 0, d: p.desc || '', c: cats[p.cat] || '', i: art(p.name) };
       })

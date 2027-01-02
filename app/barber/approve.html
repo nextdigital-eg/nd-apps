@@ -54,7 +54,7 @@ function adate(iso){
   if(s.indexOf('T')>0){var h=d.getHours(),m=d.getMinutes();out+=' في '+ad(pad2(h%12===0?12:h%12)+':'+pad2(m))+' '+(h<12?'ص':'م');}
   return out;
 }
-function money(v){var n=Math.round(Number(v||0)*100)/100;return ad(n.toLocaleString('en-US'))+'\u00a0جنيه';}
+function money(v){var n=Math.round(Number(v||0)*100)/100;return ad(n.toLocaleString('en-US'))+'\u00a0ج.م';}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
 function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}

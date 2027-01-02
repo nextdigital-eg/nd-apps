@@ -494,8 +494,8 @@ I18N_EN['طلبة ومجموعات وحضور وشهريات'] = 'Courses, membe
 /* --- نصوص «المزيد» والتقارير --- */
 var I18N_MORE2 = {
   'التجربة 7 أيام من أول فتح للتطبيق. كود التفعيل بيوصلك بعد الدفع واتساب.': '7-day trial from first launch. Your activation code arrives on WhatsApp after payment.',
-  '750 جنيه مرة واحدة — مفيش اشتراك شهري': 'EGP 750 one-time — no monthly subscription',
-  '750 جنيه مرة واحدة': 'EGP 750 one-time',
+  '750 ج.م مرة واحدة — مفيش اشتراك شهري': 'EGP 750 one-time — no monthly subscription',
+  '750 ج.م مرة واحدة': 'EGP 750 one-time',
   'الإصدار 3.6 · محرّك 2': 'Version 3.6 · engine 2',
   'متجر على واتساب': 'Store on WhatsApp',
   'الإجراءات في المتجر': 'Procedures in the store',

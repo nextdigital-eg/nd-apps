@@ -378,7 +378,7 @@ function licCard() {
   return '<div class="sec"><div class="sec-head"><h2>التفعيل</h2></div><div class="card">' +
     '<div class="kv"><span class="k">الحالة</span><span class="v">' + (active ? 'مفعّل بالكامل' : (l && l.c ? 'اشتراك منتهي — وضع قراءة' : 'تجربة')) + '</span></div>' +
     (l && l.c
-      ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono">' + esc(l.c) + '</span></div>' +
+      ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono" dir="ltr">' + esc(String(l.c).indexOf('ND1.') === 0 ? ('ND1…' + String(l.c).slice(-6)) : l.c) + '</span></div>' +
         licSubLine() +
         (l.n ? '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(l.n) + '</span></div>' : '')
       : '<div class="kv"><span class="k">' + ((typeof enNow === 'function' && enNow()) ? 'Trial remaining' : 'باقي من التجربة') + '</span><span class="v mono">' + ((typeof enNow === 'function' && enNow()) ? (licDaysLeft() + ' of ' + LIC_TRIAL_DAYS + ' days') : (licAr(licDaysLeft()) + ' من ' + licAr(LIC_TRIAL_DAYS) + ' أيام')) + '</span></div>' +

@@ -77,7 +77,7 @@ h2{font-size:14px;margin:16px 0 6px;color:var(--muted)}
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var ST = { present: ['حاضر','g'], absent: ['غايب','r'], late: ['متأخر','y'] };
   function ar(v){return String(v==null?'':v).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));});}
-  function money(v) { return ar((Number(v || 0)).toLocaleString('en-US')) + ' جنيه'; }
+  function money(v) { return ar((Number(v || 0)).toLocaleString('en-US')) + ' ج.م'; }
   /* تاريخ العرض: ١٨/١٢/٢٠٢٦ — مش ISO */
   function dmy(iso) {
     var t = String(iso || '').slice(0, 10).split('-');

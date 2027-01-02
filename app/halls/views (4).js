@@ -571,11 +571,11 @@ function viewHomeSingle(m) {
   var h = '<div class="stat-grid">' +
     statBox('box', D().record.label || m.label, statNum(mrecs(m.k).length), null) +
     (hasStock()
-      ? statBox('cash', 'مبيعات النهاردة', statNum(d.sales) + " جنيه", num(d.sales) - num(_yest.sales)) +
+      ? statBox('cash', 'مبيعات النهاردة', statNum(d.sales) + " ج.م", num(d.sales) - num(_yest.sales)) +
         statBox('alert', 'نواقص', statNum(lowList().length), null) +
-        statBox('credit', 'إجمالي الآجل', statNum(debtTotal()) + " جنيه", null)
-      : statBox('cash', 'محصّل النهاردة', statNum(d.collected) + " جنيه", num(d.collected) - num(_yest.collected)) +
-        statBox('credit', 'المستحق', statNum(debtTotal()) + " جنيه", null) +
+        statBox('credit', 'إجمالي الآجل', statNum(debtTotal()) + " ج.م", null)
+      : statBox('cash', 'محصّل النهاردة', statNum(d.collected) + " ج.م", num(d.collected) - num(_yest.collected)) +
+        statBox('credit', 'المستحق', statNum(debtTotal()) + " ج.م", null) +
         (hasAtt() ? statBox('people', 'حضور النهاردة', statNum(d.att), null)
                   : statBox('cal', 'دفعات الشهر', statNum(monthStats(monthOf(todayISO())).payCount), null))) +
     '</div>';
@@ -656,10 +656,10 @@ function viewWeek() {
   var w = weekStats();
   var h = '<div class="sec"><div class="sec-head"><h2>تقرير الأسبوع</h2><span class="hint">' + esc(fullDate(w.start)) + ' → ' + esc(fullDate(w.end)) + '</span></div>';
   h += '<div class="stat-grid">' +
-    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " جنيه" + '</div></div>' : '') +
-    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " جنيه" + '</div></div>' : '') +
+    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " ج.م" + '</div></div>' : '') +
+    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " ج.م" + '</div></div>' : '') +
     '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + arNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " جنيه" + '</div></div>' +
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " ج.م" + '</div></div>' +
     '<div class="stat"><div class="k">جداد الأسبوع</div><div class="v mono">' + arNum(w.newCount) + ' <span class="unit">' + esc(D().record.one || 'سجل') + '</span></div></div>' +
     '</div>';
   if (w.top.length) {
@@ -684,12 +684,12 @@ function viewReports() {
   h += viewWeek();
   h += '<div class="stat-grid">' +
     (hasSales()
-      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + arNum(s.sales) + " جنيه" + '</div></div>' +
+      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + arNum(s.sales) + " ج.م" + '</div></div>' +
         '<div class="stat"><div class="k">عدد الفواتير</div><div class="v mono">' + arNum(s.salesCount) + '</div></div>' +
-        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + arNum(s.profit) + " جنيه" + '</div></div>'
-      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + arNum(s.collected) + " جنيه" + '</div></div>' +
+        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + arNum(s.profit) + " ج.م" + '</div></div>'
+      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + arNum(s.collected) + " ج.م" + '</div></div>' +
         '<div class="stat"><div class="k">عدد الدفعات</div><div class="v mono">' + arNum(s.payCount) + '</div></div>') +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(s.debt) + " جنيه" + '</div></div></div>';
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(s.debt) + " ج.م" + '</div></div></div>';
   if (s.top.length) {
     h += '<div class="sec"><div class="sec-head"><h2>أكتر مبيعات</h2></div><div class="card tight">' + s.top.map(function (x) {
       return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + arNum(x.qty) + '</span></div>';

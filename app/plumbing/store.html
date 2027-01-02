@@ -100,7 +100,7 @@ textarea{min-height:64px;resize:vertical}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ar(v){return String(v==null?'':v).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));});}
 function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b);var by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
-function money(v){var n=Number(v||0);return ar(n.toLocaleString('en-US'))+' '+((D.cur)||'جنيه');}
+function money(v){var n=Number(v||0);return ar(n.toLocaleString('en-US'))+' '+((D.cur)||'ج.م');}
 var D=null;
 (function(){
   try{
@@ -220,7 +220,7 @@ if(!D||!D.items||!D.items.length){
     if(!name){ msg.innerHTML='<div class="err">اكتب اسمك الأول</div>'; document.getElementById('f-name').focus(); return; }
     if(!phone || String(phone).replace(/[^0-9]/g,'').length<8){ msg.innerHTML='<div class="err">اكتب رقم موبايل صح</div>'; document.getElementById('f-phone').focus(); return; }
     if(MODE==='delivery' && !addr){ msg.innerHTML='<div class="err">اكتب العنوان للتوصيل</div>'; document.getElementById('f-addr').focus(); return; }
-    var txt='طلب جديد من '+(D.n||'')+'\n\n'+rows.join('\n')+'\n\nالإجمالي: '+tot+' جنيه\n\n'+
+    var txt='طلب جديد من '+(D.n||'')+'\n\n'+rows.join('\n')+'\n\nالإجمالي: '+tot+' ج.م\n\n'+
       'الاسم: '+name+'\nالموبايل: '+phone+'\n'+(MODE==='delivery'?('توصيل: '+addr):'استلام من المكان')+
       (note?('\nملاحظات: '+note):'');
     var w=String(D.w||'').replace(/[^0-9]/g,'');
