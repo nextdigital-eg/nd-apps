@@ -293,6 +293,9 @@ function mainSub(r) {
 var LIST_LIMIT = 60;
 function viewModList(m) {
   var q = UI.q.trim().toLowerCase(), st = UI.filter;
+  /* ملاحظة المحل على الموديول (زي «التكلفة تقديرية») — بتظهر فوق القايمة */
+  var _note = '';
+  try { if (m && m.costNote) _note = '<div class="hintline mb8" role="note">' + esc(arText(m.costNote)) + '</div>'; } catch (eN) { }
   /* فلتر من موديول تاني مالوش وجود هنا → اعتبره «الكل» بدل ما القايمة تطلع فاضية */
   if (st && st !== 'all' && !(m.statuses || []).some(function (x) { return x.k === st; })) st = 'all';
   var all = mrecs(m.k);

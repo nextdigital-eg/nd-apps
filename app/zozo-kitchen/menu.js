@@ -124,6 +124,13 @@
           });
         }
       } catch (e2) { }
+      /* الملاحظة على شاشة الأطباق: التكلفة تقديرية */
+      try {
+        if (typeof DOMAIN !== 'undefined' && DOMAIN) DOMAIN.costNote = 'التكلفة تقديرية (٥٥٪ من السعر) — ادخل تكلفة كل طبق من هنا عشان الربح يبقى حقيقي.';
+        if (typeof MODS === 'function') {
+          MODS().forEach(function (mm) { if (mm && mm.k === 'dishes') mm.costNote = (typeof DOMAIN !== 'undefined' && DOMAIN.costNote) || ''; });
+        }
+      } catch (e3) { }
       try { if (typeof save === 'function') save({ quiet: true }); } catch (e0) { }
     } catch (e) { }
   }
@@ -137,6 +144,20 @@
   if (typeof _seed === 'function') {
     window.seed = function () { var r = _seed.apply(this, arguments); apply(); return r; };
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 0); });
-  else setTimeout(apply, 0);
+  /* ملاحظة التكلفة التقديرية تظهر فوق شاشة الأطباق نفسها (مش في تقرير) */
+  function injectNote() {
+    try {
+      var v = document.getElementById('view');
+      if (!v || v.querySelector('.zz-costnote')) return;
+      if (!/سعر البيع/.test(v.textContent || '')) return;
+      var d = document.createElement('div');
+      d.className = 'hintline mb8 zz-costnote';
+      d.setAttribute('role', 'note');
+      d.textContent = 'التكلفة تقديرية (٥٥٪ من السعر) — ادخل تكلفة كل طبق عشان رقم الربح يبقى حقيقي.';
+      v.insertBefore(d, v.firstChild);
+    } catch (e) { }
+  }
+  try { new MutationObserver(injectNote).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { apply(); injectNote(); }, 0); });
+  else setTimeout(function () { apply(); injectNote(); }, 0);
 })();
