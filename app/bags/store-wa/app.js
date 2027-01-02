@@ -178,7 +178,7 @@
   }
 
   function viewHome() {
-    document.title = STORE_NAME + ' — حقائب مختارة، طلب عبر واتساب';
+    document.title = STORE_NAME + ' — حقائب يد، طلب عبر واتساب';
     var grid = PRODUCTS.map(cardHTML).join('');
     app.innerHTML =
       '<div class="wrap">' +
