@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>تفعيل النسخة — Omnex</title>
+<title>تفعيل النسخة — أومنكس</title>
 <style>
   :root{--ink:#1c1a17;--muted:#6b6459;--line:#d9d2c5;--bg:#f7f4ec;--card:#fffdf8;--green:#0f6b52;--red:#8a3b2e}
   *{box-sizing:border-box}
@@ -50,7 +50,7 @@
     <p class="msg" id="msg"></p>
   </div>
 
-  <p class="foot">Omnex — أومنكس · <span dir="ltr" style="unicode-bidi:isolate;font-family:monospace">01041665487</span><br>الكود بيشتغل أوفلاين وبيتخزن على جهازك بس.</p>
+  <p class="foot">أومنكس · <span dir="ltr" style="unicode-bidi:isolate;font-family:monospace">01041665487</span><br>الكود بيشتغل أوفلاين وبيتخزن على جهازك بس.</p>
   <div id="licMount"></div>
 </div>
 
@@ -62,7 +62,7 @@
   var p = (new URLSearchParams(location.search).get('p') || 'follow').toLowerCase();
   if (!NAMES[p]) p = 'follow';
   var name = NAMES[p];
-  document.title = 'تفعيل ' + name + ' — Omnex';
+  document.title = 'تفعيل ' + name + ' — أومنكس';
 
   Lic.init({ product: p, trialDays: 7, mount: '#licMount' }).then(function () {
     var dev = Lic.deviceId();

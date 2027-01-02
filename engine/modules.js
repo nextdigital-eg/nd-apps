@@ -242,12 +242,22 @@ function rowSub(m, r, isList) {
 
 /* صف الحركة: النوع + الساعة + التاريخ — الساعة أول حاجة بتتقرا في المواعيد */
 function rowWhen(m, r, d) {
-  var bits = [(m && m.one) || ''];
+  var bits = [];
+  /* اسم الحركة («أوردر»/«فاتورة») بيتبني على تاريخ فعلي — لوحده ما بيكفيش:
+     الصف كان بيطلع ليبل معلّق زي «سعر» من غير أي رقم. */
+  if (d) bits.push((m && m.one) || '');
   try {
     var t = r && r.time;
     if (t && /^\d{1,2}:\d{2}/.test(String(t)) && typeof fmtTime === 'function') bits.push(fmtTime(String(t).slice(0, 5)));
   } catch (e0) { }
   if (d) { try { bits.push(typeof prettyDate === 'function' ? prettyDate(d) : d); } catch (e1) { bits.push(d); } }
+  /* مفيش تاريخ: نعرض القيمة نفسها بدل ليبل فاضي */
+  if (!bits.length && r) {
+    var pv = 0, pk = '';
+    ['price', 'total', 'amount', 'fee', 'cost'].forEach(function (k) { if (!pv && typeof num === 'function' && num(r[k])) { pv = num(r[k]); pk = k; } });
+    if (pv) { try { bits.push(typeof money === 'function' ? money(pv) : String(pv)); } catch (e2) { bits.push(String(pv)); } }
+    else if (m && m.price) bits.push('السعر على الطلب');
+  }
   return bits.filter(Boolean).join(' · ');
 }
 
