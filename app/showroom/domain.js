@@ -3,6 +3,7 @@ window.DOMAIN = {
  "name": "معرض سيارات برو",
  demoName: 'معرض السيارات',
  "sub": "عربيات وعملاء وتحصيل من الموبايل",
+ "hero": "../../assets/hero/showroom.jpg",
  "cats": [
   {
    "k": "sedan",
