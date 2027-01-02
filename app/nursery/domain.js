@@ -760,7 +760,7 @@ window.DOMAIN = {
     "by": "والدته — أ. منى",
     "relation": "أم",
     "card": "بطاقة 5",
-    "time": "14:00",
+    "time": "14:10",
     "daysAgo": 0
    },
    {
@@ -769,7 +769,7 @@ window.DOMAIN = {
     "by": "والده — م. أشرف",
     "relation": "أب",
     "card": "بطاقة 6",
-    "time": "15:15",
+    "time": "15:25",
     "daysAgo": 0
    },
    {
