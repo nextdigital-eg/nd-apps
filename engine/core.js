@@ -626,7 +626,7 @@ function demoSpreadDates() {
       var d = shiftISO(t, -back);
       r[dk] = d; if (dk !== 'since') r.since = d;
     });
-    if (arr.length < 60 && !isBaseModule(modOf(mk || ''), mk || '')) {
+    if (arr.length < 60 && isMovement(modOf(mk || ''), mk || '')) {
       for (var mi = 0; mi < 6; mi++) {
         var md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - mi);
         var ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);
@@ -652,24 +652,40 @@ function demoSpreadDates() {
       var dk = (m && m.date) || 'since';
       spreadArr(DB.data[k], dk, k);
     });
+    /* سجل بلا اسم وبلا قيمة = يتشال (صف بتاريخ وأصفار في «المزيد» بيضر أكتر من أي حاجة) */
+    try {
+      keys.forEach(function (k) {
+        var m2 = (typeof modOf === 'function') ? modOf(k) : null;
+        if (!m2 || !Array.isArray(DB.data[k])) return;
+        DB.data[k] = DB.data[k].filter(function (r) {
+          if (!r || typeof r !== 'object') return false;
+          var any = false;
+          (m2.fields || []).forEach(function (f) {
+            if (any || !f || !f.k) return;
+            var x = r[f.k];
+            if (x !== undefined && x !== null && String(x).trim() !== '' && String(x).trim() !== '0') any = true;
+          });
+          if (!any) { (m2.statuses || []).forEach(function (s2) { if (s2 && r.status === s2.k) any = true; }); }
+          return any;
+        });
+      });
+    } catch (eEmpty) { }
     try { demoFillModules(); } catch (eFM) { }
   } catch (e) { }
 }
 
 
-/* الموديولات الأساسية (أصناف · عملاء · موظفين · كورسات · أطباء) ممنوع تتكرر في الديمو.
-   النسخ للحركات بس (أوردرات · مدفوعات · حضور · ورديات). */
-function isBaseModule(m, k) {
-  var key = String(k || (m && m.k) || '');
+/* النسخ في الديمو للحركات بس (أوردر · فاتورة · دفعة · حضور · وردية · موعد).
+   أي موديول نوعه list / master / stock / part / customer / staff / asset / contract
+   أو هو الموديول الأساسي = ممنوع يتنسخ (بيطلع أصناف وعملاء وهميين مكررين). */
+function isMovement(m, k) {
+  var key = String(k || (m && m.k) || '').toLowerCase();
   var t = String((m && m.t) || '').toLowerCase();
-  /* حركة؟ */
-  if (/order|sale|pay|invoice|visit|shift|att|booking|receipt|move|job/i.test(key)) return false;
-  if (['flow', 'orders', 'sales', 'payments', 'attendance', 'shift'].indexOf(t) >= 0) return false;
-  /* أساسي */
-  try { if (key && D().record && key === D().record.key) return true; } catch (e) { }
-  if (['customer', 'staff', 'list', 'asset', 'part', 'stock'].indexOf(t) >= 0) return true;
-  return /^(items|clients|customers|patients|students|members|staff|doctors|teachers|courses|procs|parts|suppliers|units|sizes)$/i.test(key);
+  if (['flow', 'orders', 'sales', 'payments', 'attendance', 'shift', 'job', 'appt', 'sched', 'recur', 'pickup', 'install'].indexOf(t) >= 0) return true;
+  if (/(order|sale|pay|invoice|attend|visit|booking|shift|receipt|job|purchase)/.test(key)) return true;
+  return false;
 }
+function isBaseModule(m, k) { return !isMovement(m, k); }
 
 function seed() {
   var t = todayISO(), sd = D().seed || {};
@@ -714,7 +730,7 @@ function seed() {
     }
     /* الديمو لازم يبان مليان: أي شهر من الستة فاضي بنكرر سجل منه بنفس القيمة بتاريخ في الشهر ده */
     try {
-      if (rs.length && rs.length < 14 && !isBaseModule(modOf(RK0), RK0)) {
+      if (rs.length && rs.length < 14 && isMovement(modOf(RK0), RK0)) {
         for (var _mi = 0; _mi < 6; _mi++) {
           var _md = new Date(); _md.setDate(1); _md.setMonth(_md.getMonth() - _mi);
           var _ym = _md.getFullYear() + '-' + pad(_md.getMonth() + 1);

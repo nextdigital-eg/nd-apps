@@ -105,6 +105,18 @@ function mtitle(m, r) {
       v = (m.one || 'مستند') + (dd && typeof fullDate === 'function' ? ' — ' + fullDate(dd) : '');
     }
   }
+  /* المقاس/الدفعة/اللوط لازم يبانوا في العنوان — «كوتشي رياضي» لوحده مش بيفرّق صف عن صف */
+  try {
+    var szK = '', szL = '';
+    (m.fields || []).forEach(function (f) {
+      if (szK || !f || !f.k) return;
+      var lab = String(f.label || '');
+      if (/^(size|size_from|size_to|measure|batch|lot)$/i.test(f.k) || /مقاس|دفعة|لوط|فرق/.test(lab)) { szK = f.k; szL = /مقاس/.test(lab) ? 'مقاس' : (/دفعة|لوط/.test(lab) ? 'دفعة' : 'فرق'); }
+    });
+    if (szK && r[szK] !== undefined && r[szK] !== null && String(r[szK]).trim() !== '' && String(v).indexOf(String(r[szK])) < 0) {
+      v = String(v) + ' — ' + szL + ' ' + String(r[szK]).trim();
+    }
+  } catch (eSz) { }
   return String(v);
 }
 function statusOf(m, r) {
@@ -217,6 +229,17 @@ function rowSub(m, r, isList) {
     if (f.type === 'ref') { var v = refLabel(f, r[f.k]); if (v) parts.push(v); }
     else if (f.type === 'tel' && r[f.k]) parts.push(isList && typeof maskVal === 'function' ? maskVal(String(r[f.k])) : String(r[f.k]));
   });
+  /* الجرد: في النظام / المعدود / الفرق — والمرتجع: السبب */
+  try {
+    if (r && num(r.sys) && num(r.counted) !== 0 && r.counted !== undefined && r.counted !== '') {
+      var diff = num(r.counted) - num(r.sys);
+      parts.push('في النظام ' + r.sys);
+      parts.push('المعدود ' + r.counted);
+      if (diff !== 0) parts.push('الفرق ' + (diff > 0 ? '+' : '') + diff);
+    } else if (r && r.reason) {
+      parts.push('السبب: ' + arText(String(r.reason)));
+    }
+  } catch (eInv) { }
   if (m.price && num(r[m.price])) parts.push(m.priceLabel + ' ' + money(r[m.price]));
   /* حقول فلوس في السجل نفسه (تكلفة/سعر) — الصف مكانه «—» قبل كده */
   if (parts.length < 2 && r) {
