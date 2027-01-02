@@ -69,6 +69,26 @@
     f.appendChild(b);
   }
 
+
+  /* ---------- ٣) زرار «شوف ديمو» بيفضل موجود لو التطبيق فاضي ---------- */
+  function addDemoChip() {
+    if (isDemo) return;
+    if (document.getElementById('nd-demo-chip')) return;
+    var d = db();
+    if (d && d.demo === true) return;
+    if (realCount() > 0) return;
+    var b = document.createElement('button');
+    b.id = 'nd-demo-chip';
+    b.type = 'button';
+    b.textContent = 'شوف ديمو ببيانات نموذجية';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:800;border:0;border-radius:999px;padding:9px 16px;font:700 12.5px system-ui,sans-serif;color:#fff;background:var(--brand,#0d9488);box-shadow:0 6px 18px rgba(15,23,42,.25);cursor:pointer;direction:rtl';
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      location.href = cleanUrl + '?demo=1';
+    };
+    document.body.appendChild(b);
+  }
+
   /* ---------- ٢) كارت أول فتح ---------- */
   function showWelcome() {
     if (document.getElementById('nd-welcome')) return;
@@ -99,6 +119,7 @@
     document.getElementById('ndw-start').onclick = function () {
       markDone();
       wrap.remove();
+      addDemoChip();
     };
   }
 
@@ -112,8 +133,9 @@
     var d = db();
     if (d && d.demo === true) return;         /* داتا ديمو موجودة: مفيش كارت */
     if (realCount() > 0) return;              /* عندها بيانات: مفيش كارت */
-    if (done()) return;                       /* اختار قبل كده: مفيش كارت */
+    if (done()) { addDemoChip(); return; }    /* اختار قبل كده: الزرار بس */
     showWelcome();
+    addDemoChip();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 350); });
