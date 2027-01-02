@@ -670,6 +670,85 @@ function domainIndicators() {
 }
 
 /* ---------- عرض سجل ---------- */
+
+/* ============================================================
+   سجل الشخص — ملف واحد يبان في كل تطبيق
+   الاسم · الموبايل · كل تعامل بتاريخه · المدفوع · المستحق · آخر زيارة · ملاحظات
+   ============================================================ */
+function personModKey() {
+  var mods = MODS() || [], i;
+  for (i = 0; i < mods.length; i++) { if (mods[i].t === 'customer') return mods[i].k; }
+  var names = ['clients', 'customers', 'patients', 'students', 'members', 'guests', 'owners', 'suppliers'];
+  for (i = 0; i < mods.length; i++) { if (names.indexOf(mods[i].k) >= 0) return mods[i].k; }
+  return '';
+}
+function personMoneyField(mm) { return (mm.fields || []).filter(function (f) { return f && f.money; })[0] || null; }
+function personDateField(mm) {
+  return (mm.fields || []).filter(function (f) { return f && f.type === 'date'; })[0] || null;
+}
+function personRowsFor(m, r) {
+  var id = String(r.id), out = [];
+  (MODS() || []).forEach(function (mm) {
+    if (!mm || mm.k === m.k) return;
+    var refF = (mm.fields || []).filter(function (f) { return f && f.type === 'ref' && f.mod === m.k; })[0];
+    if (!refF) return;
+    var mf = personMoneyField(mm), df = personDateField(mm);
+    (DB.data[mm.k] || []).forEach(function (x) {
+      if (!x || String(x[refF.k]) !== id) return;
+      out.push({
+        date: df ? String(x[df.k] || '') : String(x.date || x.at || ''),
+        kind: mm.label || mm.k,
+        what: String(x[mm.title || 'name'] || x.name || x.title || ''),
+        amount: mf ? num(x[mf.k]) : 0,
+        dir: 'out'
+      });
+    });
+  });
+  (DB.payments || []).forEach(function (p) {
+    var pid = String(p.recId || p.patientId || p.clientId || p.studentId || p.customerId || '');
+    if (pid !== id) return;
+    out.push({ date: String(p.date || ''), kind: 'دفعة', what: String(p.note || p.method || p.pay || 'دفعة'), amount: num(p.amount), dir: 'in' });
+  });
+  (DB.att || []).forEach(function (a) {
+    if (String(a.recId || '') !== id) return;
+    out.push({ date: String(a.date || ''), kind: 'حضور', what: a.s === 'absent' ? 'غياب' : (a.s === 'late' ? 'متأخر' : 'حضور'), amount: 0, dir: 'none' });
+  });
+  out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  return out;
+}
+function personBlock(m, r) {
+  try {
+    if (!m || !r || !r.id) return '';
+    if (String(m.k) !== String(personModKey())) return '';
+    var rows = personRowsFor(m, r);
+    var paid = rows.filter(function (x) { return x.dir === 'in'; }).reduce(function (a, b) { return a + b.amount; }, 0);
+    var charged = rows.filter(function (x) { return x.dir === 'out'; }).reduce(function (a, b) { return a + b.amount; }, 0);
+    var due = Math.round((charged - paid) * 100) / 100;
+    var last = rows.length ? rows[0].date : '';
+    var tel = String(r[personTelKey(m)] || '').replace(/[^0-9]/g, '');
+    var h = '<div class="card mt8"><div class="row-between"><h2>سجل التعاملات</h2><span class="pill">' + arNum(rows.length) + ' تعامل</span></div>';
+    h += '<div class="stat-grid" style="margin-top:8px">' +
+      '<div class="stat"><div class="k">المدفوع</div><div class="v mono">' + money(paid) + '</div></div>' +
+      '<div class="stat"><div class="k">المستحق</div><div class="v mono">' + money(due) + '</div></div>' +
+      '<div class="stat"><div class="k">آخر تعامل</div><div class="v mono">' + (last ? fullDate(last) : '—') + '</div></div>' +
+      '</div>';
+    if (tel) h += '<div class="btn-row mt8"><a class="btn soft block" href="https://wa.me/2' + attr(tel.replace(/^0/, '')) + '" target="_blank" rel="noopener">واتساب</a></div>';
+    h += rows.length
+      ? '<div class="card tight mt8">' + rows.slice(0, 40).map(function (x) {
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.kind) + (x.what ? ' — ' + esc(x.what) : '') + '</div>' +
+          '<div class="l-sub">' + (x.date ? fullDate(x.date) : '') + '</div></div>' +
+          (x.amount ? '<span class="mono">' + (x.dir === 'in' ? '+' : '') + money(x.amount) + '</span>' : '') + '</div>';
+      }).join('') + '</div>'
+      : '<div class="empty mt8">لسه مفيش تعاملات مسجلة للشخص ده</div>';
+    h += '</div>';
+    return h;
+  } catch (e) { return ''; }
+}
+function personTelKey(m) {
+  var f = (m.fields || []).filter(function (x) { return x && (x.type === 'tel' || /phone|mobile|tel/i.test(String(x.k))); })[0];
+  return f ? f.k : '';
+}
+
 function viewModRec(m, id) {
   /* سجل قديم/مستورد: بنود موجودة وحقول الفلوس فاضية → نحسبها بنفس دالة المحرّك */
   try { var _r0 = mrec(m.k, id); if (_r0 && typeof fillComputedRec === 'function') fillComputedRec(_r0, m); } catch (e4) {}
@@ -816,6 +895,7 @@ function viewModRec(m, id) {
         }).join('') : '<div class="empty">مفيش مبيعات</div>') + '</div></div>';
     }
   }
+  try { h += personBlock(m, r); } catch (eP) { }
   return h;
 }
 
