@@ -214,19 +214,14 @@
    "hero": "assets/hero/restaurant.jpg",
    "items": [
     {
-     "name": "كشري كبير",
-     "price": 55,
-     "img": "assets/food/restaurant/koshary-big.jpg"
+     "name": "ورق عنب محشي",
+     "price": 70,
+     "img": "assets/food/restaurant/vine-leaves.jpg"
     },
     {
-     "name": "كشري صغير",
-     "price": 40,
-     "img": "assets/food/restaurant/koshary-small.jpg"
-    },
-    {
-     "name": "شاورما فراخ",
-     "price": 95,
-     "img": "assets/food/restaurant/shawarma-chicken.jpg"
+     "name": "أرز أبيض",
+     "price": 25,
+     "img": "assets/food/restaurant/white-rice.jpg"
     },
     {
      "name": "شاورما لحمة",
@@ -254,13 +249,28 @@
      "img": "assets/food/restaurant/salad.jpg"
     },
     {
+     "name": "كبدة إسكندراني",
+     "price": 85,
+     "img": "assets/food/restaurant/liver.jpg"
+    },
+    {
+     "name": "كفتة مشوية",
+     "price": 160,
+     "img": "assets/food/restaurant/kofta.jpg"
+    },
+    {
+     "name": "حمص بالطحينة",
+     "price": 40,
+     "img": "assets/food/restaurant/hummus.jpg"
+    },
+    {
      "name": "مياه ٦٠٠ مل",
      "price": 10,
      "img": "assets/food/restaurant/water.jpg"
     },
     {
-     "name": "بيبسي كانز",
-     "price": 20,
+     "name": "مشروب غازي كانز",
+     "price": 15,
      "img": "assets/food/restaurant/soda.jpg"
     }
    ]
