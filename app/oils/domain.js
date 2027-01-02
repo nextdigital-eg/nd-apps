@@ -242,7 +242,8 @@ window.DOMAIN = {
     }
    ],
    "deviceLabel": "العربية",
-   "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}",
+   "short": "تغيير زيت"
   },
   {
    "k": "purchases",
@@ -259,7 +260,8 @@ window.DOMAIN = {
     "n",
     "b",
     "g"
-   ]
+   ],
+   "short": "توريد"
   },
   {
    "k": "suppliers",
@@ -279,14 +281,16 @@ window.DOMAIN = {
      "label": "الموبايل",
      "type": "tel"
     }
-   ]
+   ],
+   "short": "موردين"
   },
   {
    "k": "stocktake",
    "t": "list",
    "label": "جرد",
    "one": "جرد",
-   "title": "name"
+   "title": "name",
+   "short": "جرد"
   }
  ],
  "tabs": [
