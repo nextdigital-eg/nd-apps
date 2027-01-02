@@ -543,5 +543,32 @@ window.DOMAIN = {
  "tabs": [
   "jobs",
   "procs"
+ ],
+ "cats": [
+  {
+   "k": "windows",
+   "label": "شبابيك",
+   "img": "../../assets/cat/aluminum/windows.jpg"
+  },
+  {
+   "k": "doors",
+   "label": "أبواب",
+   "img": "../../assets/cat/aluminum/doors.jpg"
+  },
+  {
+   "k": "kitchen",
+   "label": "مطابخ",
+   "img": "../../assets/cat/aluminum/kitchen.jpg"
+  },
+  {
+   "k": "facade",
+   "label": "واجهات",
+   "img": "../../assets/cat/aluminum/facade.jpg"
+  },
+  {
+   "k": "canopy",
+   "label": "مظلات وسواتر",
+   "img": "../../assets/cat/aluminum/canopy.jpg"
+  }
  ]
 };
