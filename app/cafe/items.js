@@ -224,6 +224,12 @@
         if (x.k === 'sx' && x.label && x.label.length > 9) x.label = 'التقارير';
         if (x.k === 'mod:raw' && x.label === 'خامات البار') x.label = 'خامات';
       });
+      if (t.length > 5) {
+        var _keep = [], _more = null;
+        t.forEach(function (x) { if (x.k === 'more') _more = x; else if (_keep.length < 4) _keep.push(x); });
+        if (!_more) _more = { k: 'more', label: 'المزيد', icon: TAB_ICON.more };
+        t = _keep.concat([_more]);
+      }
       return t;
     };
   }
