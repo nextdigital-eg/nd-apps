@@ -1,7 +1,7 @@
 window.DOMAIN = {
   hero: '../../assets/hero/carpets.jpg',
   cats: [
-    { k: 'shop', label: 'المعرض', img: '../../assets/cat/carpets/shop.jpg' },
+    { k: 'shop', label: 'سجاد معارض', img: '../../assets/cat/carpets/shop.jpg' },
     { k: 'living', label: 'سجاد غرف', img: '../../assets/cat/carpets/living.jpg' },
     { k: 'persian', label: 'سجاد شرقي', img: '../../assets/cat/carpets/persian.jpg' },
     { k: 'modern', label: 'سجاد حديث', img: '../../assets/cat/carpets/modern.jpg' },
