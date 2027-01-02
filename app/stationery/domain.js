@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/stationery.jpg',
-  cats: [
-    { k: 'pens', label: 'أقلام', img: '../../assets/cat/stationery/pens.jpg' },
-    { k: 'notebooks', label: 'دفاتر', img: '../../assets/cat/stationery/notebooks.jpg' },
-    { k: 'paper', label: 'ورق', img: '../../assets/cat/stationery/paper.jpg' },
-    { k: 'school', label: 'أدوات مدرسية', img: '../../assets/cat/stationery/school.jpg' },
-    { k: 'art', label: 'أدوات رسم', img: '../../assets/cat/stationery/art.jpg' }
-  ],
-
  "slug": "stationery",
  "name": "مكتبة برو",
  demoName: 'مكتبة القلم',
@@ -93,74 +84,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "كشكول ٦٠ ورقة",
-    "price": 25,
-    "cost": 16,
-    "qty": 60,
-    "min": 20
-   },
-   {
-    "name": "كشكول ١٠٠ ورقة",
-    "price": 38,
-    "cost": 26,
+    "name": "كشكول",
+    "img": "../../assets/food/stationery/notebook.jpg",
+    "price": 45,
+    "cost": 20,
     "qty": 40,
-    "min": 15
+    "min": 12
    },
    {
-    "name": "قلم جاف أزرق",
-    "price": 8,
-    "cost": 4,
-    "qty": 150,
-    "min": 50
-   },
-   {
-    "name": "قلم رصاص",
-    "price": 6,
-    "cost": 3,
-    "qty": 120,
-    "min": 40
-   },
-   {
-    "name": "ألوان خشبية ١٢",
-    "price": 95,
-    "cost": 68,
-    "qty": 14,
-    "min": 6
-   },
-   {
-    "name": "مسطرة ٣٠ سم",
-    "price": 12,
-    "cost": 7,
-    "qty": 30,
+    "name": "دفتر ملاحظات",
+    "img": "../../assets/food/stationery/notepad.jpg",
+    "price": 65,
+    "cost": 30,
+    "qty": 35,
     "min": 10
    },
    {
-    "name": "أستيكة",
-    "price": 5,
-    "cost": 2,
-    "qty": 80,
-    "min": 30
+    "name": "أقلام جاف",
+    "img": "../../assets/food/stationery/pens.jpg",
+    "price": 25,
+    "cost": 10,
+    "qty": 50,
+    "min": 15
    },
    {
-    "name": "حافظة ملفات",
+    "name": "أقلام رصاص",
+    "img": "../../assets/food/stationery/pencils.jpg",
     "price": 30,
-    "cost": 19,
-    "qty": 3,
+    "cost": 12,
+    "qty": 45,
+    "min": 15
+   },
+   {
+    "name": "دباسة",
+    "img": "../../assets/food/stationery/stapler.jpg",
+    "price": 120,
+    "cost": 60,
+    "qty": 18,
+    "min": 6
+   },
+   {
+    "name": "ملف ورقي",
+    "img": "../../assets/food/stationery/folder.jpg",
+    "price": 35,
+    "cost": 14,
+    "qty": 40,
+    "min": 12
+   },
+   {
+    "name": "مقص",
+    "img": "../../assets/food/stationery/scissors.jpg",
+    "price": 40,
+    "cost": 16,
+    "qty": 35,
+    "min": 10
+   },
+   {
+    "name": "صمغ",
+    "img": "../../assets/food/stationery/glue.jpg",
+    "price": 20,
+    "cost": 8,
+    "qty": 50,
+    "min": 15
+   },
+   {
+    "name": "أقلام ماركر",
+    "img": "../../assets/food/stationery/markers.jpg",
+    "price": 85,
+    "cost": 40,
+    "qty": 25,
     "min": 8
    },
    {
-    "name": "ورق طباعة A4",
-    "price": 210,
-    "cost": 175,
-    "qty": 6,
-    "min": 3
+    "name": "مبراة",
+    "img": "../../assets/food/stationery/sharpener.jpg",
+    "price": 15,
+    "cost": 6,
+    "qty": 50,
+    "min": 15
    },
    {
-    "name": "مقص مكتب",
-    "price": 45,
-    "cost": 28,
-    "qty": 0,
-    "min": 5
+    "name": "مسطرة",
+    "img": "../../assets/food/stationery/ruler.jpg",
+    "price": 20,
+    "cost": 8,
+    "qty": 45,
+    "min": 15
+   },
+   {
+    "name": "أستيكة",
+    "img": "../../assets/food/stationery/eraser.jpg",
+    "price": 10,
+    "cost": 4,
+    "qty": 60,
+    "min": 20
    }
   ],
   "payments": [
@@ -245,7 +262,7 @@ window.DOMAIN = {
    ],
    "school": [
     {
-     "name": "مذكرة رياضيات ترم ٢",
+     "name": "مذكرة رياضيات ترم 2",
      "school": "مدرسة النور",
      "qty": 300,
      "due": "2027-01-05",
