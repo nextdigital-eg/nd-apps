@@ -930,6 +930,13 @@ function storeOrderLink(p, cart) {
   var w = String(p.w || '').replace(/[^0-9]/g, '');
   return 'https://wa.me/' + w + '?text=' + encodeURIComponent(msg);
 }
+
+/* ٥ بيتقري ٠ في الخط ده — الأعداد الصغيرة بتتكتب كلام */
+function countWord(n) {
+  var w = ['صفر', 'صنف واحد', 'صنفين', 'ثلاثة أصناف', 'أربعة أصناف', 'خمسة أصناف', 'ستة أصناف', 'سبعة أصناف', 'تمانية أصناف', 'تسعة أصناف', 'عشرة أصناف'];
+  if (n >= 0 && n <= 10) return w[n];
+  return arNum(n) + ' صنف';
+}
 function viewStore() {
   var p = storeData();
   if (!p || !p.items || !p.items.length) {
@@ -948,7 +955,7 @@ function viewStore() {
     '<div class="sh-img"><img src="../../assets/hero/center.jpg" alt="" loading="eager"></div>' +
     '<div class="sh-in"><div class="sh-logo">ع</div><h1>' + esc(p.n || '') + '</h1>' +
     '<div class="sh-sub">' + esc(p.s || 'طلبة ومجموعات وحضور وشهريات') + '</div>' +
-    '<div class="sh-badges"><span>فاتح النهاردة</span><span>' + arNum((p.items || []).length) + ' صنف</span></div></div></div>';
+    '<div class="sh-badges"><span>فاتح النهاردة</span><span>' + countWord((p.items || []).length) + '</span></div></div></div>';
   h += '<div class="store-search"><input type="search" id="store-q" placeholder="ابحث في المتجر" value="' + attr(UI.storeQ || '') + '"></div>';
   if (cats.length > 1) {
     h += '<div class="store-chips"><button class="chip' + (cat === 'all' ? ' on' : '') + '" data-sa="cat" data-cat="all" type="button">الكل</button>' +
