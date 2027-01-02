@@ -154,6 +154,7 @@ function load() {
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
   if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
+  if (!DB.perms) { DB.perms = defaultPerms(); save(); }
   if (!DB.books) { var fc = seedFacilities(DB.students); DB.books = fc.books; DB.loans = fc.loans; DB.stockItems = fc.stockItems; DB.stockMoves = fc.stockMoves; DB.clinicVisits = fc.clinicVisits; save(); }
   if (!DB.busRoutes) { var bs = seedBus(DB.students); DB.busRoutes = bs.busRoutes; DB.busSubs = bs.busSubs; DB.busAttendance = bs.busAttendance; save(); }
   if (!DB.employees) { var hr = seedHR(DB.teachers); DB.employees = hr.employees; DB.attendance = hr.attendance; DB.deductions = hr.deductions; save(); }
