@@ -731,11 +731,15 @@ function viewSell() {
   });
   h += '<div class="card tight">' + (list.length ? list.slice(0, LIST_LIMIT).map(function (r) {
     var dp = dayPriceOf(r.id), price = dp != null ? dp : num(r[m.price || st().price || 'price']);
-    return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '" data-price="' + attr(price) + '">' +
+    /* صنف مخزونه صفر مايتباعش — يقول «خلص» بدل ما يفتح شاشة بيع فاضية */
+    var _qk = (typeof st === 'function' && st().qty) || 'qty';
+    var _qty = (r[_qk] === undefined || r[_qk] === null || r[_qk] === '') ? null : num(r[_qk]);
+    var _out = (_qty !== null && _qty <= 0);
+    return '<div class="list-row"' + (_out ? ' aria-disabled="true" style="opacity:.55"' : ' data-a="sell-pick" data-id="' + attr(r.id) + '" data-price="' + attr(price) + '"') + '>' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +
       '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ((m.qty || (m.fields || []).some(function (f) { return f && f.k === 'qty'; })) ? ' · متاح ' + arNum(num(r[st().qty || 'qty'])) : '') + '</div></div>' +
-      '<span class="btn sm primary" aria-hidden="true">بيع</span></div>';
+      (_out ? '<span class="btn sm" aria-hidden="true" style="opacity:.7">خلص</span>' : '<span class="btn sm primary" aria-hidden="true">بيع</span>') + '</div>';
   }).join('') : '<div class="empty">مفيش أصناف مطابقة</div>') + '</div>';
   h += '<div class="btn-row mt8"><button class="btn block" data-a="day-prices" type="button">أسعار النهاردة</button></div>';
   return h;

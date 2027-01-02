@@ -1237,7 +1237,8 @@
     },
     {
      "name": "صنبور مياه",
-     "price": 130
+     "price": 130,
+     "img": "assets/food/hardware/tap.webp"
     }
    ]
   },
@@ -1498,7 +1499,8 @@
     },
     {
      "name": "خاتم شبكة",
-     "price": 5200
+     "price": 5200,
+     "img": "assets/food/gold/ring3.webp"
     },
     {
      "name": "سبيكة ٥ جرام",
@@ -1506,7 +1508,8 @@
     },
     {
      "name": "سلسلة رجالي",
-     "price": 4100
+     "price": 4100,
+     "img": "assets/food/gold/chain.webp"
     }
    ]
   },
@@ -1554,11 +1557,13 @@
     },
     {
      "name": "عدسات لاصقة شهرية",
-     "price": 350
+     "price": 350,
+     "img": "assets/food/optician/contacts.webp"
     },
     {
      "name": "علبة نظارة",
-     "price": 90
+     "price": 90,
+     "img": "assets/food/optician/case.webp"
     },
     {
      "name": "قماشة تنظيف",
@@ -1566,7 +1571,8 @@
     },
     {
      "name": "مقياس نظر",
-     "price": 1500
+     "price": 1500,
+     "img": "assets/food/optician/chart.webp"
     }
    ]
   },
@@ -1686,11 +1692,13 @@
     },
     {
      "name": "حقيبة مستلزمات",
-     "price": 400
+     "price": 400,
+     "img": "assets/food/bags/pouch.webp"
     },
     {
      "name": "ميدالية مفاتيح جلد",
-     "price": 120
+     "price": 120,
+     "img": "assets/food/bags/keyring.webp"
     }
    ]
   },
@@ -1866,19 +1874,23 @@
     },
     {
      "name": "فلاير ١٠٠٠ نسخة",
-     "price": 650
+     "price": 650,
+     "img": "assets/food/printing/flyer.webp"
     },
     {
      "name": "بروشور مطوي",
-     "price": 900
+     "price": 900,
+     "img": "assets/food/printing/brochure.webp"
     },
     {
      "name": "لافتة رول أب",
-     "price": 1300
+     "price": 1300,
+     "img": "assets/food/printing/rollup.webp"
     },
     {
      "name": "استيكر شيت",
-     "price": 300
+     "price": 300,
+     "img": "assets/food/printing/sticker.webp"
     }
    ]
   },

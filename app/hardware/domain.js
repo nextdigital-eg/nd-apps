@@ -84,98 +84,99 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-    {
-      "name": "لمبات ليد ٩ وات",
-      "img": "../../assets/food/hardware/bulb.jpg",
-      "price": 45,
-      "cost": 25,
-      "qty": 40,
-      "min": 10
-    },
-    {
-      "name": "مقبض باب",
-      "img": "../../assets/food/hardware/handle.jpg",
-      "price": 120,
-      "cost": 70,
-      "qty": 14,
-      "min": 5
-    },
-    {
-      "name": "قفل باب",
-      "img": "../../assets/food/hardware/lock.jpg",
-      "price": 130,
-      "cost": 80,
-      "qty": 18,
-      "min": 6
-    },
-    {
-      "name": "زرادية",
-      "img": "../../assets/food/hardware/pliers.jpg",
-      "price": 150,
-      "cost": 90,
-      "qty": 12,
-      "min": 4
-    },
-    {
-      "name": "طقم مفكات",
-      "img": "../../assets/food/hardware/screwdriver.jpg",
-      "price": 95,
-      "cost": 55,
-      "qty": 15,
-      "min": 5
-    },
-    {
-      "name": "مسامير صاج كيلو",
-      "img": "../../assets/food/hardware/screws.jpg",
-      "price": 60,
-      "cost": 40,
-      "qty": 25,
-      "min": 8
-    },
-    {
-      "name": "شريط قياس ٥ متر",
-      "img": "../../assets/food/hardware/tape.jpg",
-      "price": 55,
-      "cost": 30,
-      "qty": 20,
-      "min": 6
-    },
-    {
-      "name": "مفتاح إنجليزي ١٤",
-      "img": "../../assets/food/hardware/wrench.jpg",
-      "price": 210,
-      "cost": 140,
-      "qty": 8,
-      "min": 3
-    },
-    {
-      "name": "شاكوش ٥٠٠ جم",
-      "price": 180,
-      "cost": 120,
-      "qty": 12,
-      "min": 4
-    },
-    {
-      "name": "منشار حديد",
-      "price": 140,
-      "cost": 90,
-      "qty": 7,
-      "min": 3
-    },
-    {
-      "name": "مثقاب كهربائي",
-      "price": 1200,
-      "cost": 900,
-      "qty": 5,
-      "min": 2
-    },
-    {
-      "name": "صنبور مياه",
-      "price": 130,
-      "cost": 85,
-      "qty": 14,
-      "min": 5
-    }
+   {
+    "name": "لمبات ليد ٩ وات",
+    "img": "../../assets/food/hardware/bulb.jpg",
+    "price": 45,
+    "cost": 25,
+    "qty": 40,
+    "min": 10
+   },
+   {
+    "name": "مقبض باب",
+    "img": "../../assets/food/hardware/handle.jpg",
+    "price": 120,
+    "cost": 70,
+    "qty": 14,
+    "min": 5
+   },
+   {
+    "name": "قفل باب",
+    "img": "../../assets/food/hardware/lock.jpg",
+    "price": 130,
+    "cost": 80,
+    "qty": 18,
+    "min": 6
+   },
+   {
+    "name": "زرادية",
+    "img": "../../assets/food/hardware/pliers.jpg",
+    "price": 150,
+    "cost": 90,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "طقم مفكات",
+    "img": "../../assets/food/hardware/screwdriver.jpg",
+    "price": 95,
+    "cost": 55,
+    "qty": 15,
+    "min": 5
+   },
+   {
+    "name": "مسامير صاج كيلو",
+    "img": "../../assets/food/hardware/screws.jpg",
+    "price": 60,
+    "cost": 40,
+    "qty": 25,
+    "min": 8
+   },
+   {
+    "name": "شريط قياس ٥ متر",
+    "img": "../../assets/food/hardware/tape.jpg",
+    "price": 55,
+    "cost": 30,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "مفتاح إنجليزي ١٤",
+    "img": "../../assets/food/hardware/wrench.jpg",
+    "price": 210,
+    "cost": 140,
+    "qty": 8,
+    "min": 3
+   },
+   {
+    "name": "شاكوش ٥٠٠ جم",
+    "price": 180,
+    "cost": 120,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "منشار حديد",
+    "price": 140,
+    "cost": 90,
+    "qty": 7,
+    "min": 3
+   },
+   {
+    "name": "مثقاب كهربائي",
+    "price": 1200,
+    "cost": 900,
+    "qty": 5,
+    "min": 2
+   },
+   {
+    "name": "صنبور مياه",
+    "price": 130,
+    "cost": 85,
+    "qty": 14,
+    "min": 5,
+    "img": "../../assets/food/hardware/tap.webp"
+   }
   ],
   "payments": [
    {
@@ -229,7 +230,7 @@ window.DOMAIN = {
     {
      "cname": "مقاولات النصر",
      "cphone": "01011223300",
-     "items": "٢ طن حديد ١٢ + ٥٠ كيس أسمنت",
+     "items": "2 طن حديد 12 + 50 كيس أسمنت",
      "site": "برج سموحة",
      "discount": 8,
      "status": "اتجهز",
@@ -239,7 +240,7 @@ window.DOMAIN = {
     {
      "cname": "م. سامي",
      "cphone": "01122334411",
-     "items": "٢٠ متر مواسير + محابس",
+     "items": "20 متر مواسير + محابس",
      "site": "فيلا العجمي",
      "discount": 5,
      "status": "جديد",
@@ -250,7 +251,7 @@ window.DOMAIN = {
    "purchases": [
     {
      "supplier": "حديد الدلتا",
-     "items": "١٠ طن حديد",
+     "items": "10 طن حديد",
      "total": 380000,
      "status": "وصل",
      "daysAgo": 5
@@ -258,7 +259,7 @@ window.DOMAIN = {
    ],
    "cuts": [
     {
-     "name": "حديد ١٢",
+     "name": "حديد 12",
      "reason": "قصاصات",
      "qty": 40,
      "cost": 1600,
@@ -277,7 +278,7 @@ window.DOMAIN = {
     {
      "name": "حديد الدلتا",
      "phone": "01000339944",
-     "terms": "٣٠ يوم"
+     "terms": "30 يوم"
     },
     {
      "name": "أسمنت النيل",

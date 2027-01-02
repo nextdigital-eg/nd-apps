@@ -1319,6 +1319,17 @@ function randCode(len) {
 /* تنزيل ملف — مستخدم في كل التصدير */
 function download(name, data, mime) {
   try {
+    /* نفس الاسم مرتين في نفس الجلسة: المتصفح بيعتبره تكرار وممكن مينزّلش.
+       بنضيف رقم قبل الامتداد عشان كل ضغطة تطلع ملف. */
+    try {
+      window.__dlSeen = window.__dlSeen || {};
+      var _k = String(name), _n = window.__dlSeen[_k] || 0;
+      window.__dlSeen[_k] = _n + 1;
+      if (_n > 0) {
+        var _dot = _k.lastIndexOf('.');
+        name = _dot > 0 ? (_k.slice(0, _dot) + '-' + (_n + 1) + _k.slice(_dot)) : (_k + '-' + (_n + 1));
+      }
+    } catch (eD) { }
     var blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;

@@ -1,0 +1,102 @@
+[
+ {
+  "name": "كفتة مشوية",
+  "price": 320,
+  "cost": 240,
+  "qty": 10,
+  "min": 3,
+  "unit": "كيلو",
+  "img": "../../assets/food/grill/kofta.webp"
+ },
+ {
+  "name": "مشكل مشاوي",
+  "price": 480,
+  "cost": 370,
+  "qty": 8,
+  "min": 2,
+  "unit": "كيلو",
+  "img": "../../assets/food/grill/mixedgrill.webp"
+ },
+ {
+  "name": "ريش ضاني",
+  "price": 520,
+  "cost": 410,
+  "qty": 6,
+  "min": 2,
+  "unit": "كيلو",
+  "img": "../../assets/food/grill/ribs.webp"
+ },
+ {
+  "name": "سجق مشوي",
+  "price": 280,
+  "cost": 200,
+  "qty": 10,
+  "min": 3,
+  "unit": "كيلو",
+  "img": "../../assets/food/grill/sausage.webp"
+ },
+ {
+  "name": "شيش طاووق",
+  "price": 360,
+  "cost": 270,
+  "qty": 8,
+  "min": 3,
+  "unit": "كيلو"
+ },
+ {
+  "name": "كباب لحم",
+  "price": 420,
+  "cost": 320,
+  "qty": 7,
+  "min": 2,
+  "unit": "كيلو"
+ },
+ {
+  "name": "حمام مشوي",
+  "price": 300,
+  "cost": 230,
+  "qty": 6,
+  "min": 2,
+  "unit": "قطعة"
+ },
+ {
+  "name": "فراخ مشوية",
+  "price": 220,
+  "cost": 160,
+  "qty": 10,
+  "min": 3,
+  "unit": "كيلو"
+ },
+ {
+  "name": "كبدة إسكندراني",
+  "price": 260,
+  "cost": 190,
+  "qty": 8,
+  "min": 3,
+  "unit": "كيلو"
+ },
+ {
+  "name": "طرب مشوي",
+  "price": 340,
+  "cost": 260,
+  "qty": 7,
+  "min": 2,
+  "unit": "كيلو"
+ },
+ {
+  "name": "عيش بلدي",
+  "price": 5,
+  "cost": 2,
+  "qty": 60,
+  "min": 20,
+  "unit": "قطعة"
+ },
+ {
+  "name": "طحينة وسلطة",
+  "price": 35,
+  "cost": 15,
+  "qty": 30,
+  "min": 10,
+  "unit": "طبق"
+ }
+]
