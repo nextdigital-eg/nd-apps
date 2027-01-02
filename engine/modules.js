@@ -350,6 +350,8 @@ function viewModList(m) {
      عشان «٥ من ٥» كانت بتتقري «٠ من ٠» لأن ٥ العربية-هندية دايرة زي الصفر */
   h += '<div class="hintline center mt8" data-total="' + attr(all.length) + '" data-shown="' + attr(list.length) + '">' +
     esc(m.label) + ' ' + arNum(all.length) + (list.length !== all.length ? ' · معروض ' + arNum(list.length) : '') + '</div>';
+  /* شرح الموديول تحت القايمة (زي «تحذير استرشادي — راجع الطبيب») */
+  if (m.hint) h += '<div class="hintline center mt4">' + esc(m.hint) + '</div>';
   return h;
 }
 

@@ -255,3 +255,57 @@ window.DOMAIN = {
   "mode": "weight"
  }
 };
+
+/* ---------- مميزات الماركت الخاصة ---------- */
+window.DOMAIN.modules = (window.DOMAIN.modules || []).concat([
+  {
+    k: 'suppliers', t: 'list', label: 'الموردين', one: 'مورد', short: 'موردين',
+    title: 'name',
+    hint: 'مين بيورّد كل قسم ومواعيد التوريد',
+    seed: [
+      { name: 'جملة العبور', phone: '01000011111', kind: 'بقالة وألبان', note: 'توريد السبت والثلاثاء' },
+      { name: 'سوق الخضار', phone: '01100022222', kind: 'خضار وفاكهة', note: 'كل يوم الصبح' },
+      { name: 'شركة مشروبات', phone: '01200033333', kind: 'مشروبات', note: 'كل خميس' }
+    ],
+    fields: [
+      { k: 'name', label: 'اسم المورد', type: 'text', req: true },
+      { k: 'phone', label: 'الموبايل', type: 'tel' },
+      { k: 'kind', label: 'بيورّد إيه', type: 'text' },
+      { k: 'note', label: 'ملاحظات', type: 'note' }
+    ]
+  },
+  {
+    k: 'returns', t: 'list', label: 'المرتجعات', one: 'مرتجع', short: 'مرتجعات',
+    title: 'title',
+    hint: 'بضاعة راجعة من عميل — بحالتها وسببها',
+    seed: [
+      { title: 'لبن ١ لتر · منتهي الصلاحية', item: 'لبن ١ لتر', qty: 2, reason: 'منتهي الصلاحية', status: 'اتشال', date: '2026-12-29' },
+      { title: 'شيبسي · مقفول ومش مفتوح', item: 'شيبسي', qty: 3, reason: 'العميل غيّر رأيه', status: 'رجع للمخزن', date: '2026-12-31' }
+    ],
+    fields: [
+      { k: 'title', label: 'العنوان', type: 'text', req: true },
+      { k: 'item', label: 'الصنف', type: 'text' },
+      { k: 'qty', label: 'الكمية', type: 'num' },
+      { k: 'reason', label: 'السبب', type: 'text' },
+      { k: 'status', label: 'الحالة', type: 'text' },
+      { k: 'date', label: 'التاريخ', type: 'date' }
+    ]
+  },
+  {
+    k: 'promos', t: 'list', label: 'العروض', one: 'عرض', short: 'عروض',
+    title: 'name',
+    hint: 'خصم على قسم أو صنف — من تاريخ لحد تاريخ',
+    seed: [
+      { name: 'خصم ١٥٪ على المنظفات', pct: 15, from: '2027-01-01', to: '2027-01-10', note: 'كل قسم المنظفات' },
+      { name: 'عرض الألبان', pct: 10, from: '2027-01-05', to: '2027-01-12', note: 'لبن وزبادي' }
+    ],
+    fields: [
+      { k: 'name', label: 'اسم العرض', type: 'text', req: true },
+      { k: 'pct', label: 'نسبة الخصم %', type: 'num' },
+      { k: 'from', label: 'من تاريخ', type: 'date' },
+      { k: 'to', label: 'لحد تاريخ', type: 'date' },
+      { k: 'note', label: 'تفاصيل', type: 'note' }
+    ]
+  }
+]);
+window.DOMAIN.tabs = (window.DOMAIN.tabs || []).concat(['suppliers', 'returns', 'promos']);

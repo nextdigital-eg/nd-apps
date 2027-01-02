@@ -446,3 +446,41 @@ window.DOMAIN = {
   "packages"
  ]
 };
+
+/* ---------- مميزات الصالون الخاصة ---------- */
+window.DOMAIN.modules = (window.DOMAIN.modules || []).concat([
+  {
+    k: 'staff', t: 'list', label: 'الخبيرات والنسب', one: 'خبيرة', short: 'الخبيرات',
+    title: 'name',
+    hint: 'نسبة كل خبيرة من كل خدمة — بتتحسب في تقرير النسب',
+    seed: [
+      { name: 'هالة سمير', phone: '01011112222', role: 'شعر وصبغة', pct: 40 },
+      { name: 'منى عبد الرحمن', phone: '01122223333', role: 'بشرة ومكياج', pct: 35 },
+      { name: 'سارة فؤاد', phone: '01233334444', role: 'أظافر ورموش', pct: 30 }
+    ],
+    fields: [
+      { k: 'name', label: 'اسم الخبيرة', type: 'text', req: true },
+      { k: 'phone', label: 'الموبايل', type: 'tel' },
+      { k: 'role', label: 'التخصص', type: 'text' },
+      { k: 'pct', label: 'النسبة من الخدمة %', type: 'num' }
+    ]
+  },
+  {
+    k: 'gallery', t: 'list', label: 'قبل وبعد', one: 'صورة', short: 'قبل/بعد',
+    title: 'title',
+    hint: 'صورة لكل حالة — «قبل» أو «بعد» — وبتتفتح من كارت العميلة',
+    seed: [
+      { title: 'منى عبد الرحمن · صبغة · بعد', customer: 'منى عبد الرحمن', kind: 'بعد', service: 'صبغة', date: '2026-12-28', note: 'لون أشقر عسلي' },
+      { title: 'هبة عبد العزيز · تنظيف بشرة · قبل', customer: 'هبة عبد العزيز', kind: 'قبل', service: 'تنظيف بشرة', date: '2026-12-30', note: 'مسام واسعة في الأنف' }
+    ],
+    fields: [
+      { k: 'title', label: 'العنوان', type: 'text', req: true },
+      { k: 'customer', label: 'العميلة', type: 'text' },
+      { k: 'service', label: 'الخدمة', type: 'text' },
+      { k: 'kind', label: 'قبل ولا بعد', type: 'text' },
+      { k: 'date', label: 'التاريخ', type: 'date' },
+      { k: 'note', label: 'ملاحظة', type: 'note' }
+    ]
+  }
+]);
+window.DOMAIN.tabs = (window.DOMAIN.tabs || []).concat(['staff', 'gallery']);

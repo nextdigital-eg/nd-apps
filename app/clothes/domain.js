@@ -463,3 +463,40 @@ window.DOMAIN = {
   "barcode": true
  }
 };
+
+/* ---------- مميزات الملابس الخاصة ---------- */
+window.DOMAIN.modules = (window.DOMAIN.modules || []).concat([
+  {
+    k: 'suppliers', t: 'list', label: 'الموردين', one: 'مورد', short: 'موردين',
+    title: 'name',
+    hint: 'مين بيورّد كل موديل وبكام — ورقمه للتوريد الجاي',
+    seed: [
+      { name: 'مصنع النصر للجينز', phone: '01000011111', kind: 'جينز وبانطلون', note: 'توريد كل أسبوعين' },
+      { name: 'جملة العتبة', phone: '01100022222', kind: 'حريمي', note: 'أقل كمية ١٢ قطعة' },
+      { name: 'تركي جملة', phone: '01200033333', kind: 'أطفال', note: 'الدفع نص مقدم' }
+    ],
+    fields: [
+      { k: 'name', label: 'اسم المورد', type: 'text', req: true },
+      { k: 'phone', label: 'الموبايل', type: 'tel' },
+      { k: 'kind', label: 'بيورّد إيه', type: 'text' },
+      { k: 'note', label: 'ملاحظات', type: 'note' }
+    ]
+  },
+  {
+    k: 'promos', t: 'list', label: 'العروض', one: 'عرض', short: 'عروض',
+    title: 'name',
+    hint: 'خصم على مجموعة أو موديل — من تاريخ لحد تاريخ',
+    seed: [
+      { name: 'خصم ٢٠٪ على الجينز', pct: 20, from: '2027-01-01', to: '2027-01-15', note: 'كل موديلات الجينز' },
+      { name: 'اتنين بـ ٣٠٠ على التيشيرتات', pct: 0, from: '2027-01-03', to: '2027-01-20', note: 'مقاسات M و L' }
+    ],
+    fields: [
+      { k: 'name', label: 'اسم العرض', type: 'text', req: true },
+      { k: 'pct', label: 'نسبة الخصم %', type: 'num' },
+      { k: 'from', label: 'من تاريخ', type: 'date' },
+      { k: 'to', label: 'لحد تاريخ', type: 'date' },
+      { k: 'note', label: 'تفاصيل', type: 'note' }
+    ]
+  }
+]);
+window.DOMAIN.tabs = (window.DOMAIN.tabs || []).concat(['suppliers', 'promos']);
