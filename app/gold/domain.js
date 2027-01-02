@@ -78,6 +78,31 @@ window.DOMAIN = {
     "k": "min",
     "label": "أقل وزن متاح",
     "type": "num"
+   },
+   {
+    "k": "weight",
+    "label": "الوزن (جرام)",
+    "type": "num"
+   },
+   {
+    "k": "stones",
+    "label": "فصوص/أحجار",
+    "type": "text"
+   },
+   {
+    "k": "stamp",
+    "label": "مدموغ",
+    "type": "select",
+    "options": [
+     "مدموغ",
+     "غير مدموغ"
+    ]
+   },
+   {
+    "k": "deposit",
+    "label": "العربون",
+    "type": "num",
+    "money": true
    }
   ]
  },
@@ -108,7 +133,11 @@ window.DOMAIN = {
     "price": 4350,
     "cost": 3900,
     "making": 250,
-    "min": 1
+    "min": 1,
+    "weight": 4.2,
+    "stones": "بدون",
+    "stamp": "غير مدموغ",
+    "deposit": 500
    },
    {
     "name": "سلسلة إيطالي ٤٥ سم",
@@ -118,7 +147,11 @@ window.DOMAIN = {
     "price": 5050,
     "cost": 4500,
     "making": 180,
-    "min": 2
+    "min": 2,
+    "weight": 3.8,
+    "stones": "فص عقيق",
+    "stamp": "مدموغ",
+    "deposit": 0
    },
    {
     "name": "أسورة كارتير مقلد",
@@ -128,7 +161,11 @@ window.DOMAIN = {
     "price": 5150,
     "cost": 4600,
     "making": 220,
-    "min": 3
+    "min": 3,
+    "weight": 12.5,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 1500
    },
    {
     "name": "حلق دائري صغير",
@@ -138,7 +175,11 @@ window.DOMAIN = {
     "price": 4400,
     "cost": 3950,
     "making": 200,
-    "min": 1
+    "min": 1,
+    "weight": 6.0,
+    "stones": "زركون",
+    "stamp": "غير مدموغ",
+    "deposit": 0
    },
    {
     "name": "دبلة عريضة",
@@ -148,7 +189,11 @@ window.DOMAIN = {
     "price": 4900,
     "cost": 4400,
     "making": 150,
-    "min": 1
+    "min": 1,
+    "weight": 2.4,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 300
    },
    {
     "name": "سبيكة ٥٠ جرام",
@@ -158,7 +203,11 @@ window.DOMAIN = {
     "price": 5700,
     "cost": 5450,
     "making": 60,
-    "min": 5
+    "min": 5,
+    "weight": 4.2,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 500
    },
    {
     "name": "طقم عروس كامل",
@@ -168,7 +217,11 @@ window.DOMAIN = {
     "price": 5250,
     "cost": 4650,
     "making": 260,
-    "min": 5
+    "min": 5,
+    "weight": 3.8,
+    "stones": "فص عقيق",
+    "stamp": "غير مدموغ",
+    "deposit": 0
    },
    {
     "name": "تعليقة حرف أول",
@@ -178,7 +231,11 @@ window.DOMAIN = {
     "price": 4500,
     "cost": 4000,
     "making": 300,
-    "min": 1
+    "min": 1,
+    "weight": 12.5,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 1500
    }
   ],
   "payments": [
@@ -361,6 +418,29 @@ window.DOMAIN = {
      "role": "خبير كسر",
      "pct": 1
     }
+   ],
+   "exchange": [
+    {
+     "name": "أسورة قديمة",
+     "karat": "٢١",
+     "weight": 8.4,
+     "newpiece": "أسورة جديدة",
+     "diff": 1250
+    },
+    {
+     "name": "خاتم مستعمل",
+     "karat": "١٨",
+     "weight": 3.1,
+     "newpiece": "دبلة ١٨",
+     "diff": -300
+    },
+    {
+     "name": "سلسلة مكسورة",
+     "karat": "٢١",
+     "weight": 5.2,
+     "newpiece": "سلسلة ٢١",
+     "diff": 900
+    }
    ]
   }
  },
@@ -417,7 +497,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الكسر",
-   "wa": "أهلاً {name}، عملية الكسر عندنا حالتها: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، عملية الكسر عندنا حالتها: {status}. القيمة {price}. — {shop}",
+   "short": "كسر"
   },
   {
    "k": "repairs",
@@ -463,7 +544,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الشغل",
-   "wa": "أهلاً {name}، أوردر {piece} جاهز حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، أوردر {piece} جاهز حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}",
+   "short": "تصنيع"
   },
   {
    "k": "rates",
@@ -491,7 +573,8 @@ window.DOMAIN = {
      "k": "note",
      "label": "ملاحظة"
     }
-   ]
+   ],
+   "short": "أسعار"
   },
   {
    "k": "suppliers",
@@ -520,14 +603,61 @@ window.DOMAIN = {
      "k": "terms",
      "label": "طريقة السداد"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "موردين"
   },
   {
    "k": "staff",
    "t": "staff",
    "label": "الفريق",
    "one": "موظف",
-   "icon": "staff"
+   "icon": "staff",
+   "nav": false,
+   "short": "فريق"
+  },
+  {
+   "k": "exchange",
+   "t": "list",
+   "label": "الاستبدال",
+   "one": "استبدال",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "القطعة القديمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "karat",
+     "label": "العيار",
+     "type": "select",
+     "options": [
+      "٢٤",
+      "٢١",
+      "١٨",
+      "١٤"
+     ]
+    },
+    {
+     "k": "weight",
+     "label": "الوزن",
+     "type": "num"
+    },
+    {
+     "k": "newpiece",
+     "label": "القطعة الجديدة",
+     "type": "text"
+    },
+    {
+     "k": "diff",
+     "label": "فرق القيمة",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "short": "استبدال"
   }
  ],
  "tabs": [
