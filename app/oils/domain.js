@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "oils",
- "name": "Omnex Oils",
+ "name": "زيوت برو",
  "demoName": "زيوت الأمانة",
  "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
  "brand": "#b45309",

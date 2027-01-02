@@ -109,9 +109,9 @@ window.DOMAIN = {
         { k: 'patientId', label: 'المريض', type: 'ref', mod: 'patients' },
         { k: 'procId', label: 'الإجراء', type: 'ref', mod: 'procs' },
         { k: 'tooth', label: 'السن', type: 'text' },
-        { k: 'sph', label: 'SPH (قوة العدسة)', type: 'text', spec: 'eye' },
-        { k: 'cyl', label: 'CYL (الاستجماتيزم)', type: 'text', spec: 'eye' },
-        { k: 'axis', label: 'AXIS (المحور)', type: 'text', spec: 'eye' },
+        { k: 'sph', label: 'قوة العدسة', type: 'text', spec: 'eye' },
+        { k: 'cyl', label: 'الاستجماتيزم', type: 'text', spec: 'eye' },
+        { k: 'axis', label: 'المحور', type: 'text', spec: 'eye' },
         { k: 'date', label: 'التاريخ', type: 'date' },
         { k: 'price', label: 'القيمة', type: 'num', money: true },
         { k: 'status', label: 'الحالة', type: 'status' }

@@ -1532,7 +1532,7 @@ window.DOMAIN = {
     {
       k: 'jobs', t: 'job', label: 'أوامر الشغل', tab: 'أوامر', short: 'أوامر', one: 'أمر شغل',
       title: 'customerName', sub: 'title', date: 'dateIn', price: 'price', priceLabel: 'قيمة الشغل',
-      docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'WO-',
+      docTitle: 'أمر شغل', docRows: ['carId', 'engineer', 'promised'], docPrefix: 'و-',
       saleOnDone: true, nav: true,
       statuses: [
         { k: 'received', label: 'مستلم', tone: 'new' },

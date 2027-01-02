@@ -57,17 +57,17 @@ window.DOMAIN = {
    },
    {
     "k": "sph",
-    "label": "مقاس العين (SPH)",
+    "label": "قوة العدسة",
     "type": "text"
    },
    {
     "k": "cyl",
-    "label": "CYL",
+    "label": "الاستجماتيزم",
     "type": "text"
    },
    {
     "k": "axis",
-    "label": "AXIS",
+    "label": "المحور",
     "type": "text"
    }
   ]
@@ -265,7 +265,7 @@ window.DOMAIN = {
      "r": 0,
      "frame": "فريم تيتانيوم",
      "lens": "بلو لايت -2.00",
-     "rx": "SPH -2.00 / CYL -0.75",
+     "rx": "قصر نظر ٢٫٠٠ / استجماتيزم ٠٫٧٥",
      "lab": "معمل النور",
      "status": "في المعمل",
      "price": 1800,
@@ -308,19 +308,19 @@ window.DOMAIN = {
     },
     {
      "k": "sph",
-     "label": "SPH"
+     "label": "قوة العدسة"
     },
     {
      "k": "cyl",
-     "label": "CYL"
+     "label": "الاستجماتيزم"
     },
     {
      "k": "axis",
-     "label": "AXIS"
+     "label": "المحور"
     },
     {
      "k": "add",
-     "label": "ADD"
+     "label": "إضافة القراءة"
     }
    ]
   },

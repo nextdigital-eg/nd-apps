@@ -233,7 +233,7 @@ window.DOMAIN = {
     },
     {
      "k": "imei",
-     "label": "IMEI",
+     "label": "السيريال",
      "type": "text"
     },
     {

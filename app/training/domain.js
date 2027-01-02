@@ -135,7 +135,7 @@ window.DOMAIN = {
      "fee": 2500
     },
     {
-     "name": "Excel للمحاسبين",
+     "name": "إكسل للمحاسبين",
      "trainer": "أ. مروة",
      "hours": 16,
      "fee": 1500
@@ -164,7 +164,7 @@ window.DOMAIN = {
     },
     {
      "r": 2,
-     "course": "Excel للمحاسبين",
+     "course": "إكسل للمحاسبين",
      "plan": "كاش",
      "price": 1500,
      "everyMonths": 1,
@@ -175,7 +175,7 @@ window.DOMAIN = {
    "certs": [
     {
      "name": "شهادة إتمام",
-     "course": "Excel للمحاسبين",
+     "course": "إكسل للمحاسبين",
      "grade": "امتياز",
      "issued": "2026-12-20",
      "daysAgo": 6
@@ -190,7 +190,7 @@ window.DOMAIN = {
     {
      "name": "دعاء حسن",
      "phone": "01122336600",
-     "role": "محاسبة وExcel"
+     "role": "محاسبة وإكسل"
     }
    ]
   }

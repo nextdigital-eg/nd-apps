@@ -215,7 +215,7 @@ window.DOMAIN = {
      "cphone": "01011229955",
      "item": "حذاء رياضي",
      "reason": "مقاس",
-     "barcode": "SP-2201",
+     "barcode": "2201",
      "status": "اتبدل",
      "price": 1400,
      "daysAgo": 1

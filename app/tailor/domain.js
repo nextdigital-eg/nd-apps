@@ -61,10 +61,10 @@ window.DOMAIN = {
     { "r": 4, "device": "جلابية كتان", "unitId": "#5", "issue": "جاهزة للتسليم", "tech": "أم سعاد", "price": 1200, "status": "جاهز", "daysAgo": 2 }
    ],
    "units": [
-    { "customerId": "#0", "brand": "قميص", "model": "أزرق قطن", "serial": "ORD-1201", "btu": "١٧٠ سم", "gasType": "قطن", "installDate": "2027-01-01", "warrantyYears": 1 },
-    { "customerId": "#1", "brand": "فستان", "model": "شيفون أخضر", "serial": "ORD-1202", "btu": "١٦٠ سم", "gasType": "شيفون", "installDate": "2027-01-01", "warrantyYears": 1 },
-    { "customerId": "#2", "brand": "بدلة", "model": "صوف كحلي", "serial": "ORD-1203", "btu": "١٨٠ سم", "gasType": "صوف", "installDate": "2026-12-30", "warrantyYears": 1 },
-    { "customerId": "#4", "brand": "جلابية", "model": "كتان أبيض", "serial": "ORD-1205", "btu": "١٧٥ سم", "gasType": "كتان", "installDate": "2026-12-31", "warrantyYears": 1 }
+    { "customerId": "#0", "brand": "قميص", "model": "أزرق قطن", "serial": "1201", "btu": "١٧٠ سم", "gasType": "قطن", "installDate": "2027-01-01", "warrantyYears": 1 },
+    { "customerId": "#1", "brand": "فستان", "model": "شيفون أخضر", "serial": "1202", "btu": "١٦٠ سم", "gasType": "شيفون", "installDate": "2027-01-01", "warrantyYears": 1 },
+    { "customerId": "#2", "brand": "بدلة", "model": "صوف كحلي", "serial": "1203", "btu": "١٨٠ سم", "gasType": "صوف", "installDate": "2026-12-30", "warrantyYears": 1 },
+    { "customerId": "#4", "brand": "جلابية", "model": "كتان أبيض", "serial": "1205", "btu": "١٧٥ سم", "gasType": "كتان", "installDate": "2026-12-31", "warrantyYears": 1 }
    ],
    "parts": [
     { "name": "قماش قطن (متر)", "qty": 40, "min": 10, "cost": 120, "price": 180, "supplier": "أقمشة النيل" },

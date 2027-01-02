@@ -209,7 +209,7 @@ window.DOMAIN = {
      "item": "سنيكرز أبيض",
      "size": "39",
      "reason": "مقاس ضيق",
-     "barcode": "SH-3301",
+     "barcode": "3301",
      "status": "اتبدل",
      "price": 1200,
      "daysAgo": 1

@@ -203,7 +203,7 @@ window.DOMAIN = {
      "item": "تيشرت قطن",
      "size": "L",
      "reason": "مقاس غلط",
-     "barcode": "CL-1102",
+     "barcode": "1102",
      "status": "اتبدل",
      "price": 250,
      "daysAgo": 1
@@ -214,7 +214,7 @@ window.DOMAIN = {
      "item": "بنطلون جينز",
      "size": "32",
      "reason": "عيب صناعة",
-     "barcode": "CL-2201",
+     "barcode": "2201",
      "status": "اتفحص",
      "price": 650,
      "daysAgo": 0

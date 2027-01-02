@@ -4,7 +4,7 @@ window.DOMAIN = {
     { k: 'consoles', label: 'أجهزة', img: '../../assets/cat/games/consoles.jpg' },
     { k: 'games', label: 'ألعاب', img: '../../assets/cat/games/games.jpg' },
     { k: 'accessories', label: 'إكسسوارات', img: '../../assets/cat/games/accessories.jpg' },
-    { k: 'pc', label: 'أجهزة PC', img: '../../assets/cat/games/pc.jpg' },
+    { k: 'pc', label: 'أجهزة كمبيوتر', img: '../../assets/cat/games/pc.jpg' },
     { k: 'vr', label: 'ترفيه', img: '../../assets/cat/games/vr.jpg' },
   ],
 
@@ -68,7 +68,7 @@ window.DOMAIN = {
      "بلايستيشن",
      "إكس بوكس",
      "سويتش",
-     "PC"
+     "كمبيوتر"
     ]
    }
   ]
@@ -208,7 +208,7 @@ window.DOMAIN = {
     {
      "r": 0,
      "device": "بلايستيشن 5",
-     "serial": "PS5-88112",
+     "serial": "88112",
      "until": "2027-02-01",
      "agent": "سوني مصر",
      "status": "ساري",
@@ -216,8 +216,8 @@ window.DOMAIN = {
     },
     {
      "r": 1,
-     "device": "إكس بوكس Series S",
-     "serial": "XB-4410",
+     "device": "إكس بوكس سيريس إس",
+     "serial": "4410",
      "until": "2026-12-28",
      "agent": "مايكروسوفت",
      "status": "ساري",
@@ -250,7 +250,7 @@ window.DOMAIN = {
      "cname": "أ. كريم",
      "cphone": "01122336644",
      "device": "بلايستيشن 4",
-     "serial": "PS4-1120",
+     "serial": "1120",
      "fault": "بيتسخن ويقفل",
      "tech": "مصطفى",
      "status": "تحت الإصلاح",
@@ -260,7 +260,7 @@ window.DOMAIN = {
    ],
    "parts": [
     {
-     "name": "مروحة PS4",
+     "name": "مروحة بلايستيشن",
      "fits": "بلايستيشن 4",
      "qty": 3,
      "min": 2,

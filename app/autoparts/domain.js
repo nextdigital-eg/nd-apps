@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "autoparts",
- "name": "Omnex Auto Parts",
+ "name": "قطع غيار برو",
  "demoName": "قطع غيار الأمانة",
  "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
  "brand": "#0f766e",
@@ -95,9 +95,9 @@ window.DOMAIN = {
     "img": "i2.jpg"
    },
    {
-    "name": "بوجيهات NGK (طقم)",
+    "name": "بوجيهات (طقم)",
     "car": "متعدد",
-    "oem": "BKR6E-11",
+    "oem": "قياسي",
     "price": 420,
     "cost": 300,
     "qty": 22,
@@ -117,7 +117,7 @@ window.DOMAIN = {
    {
     "name": "طلمبة بنزين",
     "car": "فيات 128",
-    "oem": "FP-128",
+    "oem": "فلتر أصلي",
     "price": 900,
     "cost": 700,
     "qty": 5,

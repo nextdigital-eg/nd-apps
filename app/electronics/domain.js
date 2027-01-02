@@ -365,8 +365,8 @@ window.DOMAIN = {
     {
      "r": 0,
      "brand": "سامسونج",
-     "model": "AU7000",
-     "serial": "SM-77120",
+     "model": "٥٥ بوصة",
+     "serial": "77120",
      "installDate": "2023-11-02"
     }
    ],

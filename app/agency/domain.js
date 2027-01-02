@@ -62,10 +62,10 @@ window.DOMAIN = {
     { "r": 4, "device": "تصوير كافيه الياسمين", "unitId": "#5", "issue": "جلسة تصوير", "tech": "سارة", "price": 3500, "status": "اتسلّم", "daysAgo": 7 }
    ],
    "units": [
-    { "customerId": "#0", "brand": "مطعم الأصيل", "model": "سوشيال", "serial": "ACC-101", "btu": "منذ ٨/٢٠٢٦", "gasType": "شهري", "installDate": "2026-08-01", "warrantyYears": 1 },
-    { "customerId": "#1", "brand": "عيادة د. سلمى", "model": "إعلانات", "serial": "ACC-102", "btu": "منذ ٩/٢٠٢٦", "gasType": "شهري", "installDate": "2026-09-15", "warrantyYears": 1 },
-    { "customerId": "#2", "brand": "شركة النور", "model": "موقع", "serial": "ACC-103", "btu": "مشروع", "gasType": "مرة واحدة", "installDate": "2026-11-01", "warrantyYears": 1 },
-    { "customerId": "#3", "brand": "مركز الأمانة", "model": "تطبيق", "serial": "ACC-104", "btu": "مشروع", "gasType": "مرحلتين", "installDate": "2026-12-01", "warrantyYears": 1 }
+    { "customerId": "#0", "brand": "مطعم الأصيل", "model": "سوشيال", "serial": "101", "btu": "منذ ٨/٢٠٢٦", "gasType": "شهري", "installDate": "2026-08-01", "warrantyYears": 1 },
+    { "customerId": "#1", "brand": "عيادة د. سلمى", "model": "إعلانات", "serial": "102", "btu": "منذ ٩/٢٠٢٦", "gasType": "شهري", "installDate": "2026-09-15", "warrantyYears": 1 },
+    { "customerId": "#2", "brand": "شركة النور", "model": "موقع", "serial": "103", "btu": "مشروع", "gasType": "مرة واحدة", "installDate": "2026-11-01", "warrantyYears": 1 },
+    { "customerId": "#3", "brand": "مركز الأمانة", "model": "تطبيق", "serial": "104", "btu": "مشروع", "gasType": "مرحلتين", "installDate": "2026-12-01", "warrantyYears": 1 }
    ],
    "contracts": [
     { "r": 0, "every": 1, "nextIn": 4, "price": 6000, "visits": 0 },

@@ -43,8 +43,8 @@ window.DOMAIN = {
     "type": "select",
     "options": [
      "حضانة",
-     "KG1",
-     "KG2"
+     "تمهيدي أول",
+     "تمهيدي تاني"
     ]
    },
    {
@@ -96,14 +96,14 @@ window.DOMAIN = {
   {
    "name": "يارا ماهر",
    "phone": "01120137731",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 9
   },
   {
    "name": "سلمى حسن",
    "phone": "01220275462",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 13
   },
@@ -117,14 +117,14 @@ window.DOMAIN = {
   {
    "name": "رانيا عبد الرحمن",
    "phone": "01020550924",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 21
   },
   {
    "name": "سارة عبد الرحمن",
    "phone": "01120688655",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 25
   },
@@ -138,14 +138,14 @@ window.DOMAIN = {
   {
    "name": "بوسي سعيد",
    "phone": "01520964117",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 33
   },
   {
    "name": "صلاح كامل",
    "phone": "01021101848",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 37
   },
@@ -159,14 +159,14 @@ window.DOMAIN = {
   {
    "name": "كارول إبراهيم",
    "phone": "01221377310",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 45
   },
   {
    "name": "سمية عبد العزيز",
    "phone": "01521515041",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 49
   },
@@ -180,14 +180,14 @@ window.DOMAIN = {
   {
    "name": "حمزة ياسر",
    "phone": "01121790503",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 57
   },
   {
    "name": "أنس شريف",
    "phone": "01221928234",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 61
   },
@@ -201,14 +201,14 @@ window.DOMAIN = {
   {
    "name": "زياد مصطفى",
    "phone": "01022203696",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 69
   },
   {
    "name": "سامح عبد الله",
    "phone": "01122341427",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 73
   },
@@ -222,14 +222,14 @@ window.DOMAIN = {
   {
    "name": "عبد الله فتحي",
    "phone": "01522616889",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 81
   },
   {
    "name": "مصعب فؤاد",
    "phone": "01022754620",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 85
   },
@@ -243,14 +243,14 @@ window.DOMAIN = {
   {
    "name": "باسم أنور",
    "phone": "01223030082",
-   "group": "KG1",
+   "group": "تمهيدي أول",
    "fee": 1200,
    "daysAgo": 93
   },
   {
    "name": "حسام السيد",
    "phone": "01523167813",
-   "group": "KG2",
+   "group": "تمهيدي تاني",
    "fee": 1400,
    "daysAgo": 7
   }
@@ -1040,7 +1040,7 @@ window.DOMAIN = {
    {
     "name": "أ. نهى",
     "phone": "01233448822",
-    "role": "KG2"
+    "role": "تمهيدي تاني"
    },
    {
     "name": "أ. دعاء",

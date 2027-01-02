@@ -206,7 +206,7 @@ window.DOMAIN = {
      "dueIn": 0,
      "status": "شغال",
      "brand": "إل جي",
-     "serial": "LG-W9210",
+     "serial": "9210",
      "daysAgo": 1
     },
     {
@@ -218,7 +218,7 @@ window.DOMAIN = {
      "dueIn": 1,
      "status": "مستني قطع",
      "brand": "توشيبا",
-     "serial": "TS-4410",
+     "serial": "4410",
      "daysAgo": 2
     },
     {
@@ -231,7 +231,7 @@ window.DOMAIN = {
      "deliveredAgo": 1,
      "warrantyDays": 60,
      "brand": "سامسونج",
-     "serial": "SM-1180",
+     "serial": "1180",
      "daysAgo": 4
     },
     {
@@ -244,7 +244,7 @@ window.DOMAIN = {
      "deliveredAgo": 45,
      "warrantyDays": 60,
      "brand": "إل جي",
-     "serial": "LG-W9210",
+     "serial": "9210",
      "daysAgo": 48
     },
     {
@@ -257,7 +257,7 @@ window.DOMAIN = {
      "deliveredAgo": 110,
      "warrantyDays": 60,
      "brand": "إل جي",
-     "serial": "LG-W9210",
+     "serial": "9210",
      "daysAgo": 113
     }
    ],
@@ -367,15 +367,15 @@ window.DOMAIN = {
      "customer": "سيد شعبان",
      "brand": "إل جي",
      "model": "F4V5",
-     "serial": "LG-W9210",
+     "serial": "9210",
      "installDate": "2022-09-01",
      "warrantyYears": 5
     },
     {
      "customer": "منى عمر",
      "brand": "توشيبا",
-     "model": "GR-EF40",
-     "serial": "TS-4410",
+     "model": "٤٠٠ لتر",
+     "serial": "4410",
      "installDate": "2021-03-11",
      "warrantyYears": 5
     }

@@ -214,7 +214,7 @@ window.DOMAIN = {
      "cphone": "01011228833",
      "item": "لعبة تعليمية",
      "reason": "هدية مكررة",
-     "barcode": "TY-1102",
+     "barcode": "1102",
      "status": "اتبدل",
      "price": 350,
      "daysAgo": 1

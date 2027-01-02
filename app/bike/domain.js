@@ -247,18 +247,18 @@ window.DOMAIN = {
     {
      "r": 0,
      "brand": "هوندا",
-     "model": "CB 150",
+     "model": "موتوسيكل ١٥٠",
      "plate": "أ ب ج 123",
      "km": 18500,
-     "serial": "HN-88120"
+     "serial": "88120"
     },
     {
      "r": 3,
      "brand": "بنلي",
-     "model": "Scooter 125",
+     "model": "سكوتر ١٢٥",
      "plate": "ز ح ط 789",
      "km": 6100,
-     "serial": "BN-44120"
+     "serial": "44120"
     }
    ]
   },

@@ -69,7 +69,7 @@ window.DOMAIN = {
    {
     "name": "بدوي ياسر",
     "phone": "01011223344",
-    "service": "تغيير هارد SSD",
+    "service": "تغيير هارد تخزين",
     "total": 1400
    },
    {
@@ -259,17 +259,17 @@ window.DOMAIN = {
     {
      "r": 0,
      "brand": "ديل",
-     "model": "Inspiron 15",
-     "serial": "DL-5521",
-     "cpu": "i5 / 8GB",
+     "model": "لابتوب ١٥ بوصة",
+     "serial": "5521",
+     "cpu": "معالج سريع / رام ٨ جيجا",
      "installDate": "2023-02-14"
     },
     {
      "r": 3,
      "brand": "لينوفو",
-     "model": "IdeaPad 3",
-     "serial": "LN-9912",
-     "cpu": "i3 / 4GB",
+     "model": "لابتوب ١٤ بوصة",
+     "serial": "9912",
+     "cpu": "معالج متوسط / رام ٤ جيجا",
      "installDate": "2022-08-01"
     }
    ]
@@ -283,7 +283,7 @@ window.DOMAIN = {
    "kpiLabel": "قيمة قطع الغيار",
    "seed": [
     {
-     "name": "هارد SSD 256",
+     "name": "هارد ٢٥٦ جيجا",
      "qty": 5,
      "min": 2,
      "cost": 900,

@@ -33,10 +33,10 @@ window.DOMAIN = {
  "stock": { "enabled": false },
  "seed": {
   "records": [
-   { "name": "ماكينات تغليف — ٢ كونتينر", "supplier": "Yiwu Trading", "origin": "الصين", "qty": "٢ كونتينر ٤٠ قدم", "value": 1850000, "etd": "2027-01-05", "eta": "2027-02-10" },
-   { "name": "أقمشة قطن — ٥ طن", "supplier": "Anatolia Textile", "origin": "تركيا", "qty": "٥ طن", "value": 620000, "etd": "2027-01-12", "eta": "2027-01-25" },
+   { "name": "ماكينات تغليف — ٢ كونتينر", "supplier": "مورد الصين للتوريدات", "origin": "الصين", "qty": "٢ كونتينر ٤٠ قدم", "value": 1850000, "etd": "2027-01-05", "eta": "2027-02-10" },
+   { "name": "أقمشة قطن — ٥ طن", "supplier": "مورد تركيا للأقمشة", "origin": "تركيا", "qty": "٥ طن", "value": 620000, "etd": "2027-01-12", "eta": "2027-01-25" },
    { "name": "تصدير زيوت عطرية", "supplier": "مشتل الوادي", "origin": "مصر", "qty": "١٢٠٠ لتر", "value": 480000, "etd": "2027-01-08", "eta": "2027-02-01" },
-   { "name": "قطع غيار سيارات", "supplier": "Auto Parts GmbH", "origin": "ألمانيا", "qty": "١٨ طرد", "value": 950000, "etd": "2026-12-20", "eta": "2027-01-15" }
+   { "name": "قطع غيار سيارات", "supplier": "مورد ألمانيا لقطع الغيار", "origin": "ألمانيا", "qty": "١٨ طرد", "value": 950000, "etd": "2026-12-20", "eta": "2027-01-15" }
   ],
   "payments": [
    { "r": 0, "amount": 555000, "daysAgo": 4, "note": "دفعة مقدمة ٣٠٪" },
@@ -46,10 +46,10 @@ window.DOMAIN = {
   "att": [],
   "mods": {
    "shipments": [
-    { "name": "ماكينات تغليف — ٢ كونتينر", "phone": "01011223344", "supplier": "Yiwu Trading", "stage": "في البحر", "value": 1850000, "status": "شحن", "daysAgo": 6 },
-    { "name": "أقمشة قطن — ٥ طن", "phone": "01122334455", "supplier": "Anatolia Textile", "stage": "حجز شحن", "value": 620000, "status": "طلب", "daysAgo": 2 },
+    { "name": "ماكينات تغليف — ٢ كونتينر", "phone": "01011223344", "supplier": "مورد الصين للتوريدات", "stage": "في البحر", "value": 1850000, "status": "شحن", "daysAgo": 6 },
+    { "name": "أقمشة قطن — ٥ طن", "phone": "01122334455", "supplier": "مورد تركيا للأقمشة", "stage": "حجز شحن", "value": 620000, "status": "طلب", "daysAgo": 2 },
     { "name": "تصدير زيوت عطرية", "phone": "01233445566", "supplier": "مشتل الوادي", "stage": "تجهيز مستندات", "value": 480000, "status": "جمارك", "daysAgo": 1 },
-    { "name": "قطع غيار سيارات", "phone": "01099887766", "supplier": "Auto Parts GmbH", "stage": "وصلت المخزن", "value": 950000, "status": "اتسلّم", "daysAgo": 9 }
+    { "name": "قطع غيار سيارات", "phone": "01099887766", "supplier": "مورد ألمانيا لقطع الغيار", "stage": "وصلت المخزن", "value": 950000, "status": "اتسلّم", "daysAgo": 9 }
    ],
    "clients": [
     { "name": "شركة دلتا للتجارة", "phone": "01000223344", "kind": "مستورد", "balance": 240000 },
@@ -67,8 +67,8 @@ window.DOMAIN = {
     { "cname": "معرض الأمانة", "cphone": "01111334455", "unit": "قطع غيار سيارات", "plan": "دفعة عند التسليم", "price": 400000, "everyMonths": 1, "inDays": 2, "visits": 0 }
    ],
    "suppliers": [
-    { "name": "Yiwu Trading", "phone": "٠٠٨٦١٣٨٨", "kind": "الصين — ماكينات", "terms": "٣٠٪ مقدم" },
-    { "name": "Anatolia Textile", "phone": "٠٠٩٠٥٣٣", "kind": "تركيا — أقمشة", "terms": "اعتماد مستندي" },
+    { "name": "مورد الصين للتوريدات", "phone": "٠٠٨٦١٣٨٨", "kind": "الصين — ماكينات", "terms": "٣٠٪ مقدم" },
+    { "name": "مورد تركيا للأقمشة", "phone": "٠٠٩٠٥٣٣", "kind": "تركيا — أقمشة", "terms": "اعتماد مستندي" },
     { "name": "شركة الشحن الدولية", "phone": "01099887700", "kind": "وكيل شحن", "terms": "بالشحنة" }
    ]
   }

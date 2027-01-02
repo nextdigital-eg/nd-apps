@@ -179,7 +179,7 @@ window.DOMAIN = {
    "powers": [
     {
      "name": "توكيل خاص",
-     "number": "TK-2211",
+     "number": "2211",
      "date": "2026-11-01",
      "note": "قضية 1234",
      "daysAgo": 40

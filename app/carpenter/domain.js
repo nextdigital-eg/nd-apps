@@ -62,7 +62,7 @@ window.DOMAIN = {
     "type": "select",
     "options": [
      "كونتر",
-     "MDF",
+     "خشب مضغوط",
      "خشب زان",
      "أرو"
     ]
@@ -102,7 +102,7 @@ window.DOMAIN = {
     "name": "هشام فتحي",
     "phone": "01099887766",
     "item": "مكتبة تلفزيون",
-    "material": "MDF",
+    "material": "خشب مضغوط",
     "total": 12000
    }
   ],
@@ -160,7 +160,7 @@ window.DOMAIN = {
      "customerId": "#0",
      "brand": "مطبخ أرو",
      "model": "أرو",
-     "serial": "WD-101",
+     "serial": "101",
      "btu": "٣٢٠×٢٤٠",
      "gasType": "لاكيه",
      "installDate": "2027-01-01",
@@ -170,7 +170,7 @@ window.DOMAIN = {
      "customerId": "#1",
      "brand": "دولاب",
      "model": "كونتر",
-     "serial": "WD-102",
+     "serial": "102",
      "btu": "٢٠٠×٦٠",
      "gasType": "دهان",
      "installDate": "2027-01-02",
@@ -186,7 +186,7 @@ window.DOMAIN = {
      "price": 1200
     },
     {
-     "name": "لوح MDF",
+     "name": "لوح خشب مضغوط",
      "qty": 15,
      "min": 6,
      "cost": 700,

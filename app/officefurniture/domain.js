@@ -237,7 +237,7 @@ window.DOMAIN = {
    ],
    "raw": [
     {
-     "name": "لوح MDF",
+     "name": "لوح خشب مضغوط",
      "supplier": "خشب النيل",
      "qty": 14,
      "min": 10,

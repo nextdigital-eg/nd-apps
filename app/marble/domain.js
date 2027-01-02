@@ -222,7 +222,7 @@ window.DOMAIN = {
    "samples": [
     {
      "name": "جرانيت أسود",
-     "code": "GR-11",
+     "code": "11",
      "note": "مع م. طارق",
      "status": "مع العميل",
      "daysAgo": 2
