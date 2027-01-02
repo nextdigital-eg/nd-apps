@@ -342,6 +342,7 @@ window.DOMAIN = {
    "t": "list",
    "label": "باقات الغسيل",
    "short": "الباقات",
+   "nav": false,
    "one": "باقة",
    "customer": false,
    "fields": [
@@ -373,7 +374,7 @@ window.DOMAIN = {
    "k": "supplies",
    "t": "stock",
    "label": "مواد ومستلزمات",
-   "short": "المستلزمات",
+   "short": "مخزون",
    "one": "مستلزم",
    "unit": "علبة",
    "home": true,
@@ -395,6 +396,7 @@ window.DOMAIN = {
    "k": "staff",
    "t": "list",
    "label": "العمال",
+   "nav": false,
    "one": "عامل",
    "customer": false,
    "fields": [
@@ -429,7 +431,7 @@ window.DOMAIN = {
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true,
+   "nav": false,
    "fields": [
     {"k": "name", "label": "اسم الخدمة", "type": "text", "req": true},
     {"k": "price", "label": "السعر", "type": "num", "money": true},
