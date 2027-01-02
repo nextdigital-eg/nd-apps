@@ -526,6 +526,60 @@ function demoSpreadDates() {
         var day = 3 + (mi * 5) % 22;
         var ds = ym + '-' + (String(day).length < 2 ? '0' + day : String(day));
         cp[dk] = ds; if (dk !== 'since') cp.since = ds;
+        /* مش نسخة متكررة: اسم تاني، ومبلغ تاني، وصنف تاني، وحالة منتهية —
+           عشان اللستة والرسم يحكوا نفس الحكاية، والعميل يشوف محل شغال من شهور. */
+        try {
+          var mm = (typeof modOf === 'function') ? modOf(mk || '') : null;
+          var ttl = (mm && mm.title) || 'name';
+          var pool = [];
+          try {
+            Object.keys(DB.data).forEach(function (k2) {
+              var m2 = (typeof modOf === 'function') ? modOf(k2) : null;
+              var tk2 = (m2 && m2.title) || 'name';
+              var isP = m2 && (/^(customer|client|patient|student|member|staff)$/.test(String(m2.t || '').toLowerCase()) || /(customer|client|patient|student|member|guest)/.test(String(k2 || '').toLowerCase()));
+              if (!isP) return;
+              (DB.data[k2] || []).forEach(function (r2) {
+                var v = r2 && (r2[tk2] || r2.name || r2.cname);
+                v = String(v == null ? '' : v).trim();
+                if (v && v.length < 40 && pool.indexOf(v) < 0) pool.push(v);
+              });
+            });
+            if (!pool.length) arr.forEach(function (r2) { var v = String(r2[ttl] == null ? '' : r2[ttl]).trim(); if (v && pool.indexOf(v) < 0) pool.push(v); });
+          } catch (ePool) { }
+          if (pool.length > 1) {
+            for (var pi = 0; pi < pool.length; pi++) {
+              var cand = pool[(mi * 3 + 1 + pi) % pool.length];
+              if (cand && cand !== String(cp[ttl] == null ? '' : cp[ttl])) { cp[ttl] = cand; break; }
+            }
+          }
+          var flds = (mm && mm.fields) || [];
+          flds.forEach(function (f, fi) {
+            if (!f || !f.k || f.k === ttl || f.type === 'ref') return;
+            if (f.money || f.type === 'num') {
+              var base = num(cp[f.k]);
+              if (base > 0) {
+                var fac = 0.72 + (((mi + fi) % 5) * 0.14);
+                var nv = Math.round(base * fac);
+                cp[f.k] = f.money ? (nv < 15 ? 15 : nv) : (nv < 1 ? 1 : nv);
+              }
+              return;
+            }
+            if (f.type === 'text' || (!f.type && typeof cp[f.k] === 'string')) {
+              var vals = [];
+              arr.forEach(function (r3) { var v3 = String(r3[f.k] == null ? '' : r3[f.k]).trim(); if (v3 && vals.indexOf(v3) < 0) vals.push(v3); });
+              if (vals.length > 1) {
+                for (var vi = 0; vi < vals.length; vi++) {
+                  var cv = vals[(mi + fi + vi) % vals.length];
+                  if (cv !== String(cp[f.k] == null ? '' : cp[f.k])) { cp[f.k] = cv; break; }
+                }
+              }
+            }
+          });
+          var doneSt = null;
+          (mm && mm.statuses || []).forEach(function (s3) { if (!doneSt && s3 && (s3.tone === 'done' || s3.tone === 'cancel')) doneSt = s3.k; });
+          var stKey = (mm && mm.status) || 'status';
+          if (doneSt) cp[stKey] = doneSt;
+        } catch (eVar) { }
         cp.demoExtra = 1;
         arr.push(cp);
       }
