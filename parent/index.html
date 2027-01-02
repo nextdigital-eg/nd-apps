@@ -59,14 +59,15 @@ input:focus,select,textarea:focus{border-color:var(--g)}
 textarea{min-height:64px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-button.btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;
+button.btn,.btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;
   background:var(--g);color:#fff;width:100%;transition:transform .06s}
 button.btn:active{transform:scale(.99)}
-button.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
-button.btn.wa{background:#1faa54}
-button.btn.mini{width:auto;padding:9px 13px;font-size:13.5px;border-radius:11px}
+button.btn.ghost,.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+button.btn.wa,.btn.wa{background:#1faa54}
+button.btn.mini,.btn.mini{width:auto;padding:9px 13px;font-size:13.5px;border-radius:11px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btns .btn{flex:1 1 140px;width:auto}
+a.btn{display:inline-block;text-align:center}
 
 .seg{display:flex;gap:6px;margin-top:6px}
 .seg button{flex:1;font:inherit;font-size:13.5px;font-weight:700;padding:10px 4px;border-radius:12px;
