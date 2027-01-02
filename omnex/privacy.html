@@ -19,6 +19,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9b46a' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+  /* Legal pages: Arabic headings sit right with the body, with room to breathe. */
+  main .pblock h1, main .pblock h2 { text-align: right; line-height: 1.55; }
+  main .pblock h2 { max-width: none; margin: 42px 0 14px; font-size: clamp(21px,5.2vw,27px); }
+  main .pblock h1 { margin: 0 0 10px; }
+  main .pblock p { text-align: right; line-height: 2.05; margin: 0 0 15px; max-width: 68ch; }
+  main .pblock .sec-sub { line-height: 1.9; }
+  @media (max-width: 620px) { nav.toc ol { columns: 1 !important; } }
+</style>
 </head>
 <body data-wa-ar="السلام عليكم أومنكس، نشاطي ... وعايز أشوف النظام." data-wa-en="Hello OMNEX, my trade is ... and I would like to see the system.">
 <div class="ambient" aria-hidden="true"></div>
@@ -69,7 +78,7 @@
     <div class="wrap">
       <p class="sec-label" data-en="Privacy">سياسة الخصوصية</p>
       <h1 data-en="Privacy policy">سياسة الخصوصية</h1>
-      <p class="sec-sub">آخر تحديث: <bdi><bdi>٢ يناير ٢٠٢٧</bdi></bdi> · النسخة السارية هي اللي على الصفحة دي</p>
+      <p class="sec-sub">آخر تحديث: <bdi>٢ يناير ٢٠٢٧</bdi> · النسخة السارية هي اللي على الصفحة دي</p>
       <p>السياسة دي بتقول إيه اللي بنجمعه، وليه، وفين بيتخزن، وإيه حقوقك. كتبناها بلغة مفهومة عشان تعرف بالظبط إيه اللي بيحصل لبياناتك.</p>
       <nav class="toc" aria-label="فهرس" style="border:1px solid rgba(217,180,106,.28);border-radius:16px;padding:18px 24px;margin:28px 0;background:rgba(217,180,106,.04)"><p class="toc-title" style="margin:0 0 10px;color:#d9b46a;font-weight:700">المحتوى</p><ol style="margin:0;padding-inline-start:20px;line-height:2.1;columns:2;column-gap:32px">
           <li><a href="#s1">1. مين المتحكم في البيانات</a></li>
@@ -173,7 +182,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span data-en="© 2027 OMNEX. All rights reserved.">© <bdi>٢٠٢٧</bdi> أومنكس. كل الحقوق محفوظة.</span>
+    <span data-en="© 2027 OMNEX. All rights reserved.">© ٢٠٢٧ أومنكس. كل الحقوق محفوظة.</span>
     <span class="mono">OMNEX</span>
   </div>
 </footer>
