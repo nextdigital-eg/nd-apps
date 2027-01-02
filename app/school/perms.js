@@ -42,7 +42,7 @@ function defaultPerms() {
     accountant: mk(['home', 'money', 'hr', 'settings'], ['money.collect', 'money.expense', 'money.close', 'hr.payroll']),
     registrar: mk(['home', 'students', 'att', 'control', 'bus', 'fac'], ['fac.issue', 'att.mark']),
     teacher: mk(['home', 'students', 'att', 'control', 'results', 'academy', 'videos', 'hr'], ['hr.attend', 'att.mark', 'control.marks', 'control.certs']),
-    parent: mk(['home', 'att', 'results', 'money'], [])
+    parent: mk(['home', 'att', 'bus', 'results', 'money'], [])
   };
 }
 
@@ -53,6 +53,7 @@ function permsOf(r) {
   if (r === 'teacher' && DB.perms[r].tabs.indexOf('hr') < 0) DB.perms[r].tabs.push('hr');
   /* ولي الأمر بيشوف حضور ابنه — التاب دي مش بتتقفل */
   if (r === 'parent' && DB.perms[r].tabs.indexOf('att') < 0) DB.perms[r].tabs.push('att');
+  if (r === 'parent' && DB.perms[r].tabs.indexOf('bus') < 0) DB.perms[r].tabs.push('bus');
   /* الإعدادات فيها تبديل الدور، فبتفضل مفتوحة للكل — التعديل جواها بصلاحية */
   if (DB.perms[r].tabs.indexOf('settings') < 0) DB.perms[r].tabs.push('settings');
   return DB.perms[r];
