@@ -79,9 +79,11 @@ function renderMoney() {
     { id: 'overview', name: 'نظرة عامة' },
     { id: 'invoices', name: 'الفواتير' },
     { id: 'installments', name: 'الأقساط' },
+    { id: 'arrears', name: 'المتأخرات' },
     { id: 'treasury', name: 'الخزينة' },
     { id: 'expenses', name: 'المصروفات' },
     { id: 'journal', name: 'القيود' },
+    { id: 'report', name: 'تقرير الشهر' },
     { id: 'subs', name: 'الاشتراكات' }
   ];
   var h = '<div class="chips wrap2" style="margin-bottom:12px">';
@@ -97,6 +99,8 @@ function renderMoney() {
   if (MONEY.tab === 'overview') body.innerHTML = moneyOverview();
   else if (MONEY.tab === 'invoices') body.innerHTML = moneyInvoices();
   else if (MONEY.tab === 'installments') body.innerHTML = moneyInstallments();
+  else if (MONEY.tab === 'arrears') body.innerHTML = moneyArrears();
+  else if (MONEY.tab === 'report') body.innerHTML = moneyReport();
   else if (MONEY.tab === 'treasury') body.innerHTML = moneyTreasury();
   else if (MONEY.tab === 'expenses') body.innerHTML = moneyExpenses();
   else if (MONEY.tab === 'journal') body.innerHTML = moneyJournal();
@@ -216,6 +220,244 @@ function moneyInstallments() {
   return h;
 }
 
+
+
+/* ---------- المتأخرات: مين عليه فلوس وكام، مرتبة بالأقدم ---------- */
+function instOwed(inst, inv) {
+  var list = invInstallments(inst.invoiceId), paid = invPaid(inv), cum = 0;
+  for (var i = 0; i < list.length; i++) {
+    cum += num(list[i].amount);
+    if (list[i].id === inst.id) return Math.max(0, Math.min(num(inst.amount), cum - paid));
+  }
+  return 0;
+}
+function arrearsByStudent() {
+  var out = {};
+  (DB.installments || []).forEach(function (i) {
+    var inv = invById(i.invoiceId); if (!inv) return;
+    if (String(i.dueDate) >= todayISO()) return;
+    var owed = instOwed(i, inv);
+    if (owed <= 0.5) return;
+    var s = stu(inv.studentId); if (!s) return;
+    var o = out[s.id] || (out[s.id] = { s: s, amount: 0, n: 0, oldest: i.dueDate });
+    o.amount += owed; o.n++;
+    if (String(i.dueDate) < String(o.oldest)) o.oldest = i.dueDate;
+  });
+  var rows = Object.keys(out).map(function (k) { return out[k]; });
+  rows.sort(function (a, b) { return String(a.oldest) < String(b.oldest) ? -1 : 1; });
+  return rows;
+}
+function moneyArrears() {
+  var rows = arrearsByStudent();
+  var total = rows.reduce(function (a, r) { return a + r.amount; }, 0);
+  var h = '<div class="sec"><div class="stat-grid">'
+    + stat('طلاب متأخرين', ar(rows.length))
+    + stat('إجمالي المتأخرات', money(total))
+    + stat('أقدم استحقاق', rows.length ? dateAr(rows[0].oldest) : '—')
+    + stat('متوسط المتأخر للطالب', rows.length ? money(total / rows.length) : money(0))
+    + '</div></div>';
+  h += '<div class="sec"><div class="sec-head"><h2>المتأخرات بالأقدم</h2><span class="hint">' + qtyAr(rows.length, 'طالب') + '</span></div>';
+  if (!rows.length) h += '<div class="card empty">مفيش متأخرات — كل الأقساط المستحقة متسددة.</div>';
+  else {
+    h += '<div class="card tight">';
+    rows.forEach(function (r) {
+      var days = Math.round((new Date(todayISO()) - new Date(r.oldest)) / 86400000);
+      h += '<div class="list-row" data-arr-stu="' + r.s.id + '"><span class="av">' + esc(initials(r.s.name)) + '</span>'
+        + '<span class="grow"><span class="nm">' + esc(r.s.name) + '</span>'
+        + '<span class="sub">' + esc(cls(r.s.classId).name) + ' · ' + qtyAr(r.n, 'قسط') + ' · أقدم ' + dateAr(r.oldest) + ' · ' + qtyAr(days, 'يوم') + '</span>'
+        + '<span class="sub"><b style="color:#b91c1c">' + money(r.amount) + '</b></span></span>'
+        + '<span class="end"><a class="btn sm ok" target="_blank" rel="noopener" href="' + waHref(r.s.phone, 'تذكير ودّي: على ' + r.s.name + ' متأخرات ' + money(r.amount) + ' من أقساط المدرسة (أقدمها ' + dateAr(r.oldest) + '). ' + DB.school.name) + '">تذكير</a></span></div>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- ملف الطالب المالي ---------- */
+function studentMoneySheet(sid) {
+  var s = stu(sid); if (!s) return;
+  var invs = (DB.invoices || []).filter(function (i) { return i.studentId === sid; });
+  var billed = invs.reduce(function (a, i) { return a + num(i.total); }, 0);
+  var paid = invs.reduce(function (a, i) { return a + invPaid(i); }, 0);
+  var lateAmt = 0, lateN = 0;
+  invs.forEach(function (inv) {
+    invInstallments(inv.id).forEach(function (i) {
+      if (String(i.dueDate) < todayISO()) { var ow = instOwed(i, inv); if (ow > 0.5) { lateAmt += ow; lateN++; } }
+    });
+  });
+  var h = '<h3>' + esc(s.name) + '</h3>'
+    + '<div class="note">' + esc(cls(s.classId).name) + ' · كود ' + ar(s.code) + ' · ولي الأمر: ' + esc(s.guardian) + '</div>'
+    + '<div class="stat-grid" style="margin:12px 0">'
+    + stat('إجمالي الفواتير', money(billed))
+    + stat('اتدفع', money(paid))
+    + stat('الباقي', money(Math.max(0, billed - paid)))
+    + stat('متأخر', lateAmt > 0 ? money(lateAmt) : '—')
+    + '</div>';
+  h += '<div class="card tight" style="margin-bottom:12px"><div class="sec-head" style="padding:10px 12px 0"><h2>الفواتير</h2></div>';
+  if (!invs.length) h += '<div class="empty" style="padding:14px">مفيش فواتير على الطالب ده</div>';
+  invs.forEach(function (inv) {
+    var st = invStatus(inv);
+    h += '<button class="list-row" data-inv="' + inv.id + '"><span class="av">' + ar(esc(inv.no)) + '</span>'
+      + '<span class="grow"><span class="nm">' + money(inv.total) + ' — ' + esc((inv.items[0] || {}).desc || 'مصروفات') + '</span>'
+      + '<span class="sub">اتدفع ' + money(invPaid(inv)) + ' · الباقي ' + money(invRemaining(inv)) + ' · استحقاق ' + dateAr(inv.dueDate) + '</span></span>'
+      + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></button>';
+  });
+  h += '</div>';
+  var insts = [];
+  invs.forEach(function (inv) { invInstallments(inv.id).forEach(function (i) { insts.push({ i: i, inv: inv }); }); });
+  insts.sort(function (a, b) { return String(a.i.dueDate) < String(b.i.dueDate) ? -1 : 1; });
+  if (insts.length) {
+    h += '<div class="card tight" style="margin-bottom:12px"><div class="sec-head" style="padding:10px 12px 0"><h2>الأقساط</h2></div>';
+    insts.forEach(function (x) {
+      var st = instStatus(x.i, x.inv);
+      h += '<div class="list-row" style="cursor:default"><span class="av">' + ar(x.i.no) + '</span>'
+        + '<span class="grow"><span class="nm">' + money(x.i.amount) + '</span><span class="sub">استحقاق ' + dateAr(x.i.dueDate) + '</span></span>'
+        + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></div>';
+    });
+    h += '</div>';
+  }
+  var pays = (DB.payments || []).filter(function (p) { return p.studentId === sid; }).sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
+  if (pays.length) {
+    h += '<div class="card tight" style="margin-bottom:12px"><div class="sec-head" style="padding:10px 12px 0"><h2>الدفعات والإيصالات</h2></div>';
+    pays.forEach(function (p) {
+      h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(String(p.method).slice(0, 2)) + '</span>'
+        + '<span class="grow"><span class="nm">' + money(p.amount) + ' — ' + esc(p.method) + '</span>'
+        + '<span class="sub">إيصال ' + ar(esc(p.no)) + ' · ' + dateAr(p.date) + ' · ' + esc(accById(p.accountId).name) + '</span></span>'
+        + '<span class="end"><button class="btn sm soft" data-receipt="' + p.id + '">إيصال</button></span></div>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="btn-row">';
+  if (can('money.collect')) h += '<button class="btn primary" id="sm-collect">تحصيل دفعة</button>';
+  h += '<button class="btn" id="sm-print">طباعة كشف الطالب</button>'
+    + '<a class="btn ok" target="_blank" rel="noopener" href="' + waHref(s.phone, 'كشف حساب ' + s.name + ' — ' + DB.school.name + ': إجمالي ' + billed + '، مدفوع ' + paid + '، باقي ' + Math.max(0, billed - paid) + (lateAmt > 0 ? '، متأخر ' + lateAmt : '')) + '">إرسال لولي الأمر</a></div>';
+  sheet(h);
+  if ($('#sm-collect')) $('#sm-collect').onclick = function () {
+    var open = invs.filter(function (i) { return invRemaining(i) > 0; })[0];
+    if (!open) { toast('مفيش فاتورة مفتوحة على الطالب', true); return; }
+    collectSheet(open.id);
+  };
+  $('#sm-print').onclick = function () { printStudentStatement(sid); };
+  $$('#sheet [data-receipt]').forEach(function (b) {
+    b.onclick = function () {
+      var p = (DB.payments || []).filter(function (x) { return x.id === b.getAttribute('data-receipt'); })[0];
+      if (p) printReceipt(p);
+    };
+  });
+}
+
+/* ---------- إيصال قبض ---------- */
+function printReceipt(p) {
+  var s = stu(p.studentId), inv = invById(p.invoiceId);
+  $('#printArea').innerHTML = '<div class="cert"><div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
+    + '<div class="s">إيصال تحصيل — ' + ar(esc(p.no)) + '</div></div></div>'
+    + '<div class="who">الطالب: <b>' + esc(s.name) + '</b> · ' + esc(cls(s.classId).name) + '</div>'
+    + '<table><tbody>'
+    + '<tr><td>المبلغ</td><td><b>' + money(p.amount) + '</b></td></tr>'
+    + '<tr><td>طريقة الدفع</td><td>' + esc(p.method) + '</td></tr>'
+    + '<tr><td>التاريخ</td><td>' + dateAr(p.date) + '</td></tr>'
+    + '<tr><td>الحساب</td><td>' + esc(accById(p.accountId).name) + '</td></tr>'
+    + (inv ? '<tr><td>فاتورة</td><td>' + ar(esc(inv.no)) + '</td></tr><tr><td>الباقي بعد الدفعة</td><td>' + money(invRemaining(inv)) + '</td></tr>' : '')
+    + '</tbody></table>'
+    + '<div class="sign"><div><div class="ln">المحاسب</div></div><div><div class="ln">ولي الأمر</div></div></div>'
+    + '<div class="foot">إيصال رقم ' + ar(esc(p.no)) + ' — ' + esc(DB.school.name) + ' — ' + phone(DB.school.phone) + '</div></div>';
+  $('#printArea').hidden = false;
+  window.print();
+  setTimeout(function () { $('#printArea').hidden = true; }, 400);
+}
+function printStudentStatement(sid) {
+  var s = stu(sid);
+  var invs = (DB.invoices || []).filter(function (i) { return i.studentId === sid; });
+  var rows = invs.map(function (inv) {
+    var st = invStatus(inv);
+    return '<tr><td>' + ar(esc(inv.no)) + '</td><td>' + money(inv.total) + '</td><td>' + money(invPaid(inv)) + '</td><td>' + money(invRemaining(inv)) + '</td><td>' + st.label + '</td></tr>';
+  }).join('');
+  var billed = invs.reduce(function (a, i) { return a + num(i.total); }, 0);
+  var paid = invs.reduce(function (a, i) { return a + invPaid(i); }, 0);
+  $('#printArea').innerHTML = '<div class="cert"><div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
+    + '<div class="s">كشف حساب طالب — ' + esc(cls(s.classId).name) + '</div></div></div>'
+    + '<div class="who">الطالب: <b>' + esc(s.name) + '</b> · كود ' + ar(s.code) + ' · ولي الأمر: ' + esc(s.guardian) + '</div>'
+    + '<table><thead><tr><th>الفاتورة</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th><th>الحالة</th></tr></thead><tbody>' + rows
+    + '<tr><td><b>الإجمالي</b></td><td><b>' + money(billed) + '</b></td><td><b>' + money(paid) + '</b></td><td><b>' + money(Math.max(0, billed - paid)) + '</b></td><td></td></tr></tbody></table>'
+    + '<div class="sign"><div><div class="ln">المحاسب</div></div><div><div class="ln">شؤون الطلبة</div></div><div><div class="ln">مدير المدرسة<br>' + esc(DB.school.principal) + '</div></div></div></div>';
+  $('#printArea').hidden = false;
+  window.print();
+  setTimeout(function () { $('#printArea').hidden = true; }, 400);
+}
+
+/* ---------- تقرير الشهر ---------- */
+function moneyReport() {
+  var ms = monthsList();
+  if (!ms.length) ms = [todayISO().slice(0, 7)];
+  if (!MONEY.rmonth || ms.indexOf(MONEY.rmonth) < 0) {
+    var withPay = ms.filter(function (x) {
+      return (DB.payments || []).some(function (p) { return String(p.date).slice(0, 7) === x; });
+    });
+    MONEY.rmonth = withPay.length ? withPay[withPay.length - 1] : ms[ms.length - 1];
+  }
+  var m = MONEY.rmonth;
+  var pays = (DB.payments || []).filter(function (p) { return String(p.date).slice(0, 7) === m; });
+  var exps = (DB.expenses || []).filter(function (e) { return String(e.date).slice(0, 7) === m; });
+  var inn = pays.reduce(function (a, p) { return a + num(p.amount); }, 0);
+  var out = exps.reduce(function (a, e) { return a + num(e.amount); }, 0);
+  var byMethod = {}, byCat = {};
+  pays.forEach(function (p) { byMethod[p.method] = (byMethod[p.method] || 0) + num(p.amount); });
+  exps.forEach(function (e) { byCat[e.category] = (byCat[e.category] || 0) + num(e.amount); });
+  var lateTotal = arrearsByStudent().reduce(function (a, r) { return a + r.amount; }, 0);
+
+  var h = '<div class="sec"><div class="field"><label>الشهر</label><select id="rep-month">'
+    + ms.slice().reverse().map(function (x) { return '<option value="' + x + '"' + (x === m ? ' selected' : '') + '>' + monthAr(x) + '</option>'; }).join('')
+    + '</select></div></div>';
+  h += '<div class="sec"><div class="stat-grid">'
+    + stat('اتحصل في الشهر', money(inn))
+    + stat('مصروفات الشهر', money(out))
+    + stat((inn - out) < 0 ? 'الصافي (عجز)' : 'الصافي', money(Math.abs(inn - out)))
+    + stat('متأخرات (كل الفترات)', money(lateTotal))
+    + '</div></div>';
+  h += '<div class="sec"><div class="sec-head"><h2>التحصيل بطريقة الدفع</h2></div><div class="card tight">';
+  var mkeys = Object.keys(byMethod);
+  if (!mkeys.length) h += '<div class="empty" style="padding:14px">مفيش تحصيل في الشهر ده</div>';
+  mkeys.sort(function (a, b) { return byMethod[b] - byMethod[a]; }).forEach(function (k) {
+    h += '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(k) + '</span>'
+      + '<span class="sub">' + qtyAr(pays.filter(function (p) { return p.method === k; }).length, 'دفعة') + '</span></span>'
+      + '<span class="end">' + money(byMethod[k]) + '</span></div>';
+  });
+  h += '</div></div>';
+  h += '<div class="sec"><div class="sec-head"><h2>المصروفات بالبند</h2></div><div class="card tight">';
+  var ckeys = Object.keys(byCat);
+  if (!ckeys.length) h += '<div class="empty" style="padding:14px">مفيش مصروفات في الشهر ده</div>';
+  ckeys.sort(function (a, b) { return byCat[b] - byCat[a]; }).forEach(function (k) {
+    h += '<div class="list-row" style="cursor:default"><span class="grow"><span class="nm">' + esc(k) + '</span></span>'
+      + '<span class="end" style="color:#b91c1c">−' + money(byCat[k]) + '</span></div>';
+  });
+  h += '</div></div>';
+  h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="rep-print">طباعة تقرير الشهر</button></div>'
+    + '<div class="note">التقرير بيجمع كل دفعات الشهر وكل مصروفاته، والصافي = اتحصل − مصروف. المتأخرات بتتحسب على كل الفترات لحد النهاردة.</div></div>';
+  return h;
+}
+function printMonthReport() {
+  var m = MONEY.rmonth || (monthsList().slice(-1)[0] || todayISO().slice(0, 7));
+  var pays = (DB.payments || []).filter(function (p) { return String(p.date).slice(0, 7) === m; });
+  var exps = (DB.expenses || []).filter(function (e) { return String(e.date).slice(0, 7) === m; });
+  var inn = pays.reduce(function (a, p) { return a + num(p.amount); }, 0);
+  var out = exps.reduce(function (a, e) { return a + num(e.amount); }, 0);
+  var rowsP = pays.map(function (p) {
+    return '<tr><td>' + ar(esc(p.no)) + '</td><td>' + dateAr(p.date) + '</td><td>' + esc(stu(p.studentId).name) + '</td><td>' + esc(p.method) + '</td><td>' + money(p.amount) + '</td></tr>';
+  }).join('');
+  var rowsE = exps.map(function (e) {
+    return '<tr><td>' + ar(esc(e.no)) + '</td><td>' + dateAr(e.date) + '</td><td>' + esc(e.category) + '</td><td>' + esc(e.desc) + '</td><td>' + money(e.amount) + '</td></tr>';
+  }).join('');
+  $('#printArea').innerHTML = '<div class="cert"><div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
+    + '<div class="s">تقرير شهري — ' + monthAr(m) + '</div></div></div>'
+    + '<div class="who">اتحصل: <b>' + money(inn) + '</b> · مصروفات: <b>' + money(out) + '</b> · ' + ((inn - out) < 0 ? 'عجز' : 'الصافي') + ': <b>' + money(Math.abs(inn - out)) + '</b></div>'
+    + '<h2 style="font-size:14px">التحصيل</h2><table><thead><tr><th>الإيصال</th><th>التاريخ</th><th>الطالب</th><th>الطريقة</th><th>المبلغ</th></tr></thead><tbody>' + (rowsP || '<tr><td colspan="5">مفيش تحصيل</td></tr>') + '</tbody></table>'
+    + '<h2 style="font-size:14px;margin-top:14px">المصروفات</h2><table><thead><tr><th>المستند</th><th>التاريخ</th><th>البند</th><th>الوصف</th><th>المبلغ</th></tr></thead><tbody>' + (rowsE || '<tr><td colspan="5">مفيش مصروفات</td></tr>') + '</tbody></table>'
+    + '<div class="sign"><div><div class="ln">المحاسب</div></div><div><div class="ln">مدير المدرسة<br>' + esc(DB.school.principal) + '</div></div></div></div>';
+  $('#printArea').hidden = false;
+  window.print();
+  setTimeout(function () { $('#printArea').hidden = true; }, 400);
+}
 
 /* ---------- تقفيل الخزينة وميزان المراجعة ---------- */
 function closeMonth() {
@@ -452,6 +694,11 @@ function renderParentMoney() {
 /* ---------- ربط الأزرار ---------- */
 function bindMoney() {
   $$('[data-inv]').forEach(function (b) { b.onclick = function () { invoiceSheet(b.getAttribute('data-inv')); }; });
+  $$('[data-arr-stu]').forEach(function (b) { b.onclick = function () { studentMoneySheet(b.getAttribute('data-arr-stu')); }; });
+  $$('[data-receipt]').forEach(function (b) { b.onclick = function () { var p = (DB.payments || []).filter(function (x) { return x.id === b.getAttribute('data-receipt'); })[0]; if (p) printReceipt(p); }; });
+  var rm = $('#rep-month');
+  if (rm) rm.onchange = function () { MONEY.rmonth = this.value; renderMoney(); };
+  if ($('#rep-print')) $('#rep-print').onclick = printMonthReport;
   $$('[data-ifilter]').forEach(function (b) { b.onclick = function () { MONEY.filter = b.getAttribute('data-ifilter'); renderMoney(); }; });
   var q = $('#inv-q');
   if (q) q.oninput = function () { MONEY.q = this.value.trim(); renderMoney(); var el = $('#inv-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
@@ -522,10 +769,12 @@ function invoiceSheet(invId) {
   h += '<div class="btn-row">';
   if (invRemaining(inv) > 0) h += '<button class="btn primary" id="iv-collect">تحصيل دفعة</button>';
   h += '<a class="btn ok" target="_blank" rel="noopener" href="' + waHref(s.phone, 'فاتورة ' + inv.no + ' — ' + s.name + ': الإجمالي ' + inv.total + '، المدفوع ' + invPaid(inv) + '، الباقي ' + invRemaining(inv) + '. ' + DB.school.name) + '">إرسال لولي الأمر</a>'
-    + '<button class="btn" id="iv-print">طباعة الفاتورة</button></div>';
+    + '<button class="btn" id="iv-print">طباعة الفاتورة</button>'
+    + '<button class="btn soft" id="iv-file">ملف الطالب المالي</button></div>';
   sheet(h);
   if ($('#iv-collect')) $('#iv-collect').onclick = function () { collectSheet(invId); };
   $('#iv-print').onclick = function () { printInvoice(inv); };
+  $('#iv-file').onclick = function () { studentMoneySheet(inv.studentId); };
 }
 
 function collectSheet(invId) {
