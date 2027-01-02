@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/perfume.jpg',
-  cats: [
-    { k: 'men', label: 'عطور رجالي', img: '../../assets/cat/perfume/men.jpg' },
-    { k: 'women', label: 'عطور حريمي', img: '../../assets/cat/perfume/women.jpg' },
-    { k: 'oud', label: 'بخور وعود', img: '../../assets/cat/perfume/oud.jpg' },
-    { k: 'care', label: 'عناية', img: '../../assets/cat/perfume/care.jpg' },
-    { k: 'gifts', label: 'علب هدايا عطور', img: '../../assets/cat/perfume/gifts.jpg' }
-  ],
-
  "slug": "perfume",
  "name": "عطور برو",
  demoName: 'عطور الشرق',
@@ -87,66 +78,99 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "عطر رجالي ١٠٠ مل",
-    "price": 850,
-    "cost": 560,
+    "name": "برفان أزرق",
+    "img": "../../assets/food/perfume/perfume-blue.jpg",
+    "price": 750,
+    "cost": 450,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "برفان نسائي",
+    "img": "../../assets/food/perfume/perfume-pink.jpg",
+    "price": 680,
+    "cost": 400,
     "qty": 12,
     "min": 4
    },
    {
-    "name": "عطر حريمي ١٠٠ مل",
-    "price": 950,
-    "cost": 640,
-    "qty": 10,
-    "min": 4
+    "name": "سبراي جسم",
+    "img": "../../assets/food/perfume/body-spray.jpg",
+    "price": 260,
+    "cost": 140,
+    "qty": 18,
+    "min": 6
    },
    {
-    "name": "عطر صغير ٣٠ مل",
-    "price": 350,
-    "cost": 210,
+    "name": "كريم جسم",
+    "img": "../../assets/food/perfume/body-cream.jpg",
+    "price": 180,
+    "cost": 90,
     "qty": 20,
     "min": 6
    },
    {
-    "name": "مسك عربي",
-    "price": 180,
-    "cost": 95,
-    "qty": 25,
+    "name": "لوشن جسم",
+    "img": "../../assets/food/perfume/lotion.jpg",
+    "price": 160,
+    "cost": 80,
+    "qty": 22,
+    "min": 7
+   },
+   {
+    "name": "مزيل عرق",
+    "img": "../../assets/food/perfume/deodorant.jpg",
+    "price": 95,
+    "cost": 45,
+    "qty": 26,
     "min": 8
    },
    {
-    "name": "بخور عود",
-    "price": 420,
-    "cost": 280,
-    "qty": 8,
-    "min": 4
-   },
-   {
-    "name": "دريج مكياج",
-    "price": 650,
-    "cost": 430,
-    "qty": 5,
+    "name": "طقم مكياج",
+    "img": "../../assets/food/perfume/makeup-set.jpg",
+    "price": 450,
+    "cost": 260,
+    "qty": 10,
     "min": 3
    },
    {
-    "name": "لوشن جسم",
+    "name": "بخور",
+    "img": "../../assets/food/perfume/incense.jpg",
+    "price": 120,
+    "cost": 55,
+    "qty": 24,
+    "min": 8
+   },
+   {
+    "name": "أملاح حمام",
+    "img": "../../assets/food/perfume/bath-salts.jpg",
+    "price": 150,
+    "cost": 70,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "زيت عطري",
+    "img": "../../assets/food/perfume/oil.jpg",
     "price": 220,
-    "cost": 130,
-    "qty": 15,
-    "min": 5
+    "cost": 110,
+    "qty": 18,
+    "min": 6
    },
    {
-    "name": "طقم هدايا عطور",
-    "price": 1200,
-    "cost": 820,
-    "qty": 4,
-    "min": 2
+    "name": "شامبو",
+    "img": "../../assets/food/perfume/shampoo.jpg",
+    "price": 140,
+    "cost": 65,
+    "qty": 24,
+    "min": 8
    },
    {
-    "name": "معطر جو",
-    "price": 95,
-    "cost": 50,
-    "qty": 0,
+    "name": "صابون طبيعي",
+    "img": "../../assets/food/perfume/soap.jpg",
+    "price": 60,
+    "cost": 25,
+    "qty": 30,
     "min": 10
    }
   ],

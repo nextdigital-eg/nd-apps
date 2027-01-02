@@ -677,6 +677,210 @@
      "img": "assets/food/shoes/ballet_0.jpg"
     }
    ]
+  },
+  "toys": {
+   "name": "ألعاب",
+   "slug": "toys",
+   "app": "app/toys/",
+   "hero": "assets/hero/toys.jpg",
+   "items": [
+    {
+     "name": "مكعبات بناء",
+     "price": 250,
+     "img": "assets/food/toys/blocks.jpg"
+    },
+    {
+     "name": "عربية لعبة",
+     "price": 180,
+     "img": "assets/food/toys/car.jpg"
+    },
+    {
+     "name": "عربية لعبة صغيرة",
+     "price": 120,
+     "img": "assets/food/toys/car2.jpg"
+    },
+    {
+     "name": "دبدوب",
+     "price": 220,
+     "img": "assets/food/toys/teddy.jpg"
+    },
+    {
+     "name": "دبدوب كبير",
+     "price": 350,
+     "img": "assets/food/toys/teddy2.jpg"
+    },
+    {
+     "name": "عرايس",
+     "price": 150,
+     "img": "assets/food/toys/doll.jpg"
+    },
+    {
+     "name": "بازل",
+     "price": 130,
+     "img": "assets/food/toys/puzzle.jpg"
+    },
+    {
+     "name": "لعبة لوحية",
+     "price": 300,
+     "img": "assets/food/toys/boardgame.jpg"
+    },
+    {
+     "name": "ألوان خشبية",
+     "price": 90,
+     "img": "assets/food/toys/crayons.jpg"
+    },
+    {
+     "name": "مسدس مياه",
+     "price": 75,
+     "img": "assets/food/toys/watergun.jpg"
+    },
+    {
+     "name": "طائرة ورقية",
+     "price": 60,
+     "img": "assets/food/toys/kite.jpg"
+    },
+    {
+     "name": "مكعبات ملونة",
+     "price": 200,
+     "img": "assets/food/toys/blocks2.jpg"
+    }
+   ]
+  },
+  "perfume": {
+   "name": "عطور",
+   "slug": "perfume",
+   "app": "app/perfume/",
+   "hero": "assets/hero/perfume.jpg",
+   "items": [
+    {
+     "name": "برفان أزرق",
+     "price": 750,
+     "img": "assets/food/perfume/perfume-blue.jpg"
+    },
+    {
+     "name": "برفان نسائي",
+     "price": 680,
+     "img": "assets/food/perfume/perfume-pink.jpg"
+    },
+    {
+     "name": "سبراي جسم",
+     "price": 260,
+     "img": "assets/food/perfume/body-spray.jpg"
+    },
+    {
+     "name": "كريم جسم",
+     "price": 180,
+     "img": "assets/food/perfume/body-cream.jpg"
+    },
+    {
+     "name": "لوشن جسم",
+     "price": 160,
+     "img": "assets/food/perfume/lotion.jpg"
+    },
+    {
+     "name": "مزيل عرق",
+     "price": 95,
+     "img": "assets/food/perfume/deodorant.jpg"
+    },
+    {
+     "name": "طقم مكياج",
+     "price": 450,
+     "img": "assets/food/perfume/makeup-set.jpg"
+    },
+    {
+     "name": "بخور",
+     "price": 120,
+     "img": "assets/food/perfume/incense.jpg"
+    },
+    {
+     "name": "أملاح حمام",
+     "price": 150,
+     "img": "assets/food/perfume/bath-salts.jpg"
+    },
+    {
+     "name": "زيت عطري",
+     "price": 220,
+     "img": "assets/food/perfume/oil.jpg"
+    },
+    {
+     "name": "شامبو",
+     "price": 140,
+     "img": "assets/food/perfume/shampoo.jpg"
+    },
+    {
+     "name": "صابون طبيعي",
+     "price": 60,
+     "img": "assets/food/perfume/soap.jpg"
+    }
+   ]
+  },
+  "stationery": {
+   "name": "مكتبة",
+   "slug": "stationery",
+   "app": "app/stationery/",
+   "hero": "assets/hero/stationery.jpg",
+   "items": [
+    {
+     "name": "كشكول",
+     "price": 45,
+     "img": "assets/food/stationery/notebook.jpg"
+    },
+    {
+     "name": "دفتر ملاحظات",
+     "price": 65,
+     "img": "assets/food/stationery/notepad.jpg"
+    },
+    {
+     "name": "أقلام جاف",
+     "price": 25,
+     "img": "assets/food/stationery/pens.jpg"
+    },
+    {
+     "name": "أقلام رصاص",
+     "price": 30,
+     "img": "assets/food/stationery/pencils.jpg"
+    },
+    {
+     "name": "دباسة",
+     "price": 120,
+     "img": "assets/food/stationery/stapler.jpg"
+    },
+    {
+     "name": "ملف ورقي",
+     "price": 35,
+     "img": "assets/food/stationery/folder.jpg"
+    },
+    {
+     "name": "مقص",
+     "price": 40,
+     "img": "assets/food/stationery/scissors.jpg"
+    },
+    {
+     "name": "صمغ",
+     "price": 20,
+     "img": "assets/food/stationery/glue.jpg"
+    },
+    {
+     "name": "أقلام ماركر",
+     "price": 85,
+     "img": "assets/food/stationery/markers.jpg"
+    },
+    {
+     "name": "مبراة",
+     "price": 15,
+     "img": "assets/food/stationery/sharpener.jpg"
+    },
+    {
+     "name": "مسطرة",
+     "price": 20,
+     "img": "assets/food/stationery/ruler.jpg"
+    },
+    {
+     "name": "أستيكة",
+     "price": 10,
+     "img": "assets/food/stationery/eraser.jpg"
+    }
+   ]
   }
  }
 }

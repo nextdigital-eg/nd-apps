@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/toys.jpg',
-  cats: [
-    { k: 'cars', label: 'عربيات', img: '../../assets/cat/toys/cars.jpg' },
-    { k: 'dolls', label: 'عرايس', img: '../../assets/cat/toys/dolls.jpg' },
-    { k: 'blocks', label: 'مكعبات', img: '../../assets/cat/toys/blocks.jpg' },
-    { k: 'educational', label: 'ألعاب تعليمية', img: '../../assets/cat/toys/educational.jpg' },
-    { k: 'ball', label: 'كور', img: '../../assets/cat/toys/ball.jpg' }
-  ],
-
  "slug": "toys",
  "name": "ألعاب أطفال برو",
  demoName: 'ألعاب الأطفال',
@@ -87,67 +78,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "عروسة باربي",
-    "price": 350,
-    "cost": 220,
-    "qty": 15,
-    "min": 5
-   },
-   {
-    "name": "سيارة تحكم",
-    "price": 650,
-    "cost": 450,
-    "qty": 8,
-    "min": 3
-   },
-   {
-    "name": "مكعبات بناء ١٠٠ قطعة",
-    "price": 420,
-    "cost": 280,
-    "qty": 12,
-    "min": 4
-   },
-   {
-    "name": "بازل ٥٠٠ قطعة",
-    "price": 180,
-    "cost": 100,
+    "name": "مكعبات بناء",
+    "img": "../../assets/food/toys/blocks.jpg",
+    "price": 250,
+    "cost": 140,
     "qty": 20,
     "min": 6
    },
    {
-    "name": "عجلة توازن",
-    "price": 1200,
-    "cost": 880,
-    "qty": 5,
-    "min": 2
+    "name": "عربية لعبة",
+    "img": "../../assets/food/toys/car.jpg",
+    "price": 180,
+    "cost": 95,
+    "qty": 22,
+    "min": 7
    },
    {
-    "name": "صلصال تعليمي",
-    "price": 90,
-    "cost": 45,
-    "qty": 30,
-    "min": 10
+    "name": "عربية لعبة صغيرة",
+    "img": "../../assets/food/toys/car2.jpg",
+    "price": 120,
+    "cost": 60,
+    "qty": 25,
+    "min": 8
    },
    {
-    "name": "لعبة تعليم حروف",
+    "name": "دبدوب",
+    "img": "../../assets/food/toys/teddy.jpg",
     "price": 220,
-    "cost": 130,
+    "cost": 110,
     "qty": 18,
     "min": 6
    },
    {
     "name": "دبدوب كبير",
-    "price": 480,
-    "cost": 320,
-    "qty": 7,
-    "min": 3
+    "img": "../../assets/food/toys/teddy2.jpg",
+    "price": 350,
+    "cost": 190,
+    "qty": 12,
+    "min": 4
    },
    {
-    "name": "لعبة مياه صيفية",
-    "price": 160,
-    "cost": 90,
-    "qty": 0,
+    "name": "عرايس",
+    "img": "../../assets/food/toys/doll.jpg",
+    "price": 150,
+    "cost": 75,
+    "qty": 20,
+    "min": 6
+   },
+   {
+    "name": "بازل",
+    "img": "../../assets/food/toys/puzzle.jpg",
+    "price": 130,
+    "cost": 60,
+    "qty": 24,
     "min": 8
+   },
+   {
+    "name": "لعبة لوحية",
+    "img": "../../assets/food/toys/boardgame.jpg",
+    "price": 300,
+    "cost": 170,
+    "qty": 14,
+    "min": 5
+   },
+   {
+    "name": "ألوان خشبية",
+    "img": "../../assets/food/toys/crayons.jpg",
+    "price": 90,
+    "cost": 40,
+    "qty": 30,
+    "min": 10
+   },
+   {
+    "name": "مسدس مياه",
+    "img": "../../assets/food/toys/watergun.jpg",
+    "price": 75,
+    "cost": 30,
+    "qty": 28,
+    "min": 9
+   },
+   {
+    "name": "طائرة ورقية",
+    "img": "../../assets/food/toys/kite.jpg",
+    "price": 60,
+    "cost": 22,
+    "qty": 30,
+    "min": 10
+   },
+   {
+    "name": "مكعبات ملونة",
+    "img": "../../assets/food/toys/blocks2.jpg",
+    "price": 200,
+    "cost": 110,
+    "qty": 20,
+    "min": 6
    }
   ],
   "payments": [
@@ -214,7 +238,7 @@ window.DOMAIN = {
      "cphone": "01011228833",
      "item": "لعبة تعليمية",
      "reason": "هدية مكررة",
-     "barcode": "1102",
+     "barcode": "TY-1102",
      "status": "اتبدل",
      "price": 350,
      "daysAgo": 1
@@ -237,7 +261,7 @@ window.DOMAIN = {
    ],
    "offers": [
     {
-     "name": "٢ لعبة بـ ٥٠٠",
+     "name": "2 لعبة بـ 500",
      "rule": "2 بـ 500",
      "until": "2026-12-31",
      "daysAgo": 1
