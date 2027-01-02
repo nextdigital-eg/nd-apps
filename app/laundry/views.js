@@ -538,6 +538,23 @@ function viewHome() {
         '<div class="v mono">' + statNum(n) + (open && open < n ? '<span class="trend">' + statNum(open) + ' مفتوح</span>' : (open && open === n ? '<span class="trend">كلهم شغّالين</span>' : '')) + '</div>' +
         '</button>';
     }).join('') + '</div>';
+    /* مغسلة: القطع اللي في المغسلة دلوقتي — إجمالي وتوزيع على المراحل (من التيكيتات نفسها) */
+    var _tk = mods.filter(function (m) { return m.k === 'tickets'; })[0];
+    if (_tk) {
+      var _open = mrecs('tickets').filter(function (r) { var s = statusOf(_tk, r); return s && s.tone !== 'done' && s.tone !== 'cancel'; });
+      var _pcs = 0, _by = {};
+      _open.forEach(function (r) {
+        var n = Number(r.pieces) || 0; _pcs += n;
+        var s = statusOf(_tk, r), k2 = s ? s.label : '—';
+        _by[k2] = (_by[k2] || 0) + n;
+      });
+      if (_open.length) {
+        h += '<div class="sec"><div class="sec-head"><h2>قطع في المغسلة</h2><span class="hint">' + fmtNum(_pcs) + ' قطعة</span></div><div class="card tight">' +
+          Object.keys(_by).map(function (k2) {
+            return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(k2) + '</div></div><span class="mono">' + fmtNum(_by[k2]) + ' قطعة</span></div>';
+          }).join('') + '</div></div>';
+      }
+    }
     h += attSectionHTML(attModule());
     var recent = [];
     mods.forEach(function (m) {
