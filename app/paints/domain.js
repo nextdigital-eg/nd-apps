@@ -91,63 +91,63 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/cat/paints/pt_plastic.jpg",
     "name": "بلاستيك أبيض 9 لتر",
     "price": 480,
     "cost": 380,
     "qty": 20,
     "min": 6
    },
-   {
+   { "img": "../../assets/cat/paints/pt_offwhite.jpg",
     "name": "بلاستيك أوف وايت",
     "price": 520,
     "cost": 410,
     "qty": 14,
     "min": 5
    },
-   {
+   { "img": "../../assets/cat/paints/pt_lacquer.jpg",
     "name": "لاكيه شفاف",
     "price": 650,
     "cost": 500,
     "qty": 8,
     "min": 3
    },
-   {
+   { "img": "../../assets/cat/paints/pt_putty.jpg",
     "name": "معجون سيلر ١٠ كيلو",
     "price": 320,
     "cost": 240,
     "qty": 15,
     "min": 5
    },
-   {
+   { "img": "../../assets/cat/paints/pt_roller.jpg",
     "name": "رول دهان",
     "price": 85,
     "cost": 45,
     "qty": 40,
     "min": 12
    },
-   {
+   { "img": "../../assets/cat/paints/pt_brush.jpg",
     "name": "فرشاة ٤ بوصة",
     "price": 60,
     "cost": 30,
     "qty": 35,
     "min": 12
    },
-   {
+   { "img": "../../assets/cat/paints/pt_wallpaper.jpg",
     "name": "ورق حائط رول",
     "price": 450,
     "cost": 320,
     "qty": 10,
     "min": 4
    },
-   {
+   { "img": "../../assets/cat/paints/pt_tape.jpg",
     "name": "شريط لاصق دهان",
     "price": 35,
     "cost": 18,
     "qty": 50,
     "min": 15
    },
-   {
+   { "img": "../../assets/cat/paints/pt_thinner.jpg",
     "name": "تنر 1 لتر",
     "price": 120,
     "cost": 85,
