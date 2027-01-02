@@ -155,14 +155,16 @@ window.DOMAIN = {
     "price": 350,
     "cost": 250,
     "qty": 18,
-    "min": 6
+    "min": 6,
+    "img": "../../assets/food/optician/contacts.webp"
    },
    {
     "name": "علبة نظارة",
     "price": 90,
     "cost": 55,
     "qty": 25,
-    "min": 8
+    "min": 8,
+    "img": "../../assets/food/optician/case.webp"
    },
    {
     "name": "قماشة تنظيف",
@@ -176,7 +178,8 @@ window.DOMAIN = {
     "price": 1500,
     "cost": 1100,
     "qty": 3,
-    "min": 1
+    "min": 1,
+    "img": "../../assets/food/optician/chart.webp"
    }
   ],
   "payments": [
