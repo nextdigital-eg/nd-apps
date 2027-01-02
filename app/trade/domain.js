@@ -55,6 +55,68 @@ window.DOMAIN = {
     "k": "eta",
     "label": "الوصول المتوقع",
     "type": "date"
+   },
+   {
+    "k": "port",
+    "label": "ميناء الوصول",
+    "type": "select",
+    "options": [
+     "الإسكندرية",
+     "بورسعيد",
+     "دمياط",
+     "السخنة",
+     "الدخيلة"
+    ]
+   },
+   {
+    "k": "incoterm",
+    "label": "شرط التسليم",
+    "type": "select",
+    "options": [
+     "FOB",
+     "CIF",
+     "EXW",
+     "DDP"
+    ]
+   },
+   {
+    "k": "currency",
+    "label": "العملة",
+    "type": "select",
+    "options": [
+     "دولار",
+     "يورو",
+     "درهم",
+     "جنيه"
+    ]
+   },
+   {
+    "k": "fx",
+    "label": "سعر الصرف",
+    "type": "num"
+   },
+   {
+    "k": "freight",
+    "label": "نولون الشحن",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "customs",
+    "label": "الجمارك والتخليص",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "clear",
+    "label": "حالة التخليص",
+    "type": "select",
+    "options": [
+     "لسه",
+     "مستندات ناقصة",
+     "تحت التخليص",
+     "اتخلص"
+    ]
    }
   ]
  },
@@ -75,21 +137,35 @@ window.DOMAIN = {
   "records": [
    {
     "name": "ماكينات تغليف — ٢ كونتينر",
-    "supplier": "Yiwu Trading",
+    "supplier": "شركة ييوو للتجارة",
     "origin": "الصين",
     "qty": "٢ كونتينر ٤٠ قدم",
     "value": 1850000,
     "etd": "2027-01-05",
-    "eta": "2027-02-10"
+    "eta": "2027-02-10",
+    "port": "الإسكندرية",
+    "incoterm": "شامل الشحن والتأمين",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 18000,
+    "customs": 42000,
+    "clear": "اتخلص"
    },
    {
     "name": "أقمشة قطن — ٥ طن",
-    "supplier": "Anatolia Textile",
+    "supplier": "أناتوليا للمنسوجات",
     "origin": "تركيا",
     "qty": "٥ طن",
     "value": 620000,
     "etd": "2027-01-12",
-    "eta": "2027-01-25"
+    "eta": "2027-01-25",
+    "port": "بورسعيد",
+    "incoterm": "تسليم على ظهر السفينة",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 24000,
+    "customs": 31000,
+    "clear": "تحت التخليص"
    },
    {
     "name": "تصدير زيوت عطرية",
@@ -98,16 +174,30 @@ window.DOMAIN = {
     "qty": "١٢٠٠ لتر",
     "value": 480000,
     "etd": "2027-01-08",
-    "eta": "2027-02-01"
+    "eta": "2027-02-01",
+    "port": "دمياط",
+    "incoterm": "تسليم أرض المصنع",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 12000,
+    "customs": 18000,
+    "clear": "مستندات ناقصة"
    },
    {
     "name": "قطع غيار سيارات",
-    "supplier": "Auto Parts GmbH",
+    "supplier": "شركة قطع غيار ألمانية",
     "origin": "ألمانيا",
     "qty": "١٨ طرد",
     "value": 950000,
     "etd": "2026-12-20",
-    "eta": "2027-01-15"
+    "eta": "2027-01-15",
+    "port": "السخنة",
+    "incoterm": "تسليم في المخزن",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 30000,
+    "customs": 55000,
+    "clear": "لسه"
    }
   ],
   "payments": [
@@ -131,7 +221,7 @@ window.DOMAIN = {
     {
      "name": "ماكينات تغليف — ٢ كونتينر",
      "phone": "01011223344",
-     "supplier": "Yiwu Trading",
+     "supplier": "شركة ييوو للتجارة",
      "stage": "في البحر",
      "value": 1850000,
      "status": "شحن",
@@ -140,7 +230,7 @@ window.DOMAIN = {
     {
      "name": "أقمشة قطن — ٥ طن",
      "phone": "01122334455",
-     "supplier": "Anatolia Textile",
+     "supplier": "أناتوليا للمنسوجات",
      "stage": "حجز شحن",
      "value": 620000,
      "status": "طلب",
@@ -158,7 +248,7 @@ window.DOMAIN = {
     {
      "name": "قطع غيار سيارات",
      "phone": "01099887766",
-     "supplier": "Auto Parts GmbH",
+     "supplier": "شركة قطع غيار ألمانية",
      "stage": "وصلت المخزن",
      "value": 950000,
      "status": "اتسلّم",
@@ -235,13 +325,13 @@ window.DOMAIN = {
    ],
    "suppliers": [
     {
-     "name": "Yiwu Trading",
+     "name": "شركة ييوو للتجارة",
      "phone": "٠٠٨٦١٣٨٨",
      "kind": "الصين — ماكينات",
      "terms": "٣٠٪ مقدم"
     },
     {
-     "name": "Anatolia Textile",
+     "name": "أناتوليا للمنسوجات",
      "phone": "٠٠٩٠٥٣٣",
      "kind": "تركيا — أقمشة",
      "terms": "اعتماد مستندي"
@@ -309,7 +399,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الشحنة",
-   "wa": "أهلاً {name}، شحنة {item} وصلت مرحلة: {status}. — {shop}"
+   "wa": "أهلاً {name}، شحنة {item} وصلت مرحلة: {status}. — {shop}",
+   "short": "شحنات"
   },
   {
    "k": "clients",
@@ -345,7 +436,8 @@ window.DOMAIN = {
      "type": "num",
      "money": true
     }
-   ]
+   ],
+   "short": "عملاء"
   },
   {
    "k": "docs",
@@ -374,8 +466,22 @@ window.DOMAIN = {
       "ناقص",
       "تحت الإجراء"
      ]
+    },
+    {
+     "k": "kind",
+     "label": "نوع المستند",
+     "type": "select",
+     "options": [
+      "فاتورة تجارية",
+      "بوليصة شحن",
+      "شهادة منشأ",
+      "إقرار جمركي",
+      "تأمين"
+     ]
     }
-   ]
+   ],
+   "nav": false,
+   "short": "مستندات"
   },
   {
    "k": "payments",
@@ -403,7 +509,9 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الدفعة",
-   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}",
+   "nav": false,
+   "short": "دفعات"
   },
   {
    "k": "suppliers",
@@ -430,7 +538,9 @@ window.DOMAIN = {
      "k": "terms",
      "label": "شروط السداد"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "موردين"
   }
  ],
  "tabs": [
