@@ -56,3 +56,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI","No
 .alt{display:flex;flex-direction:column;gap:8px}
 .alt-i{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;cursor:pointer}
 .alt-i b{color:var(--brand-d);white-space:nowrap}
+.ph-ic{width:52%;height:52%;color:var(--brand-d);opacity:.55}
+.ph-ic.big{width:38%;height:38%}
+.stk{font-weight:700}
+.stk.ok{color:var(--ok)}
+.stk.low{color:#f5c15a}
+.stk.bad{color:var(--bad)}

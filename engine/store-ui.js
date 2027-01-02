@@ -59,6 +59,36 @@
     return false;
   }
 
+
+  /* رسمة خطية للفئة بدل حرف — مفيش صورة = رسمة، مش حرف */
+  var ICON = [
+    [/كرسي|كنب|صالون|chair|sofa/i, 'M7 12V8a2 2 0 012-2h6a2 2 0 012 2v4M5 12h14v5a2 2 0 01-2 2H7a2 2 0 01-2-2v-5zM8 19v2M16 19v2'],
+    [/مكتب|طاولة|desk|table/i, 'M3 9h18M5 9v9M19 9v9M5 13h14'],
+    [/درج|خزانة|دولاب|drawer|cabinet/i, 'M4 5h16v14H4zM4 12h16M12 8v2M12 15v2'],
+    [/سرير|مرتبة|bed/i, 'M3 18v-6h18v6M3 12V7M7 12V9h6v3'],
+    [/زجاجة|سائل|مياه|bottle/i, 'M10 3h4v4l2 3v10a2 2 0 01-2 2h-4a2 2 0 01-2-2V10l2-3V3zM8 14h8'],
+    [/علبة|كرتونة|box|pack/i, 'M12 3l9 5v8l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v8'],
+    [/قرص|أقراص|كبسول|دواء|pill/i, 'M8 16a5 5 0 010-7l5-5a5 5 0 017 7l-5 5a5 5 0 01-7-7M9 9l6 6'],
+    [/طبق|أكل|food|dish/i, 'M4 12a8 8 0 0116 0zM2 12h20M6 16h12'],
+    [/كوب|قهوة|مشروب|cup/i, 'M6 8h10v7a4 4 0 01-4 4h-2a4 4 0 01-4-4V8zM16 10h2a2 2 0 010 4h-2M5 21h12'],
+    [/قميص|تيشيرت|هدوم|shirt/i, 'M8 4l4 2 4-2 4 4-3 2v10H7V10L4 8z'],
+    [/حذاء|shoe/i, 'M3 17h13a4 4 0 004-4l-6-1-4-3-4 2H3z'],
+    [/موبايل|هاتف|phone/i, 'M8 3h8v18H8zM11 18h2'],
+    [/كتاب|book/i, 'M5 4h6v16H5zM13 4h6v16h-6'],
+    [/زيت|oil/i, 'M9 3h6v3l2 3v9a3 3 0 01-3 3h-4a3 3 0 01-3-3V9l2-3z']
+  ];
+  function iconFor(it) {
+    var hay = (it && (it.c || '') + ' ' + (it.n || '')) || '';
+    for (var i = 0; i < ICON.length; i++) if (ICON[i][0].test(hay)) return ICON[i][1];
+    return 'M12 3l9 5v8l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v8';
+  }
+  function stockLine(it) {
+    if (out(it)) return '<span class="stk bad">خلص</span>';
+    var q = Number(it.q);
+    if (isFinite(q) && q > 0 && q <= 3) return '<span class="stk low">آخر ' + q + '</span>';
+    return '<span class="stk ok">متوفر</span>';
+  }
+
   /* ---------- أدوات ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -110,10 +140,10 @@
     var q = CART[i] || 0, off = out(it);
     var img = (it.i && (it.i.indexOf('/') > -1 || it.i.indexOf('.') > -1)) ? it.i : '';
     return '<div class="item" data-open="' + i + '">' +
-      '<div class="thumb">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.n) + '" loading="lazy">' : '<span class="ph">' + esc((it.n || '?').slice(0, 1)) + '</span>') +
+      '<div class="thumb">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.n) + '" loading="lazy">' : '<svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconFor(it) + '"/></svg>') +
       (off ? '<div class="off">خلص</div>' : '') + '</div>' +
       '<div class="ibody"><div class="iname">' + esc(it.n) + '</div>' +
-      '<div class="idesc">' + esc(it.d || it.c || '') + '</div>' +
+      '<div class="idesc">' + stockLine(it) + '</div>' +
       '<div class="irow"><span class="price">' + money(it.p) + ' جنيه</span>' +
       (off ? '<span class="idesc">خلص</span>' :
         (q > 0 ? '<div class="step"><button data-dec="' + i + '">−</button><span>' + q + '</span><button data-inc="' + i + '">+</button></div>'
@@ -128,7 +158,7 @@
       .filter(function (o) { return o.ix !== i && (o.x.c || '') === (it.c || '') && Number(o.x.p) < Number(it.p) && !out(o.x); })
       .sort(function (a, b) { return a.x.p - b.x.p; }).slice(0, 4);
     var h = '<div class="pback"><button class="lnk" data-back="1">‹ رجوع للمتجر</button></div>' +
-      '<div class="phead">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.n) + '">' : '<div class="pimg-ph">' + esc((it.n || '?').slice(0, 1)) + '</div>') + '</div>' +
+      '<div class="phead">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.n) + '">' : '<div class="pimg-ph"><svg class="ph-ic big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconFor(it) + '"/></svg></div>') + '</div>' +
       '<h1 class="pttl">' + esc(it.n) + '</h1>' +
       (it.b ? '<div class="pbrand">' + esc(it.b) + '</div>' : '') +
       '<div class="pprice">' + money(it.p) + ' جنيه</div>' +
