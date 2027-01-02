@@ -25,13 +25,31 @@ var LIC_WA_URL = 'https://wa.me/201041665487';
 var PRICE = { once: (function () {
   try { if (typeof ND_price === 'function') { var v = ND_price(LIC_PRODUCT); if (v) return v; } } catch (e) { }
   return 750;
-})(), currency: 'ج.م', note: 'مرة واحدة — مفيش اشتراك شهري' };
+})(), currency: 'جنيه', note: 'اشتراك — بيتجدد بكود من واتساب' };
 function priceLine() { return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' one-time, no monthly subscription') : (fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note); }
 function licWaBtn(label) { return '<a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '" target="_blank" rel="noopener">' + (label || 'كلّمنا على واتساب') + '</a>'; }
 
 function licStore() { DB.meta = DB.meta || {}; return DB.meta.lic || null; }
 /* licActive بيقرا نتيجة فحص التوكن اللي بتتحسب مرة عند الفتح (مش بيعمل تشفير متزامن) */
-function licActive() { var l = licStore(); if (!l || !l.c) return false; return l.ok !== false; }
+function licActive() { var l = licStore(); if (!l || !l.c) return false; return l.ok !== false && !licExpired(); }
+/* تاريخ انتهاء الاشتراك — جاي موقّع جوه الكود (payload.e) وبنحفظه وقت التفعيل */
+function licExpISO() {
+  var l = licStore() || {};
+  var v = String(l.exp || '').slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  return '';
+}
+function licExpired() {
+  var e = licExpISO();
+  if (!e) return false;                       /* كود قديم من غير مدة — بنسيبه يشتغل زي الأول */
+  return e < new Date().toISOString().slice(0, 10);
+}
+function licDaysToExp() {
+  var e = licExpISO();
+  if (!e) return null;
+  var d = Math.round((Date.parse(e + 'T00:00:00') - Date.now()) / 86400000);
+  return d;
+}
 function licUsed() { return (typeof mrecs === 'function') ? mrecs((D().record || {}).key).length : 0; }
 
 /* ---------- التجربة ---------- */
@@ -62,7 +80,12 @@ function licDaysLeft() {
 function licLeft() { return licDaysLeft(); }
 function licCanAdd() { return licActive() || licDaysLeft() > 0; }
 /* بعد ما التجربة تخلص: قراءة وتصدير ونسخة احتياطية شغالين، وأي حفظ جديد أو تعديل مقفول */
-function licCanWrite() { return licActive() || licDaysLeft() > 0; }
+function licCanWrite() {
+  /* اشتراك خلص: مفيش كتابة حتى لو فيه أيام تجربة متبقية — وضع قراءة لحد التجديد */
+  var l = licStore();
+  if (l && l.c && licExpired()) return false;
+  return licActive() || licDaysLeft() > 0;
+}
 
 /* ---------- بوابة واحدة لكل مسار بيكتب بيانات ----------
    التجربة المنتهية = قراءة وطباعة وتصدير ونسخ احتياطي، ومفيش أي كتابة.
@@ -158,7 +181,46 @@ function licVerifySigned(token) {
     })
     .catch(function () { return { ok: false, err: 'مش قادر أتحقق في المتصفح ده' }; });
 }
+
+/* ---------- كود الاشتراك ND1 (مواصفة الوكيل التاني) ----------
+   ND1.<b64u(payload)>.<b64u(sig)> — توقيع ES256 على بايتات الـpayload زي ما هي.
+   payload: {v:1, s:shop-slug, m:months, u:"YYYY-MM-DD" (الانتهاء الجديد), x:issuedAt} */
+var LIC_SUB_JWK = {
+  kty: 'EC', crv: 'P-256',
+  x: 'rt4--4HEVrmOffcGR5usRwLbiVo4EvRqVCBc48Vseoc',
+  y: 'C2NUbhYbvoRXromVu3nz1tuusYzufzcux9rceCOcK5U'
+};
+function licSubVerify(code) {
+  var raw = String(code || '').trim().replace(/\s+/g, '');
+  var parts = raw.split('.');
+  if (parts.length !== 3 || parts[0] !== 'ND1') return Promise.resolve({ ok: false, err: 'صيغة الكود غلط — الكود بيبدأ بـ ND1' });
+  var pb, sig, payload;
+  try { pb = licB64uToBytes(parts[1]); sig = licB64uToBytes(parts[2]); } catch (e) { return Promise.resolve({ ok: false, err: 'الكود مش مقروء' }); }
+  try { payload = JSON.parse(new TextDecoder().decode(pb)); } catch (e) { return Promise.resolve({ ok: false, err: 'الكود مش مقروء' }); }
+  return crypto.subtle.importKey('jwk', LIC_SUB_JWK, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
+    .then(function (k) { return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, sig, pb); })
+    .then(function (ok) {
+      if (!ok) return { ok: false, err: 'توقيع الكود غلط' };
+      var u = String(payload.u || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(u)) return { ok: false, err: 'الكود مفيهوش تاريخ انتهاء' };
+      var sh = String(payload.s || '');
+      if (sh && sh !== String(LIC_PRODUCT)) return { ok: false, err: 'الكود ده لمحل تاني (' + sh + ')' };
+      var used = (licStore() || {}).used || [];
+      if (used.indexOf(raw) >= 0) return { ok: false, err: 'الكود ده اتستخدم قبل كده' };
+      return { ok: true, sub: true, payload: payload, raw: raw };
+    })
+    .catch(function () { return { ok: false, err: 'مش قادر أتحقق في المتصفح ده' }; });
+}
+
 function licVerify(code) {
+  if (String(code || '').trim().indexOf('ND1.') === 0) {
+    return licSubVerify(code).then(function (r) {
+      if (!r.ok) return r;
+      var p = r.payload || {};
+      /* بنحوّل الـpayload للشكل اللي licApply بيفهمه: الكود + المحل + الشهور + الانتهاء */
+      return { ok: true, sub: true, payload: { c: r.raw, s: String(p.s || ''), m: num(p.m), e: String(p.u || '').slice(0, 10), n: '' } };
+    });
+  }
   return licVerifySigned(code).then(function (r) {
     if (!r.ok) return r;
     var p = r.payload || {};
@@ -314,14 +376,16 @@ function licCard() {
   var l = licStore();
   var active = licActive();
   return '<div class="sec"><div class="sec-head"><h2>التفعيل</h2></div><div class="card">' +
-    '<div class="kv"><span class="k">الحالة</span><span class="v">' + (active ? 'مفعّل بالكامل' : 'تجربة') + '</span></div>' +
-    (active
+    '<div class="kv"><span class="k">الحالة</span><span class="v">' + (active ? 'مفعّل بالكامل' : (l && l.c ? 'اشتراك منتهي — وضع قراءة' : 'تجربة')) + '</span></div>' +
+    (l && l.c
       ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono">' + esc(l.c) + '</span></div>' +
+        licSubLine() +
         (l.n ? '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(l.n) + '</span></div>' : '')
       : '<div class="kv"><span class="k">' + ((typeof enNow === 'function' && enNow()) ? 'Trial remaining' : 'باقي من التجربة') + '</span><span class="v mono">' + ((typeof enNow === 'function' && enNow()) ? (licDaysLeft() + ' of ' + LIC_TRIAL_DAYS + ' days') : (licAr(licDaysLeft()) + ' من ' + licAr(LIC_TRIAL_DAYS) + ' أيام')) + '</span></div>' +
         '<div class="hintline">' + ((typeof enNow === 'function' && enNow()) ? (LIC_TRIAL_DAYS + '-day trial from first launch. Your activation code arrives on WhatsApp after payment.') : ('التجربة ' + licAr(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك على واتساب بعد الدفع.')) + '</div>') +
     '<div class="kv"><span class="k">السعر</span><span class="v mono">' + priceLine() + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="lic-open" type="button">' + (active ? 'تغيير كود التفعيل' : 'إدخال كود التفعيل') + '</button></div>' +
+    licRenewBtn() +
     '<div class="btn-row mt8">' + licWaBtn('اطلب كود التفعيل على واتساب ') + '</div></div></div>';
 }
 function licSheet() {
@@ -339,7 +403,23 @@ function licSheet() {
 function licApply(code, payload) {
   DB.meta = DB.meta || {};
   var prev = DB.meta.lic || {};
-  DB.meta.lic = { c: payload.c, n: payload.n || '', at: payload.t || '', code: String(code).replace(/\s+/g, ''), token: prev.token || '', ok: true };
+  var exp = String(payload.e || payload.exp || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(exp)) exp = '';
+  /* التجديد من تاريخ الانتهاء: الكود الجاي بيحمل تاريخ الانتهاء الجديد الموقّع،
+     ولو الكود أقدم من الاشتراك الحالي مش بنقصّ المدة */
+  var prevExp = String(prev.exp || '').slice(0, 10);
+  if (exp && prevExp && exp < prevExp) exp = prevExp;
+  DB.meta.lic = {
+    c: payload.c, n: payload.n || '', at: payload.t || '',
+    code: String(code).replace(/\s+/g, ''), token: prev.token || '', ok: true,
+    exp: exp, shop: String(payload.s || payload.shop || ''), months: num(payload.m) || 0
+  };
+  /* الكود الموقّع بيتسجل كـ«مستخدم» — منع إعادة استخدامه أوفلاين */
+  if (String(payload.c || '').indexOf('ND1.') === 0) {
+    var used = (prev.used || []).slice();
+    if (used.indexOf(payload.c) < 0) used.push(payload.c);
+    DB.meta.lic.used = used.slice(-40);
+  }
   save();
 }
 document.addEventListener('DOMContentLoaded', function () {
@@ -371,7 +451,30 @@ function licShopName() {
 function licFullLocked() {
   if (typeof DEMO !== 'undefined' && DEMO) return false;
   if (licActive()) return false;
+  /* اشتراك خلص: وضع قراءة مش قفل — الشاشات بتتفتح والتعديل مقفول، والبيانات زي ما هي */
+  var l = licStore();
+  if (l && l.c) return false;
   return licDaysLeft() <= 0;
+}
+/* سطر «اشتراكك ساري لحد …» + زرار التجديد */
+function licSubLine() {
+  var l = licStore();
+  if (!l || !l.c) return '';
+  var e = licExpISO();
+  if (!e) return '';
+  var d = licDaysToExp();
+  var when = (typeof fullDate === 'function') ? fullDate(e) : e;
+  var tone = d < 0 ? 'color:#b42318;font-weight:800' : (d <= 7 ? 'color:#b45309;font-weight:800' : '');
+  var txt = d < 0 ? ('اشتراكك خلص في ' + when + ' — التطبيق في وضع قراءة، وبياناتك زي ما هي')
+                  : ('اشتراكك ساري لحد ' + when + (d <= 7 ? ' — باقي ' + arNum(d) + ' يوم' : ''));
+  return '<div class="kv" style="' + tone + '"><span class="k">الاشتراك</span><span class="v">' + esc(txt) + '</span></div>';
+}
+function licRenewBtn() {
+  var l = licStore();
+  if (!l || !l.c) return '';
+  return '<div class="btn-row mt8"><a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '?text=' +
+    encodeURIComponent('عايز أجدّد اشتراك ' + ((window.DOMAIN && DOMAIN.name) || '') + ' — كود العميل ' + l.c) +
+    '" target="_blank" rel="noopener">جدّد الاشتراك</a></div>';
 }
 /* رابط صفحة المنتج — الباب اللي صاحب المحل بيدفع منه بعد ما التجربة تخلص. */
 function licProductUrl() {
