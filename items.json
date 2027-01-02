@@ -70,6 +70,74 @@
      "img": "assets/food/market/tomato.jpg"
     }
    ]
+  },
+  "cafe": {
+   "name": "كافيه",
+   "slug": "cafe",
+   "app": "app/cafe/",
+   "hero": "assets/hero/cafe.jpg",
+   "items": [
+    {
+     "name": "قهوة تركي",
+     "price": 25,
+     "img": "assets/food/cafe/turkish.jpg"
+    },
+    {
+     "name": "إسبريسو دوبل",
+     "price": 40,
+     "img": "assets/food/cafe/espresso.jpg"
+    },
+    {
+     "name": "كابتشينو",
+     "price": 55,
+     "img": "assets/food/cafe/cappuccino.jpg"
+    },
+    {
+     "name": "لاتيه",
+     "price": 60,
+     "img": "assets/food/cafe/latte.jpg"
+    },
+    {
+     "name": "آيس كوفي",
+     "price": 65,
+     "img": "assets/food/cafe/iced.jpg"
+    },
+    {
+     "name": "شاي بالنعناع",
+     "price": 20,
+     "img": "assets/food/cafe/tea.jpg"
+    },
+    {
+     "name": "كرواسون",
+     "price": 45,
+     "img": "assets/food/cafe/croissant.jpg"
+    },
+    {
+     "name": "تشيز كيك",
+     "price": 85,
+     "img": "assets/food/cafe/cheesecake.jpg"
+    },
+    {
+     "name": "كيك شوكولاتة",
+     "price": 60,
+     "img": "assets/food/cafe/chocolate-cake.jpg"
+    },
+    {
+     "name": "ساندويتش جبنة",
+     "price": 45,
+     "img": "assets/food/cafe/sandwich.jpg"
+    },
+    {
+     "name": "عصير برتقال",
+     "price": 55,
+     "img": "assets/food/cafe/orange-juice.jpg"
+    },
+    {
+     "name": "مياه ٦٠٠ مل",
+     "price": 10,
+     "img": "assets/food/cafe/water.jpg"
+    }
+   ]
   }
  }
 }

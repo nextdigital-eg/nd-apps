@@ -117,6 +117,9 @@ function seedData() {
   for (var k in m) out[k] = m[k];
   var ac = seedAcademy(out.teachers, out.subjects);
   out.academy = ac.academy;
+  var vd = seedVideos(out.teachers, ac.academy);
+  out.videos = vd.videos;
+  out.videoLinks = [];
   return out;
 }
 
@@ -270,4 +273,26 @@ function seedAcademy(teachers, subjects) {
     };
   });
   return { academy: academy };
+}
+
+
+/* ===== دروس الفيديو (موديول ٤) ===== */
+function seedVideos(teachers, academy) {
+  var videos = [];
+  var n = 0;
+  teachers.forEach(function (t) {
+    var a = academy[t.id] || { courses: [] };
+    (a.courses || []).slice(0, 2).forEach(function (c, j) {
+      videos.push({
+        id: 'vid-' + (++n),
+        teacherId: t.id,
+        title: (j === 0 ? 'الدرس الأول' : 'الدرس التاني') + ' — ' + c.title,
+        course: c.title,
+        duration: String(10 + ((n * 3) % 12)),
+        src: 'media/demo.mp4',
+        created: '2026-12-' + String(10 + n).padStart(2, '0')
+      });
+    });
+  });
+  return { videos: videos };
 }
