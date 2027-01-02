@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/halls.jpg',
-  cats: [
-    { k: 'wedding', label: 'أفراح', img: '../../assets/cat/halls/wedding.jpg' },
-    { k: 'conference', label: 'مؤتمرات', img: '../../assets/cat/halls/conference.jpg' },
-    { k: 'engagement', label: 'خطوبة', img: '../../assets/cat/halls/engagement.jpg' },
-    { k: 'decor', label: 'ديكور', img: '../../assets/cat/halls/decor.jpg' },
-    { k: 'catering', label: 'بوفيه', img: '../../assets/cat/halls/catering.jpg' },
-  ],
-
  "slug": "halls",
  "name": "قاعات برو",
  "demoName": "قاعة الأفراح الكبرى",
@@ -15,6 +6,7 @@ window.DOMAIN = {
  "brand": "#be123c",
  "brandDark": "#9f1239",
  "brandSoft": "#ffe4e6",
+ "hero": "../../assets/sectors/halls/hero.jpg",
  "units": {
   "one": "قاعة",
   "two": "قاعتين",
@@ -27,56 +19,228 @@ window.DOMAIN = {
   "title": "name",
   "sub": "place",
   "fields": [
-   { "k": "name", "label": "اسم القاعة", "type": "text", "req": true },
-   { "k": "place", "label": "المكان", "type": "text" },
-   { "k": "capacity", "label": "السعة (فرد)", "type": "num" },
-   { "k": "price", "label": "سعر الليلة", "type": "num", "money": true },
-   { "k": "deposit", "label": "العربون", "type": "num", "money": true },
-   { "k": "phone", "label": "موبايل الحجز", "type": "tel" }
+   {
+    "k": "name",
+    "label": "اسم القاعة",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "place",
+    "label": "المكان",
+    "type": "text"
+   },
+   {
+    "k": "capacity",
+    "label": "السعة (فرد)",
+    "type": "num"
+   },
+   {
+    "k": "price",
+    "label": "سعر الليلة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "deposit",
+    "label": "العربون",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "phone",
+    "label": "موبايل الحجز",
+    "type": "tel"
+   }
   ]
  },
- "attendance": { "enabled": false },
- "payments": { "enabled": true, "label": "العربون والدفعات" },
- "sales": { "enabled": false },
- "stock": { "enabled": false },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "العربون والدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
  "seed": {
   "records": [
-   { "name": "القاعة الكبرى", "place": "سموحة", "capacity": 400, "price": 18000, "deposit": 5000, "phone": "01011223344" },
-   { "name": "قاعة الياسمين", "place": "سموحة", "capacity": 200, "price": 11000, "deposit": 3000, "phone": "01011223344" },
-   { "name": "قاعة الحديقة", "place": "العجمي", "capacity": 120, "price": 7500, "deposit": 2000, "phone": "01122334455" },
-   { "name": "قاعة المؤتمرات", "place": "سيدي جابر", "capacity": 80, "price": 4500, "deposit": 1500, "phone": "01233445566" }
+   {
+    "name": "القاعة الكبرى",
+    "place": "سموحة",
+    "capacity": 400,
+    "price": 18000,
+    "deposit": 5000,
+    "phone": "01011223344"
+   },
+   {
+    "name": "قاعة الياسمين",
+    "place": "سموحة",
+    "capacity": 200,
+    "price": 11000,
+    "deposit": 3000,
+    "phone": "01011223344"
+   },
+   {
+    "name": "قاعة الحديقة",
+    "place": "العجمي",
+    "capacity": 120,
+    "price": 7500,
+    "deposit": 2000,
+    "phone": "01122334455"
+   },
+   {
+    "name": "قاعة المؤتمرات",
+    "place": "سيدي جابر",
+    "capacity": 80,
+    "price": 4500,
+    "deposit": 1500,
+    "phone": "01233445566"
+   }
   ],
   "payments": [
-   { "r": 0, "amount": 5000, "daysAgo": 2, "note": "عربون فرح" },
-   { "r": 2, "amount": 2000, "daysAgo": 1, "note": "عربون كتب كتاب" }
+   {
+    "r": 0,
+    "amount": 5000,
+    "daysAgo": 2,
+    "note": "عربون فرح"
+   },
+   {
+    "r": 2,
+    "amount": 2000,
+    "daysAgo": 1,
+    "note": "عربون كتب كتاب"
+   }
   ],
   "sales": [],
   "att": [],
   "mods": {
    "bookings": [
-    { "name": "أحمد ومريم", "phone": "01011223355", "hall": "القاعة الكبرى", "date": "2027-02-14", "guests": 350, "package": "باقة الفرح الكاملة", "price": 42000, "status": "محجوز", "daysAgo": 4 },
-    { "name": "سلمى حسن", "phone": "01122334466", "hall": "قاعة الياسمين", "date": "2027-01-22", "guests": 180, "package": "باقة كتب كتاب", "price": 16000, "status": "عربون", "daysAgo": 2 },
-    { "name": "شركة النور", "phone": "01233445577", "hall": "قاعة المؤتمرات", "date": "2027-01-12", "guests": 60, "package": "باقة مؤتمر", "price": 9000, "status": "استفسار", "daysAgo": 0 },
-    { "name": "كريم ونهى", "phone": "01099887700", "hall": "قاعة الحديقة", "date": "2027-03-05", "guests": 110, "package": "باقة عقيقة", "price": 12000, "status": "معاينة", "daysAgo": 1 },
-    { "name": "أ. فاطمة", "phone": "01155667711", "hall": "قاعة الياسمين", "date": "2026-12-30", "guests": 150, "package": "باقة كتب كتاب", "price": 15000, "status": "اتأكد", "daysAgo": 8 }
+    {
+     "name": "أحمد ومريم",
+     "phone": "01011223355",
+     "hall": "القاعة الكبرى",
+     "date": "2027-02-14",
+     "guests": 350,
+     "package": "باقة الفرح الكاملة",
+     "price": 42000,
+     "status": "محجوز",
+     "daysAgo": 4
+    },
+    {
+     "name": "سلمى حسن",
+     "phone": "01122334466",
+     "hall": "قاعة الياسمين",
+     "date": "2027-01-22",
+     "guests": 180,
+     "package": "باقة كتب كتاب",
+     "price": 16000,
+     "status": "عربون",
+     "daysAgo": 2
+    },
+    {
+     "name": "شركة النور",
+     "phone": "01233445577",
+     "hall": "قاعة المؤتمرات",
+     "date": "2027-01-12",
+     "guests": 60,
+     "package": "باقة مؤتمر",
+     "price": 9000,
+     "status": "استفسار",
+     "daysAgo": 0
+    },
+    {
+     "name": "كريم ونهى",
+     "phone": "01099887700",
+     "hall": "قاعة الحديقة",
+     "date": "2027-03-05",
+     "guests": 110,
+     "package": "باقة عقيقة",
+     "price": 12000,
+     "status": "معاينة",
+     "daysAgo": 1
+    },
+    {
+     "name": "أ. فاطمة",
+     "phone": "01155667711",
+     "hall": "قاعة الياسمين",
+     "date": "2026-12-30",
+     "guests": 150,
+     "package": "باقة كتب كتاب",
+     "price": 15000,
+     "status": "اتأكد",
+     "daysAgo": 8
+    }
    ],
    "packages": [
-    { "name": "باقة الفرح الكاملة", "includes": "قاعة + ديكور + دي جي + ضيافة", "price": 42000 },
-    { "name": "باقة كتب كتاب", "includes": "قاعة + ديكور + تصوير", "price": 16000 },
-    { "name": "باقة عقيقة", "includes": "قاعة + ضيافة + توزيعات", "price": 12000 },
-    { "name": "باقة مؤتمر", "includes": "قاعة + شاشة + صوت + بوفيه", "price": 9000 }
+    {
+     "name": "باقة الفرح الكاملة",
+     "includes": "قاعة + ديكور + دي جي + ضيافة",
+     "price": 42000
+    },
+    {
+     "name": "باقة كتب كتاب",
+     "includes": "قاعة + ديكور + تصوير",
+     "price": 16000
+    },
+    {
+     "name": "باقة عقيقة",
+     "includes": "قاعة + ضيافة + توزيعات",
+     "price": 12000
+    },
+    {
+     "name": "باقة مؤتمر",
+     "includes": "قاعة + شاشة + صوت + بوفيه",
+     "price": 9000
+    }
    ],
    "services": [
-    { "name": "تصوير فوتوغرافي", "provider": "استوديو لايت", "price": 4500 },
-    { "name": "دي جي", "provider": "دي جي كريم", "price": 3000 },
-    { "name": "ضيافة إضافية (فرد)", "provider": "مطبخ القاعة", "price": 120 },
-    { "name": "توزيعات وشوكولاتة", "provider": "شوكو لاين", "price": 2500 },
-    { "name": "كوشة وديكور", "provider": "ديكور الأمل", "price": 6000 }
+    {
+     "name": "تصوير فوتوغرافي",
+     "provider": "استوديو لايت",
+     "price": 4500
+    },
+    {
+     "name": "دي جي",
+     "provider": "دي جي كريم",
+     "price": 3000
+    },
+    {
+     "name": "ضيافة إضافية (فرد)",
+     "provider": "مطبخ القاعة",
+     "price": 120
+    },
+    {
+     "name": "توزيعات وشوكولاتة",
+     "provider": "شوكو لاين",
+     "price": 2500
+    },
+    {
+     "name": "كوشة وديكور",
+     "provider": "ديكور الأمل",
+     "price": 6000
+    }
    ],
    "staff": [
-    { "name": "أستاذ رجب", "phone": "01000223344", "role": "مدير القاعة" },
-    { "name": "أم محمد", "phone": "01111334455", "role": "مسؤول الضيافة" },
-    { "name": "مصطفى", "phone": "01222445566", "role": "فني صوت وإضاءة" }
+    {
+     "name": "أستاذ رجب",
+     "phone": "01000223344",
+     "role": "مدير القاعة"
+    },
+    {
+     "name": "أم محمد",
+     "phone": "01111334455",
+     "role": "مسؤول الضيافة"
+    },
+    {
+     "name": "مصطفى",
+     "phone": "01222445566",
+     "role": "فني صوت وإضاءة"
+    }
    ]
   }
  },
@@ -91,18 +255,56 @@ window.DOMAIN = {
    "cust": true,
    "hint": "استفسار → معاينة → عربون → محجوز → اتأكد",
    "statuses": [
-    { "k": "استفسار", "label": "استفسار", "tone": "new" },
-    { "k": "معاينة", "label": "معاينة", "tone": "active" },
-    { "k": "عربون", "label": "عربون", "tone": "active" },
-    { "k": "محجوز", "label": "محجوز", "tone": "active" },
-    { "k": "اتأكد", "label": "اتأكد", "tone": "done" },
-    { "k": "اتلغى", "label": "اتلغى", "tone": "cancel" }
+    {
+     "k": "استفسار",
+     "label": "استفسار",
+     "tone": "new"
+    },
+    {
+     "k": "معاينة",
+     "label": "معاينة",
+     "tone": "active"
+    },
+    {
+     "k": "عربون",
+     "label": "عربون",
+     "tone": "active"
+    },
+    {
+     "k": "محجوز",
+     "label": "محجوز",
+     "tone": "active"
+    },
+    {
+     "k": "اتأكد",
+     "label": "اتأكد",
+     "tone": "done"
+    },
+    {
+     "k": "اتلغى",
+     "label": "اتلغى",
+     "tone": "cancel"
+    }
    ],
    "fields": [
-    { "k": "hall", "label": "القاعة" },
-    { "k": "date", "label": "تاريخ المناسبة", "type": "date" },
-    { "k": "guests", "label": "عدد الأفراد", "type": "num" },
-    { "k": "package", "label": "الباقة" }
+    {
+     "k": "hall",
+     "label": "القاعة"
+    },
+    {
+     "k": "date",
+     "label": "تاريخ المناسبة",
+     "type": "date"
+    },
+    {
+     "k": "guests",
+     "label": "عدد الأفراد",
+     "type": "num"
+    },
+    {
+     "k": "package",
+     "label": "الباقة"
+    }
    ],
    "priceLabel": "قيمة الحجز",
    "wa": "أهلاً {name}، حجز {hall} يوم {date} حالته: {status}. الإجمالي {price}. — {shop}"
@@ -119,9 +321,23 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "باقات المناسبات",
    "fields": [
-    { "k": "name", "label": "اسم الباقة", "type": "text", "req": true },
-    { "k": "price", "label": "السعر", "type": "num", "money": true },
-    { "k": "includes", "label": "بتشمل إيه", "type": "text" }
+    {
+     "k": "name",
+     "label": "اسم الباقة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "includes",
+     "label": "بتشمل إيه",
+     "type": "text"
+    }
    ]
   },
   {
@@ -131,9 +347,22 @@ window.DOMAIN = {
    "one": "خدمة",
    "customer": false,
    "fields": [
-    { "k": "name", "label": "الخدمة", "type": "text", "req": true },
-    { "k": "provider", "label": "مقدّم الخدمة" },
-    { "k": "price", "label": "السعر", "type": "num", "money": true }
+    {
+     "k": "name",
+     "label": "الخدمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "provider",
+     "label": "مقدّم الخدمة"
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    }
    ]
   },
   {
@@ -145,8 +374,20 @@ window.DOMAIN = {
    "homeTitle": "دفعات مستحقة",
    "soonDays": 7,
    "fields": [
-    { "k": "hall", "label": "القاعة" },
-    { "k": "plan", "label": "نوع الدفعة", "type": "select", "options": ["عربون", "قبل المناسبة", "باقي الحساب"] }
+    {
+     "k": "hall",
+     "label": "القاعة"
+    },
+    {
+     "k": "plan",
+     "label": "نوع الدفعة",
+     "type": "select",
+     "options": [
+      "عربون",
+      "قبل المناسبة",
+      "باقي الحساب"
+     ]
+    }
    ],
    "priceLabel": "قيمة الدفعة",
    "wa": "أهلاً {name}، دفعة {hall} مستحقة {date} بمبلغ {price}. — {shop}"
@@ -158,11 +399,27 @@ window.DOMAIN = {
    "one": "موظف",
    "customer": false,
    "fields": [
-    { "k": "name", "label": "الاسم", "type": "text", "req": true },
-    { "k": "phone", "label": "الموبايل", "type": "tel" },
-    { "k": "role", "label": "الدور" }
+    {
+     "k": "name",
+     "label": "الاسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
+    },
+    {
+     "k": "role",
+     "label": "الدور"
+    }
    ]
   }
  ],
- "tabs": ["bookings", "packages", "payments"]
+ "tabs": [
+  "bookings",
+  "packages",
+  "payments"
+ ]
 };
