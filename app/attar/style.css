@@ -420,3 +420,7 @@ body.en .sec-head h2 { font-size: 15px; }
 
 /* الهوية النحاسية تتفرض على أي لون جاي من الدومين */
 :root, html[data-theme="light"], html[data-theme="dark"]{--brand:#c8873f !important;--brand-d:#e6b070 !important;--brand-soft:#2a2016 !important}
+
+/* شرايط التقارير كانت فاتحة (#eee) — بقت شعرة فاتحة على الغامق */
+#view div[style*="background:#eee"]{background:rgba(255,255,255,.10)!important}
+#view div[style*="background:#fff"]{background:rgba(255,255,255,.06)!important}
