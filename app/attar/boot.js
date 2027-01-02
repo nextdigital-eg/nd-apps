@@ -44,7 +44,7 @@ function openApp() {
 function startApp() {
   hideLock();
   if (typeof usersOn === 'function' && usersOn() && !currentUser()) { userPickSheet(); return; }
-  if (!UI.tab) UI.tab = 'home';
+  if (!UI.tab) UI.tab = 'store';
   render();
 }
 function readFields(mod) {

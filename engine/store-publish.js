@@ -133,6 +133,7 @@
         desc: descOf(it),
         price: money(raw),
         hasPrice: hasPrice,
+        img: String(it.img || it.photo || '').trim(),
         unit: ov[id] || it.unit || def
       };
     }).filter(function (it) { return it.name && it.hasPrice; });

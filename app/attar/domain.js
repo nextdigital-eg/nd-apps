@@ -3,7 +3,7 @@ window.DOMAIN = {
  "name": "عطارة برو",
  demoName: 'عطارة ابن سينا',
  "sub": "أعشاب ومستلزمات طبيعية ومخزون من الموبايل",
- "brand": "#6d28d9",
+ "brand": "#c8873f",
  "brandDark": "#5b21b6",
  "brandSoft": "#ede9fe",
  "units": {
