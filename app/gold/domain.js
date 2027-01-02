@@ -272,7 +272,8 @@ window.DOMAIN = {
     "weight": 2.4,
     "stones": "بدون",
     "stamp": "٨٧٥",
-    "deposit": 500
+    "deposit": 500,
+    "img": "../../assets/food/gold/ring3.webp"
    },
    {
     "name": "سبيكة ٥ جرام",
@@ -300,7 +301,8 @@ window.DOMAIN = {
     "weight": 5.6,
     "stones": "بدون",
     "stamp": "٥٨٥",
-    "deposit": 450
+    "deposit": 450,
+    "img": "../../assets/food/gold/chain.webp"
    }
   ],
   "payments": [
