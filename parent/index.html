@@ -301,19 +301,40 @@ function b64d(s){
   for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-/* payload: v, c[centre,phone], s[name,grade,group], x[next lesson], r[sessions] */
+/* compact payload, \u0001-separated:
+   2 | name | grade | next | last note | "off,att,grade,hasHW" x4  */
+var SEP='\u0001';
+function cut(t,n){ t=String(t||''); return t.length>n? t.slice(0,n-1)+'…' : t; }
+function midnight(){ var d=new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+function dayOffset(dstr){
+  var d=new Date(dstr+'T00:00:00'); if(isNaN(d.getTime())) return 0;
+  return Math.round((midnight()-d.getTime())/86400000);
+}
+function fromOffset(off){
+  var d=new Date(midnight()-off*86400000);
+  var m=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+  return d.getFullYear()+'-'+m+'-'+dd;
+}
 function makeCode(st){
-  var cut=function(t,n){ t=String(t||''); return t.length>n? t.slice(0,n-1)+'…' : t; };
-  var p={v:1,c:[db.centre.name||'',db.centre.phone||''],s:[st.name,st.grade,st.group||''],x:cut(st.next,40),
-         r:(st.sessions||[]).slice(-4).map(function(s){ return [s.d,s.a,cut(s.h,44),s.g===''?null:s.g,cut(s.n,70)]; })};
-  return b64e(JSON.stringify(p));
+  var sess=(st.sessions||[]).slice(-4);
+  var last=sess.length? sess[sess.length-1] : null;
+  var rows=sess.map(function(s){
+    return [dayOffset(s.d), s.a, (s.g===''||s.g==null?'':s.g), (s.h||s.hw?'1':'0')].join(',');
+  }).join('|');
+  var parts=['2', cut(st.name,24), st.grade, cut(st.next,40), cut(last&&last.n?last.n:'',60), rows];
+  return b64e(parts.join(SEP));
 }
 function parseCode(code){
-  var o=JSON.parse(b64d(code));
-  if(!o || o.v!==1 || !o.s) throw new Error('bad');
-  return {centre:{name:(o.c&&o.c[0])||'',phone:(o.c&&o.c[1])||''},
-          student:{name:o.s[0],grade:o.s[1],group:o.s[2]||'',next:o.x||'',
-                   sessions:(o.r||[]).map(function(r){ return {d:r[0],a:r[1],h:r[2]||'',g:(r[3]===null?'':r[3]),n:r[4]||''}; })}};
+  var parts=b64d(code).split(SEP);
+  if(parts[0]!=='2' || parts.length<6) throw new Error('bad');
+  var rows=parts[5]? parts[5].split('|') : [];
+  return {centre:{name:'',phone:''},
+          student:{name:parts[1],grade:parts[2],group:'',next:parts[3]||'',
+                   sessions:rows.map(function(r){
+                     var f=r.split(',');
+                     return {d:fromOffset(+f[0]), a:f[1], g:(f[2]===''?'':+f[2]), h:'', hw:f[3]==='1',
+                             n:(r===rows[rows.length-1]? (parts[4]||'') : '')};
+                   })}};
 }
 function shareLink(code){
   var base=location.origin+location.pathname;
@@ -325,7 +346,7 @@ function stats(sessions){
   var tot=sessions.length, present=0, absent=0, late=0, hw=0, hwDone=0, grades=[];
   sessions.forEach(function(s){
     if(s.a==='ح') present++; else if(s.a==='غ') absent++; else if(s.a==='ت') late++;
-    if(s.h){ hw++; if(s.g!=='' && s.g!==null) hwDone++; }
+    if(s.h||s.hw){ hw++; if(s.g!=='' && s.g!==null) hwDone++; }
     if(s.g!=='' && s.g!==null) grades.push(+s.g);
   });
   var avg=grades.length? Math.round(grades.reduce(function(a,b){return a+b;},0)/grades.length):null;
@@ -404,7 +425,15 @@ function openStudent(id){
   var ls=lastSession(st);
   var code=makeCode(st);
   var link=shareLink(code);
-  var msg=encodeURIComponent('متابعة '+st.name+' — '+st.grade+'\n'+link);
+  var sline='';
+  if(ls){
+    sline='آخر حصة: '+(ls.a==='ح'?'حضر':ls.a==='غ'?'غاب':'تأخر');
+    if(ls.h) sline+=' · واجب: '+ls.h;
+    if(ls.g!==''&&ls.g!==null) sline+=' · درجة: '+ls.g+'/100';
+    sline+='\n';
+    if(ls.n) sline+='ملاحظة: '+ls.n+'\n';
+  }
+  var msg=encodeURIComponent('متابعة '+st.name+' — '+st.grade+'\n'+sline+(st.next? 'الدرس الجاي: '+st.next+'\n':'')+'تقرير كامل: '+link);
   var waPhone=(st.phone||'').replace(/[^0-9]/g,'');
   var waHref= waPhone? ('https://wa.me/'+ (waPhone.indexOf('0')===0? '2'+waPhone : waPhone) +'?text='+msg)
                      : ('https://wa.me/?text='+msg);
@@ -500,7 +529,7 @@ function sessionRow(s){
   return '<div style="display:flex;gap:10px;align-items:flex-start">'+
     '<div style="flex:none;padding-top:2px">'+pill+'</div>'+
     '<div><div class="d">'+esc(dateLabel(s.d))+'</div>'+
-    (s.h? '<div class="t">واجب: '+esc(s.h)+'</div>':'')+
+    ((s.h||s.hw)? '<div class="t">واجب: '+esc(s.h||'مسجّل')+'</div>':'')+
     (s.g!==''&&s.g!==null? '<div class="n">الدرجة: '+ar(s.g)+' من ١٠٠</div>':'')+
     (s.n? '<div class="n">'+esc(s.n)+'</div>':'')+
     '</div></div>';
@@ -538,14 +567,14 @@ function renderChildren(){
   box.innerHTML = db.children.map(function(ch, i){
     var s=stats(ch.sessions||[]);
     var ls=lastSession(ch);
-    var hwMissing = (ch.sessions||[]).filter(function(x){return x.h && (x.g===''||x.g===null);}).length;
+    var hwMissing = (ch.sessions||[]).filter(function(x){return (x.h||x.hw) && (x.g===''||x.g===null);}).length;
     var cards = (ch.sessions||[]).slice(-5).reverse().map(function(x){
       var pill = x.a==='ح'? '<span class="pill ok">حضر</span>' :
                  x.a==='غ'? '<span class="pill no">غاب</span>' : '<span class="pill late">تأخر</span>';
       return '<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)">'+
         '<div style="flex:none">'+pill+'</div>'+
         '<div><div class="d">'+esc(dateLabel(x.d))+'</div>'+
-        (x.h? '<div style="font-size:13px">واجب: '+esc(x.h)+(x.g!==''&&x.g!==null?' <b style="color:var(--g)">· '+ar(x.g)+'/١٠٠</b>':'')+'</div>':'')+
+        ((x.h||x.hw)? '<div style="font-size:13px">واجب: '+esc(x.h||'مسجّل')+(x.g!==''&&x.g!==null?' <b style="color:var(--g)">· '+ar(x.g)+'/١٠٠</b>':'')+'</div>':'')+
         (x.n? '<div class="n">'+esc(x.n)+'</div>':'')+
         '</div></div>';
     }).join('');
