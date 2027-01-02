@@ -1,20 +1,12 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/carrental.jpg',
-  cats: [
-    { k: 'economy', label: 'اقتصادية', img: '../../assets/cat/carrental/economy.jpg' },
-    { k: 'suv', label: 'عائلية', img: '../../assets/cat/carrental/suv.jpg' },
-    { k: 'luxury', label: 'فخمة', img: '../../assets/cat/carrental/luxury.jpg' },
-    { k: 'interior', label: 'من جوه العربية', img: '../../assets/cat/carrental/interior.jpg' },
-    { k: 'fleet', label: 'أسطول', img: '../../assets/cat/carrental/fleet.jpg' },
-  ],
-
  "slug": "carrental",
- "name": "تأجير سيارات برو",
+ "name": "إيجار سيارات برو",
  "demoName": "أوتو رنت الإسكندرية",
  "sub": "إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
  "brand": "#0369a1",
  "brandDark": "#075985",
  "brandSoft": "#e0f2fe",
+ "hero": "../../assets/sectors/carrental/hero.jpg",
  "units": {
   "one": "عقد",
   "two": "عقدين",
@@ -27,62 +19,282 @@ window.DOMAIN = {
   "title": "name",
   "sub": "car",
   "fields": [
-   { "k": "name", "label": "اسم المستأجر", "type": "text", "req": true },
-   { "k": "phone", "label": "الموبايل", "type": "tel" },
-   { "k": "car", "label": "العربية", "type": "text" },
-   { "k": "from", "label": "من تاريخ", "type": "date" },
-   { "k": "to", "label": "إلى تاريخ", "type": "date" },
-   { "k": "days", "label": "عدد الأيام", "type": "num" },
-   { "k": "total", "label": "قيمة العقد", "type": "num", "money": true },
-   { "k": "deposit", "label": "التأمين", "type": "num", "money": true }
+   {
+    "k": "name",
+    "label": "اسم المستأجر",
+    "type": "text",
+    "req": true
+   },
+   {
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "car",
+    "label": "العربية",
+    "type": "text"
+   },
+   {
+    "k": "from",
+    "label": "من تاريخ",
+    "type": "date"
+   },
+   {
+    "k": "to",
+    "label": "إلى تاريخ",
+    "type": "date"
+   },
+   {
+    "k": "days",
+    "label": "عدد الأيام",
+    "type": "num"
+   },
+   {
+    "k": "total",
+    "label": "قيمة العقد",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "deposit",
+    "label": "التأمين",
+    "type": "num",
+    "money": true
+   }
   ]
  },
- "attendance": { "enabled": false },
- "payments": { "enabled": true, "label": "الدفعات" },
- "sales": { "enabled": false },
- "stock": { "enabled": false },
+ "attendance": {
+  "enabled": false
+ },
+ "payments": {
+  "enabled": true,
+  "label": "الدفعات"
+ },
+ "sales": {
+  "enabled": false
+ },
+ "stock": {
+  "enabled": false
+ },
  "seed": {
   "records": [
-   { "name": "أحمد الشريف", "phone": "01011223344", "car": "تويوتا كورولا ٢٠٢٢", "from": "2027-01-03", "to": "2027-01-06", "days": 3, "total": 4500, "deposit": 3000 },
-   { "name": "منى عبد الله", "phone": "01122334455", "car": "هيونداي إلنترا ٢٠٢١", "from": "2027-01-05", "to": "2027-01-12", "days": 7, "total": 9100, "deposit": 3000 },
-   { "name": "شركة النيل", "phone": "01233445566", "car": "فان تويوتا هايس", "from": "2027-01-10", "to": "2027-01-20", "days": 10, "total": 22000, "deposit": 5000 },
-   { "name": "كريم فؤاد", "phone": "01099887766", "car": "كيا سيراتو ٢٠٢٠", "from": "2026-12-28", "to": "2026-12-31", "days": 3, "total": 3900, "deposit": 2500 }
+   {
+    "name": "أحمد الشريف",
+    "phone": "01011223344",
+    "car": "تويوتا كورولا ٢٠٢٢",
+    "from": "2027-01-03",
+    "to": "2027-01-06",
+    "days": 3,
+    "total": 4500,
+    "deposit": 3000
+   },
+   {
+    "name": "منى عبد الله",
+    "phone": "01122334455",
+    "car": "هيونداي إلنترا ٢٠٢١",
+    "from": "2027-01-05",
+    "to": "2027-01-12",
+    "days": 7,
+    "total": 9100,
+    "deposit": 3000
+   },
+   {
+    "name": "شركة النيل",
+    "phone": "01233445566",
+    "car": "فان تويوتا هايس",
+    "from": "2027-01-10",
+    "to": "2027-01-20",
+    "days": 10,
+    "total": 22000,
+    "deposit": 5000
+   },
+   {
+    "name": "كريم فؤاد",
+    "phone": "01099887766",
+    "car": "كيا سيراتو ٢٠٢٠",
+    "from": "2026-12-28",
+    "to": "2026-12-31",
+    "days": 3,
+    "total": 3900,
+    "deposit": 2500
+   }
   ],
   "payments": [
-   { "r": 0, "amount": 4500, "daysAgo": 2, "note": "دفع مقدم" },
-   { "r": 1, "amount": 3000, "daysAgo": 1, "note": "تأمين" }
+   {
+    "r": 0,
+    "amount": 4500,
+    "daysAgo": 2,
+    "note": "دفع مقدم"
+   },
+   {
+    "r": 1,
+    "amount": 3000,
+    "daysAgo": 1,
+    "note": "تأمين"
+   }
   ],
   "sales": [],
   "att": [],
   "mods": {
    "jobs": [
-    { "r": 0, "device": "تويوتا كورولا ٢٠٢٢", "unitId": "#1", "issue": "تسليم للعميل", "tech": "محمد", "price": 0, "dueIn": 1, "status": "جديد", "daysAgo": 0 },
-    { "r": 1, "device": "هيونداي إلنترا ٢٠٢١", "unitId": "#2", "issue": "استلام من العميل", "tech": "سيد", "price": 0, "dueIn": 4, "status": "جديد", "daysAgo": 0 },
-    { "r": 3, "device": "كيا سيراتو ٢٠٢٠", "unitId": "#4", "issue": "غسيل وتنظيف قبل التسليم", "tech": "مصطفى", "price": 120, "dueIn": 0, "status": "شغال", "daysAgo": 1 },
-    { "r": 2, "device": "فان تويوتا هايس", "unitId": "#3", "issue": "فحص قبل التسليم", "tech": "محمد", "price": 0, "status": "جاهز", "daysAgo": 2 }
+    {
+     "r": 0,
+     "device": "تويوتا كورولا ٢٠٢٢",
+     "unitId": "#1",
+     "issue": "تسليم للعميل",
+     "tech": "محمد",
+     "price": 0,
+     "dueIn": 1,
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "r": 1,
+     "device": "هيونداي إلنترا ٢٠٢١",
+     "unitId": "#2",
+     "issue": "استلام من العميل",
+     "tech": "سيد",
+     "price": 0,
+     "dueIn": 4,
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "r": 3,
+     "device": "كيا سيراتو ٢٠٢٠",
+     "unitId": "#4",
+     "issue": "غسيل وتنظيف قبل التسليم",
+     "tech": "مصطفى",
+     "price": 120,
+     "dueIn": 0,
+     "status": "شغال",
+     "daysAgo": 1
+    },
+    {
+     "r": 2,
+     "device": "فان تويوتا هايس",
+     "unitId": "#3",
+     "issue": "فحص قبل التسليم",
+     "tech": "محمد",
+     "price": 0,
+     "status": "جاهز",
+     "daysAgo": 2
+    }
    ],
    "units": [
-    { "customerId": "#0", "brand": "تويوتا", "model": "كورولا ٢٠٢٢", "serial": "س ط ص ٤٢٨١", "btu": "٢٠٢٢", "gasType": "بنزين", "installDate": "2022-03-01", "warrantyYears": 3 },
-    { "customerId": "#1", "brand": "هيونداي", "model": "إلنترا ٢٠٢١", "serial": "أ ب ج ١١٩٢", "btu": "٢٠٢١", "gasType": "بنزين", "installDate": "2021-06-15", "warrantyYears": 3 },
-    { "customerId": "#2", "brand": "تويوتا", "model": "هايس فان", "serial": "ر ن م ٧٧٣٤", "btu": "٢٠٢٠", "gasType": "ديزل", "installDate": "2020-01-20", "warrantyYears": 3 },
-    { "customerId": "#3", "brand": "كيا", "model": "سيراتو ٢٠٢٠", "serial": "م ك ل ٣٣٥٥", "btu": "٢٠٢٠", "gasType": "بنزين", "installDate": "2020-09-10", "warrantyYears": 3 }
+    {
+     "customerId": "#0",
+     "brand": "تويوتا",
+     "model": "كورولا ٢٠٢٢",
+     "serial": "س ط ص ٤٢٨١",
+     "btu": "٢٠٢٢",
+     "gasType": "بنزين",
+     "installDate": "2022-03-01",
+     "warrantyYears": 3
+    },
+    {
+     "customerId": "#1",
+     "brand": "هيونداي",
+     "model": "إلنترا ٢٠٢١",
+     "serial": "أ ب ج ١١٩٢",
+     "btu": "٢٠٢١",
+     "gasType": "بنزين",
+     "installDate": "2021-06-15",
+     "warrantyYears": 3
+    },
+    {
+     "customerId": "#2",
+     "brand": "تويوتا",
+     "model": "هايس فان",
+     "serial": "ر ن م ٧٧٣٤",
+     "btu": "٢٠٢٠",
+     "gasType": "ديزل",
+     "installDate": "2020-01-20",
+     "warrantyYears": 3
+    },
+    {
+     "customerId": "#3",
+     "brand": "كيا",
+     "model": "سيراتو ٢٠٢٠",
+     "serial": "م ك ل ٣٣٥٥",
+     "btu": "٢٠٢٠",
+     "gasType": "بنزين",
+     "installDate": "2020-09-10",
+     "warrantyYears": 3
+    }
    ],
    "contracts": [
-    { "r": 0, "every": 3, "nextIn": 4, "price": 3000, "visits": 1 },
-    { "r": 1, "every": 6, "nextIn": 12, "price": 2500, "visits": 1 }
+    {
+     "r": 0,
+     "every": 3,
+     "nextIn": 4,
+     "price": 3000,
+     "visits": 1
+    },
+    {
+     "r": 1,
+     "every": 6,
+     "nextIn": 12,
+     "price": 2500,
+     "visits": 1
+    }
    ],
    "parts": [
-    { "name": "تغيير زيت (خدمة)", "qty": 1, "min": 0, "cost": 900, "price": 1200, "supplier": "مركز الخدمة" },
-    { "name": "غسيل وتنظيف", "qty": 1, "min": 0, "cost": 60, "price": 120, "supplier": "مغسلة الجوار" },
-    { "name": "تأمين شامل (شهر)", "qty": 1, "min": 0, "cost": 1800, "price": 2200, "supplier": "شركة التأمين" }
+    {
+     "name": "تغيير زيت (خدمة)",
+     "qty": 1,
+     "min": 0,
+     "cost": 900,
+     "price": 1200,
+     "supplier": "مركز الخدمة"
+    },
+    {
+     "name": "غسيل وتنظيف",
+     "qty": 1,
+     "min": 0,
+     "cost": 60,
+     "price": 120,
+     "supplier": "مغسلة الجوار"
+    },
+    {
+     "name": "تأمين شامل (شهر)",
+     "qty": 1,
+     "min": 0,
+     "cost": 1800,
+     "price": 2200,
+     "supplier": "شركة التأمين"
+    }
    ],
    "appts": [
-    { "r": 0, "dateIn": 0, "time": "11:00", "service": "تسليم عربية", "status": "مؤكد" },
-    { "r": 1, "dateIn": 2, "time": "17:00", "service": "استلام عربية", "status": "مؤكد" }
+    {
+     "r": 0,
+     "dateIn": 0,
+     "time": "11:00",
+     "service": "تسليم عربية",
+     "status": "مؤكد"
+    },
+    {
+     "r": 1,
+     "dateIn": 2,
+     "time": "17:00",
+     "service": "استلام عربية",
+     "status": "مؤكد"
+    }
    ],
    "staff": [
-    { "name": "محمد مسؤول التسليم", "phone": "01099887766", "role": "تسليم واستلام", "pct": 5 },
-    { "name": "سيد المتابعة", "phone": "01155667788", "role": "متابعة العقود", "pct": 5 }
+    {
+     "name": "محمد مسؤول التسليم",
+     "phone": "01099887766",
+     "role": "تسليم واستلام",
+     "pct": 5
+    },
+    {
+     "name": "سيد المتابعة",
+     "phone": "01155667788",
+     "role": "متابعة العقود",
+     "pct": 5
+    }
    ]
   }
  },
@@ -97,14 +309,47 @@ window.DOMAIN = {
    "home": true,
    "homeTitle": "الأسطول",
    "fields": [
-    { "k": "customerId", "label": "آخر مستأجر", "type": "ref", "mod": "contracts" },
-    { "k": "brand", "label": "الماركة", "type": "text" },
-    { "k": "model", "label": "الموديل", "type": "text" },
-    { "k": "serial", "label": "رقم اللوحة", "type": "text" },
-    { "k": "btu", "label": "سنة الصنع", "type": "text" },
-    { "k": "gasType", "label": "الوقود", "type": "text" },
-    { "k": "installDate", "label": "تاريخ الشراء", "type": "date" },
-    { "k": "warrantyYears", "label": "سنوات التأمين", "type": "num" }
+    {
+     "k": "customerId",
+     "label": "آخر مستأجر",
+     "type": "ref",
+     "mod": "contracts"
+    },
+    {
+     "k": "brand",
+     "label": "الماركة",
+     "type": "text"
+    },
+    {
+     "k": "model",
+     "label": "الموديل",
+     "type": "text"
+    },
+    {
+     "k": "serial",
+     "label": "رقم اللوحة",
+     "type": "text"
+    },
+    {
+     "k": "btu",
+     "label": "سنة الصنع",
+     "type": "text"
+    },
+    {
+     "k": "gasType",
+     "label": "الوقود",
+     "type": "text"
+    },
+    {
+     "k": "installDate",
+     "label": "تاريخ الشراء",
+     "type": "date"
+    },
+    {
+     "k": "warrantyYears",
+     "label": "سنوات التأمين",
+     "type": "num"
+    }
    ]
   },
   {
@@ -115,12 +360,42 @@ window.DOMAIN = {
    "icon": "job",
    "kpi": "open",
    "kpiLabel": "مهمة مفتوحة",
-   "statuses": ["جديد", "شغال", "جاهز", "اتسلّم"],
-   "chips": ["n", "y", "b", "g"],
+   "statuses": [
+    "جديد",
+    "شغال",
+    "جاهز",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "b",
+    "g"
+   ],
    "fields": [
-    { "k": "unitId", "label": "العربية", "type": "ref", "mod": "units" },
-    { "k": "fuel", "label": "الوقود عند التسليم", "type": "select", "options": ["فاضي", "ربع", "نص", "تلات تربع", "مليان"] },
-    { "k": "km", "label": "العداد", "type": "num" }
+    {
+     "k": "unitId",
+     "label": "العربية",
+     "type": "ref",
+     "mod": "units"
+    },
+    {
+     "k": "fuel",
+     "label": "الوقود عند التسليم",
+     "type": "select",
+     "options": [
+      "فاضي",
+      "ربع",
+      "نص",
+      "تلات تربع",
+      "مليان"
+     ]
+    },
+    {
+     "k": "km",
+     "label": "العداد",
+     "type": "num"
+    }
    ],
    "deviceLabel": "العربية",
    "wa": "أهلاً {name}، عربية {device} جاهزة للتسليم {due}. — {shop}"
@@ -161,5 +436,9 @@ window.DOMAIN = {
    "icon": "staff"
   }
  ],
- "tabs": ["units", "jobs", "contracts"]
+ "tabs": [
+  "units",
+  "jobs",
+  "contracts"
+ ]
 };
