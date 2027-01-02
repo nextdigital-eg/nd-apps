@@ -164,8 +164,8 @@ function moneyInvoices() {
   list.slice(0, 60).forEach(function (inv) {
     var s = stu(inv.studentId), st = invStatus(inv);
     h += '<button class="list-row" data-inv="' + inv.id + '"><span class="av">' + esc(initials(s.name)) + '</span>'
-      + '<span class="grow"><span class="nm">' + esc(s.name) + ' — ' + esc(inv.no) + '</span>'
-      + '<span class="sub">' + esc(cls(inv.classId).name) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + ' · استحقاق ' + dateAr(inv.dueDate) + '</span></span>'
+      + '<span class="grow"><span class="nm">' + esc(s.name) + '</span>'
+      + '<span class="sub">فاتورة ' + esc(inv.no) + ' · ' + esc(cls(inv.classId).name) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + '</span></span>'
       + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></button>';
   });
   h += '</div></div>';
