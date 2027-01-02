@@ -115,7 +115,7 @@ function latGroup(v) {
   return (neg ? '-' : '') + out;
 }
 /* العرض الافتراضي: عربي-هندي — أي شاشة بتنادي groupNum بتاخد أرقام عربية */
-function groupNum(v) { return arDigits(latGroup(v)); }
+function groupNum(v) { return arDigits(latGroup(v)).replace(/,/g, '\u066c'); }
 /* ===== التنسيق المركزي للأرقام =====
    أي رقم بيتعرض للمستخدم لازم يعدّي من هنا: أرقام عربية-هندية + فاصل آلاف عربي (٬).
    التصدير (Excel/CSV) بيفضل لاتيني عشان الملفات تفتح صح في أي برنامج. */

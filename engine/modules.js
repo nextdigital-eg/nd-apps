@@ -226,6 +226,7 @@ function rowSub(m, r, isList) {
     } else {
       ['cost', 'price', 'amount', 'total', 'fee'].forEach(function (k) {
         if (parts.length >= 2) return;
+        if (k === m.price) return;   /* السعر اتحط فوق خلاص — مايتكررش مرتين في نفس السطر */
         if (r[k] !== undefined && r[k] !== '' && num(r[k])) {
           var lab = '';
           (m.fields || []).forEach(function (f) { if (f.k === k) lab = f.label || ''; });
@@ -670,6 +671,14 @@ function viewModRec(m, id) {
   try { var _r0 = mrec(m.k, id); if (_r0 && typeof fillComputedRec === 'function') fillComputedRec(_r0, m); } catch (e4) {}
   var r = mrec(m.k, id);
   var h = '<div class="card">';
+  /* رقم الدفعة موجود في السجل بس مش من ضمن حقول الموديول (الصيدلية) — بنعرضه جنب الصلاحية */
+  var _hasBatchF = (m.fields || []).some(function (f) { return f && f.k === 'batch'; });
+  var _batchDone = false;
+  function _batchKV() {
+    if (_batchDone || _hasBatchF || !r || !r.batch) return '';
+    _batchDone = true;
+    return '<div class="kv"><span class="k">الدفعة</span><span class="v">' + esc(arText(r.batch)) + '</span></div>';
+  }
   (m.fields || []).forEach(function (f) {
     /* حقول التخصص (زي قياسات النظر) بتظهر في تخصصها بس */
     if (f.spec && typeof specOf === 'function' && f.spec !== specOf()) return;
@@ -685,7 +694,9 @@ function viewModRec(m, id) {
     else if (f.type === 'select' && (v === 'true' || v === 'false')) shown = v === 'true' ? 'أيوه' : 'لأ';
     else shown = v == null || v === '' ? '—' : arNumText(prettyCode(String(v)));
     h += '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v' + (f.type === 'num' || f.money || f.type === 'tel' ? ' mono' : '') + '">' + esc(shown) + '</span></div>';
+    if (f.k === 'exp') h += _batchKV();
   });
+  h += _batchKV();
   /* الإجمالي المحسوب: سعر × كمية — بيظهر بس لو الاتنين متسجلين */
   var _qk = ((m.fields || []).filter(function (f) { return f.k === 'qty'; })[0] || {}).k;
   if (m.price && _qk && num(r[m.price]) > 0 && num(r[_qk]) > 0) {
