@@ -56,6 +56,31 @@ window.DOMAIN = {
     "k": "notes",
     "label": "ملاحظات",
     "type": "text"
+   },
+   {
+    "k": "activity",
+    "label": "النشاط",
+    "type": "text"
+   },
+   {
+    "k": "taxfile",
+    "label": "رقم الملف الضريبي",
+    "type": "text"
+   },
+   {
+    "k": "period",
+    "label": "دورة الإقرار",
+    "type": "select",
+    "options": [
+     "شهري",
+     "ربع سنوي",
+     "سنوي"
+    ]
+   },
+   {
+    "k": "started",
+    "label": "بداية التعامل",
+    "type": "text"
    }
   ]
  },
@@ -79,42 +104,66 @@ window.DOMAIN = {
     "phone": "01011223344",
     "kind": "شركة",
     "fee": 3500,
-    "tax": "٥٤٢-١١٩-٨٨٧"
+    "tax": "٥٤٢-١١٩-٨٨٧",
+    "activity": "مطعم",
+    "taxfile": "٤٥٦-١٢٣",
+    "period": "شهري",
+    "started": "يناير ٢٠٢٥"
    },
    {
     "name": "مطعم الأصيل",
     "phone": "01122334455",
     "kind": "شركة صغيرة",
     "fee": 2200,
-    "tax": "٤٤١-٧٧٢-٣٣٠"
+    "tax": "٤٤١-٧٧٢-٣٣٠",
+    "activity": "مقاولات",
+    "taxfile": "٧٨٩-٤٥٦",
+    "period": "ربع سنوي",
+    "started": "مارس ٢٠٢٤"
    },
    {
     "name": "أ. محمود رضا",
     "phone": "01233445566",
     "kind": "فردي",
     "fee": 900,
-    "tax": ""
+    "tax": "",
+    "activity": "تجارة إلكترونية",
+    "taxfile": "٣٢١-٩٨٧",
+    "period": "شهري",
+    "started": "أغسطس ٢٠٢٥"
    },
    {
     "name": "عيادة د. سلمى",
     "phone": "01099887766",
     "kind": "مؤسسة",
     "fee": 2800,
-    "tax": "٧٧١-٣٣٨-١٢٢"
+    "tax": "٧٧١-٣٣٨-١٢٢",
+    "activity": "عيادة",
+    "taxfile": "٦٥٤-٣٢١",
+    "period": "سنوي",
+    "started": "مايو ٢٠٢٣"
    },
    {
     "name": "ورشة الأمانة",
     "phone": "01155667788",
     "kind": "شركة صغيرة",
     "fee": 1800,
-    "tax": ""
+    "tax": "",
+    "activity": "مطعم",
+    "taxfile": "٤٥٦-١٢٣",
+    "period": "شهري",
+    "started": "يناير ٢٠٢٥"
    },
    {
     "name": "شركة دلتا للمقاولات",
     "phone": "01277889900",
     "kind": "شركة",
     "fee": 5000,
-    "tax": "٢٢٣-٩٩١-٥٥٤"
+    "tax": "٢٢٣-٩٩١-٥٥٤",
+    "activity": "مقاولات",
+    "taxfile": "٧٨٩-٤٥٦",
+    "period": "ربع سنوي",
+    "started": "مارس ٢٠٢٤"
    }
   ],
   "payments": [
@@ -339,7 +388,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الاشتراك",
-   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}",
+   "short": "اشتراكات"
   },
   {
    "k": "declarations",
@@ -375,7 +425,15 @@ window.DOMAIN = {
    "fields": [
     {
      "k": "kind",
-     "label": "نوع الإقرار"
+     "label": "نوع الإقرار",
+     "type": "select",
+     "options": [
+      "ضريبة دخل",
+      "ضريبة قيمة مضافة",
+      "تأمينات اجتماعية",
+      "إقرار سنوي",
+      "إقرار شهري"
+     ]
     },
     {
      "k": "due",
@@ -384,7 +442,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "أتعاب الإقرار",
-   "wa": "أهلاً {name}، إقرار {kind} ميعاده {due} وحالته {status}. — {shop}"
+   "wa": "أهلاً {name}، إقرار {kind} ميعاده {due} وحالته {status}. — {shop}",
+   "short": "إقرارات"
   },
   {
    "k": "tasks",
@@ -421,7 +480,9 @@ window.DOMAIN = {
      "label": "الميعاد",
      "type": "date"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "مهام"
   },
   {
    "k": "docs",
@@ -451,7 +512,9 @@ window.DOMAIN = {
       "مرفوض"
      ]
     }
-   ]
+   ],
+   "nav": false,
+   "short": "مستندات"
   },
   {
    "k": "appts",
@@ -463,7 +526,9 @@ window.DOMAIN = {
      "k": "service",
      "label": "الموضوع"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "مواعيد"
   },
   {
    "k": "services",
@@ -473,7 +538,8 @@ window.DOMAIN = {
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true
+   "nav": false,
+   "short": "خدمات"
   }
  ],
  "tabs": [
