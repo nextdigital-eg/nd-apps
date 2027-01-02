@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "studio",
- "name": "Omnex Studio",
+ "name": "استوديو برو",
  "demoName": "استوديو الأمانة",
  "sub": "استوديو تصوير — حجز جلسات وباكدجات ومدفوعات من الموبايل",
  "brand": "#9d174d",
