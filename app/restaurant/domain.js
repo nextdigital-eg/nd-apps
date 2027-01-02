@@ -82,7 +82,13 @@ window.DOMAIN = {
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "الدفعات",
+  "deposit": {
+   "enabled": true,
+   "pct": 30,
+   "amount": 50,
+   "label": "عربون الحجز"
+  }
  },
  "sales": {
   "enabled": true
