@@ -184,7 +184,7 @@ window.DOMAIN = {
     "name": "بيتيفور مشكل",
     "price": 150,
     "cost": 95,
-    "qty": 0,
+    "qty": 6,
     "min": 5,
     "inDays": 60
    },
