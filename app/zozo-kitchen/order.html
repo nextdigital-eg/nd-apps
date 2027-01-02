@@ -191,17 +191,17 @@ var app=document.getElementById('app');
 var list=function(){ return CFG.items.map(function(it,i){return {it:it,i:i};}).filter(function(o){ return CAT==='all'||o.it.c===CAT; }); };
 function card(it,idx){
   var q=CART[idx]||0;
-  return '<div class="item">'+thumb(it)+'<div class="ibody">'+
+  return '<div class="item">'+thumb(it, CAT==='all')+'<div class="ibody">'+
     '<div class="iname">'+esc(it.n)+'</div><div class="idesc">'+esc(it.d||'')+'</div>'+
     '<div class="irow"><span class="price">'+money(it.p)+'</span>'+
     (q? '<div class="step"><button type="button" data-dec="'+idx+'">−</button><span>'+ar(q)+'</span><button type="button" data-inc="'+idx+'">+</button></div>'
       : '<button class="add" type="button" data-inc="'+idx+'">أضف</button>')+
     '</div></div></div>';
 }
-function thumb(it){
+function thumb(it, showCat){
   if(it.img) return '<div class="thumb"><img src="'+esc(it.img)+'" alt="'+esc(it.n)+'" loading="lazy"></div>';
-  /* مفيش صورة حقيقية للطبق → لافتة القسم بهدوء، مش أيقونة مكررة على كل صنف */
-  return '<div class="thumb ph2"><span class="cattag">'+esc(it.c||'')+'</span></div>';
+  /* مفيش صورة حقيقية → لافتة قسم الصنف نفسه، وتظهر بس في «الكل» عشان ما تتكررش تحت فلتر قسم واحد */
+  return '<div class="thumb ph2">'+(showCat?'<span class="cattag">'+esc(it.c||'')+'</span>':'')+'</div>';
 }
 function b64u(o){
   var u=new TextEncoder().encode(JSON.stringify(o)), s='';
