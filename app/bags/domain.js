@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "bags",
- "name": "Omnex Bags",
+ "name": "شنط برو",
  "demoName": "شنط الأمانة",
  "sub": "شنط وحقائب ومخزون وطلبات من الموبايل",
  "brand": "#7c3aed",
@@ -88,7 +88,7 @@ window.DOMAIN = {
    },
    {
     "k": "sku",
-    "label": "كود الصنف (SKU)",
+    "label": "كود الصنف",
     "type": "text"
    },
    {
