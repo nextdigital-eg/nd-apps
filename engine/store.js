@@ -19,12 +19,13 @@
     [/عصير|مانجو|برتقال|ليمون|جوافة|سموذي|مشروب/i, 'cold'],
     [/كرواسون|توست|ساندويتش|خبز|فطير/i, 'bread'],
     [/كيك|تشيز|تورتة|حلو|بسكويت|جاتو/i, 'sweet'],
-    [/بيتزا|برجر|فراخ|دجاج|شيش|لحم|كباب|كفتة|سمك|جمبري|شوربة|سلطة|طبق/i, 'dish']
+    [/بيتزا|برجر|فراخ|دجاج|شيش|لحم|كباب|كفتة|سمك|جمبري|شوربة|سلطة|طبق/i, 'dish'],
+    [/كورولا|النترا|إلنترا|سيراتو|صني|اوبترا|أوبترا|تويوتا|هيونداي|كيا|نيسان|شيفروليه|بي ?واي ?دي|عربية|سيارة|car/i, 'car']
   ];
   function art(name) {
     var s = String(name || '');
     for (var i = 0; i < ART.length; i++) if (ART[i][0].test(s)) return ART[i][1];
-    return 'dish';
+    return 'box';
   }
 
   function b64enc(str) {
@@ -50,7 +51,7 @@
       w: (f.shop && f.shop.whatsapp) || '',
       cur: 'ج.م',
       items: (f.products || []).map(function (p) {
-        return { n: p.name, p: Number(p.price) || 0, d: p.desc || '', c: cats[p.cat] || '', i: art(p.name) };
+        return { n: p.name, p: Number(p.price) || 0, d: p.desc || '', c: cats[p.cat] || '', i: (p.img || art(p.name)), q: p.qty };
       })
     };
     return out;

@@ -179,9 +179,26 @@
       },
       categories: [{ id: catId, name: labelOf(sl) }],
       products: list.map(function (it) {
-        return { id: it.id, name: it.name, desc: it.desc, price: it.price, cat: catId, unit: it.unit };
+        return { id: it.id, name: it.name, desc: it.desc, price: it.price, cat: catId, unit: it.unit, img: (it.img || it.photo || demoImg(sl, it.name) || ''), qty: it.qty };
       })
     };
+  }
+
+  /* صور تجريبية للمتجر لما الصنف نفسه ملوش صورة (معرض السيارات) */
+  var DEMO_IMG = {
+    showroom: [
+      [/كورولا|corolla/i, 'img/corolla.jpg'],
+      [/النترا|إلنترا|elantra/i, 'img/elantra.jpg'],
+      [/سيراتو|cerato/i, 'img/cerato.jpg'],
+      [/صني|sunny/i, 'img/sunny.jpg'],
+      [/وبترا|أوبترا|اوبترا|optra/i, 'img/optra.jpg'],
+      [/بي ?واي ?دي|byd/i, 'img/byd.jpg']
+    ]
+  };
+  function demoImg(sl, name) {
+    var a = DEMO_IMG[sl] || [], i;
+    for (i = 0; i < a.length; i++) if (a[i][0].test(String(name || ''))) return a[i][1];
+    return '';
   }
 
   function check(f) {

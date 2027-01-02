@@ -1,0 +1,65 @@
+{
+ "note": "demo car photos from Wikimedia Commons (free license); replace with real showroom photos from the cars data",
+ "images": {
+  "corolla.jpg": {
+   "license": [
+    "Own",
+    "self|cc-by-sa-4.0"
+   ],
+   "author": [
+    "[[User:Alexander-93"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg"
+  },
+  "elantra.jpg": {
+   "license": [
+    "own",
+    "self|cc-zero"
+   ],
+   "author": [
+    "[[User:Cutlass"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg"
+  },
+  "cerato.jpg": {
+   "license": [
+    "own",
+    "self|cc-by-sa-4.0"
+   ],
+   "author": [
+    "[[User:LuvsMG481"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Cerato_S_hatchback_front.jpg"
+  },
+  "sunny.jpg": {
+   "license": [
+    "own",
+    "self|cc-by-sa-4.0"
+   ],
+   "author": [
+    "[[User:ToyGTone"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Nissan_Sunny_2019.jpg"
+  },
+  "optra.jpg": {
+   "license": [
+    "own",
+    "self|cc-by-sa-4.0"
+   ],
+   "author": [
+    "[[User:Elise240SX"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:2005_Chevrolet_Optra_LS_Sedan_in_Melange_Beige,_Front_Right,_10-31-2022.jpg"
+  },
+  "byd.jpg": {
+   "license": [
+    "own",
+    "self|cc-by-sa-4.0"
+   ],
+   "author": [
+    "[[User:Alexander-93"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6491.jpg"
+  }
+ }
+}
