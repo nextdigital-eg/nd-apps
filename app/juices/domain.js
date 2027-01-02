@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/juices.jpg',
-  cats: [
-    { k: 'orange', label: 'عصير برتقال', img: '../../assets/cat/juices/orange.jpg' },
-    { k: 'smoothie', label: 'سموذي', img: '../../assets/cat/juices/smoothie.jpg' },
-    { k: 'milkshake', label: 'ميلك شيك', img: '../../assets/cat/juices/milkshake.jpg' },
-    { k: 'fruit', label: 'فواكه طازة', img: '../../assets/cat/juices/fruit.jpg' },
-    { k: 'mixed', label: 'عصائر مشكلة', img: '../../assets/cat/juices/mixed.jpg' }
-  ],
-
  "slug": "juices",
  "name": "عصائر برو",
  demoName: 'عصائر فريش',
@@ -87,66 +78,99 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "عصير برتقال كبير",
+    "name": "عصير برتقال",
+    "img": "../../assets/food/juices/orange.jpg",
     "price": 45,
     "cost": 20,
-    "qty": 60,
-    "min": 15
+    "qty": 40,
+    "min": 10
    },
    {
     "name": "عصير مانجو",
-    "price": 60,
-    "cost": 32,
+    "img": "../../assets/food/juices/mango.jpg",
+    "price": 55,
+    "cost": 25,
+    "qty": 35,
+    "min": 10
+   },
+   {
+    "name": "عصير ليمون بالنعناع",
+    "img": "../../assets/food/juices/lemon.jpg",
+    "price": 40,
+    "cost": 15,
     "qty": 40,
     "min": 12
    },
    {
     "name": "عصير فراولة",
-    "price": 55,
-    "cost": 28,
-    "qty": 35,
+    "img": "../../assets/food/juices/strawberry.jpg",
+    "price": 50,
+    "cost": 22,
+    "qty": 30,
     "min": 10
    },
    {
-    "name": "ليمون بالنعناع",
-    "price": 40,
-    "cost": 15,
-    "qty": 50,
+    "name": "عصير قصب",
+    "img": "../../assets/food/juices/sugarcane.jpg",
+    "price": 30,
+    "cost": 10,
+    "qty": 45,
     "min": 15
    },
    {
-    "name": "كوكتيل فواكه",
-    "price": 75,
-    "cost": 42,
+    "name": "عصير أناناس",
+    "img": "../../assets/food/juices/pineapple.jpg",
+    "price": 60,
+    "cost": 28,
     "qty": 25,
     "min": 8
    },
    {
-    "name": "عصير قصب",
-    "price": 30,
-    "cost": 12,
-    "qty": 45,
-    "min": 12
+    "name": "طبق فواكه مقطعة",
+    "img": "../../assets/food/juices/cocktail.jpg",
+    "price": 55,
+    "cost": 24,
+    "qty": 30,
+    "min": 10
    },
    {
-    "name": "سموذي أفوكادو",
-    "price": 90,
-    "cost": 55,
-    "qty": 12,
-    "min": 6
-   },
-   {
-    "name": "مياه ٦٠٠ مل",
-    "price": 10,
-    "cost": 5,
-    "qty": 80,
-    "min": 24
-   },
-   {
-    "name": "مشروب طاقة",
-    "price": 45,
+    "name": "عصير رمان",
+    "img": "../../assets/food/juices/pomegranate.jpg",
+    "price": 65,
     "cost": 30,
-    "qty": 0,
+    "qty": 22,
+    "min": 8
+   },
+   {
+    "name": "ميلك شيك فراولة",
+    "img": "../../assets/food/juices/shake.jpg",
+    "price": 70,
+    "cost": 32,
+    "qty": 25,
+    "min": 8
+   },
+   {
+    "name": "عصير بطيخ",
+    "img": "../../assets/food/juices/watermelon.jpg",
+    "price": 40,
+    "cost": 15,
+    "qty": 30,
+    "min": 10
+   },
+   {
+    "name": "عصير تفاح",
+    "img": "../../assets/food/juices/apple.jpg",
+    "price": 50,
+    "cost": 22,
+    "qty": 28,
+    "min": 10
+   },
+   {
+    "name": "عصير جوافة",
+    "img": "../../assets/food/juices/guava.jpg",
+    "price": 45,
+    "cost": 18,
+    "qty": 30,
     "min": 10
    }
   ],
