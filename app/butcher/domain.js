@@ -97,7 +97,7 @@ window.DOMAIN = {
     "qty": 18,
     "min": 6
    },
-   {
+   { "img": "../../assets/food/butcher/bw_chicken.jpg",
     "name": "فراخ بلدي كيلو",
     "price": 165,
     "cost": 135,
@@ -125,7 +125,7 @@ window.DOMAIN = {
     "qty": 7,
     "min": 4
    },
-   {
+   { "img": "../../assets/food/butcher/bw_chops.jpg",
     "name": "ريش ضاني",
     "price": 560,
     "cost": 470,
