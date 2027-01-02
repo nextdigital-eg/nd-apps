@@ -729,7 +729,9 @@ function personBlock(m, r) {
     var h = '<div class="card mt8"><div class="row-between"><h2>سجل التعاملات</h2><span class="pill">' + arNum(rows.length) + ' تعامل</span></div>';
     h += '<div class="stat-grid" style="margin-top:8px">' +
       '<div class="stat"><div class="k">المدفوع</div><div class="v mono">' + money(paid) + '</div></div>' +
-      '<div class="stat"><div class="k">المستحق</div><div class="v mono">' + money(due) + '</div></div>' +
+      (due < 0
+        ? '<div class="stat"><div class="k">رصيد له</div><div class="v mono">' + money(Math.abs(due)) + '</div></div>'
+        : '<div class="stat"><div class="k">المستحق</div><div class="v mono">' + money(due) + '</div></div>') +
       '<div class="stat"><div class="k">آخر تعامل</div><div class="v mono">' + (last ? fullDate(last) : '—') + '</div></div>' +
       '</div>';
     if (tel) h += '<div class="btn-row mt8"><a class="btn soft block" href="https://wa.me/2' + attr(tel.replace(/^0/, '')) + '" target="_blank" rel="noopener">واتساب</a></div>';

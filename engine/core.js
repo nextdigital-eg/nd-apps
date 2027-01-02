@@ -1323,8 +1323,14 @@ function download(name, data, mime) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;
     a.rel = 'noopener';
+    a.style.display = 'none';
     document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    /* ٢ ثانية كانت بتلغي الرابط قبل ما المتصفح يبدأ التنزيل على الأجهزة البطيئة
+       (نفس الزرار بينزل مرة ومبيرضاش بعدها) — نسيبه دقيقة كاملة وبعدين ننضّف */
+    setTimeout(function () {
+      try { URL.revokeObjectURL(a.href); } catch (e2) { }
+      try { a.remove(); } catch (e3) { }
+    }, 60000);
     return true;
   } catch (e) { toast('التنزيل مش مسموح هنا', true); return false; }
 }

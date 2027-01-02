@@ -289,7 +289,8 @@ window.DOMAIN = {
     "capacity": 9,
     "sku": "BG-111",
     "brand": "",
-    "wholesale": 360
+    "wholesale": 360,
+    "img": "../../assets/food/bags/pouch.webp"
    },
    {
     "name": "ميدالية مفاتيح جلد",
@@ -304,7 +305,8 @@ window.DOMAIN = {
     "capacity": 0,
     "sku": "BG-112",
     "brand": "",
-    "wholesale": 100
+    "wholesale": 100,
+    "img": "../../assets/food/bags/keyring.webp"
    }
   ],
   "sales": [
