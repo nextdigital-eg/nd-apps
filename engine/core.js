@@ -714,7 +714,7 @@ function seed() {
     }
     /* الديمو لازم يبان مليان: أي شهر من الستة فاضي بنكرر سجل منه بنفس القيمة بتاريخ في الشهر ده */
     try {
-      if (rs.length && rs.length < 14 && !isBaseModule(modOf(_mk), _mk)) {
+      if (rs.length && rs.length < 14 && !isBaseModule(modOf(RK0), RK0)) {
         for (var _mi = 0; _mi < 6; _mi++) {
           var _md = new Date(); _md.setDate(1); _md.setMonth(_md.getMonth() - _mi);
           var _ym = _md.getFullYear() + '-' + pad(_md.getMonth() + 1);
