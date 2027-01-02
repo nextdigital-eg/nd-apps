@@ -619,7 +619,8 @@ function viewSell() {
     /* تاب البيع بيعرض أصناف تتباع — مش سجلات أوردرات/مبيعات/حجوزات */
     function _sellable(x) {
       if (!x) return false;
-      var t = String(x.t || '').toLowerCase();
+      var t = String(x.t || '').toLowerCase(), k = String(x.k || '').toLowerCase();
+      if (/order|sale|invoice|booking|receipt|quote/.test(k)) return false;
       return t !== 'orders' && t !== 'sales' && t !== 'invoices' && t !== 'bookings' && t !== 'order';
     }
     function _hasPrices(x) {
@@ -631,7 +632,9 @@ function viewSell() {
     var _priced = ms.filter(function (x) { return _sellable(x) && _hasPrices(x); });
     var _pref = _priced.filter(function (x) { return x.t === 'stock' || x.t === 'list' || x.t === 'part'; })[0] || _priced[0];
     if (_pref) return _pref;
-    if (hit) return hit;
+    /* السجل الأساسي بتاعه أوردرات/مبيعات؟ مفيش أصناف تتباع — منعرضش أوردرات في تاب البيع */
+    if (hit && _sellable(hit)) return hit;
+    if (hit) return { k: '__nosell', t: 'stock', label: 'الأصناف', one: 'صنف', title: 'name', fields: [], price: 'price', qty: 'qty' };
     /* الأصناف مش بالضرورة في قايمة الموديولات — بنبنيها من تعريف السجل نفسه */
     if (rk) {
       return {
