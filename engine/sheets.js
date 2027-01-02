@@ -77,6 +77,18 @@ function paySheet(id) {
 }
 function saleSheet(id, pre) {
   var r = rec(id);
+  /* اسم السجل من الموديول اللي الصف جه منه — مش من عنوان السجل الأساسي
+     (عطارة/زهور/أثاث: الصف من موديول تاني وعنوانه مختلف فبيطلع «بدون اسم») */
+  var _own = null;
+  try {
+    var _ms2 = (typeof MODS === 'function') ? (MODS() || []) : [];
+    for (var _a = 0; _a < _ms2.length && !_own; _a++) {
+      var _arr2 = DB.data[_ms2[_a].k] || [];
+      for (var _b = 0; _b < _arr2.length; _b++) { if (_arr2[_b] && _arr2[_b].id === id) { _own = _ms2[_a]; break; } }
+    }
+  } catch (e0) { }
+  var _tk = (_own && _own.title) || ((D().record || {}).title) || 'name';
+  var _nm = r[_tk] || r.name || recTitle(r);
   pre = pre || {};
   var dp = dayPriceOf(r.id);
   /* السعر اللي الكاشير شايفه في القايمة هو المرجع — القايمة والشاشة كانوا بيقروا من مصدرين
@@ -84,7 +96,7 @@ function saleSheet(id, pre) {
   var basePrice = (pre.price != null && String(pre.price) !== '') ? pre.price : (dp != null ? dp : (r[st().price || 'price'] || ''));
   var scale = scaleCfg();
   return openSheet(sheetHead('بيع') +
-    '<div class="note mb8">' + esc(recTitle(r)) + ' — المتاح ' + arNum(qtyOf(r)) +
+    '<div class="note mb8">' + esc(_nm) + ' — المتاح ' + arNum(qtyOf(r)) +
     (dp != null ? ' · سعر النهاردة ' + money(dp) : '') + '</div>' +
     (scale.enabled
       ? '<div class="field"><label for="f-scan">باركود الميزان</label>' +
