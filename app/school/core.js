@@ -8,8 +8,8 @@ var SESSION = { role: 'admin', teacherId: 't1', studentId: 's1' };
 /* ---------- أرقام ---------- */
 var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 function ar(v) {
-  /* كل أرقام الواجهة لاتينية — زي باقي التطبيقات (قرار Main 2 يناير) */
-  return String(v == null ? '' : v);
+  /* أرقام الواجهة عربية (قرار Main 2 يناير: العميل مايشوفش لاتيني) */
+  return String(v == null ? '' : v).replace(/\d/g, function (d) { return ARD[+d]; });
 }
 function normDigits(v) {
   return String(v == null ? '' : v)
@@ -19,12 +19,13 @@ function normDigits(v) {
 function num(v) { var n = Number(normDigits(v).replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
 function money(v) {
   var n = Math.round(num(v) * 100) / 100;
-  var s = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
+  if (Math.abs(n - Math.round(n)) < 0.005) n = Math.round(n);
+  var s = (Math.abs(n - Math.round(n)) < 0.005 ? String(Math.round(n)) : n.toFixed(2));
   var parts = s.split('.');
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts.join('.') + ' جنيه';
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+  return ar(parts.join('٫')) + ' جنيه';
 }
-function pct(v) { return (Math.round(num(v) * 10) / 10).toString() + '٪'; }
+function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
   var s = normDigits(v).replace(/\D/g, '');

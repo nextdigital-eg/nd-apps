@@ -127,7 +127,7 @@ function moneyOverview() {
   h += '</div><div class="legend"><span><i class="dot in"></i> تحصيل</span><span><i class="dot out"></i> مصروفات</span></div></div></div>';
 
   var late = (DB.invoices || []).filter(isOverdue).sort(function (a, b) { return invRemaining(b) - invRemaining(a); }).slice(0, 5);
-  h += '<div class="sec"><div class="sec-head"><h2>أكبر المتأخرات</h2><span class="hint">' + (DB.invoices || []).filter(isOverdue).length + ' فاتورة</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>المتأخرات (' + ar((DB.invoices || []).filter(isOverdue).length) + ')</h2></div><div class="card tight">';
   if (!late.length) h += '<div class="empty">مفيش متأخرات 🎉</div>';
   late.forEach(function (inv) {
     var s = stu(inv.studentId);
@@ -165,7 +165,7 @@ function moneyInvoices() {
     var s = stu(inv.studentId), st = invStatus(inv);
     h += '<button class="list-row" data-inv="' + inv.id + '"><span class="av">' + esc(initials(s.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(s.name) + '</span>'
-      + '<span class="sub">فاتورة ' + esc(inv.no) + ' · ' + esc(cls(inv.classId).name) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + '</span></span>'
+      + '<span class="sub">فاتورة ' + ar(esc(inv.no)) + ' · ' + esc(cls(inv.classId).name) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + '</span></span>'
       + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></button>';
   });
   h += '</div></div>';
@@ -258,7 +258,7 @@ function moneyExpenses() {
   list.forEach(function (e) {
     h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(e.category.slice(0, 2)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(e.desc) + '</span>'
-      + '<span class="sub">' + esc(e.no) + ' · ' + dateAr(e.date) + ' · ' + esc(accById(e.accountId).name) + '</span></span>'
+      + '<span class="sub">' + ar(esc(e.no)) + ' · ' + dateAr(e.date) + ' · ' + esc(accById(e.accountId).name) + '</span></span>'
       + '<span class="end" style="color:#b91c1c">−' + money(e.amount) + '</span></div>';
   });
   h += '</div></div><div class="sec"><div class="btn-row"><button class="btn primary" id="m-new-exp">+ مصروف جديد</button></div></div>';
@@ -318,7 +318,7 @@ function renderParentMoney() {
   invs.forEach(function (inv) {
     var st = invStatus(inv);
     h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(inv.no.slice(-4)) + '</span>'
-      + '<span class="grow"><span class="nm">' + esc(inv.no) + '</span>'
+      + '<span class="grow"><span class="nm">' + ar(esc(inv.no)) + '</span>'
       + '<span class="sub">استحقاق ' + dateAr(inv.dueDate) + ' · ' + money(invPaid(inv)) + ' من ' + money(inv.total) + '</span></span>'
       + '<span class="end"><span class="tag ' + st.cls + '">' + st.label + '</span></span></div>';
     invInstallments(inv.id).forEach(function (i2) {
@@ -350,7 +350,7 @@ function invoiceSheet(invId) {
   var inv = invById(invId); if (!inv) return;
   var s = stu(inv.studentId), st = invStatus(inv);
   var pays = invPayments(invId);
-  var h = '<h3>فاتورة ' + esc(inv.no) + ' — ' + esc(s.name) + '</h3>'
+  var h = '<h3>فاتورة ' + ar(esc(inv.no)) + ' — ' + esc(s.name) + '</h3>'
     + '<div class="note">' + esc(cls(inv.classId).name) + ' · تاريخ ' + dateAr(inv.date) + ' · استحقاق ' + dateAr(inv.dueDate)
     + ' · <span class="tag ' + st.cls + '">' + st.label + '</span></div>'
     + '<div class="stat-grid" style="margin:12px 0">'
@@ -375,7 +375,7 @@ function invoiceSheet(invId) {
     pays.forEach(function (p) {
       h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(p.method.slice(0, 2)) + '</span>'
         + '<span class="grow"><span class="nm">' + money(p.amount) + ' — ' + esc(p.method) + '</span>'
-        + '<span class="sub">' + esc(p.no) + ' · ' + dateAr(p.date) + ' · ' + esc(accById(p.accountId).name) + '</span></span></div>';
+        + '<span class="sub">' + ar(esc(p.no)) + ' · ' + dateAr(p.date) + ' · ' + esc(accById(p.accountId).name) + '</span></span></div>';
     });
     h += '</div>';
   }
@@ -397,7 +397,7 @@ function collectSheet(invId) {
       + students.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('')
       + '</select></div>';
   } else {
-    h += '<div class="note">' + esc(stu(inv.studentId).name) + ' — فاتورة ' + esc(inv.no) + ' · الباقي ' + money(invRemaining(inv)) + '</div>';
+    h += '<div class="note">' + esc(stu(inv.studentId).name) + ' — فاتورة ' + ar(esc(inv.no)) + ' · الباقي ' + money(invRemaining(inv)) + '</div>';
   }
   h += '<div class="two"><div class="field"><label>المبلغ</label><input id="c-amt" inputmode="decimal" value="' + (inv ? invRemaining(inv) : '') + '"></div>'
     + '<div class="field"><label>التاريخ</label><input id="c-date" type="date" value="' + todayISO() + '"></div></div>'
@@ -426,7 +426,7 @@ function collectSheet(invId) {
     });
     if (save()) {
       closeSheet();
-      toast('اتسجلت دفعة ' + money(amount) + ' — إيصال ' + no);
+      toast('اتسجلت دفعة ' + money(amount) + ' — إيصال ' + ar(no));
       renderMoney();
     }
   };
@@ -459,7 +459,7 @@ function newInvoiceSheet() {
     DB.installments.push({ id: uid('in'), invoiceId: inv.id, no: 1, dueDate: inv.dueDate, amount: p1 });
     DB.installments.push({ id: uid('in'), invoiceId: inv.id, no: 2, dueDate: shiftMonths(inv.dueDate, 2), amount: p2 });
     DB.installments.push({ id: uid('in'), invoiceId: inv.id, no: 3, dueDate: shiftMonths(inv.dueDate, 4), amount: p3 });
-    if (save()) { closeSheet(); toast('اتعملت الفاتورة ' + inv.no); renderMoney(); }
+    if (save()) { closeSheet(); toast('اتعملت الفاتورة ' + ar(inv.no)); renderMoney(); }
   };
 }
 
@@ -490,7 +490,7 @@ function newExpenseSheet() {
       category: $('#e-cat').value, desc: $('#e-desc').value.trim() || $('#e-cat').value,
       amount: amount, accountId: $('#e-acc').value
     });
-    if (save()) { closeSheet(); toast('اتسجل المصروف — ' + no); renderMoney(); }
+    if (save()) { closeSheet(); toast('اتسجل المصروف — ' + ar(no)); renderMoney(); }
   };
 }
 
@@ -500,10 +500,10 @@ function printInvoice(inv) {
     return '<tr><td>' + esc(it.desc) + '</td><td>' + money(it.amount) + '</td></tr>';
   }).join('');
   var pays = invPayments(inv.id).map(function (p) {
-    return '<tr><td>' + esc(p.no) + '</td><td>' + dateAr(p.date) + '</td><td>' + esc(p.method) + '</td><td>' + money(p.amount) + '</td></tr>';
+    return '<tr><td>' + ar(esc(p.no)) + '</td><td>' + dateAr(p.date) + '</td><td>' + esc(p.method) + '</td><td>' + money(p.amount) + '</td></tr>';
   }).join('');
   $('#printArea').innerHTML = '<div class="cert"><div class="head"><div class="t"><h1>' + esc(DB.school.name) + '</h1>'
-    + '<div class="s">فاتورة مصروفات دراسية — ' + esc(inv.no) + '</div></div></div>'
+    + '<div class="s">فاتورة مصروفات دراسية — ' + ar(esc(inv.no)) + '</div></div></div>'
     + '<div class="who">الطالب: <b>' + esc(s.name) + '</b> · ' + esc(cls(s.classId).name) + ' · ولي الأمر: ' + esc(s.guardian) + '</div>'
     + '<table><thead><tr><th>البند</th><th>المبلغ</th></tr></thead><tbody>' + rows
     + '<tr><td><b>الإجمالي</b></td><td><b>' + money(inv.total) + '</b></td></tr>'

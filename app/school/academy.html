@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<title>أكاديمية المدرس</title>
+<meta name="robots" content="index">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Cpath d='M12 26 32 14l20 12-20 12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--brand:#1e3a8a;--brand-d:#172554;--soft:#dbeafe}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:620px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(15,23,42,.08)}
+.hero{background:linear-gradient(140deg,var(--brand),var(--brand-d));color:#fff;padding:26px 20px 22px;position:relative}
+.logo{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.hero h1{margin:12px 0 4px;font-size:22px}
+.hero .sub{font-size:13.5px;opacity:.92}
+.hero .badge{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.sec{padding:16px 18px}
+.sec h2{margin:0 0 10px;font-size:15px;color:#334155}
+.bio{font-size:14px;color:#334155;background:#f8fafc;border:1px solid #e2e8ee;border-radius:14px;padding:12px 14px}
+.course{display:flex;align-items:center;gap:12px;border:1px solid #e2e8ee;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.course .ic{width:44px;height:44px;border-radius:13px;background:var(--soft);color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.course .g{flex:1;min-width:0}
+.course .t{font-weight:800;font-size:14.5px}
+.course .s{font-size:12.5px;color:#5b6b7c}
+.course .p{font-weight:800;font-size:13.5px;color:var(--brand-d);white-space:nowrap}
+.cta{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin:6px 18px 18px;font-size:15px}
+.cta.alt{background:var(--brand)}
+.foot{text-align:center;font-size:11.5px;color:#64748b;padding:0 18px 26px}
+.empty{padding:26px 18px;text-align:center;color:#64748b}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:#dcfce7;color:#166534}
+.pill.off{background:#eef2f7;color:#475569}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function decode(str) {
+    try {
+      var b = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+  var raw = (location.hash || '').replace(/^#d=/, '');
+  var d = raw ? decode(raw) : null;
+  var app = document.getElementById('app');
+  if (!d) {
+    app.innerHTML = '<div class="empty"><h2>الأكاديمية مش متاحة</h2><p>الرابط ناقص أو قديم — اطلب الرابط الجديد من المدرس.</p></div>';
+    return;
+  }
+  if (d.c) document.documentElement.style.setProperty('--brand', d.c);
+  if (d.cd) document.documentElement.style.setProperty('--brand-d', d.cd);
+  if (d.cs) document.documentElement.style.setProperty('--soft', d.cs);
+  document.title = (d.n || 'أكاديمية') + ' — أكاديمية المدرس';
+  var wa = 'https://wa.me/' + String(d.p || '').replace(/\D/g, '').replace(/^0/, '2');
+  var h = '<div class="hero">'
+    + '<div class="logo">' + esc(d.l || (d.n || '؟').trim().charAt(0)) + '</div>'
+    + '<h1>' + esc(d.n || '') + '</h1>'
+    + '<div class="sub">' + esc(d.s || '') + (d.sch ? ' · ' + esc(d.sch) : '') + '</div>'
+    + (d.g ? '<div class="badge">' + esc(d.g) + '</div>' : '')
+    + '</div>';
+  if (d.b) h += '<div class="sec"><h2>نبذة</h2><div class="bio">' + esc(d.b) + '</div></div>';
+  h += '<div class="sec"><h2>الكورسات والمجموعات</h2>';
+  if (!d.k || !d.k.length) h += '<div class="empty">لسه مفيش كورسات منشورة</div>';
+  (d.k || []).forEach(function (k) {
+    h += '<div class="course"><div class="ic">' + esc((k.t || '').slice(0, 2)) + '</div>'
+      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + esc(k.n) : '') + '</div></div>'
+      + '<div class="p">' + esc(k.p ? k.p + ' جنيه' : '') + '</div></div>';
+  });
+  h += '</div>';
+  h += '<a class="cta" target="_blank" rel="noopener" href="' + wa + '">احجز مكانك على واتساب</a>';
+  if (d.tel) h += '<a class="cta alt" href="tel:+2' + String(d.tel).replace(/\D/g, '') + '">اتصل بالمدرس</a>';
+  h += '<div class="foot">' + esc(d.n || '') + ' — صفحة رسمية · ' + esc(d.sch2 || '') + '</div>';
+  app.innerHTML = h;
+})();
+</script>
+</body>
+</html>
