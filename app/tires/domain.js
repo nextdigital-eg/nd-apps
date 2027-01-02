@@ -1,14 +1,6 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/tires.jpg',
-  cats: [
-    { k: 'new', label: 'إطارات جديدة', img: '../../assets/cat/tires/new.jpg' },
-    { k: 'fit', label: 'تركيب', img: '../../assets/cat/tires/fit.jpg' },
-    { k: 'balance', label: 'ترصيص', img: '../../assets/cat/tires/balance.jpg' },
-    { k: 'rims', label: 'جنوط', img: '../../assets/cat/tires/rims.jpg' },
-    { k: 'change', label: 'استبدال', img: '../../assets/cat/tires/change.jpg' },
-  ],
  "slug": "tires",
- "name": "إطارات برو",
+ "name": "Omnex Tires",
  "demoName": "إطارات الأمانة",
  "sub": "إطارات وترصيص وميزان — مخزون ومقاسات وطلبات من الموبايل",
  "brand": "#334155",
@@ -77,6 +69,35 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "cond",
+    "label": "نوع الإطار",
+    "type": "select",
+    "options": [
+     "جديد",
+     "مستعمل مضمون"
+    ]
+   },
+   {
+    "k": "year",
+    "label": "سنة الصنع",
+    "type": "num"
+   },
+   {
+    "k": "tread",
+    "label": "عمق النقشة (مم)",
+    "type": "num"
+   },
+   {
+    "k": "warranty",
+    "label": "الضمان (شهور)",
+    "type": "num"
+   },
+   {
+    "k": "car",
+    "label": "يناسب عربية",
+    "type": "text"
    }
   ]
  },
@@ -90,7 +111,12 @@ window.DOMAIN = {
     "cost": 1500,
     "qty": 24,
     "min": 6,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "cond": "جديد",
+    "year": 2025,
+    "tread": 8,
+    "warranty": 12,
+    "car": "تويوتا · هيونداي · نيسان"
    },
    {
     "name": "إطار 205/55 R16",
@@ -100,7 +126,12 @@ window.DOMAIN = {
     "cost": 1950,
     "qty": 16,
     "min": 4,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "cond": "جديد",
+    "year": 2024,
+    "tread": 7,
+    "warranty": 10,
+    "car": "كيا · سبورتاج"
    },
    {
     "name": "إطار 225/45 R17",
@@ -110,7 +141,12 @@ window.DOMAIN = {
     "cost": 2600,
     "qty": 8,
     "min": 4,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "cond": "مستعمل مضمون",
+    "year": 2023,
+    "tread": 5,
+    "warranty": 3,
+    "car": "فيات · أوبترا"
    },
    {
     "name": "إطار 265/70 R16",
@@ -120,7 +156,12 @@ window.DOMAIN = {
     "cost": 2800,
     "qty": 6,
     "min": 4,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "cond": "جديد",
+    "year": 2025,
+    "tread": 8,
+    "warranty": 12,
+    "car": "كل الموديلات"
    },
    {
     "name": "إطار 185/70 R14",
@@ -130,7 +171,12 @@ window.DOMAIN = {
     "cost": 1150,
     "qty": 30,
     "min": 8,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "cond": "جديد",
+    "year": 2024,
+    "tread": 7,
+    "warranty": 10,
+    "car": "كل الموديلات"
    }
   ],
   "sales": [
@@ -208,6 +254,76 @@ window.DOMAIN = {
      "diff": 0,
      "daysAgo": 3
     }
+   ],
+   "fitment": [
+    {
+     "name": "تويوتا كورولا ٢٠٢٠",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
+    },
+    {
+     "name": "هيونداي إلنترا ٢٠١٩",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
+    },
+    {
+     "name": "نيسان صني ٢٠٢١",
+     "size": "185/65 R15",
+     "rim": 15,
+     "press": "2.2"
+    },
+    {
+     "name": "شيفروليه أوبترا ٢٠١٨",
+     "size": "195/65 R15",
+     "rim": 15,
+     "press": "2.2"
+    },
+    {
+     "name": "كيا سبورتاج ٢٠٢٢",
+     "size": "225/60 R17",
+     "rim": 17,
+     "press": "2.4"
+    },
+    {
+     "name": "فيات تيبو ٢٠٢٠",
+     "size": "205/55 R16",
+     "rim": 16,
+     "press": "2.3"
+    }
+   ],
+   "procs": [
+    {
+     "name": "تركيب إطار جنط ١٣–١٤",
+     "price": 60,
+     "unit": "إطار"
+    },
+    {
+     "name": "تركيب إطار جنط ١٥–١٦",
+     "price": 80,
+     "unit": "إطار"
+    },
+    {
+     "name": "تركيب إطار جنط ١٧+",
+     "price": 110,
+     "unit": "إطار"
+    },
+    {
+     "name": "ترصيص فردة",
+     "price": 75,
+     "unit": "فردة"
+    },
+    {
+     "name": "ميزان زوايا (٤ فرد)",
+     "price": 150,
+     "unit": "عربية"
+    },
+    {
+     "name": "تدوير إطارات",
+     "price": 100,
+     "unit": "عربية"
+    }
    ]
   },
   "payments": [],
@@ -265,9 +381,86 @@ window.DOMAIN = {
      "label": "ترصيص ٤ فرد",
      "price": 300,
      "issue": "ترصيص"
+    },
+    {
+     "label": "ميزان زوايا",
+     "price": 150,
+     "issue": "ميزان زوايا"
+    },
+    {
+     "label": "تدوير إطارات",
+     "price": 100,
+     "issue": "تدوير إطارات"
+    },
+    {
+     "label": "فحص إطار",
+     "price": 50,
+     "issue": "فحص إطار"
     }
    ],
    "short": "تركيب"
+  },
+  {
+   "k": "fitment",
+   "t": "list",
+   "label": "دليل المقاسات",
+   "short": "مقاسات",
+   "one": "موديل",
+   "title": "name",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الموديل",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "size",
+     "label": "المقاس",
+     "type": "text"
+    },
+    {
+     "k": "rim",
+     "label": "الجنط",
+     "type": "num"
+    },
+    {
+     "k": "press",
+     "label": "ضغط الهوا (بار)",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "k": "procs",
+   "t": "part",
+   "label": "خدمات وأسعار",
+   "short": "خدمات",
+   "one": "خدمة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الخدمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
