@@ -260,7 +260,7 @@ window.DOMAIN = {
   {
    "k": "sessions",
    "t": "sched",
-   "label": "الحلقات اليومية",
+   "label": "حلقات اليوم",
    "one": "حلقة",
    "home": true,
    "homeTitle": "حلقات النهاردة",
