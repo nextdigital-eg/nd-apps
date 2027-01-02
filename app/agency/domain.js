@@ -140,7 +140,11 @@ window.DOMAIN = {
      "price": 6000,
      "dueIn": 2,
      "status": "شغال",
-     "daysAgo": 3
+     "daysAgo": 3,
+     "kind": "سوشيال ميديا",
+     "progress": 60,
+     "posts": 24,
+     "deliver": "٢٨ يناير"
     },
     {
      "r": 1,
@@ -151,7 +155,11 @@ window.DOMAIN = {
      "price": 4500,
      "dueIn": 0,
      "status": "شغال",
-     "daysAgo": 5
+     "daysAgo": 5,
+     "kind": "تصميم",
+     "progress": 85,
+     "posts": 0,
+     "deliver": "٥ فبراير"
     },
     {
      "r": 2,
@@ -162,7 +170,11 @@ window.DOMAIN = {
      "price": 45000,
      "dueIn": 9,
      "status": "شغال",
-     "daysAgo": 20
+     "daysAgo": 20,
+     "kind": "موقع",
+     "progress": 40,
+     "posts": 0,
+     "deliver": "١٥ فبراير"
     },
     {
      "r": 3,
@@ -173,7 +185,11 @@ window.DOMAIN = {
      "price": 60000,
      "dueIn": 15,
      "status": "مستني قطع",
-     "daysAgo": 12
+     "daysAgo": 12,
+     "kind": "إعلانات مدفوعة",
+     "progress": 25,
+     "posts": 8,
+     "deliver": "١٠ يناير"
     },
     {
      "r": 4,
@@ -188,44 +204,20 @@ window.DOMAIN = {
    ],
    "units": [
     {
-     "customerId": "#0",
-     "brand": "مطعم الأصيل",
-     "model": "سوشيال",
-     "serial": "ACC-101",
-     "btu": "منذ ٨/٢٠٢٦",
-     "gasType": "شهري",
-     "installDate": "2026-08-01",
-     "warrantyYears": 1
-    },
-    {
      "customerId": "#1",
-     "brand": "عيادة د. سلمى",
-     "model": "إعلانات",
-     "serial": "ACC-102",
-     "btu": "منذ ٩/٢٠٢٦",
-     "gasType": "شهري",
-     "installDate": "2026-09-15",
-     "warrantyYears": 1
+     "industry": "كافيه",
+     "contact": "أحمد",
+     "scope": "سوشيال + محتوى",
+     "monthly": 6000,
+     "started": "مارس ٢٠٢٦"
     },
     {
      "customerId": "#2",
-     "brand": "شركة النور",
-     "model": "موقع",
-     "serial": "ACC-103",
-     "btu": "مشروع",
-     "gasType": "مرة واحدة",
-     "installDate": "2026-11-01",
-     "warrantyYears": 1
-    },
-    {
-     "customerId": "#3",
-     "brand": "مركز الأمانة",
-     "model": "تطبيق",
-     "serial": "ACC-104",
-     "btu": "مشروع",
-     "gasType": "مرحلتين",
-     "installDate": "2026-12-01",
-     "warrantyYears": 1
+     "industry": "عيادة",
+     "contact": "د. هالة",
+     "scope": "هوية + موقع",
+     "monthly": 9000,
+     "started": "أكتوبر ٢٠٢٦"
     }
    ],
    "contracts": [
@@ -320,6 +312,32 @@ window.DOMAIN = {
      "role": "مواقع وتطبيقات",
      "pct": 0
     }
+   ],
+   "tasks": [
+    {
+     "name": "٢٤ بوست يناير",
+     "project": "كافيه سمارت",
+     "who": "منة",
+     "status": "شغال"
+    },
+    {
+     "name": "تصميم الهوية",
+     "project": "عيادة النور",
+     "who": "كريم",
+     "status": "للمراجعة"
+    },
+    {
+     "name": "تقارير الإعلانات",
+     "project": "متجر لونا",
+     "who": "سارة",
+     "status": "خلص"
+    },
+    {
+     "name": "سكريبت فيديو",
+     "project": "كافيه سمارت",
+     "who": "منة",
+     "status": "لسه"
+    }
    ]
   }
  },
@@ -348,6 +366,12 @@ window.DOMAIN = {
    ],
    "fields": [
     {
+     "k": "device",
+     "label": "المشروع",
+     "type": "text",
+     "req": true
+    },
+    {
      "k": "unitId",
      "label": "العميل",
      "type": "ref",
@@ -356,56 +380,99 @@ window.DOMAIN = {
     {
      "k": "tech",
      "label": "المسؤول"
+    },
+    {
+     "k": "kind",
+     "label": "نوع الخدمة",
+     "type": "select",
+     "options": [
+      "سوشيال ميديا",
+      "تصميم",
+      "موقع",
+      "تطبيق",
+      "إعلانات مدفوعة",
+      "محتوى"
+     ]
+    },
+    {
+     "k": "progress",
+     "label": "نسبة الإنجاز %",
+     "type": "num"
+    },
+    {
+     "k": "posts",
+     "label": "بوستات/فيديوهات الشهر",
+     "type": "num"
+    },
+    {
+     "k": "deliver",
+     "label": "تاريخ التسليم",
+     "type": "text"
     }
    ],
    "deviceLabel": "المشروع",
-   "wa": "أهلاً {name}، {device} حالته: {status}. وعد التسليم {due}. — {shop}"
+   "wa": "أهلاً {name}، {device} حالته: {status}. وعد التسليم {due}. — {shop}",
+   "quick": [
+    {
+     "label": "بوست واحد",
+     "price": 350,
+     "issue": "بوست"
+    },
+    {
+     "label": "تصميم بروفايل",
+     "price": 2500,
+     "issue": "تصميم"
+    },
+    {
+     "label": "حملة إعلانية",
+     "price": 5000,
+     "issue": "إعلانات"
+    }
+   ],
+   "short": "مشاريع",
+   "title": "device"
   },
   {
    "k": "units",
    "t": "asset",
    "label": "ملفات العملاء",
-   "one": "عميل",
+   "one": "ملف",
    "icon": "asset",
    "title": "brand",
    "fields": [
     {
      "k": "customerId",
      "label": "العميل",
-     "type": "ref",
-     "mod": "orders"
+     "type": "ref"
     },
     {
-     "k": "brand",
-     "label": "الاسم"
+     "k": "industry",
+     "label": "النشاط",
+     "type": "text"
     },
     {
-     "k": "model",
-     "label": "الخدمة"
+     "k": "contact",
+     "label": "المسؤول",
+     "type": "text"
     },
     {
-     "k": "serial",
-     "label": "كود الملف"
+     "k": "scope",
+     "label": "نطاق العمل",
+     "type": "text"
     },
     {
-     "k": "btu",
-     "label": "بداية التعامل"
+     "k": "monthly",
+     "label": "قيمة الشهر",
+     "type": "num",
+     "money": true
     },
     {
-     "k": "gasType",
-     "label": "طريقة الفوترة"
-    },
-    {
-     "k": "installDate",
-     "label": "تاريخ البدء",
-     "type": "date"
-    },
-    {
-     "k": "warrantyYears",
-     "label": "سنوات التعامل",
-     "type": "num"
+     "k": "started",
+     "label": "بداية التعامل",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "عملاء"
   },
   {
    "k": "contracts",
@@ -417,7 +484,9 @@ window.DOMAIN = {
    "kpiLabel": "عقود مستحقة",
    "every": 1,
    "home": true,
-   "homeTitle": "عقود مستحقة"
+   "homeTitle": "عقود مستحقة",
+   "nav": false,
+   "short": "عقود"
   },
   {
    "k": "parts",
@@ -426,21 +495,64 @@ window.DOMAIN = {
    "one": "باقة",
    "icon": "part",
    "kpi": "value",
-   "kpiLabel": "قيمة الباقات"
+   "kpiLabel": "قيمة الباقات",
+   "nav": false,
+   "short": "باقات"
   },
   {
    "k": "appts",
    "t": "appt",
    "label": "مواعيد ومراجعات",
    "one": "ميعاد",
-   "icon": "appt"
+   "icon": "appt",
+   "nav": false,
+   "short": "مواعيد"
   },
   {
    "k": "staff",
    "t": "staff",
    "label": "الفريق",
    "one": "عضو",
-   "icon": "staff"
+   "icon": "staff",
+   "nav": false,
+   "short": "فريق"
+  },
+  {
+   "k": "tasks",
+   "t": "list",
+   "label": "مهام المشاريع",
+   "one": "مهمة",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "المهمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "project",
+     "label": "المشروع",
+     "type": "text"
+    },
+    {
+     "k": "who",
+     "label": "المسؤول",
+     "type": "text"
+    },
+    {
+     "k": "status",
+     "label": "الحالة",
+     "type": "select",
+     "options": [
+      "لسه",
+      "شغال",
+      "للمراجعة",
+      "خلص"
+     ]
+    }
+   ],
+   "short": "مهام"
   }
  ],
  "tabs": [
