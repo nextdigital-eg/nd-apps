@@ -657,6 +657,7 @@ function viewSell() {
       if (!x) return false;
       var t = String(x.t || '').toLowerCase(), k = String(x.k || '').toLowerCase();
       if (/order|sale|invoice|booking|receipt|quote/.test(k)) return false;
+      if (String(x.title || '') === 'price') return false;   /* عنوانه هو السعر — مفيش اسم منتج */
       return t !== 'orders' && t !== 'sales' && t !== 'invoices' && t !== 'bookings' && t !== 'order';
     }
     function _hasPrices(x) {
