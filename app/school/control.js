@@ -273,7 +273,7 @@ function renderResults() {
   rows.forEach(function (r) {
     h += '<tr class="' + (r.rank <= 3 ? 'top' : '') + '"><td class="num">' + ar(r.rank) + '</td>'
       + '<td>' + esc(r.student.name) + '</td>'
-      + '<td class="num">' + ar(r.total) + ' / ' + ar(r.max) + '</td>'
+      + '<td class="num">' + ar(r.total) + ' من ' + ar(r.max) + '</td>'
       + '<td class="num">' + pct(r.pct) + '</td>'
       + '<td>' + gradeTag(r.grade) + '</td>'
       + '<td>' + (r.pass ? '<span class="tag ok">ناجح</span>' : '<span class="tag bad">راسب</span>') + '</td>'

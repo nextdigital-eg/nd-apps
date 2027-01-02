@@ -177,10 +177,10 @@ function studentSheet(id) {
     + '<div class="note">' + esc(cls(s.classId).name) + ' · كود ' + ar(s.code) + ' · ولي الأمر: ' + esc(s.guardian)
     + ' · <a href="' + phoneHref(s.phone) + '">' + phone(s.phone) + '</a></div>'
     + '<div class="stat-grid" style="margin:12px 0">'
-    + stat('المجموع', ar(t.total) + ' / ' + ar(t.max))
+    + stat('المجموع', ar(t.total) + ' من ' + ar(t.max))
     + stat('النسبة', pct(t.pct))
     + stat('التقدير', esc(t.grade))
-    + stat('الترتيب', ar(r ? r.rank : 0) + ' / ' + ar(rows.length))
+    + stat('الترتيب', ar(r ? r.rank : 0) + ' من ' + ar(rows.length))
     + '</div>'
     + '<div class="card tight" style="margin-bottom:12px"><table class="tbl"><thead><tr><th>المادة</th><th>أعمال السنة</th><th>الامتحان</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>';
   DB.subjects.forEach(function (sub) {
@@ -295,10 +295,10 @@ renderResults = function () {
   var rows = classRanking(s.classId, DB.school.term);
   var r = rows.filter(function (x) { return x.student.id === s.id; })[0];
   var h = '<div class="sec"><div class="stat-grid">'
-    + stat('المجموع', ar(t.total) + ' / ' + ar(t.max))
+    + stat('المجموع', ar(t.total) + ' من ' + ar(t.max))
     + stat('النسبة', pct(t.pct))
     + stat('التقدير', esc(t.grade))
-    + stat('الترتيب', ar(r ? r.rank : 0) + ' / ' + ar(rows.length))
+    + stat('الترتيب', ar(r ? r.rank : 0) + ' من ' + ar(rows.length))
     + '</div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + esc(cls(s.classId).name) + '</span></div>'
     + '<div class="card tight"><table class="tbl"><thead><tr><th>المادة</th><th>أعمال السنة</th><th>الامتحان</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>';

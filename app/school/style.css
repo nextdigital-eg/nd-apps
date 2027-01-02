@@ -120,9 +120,9 @@ table.tbl input.mk{width:74px;min-height:38px;padding:6px 8px;text-align:center;
 .sheet .x{position:sticky;top:0;float:left;background:var(--card)}
 
 /* toast */
-.toast{position:fixed;inset-inline:0;bottom:calc(var(--tabpad) + 12px + env(safe-area-inset-bottom,0px));margin:0 auto;z-index:80;width:max-content;max-width:92%;
-  background:#0f172a;color:#fff;border-radius:12px;padding:10px 15px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(15,23,42,.3)}
-.toast.bad{background:#991b1b}
+.toastbar{background:#0f172a;color:#fff;padding:9px 15px;font-size:13px;font-weight:700;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.toastbar.bad{background:#991b1b}
 
 /* certificate print */
 .cert{background:#fff;color:#111;padding:26px 24px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
@@ -147,8 +147,3 @@ table.tbl input.mk{width:74px;min-height:38px;padding:6px 8px;text-align:center;
   #printArea{display:block!important}
   .cert{page-break-after:always}
 }
-
-/* ===== شريط التنبيه: بعرض الشاشة تحت الهيدر وبيزحزح المحتوى ===== */
-.nd-toastbar{display:block;width:100%;box-sizing:border-box;padding:9px 14px;font:600 13px/1.5 "Cairo",system-ui,-apple-system,sans-serif;background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d;text-align:center}
-.nd-toastbar.bad{background:#fee2e2;color:#991b1b;border-bottom-color:#fca5a5}
-.nd-toastbar[hidden]{display:none}

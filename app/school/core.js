@@ -8,7 +8,8 @@ var SESSION = { role: 'admin', teacherId: 't1', studentId: 's1' };
 /* ---------- أرقام ---------- */
 var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 function ar(v) {
-  return String(v == null ? '' : v).replace(/\d/g, function (d) { return ARD[+d]; });
+  /* كل أرقام الواجهة لاتينية — زي باقي التطبيقات (قرار Main 2 يناير) */
+  return String(v == null ? '' : v);
 }
 function normDigits(v) {
   return String(v == null ? '' : v)
@@ -20,10 +21,10 @@ function money(v) {
   var n = Math.round(num(v) * 100) / 100;
   var s = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
   var parts = s.split('.');
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
-  return ar(parts.join('.')) + ' ج.م';
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts.join('.') + ' ج.م';
 }
-function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
+function pct(v) { return (Math.round(num(v) * 10) / 10).toString() + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
   var s = normDigits(v).replace(/\D/g, '');
@@ -52,10 +53,10 @@ function initials(n) {
 function toast(msg, bad) {
   var t = $('#toast');
   t.textContent = msg;
-  t.className = 'toast' + (bad ? ' bad' : '');
+  t.className = 'toastbar' + (bad ? ' bad' : '');
   t.hidden = false;
   clearTimeout(toast._t);
-  toast._t = setTimeout(function () { t.hidden = true; }, 2600);
+  toast._t = setTimeout(function () { t.hidden = true; }, 3200);
 }
 
 /* ---------- تخزين ---------- */
