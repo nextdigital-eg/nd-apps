@@ -16,19 +16,19 @@
 
   /* ---------- helpers ---------- */
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
-  function money(n) { return fmt(n) + ' ج.م'; }
+  function money(n) { return fmt(n) + ' ' + CURRENCY; }
 
   function waLink(text) {
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
   function orderOne(p, size) {
-    return 'مرحبًا 👋 عايزة أطلب من ' + STORE_NAME + ':\n• ' +
+    return 'مرحبًا 👋 أرغب بطلب من ' + STORE_NAME + ':\n• ' +
       p.name + ' — ' + p.color + ' — ' + size + ' — ' + money(p.price);
   }
 
   function orderCart(items) {
-    var lines = ['مرحبًا 👋 عايزة أطلب من ' + STORE_NAME + ':'];
+    var lines = ['مرحبًا 👋 أرغب بطلب من ' + STORE_NAME + ':'];
     var total = 0;
     items.forEach(function (it, i) {
       var p = byId(it.id);
@@ -96,7 +96,7 @@
   function paintCart() {
     var items = readCart();
     if (!items.length) {
-      cartBody.innerHTML = '<p class="empty">السلة فاضية.<br>اختاري شنطة وضيفيها، وبعدين ابعتي الطلب كله في رسالة واحدة.</p>';
+      cartBody.innerHTML = '<p class="empty">السلة فارغة.<br>اختاري حقيبة وأضيفيها، ثم أرسلي الطلب كاملًا في رسالة واحدة.</p>';
       cartFoot.hidden = true;
       cartSend.setAttribute('href', 'https://wa.me/' + WA_NUMBER);
       return;
@@ -112,13 +112,13 @@
           '<div class="ci-meta">' + p.color + ' · ' + it.size + '</div>' +
           '<div class="ci-row">' +
             '<div class="qty">' +
-              '<button type="button" data-act="minus" data-id="' + p.id + '" data-size="' + it.size + '" aria-label="أقل">−</button>' +
+              '<button type="button" data-act="minus" data-id="' + p.id + '" data-size="' + it.size + '" aria-label="تقليل الكمية">−</button>' +
               '<span>' + it.qty + '</span>' +
-              '<button type="button" data-act="plus" data-id="' + p.id + '" data-size="' + it.size + '" aria-label="أكتر">+</button>' +
+              '<button type="button" data-act="plus" data-id="' + p.id + '" data-size="' + it.size + '" aria-label="زيادة الكمية">+</button>' +
             '</div>' +
             '<span class="ci-price">' + money(p.price * it.qty) + '</span>' +
           '</div>' +
-          '<div style="margin-top:6px"><button class="ci-del" type="button" data-act="del" data-id="' + p.id + '" data-size="' + it.size + '">شيلها</button></div>' +
+          '<div style="margin-top:6px"><button class="ci-del" type="button" data-act="del" data-id="' + p.id + '" data-size="' + it.size + '">إزالة</button></div>' +
         '</div>' +
       '</div>';
     });
@@ -169,7 +169,7 @@
   /* ---------- views ---------- */
   function cardHTML(p) {
     return '<a class="card" href="#/b/' + p.id + '">' +
-      '<div class="card-img"><img src="' + p.img + '" alt="شنطة ' + p.name + ' — ' + p.color + '" loading="lazy"></div>' +
+      '<div class="card-img"><img src="' + p.img + '" alt="حقيبة ' + p.name + ' — ' + p.color + '" loading="lazy"></div>' +
       '<div class="card-meta">' +
         '<span><span class="card-name">' + p.name + '</span><span class="card-color">' + p.color + '</span></span>' +
         '<span class="card-price">' + money(p.price) + '</span>' +
@@ -178,33 +178,33 @@
   }
 
   function viewHome() {
-    document.title = STORE_NAME + ' — حقائب مختارة، طلب على واتساب';
+    document.title = STORE_NAME + ' — حقائب مختارة، طلب عبر واتساب';
     var grid = PRODUCTS.map(cardHTML).join('');
     app.innerHTML =
       '<div class="wrap">' +
         '<section class="hero">' +
           '<div class="hero-copy">' +
-            '<span class="eyebrow">دار الحقائب</span>' +
+            '<span class="eyebrow">' + STORE_NAME + '</span>' +
             '<h1>حقائب مختارة بعناية</h1>' +
-            '<p>قطع قليلة، كل واحدة متصوّرة لوحدها. تختاري الشنطة والمقاس، وتطلبي على واتساب في سطر واحد — من غير تسجيل ولا دفع أونلاين.</p>' +
+            '<p>قطع محدودة، كل حقيبة مصوّرة على حدة. اختاري الحقيبة والمقاس، وأرسلي طلبك عبر واتساب في رسالة واحدة — دون تسجيل أو دفع إلكتروني.</p>' +
             '<div class="hero-cta">' +
-              '<a class="btn-dark" href="#bags">اتفرجي على الشنط</a>' +
-              '<a class="btn-line" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">كلمينا على واتساب</a>' +
+              '<a class="btn-dark" href="#bags">تصفّحي الحقائب</a>' +
+              '<a class="btn-line" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a>' +
             '</div>' +
           '</div>' +
           '<div class="hero-media"><img src="' + HERO.img + '" alt="' + HERO.alt + '"></div>' +
         '</section>' +
 
         '<div class="sec-head" id="bags">' +
-          '<h2>الشنط</h2>' +
+          '<h2>الحقائب</h2>' +
           '<span>' + PRODUCTS.length + ' قطع</span>' +
         '</div>' +
         '<div class="grid">' + grid + '</div>' +
 
         '<section class="steps">' +
-          '<div class="step"><span class="step-num">١</span><div><h3>اختاري الشنطة</h3><p>اضغطي على أي شنطة تشوفي المقاس واللون والوصف.</p></div></div>' +
-          '<div class="step"><span class="step-num">٢</span><div><h3>ابعتي الطلب</h3><p>زرار واتساب بيفتح رسالة جاهزة باسم الشنطة والسعر. مفيش حاجة تتكتب بإيدك.</p></div></div>' +
-          '<div class="step"><span class="step-num">٣</span><div><h3>نتفق على الباقي</h3><p>التوصيل والدفع بنتفق عليهم في نفس المحادثة.</p></div></div>' +
+          '<div class="step"><span class="step-num">١</span><div><h3>اختاري الحقيبة</h3><p>اضغطي على أي حقيبة لعرض المقاس واللون والوصف.</p></div></div>' +
+          '<div class="step"><span class="step-num">٢</span><div><h3>أرسلي الطلب</h3><p>زر واتساب يفتح رسالة جاهزة باسم الحقيبة والسعر، دون كتابة أي شيء.</p></div></div>' +
+          '<div class="step"><span class="step-num">٣</span><div><h3>نتفق على الباقي</h3><p>التوصيل والدفع نتفق عليهما في المحادثة نفسها.</p></div></div>' +
         '</section>' +
       '</div>';
     document.body.classList.remove('has-buybar');
@@ -218,9 +218,9 @@
     app.innerHTML =
       '<div class="wrap">' +
         '<div class="pdp">' +
-          '<div class="pdp-media"><img src="' + p.img + '" alt="شنطة ' + p.name + ' — ' + p.color + '"></div>' +
+          '<div class="pdp-media"><img src="' + p.img + '" alt="حقيبة ' + p.name + ' — ' + p.color + '"></div>' +
           '<div class="pdp-info">' +
-            '<a class="back" href="#/">→ كل الشنط</a>' +
+            '<a class="back" href="#/">→ كل الحقائب</a>' +
             '<h1>' + p.name + '</h1>' +
             '<div class="pdp-price">' + money(p.price) + '</div>' +
             '<p class="pdp-desc">' + p.desc + '</p>' +
@@ -234,21 +234,21 @@
             '<div class="pdp-buy">' +
               '<a class="wa-btn" id="orderBtn" href="' + waLink(orderOne(p, size)) + '" target="_blank" rel="noopener">' +
                 '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.49 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.31-1.93 1.36-.53.05-1.02.24-3.45-.72-2.92-1.15-4.74-4.2-4.88-4.4-.15-.2-1.15-1.53-1.15-2.92 0-1.38.73-2.06 1-2.35.26-.29.57-.36.76-.36l.55.01c.18 0 .41-.07.64.48.24.58.8 1.98.87 2.12.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.26.09 1.66.78 1.95.92.29.15.48.22.55.34.07.13.07.73-.17 1.41Z"/></svg>' +
-                'اطلب على واتساب' +
+                'اطلبي على واتساب' +
               '</a>' +
-              '<button class="ghost-btn" id="addBtn" type="button">ضيفيها للسلة</button>' +
-              '<p class="note">التوصيل والدفع بنتفق عليهم على واتساب. مفيش دفع أونلاين.</p>' +
+              '<button class="ghost-btn" id="addBtn" type="button">أضيفيها إلى السلة</button>' +
+              '<p class="note">التوصيل والدفع نتفق عليهما عبر واتساب. لا يوجد دفع إلكتروني.</p>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<section class="more">' +
-          '<div class="sec-head" style="border:0;padding-top:0;margin-bottom:18px"><h2>شنط تانية</h2></div>' +
+          '<div class="sec-head" style="border:0;padding-top:0;margin-bottom:18px"><h2>حقائب أخرى</h2></div>' +
           '<div class="grid">' + others + '</div>' +
         '</section>' +
       '</div>' +
       '<div class="buybar">' +
         '<span class="bar-price">' + money(p.price) + '</span>' +
-        '<a class="wa-btn" id="orderBtnBar" href="' + waLink(orderOne(p, size)) + '" target="_blank" rel="noopener">اطلب على واتساب</a>' +
+        '<a class="wa-btn" id="orderBtnBar" href="' + waLink(orderOne(p, size)) + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
       '</div>';
 
     document.body.classList.add('has-buybar');
