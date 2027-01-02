@@ -74,16 +74,17 @@ function render() {
 function renderTop(route) {
   var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = roleName(role());
-  var who = role() === 'teacher' ? myTeacher().name : role() === 'parent' ? stu(SESSION.studentId).name : DB.school.principal;
+  var sub = route === 'home'
+    ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني') + ' · ' + rn
+    : esc(names[route] || '') + ' · ' + rn;
   var h = '<div class="row-between"><div>'
-    + '<h1>' + (route === 'home' ? esc(DB.school.name) : esc(names[route] || '')) + '</h1>'
-    + '<div class="sub">' + (route === 'home'
-      ? 'العام الدراسي ' + ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الفصل الأول' : 'الفصل الثاني')
-      : esc(who) + ' · ' + rn) + '</div>'
+    + '<h1>' + esc(DB.school.name) + '</h1>'
+    + '<div class="sub">' + sub + '</div>'
     + '</div>'
-    + '<button class="pill" id="role-btn">' + rn + ' ▾</button></div>';
+    + (isDemo() ? '<button class="pill" id="role-btn">' + rn + ' ▾</button>' : '<span class="pill">' + rn + '</span>')
+    + '</div>';
   $('#topbar').innerHTML = h;
-  $('#role-btn').onclick = roleSheet;
+  if (isDemo() && $('#role-btn')) $('#role-btn').onclick = roleSheet;
 }
 
 function renderTabs(route) {
@@ -330,7 +331,8 @@ function renderSettings() {
 
 /* ===== تبديل الدور ===== */
 function roleSheet() {
-  var h = '<h3>الدور اللي بستخدم بيه</h3>';
+  if (!isDemo()) return;
+  var h = '<h3>الدور اللي بستخدم بيه (وضع العرض)</h3>';
   h += DB.roles.map(function (r) {
     return '<button class="list-row" data-r="' + r.id + '"><span class="grow"><span class="nm">' + esc(r.name) + '</span>'
       + '<span class="sub">' + esc(r.desc) + '</span></span>' + (SESSION.role === r.id ? '<span class="tag ok">شغّال</span>' : '') + '</button>';

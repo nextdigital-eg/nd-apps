@@ -16,7 +16,7 @@ var GUARDIANS = ['أحمد عبد الرحمن', 'محمد السيد', 'خال�
 
 function _rnd(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
 
-var SEED_V = 8;
+var SEED_V = 9;
 function seedData() {
   var rnd = _rnd(20270102);
   var subjects = [
@@ -96,7 +96,7 @@ function seedData() {
       year: '2026 / 2027',
       term: 'term1',
       principal: 'أ. د. سامية عبد الحكيم',
-      phone: '01041665487',
+      phone: '0342612345',
       address: 'شارع المدارس — العجمي، الإسكندرية'
     },
     subjects: subjects,
@@ -460,11 +460,12 @@ function shiftDaysISO(iso, n) {
 /* ===== المستخدمين (كل دور له حساب بكود) ===== */
 function seedUsers(teachers, students) {
   var t = teachers[0], st = students[0];
+  /* الدخول: تليفون أو اسم مستخدم + كود (الأكواد مشفّرة) */
   return [
-    { id: 'u-1', name: 'سامية عبد الحكيم', role: 'admin', code: 'hyhvpdx', active: true },
-    { id: 'u-2', name: 'محمود فتحي', role: 'accountant', code: 'hyhwepx', active: true },
-    { id: 'u-3', name: 'هالة سمير', role: 'registrar', code: 'hyhx77p', active: true },
-    { id: 'u-4', name: t ? t.name : 'منى عبد الغني', role: 'teacher', teacherId: t ? t.id : '', code: 'hyhrx8l', active: true },
-    { id: 'u-5', name: 'أحمد عبد الرحمن', role: 'parent', studentId: st ? st.id : '', code: 'hyhspqd', active: true }
+    { id: 'u-1', name: 'سامية عبد الحكيم', role: 'admin', username: 'samia', phone: '01000000001', code: 'hyhvpdx', active: true },
+    { id: 'u-2', name: 'محمود فتحي', role: 'accountant', username: 'mahmoud', phone: '01000000002', code: 'hyhwepx', active: true },
+    { id: 'u-3', name: 'هالة سمير', role: 'registrar', username: 'hala', phone: '01000000003', code: 'hyhx77p', active: true },
+    { id: 'u-4', name: t ? t.name : 'منى عبد الغني', role: 'teacher', teacherId: t ? t.id : '', username: 'soad', phone: '01000000004', code: 'hyhrx8l', active: true },
+    { id: 'u-5', name: 'أحمد عبد الرحمن', role: 'parent', studentId: st ? st.id : '', username: 'ahmed', phone: '01000000005', code: 'hyhspqd', active: true }
   ];
 }

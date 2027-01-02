@@ -70,6 +70,7 @@ function arDateUI(root) {
 
 /* عدّ عربي للوحدات: ١ مفرد · ٢ مثنى · ٣–١٠ جمع · ١١+ مفرد */
 var UNIT_FORMS = {
+  'حساب': ['حساب', 'حسابين', 'حسابات'],
   'رزمة': ['رزمة', 'رزمتين', 'رزم'],
   'خرطوشة': ['خرطوشة', 'خرطوشتين', 'خراطيش'],
   'علبة': ['علبة', 'علبتين', 'علب'],
@@ -105,6 +106,7 @@ function phone(v) {
   var s = normDigits(v).replace(/\D/g, '');
   var out = s;
   if (s.length === 11) out = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  else if (s.length === 10) out = s.slice(0, 2) + ' ' + s.slice(2, 6) + ' ' + s.slice(6);
   /* عزل LTR عشان الرقم مايتقلبش في نص عربي */
   return '\u2066' + out + '\u2069';
 }
