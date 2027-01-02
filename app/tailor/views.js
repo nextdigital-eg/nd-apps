@@ -542,38 +542,6 @@ function domainRecExtra(m, r) {
     '<span class="st ' + tone + '">' + lbl + '</span></div></div></div>';
 }
 
-/* ---------- حاسبة قدرة التكييف (مساحة → BTU/حصان) ---------- */
-function hpCalc() {
-  var area = num((document.getElementById('hc-area') || {}).value);
-  var n = Math.max(1, num((document.getElementById('hc-units') || {}).value) || 1);
-  var sun = num((document.getElementById('hc-sun') || {}).value) ? 1.1 : 1;
-  var btu = Math.round(area * 700 * sun);
-  var per = Math.round(btu / n);
-  var sizes = [9000, 12000, 18000, 22000, 24000, 30000, 36000, 48000];
-  var pick = sizes.filter(function (s2) { return s2 >= per; })[0] || sizes[sizes.length - 1];
-  return { area: area, n: n, btu: btu, per: per, pick: pick, hp: Math.round((pick / 9000) * 100) / 100 };
-}
-function hpCalcRender() {
-  var box = document.getElementById('hc-out');
-  if (!box) return;
-  var c = hpCalc();
-  if (!(c.area > 0)) { box.innerHTML = '<div class="hint">اكتب مساحة الغرفة الأول</div>'; return; }
-  box.innerHTML = '<div class="stat-grid">' +
-    statBox('cash', 'إجمالي القدرة', statNum(c.btu) + ' BTU', null) +
-    statBox('box', 'لكل وحدة', statNum(c.hp) + ' حصان', null) + '</div>' +
-    '<div class="hint">' + arNum(c.area) + ' م² على ' + arNum(c.n) + ' وحدة · أقرب مقاس للوحدة ' + arNum(c.pick) + ' BTU (' + arNum(Math.round((c.pick / 9000) * 100) / 100) + ' حصان)</div>';
-}
-function hpCalcSheet() {
-  var h = sheetHead('حاسبة قدرة التكييف') +
-    '<div class="fld"><label for="hc-area">مساحة الغرفة (م²)</label><input class="inp" id="hc-area" type="number" inputmode="decimal" value="20" data-a="hc-in"></div>' +
-    '<div class="fld"><label for="hc-units">عدد الوحدات</label><input class="inp" id="hc-units" type="number" inputmode="numeric" value="1" data-a="hc-in"></div>' +
-    '<div class="fld"><label for="hc-sun">الشمس / الدور الأخير</label><select class="inp" id="hc-sun" data-a="hc-in"><option value="0">عادي</option><option value="1">شمس قوية أو دور أخير (+١٠٪)</option></select></div>' +
-    '<div class="card" id="hc-out"></div>' +
-    '<div class="btn-row mt12"><button class="btn ok block" data-a="hc-save" type="button">سجّل وحدة بالقدرة دي</button>' +
-    '<button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>';
-  openSheet(h, 'حاسبة قدرة التكييف');
-  hpCalcRender();
-}
 function viewHome() {
   var mods = MODS();
   var h = '';
