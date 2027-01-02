@@ -32,7 +32,7 @@ window.DOMAIN = {
    },
    {
     "k": "group",
-    "label": "المجموعة",
+    "label": "المجموعة/الكورس",
     "type": "text"
    },
    {
@@ -41,8 +41,8 @@ window.DOMAIN = {
     "type": "num"
    },
    {
-    "k": "sport",
-    "label": "اللعبة",
+    "k": "level",
+    "label": "المستوى",
     "type": "select",
     "options": [
      "كورة قدم",
@@ -77,60 +77,36 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "يوسف أحمد",
+    "name": "منة الله سامي",
     "phone": "01011223344",
-    "group": "مواليد ٢٠١٤ — أ",
-    "birth": 2014,
-    "sport": "كورة قدم",
+    "group": "كورس المحادثة — أ",
+    "birth": 2001,
+    "level": "مبتدئ",
     "fee": 600
    },
    {
-    "name": "عمر سامي",
+    "name": "أحمد فتحي",
     "phone": "01122334455",
-    "group": "مواليد ٢٠١٤ — أ",
-    "birth": 2014,
-    "sport": "كورة قدم",
+    "group": "كورس المحادثة — أ",
+    "birth": 1999,
+    "level": "متوسط",
     "fee": 600
    },
    {
-    "name": "مالك حسام",
+    "name": "ملك حسام",
     "phone": "01233445566",
-    "group": "مواليد ٢٠١٦ — ب",
-    "birth": 2016,
-    "sport": "كورة قدم",
+    "group": "كورس الجرامر — ب",
+    "birth": 2003,
+    "level": "مبتدئ",
     "fee": 550
    },
    {
-    "name": "ليلى منير",
+    "name": "يوسف عادل",
     "phone": "01099887766",
-    "group": "سباحة — بنات",
-    "birth": 2013,
-    "sport": "سباحة",
+    "group": "كورس الامتحانات — ج",
+    "birth": 2000,
+    "level": "متقدم",
     "fee": 800
-   },
-   {
-    "name": "زياد فتحي",
-    "phone": "01155667788",
-    "group": "سباحة — أولاد",
-    "birth": 2012,
-    "sport": "سباحة",
-    "fee": 800
-   },
-   {
-    "name": "حبيبة رضا",
-    "phone": "01277889900",
-    "group": "جمباز",
-    "birth": 2015,
-    "sport": "جمباز",
-    "fee": 700
-   },
-   {
-    "name": "سيف طارق",
-    "phone": "01000223344",
-    "group": "مواليد ٢٠١٦ — ب",
-    "birth": 2016,
-    "sport": "كورة قدم",
-    "fee": 550
    }
   ],
   "payments": [
@@ -189,44 +165,37 @@ window.DOMAIN = {
   "mods": {
    "courses": [
     {
-     "name": "مواليد ٢٠١٤ — أ",
-     "coach": "كابتن أحمد",
-     "days": "السبت والثلاثاء",
+     "name": "كورس المحادثة — أ",
+     "coach": "مس هدى",
+     "days": "الأحد والثلاثاء",
      "time": "5 م",
-     "capacity": 20,
-     "price": 600
+     "capacity": 12,
+     "price": 600,
+     "level": "مبتدئ",
+     "age": "١٨+",
+     "sessions": 8
     },
     {
-     "name": "مواليد ٢٠١٦ — ب",
-     "coach": "كابتن محمود",
-     "days": "الأحد والأربع",
+     "name": "كورس الجرامر — ب",
+     "coach": "مستر علي",
+     "days": "السبت والاثنين",
+     "time": "7 م",
+     "capacity": 10,
+     "price": 550,
+     "level": "متوسط",
+     "age": "١٦+",
+     "sessions": 8
+    },
+    {
+     "name": "كورس الامتحانات — ج",
+     "coach": "مس نهى",
+     "days": "الجمعة",
      "time": "4 م",
-     "capacity": 18,
-     "price": 550
-    },
-    {
-     "name": "سباحة — بنات",
-     "coach": "كابتن هبة",
-     "days": "الجمعة والسبت",
-     "time": "10 ص",
-     "capacity": 12,
-     "price": 800
-    },
-    {
-     "name": "سباحة — أولاد",
-     "coach": "كابتن كريم",
-     "days": "الجمعة والسبت",
-     "time": "11 ص",
-     "capacity": 12,
-     "price": 800
-    },
-    {
-     "name": "جمباز",
-     "coach": "كابتن سلمى",
-     "days": "الاثنين والخميس",
-     "time": "5 م",
      "capacity": 15,
-     "price": 700
+     "price": 800,
+     "level": "متقدم",
+     "age": "١٨+",
+     "sessions": 6
     }
    ],
    "sessions": [
@@ -234,21 +203,21 @@ window.DOMAIN = {
      "r": 0,
      "dateIn": 0,
      "time": "17:00",
-     "service": "تمرين مجموعة ٢٠١٤",
+     "service": "حصة محادثة",
+     "status": "مؤكد"
+    },
+    {
+     "r": 2,
+     "dateIn": 1,
+     "time": "19:00",
+     "service": "حصة جرامر",
      "status": "مؤكد"
     },
     {
      "r": 3,
-     "dateIn": 1,
-     "time": "10:00",
-     "service": "تمرين سباحة",
-     "status": "مؤكد"
-    },
-    {
-     "r": 5,
      "dateIn": 2,
-     "time": "17:00",
-     "service": "تمرين جمباز",
+     "time": "16:00",
+     "service": "مراجعة امتحان",
      "status": "مؤكد"
     }
    ],
@@ -283,19 +252,14 @@ window.DOMAIN = {
    ],
    "coaches": [
     {
-     "name": "كابتن أحمد",
-     "phone": "01099887766",
-     "role": "مدرب كورة قدم"
+     "name": "مس هدى",
+     "phone": "01011112222",
+     "role": "محادثة"
     },
     {
-     "name": "كابتن هبة",
-     "phone": "01155667788",
-     "role": "مدربة سباحة"
-    },
-    {
-     "name": "كابتن سلمى",
-     "phone": "01233445566",
-     "role": "مدربة جمباز"
+     "name": "مستر علي",
+     "phone": "01033334444",
+     "role": "جرامر"
     }
    ],
    "services": [
@@ -318,6 +282,34 @@ window.DOMAIN = {
      "name": "طقم تدريب",
      "price": 450,
      "unit": "طقم"
+    }
+   ],
+   "exams": [
+    {
+     "name": "امتحان المستوى الأول",
+     "group": "مجموعة الأحد",
+     "date": "١٢ يناير",
+     "max": 100
+    },
+    {
+     "name": "اختبار نصف الكورس",
+     "group": "مجموعة الثلاثاء",
+     "date": "٢٦ يناير",
+     "max": 50
+    }
+   ],
+   "certs": [
+    {
+     "name": "منة الله سامي",
+     "course": "كورس المحادثة",
+     "date": "٢ يناير",
+     "grade": "امتياز"
+    },
+    {
+     "name": "أحمد فتحي",
+     "course": "كورس الجرامر",
+     "date": "٢ يناير",
+     "grade": "جيد جدًا"
     }
    ]
   }
@@ -359,13 +351,34 @@ window.DOMAIN = {
      "label": "الاشتراك",
      "type": "num",
      "money": true
+    },
+    {
+     "k": "level",
+     "label": "المستوى",
+     "type": "select",
+     "options": [
+      "مبتدئ",
+      "متوسط",
+      "متقدم"
+     ]
+    },
+    {
+     "k": "age",
+     "label": "السن",
+     "type": "text"
+    },
+    {
+     "k": "sessions",
+     "label": "عدد الحصص",
+     "type": "num"
     }
-   ]
+   ],
+   "short": "مجموعات"
   },
   {
    "k": "sessions",
    "t": "sched",
-   "label": "التمارين",
+   "label": "حصص",
    "one": "تمرين",
    "home": true,
    "homeTitle": "تمارين النهاردة",
@@ -374,7 +387,8 @@ window.DOMAIN = {
      "k": "service",
      "label": "التمرين"
     }
-   ]
+   ],
+   "short": "حصص"
   },
   {
    "k": "subs",
@@ -397,7 +411,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة الاشتراك",
-   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}",
+   "short": "اشتراكات"
   },
   {
    "k": "coaches",
@@ -421,7 +436,9 @@ window.DOMAIN = {
      "k": "role",
      "label": "التخصص"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "مدربين"
   },
   {
    "k": "services",
@@ -431,7 +448,76 @@ window.DOMAIN = {
    "title": "name",
    "price": "price",
    "priceLabel": "السعر",
-   "nav": true
+   "nav": false,
+   "short": "أسعار"
+  },
+  {
+   "k": "exams",
+   "t": "list",
+   "label": "الامتحانات",
+   "one": "امتحان",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الامتحان",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "group",
+     "label": "المجموعة",
+     "type": "text"
+    },
+    {
+     "k": "date",
+     "label": "التاريخ",
+     "type": "text"
+    },
+    {
+     "k": "max",
+     "label": "من كام",
+     "type": "num"
+    }
+   ],
+   "short": "امتحانات"
+  },
+  {
+   "k": "certs",
+   "t": "list",
+   "label": "الشهادات",
+   "one": "شهادة",
+   "nav": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الطالب",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "course",
+     "label": "الكورس",
+     "type": "text"
+    },
+    {
+     "k": "date",
+     "label": "تاريخ الإصدار",
+     "type": "text"
+    },
+    {
+     "k": "grade",
+     "label": "التقدير",
+     "type": "select",
+     "options": [
+      "امتياز",
+      "جيد جدًا",
+      "جيد",
+      "مقبول"
+     ]
+    }
+   ],
+   "short": "شهادات"
   }
  ],
  "tabs": [
