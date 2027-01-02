@@ -55,6 +55,34 @@ window.DOMAIN = {
     "k": "place",
     "label": "المكان",
     "type": "text"
+   },
+   {
+    "k": "kind",
+    "label": "نوع المشروع",
+    "type": "select",
+    "options": [
+     "فيلا",
+     "عمارة",
+     "شقة تشطيب",
+     "محل تجاري",
+     "مكتب"
+    ]
+   },
+   {
+    "k": "area",
+    "label": "المساحة (م²)",
+    "type": "text"
+   },
+   {
+    "k": "rate",
+    "label": "سعر المتر",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "engineer",
+    "label": "المهندس المسؤول",
+    "type": "text"
    }
   ]
  },
@@ -80,7 +108,11 @@ window.DOMAIN = {
     "value": 1800000,
     "start": "2026-11-01",
     "end": "2027-06-30",
-    "place": "سموحة"
+    "place": "سموحة",
+    "kind": "فيلا",
+    "area": "٣٥٠",
+    "rate": 4500,
+    "engineer": "م. طارق عبد العال"
    },
    {
     "name": "تشطيب شقة سيدي جابر",
@@ -89,7 +121,11 @@ window.DOMAIN = {
     "value": 420000,
     "start": "2026-12-10",
     "end": "2027-03-15",
-    "place": "سيدي جابر"
+    "place": "سيدي جابر",
+    "kind": "محل تجاري",
+    "area": "١٢٠",
+    "rate": 3200,
+    "engineer": "م. هشام فتحي"
    },
    {
     "name": "محل العجمي",
@@ -98,7 +134,11 @@ window.DOMAIN = {
     "value": 260000,
     "start": "2026-12-01",
     "end": "2027-02-10",
-    "place": "العجمي"
+    "place": "العجمي",
+    "kind": "شقة تشطيب",
+    "area": "١٨٠",
+    "rate": 3800,
+    "engineer": "م. سارة منير"
    },
    {
     "name": "عمارة المندرة",
@@ -107,7 +147,11 @@ window.DOMAIN = {
     "value": 3200000,
     "start": "2026-09-15",
     "end": "2027-09-30",
-    "place": "المندرة"
+    "place": "المندرة",
+    "kind": "عمارة",
+    "area": "٦٠٠",
+    "rate": 4200,
+    "engineer": "م. أحمد صبري"
    },
    {
     "name": "مكتب إداري سموحة",
@@ -116,7 +160,11 @@ window.DOMAIN = {
     "value": 750000,
     "start": "2027-01-05",
     "end": "2027-05-30",
-    "place": "سموحة"
+    "place": "سموحة",
+    "kind": "مكتب",
+    "area": "٩٠",
+    "rate": 5000,
+    "engineer": "م. طارق عبد العال"
    }
   ],
   "payments": [
@@ -149,7 +197,9 @@ window.DOMAIN = {
      "pct": 100,
      "value": 540000,
      "status": "خلص",
-     "daysAgo": 20
+     "daysAgo": 20,
+     "due": "٢٨ فبراير",
+     "worker": "ورشة النصر"
     },
     {
      "name": "فيلا سموحة — المحارة",
@@ -157,7 +207,9 @@ window.DOMAIN = {
      "pct": 60,
      "value": 320000,
      "status": "شغال",
-     "daysAgo": 5
+     "daysAgo": 5,
+     "due": "١٥ مارس",
+     "worker": "أسطى محمود"
     },
     {
      "name": "تشطيب سيدي جابر — كهرباء",
@@ -165,7 +217,9 @@ window.DOMAIN = {
      "pct": 40,
      "value": 85000,
      "status": "شغال",
-     "daysAgo": 3
+     "daysAgo": 3,
+     "due": "٢٠ يناير",
+     "worker": "أسطى رمضان"
     },
     {
      "name": "محل العجمي — أرضيات",
@@ -173,7 +227,9 @@ window.DOMAIN = {
      "pct": 80,
      "value": 70000,
      "status": "شغال",
-     "daysAgo": 2
+     "daysAgo": 2,
+     "due": "١٠ فبراير",
+     "worker": "ورشة الدلتا"
     },
     {
      "name": "عمارة المندرة — الدور الثالث",
@@ -181,7 +237,9 @@ window.DOMAIN = {
      "pct": 30,
      "value": 480000,
      "status": "متأخر",
-     "daysAgo": 12
+     "daysAgo": 12,
+     "due": "٣١ مارس",
+     "worker": "أسطى سيد"
     }
    ],
    "quotes": [
@@ -190,28 +248,44 @@ window.DOMAIN = {
      "client": "م. طارق عبد العال",
      "value": 1800000,
      "status": "متعمدة",
-     "daysAgo": 40
+     "daysAgo": 40,
+     "area": "٣٥٠",
+     "rate": 4500,
+     "duration": "٦ شهور",
+     "notes": "خرسانة ومحارة وتشطيبات"
     },
     {
      "name": "مقايسة محل العجمي",
      "client": "شركة ريتيل",
      "value": 260000,
      "status": "متعمدة",
-     "daysAgo": 25
+     "daysAgo": 25,
+     "area": "١٢٠",
+     "rate": 3200,
+     "duration": "شهرين",
+     "notes": "تشطيب كامل"
     },
     {
      "name": "مقايسة مكتب دلتا",
      "client": "شركة دلتا",
      "value": 750000,
      "status": "مقدمة",
-     "daysAgo": 4
+     "daysAgo": 4,
+     "area": "٩٠",
+     "rate": 5000,
+     "duration": "٤٥ يوم",
+     "notes": "مكتب إداري"
     },
     {
      "name": "مقايسة شقة العجمي",
      "client": "أ. سامي",
      "value": 190000,
      "status": "مرفوضة",
-     "daysAgo": 15
+     "daysAgo": 15,
+     "area": "١٨٠",
+     "rate": 3800,
+     "duration": "٣ شهور",
+     "notes": "تشطيب شقة"
     }
    ],
    "payments": [
@@ -291,6 +365,53 @@ window.DOMAIN = {
      "role": "مهندس موقع",
      "pct": 0
     }
+   ],
+   "materials": [
+    {
+     "name": "أسمنت بورتلاندي",
+     "unit": "شيكارة",
+     "qty": 140,
+     "min": 40,
+     "cost": 175,
+     "price": 195,
+     "supplier": "مورد الأسمنت"
+    },
+    {
+     "name": "حديد ١٢ مم",
+     "unit": "طن",
+     "qty": 9,
+     "min": 3,
+     "cost": 39000,
+     "price": 42000,
+     "supplier": "حديد الدلتا"
+    },
+    {
+     "name": "رمل",
+     "unit": "متر مربع",
+     "qty": 30,
+     "min": 10,
+     "cost": 150,
+     "price": 180,
+     "supplier": "محجر العجمي"
+    },
+    {
+     "name": "سيراميك أرضيات",
+     "unit": "متر مربع",
+     "qty": 210,
+     "min": 50,
+     "cost": 240,
+     "price": 290,
+     "supplier": "معرض السيراميك"
+    },
+    {
+     "name": "دهانات بلاستيك",
+     "unit": "عدد",
+     "qty": 24,
+     "min": 8,
+     "cost": 620,
+     "price": 700,
+     "supplier": "معرض الألوان"
+    }
    ]
   }
  },
@@ -339,9 +460,21 @@ window.DOMAIN = {
      "label": "قيمة المرحلة",
      "type": "num",
      "money": true
+    },
+    {
+     "k": "due",
+     "label": "التسليم المتوقع",
+     "type": "text"
+    },
+    {
+     "k": "worker",
+     "label": "المسؤول",
+     "type": "text"
     }
    ],
-   "priceLabel": "قيمة المرحلة"
+   "priceLabel": "قيمة المرحلة",
+   "title": "name",
+   "short": "مراحل"
   },
   {
    "k": "quotes",
@@ -383,9 +516,32 @@ window.DOMAIN = {
      "label": "قيمة المقايسة",
      "type": "num",
      "money": true
+    },
+    {
+     "k": "area",
+     "label": "المساحة (م²)",
+     "type": "text"
+    },
+    {
+     "k": "rate",
+     "label": "سعر المتر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "duration",
+     "label": "مدة التنفيذ",
+     "type": "text"
+    },
+    {
+     "k": "notes",
+     "label": "ملاحظات",
+     "type": "text"
     }
    ],
-   "priceLabel": "قيمة المقايسة"
+   "priceLabel": "قيمة المقايسة",
+   "title": "name",
+   "short": "مقايسات"
   },
   {
    "k": "payments",
@@ -413,7 +569,8 @@ window.DOMAIN = {
     }
    ],
    "priceLabel": "قيمة المستخلص",
-   "wa": "أهلاً {name}، مستخلص {unit} مستحق {date} بمبلغ {price}. — {shop}"
+   "wa": "أهلاً {name}، مستخلص {unit} مستحق {date} بمبلغ {price}. — {shop}",
+   "short": "مستخلصات"
   },
   {
    "k": "suppliers",
@@ -441,7 +598,9 @@ window.DOMAIN = {
      "k": "terms",
      "label": "السداد"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "موردين"
   },
   {
    "k": "workers",
@@ -465,7 +624,63 @@ window.DOMAIN = {
      "k": "role",
      "label": "الصنعة"
     }
-   ]
+   ],
+   "nav": false,
+   "short": "عمالة"
+  },
+  {
+   "k": "materials",
+   "t": "part",
+   "label": "الخامات والمواد",
+   "nav": false,
+   "short": "خامات",
+   "fields": [
+    {
+     "k": "name",
+     "label": "الخامة",
+     "type": "text"
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "select",
+     "options": [
+      "شيكارة",
+      "طن",
+      "متر مربع",
+      "متر طولي",
+      "عدد"
+     ]
+    },
+    {
+     "k": "qty",
+     "label": "الكمية",
+     "type": "num"
+    },
+    {
+     "k": "min",
+     "label": "حد التنبيه",
+     "type": "num"
+    },
+    {
+     "k": "cost",
+     "label": "سعر الشراء",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "price",
+     "label": "سعر البيع",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "supplier",
+     "label": "المورد",
+     "type": "text"
+    }
+   ],
+   "title": "name"
   }
  ],
  "tabs": [
