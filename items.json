@@ -1139,6 +1139,66 @@
      "price": 850
     }
    ]
+  },
+  "hardware": {
+   "items": [
+    {
+     "name": "لمبات ليد ٩ وات",
+     "price": 45,
+     "img": "assets/food/hardware/bulb.jpg"
+    },
+    {
+     "name": "مقبض باب",
+     "price": 120,
+     "img": "assets/food/hardware/handle.jpg"
+    },
+    {
+     "name": "قفل باب",
+     "price": 130,
+     "img": "assets/food/hardware/lock.jpg"
+    },
+    {
+     "name": "زرادية",
+     "price": 150,
+     "img": "assets/food/hardware/pliers.jpg"
+    },
+    {
+     "name": "طقم مفكات",
+     "price": 95,
+     "img": "assets/food/hardware/screwdriver.jpg"
+    },
+    {
+     "name": "مسامير صاج كيلو",
+     "price": 60,
+     "img": "assets/food/hardware/screws.jpg"
+    },
+    {
+     "name": "شريط قياس ٥ متر",
+     "price": 55,
+     "img": "assets/food/hardware/tape.jpg"
+    },
+    {
+     "name": "مفتاح إنجليزي ١٤",
+     "price": 210,
+     "img": "assets/food/hardware/wrench.jpg"
+    },
+    {
+     "name": "شاكوش ٥٠٠ جم",
+     "price": 180
+    },
+    {
+     "name": "منشار حديد",
+     "price": 140
+    },
+    {
+     "name": "مثقاب كهربائي",
+     "price": 1200
+    },
+    {
+     "name": "صنبور مياه",
+     "price": 130
+    }
+   ]
   }
  }
 }
