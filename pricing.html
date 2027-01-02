@@ -45,9 +45,6 @@
 
   <div class="cards" id="cards"></div>
 
-  <div class="band">
-    <b>التطبيقات المنفردة:</b> <span id="appPrice"></span> جنيه للتطبيق الواحد، مرة واحدة — والنسخة التجريبية مجانية بالكامل.
-  </div>
 
   <p class="foot">الأسعار بالجنيه المصري. <a href="catalog.html">شوف التطبيقات كلها</a> وجرّب أي واحد منهم من غير تسجيل.</p>
 </div>
@@ -56,18 +53,24 @@
 <script>
 (function () {
   function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  var list = window.ND_STORES || [];
+  var list = (window.ND_STORES || []).slice();
+  list.unshift({
+    k: 'app', name: 'التطبيق الواحد', one: 'مرة واحدة',
+    total: (window.ND_price ? ND_price('') : null),
+    lines: ['تطبيق كامل لنشاطك', 'يشتغل على الموبايل والكمبيوتر', 'النسخة التجريبية مجانية', 'مفيش اشتراك شهري'],
+    note: 'أي تطبيق من التطبيقات — نفس السعر.'
+  });
   var host = document.getElementById('cards');
   host.innerHTML = list.map(function (p, i) {
     var alt = p.alt ? '<div class="calt">أو ' + money(p.alt.setup) + ' جنيه تأسيس + ' + money(p.alt.month) + ' جنيه شهريًا</div>' : '<div class="calt">' + (p.one === 'مرة واحدة' ? 'دفعة واحدة' : '&nbsp;') + '</div>';
-    return '<div class="card' + (i === 1 ? ' mid' : '') + '">' +
+    return '<div class="card' + (i === 2 ? ' mid' : '') + '">' +
       '<div class="cname">' + p.name + '</div>' +
       '<div class="cprice">' + money(p.total) + ' جنيه<span>' + p.one + '</span></div>' +
       alt +
       '<ul>' + p.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
       '<div class="cnote">' + p.note + '</div></div>';
   }).join('');
-  document.getElementById('appPrice').textContent = money(window.ND_price ? ND_price('') : '');
+
 })();
 </script>
 </body>
