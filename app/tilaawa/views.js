@@ -671,7 +671,7 @@ function viewSell() {
   });
   h += '<div class="card tight">' + (list.length ? list.slice(0, LIST_LIMIT).map(function (r) {
     var dp = dayPriceOf(r.id), price = dp != null ? dp : num(r[m.price || st().price || 'price']);
-    return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '">' +
+    return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '" data-price="' + attr(price) + '">' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +

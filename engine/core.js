@@ -354,7 +354,20 @@ if (DEMO) { try {
 function KEY() { return 'factory.' + D().slug + '.v1' + (DEMO ? '.demo' : ''); }
 function SNAPS() { var k = KEY(); return [k + '.s1', k + '.s2']; }
 function recs() { if (!DB.data[(D().record || {}).key]) DB.data[(D().record || {}).key] = []; return DB.data[(D().record || {}).key]; }
-function rec(id) { return recs().filter(function (x) { return x.id === id; })[0] || { id: id }; }
+function rec(id) {
+  var hit = recs().filter(function (x) { return x && x.id === id; })[0];
+  if (hit) return hit;
+  /* شاشة البيع ممكن تبيع من موديول تاني غير السجل الأساسي (زي الخلطات في العطارة)
+     — من غير البحث ده الصف بيفتح «بدون اسم — المتاح ٠» والسعر فاضي */
+  try {
+    var _ms = (typeof MODS === 'function') ? (MODS() || []) : [];
+    for (var _i = 0; _i < _ms.length; _i++) {
+      var _arr = DB.data[_ms[_i].k] || [];
+      for (var _j = 0; _j < _arr.length; _j++) { if (_arr[_j] && _arr[_j].id === id) return _arr[_j]; }
+    }
+  } catch (e) { }
+  return { id: id };
+}
 function fields() {
   var r = D().record || {};
   if (r.fields && r.fields.length) return r.fields;

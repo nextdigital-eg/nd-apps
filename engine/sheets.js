@@ -79,7 +79,9 @@ function saleSheet(id, pre) {
   var r = rec(id);
   pre = pre || {};
   var dp = dayPriceOf(r.id);
-  var basePrice = dp != null ? dp : (r[st().price || 'price'] || '');
+  /* السعر اللي الكاشير شايفه في القايمة هو المرجع — القايمة والشاشة كانوا بيقروا من مصدرين
+     فالصف يفتح «بدون سعر». لو مفيش سعر من الصف، نرجع لسعر النهاردة وبعدين لسعر الصنف. */
+  var basePrice = (pre.price != null && String(pre.price) !== '') ? pre.price : (dp != null ? dp : (r[st().price || 'price'] || ''));
   var scale = scaleCfg();
   return openSheet(sheetHead('بيع') +
     '<div class="note mb8">' + esc(recTitle(r)) + ' — المتاح ' + arNum(qtyOf(r)) +

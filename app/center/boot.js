@@ -282,7 +282,7 @@ function onClick(e) {
       break;
     }
     case 'sell': saleSheet(id); setTimeout(updSaleTotal, 0); break;
-    case 'sell-pick': saleSheet(id); setTimeout(updSaleTotal, 0); break;
+    case 'sell-pick': saleSheet(id, { price: el.getAttribute('data-price') }); setTimeout(updSaleTotal, 0); break;
     case 'sell-scan': {
       var rawS = ($('#sell-scan') || {}).value || '';
       var psS = parseScaleBarcode(rawS);

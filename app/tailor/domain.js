@@ -31,7 +31,7 @@ window.DOMAIN = {
     "type": "tel"
    },
    {
-    "k": "garment",
+    "k": "service",
     "label": "نوع القطعة",
     "type": "select",
     "options": [
@@ -264,41 +264,41 @@ window.DOMAIN = {
      "customerId": "#0",
      "brand": "قميص",
      "model": "أزرق قطن",
-     "serial": "ORD-1201",
-     "btu": "١٧٠ سم",
-     "gasType": "قطن",
-     "installDate": "2027-01-01",
-     "warrantyYears": 1
+     "orderNo": "ORD-1201",
+     "length": "١٧٠ سم",
+     "fabric": "قطن",
+     "receivedDate": "2027-01-01",
+     "freeAlterations": 1
     },
     {
      "customerId": "#1",
      "brand": "فستان",
      "model": "شيفون أخضر",
-     "serial": "ORD-1202",
-     "btu": "١٦٠ سم",
-     "gasType": "شيفون",
-     "installDate": "2027-01-01",
-     "warrantyYears": 1
+     "orderNo": "ORD-1202",
+     "length": "١٦٠ سم",
+     "fabric": "شيفون",
+     "receivedDate": "2027-01-01",
+     "freeAlterations": 1
     },
     {
      "customerId": "#2",
      "brand": "بدلة",
      "model": "صوف كحلي",
-     "serial": "ORD-1203",
-     "btu": "١٨٠ سم",
-     "gasType": "صوف",
-     "installDate": "2026-12-30",
-     "warrantyYears": 1
+     "orderNo": "ORD-1203",
+     "length": "١٨٠ سم",
+     "fabric": "صوف",
+     "receivedDate": "2026-12-30",
+     "freeAlterations": 1
     },
     {
      "customerId": "#4",
      "brand": "جلابية",
      "model": "كتان أبيض",
-     "serial": "ORD-1205",
-     "btu": "١٧٥ سم",
-     "gasType": "كتان",
-     "installDate": "2026-12-31",
-     "warrantyYears": 1
+     "orderNo": "ORD-1205",
+     "length": "١٧٥ سم",
+     "fabric": "كتان",
+     "receivedDate": "2026-12-31",
+     "freeAlterations": 1
     }
    ],
    "parts": [
@@ -437,27 +437,27 @@ window.DOMAIN = {
      "type": "text"
     },
     {
-     "k": "serial",
+     "k": "orderNo",
      "label": "رقم الأوردر",
      "type": "text"
     },
     {
-     "k": "btu",
+     "k": "length",
      "label": "الطول",
      "type": "text"
     },
     {
-     "k": "gasType",
+     "k": "fabric",
      "label": "القماش",
      "type": "text"
     },
     {
-     "k": "installDate",
+     "k": "receivedDate",
      "label": "تاريخ الاستلام",
      "type": "date"
     },
     {
-     "k": "warrantyYears",
+     "k": "freeAlterations",
      "label": "تعديلات مجانية (شهور)",
      "type": "num"
     }
