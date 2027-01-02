@@ -107,6 +107,23 @@
           DB.zozo.menu[t] = list.slice(0, 12).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
         }
       } catch (e1) { }
+      /* طلبات الديمو كانت مربوطة بأصناف قديمة — بنعيد بناء سطورها من المنيو الحقيقي
+         (نفس العميل/الموعد/الحالة، وأطباق وأسعار صحيحة) */
+      try {
+        if (DB.zozo && Array.isArray(DB.zozo.orders)) {
+          DB.zozo.orders.forEach(function (o, oi) {
+            var n = 1 + (oi % 3);
+            var lines = [];
+            for (var k = 0; k < n; k++) {
+              var dish = list[(oi * 3 + k * 5) % list.length];
+              lines.push({ id: 'zl-' + oi + '-' + k, itemId: dish.id, name: dish.name, qty: 1 + (k % 2), price: dish.price, cost: dish.cost });
+            }
+            o.lines = lines;
+            o.total = lines.reduce(function (a, l) { return a + l.price * l.qty; }, 0);
+            o.cost = lines.reduce(function (a, l) { return a + (l.cost || 0) * l.qty; }, 0);
+          });
+        }
+      } catch (e2) { }
       try { if (typeof save === 'function') save({ quiet: true }); } catch (e0) { }
     } catch (e) { }
   }
