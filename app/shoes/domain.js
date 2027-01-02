@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/shoes.jpg',
-  cats: [
-    { k: 'sneakers', label: 'سنيكرز', img: '../../assets/cat/shoes/sneakers.jpg' },
-    { k: 'leather', label: 'أحذية جلد', img: '../../assets/cat/shoes/leather.jpg' },
-    { k: 'women', label: 'أحذية حريمي', img: '../../assets/cat/shoes/women.jpg' },
-    { k: 'bags', label: 'شنط', img: '../../assets/cat/shoes/bags.jpg' }
-  ],
-
  "slug": "shoes",
  "name": "أحذية وحقائب برو",
  demoName: 'أحذية الخطوة',
@@ -91,67 +83,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "حذاء رجالي جلد",
+    "name": "حذاء رجالي كلاسيك",
+    "img": "../../assets/food/shoes/leather_0.jpg",
     "price": 850,
-    "cost": 580,
+    "cost": 500,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "حذاء رجالي بني",
+    "img": "../../assets/food/shoes/leather_1.jpg",
+    "price": 780,
+    "cost": 450,
     "qty": 12,
     "min": 4
    },
    {
     "name": "حذاء رياضي",
+    "img": "../../assets/food/shoes/sport_1.jpg",
     "price": 650,
-    "cost": 430,
+    "cost": 360,
     "qty": 18,
-    "min": 6
-   },
-   {
-    "name": "حذاء حريمي كعب",
-    "price": 720,
-    "cost": 480,
-    "qty": 10,
-    "min": 4
-   },
-   {
-    "name": "صندل رجالي",
-    "price": 380,
-    "cost": 240,
-    "qty": 15,
     "min": 5
    },
    {
-    "name": "شبشب بيتي",
-    "price": 120,
-    "cost": 65,
-    "qty": 40,
-    "min": 12
+    "name": "حذاء نسائي مسطح",
+    "img": "../../assets/food/shoes/slippers_0.jpg",
+    "price": 420,
+    "cost": 220,
+    "qty": 16,
+    "min": 5
    },
    {
-    "name": "شنطة يد حريمي",
-    "price": 950,
-    "cost": 620,
-    "qty": 8,
-    "min": 3
-   },
-   {
-    "name": "شنطة لابتوب",
-    "price": 550,
-    "cost": 360,
+    "name": "صندل جلد",
+    "img": "../../assets/food/shoes/sandals_0.jpg",
+    "price": 380,
+    "cost": 200,
     "qty": 14,
     "min": 5
    },
    {
-    "name": "حزام جلد",
-    "price": 220,
-    "cost": 130,
+    "name": "شبشب",
+    "img": "../../assets/food/shoes/sandals_1.jpg",
+    "price": 150,
+    "cost": 70,
+    "qty": 26,
+    "min": 8
+   },
+   {
+    "name": "كعب نسائي",
+    "img": "../../assets/food/shoes/heels_1.jpg",
+    "price": 620,
+    "cost": 340,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "صندل بكعب",
+    "img": "../../assets/food/shoes/heels_0.jpg",
+    "price": 480,
+    "cost": 250,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "حذاء أطفال",
+    "img": "../../assets/food/shoes/kids_1.jpg",
+    "price": 280,
+    "cost": 140,
     "qty": 20,
     "min": 6
    },
    {
-    "name": "محفظة جلد",
-    "price": 180,
-    "cost": 100,
-    "qty": 0,
-    "min": 8
+    "name": "حذاء رسمي أسود",
+    "img": "../../assets/food/shoes/ballet_1.jpg",
+    "price": 700,
+    "cost": 420,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "بوت",
+    "img": "../../assets/food/shoes/safety_1.jpg",
+    "price": 900,
+    "cost": 540,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "حذاء باليه",
+    "img": "../../assets/food/shoes/ballet_0.jpg",
+    "price": 260,
+    "cost": 120,
+    "qty": 22,
+    "min": 7
    }
   ],
   "payments": [
@@ -209,7 +234,7 @@ window.DOMAIN = {
      "item": "سنيكرز أبيض",
      "size": "39",
      "reason": "مقاس ضيق",
-     "barcode": "3301",
+     "barcode": "SH-3301",
      "status": "اتبدل",
      "price": 1200,
      "daysAgo": 1
