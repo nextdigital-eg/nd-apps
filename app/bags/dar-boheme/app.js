@@ -23,8 +23,29 @@
   function money(n) { return fmt(n) + ' ' + SET.currency; }
 
   function waLink(text) {
-    var base = SET.whatsapp ? 'https://wa.me/' + SET.whatsapp : 'https://wa.me/';
-    return base + '?text=' + encodeURIComponent(text);
+    return 'https://wa.me/' + SET.whatsapp + '?text=' + encodeURIComponent(text);
+  }
+  function waOn() { return !!SET.whatsapp; }
+  function waBtn(label, text, cls) {
+    if (!waOn()) return '';
+    return '<a class="' + cls + '" href="' + waLink(text) + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
+  function logOrder(items) {
+    if (!API_BASE) return;
+    var total = 0, lines = items.map(function (it) {
+      var p = byId(it.id);
+      if (!p) return null;
+      total += p.price * it.qty;
+      return { id: p.id, name: p.name, price: p.price, qty: it.qty, size: it.size, color: p.color };
+    }).filter(Boolean);
+    if (!lines.length) return;
+    try {
+      fetch(API_BASE + '/api/' + API_SLUG + '/order', {
+        method: 'POST', keepalive: true,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ items: lines, total: total, mode: 'whatsapp' })
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   function orderOne(p, size) {
@@ -103,7 +124,7 @@
     if (!items.length) {
       cartBody.innerHTML = '<p class="empty">السلة فارغة.<br>اختاري حقيبة وأضيفيها، ثم أرسلي الطلب كاملًا في رسالة واحدة.</p>';
       cartFoot.hidden = true;
-      cartSend.setAttribute('href', 'https://wa.me/' + SET.whatsapp);
+      if (waOn()) cartSend.setAttribute('href', 'https://wa.me/' + SET.whatsapp);
       return;
     }
     var html = '';
@@ -167,8 +188,9 @@
 
   cartSend.addEventListener('click', function (e) {
     var items = readCart();
-    if (!items.length) { e.preventDefault(); return; }
+    if (!items.length || !waOn()) { e.preventDefault(); return; }
     cartSend.setAttribute('href', waLink(orderCart(items)));
+    logOrder(items.map(function (it) { return { id: it.id, size: it.size, qty: it.qty }; }));
   });
 
   /* ---------- views ---------- */
@@ -194,7 +216,7 @@
             '<p>قطع محدودة، كل حقيبة مصوّرة على حدة. اختاري الحقيبة والمقاس، وأرسلي طلبك عبر واتساب في رسالة واحدة — دون تسجيل أو دفع إلكتروني.</p>' +
             '<div class="hero-cta">' +
               '<a class="btn-dark" href="#bags">تصفّحي الحقائب</a>' +
-              '<a class="btn-line" href="' + waLink('مرحبًا 👋 عندي سؤال عن حقائب ' + SET.name) + '" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a>' +
+              waBtn('تواصلي معنا عبر واتساب', 'مرحبًا 👋 عندي سؤال عن حقائب ' + SET.name, 'btn-line') +
             '</div>' +
           '</div>' +
           '<div class="hero-media"><img src="' + HERO.img + '" alt="' + HERO.alt + '"></div>' +
@@ -237,7 +259,7 @@
             '</div></div>' +
             '<div class="stock">متوفر</div>' +
             '<div class="pdp-buy">' +
-              '<a class="wa-btn" id="orderBtn" href="' + waLink(orderOne(p, size)) + '" target="_blank" rel="noopener">' +
+              '<a class="wa-btn" id="orderBtn" href="' + (waOn() ? waLink(orderOne(p, size)) : '#') + '" target="_blank" rel="noopener"' + (waOn() ? '' : ' hidden') + '>' +
                 '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.49 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.75 13.93c-.24.68-1.4 1.31-1.93 1.36-.53.05-1.02.24-3.45-.72-2.92-1.15-4.74-4.2-4.88-4.4-.15-.2-1.15-1.53-1.15-2.92 0-1.38.73-2.06 1-2.35.26-.29.57-.36.76-.36l.55.01c.18 0 .41-.07.64.48.24.58.8 1.98.87 2.12.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.26.09 1.66.78 1.95.92.29.15.48.22.55.34.07.13.07.73-.17 1.41Z"/></svg>' +
                 'اطلبي على واتساب' +
               '</a>' +
@@ -253,7 +275,7 @@
       '</div>' +
       '<div class="buybar">' +
         '<span class="bar-price">' + money(p.price) + '</span>' +
-        '<a class="wa-btn" id="orderBtnBar" href="' + waLink(orderOne(p, size)) + '" target="_blank" rel="noopener">اطلبي على واتساب</a>' +
+        '<a class="wa-btn" id="orderBtnBar" href="' + (waOn() ? waLink(orderOne(p, size)) : '#') + '" target="_blank" rel="noopener"' + (waOn() ? '' : ' hidden') + '>اطلبي على واتساب</a>' +
       '</div>';
 
     document.body.classList.add('has-buybar');
@@ -274,6 +296,10 @@
       if (a2) a2.setAttribute('href', link);
     });
 
+    var ob = app.querySelector('#orderBtn');
+    if (ob) ob.addEventListener('click', function () { logOrder([{ id: p.id, size: currentSize(), qty: 1 }]); });
+    var obb = app.querySelector('#orderBtnBar');
+    if (obb) obb.addEventListener('click', function () { logOrder([{ id: p.id, size: currentSize(), qty: 1 }]); });
     app.querySelector('#addBtn').addEventListener('click', function () {
       addToCart(p.id, currentSize());
       openDrawer();
@@ -303,23 +329,41 @@
   paintCart();
 
   function syncChrome() {
+    var cs = document.getElementById('cartSend');
+    if (cs) cs.hidden = !waOn();
+    var note = document.querySelector('.drawer-foot .note');
+    if (note) note.hidden = !waOn();
+    var wrap = document.querySelector('.foot-wa');
+    if (wrap) wrap.hidden = !waOn();
     var foot = document.querySelector('.foot-wa a');
-    if (foot) { foot.setAttribute('href', waLink('مرحبًا 👋 عندي سؤال عن حقائب ' + SET.name)); foot.textContent = SET.whatsapp ? ('+' + SET.whatsapp) : 'واتساب'; }
+    if (foot && waOn()) { foot.setAttribute('href', waLink('مرحبًا 👋 عندي سؤال عن حقائب ' + SET.name)); foot.textContent = '+' + SET.whatsapp; }
   }
 
   function boot() {
     syncChrome();
     if (!API_BASE) { route(); return; }
-    fetch(API_BASE + '/api/shop/darboheme', { cache: 'no-store' })
+    fetch(API_BASE + '/api/' + API_SLUG + '/store', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (d && d.settings) {
-          if (d.settings.name) SET.name = d.settings.name;
-          if (d.settings.sub) SET.sub = d.settings.sub;
-          if (typeof d.settings.whatsapp === 'string') SET.whatsapp = d.settings.whatsapp;
-          if (d.settings.currency) SET.currency = d.settings.currency;
+        if (!d) return;
+        if (d.name) SET.name = d.name;
+        if (d.tagline) SET.sub = d.tagline;
+        if (typeof d.whatsapp === 'string') SET.whatsapp = d.whatsapp;
+        if (d.currency) SET.currency = d.currency;
+        if (Array.isArray(d.products) && d.products.length) {
+          PRODS = d.products.filter(function (p) { return !p.hidden; }).map(function (p) {
+            var m = /اللون:\s*([^·]+)/.exec(p.desc || '');
+            var sizes = (p.sizes || []).map(function (s) { return s.label || s; }).filter(Boolean);
+            return {
+              id: p.id, name: p.name, price: p.price,
+              color: m ? m[1].trim() : '',
+              sizes: sizes.length ? sizes : ['مقاس واحد'],
+              img: p.img && p.img.charAt(0) === '/' ? API_BASE + p.img : (p.img || ''),
+              desc: (p.desc || '').split(' — اللون:')[0],
+              available: true
+            };
+          });
         }
-        if (d && Array.isArray(d.products) && d.products.length) PRODS = d.products;
       })
       .catch(function () {})
       .then(function () { syncChrome(); route(); });
