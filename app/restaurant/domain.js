@@ -183,7 +183,7 @@ window.DOMAIN = {
     "min": 6
    },
    {
-    "name": "مياه ٦٠٠ مل",
+    "name": "مياه 600 مل",
     "img": "../../assets/food/restaurant/water.jpg",
     "price": 10,
     "cost": 5,

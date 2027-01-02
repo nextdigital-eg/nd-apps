@@ -276,7 +276,7 @@ window.DOMAIN = {
     "img": "../../assets/food/gold/ring3.webp"
    },
    {
-    "name": "سبيكة ٥ جرام",
+    "name": "سبيكة 5 جرام",
     "kind": "سبائك",
     "karat": "٢٤",
     "qty": 5,

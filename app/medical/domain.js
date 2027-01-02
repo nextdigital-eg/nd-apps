@@ -248,7 +248,7 @@ window.DOMAIN = {
   "mods": {
    "batches": [
     {
-     "name": "سرنجات ٥ مل",
+     "name": "سرنجات 5 مل",
      "batch": "S-2201",
      "exp": "2028-01-01",
      "supplier": "المستلزمات الطبية",

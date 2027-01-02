@@ -92,7 +92,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بلاستيك أبيض ٩ لتر",
+    "name": "بلاستيك أبيض 9 لتر",
     "price": 480,
     "cost": 380,
     "qty": 20,
@@ -148,7 +148,7 @@ window.DOMAIN = {
     "min": 15
    },
    {
-    "name": "تنر ١ لتر",
+    "name": "تنر 1 لتر",
     "price": 120,
     "cost": 85,
     "qty": 0,

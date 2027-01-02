@@ -110,7 +110,7 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "أكل قطط جاف ١ كجم",
+    "name": "أكل قطط جاف 1 كجم",
     "kind": "أكل جاف",
     "price": 220,
     "cost": 165,
@@ -122,7 +122,7 @@ window.DOMAIN = {
     "brandFree": "كلاب"
    },
    {
-    "name": "أكل كلاب جاف ٣ كجم",
+    "name": "أكل كلاب جاف 3 كجم",
     "kind": "أكل جاف",
     "price": 480,
     "cost": 380,
@@ -146,7 +146,7 @@ window.DOMAIN = {
     "brandFree": "طيور"
    },
    {
-    "name": "رمل قطط ٥ كجم",
+    "name": "رمل قطط 5 كجم",
     "kind": "مستلزمات نظافة",
     "price": 130,
     "cost": 95,

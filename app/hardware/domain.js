@@ -133,7 +133,7 @@ window.DOMAIN = {
     "min": 8
    },
    {
-    "name": "شريط قياس ٥ متر",
+    "name": "شريط قياس 5 متر",
     "img": "../../assets/food/hardware/tape.jpg",
     "price": 55,
     "cost": 30,
@@ -149,7 +149,7 @@ window.DOMAIN = {
     "min": 3
    },
    {
-    "name": "شاكوش ٥٠٠ جم",
+    "name": "شاكوش 500 جم",
     "price": 180,
     "cost": 120,
     "qty": 12,
