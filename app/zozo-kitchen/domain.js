@@ -11,6 +11,7 @@ window.DOMAIN = {
   "brand": "#9d174d",
   "brandDark": "#831843",
   "brandSoft": "#fce7f3",
+  hero: '../../assets/hero/zozo-kitchen.jpg',
   "units": { "one": "طلب", "two": "طلبين", "many": "طلبات" },
   "record": {
     "key": "dishes",
