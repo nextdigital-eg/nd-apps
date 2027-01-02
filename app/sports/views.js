@@ -920,7 +920,7 @@ function render(keep) {
       var on = !UI.rec && t.k === cur;
       return '<button class="tab' + (on ? ' on' : '') + '" data-a="tab" data-tab="' + attr(t.k) + '" type="button"' + (on ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + t.icon + '"/></svg><span>' + esc(typeof trTab === 'function' ? trTab(t.label) : (typeof tr === 'function' ? tr(t.label) : t.label)) + '</span></button>';
-    }).join('') + '' + ((typeof licActive === 'function' && licActive()) ? '' : '<a class="nd-credit" href="' + attr(creditHref()) + '" target="_blank" rel="noopener">من نكست ديجيتال</a>') + '';
+    }).join('') + '' + ((typeof licActive === 'function' && licActive()) ? '' : '<a class="nd-credit" href="' + attr(creditHref()) + '" target="_blank" rel="noopener">من OMNEX</a>') + '';
   }
   var v = $('#view');
   if (UI.rec) { v.innerHTML = viewModRec(cm, UI.rec); return; }

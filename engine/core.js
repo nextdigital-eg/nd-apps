@@ -129,7 +129,7 @@ function appBase() {
   return location.origin + location.pathname.replace(/index\.html$/, '').replace(/[^/]*$/, '');
 }
 function appUrl() { return appBase(); }
-/* لينك «من نكست ديجيتال»: موقع الشركة من إعداد البناء، وإلا لأب التطبيق — مفيش "/" مطلق */
+/* لينك «من OMNEX»: موقع الشركة من إعداد البناء، وإلا لأب التطبيق — مفيش "/" مطلق */
 function creditHref() {
   var s = (typeof window !== 'undefined' && window.ND_SITE) ? String(window.ND_SITE) : '';
   if (s) return s.replace(/\/?$/, '/');

@@ -182,7 +182,7 @@ footer p{font-size:13.5px;margin:6px 0}
  .stat-grid:has(> .stat:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
 }
 
-/* سطر «من نكست ديجيتال» ميطلعش مقطوع تحت التاب بار */
+/* سطر «من OMNEX» ميطلعش مقطوع تحت التاب بار */
 .tabbar{padding-bottom:calc(env(safe-area-inset-bottom) + 6px)}
 .tabbar .nd-credit{padding:2px 0 6px}
 
