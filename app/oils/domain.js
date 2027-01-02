@@ -462,5 +462,27 @@ window.DOMAIN = {
  "tabs": [
   "change",
   "purchases"
+ ],
+ "cats": [
+  {
+   "k": "engine",
+   "label": "زيوت موتور",
+   "img": "../../assets/cat/oils/engine.jpg"
+  },
+  {
+   "k": "change",
+   "label": "تغيير زيت",
+   "img": "../../assets/cat/oils/change.jpg"
+  },
+  {
+   "k": "drums",
+   "label": "براميل جملة",
+   "img": "../../assets/cat/oils/drums.jpg"
+  },
+  {
+   "k": "service",
+   "label": "صيانة وخدمة",
+   "img": "../../assets/cat/oils/service.jpg"
+  }
  ]
 };
