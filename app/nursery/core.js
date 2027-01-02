@@ -443,6 +443,61 @@ function migrate() {
 /* ===== توزيع تواريخ الديمو على آخر ٦ شهور =====
    بيتنادى بعد زرع السجلات وبعد زرع الموديولات (لأن التانية بتكتب فوق الأولى).
    أول سجلين النهاردة، والباقي موزع، وأي شهر فاضي بناخد نسخة من سجل ونحطها فيه. */
+
+/* ===== ديمو مليان: أي موديول فاضي في الديمو بنزرعله سجلات من أسماء نفس التطبيق =====
+   كل تطبيق بياخد بيانات من أسمائه هو (مرضى/عملاء/أصناف) — مش نسخة واحدة للكل. */
+function demoFillModules() {
+  if (typeof DB === 'undefined' || !DB || !DB.demo || !DB.data) return;
+  var ms = (typeof MODS === 'function') ? (MODS() || []) : [];
+  if (!ms.length) return;
+  var mainKey = (typeof D === 'function' && D().record) ? (D().record.key || '') : '';
+  var mainRecs = mainKey ? (mrecs(mainKey) || []) : [];
+  var names = mainRecs.map(function (r) {
+    return String(r.name || r.cname || r.title || r.patient || r.client || r.customer || r.item || r.worker || '').trim();
+  }).filter(Boolean);
+  var t = todayISO();
+  ms.forEach(function (m) {
+    if (!m || !m.k || m.k === mainKey) return;
+    var arr = DB.data[m.k] || (DB.data[m.k] = []);
+    if (arr.length) return;
+    if (!m.fields || !m.fields.length) return;
+    var titleK = m.title || 'name';
+    for (var i = 0; i < 6; i++) {
+      var r = { id: uid('rc') };
+      (m.fields || []).forEach(function (f) {
+        if (!f || !f.k) return;
+        if (f.k === titleK) { r[f.k] = names.length ? names[i % names.length] : ('سجل ' + (i + 1)); return; }
+        if (f.type === 'ref') return;
+        if (f.type === 'date') { r[f.k] = shiftISO(t, -(3 + i * 29)); return; }
+        if (f.type === 'time') { r[f.k] = (9 + i) + ':00'; return; }
+        if (f.type === 'status') { var stt = (m.statuses || [])[i % Math.max(1, (m.statuses || []).length)]; r[f.k] = stt ? stt.k : ''; return; }
+        if (f.type === 'select') { var op = f.options || []; r[f.k] = op.length ? op[i % op.length] : ''; return; }
+        if (f.type === 'num' || f.money) { r[f.k] = f.money ? (150 + i * 75) : (1 + i % 4); return; }
+        r[f.k] = names.length ? names[i % names.length] : ('سجل ' + (i + 1));
+      });
+      arr.push(r);
+    }
+  });
+}
+
+/* ===== ألوان المحل من مستند المحل: theme:{bg,card,text,text2,muted,line,accent,accentDark,accentSoft}
+   مش مكتوبة في الكود — كل محل بيحط ألوانه، واللي مش موجود بيفضل زي ما هو. ===== */
+function applyShopTheme() {
+  try {
+    var th = (typeof D === 'function' && D() && D().theme) ? D().theme : null;
+    if (!th) return;
+    var r = document.documentElement, MAP = {
+      bg: '--bg', card: '--card', text: '--ink', text2: '--ink2', muted: '--muted', line: '--line',
+      accent: '--brand', accentDark: '--brand-d', accentSoft: '--brand-soft'
+    };
+    Object.keys(MAP).forEach(function (k) { if (th[k]) r.style.setProperty(MAP[k], String(th[k])); });
+    if (th.bg || th.card) {
+      try { document.body.style.background = th.bg || ''; } catch (e0) { }
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && th.bg) m.setAttribute('content', String(th.bg));
+    }
+  } catch (e) { }
+}
 function demoSpreadDates() {
   if (typeof DB === 'undefined' || !DB || !DB.demo || !DB.data) return;
   var t = todayISO();
@@ -483,6 +538,7 @@ function demoSpreadDates() {
       var dk = (m && m.date) || 'since';
       spreadArr(DB.data[k], dk);
     });
+    try { demoFillModules(); } catch (eFM) { }
   } catch (e) { }
 }
 

@@ -1,0 +1,125 @@
+/* ===== منيو زوزو كيتشن الحقيقي (من صورة المنيو) =====
+   بيستبدل بيانات الديمو في تطبيق زوزو بس. الأصناف اللي ليها حجمين بتتحط صنفين:
+   «(وسط)» و«(كبير)». التكلفة مش موجودة في المنيو، فمتسجلة ٥٥٪ تقدير لحد ما صاحب المطعم يدخلها. */
+(function () {
+  var CATS = [
+    ['صواني', [
+      ['جلاش/رقاق', 135, 235],
+      ['بطاطس بالفراخ', 210, 350],
+      ['بشاميل كوسة/مكرونة', 200, 310],
+      ['بطاطس باللحمة', 270, 480],
+      ['لزانيا', 220, 400],
+      ['جربسكو', 200, 310],
+      ['مكرونة لحمة مفرومة', 170, 250]
+    ]],
+    ['طعم الجبن', [
+      ['خضار مشكل', 65, 85],
+      ['كوسة/مكرونة بشاميل', 130, 150],
+      ['بامية باللحمة', 140, 275],
+      ['طواجن خضار لحمة', 110, 200],
+      ['سجق بالبطاطس', 100, 200],
+      ['ورق عنب وكوارع', 230, null],
+      ['طواجن فريك لحمة', 110, 200],
+      ['رز معمّر', 65, 120],
+      ['رز معمّر لحمة', 120, 200]
+    ]],
+    ['لحوم', [
+      ['كفتة مشوية', 380, null],
+      ['كفتة رز', 300, null],
+      ['لحمة محمرة (ك)', 420, null],
+      ['كباب حلة (ك)', 430, null]
+    ]],
+    ['شوربة', [
+      ['لسان عصفور', 30, null],
+      ['شوربة خضار', 35, null],
+      ['كريمة بالفراخ', 85, null]
+    ]],
+    ['سلطات', [
+      ['سمسوقة (ك)', 210, null],
+      ['مسقعة سادة', 60, null],
+      ['طماطم مشوية', 20, null],
+      ['سلطة خضر', 20, null]
+    ]],
+    ['الفراخ', [
+      ['فراخ مشوية مع رز', 320, null],
+      ['فراخ محشية رز', 330, null],
+      ['جوز حمام', 330, null],
+      ['فراخ كريبسي مع رز بسمتي', 350, null],
+      ['شيش طاووق مع رز (ك)', 350, null],
+      ['بانية مع رز (ك)', 350, null]
+    ]],
+    ['محاشي بالبذنجان', [
+      ['كرنب', 130, null],
+      ['ورق عنب', 150, null],
+      ['مشكل', 130, null],
+      ['مبار', 240, null],
+      ['كوسة/بطاطس محشي لحمة', 190, null]
+    ]],
+    ['أكل فلاحي', [
+      ['رقاق لحمة ومشططة', 230, null],
+      ['رز معمر مشططة', 130, null],
+      ['رز لحمة ونص بطاطس', 170, null]
+    ]]
+  ];
+
+  function build() {
+    var out = [], i, j, c, it;
+    for (i = 0; i < CATS.length; i++) {
+      c = CATS[i];
+      for (j = 0; j < c[1].length; j++) {
+        it = c[1][j];
+        if (it[2] == null) {
+          out.push({ name: it[0], cat: c[0], price: it[1] });
+        } else {
+          out.push({ name: it[0] + ' (وسط)', cat: c[0], price: it[1] });
+          out.push({ name: it[0] + ' (كبير)', cat: c[0], price: it[2] });
+        }
+      }
+    }
+    return out;
+  }
+
+  function apply() {
+    try {
+      if (typeof DB === 'undefined' || !DB) return;
+      DB.data = DB.data || {};
+      var list = build().map(function (x) {
+        return {
+          id: 'dz-' + Math.abs(hash(x.name + x.price)).toString(36),
+          name: x.name,
+          cat: x.cat,
+          price: x.price,
+          cost: Math.round(x.price * 0.55)
+        };
+      });
+      /* شيل أي صنف ديمو قديم، وحط المنيو الحقيقي */
+      DB.data.dishes = list;
+      DB.settings = DB.settings || {};
+      DB.settings.name = 'زوزو كيتشن — الأكل البيتي';
+      DB.settings.phone = '01226976536';
+      DB.settings.phone2 = '01093459086';
+      DB.settings.address = 'طلوسون بجوار معهد أبو قير — الإسكندرية';
+      /* منيو النهاردة القديم كان مربوط بأصناف ديمو اتشالت — بنعيد بناءه من المنيو الحقيقي */
+      try {
+        if (DB.zozo && typeof DB.zozo === 'object') {
+          DB.zozo.menu = {};
+          var t = todayISO();
+          DB.zozo.menu[t] = list.slice(0, 12).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
+        }
+      } catch (e1) { }
+      try { if (typeof save === 'function') save({ quiet: true }); } catch (e0) { }
+    } catch (e) { }
+  }
+  function hash(s) {
+    var h = 0, i;
+    for (i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return h;
+  }
+  /* بعد زرع الديمو (أو تحميل بيانات محفوظة) بنستبدل المنيو */
+  var _seed = window.seed;
+  if (typeof _seed === 'function') {
+    window.seed = function () { var r = _seed.apply(this, arguments); apply(); return r; };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 0); });
+  else setTimeout(apply, 0);
+})();

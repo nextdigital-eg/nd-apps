@@ -382,3 +382,14 @@ body.en .sec-head h2 { font-size: 15px; }
 .nd-toastbar{display:block;width:100%;box-sizing:border-box;padding:9px 14px;font:600 13px/1.5 "Cairo",system-ui,-apple-system,sans-serif;background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d;text-align:center}
 .nd-toastbar.bad{background:#fee2e2;color:#991b1b;border-bottom-color:#fca5a5}
 .nd-toastbar[hidden]{display:none}
+
+/* zozo theme contrast: أسود + ذهبي — النص الغامق على الذهبي، والفاتح على الأسود */
+body .topbar, body #topbar { background: var(--card) !important; border-bottom: 2px solid var(--brand); }
+body .topbar h1, body #topbar h1 { color: var(--brand) !important; }
+body .topbar .sub, body #topbar .sub { color: var(--muted) !important; }
+body .tab { color: var(--muted) !important; }
+body .tab.on { color: #171307 !important; background: var(--brand); border-radius: 12px; }
+body .btn.primary { color: #171307 !important; font-weight: 800; }
+body .st.done { background: var(--brand-soft) !important; color: var(--brand) !important; }
+body .money, body .mono { color: var(--ink); }
+body .l-sub, body .tiny { color: var(--muted) !important; }
