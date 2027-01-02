@@ -176,6 +176,7 @@ window.DOMAIN = {
     {
      "r": 0,
      "vaccine": "تحصين سنوي",
+     "owner": "أ. هشام فؤاد",
      "pet": "كلب — روكي",
      "price": 300,
      "everyMonths": 12,
@@ -185,6 +186,7 @@ window.DOMAIN = {
     {
      "r": 2,
      "vaccine": "دودة",
+     "owner": "أ. منى صابر",
      "pet": "قطة — لونا",
      "price": 100,
      "everyMonths": 3,
