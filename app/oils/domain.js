@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "oils",
- "name": "Omnex Oils",
+ "name": "زيوت برو",
  "demoName": "زيوت الأمانة",
  "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
  "brand": "#b45309",
@@ -82,7 +82,7 @@ window.DOMAIN = {
    },
    {
     "k": "api",
-    "label": "التصنيف (API)",
+    "label": "درجة الزيت",
     "type": "text"
    },
    {
@@ -243,7 +243,7 @@ window.DOMAIN = {
    ],
    "purchases": [
     {
-     "name": "توريد موبيل 5W-30",
+     "name": "توريد زيت 5W-30",
      "qty": 12,
      "cost": 1150,
      "status": "وصل",
