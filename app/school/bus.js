@@ -27,7 +27,7 @@ function renderBus() {
     { id: 'subs', name: 'الاشتراكات' },
     { id: 'routes', name: 'الخطوط' }
   ];
-  var h = '<div class="chips fit">';
+  var h = '<div class="chips wrap2">';
   tabs.forEach(function (t) { h += '<button class="chip' + (BUS.tab === t.id ? ' on' : '') + '" data-btab="' + t.id + '">' + t.name + '</button>'; });
   h += '</div><div id="bus-body"></div>';
   $('#view').innerHTML = h;
@@ -57,12 +57,20 @@ function busTripSet(rid, date, dir, status) {
   t.at = date + ' ' + new Date().toTimeString().slice(0, 5);
   return t;
 }
+function busTime(v) {
+  var x = String(v || '').slice(11, 16);
+  if (!x) return '';
+  var p = x.split(':'), hh = Number(p[0]);
+  var suf = hh < 12 ? 'ص' : 'م';
+  var h12 = hh % 12; if (h12 === 0) h12 = 12;
+  return ar(h12 + ':' + p[1]) + ' ' + suf;
+}
 function busTripLabel(t, r) {
   if (!t) return { txt: 'مفيش تشغيل مسجل', cls: 'mut', time: '' };
-  if (t.status === 'وصل') return { txt: 'وصل', cls: 'ok', time: t.at ? String(t.at).slice(11) : '' };
-  if (t.status === 'اتحرك') return { txt: 'في الطريق', cls: 'warn', time: t.at ? String(t.at).slice(11) : '' };
-  if (t.status === 'اتأخر') return { txt: 'اتأخر', cls: 'bad', time: t.at ? String(t.at).slice(11) : '' };
-  return { txt: 'لسه ما اتحركش', cls: 'mut', time: (r && r.time) ? 'ميعاده ' + ar(r.time) : '' };
+  if (t.status === 'وصل') return { txt: 'وصل', cls: 'ok', time: busTime(t.at) };
+  if (t.status === 'اتحرك') return { txt: 'في الطريق', cls: 'warn', time: busTime(t.at) };
+  if (t.status === 'اتأخر') return { txt: 'اتأخر', cls: 'bad', time: busTime(t.at) };
+  return { txt: 'لسه ما اتحركش', cls: 'mut', time: (r && r.time) ? 'ميعاده ' + r.time : '' };
 }
 function busSubsOf(rid) {
   return (DB.busSubs || []).filter(function (x) { return x.routeId === rid && x.month === busMonth(); });
@@ -106,7 +114,7 @@ function busNowView() {
       + '<div style="display:flex;gap:6px;margin-top:4px">' + BUS_TRIP_ST.map(function (x) {
           return '<button class="btn sm' + (am && am.status === x ? (x === 'وصل' ? ' ok' : x === 'اتحرك' ? ' warn' : x === 'اتأخر' ? ' danger' : ' soft') : '') + '" style="flex:1;padding:7px 2px;font-size:11.5px" data-btrip="' + r.id + '" data-dir="صباح" data-st="' + x + '">' + x + '</button>';
         }).join('') + '</div>'
-      + '<div class="hintline" style="margin-top:8px">العودة — ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + ar(lp.time) : 'لسه') + '</div>'
+      + '<div class="hintline" style="margin-top:8px">العودة — ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'لسه') + '</div>'
       + '<div style="display:flex;gap:6px;margin-top:4px">' + BUS_TRIP_ST.map(function (x) {
           return '<button class="btn sm' + (pm && pm.status === x ? (x === 'وصل' ? ' ok' : x === 'اتحرك' ? ' warn' : x === 'اتأخر' ? ' danger' : ' soft') : '') + '" style="flex:1;padding:7px 2px;font-size:11.5px" data-btrip="' + r.id + '" data-dir="عصر" data-st="' + x + '">' + x + '</button>';
         }).join('') + '</div>'
@@ -138,16 +146,16 @@ function renderParentBus() {
     + '<div class="card"><div class="row-between" style="align-items:flex-start"><div>'
     + '<div class="sub">خط الباص</div><div class="nm" style="font-size:15px">' + esc(r.name) + '</div>'
     + '<div class="sub">' + esc((r.stops || []).join(' ← ')) + '</div></div>'
-    + '<span class="tag ' + la.cls + '">' + la.txt + (la.time ? ' ' + ar(la.time) : '') + '</span></div>'
-    + '<div class="hintline" style="margin-top:10px">الصباح: ' + (am ? (am.status === 'لسه' ? 'الباص لسه ما اتحركش — ميعاده ' + ar(r.time || '') : la.txt + ' ' + ar(la.time)) : 'مفيش تشغيل مسجل') + '</div>'
-    + '<div class="hintline">العودة: ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + ar(lp.time) : 'لسه ما اتحركتش') + '</div>'
+    + '<span class="tag ' + la.cls + '">' + la.txt + (la.time ? ' ' + la.time : '') + '</span></div>'
+    + '<div class="hintline" style="margin-top:10px">الصباح: ' + (am ? (am.status === 'لسه' ? 'الباص لسه ما اتحركش — ميعاده ' + (r.time || '') : la.txt + ' ' + la.time) : 'مفيش تشغيل مسجل') + '</div>'
+    + '<div class="hintline">العودة: ' + (pm && pm.status !== 'لسه' ? lp.txt + ' ' + lp.time : 'لسه ما اتحركتش') + '</div>'
     + '<div class="hintline">ابنك النهاردة: <b>' + ride + '</b></div>'
     + '</div></div>';
   h += '<div class="sec"><div class="stat-grid">'
     + stat('ابنك النهاردة', ride)
     + stat('الباص الصبح', la.txt)
     + stat('الباص العودة', lp.txt)
-    + stat('الاشتراك', money(sub.price))
+    + stat('قيمة الاشتراك', money(sub.price))
     + '</div><div class="hintline">حالة الاشتراك: ' + (sub.paid ? 'مدفوع' : 'متأخر') + ' · الحالة دي بيتحدّثها المشرف من شاشة المدرسة</div></div>';
   h += '<div class="sec"><div class="card"><div class="nm" style="font-size:14px">السواق والمشرف</div>'
     + '<div class="sub">سواق: ' + esc(r.driver) + '</div>'
