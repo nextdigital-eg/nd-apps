@@ -34,7 +34,7 @@ function subOf(r) {
   if (hasStock() && isStockMod()) {
     parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
     if (r.barcode) parts.push('باركود ' + String(r.barcode));
-    if (r.batch) parts.push('تشغيلة ' + String(r.batch));
+    if (r.batch) parts.push('تشغيلة ' + (typeof batchNoText === 'function' ? batchNoText(r.batch) : String(r.batch)));
     var exp = r[st().exp || 'exp'];
     if (exp) parts.push('صلاحية ' + (typeof fullDate === 'function' ? fullDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
     return parts.join(' · ');

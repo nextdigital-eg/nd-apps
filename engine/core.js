@@ -199,6 +199,15 @@ function arNumText(v) {
     return tok.replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
   });
 }
+/* رقم الدفعة لوحده: B-2026-105 ← ١٠٥ · L-102 ← ١٠٢ (العرض جنب كلمة «تشغيلة/دفعة») */
+function batchNoText(v) {
+  var s = String(v == null ? '' : v).trim();
+  var m = s.match(/^B-\d{4}-(\d{1,5})$/i);
+  if (m) return arNum(parseInt(m[1], 10));
+  var m2 = s.match(/^L-(\d{1,5})$/i);
+  if (m2) return arNum(parseInt(m2[1], 10));
+  return s;
+}
 /* أكواد الدفعات جوه نص حر: «تشغيلة B-2026-105» ← «تشغيلة ١٠٥» · و«B-2026-101» لوحده ← «دفعة ١٠١» */
 function codeText(v) {
   var s = String(v == null ? '' : v);
@@ -208,6 +217,7 @@ function codeText(v) {
     return (hasWord ? '' : 'دفعة ') + arNum(parseInt(n, 10));
   });
   s = s.replace(/(دفعة|تشغيلة)\s*L-(\d{1,5})/g, function (all, w, n) { return w + ' ' + arNum(parseInt(n, 10)); });
+  if (!(typeof enNow === 'function' && enNow())) s = s.replace(/\bA4\b/g, '\u0623\u0664');
   return s;
 }
 function money(v) {

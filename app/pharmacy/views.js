@@ -33,10 +33,10 @@ function subOf(r) {
   /* الصيدلية: تشغيلة وصلاحية وبديل — دي الحاجات اللي بتخص الصيدلي */
   if (hasStock() && isStockMod()) {
     parts.push('المخزون ' + arNum(qtyOf(r)) + ' · ' + money(r[st().price || 'price']));
-    if (r.batch) parts.push('تشغيلة ' + String(r.batch));
+    if (r.batch) parts.push('تشغيلة ' + (typeof batchNoText === 'function' ? batchNoText(r.batch) : String(r.batch)));
     var exp = r[st().exp || 'exp'];
     if (exp) parts.push('صلاحية ' + (typeof fullDate === 'function' ? fullDate(String(exp).slice(0, 10)) : String(exp).slice(0, 10)));
-    if (r.alt) parts.push('بديل: ' + String(r.alt));
+    if (r.alt) parts.push('بديل: ' + (typeof arText === 'function' ? arText(String(r.alt)) : String(r.alt)));
     return parts.join(' · ');
   }
   if (subKey() && r[subKey()]) parts.push(String(r[subKey()]));
