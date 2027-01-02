@@ -188,40 +188,52 @@ window.DOMAIN = {
      "brand": "تويوتا",
      "model": "كورولا ٢٠٢٢",
      "serial": "س ط ص ٤٢٨١",
-     "btu": "٢٠٢٢",
-     "gasType": "بنزين",
-     "installDate": "2022-03-01",
-     "warrantyYears": 3
+     "year": "٢٠٢٢",
+     "trans": "أوتوماتيك",
+     "fuel": "بنزين",
+     "rate": 1500,
+     "insExp": "٣٠ يونيو ٢٠٢٧",
+     "licExp": "١ فبراير ٢٠٢٨",
+     "km": "٤٢٬٠٠٠ كم"
     },
     {
      "customerId": "#1",
      "brand": "هيونداي",
      "model": "إلنترا ٢٠٢١",
      "serial": "أ ب ج ١١٩٢",
-     "btu": "٢٠٢١",
-     "gasType": "بنزين",
-     "installDate": "2021-06-15",
-     "warrantyYears": 3
+     "year": "٢٠٢١",
+     "trans": "أوتوماتيك",
+     "fuel": "بنزين",
+     "rate": 1300,
+     "insExp": "١٥ سبتمبر ٢٠٢٧",
+     "licExp": "٢٠ يوليو ٢٠٢٧",
+     "km": "٦٨٬٥٠٠ كم"
     },
     {
      "customerId": "#2",
      "brand": "تويوتا",
      "model": "هايس فان",
      "serial": "ر ن م ٧٧٣٤",
-     "btu": "٢٠٢٠",
-     "gasType": "ديزل",
-     "installDate": "2020-01-20",
-     "warrantyYears": 3
+     "year": "٢٠٢٣",
+     "trans": "مانيوال",
+     "fuel": "سولار",
+     "rate": 900,
+     "insExp": "١٠ مارس ٢٠٢٧",
+     "licExp": "٥ مايو ٢٠٢٧",
+     "km": "٢١٬٣٠٠ كم"
     },
     {
      "customerId": "#3",
      "brand": "كيا",
      "model": "سيراتو ٢٠٢٠",
      "serial": "م ك ل ٣٣٥٥",
-     "btu": "٢٠٢٠",
-     "gasType": "بنزين",
-     "installDate": "2020-09-10",
-     "warrantyYears": 3
+     "year": "٢٠٢٠",
+     "trans": "أوتوماتيك",
+     "fuel": "هايبرد",
+     "rate": 1800,
+     "insExp": "٣١ ديسمبر ٢٠٢٧",
+     "licExp": "١٨ نوفمبر ٢٠٢٧",
+     "km": "٩٩٬٠٠٠ كم"
     }
    ],
    "contracts": [
@@ -230,14 +242,22 @@ window.DOMAIN = {
      "every": 3,
      "nextIn": 4,
      "price": 3000,
-     "visits": 1
+     "visits": 1,
+     "kind": "تأمين شامل",
+     "provider": "شركة الدلتا للتأمين",
+     "start": "١ يناير ٢٠٢٧",
+     "end": "٣١ ديسمبر ٢٠٢٧"
     },
     {
      "r": 1,
      "every": 6,
      "nextIn": 12,
      "price": 2500,
-     "visits": 1
+     "visits": 1,
+     "kind": "ترخيص",
+     "provider": "وحدة المرور",
+     "start": "١ فبراير ٢٠٢٧",
+     "end": "١ فبراير ٢٠٢٨"
     }
    ],
    "parts": [
@@ -305,15 +325,15 @@ window.DOMAIN = {
    "label": "الأسطول",
    "one": "عربية",
    "icon": "asset",
-   "title": "brand",
+   "title": "model",
    "home": true,
    "homeTitle": "الأسطول",
    "fields": [
     {
      "k": "customerId",
-     "label": "آخر مستأجر",
+     "label": "العميل",
      "type": "ref",
-     "mod": "contracts"
+     "ref": "records"
     },
     {
      "k": "brand",
@@ -331,26 +351,53 @@ window.DOMAIN = {
      "type": "text"
     },
     {
-     "k": "btu",
+     "k": "year",
      "label": "سنة الصنع",
      "type": "text"
     },
     {
-     "k": "gasType",
+     "k": "trans",
+     "label": "نوع النقل",
+     "type": "select",
+     "options": [
+      "أوتوماتيك",
+      "مانيوال"
+     ]
+    },
+    {
+     "k": "fuel",
      "label": "الوقود",
+     "type": "select",
+     "options": [
+      "بنزين",
+      "سولار",
+      "كهرباء",
+      "هايبرد"
+     ]
+    },
+    {
+     "k": "rate",
+     "label": "سعر اليوم",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "insExp",
+     "label": "انتهاء التأمين",
      "type": "text"
     },
     {
-     "k": "installDate",
-     "label": "تاريخ الشراء",
-     "type": "date"
+     "k": "licExp",
+     "label": "انتهاء الترخيص",
+     "type": "text"
     },
     {
-     "k": "warrantyYears",
-     "label": "سنوات التأمين",
-     "type": "num"
+     "k": "km",
+     "label": "العداد (كم)",
+     "type": "text"
     }
-   ]
+   ],
+   "short": "الأسطول"
   },
   {
    "k": "jobs",
@@ -398,7 +445,9 @@ window.DOMAIN = {
     }
    ],
    "deviceLabel": "العربية",
-   "wa": "أهلاً {name}، عربية {device} جاهزة للتسليم {due}. — {shop}"
+   "wa": "أهلاً {name}، عربية {device} جاهزة للتسليم {due}. — {shop}",
+   "short": "تسليم",
+   "title": "device"
   },
   {
    "k": "contracts",
@@ -410,7 +459,44 @@ window.DOMAIN = {
    "kpiLabel": "مستحق قريب",
    "every": 3,
    "home": true,
-   "homeTitle": "تأمين وصيانة مستحقة"
+   "homeTitle": "تأمين وصيانة مستحقة",
+   "nav": false,
+   "short": "عقود",
+   "fields": [
+    {
+     "k": "kind",
+     "label": "النوع",
+     "type": "select",
+     "options": [
+      "تأمين شامل",
+      "تأمين طرف ثالث",
+      "ترخيص",
+      "عقد إيجار"
+     ]
+    },
+    {
+     "k": "provider",
+     "label": "الجهة",
+     "type": "text"
+    },
+    {
+     "k": "price",
+     "label": "المبلغ",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "start",
+     "label": "من",
+     "type": "text"
+    },
+    {
+     "k": "end",
+     "label": "إلى",
+     "type": "text"
+    }
+   ],
+   "title": "kind"
   },
   {
    "k": "parts",
@@ -419,21 +505,28 @@ window.DOMAIN = {
    "one": "خدمة",
    "icon": "part",
    "kpi": "value",
-   "kpiLabel": "قيمة الخدمات"
+   "kpiLabel": "قيمة الخدمات",
+   "nav": false,
+   "short": "مصاريف"
   },
   {
    "k": "appts",
    "t": "appt",
    "label": "مواعيد التسليم",
    "one": "ميعاد",
-   "icon": "appt"
+   "icon": "appt",
+   "nav": false,
+   "short": "مواعيد",
+   "title": "service"
   },
   {
    "k": "staff",
    "t": "staff",
    "label": "الفريق",
    "one": "موظف",
-   "icon": "staff"
+   "icon": "staff",
+   "nav": false,
+   "short": "فريق"
   }
  ],
  "tabs": [
