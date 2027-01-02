@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/florist.jpg',
-  cats: [
-    { k: 'bouquets', label: 'بوكيهات', img: '../../assets/cat/florist/bouquets.jpg' },
-    { k: 'roses', label: 'ورد طبيعي', img: '../../assets/cat/florist/roses.jpg' },
-    { k: 'plants', label: 'نباتات', img: '../../assets/cat/florist/plants.jpg' },
-    { k: 'pots', label: 'أصص', img: '../../assets/cat/florist/pots.jpg' },
-    { k: 'giftwrap', label: 'بوكيه هدية', img: '../../assets/cat/florist/giftwrap.jpg' }
-  ],
-
  "slug": "florist",
  "name": "زهور برو",
  demoName: 'ورد الجنة',
@@ -95,67 +86,100 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "بوكيه ورد طبيعي",
+    "name": "ورد بلدي أحمر",
+    "img": "../../assets/food/florist/red-rose.jpg",
     "price": 350,
-    "cost": 220,
+    "cost": 180,
+    "qty": 15,
+    "min": 5
+   },
+   {
+    "name": "ورد أبيض",
+    "img": "../../assets/food/florist/white-rose.jpg",
+    "price": 380,
+    "cost": 200,
     "qty": 12,
     "min": 4
    },
    {
-    "name": "بوكيه ورد صناعي",
+    "name": "ورد جوري",
+    "img": "../../assets/food/florist/pink-rose.jpg",
+    "price": 320,
+    "cost": 160,
+    "qty": 15,
+    "min": 5
+   },
+   {
+    "name": "توليب",
+    "img": "../../assets/food/florist/tulip.jpg",
+    "price": 280,
+    "cost": 140,
+    "qty": 12,
+    "min": 4
+   },
+   {
+    "name": "عباد الشمس",
+    "img": "../../assets/food/florist/sunflower.jpg",
+    "price": 250,
+    "cost": 120,
+    "qty": 14,
+    "min": 5
+   },
+   {
+    "name": "أوركيد",
+    "img": "../../assets/food/florist/orchid.jpg",
+    "price": 550,
+    "cost": 320,
+    "qty": 8,
+    "min": 3
+   },
+   {
+    "name": "بوكيه مشكل",
+    "img": "../../assets/food/florist/mixed-bouquet.jpg",
+    "price": 400,
+    "cost": 210,
+    "qty": 10,
+    "min": 3
+   },
+   {
+    "name": "تنسيق زهور",
+    "img": "../../assets/food/florist/arrangement.jpg",
+    "price": 450,
+    "cost": 240,
+    "qty": 8,
+    "min": 3
+   },
+   {
+    "name": "نبتة زينة",
+    "img": "../../assets/food/florist/potted.jpg",
     "price": 180,
     "cost": 90,
     "qty": 20,
     "min": 6
    },
    {
-    "name": "ورد جوري أحمر",
-    "price": 25,
-    "cost": 12,
-    "qty": 100,
-    "min": 30
+    "name": "صبّار في أصيص",
+    "img": "../../assets/food/florist/cactus.jpg",
+    "price": 120,
+    "cost": 55,
+    "qty": 25,
+    "min": 8
    },
    {
-    "name": "ورد أبيض",
-    "price": 22,
-    "cost": 10,
-    "qty": 80,
-    "min": 30
-   },
-   {
-    "name": "بوكيه أفراح",
-    "price": 900,
-    "cost": 620,
-    "qty": 4,
-    "min": 2
-   },
-   {
-    "name": "بوكيه تعزية",
-    "price": 400,
-    "cost": 260,
-    "qty": 6,
-    "min": 3
-   },
-   {
-    "name": "فازة زجاج",
-    "price": 150,
-    "cost": 85,
-    "qty": 15,
-    "min": 5
-   },
-   {
-    "name": "شوكولاتة بوكس",
-    "price": 260,
-    "cost": 170,
-    "qty": 9,
+    "name": "زنبق",
+    "img": "../../assets/food/florist/daisies.jpg",
+    "price": 300,
+    "cost": 150,
+    "qty": 12,
     "min": 4
    },
    {
-    "name": "بالونات هدايا",
-    "price": 70,
-    "cost": 35,
-    "qty": 0,
-    "min": 10
+    "name": "بوكيه عروس",
+    "img": "../../assets/food/florist/bouquet-bridal.jpg",
+    "price": 600,
+    "cost": 350,
+    "qty": 6,
+    "min": 2
    }
   ],
   "payments": [
