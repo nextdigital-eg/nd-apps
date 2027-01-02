@@ -481,7 +481,12 @@ function seed() {
   DB.data[RK0] = rs;
   function idx(n) { return rs[n] ? rs[n].id : ''; }
   DB.payments = (sd.payments || []).map(function (p) {
-    return { id: uid('py'), recId: idx(p.r), amount: p.amount, date: shiftISO(t, -(p.daysAgo || 0)), note: p.note || '' };
+    /* الديمو لازم يبان محصّل في الشهر الحالي: لو الدفعة «من كام يوم» طلعت الشهر اللي فات
+       (زي أول الشهر)، بنسندها على أول يوم في الشهر الحالي. p.month === false بتلغي ده. */
+    var d = shiftISO(t, -(p.daysAgo || 0));
+    if (p.thisMonth) d = t;
+    else if (p.month !== false && d.slice(0, 7) !== t.slice(0, 7)) d = t.slice(0, 8) + '01';
+    return { id: uid('py'), recId: idx(p.r), amount: p.amount, date: d, note: p.note || '' };
   });
   DB.sales = (sd.sales || []).map(function (s) {
     var r = rs[s.r] || {};
