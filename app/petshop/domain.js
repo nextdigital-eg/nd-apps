@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "petshop",
- "name": "Omnex Pets",
+ "name": "بت شوب برو",
  "demoName": "بيت الحيوانات الأليفة",
  "sub": "بت شوب برو — منتجات وطعام ومواعيد تطعيم وتنظيف",
  "brand": "#c2410c",

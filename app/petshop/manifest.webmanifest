@@ -1,6 +1,6 @@
 {
-  "name": "Omnex Pets — بت شوب برو — منتجات وطعام ومواعيد تطعيم وتنظيف",
-  "short_name": "Omnex Pets",
+  "name": "بت شوب برو — بت شوب برو — منتجات وطعام ومواعيد تطعيم وتنظيف",
+  "short_name": "بت شوب برو",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
