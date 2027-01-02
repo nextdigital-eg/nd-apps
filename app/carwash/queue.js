@@ -23,16 +23,97 @@ function cwRows() {
     for (i = 0; i < CW_DONE.length; i++) if (s.indexOf(CW_DONE[i]) === 0) done = true;
     if (done) return;
     var o = orders[t.r] || {};
-    out.push({
+    var row = {
       id: t.id, plate: String(t.plate || '—'), model: String(t.model || ''),
       pkg: String(t.package || ''), worker: String(t.worker || 'من غير عامل'),
       status: s, price: num(t.price),
       name: String(o.name || t.name || ''), phone: String(o.phone || t.phone || ''),
-      washing: /بتتغسل|شغال|جاري/.test(s), ready: /جاهز|خلص|تم/.test(s)
-    });
+      washing: /بتتغسل|شغال|جاري/.test(s), ready: /جاهز|خلص|تم/.test(s),
+      waited: cwWaitMin(t), since: String(t.since || '').slice(0, 10)
+    };
+    row.late = !row.ready && row.waited !== null && row.waited >= 90;
+    out.push(row);
   });
   out.sort(function (a, b) { return (b.ready ? 1 : 0) - (a.ready ? 1 : 0); });
   return out;
+}
+
+
+/* دقايق الانتظار من وقت فتح التذكرة — بس لما يكون فيه وقت حقيقي مسجّل.
+   التذاكر القديمة (داتا تجريبية) من غير وقت مبنخترعش ليها وقت. */
+function cwWaitMin(t) {
+  var iso = String((t && (t.createdAt || t.openedAt)) || '');
+  if (!iso) return null;
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return null;
+  var m = Math.round((Date.now() - d.getTime()) / 60000);
+  return m > 0 ? m : 0;
+}
+
+function cwWaitLabel(min) {
+  if (min === null || min === undefined) return '';
+  return Math.round(num(min)) < 1 ? 'فاتحة دلوقتي' : 'واقفة من ' + cwWaitedText(min);
+}
+
+function cwWaitedText(min) {
+  min = Math.max(0, Math.round(num(min)));
+  if (min < 1) return 'أقل من دقيقة';
+  var h = Math.floor(min / 60), m = min % 60;
+  if (h <= 0) return arNum(m) + ' د';
+  return arNum(h) + ' س' + (m ? ' ' + arNum(m) + ' د' : '');
+}
+
+/* إنتاجية الفريق: كل عامل عمل كام عربية وجاب كام، وكام لسه في إيده */
+function cwStaff() {
+  var rows = cwRows(), by = {};
+  rows.forEach(function (r) {
+    var k = r.worker || 'من غير عامل';
+    if (!by[k]) by[k] = { worker: k, cars: 0, done: 0, open: 0, cash: 0, ready: 0 };
+    by[k].cars++;
+    by[k].cash += r.price;
+    if (r.ready) { by[k].ready++; by[k].done++; } else by[k].open++;
+  });
+  return Object.keys(by).map(function (k) { return by[k]; })
+    .sort(function (a, b) { return b.cash - a.cash; });
+}
+
+function cwStaffSheet() {
+  var list = cwStaff(), st = cwStats();
+  var h = sheetHead('إنتاجية الفريق');
+  if (!list.length) {
+    openSheet(h + '<div class="card"><div class="tiny muted">مفيش عربيات في المغسلة دلوقتي — الإنتاجية بتتحسب من طابور الغسيل.</div></div>' +
+      '<div class="btn-row mt12"><button class="btn block" data-a="close-sheet" type="button">تمام</button></div>');
+    return;
+  }
+  h += '<div class="card"><div class="kv"><span class="k">عربيات في المغسلة</span><span class="v mono">' + arNum(st.cars) + '</span></div>' +
+    '<div class="kv"><span class="k">قيمة الشغل</span><span class="v mono">' + money(st.cash) + '</span></div>' +
+    '<div class="kv"><span class="k">متوسط العربية</span><span class="v mono">' + money(st.cars ? st.cash / st.cars : 0) + '</span></div></div>';
+  h += '<div class="card tight mt12">' + list.map(function (w) {
+    return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(w.worker) + '</div>' +
+      '<div class="l-sub">' + arNum(w.cars) + ' عربية · ' + arNum(w.ready) + ' جاهزة · ' + arNum(w.open) + ' لسه شغال عليها</div></div>' +
+      '<span class="v mono">' + money(w.cash) + '</span></div>';
+  }).join('') + '</div>';
+  h += '<div class="btn-row mt12"><button class="btn block" data-a="cw-staff-print" type="button">طباعة إنتاجية الفريق</button>' +
+    '<button class="btn block" data-a="close-sheet" type="button">تمام</button></div>';
+  openSheet(h);
+}
+
+function cwStaffPrint() {
+  var list = cwStaff();
+  if (!list.length) { toast('مفيش عربيات'); return; }
+  var nm = (DB.settings && DB.settings.name) ? DB.settings.name : (D().name || 'المغسلة');
+  var w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع فتح نافذة الطباعة', true); return; }
+  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>إنتاجية الفريق</title>' +
+    '<style>body{font-family:system-ui,Tahoma,sans-serif;padding:18px;color:#111}h1{font-size:19px;margin:0 0 4px}' +
+    'table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ccc;padding:7px;text-align:right}th{background:#f2f2f2}</style></head><body>' +
+    '<h1>' + esc(nm) + ' — إنتاجية الفريق</h1><div style="font-size:12px;color:#555">' + fullDate(todayISO()) + '</div>' +
+    '<table><tr><th>العامل</th><th>عربيات</th><th>جاهزة</th><th>لسه شغال</th><th>قيمة الشغل</th></tr>' +
+    list.map(function (w2) {
+      return '<tr><td>' + esc(w2.worker) + '</td><td>' + arNum(w2.cars) + '</td><td>' + arNum(w2.ready) + '</td><td>' + arNum(w2.open) + '</td><td>' + arNum(w2.cash) + '</td></tr>';
+    }).join('') + '</table></body></html>');
+  w.document.close(); w.focus();
+  setTimeout(function () { try { w.print(); } catch (e) { } }, 300);
 }
 
 function cwStats() {
@@ -41,6 +122,8 @@ function cwStats() {
     cars: rows.length,
     washing: rows.filter(function (r) { return r.washing; }).length,
     ready: rows.filter(function (r) { return r.ready; }).length,
+    late: rows.filter(function (r) { return r.late; }).length,
+    oldest: rows.reduce(function (s, r) { return Math.max(s, r.waited === null ? 0 : r.waited); }, 0),
     cash: rows.reduce(function (s, r) { return s + r.price; }, 0)
   };
 }
@@ -61,16 +144,18 @@ function cwSheet() {
   h += '<div class="card"><div class="kv"><span class="k">عربيات في المغسلة</span><span class="v mono">' + arNum(st.cars) + '</span></div>' +
     '<div class="kv"><span class="k">بتتغسل دلوقتي</span><span class="v mono">' + arNum(st.washing) + '</span></div>' +
     '<div class="kv"><span class="k">جاهزة للتسليم</span><span class="v mono">' + arNum(st.ready) + '</span></div>' +
-    '<div class="kv"><span class="k">قيمة الشغل</span><span class="v mono">' + money(st.cash) + '</span></div></div>';
+    '<div class="kv"><span class="k">قيمة الشغل</span><span class="v mono">' + money(st.cash) + '</span></div>' +
+    (st.late ? '<div class="kv"><span class="k">واقفة أكتر من ساعة ونص</span><span class="v mono">' + arNum(st.late) + '</span></div>' : '') + '</div>';
   rows.forEach(function (r) {
     h += '<div class="card mt6"><div class="list-row"><div class="l-main"><div class="l-title">' + esc(r.plate) + (r.model ? ' · ' + esc(r.model) : '') + '</div>' +
-      '<div class="l-sub">' + esc(r.pkg || '—') + ' · ' + esc(r.worker) + ' · ' + money(r.price) + '</div>' +
+      '<div class="l-sub">' + esc(r.pkg || '—') + ' · ' + esc(r.worker) + ' · ' + money(r.price) + (r.waited !== null ? ' · ' + cwWaitLabel(r.waited) : '') + '</div>' +
       (r.name ? '<div class="l-sub">' + esc(r.name) + '</div>' : '') + '</div>' +
-      '<span class="st ' + (r.ready ? 'done' : 'new') + '">' + esc(r.status || '—') + '</span></div>' +
+      '<span class="st ' + (r.ready ? 'done' : (r.late ? 'noshow' : 'new')) + '">' + esc(r.late ? 'متأخرة' : (r.status || '—')) + '</span></div>' +
       (r.phone ? '<div class="btn-row mt6"><a class="btn ok block" href="https://wa.me/2' + esc(r.phone.replace(/^0/, '')) + '?text=' + encodeURIComponent(cwText(r)) + '" target="_blank" rel="noopener">ابعتله عربيتك جاهزة</a></div>' : '') +
       '</div>';
   });
-  h += '<div class="btn-row mt12"><button class="btn block" data-a="cw-print" type="button">طباعة طابور الغسيل</button>' +
+  h += '<div class="btn-row mt12"><button class="btn block" data-a="cw-staff" type="button">إنتاجية الفريق</button>' +
+    '<button class="btn block" data-a="cw-print" type="button">طباعة طابور الغسيل</button>' +
     '<button class="btn block" data-a="close-sheet" type="button">تمام</button></div>';
   openSheet(h);
 }

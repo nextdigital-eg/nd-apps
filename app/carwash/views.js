@@ -762,7 +762,9 @@ function viewMore() {
   h += '<div class="sec"><div class="sec-head"><h2>طابور الغسيل</h2><span class="hint">' + arNum(_cw.cars) + '</span></div><div class="card">' +
     '<div class="kv"><span class="k">عربيات في المغسلة</span><span class="v mono">' + arNum(_cw.cars) + '</span></div>' +
     '<div class="kv"><span class="k">جاهزة للتسليم</span><span class="v mono">' + arNum(_cw.ready) + '</span></div>' +
-    '<div class="btn-row mt12"><button class="btn primary block" data-a="cw-sheet" type="button">افتح طابور الغسيل</button></div></div></div>';
+    '<div class="btn-row mt12"><button class="btn primary block" data-a="cw-sheet" type="button">افتح طابور الغسيل</button>' +
+    '<button class="btn block" data-a="cw-staff" type="button">إنتاجية الفريق</button></div>' +
+    (_cw.late ? '<div class="tiny mt6" style="color:#b42318">' + arNum(_cw.late) + ' عربية واقفة أكتر من ساعة ونص — راجعها</div>' : '') + '</div></div>';
   if (MODS().length > 1) {
     h += '<div class="sec"><div class="btn-row"><button class="btn block" data-a="tab" data-tab="reports" type="button">التقارير والتصدير</button></div>' +
       '<div class="btn-row"><button class="btn block" data-a="tab" data-tab="campaigns" type="button">الحملات والواتساب</button></div></div>';

@@ -110,6 +110,8 @@ function onClick(e) {
   if (a === 'sx-tab') { UI.tab = 'sx'; UI.rec = null; UI.mod = ''; render(); return true; }
   if (a === 'cw-sheet') { cwSheet(); return true; }
   if (a === 'cw-print') { cwPrint(); return true; }
+  if (a === 'cw-staff') { cwStaffSheet(); return true; }
+  if (a === 'cw-staff-print') { cwStaffPrint(); return true; }
   if (a === 'sx-refresh') { render(); return true; }
   if (typeof fnbAct === 'function' && fnbAct(a, id, mk, el)) return;
   /* حارس التصدير: قبل التفعيل مفيش تصدير بالجملة — الطباعة الفردية والمسح والاستعادة مسموحين */
