@@ -677,6 +677,7 @@ function viewSell() {
     var dp = dayPriceOf(r.id), price = dp != null ? dp : num(r[m.price || st().price || 'price']);
     return '<div class="list-row" data-a="sell-pick" data-id="' + attr(r.id) + '">' +
       (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
+      (r && r.img ? '<img class="row-thumb" src="' + attr(r.img) + '" alt="" loading="lazy" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex:0 0 48px;background:#eef1f5" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<div class="l-main"><div class="l-title">' + esc(mtitle(m, r)) + '</div>' +
       '<div class="l-sub">' + money(price) + (dp != null ? ' · سعر النهاردة' : '') + ' · المتاح ' + arNum(num(r[st().qty || 'qty'])) + '</div></div>' +
       '<span class="btn sm primary" aria-hidden="true">بيع</span></div>';
