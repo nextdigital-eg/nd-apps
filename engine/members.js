@@ -1,7 +1,7 @@
 /* ============================================================
-   members.js — بوابة العضوية (كارت QR + منع الدخول) والعمولات
+   members.js — بوابة العضوية (كارت باركود + منع الدخول) والعمولات
    ------------------------------------------------------------
-   ١) كارت QR لكل عضو: الكود جوّاه هوية العضو بس (مش حالة الاشتراك)،
+   ١) كارت باركود لكل عضو: الكود جوّاه هوية العضو بس (مش حالة الاشتراك)،
       والحالة بتتحسب من بيانات الجهاز — عشان يشتغل أوفلاين ١٠٠٪.
    ٢) المسح بالكاميرا (BarcodeDetector) أو بالكود القصير لو المتصفح مابيدعمش.
    ٣) البوابة بترفض الاشتراك المنتهي أو المجمّد، وبتسجّل الحضور لوحده.
@@ -132,7 +132,7 @@ function gateApply(text) {
     if (!DB.att.some(function (a) { return a.recId === p.id && a.date === todayISO(); })) {
       DB.att.push({ recId: p.id, date: todayISO(), s: 'present', via: 'qr' });
     }
-    if (typeof logAct === 'function') logAct('دخول بكارت QR', st2.name);
+    if (typeof logAct === 'function') logAct('دخول بكارت باركود', st2.name);
     save({ quiet: true });
     return { ok: true, state: 'allowed', msg: 'الدخول مسموح', name: st2.name, end: st2.end, daysLeft: st2.daysLeft };
   }
@@ -164,7 +164,7 @@ function gateSheet() {
     '<div class="field mt12"><label for="gate-code">الكود القصير</label><div class="two">' +
     '<input id="gate-code" dir="ltr" placeholder="M-XXXX" autocomplete="off">' +
     '<button class="btn soft" data-a="gate-code" type="button">افتح</button></div></div>' +
-    '<div class="btn-row mt12"><button class="btn block" data-a="gate-cards" type="button">كروت الأعضاء (طباعة QR)</button>' +
+    '<div class="btn-row mt12"><button class="btn block" data-a="gate-cards" type="button">كروت الأعضاء (طباعة باركود)</button>' +
     '<button class="btn soft block" data-a="close-sheet" type="button">إغلاق</button></div>', 'بوابة العضوية');
   if (!supported) return;
   var box = document.getElementById('gate-box'), out = document.getElementById('gate-out');
@@ -211,7 +211,7 @@ function gateCodeSubmit() {
 function memCardsSheet() {
   var mm = memMemberMod(), list = mrecs(mm.k);
   openSheet(sheetHead('كروت الأعضاء') +
-    '<div class="note mb8">كارت لكل عضو فيه QR + الكود القصير. اطبعه أو ابعته، والمسح بيشتغل أوفلاين.</div>' +
+    '<div class="note mb8">كارت لكل عضو فيه باركود + الكود القصير. اطبعه أو ابعته، والمسح بيشتغل أوفلاين.</div>' +
     '<div class="btn-row mb8"><button class="btn primary block" data-a="gate-print" type="button">طباعة كل الكروت</button></div>' +
     '<div class="card tight">' + (list.length ? list.map(function (r) {
       var st2 = memStatus(r.id);
@@ -460,7 +460,7 @@ function memDemoFix() {
 /* ---------- أزرار «المزيد» ---------- */
 function membersMoreButtons() {
   var h = '';
-  if (memOn()) h += '<div class="btn-row mt8"><button class="btn block" data-a="gate-open" type="button">بوابة العضوية (كارت QR ومسح)</button></div>';
+  if (memOn()) h += '<div class="btn-row mt8"><button class="btn block" data-a="gate-open" type="button">بوابة العضوية (كارت باركود ومسح)</button></div>';
   if (commOn()) h += '<div class="btn-row mt8"><button class="btn block" data-a="settle-open" type="button">عمولات الفريق وتسوية الشهر</button></div>';
   return h;
 }

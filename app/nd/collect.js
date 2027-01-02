@@ -13,7 +13,7 @@ function colCfg() {
   var s = D().shipping || {};
   return {
     fee: Object.assign({ 'بوسطة': 1.5, 'أرامكس': 1.8, 'ميرسك': 1.5, 'مندوب خاص': 0 }, s.fee || {}),
-    currency: 'ج.م'
+    currency: 'جنيه'
   };
 }
 function colDB() {

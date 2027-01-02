@@ -95,7 +95,7 @@ function mnPrint() {
   Object.keys(byCat).forEach(function (c) {
     body += '<h2 style="font-size:15px;margin:14px 0 6px">' + esc(c) + '</h2><table>' +
       byCat[c].map(function (r) {
-        return '<tr><td>' + esc(r.name) + '</td><td>' + arNum(r.price) + ' ج.م</td><td>' + (r.state === 'out' || r.state === 'expired' ? '—' : 'متاح') + '</td></tr>';
+        return '<tr><td>' + esc(r.name) + '</td><td>' + arNum(r.price) + ' جنيه</td><td>' + (r.state === 'out' || r.state === 'expired' ? '—' : 'متاح') + '</td></tr>';
       }).join('') + '</table>';
   });
   w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>المنيو</title>' +

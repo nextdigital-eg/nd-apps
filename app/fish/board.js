@@ -62,7 +62,7 @@ function fbPrint() {
     '<h1>' + esc(nm) + ' — أسعار اليوم</h1><div class="sub">' + fullDate(todayISO()) + '</div>' +
     '<table><tr><th>الصنف</th><th>الوحدة</th><th>السعر</th></tr>' +
     rows.map(function (r) {
-      return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.unit) + '</td><td class="p">' + arNum(r.price) + ' ج.م</td></tr>';
+      return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.unit) + '</td><td class="p">' + arNum(r.price) + ' جنيه</td></tr>';
     }).join('') + '</table></body></html>');
   w.document.close(); w.focus();
   setTimeout(function () { try { w.print(); } catch (e) { } }, 300);

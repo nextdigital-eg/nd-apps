@@ -410,8 +410,8 @@ function licCard() {
       ? '<div class="kv"><span class="k">كود العميل</span><span class="v mono" dir="ltr">' + esc(String(l.c).indexOf('ND1.') === 0 ? ('ND1…' + String(l.c).slice(-6)) : l.c) + '</span></div>' +
         licSubLine() +
         (l.n ? '<div class="kv"><span class="k">الاسم</span><span class="v">' + esc(l.n) + '</span></div>' : '')
-      : '<div class="kv"><span class="k">' + ((typeof enNow === 'function' && enNow()) ? 'Trial remaining' : 'باقي من التجربة') + '</span><span class="v mono">' + ((typeof enNow === 'function' && enNow()) ? (licDaysLeft() + ' of ' + LIC_TRIAL_DAYS + ' days') : (licAr(licDaysLeft()) + ' من ' + licAr(LIC_TRIAL_DAYS) + ' أيام')) + '</span></div>' +
-        '<div class="hintline">' + ((typeof enNow === 'function' && enNow()) ? (LIC_TRIAL_DAYS + '-day trial from first launch. Your activation code arrives on WhatsApp after payment.') : ('التجربة ' + licAr(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك على واتساب بعد الدفع.')) + '</div>') +
+      : '<div class="kv"><span class="k">' + ((typeof enNow === 'function' && enNow()) ? 'Trial remaining' : 'باقي من التجربة') + '</span><span class="v mono">' + ((typeof enNow === 'function' && enNow()) ? (licDaysLeft() + ' of ' + LIC_TRIAL_DAYS + ' days') : (arNum(licDaysLeft()) + ' من ' + arNum(LIC_TRIAL_DAYS) + ' أيام')) + '</span></div>' +
+        '<div class="hintline">' + ((typeof enNow === 'function' && enNow()) ? (LIC_TRIAL_DAYS + '-day trial from first launch. Your activation code arrives on WhatsApp after payment.') : ('التجربة ' + arNum(LIC_TRIAL_DAYS) + ' أيام من أول فتح للتطبيق. كود التفعيل بيوصلك على واتساب بعد الدفع.')) + '</div>') +
     '<div class="kv"><span class="k">السعر</span><span class="v mono">' + priceLine() + '</span></div>' +
     '<div class="btn-row mt12"><button class="btn primary block" data-a="lic-open" type="button">' + (active ? 'تغيير كود التفعيل' : 'إدخال كود التفعيل') + '</button></div>' +
     licRenewBtn() +

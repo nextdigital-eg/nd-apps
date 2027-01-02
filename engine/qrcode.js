@@ -1,6 +1,6 @@
 //---------------------------------------------------------------------
 //
-// QR Code Generator for JavaScript
+// باركود Code Generator for JavaScript
 //
 // Copyright (c) 2009 Kazuhiko Arase
 //
@@ -9,7 +9,7 @@
 // Licensed under the MIT license:
 //  http://www.opensource.org/licenses/mit-license.php
 //
-// The word 'QR Code' is registered trademark of
+// The word 'باركود Code' is registered trademark of
 // DENSO WAVE INCORPORATED
 //  http://www.denso-wave.com/qrcode/faqpatent-e.html
 //
@@ -32,7 +32,7 @@ var qrcode = function() {
     var PAD1 = 0x11;
 
     var _typeNumber = typeNumber;
-    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _errorCorrectionLevel = باركودErrorCorrectionLevel[errorCorrectionLevel];
     var _modules = null;
     var _moduleCount = 0;
     var _dataCache = null;
@@ -102,7 +102,7 @@ var qrcode = function() {
 
         makeImpl(true, i);
 
-        var lostPoint = QRUtil.getLostPoint(_this);
+        var lostPoint = باركودUtil.getLostPoint(_this);
 
         if (i == 0 || minLostPoint > lostPoint) {
           minLostPoint = lostPoint;
@@ -132,7 +132,7 @@ var qrcode = function() {
 
     var setupPositionAdjustPattern = function() {
 
-      var pos = QRUtil.getPatternPosition(_typeNumber);
+      var pos = باركودUtil.getPatternPosition(_typeNumber);
 
       for (var i = 0; i < pos.length; i += 1) {
 
@@ -163,7 +163,7 @@ var qrcode = function() {
 
     var setupTypeNumber = function(test) {
 
-      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      var bits = باركودUtil.getBCHTypeNumber(_typeNumber);
 
       for (var i = 0; i < 18; i += 1) {
         var mod = (!test && ( (bits >> i) & 1) == 1);
@@ -179,7 +179,7 @@ var qrcode = function() {
     var setupTypeInfo = function(test, maskPattern) {
 
       var data = (_errorCorrectionLevel << 3) | maskPattern;
-      var bits = QRUtil.getBCHTypeInfo(data);
+      var bits = باركودUtil.getBCHTypeInfo(data);
 
       // vertical
       for (var i = 0; i < 15; i += 1) {
@@ -219,7 +219,7 @@ var qrcode = function() {
       var row = _moduleCount - 1;
       var bitIndex = 7;
       var byteIndex = 0;
-      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      var maskFunc = باركودUtil.getMaskFunction(maskPattern);
 
       for (var col = _moduleCount - 1; col > 0; col -= 2) {
 
@@ -289,7 +289,7 @@ var qrcode = function() {
         }
         offset += dcCount;
 
-        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rsPoly = باركودUtil.getErrorCorrectPolynomial(ecCount);
         var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
 
         var modPoly = rawPoly.mod(rsPoly);
@@ -331,14 +331,14 @@ var qrcode = function() {
 
     var createData = function(typeNumber, errorCorrectionLevel, dataList) {
 
-      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+      var rsBlocks = باركودRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
 
       var buffer = qrBitBuffer();
 
       for (var i = 0; i < dataList.length; i += 1) {
         var data = dataList[i];
         buffer.put(data.getMode(), 4);
-        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        buffer.put(data.getLength(), باركودUtil.getLengthInBits(data.getMode(), typeNumber) );
         data.write(buffer);
       }
 
@@ -426,13 +426,13 @@ var qrcode = function() {
         var typeNumber = 1;
 
         for (; typeNumber < 40; typeNumber++) {
-          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var rsBlocks = باركودRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
           var buffer = qrBitBuffer();
 
           for (var i = 0; i < _dataList.length; i++) {
             var data = _dataList[i];
             buffer.put(data.getMode(), 4);
-            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            buffer.put(data.getLength(), باركودUtil.getLengthInBits(data.getMode(), typeNumber) );
             data.write(buffer);
           }
 
@@ -818,10 +818,10 @@ var qrcode = function() {
   };
 
   //---------------------------------------------------------------------
-  // QRMode
+  // باركودMode
   //---------------------------------------------------------------------
 
-  var QRMode = {
+  var باركودMode = {
     MODE_NUMBER :    1 << 0,
     MODE_ALPHA_NUM : 1 << 1,
     MODE_8BIT_BYTE : 1 << 2,
@@ -829,10 +829,10 @@ var qrcode = function() {
   };
 
   //---------------------------------------------------------------------
-  // QRErrorCorrectionLevel
+  // باركودErrorCorrectionLevel
   //---------------------------------------------------------------------
 
-  var QRErrorCorrectionLevel = {
+  var باركودErrorCorrectionLevel = {
     L : 1,
     M : 0,
     Q : 3,
@@ -840,10 +840,10 @@ var qrcode = function() {
   };
 
   //---------------------------------------------------------------------
-  // QRMaskPattern
+  // باركودMaskPattern
   //---------------------------------------------------------------------
 
-  var QRMaskPattern = {
+  var باركودMaskPattern = {
     PATTERN000 : 0,
     PATTERN001 : 1,
     PATTERN010 : 2,
@@ -855,10 +855,10 @@ var qrcode = function() {
   };
 
   //---------------------------------------------------------------------
-  // QRUtil
+  // باركودUtil
   //---------------------------------------------------------------------
 
-  var QRUtil = function() {
+  var باركودUtil = function() {
 
     var PATTERN_POSITION_TABLE = [
       [],
@@ -941,21 +941,21 @@ var qrcode = function() {
 
       switch (maskPattern) {
 
-      case QRMaskPattern.PATTERN000 :
+      case باركودMaskPattern.PATTERN000 :
         return function(i, j) { return (i + j) % 2 == 0; };
-      case QRMaskPattern.PATTERN001 :
+      case باركودMaskPattern.PATTERN001 :
         return function(i, j) { return i % 2 == 0; };
-      case QRMaskPattern.PATTERN010 :
+      case باركودMaskPattern.PATTERN010 :
         return function(i, j) { return j % 3 == 0; };
-      case QRMaskPattern.PATTERN011 :
+      case باركودMaskPattern.PATTERN011 :
         return function(i, j) { return (i + j) % 3 == 0; };
-      case QRMaskPattern.PATTERN100 :
+      case باركودMaskPattern.PATTERN100 :
         return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
-      case QRMaskPattern.PATTERN101 :
+      case باركودMaskPattern.PATTERN101 :
         return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
-      case QRMaskPattern.PATTERN110 :
+      case باركودMaskPattern.PATTERN110 :
         return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
-      case QRMaskPattern.PATTERN111 :
+      case باركودMaskPattern.PATTERN111 :
         return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
 
       default :
@@ -966,7 +966,7 @@ var qrcode = function() {
     _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
       var a = qrPolynomial([1], 0);
       for (var i = 0; i < errorCorrectLength; i += 1) {
-        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+        a = a.multiply(qrPolynomial([1, باركودMath.gexp(i)], 0) );
       }
       return a;
     };
@@ -978,10 +978,10 @@ var qrcode = function() {
         // 1 - 9
 
         switch(mode) {
-        case QRMode.MODE_NUMBER    : return 10;
-        case QRMode.MODE_ALPHA_NUM : return 9;
-        case QRMode.MODE_8BIT_BYTE : return 8;
-        case QRMode.MODE_KANJI     : return 8;
+        case باركودMode.MODE_NUMBER    : return 10;
+        case باركودMode.MODE_ALPHA_NUM : return 9;
+        case باركودMode.MODE_8BIT_BYTE : return 8;
+        case باركودMode.MODE_KANJI     : return 8;
         default :
           throw 'mode:' + mode;
         }
@@ -991,10 +991,10 @@ var qrcode = function() {
         // 10 - 26
 
         switch(mode) {
-        case QRMode.MODE_NUMBER    : return 12;
-        case QRMode.MODE_ALPHA_NUM : return 11;
-        case QRMode.MODE_8BIT_BYTE : return 16;
-        case QRMode.MODE_KANJI     : return 10;
+        case باركودMode.MODE_NUMBER    : return 12;
+        case باركودMode.MODE_ALPHA_NUM : return 11;
+        case باركودMode.MODE_8BIT_BYTE : return 16;
+        case باركودMode.MODE_KANJI     : return 10;
         default :
           throw 'mode:' + mode;
         }
@@ -1004,10 +1004,10 @@ var qrcode = function() {
         // 27 - 40
 
         switch(mode) {
-        case QRMode.MODE_NUMBER    : return 14;
-        case QRMode.MODE_ALPHA_NUM : return 13;
-        case QRMode.MODE_8BIT_BYTE : return 16;
-        case QRMode.MODE_KANJI     : return 12;
+        case باركودMode.MODE_NUMBER    : return 14;
+        case باركودMode.MODE_ALPHA_NUM : return 13;
+        case باركودMode.MODE_8BIT_BYTE : return 16;
+        case باركودMode.MODE_KANJI     : return 12;
         default :
           throw 'mode:' + mode;
         }
@@ -1126,10 +1126,10 @@ var qrcode = function() {
   }();
 
   //---------------------------------------------------------------------
-  // QRMath
+  // باركودMath
   //---------------------------------------------------------------------
 
-  var QRMath = function() {
+  var باركودMath = function() {
 
     var EXP_TABLE = new Array(256);
     var LOG_TABLE = new Array(256);
@@ -1213,7 +1213,7 @@ var qrcode = function() {
 
       for (var i = 0; i < _this.getLength(); i += 1) {
         for (var j = 0; j < e.getLength(); j += 1) {
-          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+          num[i + j] ^= باركودMath.gexp(QRMath.glog(_this.getAt(i) ) + باركودMath.glog(e.getAt(j) ) );
         }
       }
 
@@ -1226,7 +1226,7 @@ var qrcode = function() {
         return _this;
       }
 
-      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+      var ratio = باركودMath.glog(_this.getAt(0) ) - باركودMath.glog(e.getAt(0) );
 
       var num = new Array(_this.getLength() );
       for (var i = 0; i < _this.getLength(); i += 1) {
@@ -1234,7 +1234,7 @@ var qrcode = function() {
       }
 
       for (var i = 0; i < e.getLength(); i += 1) {
-        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+        num[i] ^= باركودMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
       }
 
       // recursive call
@@ -1245,10 +1245,10 @@ var qrcode = function() {
   };
 
   //---------------------------------------------------------------------
-  // QRRSBlock
+  // باركودRSBlock
   //---------------------------------------------------------------------
 
-  var QRRSBlock = function() {
+  var باركودRSBlock = function() {
 
     var RS_BLOCK_TABLE = [
 
@@ -1510,13 +1510,13 @@ var qrcode = function() {
     var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
 
       switch(errorCorrectionLevel) {
-      case QRErrorCorrectionLevel.L :
+      case باركودErrorCorrectionLevel.L :
         return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
-      case QRErrorCorrectionLevel.M :
+      case باركودErrorCorrectionLevel.M :
         return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
-      case QRErrorCorrectionLevel.Q :
+      case باركودErrorCorrectionLevel.Q :
         return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
-      case QRErrorCorrectionLevel.H :
+      case باركودErrorCorrectionLevel.H :
         return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
       default :
         return undefined;
@@ -1606,7 +1606,7 @@ var qrcode = function() {
 
   var qrNumber = function(data) {
 
-    var _mode = QRMode.MODE_NUMBER;
+    var _mode = باركودMode.MODE_NUMBER;
     var _data = data;
 
     var _this = {};
@@ -1663,7 +1663,7 @@ var qrcode = function() {
 
   var qrAlphaNum = function(data) {
 
-    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _mode = باركودMode.MODE_ALPHA_NUM;
     var _data = data;
 
     var _this = {};
@@ -1726,7 +1726,7 @@ var qrcode = function() {
 
   var qr8BitByte = function(data) {
 
-    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _mode = باركودMode.MODE_8BIT_BYTE;
     var _data = data;
     var _bytes = qrcode.stringToBytes(data);
 
@@ -1755,7 +1755,7 @@ var qrcode = function() {
 
   var qrKanji = function(data) {
 
-    var _mode = QRMode.MODE_KANJI;
+    var _mode = باركودMode.MODE_KANJI;
     var _data = data;
 
     var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];

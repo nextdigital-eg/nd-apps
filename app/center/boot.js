@@ -281,8 +281,8 @@ function onClick(e) {
       save(); closeSheet(); render(); toast('الدفعة اتسجلت');
       break;
     }
-    case 'sell': saleSheet(id); break;
-    case 'sell-pick': saleSheet(id); break;
+    case 'sell': saleSheet(id); setTimeout(updSaleTotal, 0); break;
+    case 'sell-pick': saleSheet(id); setTimeout(updSaleTotal, 0); break;
     case 'sell-scan': {
       var rawS = ($('#sell-scan') || {}).value || '';
       var psS = parseScaleBarcode(rawS);
@@ -1068,7 +1068,7 @@ else boot();
      ============================================================ */
   try {
     PRICE.once = (typeof ND_price === 'function') ? ND_price('center') : 199;
-    PRICE.currency = 'ج.م';
+    PRICE.currency = 'جنيه';
     PRICE.note = 'مرة واحدة';
   } catch (e) { }
 

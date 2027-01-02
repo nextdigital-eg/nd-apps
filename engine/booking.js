@@ -1,5 +1,5 @@
 /* ============================================================
-   booking.js — حجز أونلاين + QR + عربون (أوفلاين، بدون سيرفر)
+   booking.js — حجز أونلاين + باركود + عربون (أوفلاين، بدون سيرفر)
    ------------------------------------------------------------
    التطبيق بيولّد book.html?d=<payload> فيه الخدمات والأوقات المتاحة
    (المشغولة مستبعدة). العميل يختار ويبعت كود BKG-… والمحل يلزقه فيطبق الحجز.
@@ -63,7 +63,7 @@ function bookPayload() {
 }
 function bookLink() { return appBase() + 'book.html?d=' + statusB64u(JSON.stringify(bookPayload())); }
 
-/* ---------- QR ---------- */
+/* ---------- باركود ---------- */
 function qrSvg(text, size) {
   try {
     if (typeof qrcode !== 'function') return '';
@@ -188,7 +188,7 @@ function bookShortCode(code) {
 function bookScanSheet() {
   var supported = (typeof window !== 'undefined') && ('BarcodeDetector' in window);
   openSheet(sheetHead('امسح كود العميل') +
-    '<div class="note mb8">خلّي العميل يفتح صفحة التأكيد ويوريك الـQR — صوّبه في الكاميرا.</div>' +
+    '<div class="note mb8">خلّي العميل يفتح صفحة التأكيد ويوريك الـباركود — صوّبه في الكاميرا.</div>' +
     '<div id="scan-box" class="scan-box">' + (supported ? '<div class="hintline">بنشغّل الكاميرا…</div>' : '') + '</div>' +
     '<div id="scan-msg" class="hintline" role="status" aria-live="polite">' + (supported ? '' : 'المتصفح ده مابيدعمش المسح بالكاميرا — استخدم «الصق كود حجز» أو خلي العميل يبعته على واتساب.') + '</div>' +
     '<div class="btn-row mt12"><button class="btn block" data-a="book-paste" type="button">الصق كود حجز</button>' +

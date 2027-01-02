@@ -677,8 +677,8 @@ function viewReports() {
     '<div class="btn-row"><button class="btn sm" data-a="month-prev" type="button">الشهر السابق</button>' +
     '<button class="btn sm" data-a="month-next" type="button">الشهر التالي</button>' +
     '<button class="btn sm soft" data-a="print-report" type="button">طباعة</button></div>' +
-    '<div class="btn-row mt8"><button class="btn sm soft" data-a="export-xlsx" type="button">تصدير Excel</button>' +
-    '<button class="btn sm soft" data-a="export-pdf" type="button">تصدير PDF</button></div></div>';
+    '<div class="btn-row mt8"><button class="btn sm soft" data-a="export-xlsx" type="button">تصدير إكسل</button>' +
+    '<button class="btn sm soft" data-a="export-pdf" type="button">تصدير التقرير</button></div></div>';
   h += viewWeek();
   h += '<div class="stat-grid">' +
     (hasSales()
@@ -744,7 +744,7 @@ function viewMore() {
     '<div class="kv"><span class="k">آخر حفظ</span><span class="v mono">' + esc(lastSavedText()) + '</span></div>' +
     '<div class="kv"><span class="k">آخر نسخة احتياطية</span><span class="v">' + esc(backupInfo().txt) + '</span></div>' +
     '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
-    (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
+    (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود مسح</button></div>' : '') +
     (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">المتأخرات والتحصيل (' + money(duesTotal()) + ')</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
     (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
@@ -765,10 +765,10 @@ function viewMore() {
     '<button class="btn block" data-a="restore" type="button">استرجاع نسخة</button></div>' +
     '<div class="hintline mt8">النسخة ملف على جهازك — خزّنها في مكان آمن. مفيش مزامنة بين الأجهزة.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>تصدير</h2></div><div class="card">' +
-    '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات Excel</button>' +
-    '<button class="btn block" data-a="export-pdf" type="button">تقرير PDF</button></div>' +
-    '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">CSV للعملاء</button></div>' +
-    '<div class="hintline mt8">Excel بيفتح في إكسل وGoogle Sheets. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
+    '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات في إكسل</button>' +
+    '<button class="btn block" data-a="export-pdf" type="button">تقرير للطباعة</button></div>' +
+    '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">ملف للعملاء</button></div>' +
+    '<div class="hintline mt8">ملف إكسل بيفتح في إكسل وجوجل شيتس. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>البيانات</h2></div><div class="card">' +
     '<div class="kv"><span class="k">' + esc(D().record.label) + '</span><span class="v mono">' + arNum(recs().length) + '</span></div>' +
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +

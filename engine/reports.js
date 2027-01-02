@@ -245,7 +245,7 @@ function viewReportsSmart() {
     '<div class="btn-row mt8"><button class="btn block" data-a="exp-add" type="button">+ سجّل مصروف</button></div></div></div>';
 
   h += '<div class="sec"><div class="btn-row"><button class="btn primary block" data-a="print-a4" type="button">ملخص ' + esc(s.rng.short) + ' A4</button></div>' +
-    '<div class="btn-row mt8"><button class="btn soft block" data-a="export-xlsx" type="button">تصدير Excel</button>' +
+    '<div class="btn-row mt8"><button class="btn soft block" data-a="export-xlsx" type="button">تصدير إكسل</button>' +
     '<button class="btn soft block" data-a="export-csv" type="button">تصدير CSV</button></div></div>';
 
   /* الرسم بعد الرسم */

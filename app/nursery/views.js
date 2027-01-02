@@ -588,11 +588,11 @@ function viewHomeSingle(m) {
   var h = '<div class="stat-grid">' +
     statBox('box', D().record.label || m.label, statNum(mrecs(m.k).length), null) +
     (hasStock()
-      ? statBox('cash', 'مبيعات النهاردة', statNum(d.sales) + " ج.م", num(d.sales) - num(_yest.sales)) +
+      ? statBox('cash', 'مبيعات النهاردة', statNum(d.sales) + " جنيه", num(d.sales) - num(_yest.sales)) +
         statBox('alert', 'نواقص', statNum(lowList().length), null) +
-        statBox('credit', 'إجمالي الآجل', statNum(debtTotal()) + " ج.م", null)
-      : statBox('cash', 'محصّل النهاردة', statNum(d.collected) + " ج.م", num(d.collected) - num(_yest.collected)) +
-        statBox('credit', 'المستحق', statNum(debtTotal()) + " ج.م", null) +
+        statBox('credit', 'إجمالي الآجل', statNum(debtTotal()) + " جنيه", null)
+      : statBox('cash', 'محصّل النهاردة', statNum(d.collected) + " جنيه", num(d.collected) - num(_yest.collected)) +
+        statBox('credit', 'المستحق', statNum(debtTotal()) + " جنيه", null) +
         (hasAtt() ? statBox('people', 'حضور النهاردة', statNum(d.att), null)
                   : statBox('cal', 'دفعات الشهر', statNum(monthStats(monthOf(todayISO())).payCount), null))) +
     '</div>';
@@ -697,10 +697,10 @@ function viewWeek() {
   var w = weekStats();
   var h = '<div class="sec"><div class="sec-head"><h2>تقرير الأسبوع</h2><span class="hint">' + esc(fullDate(w.start)) + ' → ' + esc(fullDate(w.end)) + '</span></div>';
   h += '<div class="stat-grid">' +
-    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " ج.م" + '</div></div>' : '') +
-    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " ج.م" + '</div></div>' : '') +
+    (hasSales() ? '<div class="stat"><div class="k">مبيعات الأسبوع</div><div class="v mono">' + arNum(w.sales) + " جنيه" + '</div></div>' : '') +
+    (hasPay() ? '<div class="stat"><div class="k">محصّل الأسبوع</div><div class="v mono">' + arNum(w.collected) + " جنيه" + '</div></div>' : '') +
     '<div class="stat"><div class="k">عدد العمليات</div><div class="v mono">' + arNum(w.ops) + '<span class="unit">عملية</span></div></div>' +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " ج.م" + '</div></div>' +
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(w.debt) + " جنيه" + '</div></div>' +
     '<div class="stat"><div class="k">جداد الأسبوع</div><div class="v mono">' + arNum(w.newCount) + ' <span class="unit">' + esc(D().record.one || 'سجل') + '</span></div></div>' +
     '</div>';
   if (w.top.length) {
@@ -720,17 +720,17 @@ function viewReports() {
     '<div class="btn-row"><button class="btn sm" data-a="month-prev" type="button">الشهر السابق</button>' +
     '<button class="btn sm" data-a="month-next" type="button">الشهر التالي</button>' +
     '<button class="btn sm soft" data-a="print-report" type="button">طباعة</button></div>' +
-    '<div class="btn-row mt8"><button class="btn sm soft" data-a="export-xlsx" type="button">تصدير Excel</button>' +
-    '<button class="btn sm soft" data-a="export-pdf" type="button">تصدير PDF</button></div></div>';
+    '<div class="btn-row mt8"><button class="btn sm soft" data-a="export-xlsx" type="button">تصدير إكسل</button>' +
+    '<button class="btn sm soft" data-a="export-pdf" type="button">تصدير التقرير</button></div></div>';
   h += viewWeek();
   h += '<div class="stat-grid">' +
     (hasSales()
-      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + arNum(s.sales) + " ج.م" + '</div></div>' +
+      ? '<div class="stat"><div class="k">المبيعات</div><div class="v mono">' + arNum(s.sales) + " جنيه" + '</div></div>' +
         '<div class="stat"><div class="k">عدد الفواتير</div><div class="v mono">' + arNum(s.salesCount) + '</div></div>' +
-        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + arNum(s.profit) + " ج.م" + '</div></div>'
-      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + arNum(s.collected) + " ج.م" + '</div></div>' +
+        '<div class="stat"><div class="k">الربح التقديري</div><div class="v mono">' + arNum(s.profit) + " جنيه" + '</div></div>'
+      : '<div class="stat"><div class="k">المحصّل</div><div class="v mono">' + arNum(s.collected) + " جنيه" + '</div></div>' +
         '<div class="stat"><div class="k">عدد الدفعات</div><div class="v mono">' + arNum(s.payCount) + '</div></div>') +
-    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(s.debt) + " ج.م" + '</div></div></div>';
+    '<div class="stat"><div class="k">إجمالي المستحق</div><div class="v mono">' + arNum(s.debt) + " جنيه" + '</div></div></div>';
   if (s.top.length) {
     h += '<div class="sec"><div class="sec-head"><h2>أكتر مبيعات</h2></div><div class="card tight">' + s.top.map(function (x) {
       return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div></div><span class="mono">' + arNum(x.qty) + '</span></div>';
@@ -792,7 +792,7 @@ function viewMore() {
     '<div class="kv"><span class="k">آخر حفظ</span><span class="v mono">' + esc(lastSavedText()) + '</span></div>' +
     '<div class="kv"><span class="k">آخر نسخة احتياطية</span><span class="v">' + esc(backupInfo().txt) + '</span></div>' +
     '<div class="kv"><span class="k">عن التطبيق</span><span class="v mono" style="font-size:11.5px;direction:ltr">' + esc(appVersionLine()) + '</span></div>' +
-    (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود QR</button></div>' : '') +
+    (typeof bookOn === 'function' && bookOn() ? '<div class="btn-row mt12"><button class="btn primary block" data-a="book-open" type="button">حجز أونلاين + كود مسح</button></div>' : '') +
     (typeof duesTotal === 'function' && duesTotal() > 0 ? '<div class="btn-row mt8"><button class="btn block" data-a="dues-open" type="button">' + ((typeof enNow === 'function' && enNow()) ? ('Overdue and collection (' + money(duesTotal()) + ')') : ('المتأخرات والتحصيل (' + money(duesTotal()) + ')')) + '</button></div>' : '') +
     (typeof window !== 'undefined' && typeof window.appMoreButtons === 'function' ? (function(){ try { return window.appMoreButtons(); } catch (e) { return ''; } })() : '') +
     (typeof fnbOn === 'function' && fnbOn() ? '<div class="btn-row mt8"><button class="btn block" data-a="fnb-tab" type="button">الصالة والطلبات</button><button class="btn block" data-a="fnb-kds" type="button">شاشة التحضير</button></div>' : '') +
@@ -816,10 +816,10 @@ function viewMore() {
     '<button class="btn block" data-a="restore" type="button">استرجاع نسخة</button></div>' +
     '<div class="hintline mt8">النسخة ملف على جهازك — خزّنها في مكان آمن. مفيش مزامنة بين الأجهزة.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>تصدير</h2></div><div class="card">' +
-    '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات Excel</button>' +
-    '<button class="btn block" data-a="export-pdf" type="button">تقرير PDF</button></div>' +
-    '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">CSV للعملاء</button></div>' +
-    '<div class="hintline mt8">Excel بيفتح في إكسل وGoogle Sheets. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
+    '<div class="btn-row"><button class="btn block" data-a="export-xlsx" type="button">كل البيانات في إكسل</button>' +
+    '<button class="btn block" data-a="export-pdf" type="button">تقرير للطباعة</button></div>' +
+    '<div class="btn-row"><button class="btn block" data-a="export-csv" type="button">ملف للعملاء</button></div>' +
+    '<div class="hintline mt8">ملف إكسل بيفتح في إكسل وجوجل شيتس. PDF تقرير جاهز للطباعة أو الإرسال.</div></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>البيانات</h2></div><div class="card">' +
     '<div class="kv"><span class="k">' + esc(D().record.label) + '</span><span class="v mono">' + arNum(recs().length) + '</span></div>' +
     '<div class="kv"><span class="k">دفعات</span><span class="v mono">' + arNum(DB.payments.length) + '</span></div>' +

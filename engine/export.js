@@ -234,7 +234,7 @@ function exportXLSX() {
     var bytes = xlsxBytes(exportSheets());
     var ok = download('بيانات-' + D().slug + '-' + todayISO() + '.xlsx',
       new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-    if (ok) toast('ملف Excel نزل — افتحه بإكسل أو Google Sheets');
+    if (ok) toast('ملف إكسل نزل — افتحه بإكسل أو جوجل شيتس');
     return ok;
   } catch (e) {
     toast('التصدير فشل: ' + (e && e.message ? e.message : 'خطأ'), true);
@@ -387,10 +387,10 @@ function exportPDF() {
     var pages = reportPages();
     var bytes = pdfFromJpegs(pages, 595, 842);
     var ok = download('تقرير-' + D().slug + '-' + todayISO() + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
-    if (ok) toast('ملف PDF نزل (' + arNum(pages.length) + ' صفحة)');
+    if (ok) toast('ملف التقرير نزل (' + arNum(pages.length) + ' صفحة)');
     return ok;
   } catch (e) {
-    toast('تصدير PDF فشل: ' + (e && e.message ? e.message : 'خطأ'), true);
+    toast('تصدير التقرير فشل: ' + (e && e.message ? e.message : 'خطأ'), true);
     return false;
   }
 }

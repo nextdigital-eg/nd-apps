@@ -99,7 +99,7 @@
         '<div class="btn-row mt12"><button class="btn primary block" data-a="store-open" type="button">افتح المتجر</button></div>' +
         '<div class="btn-row mt8"><button class="btn block" data-a="store-copy" type="button">انسخ لينك المتجر</button></div>' +
         '<div class="hintline mono" style="direction:ltr;text-align:left;font-size:10.5px;word-break:break-all;background:#f1f5f7;border-radius:10px;padding:8px;margin-top:10px">' + esc(u.slice(0, 58)) + '…</div>';
-      if (p.w) h += '<div class="btn-row mt8"><button class="btn block" data-a="store-qr" type="button">كود QR للمتجر</button></div>';
+      if (p.w) h += '<div class="btn-row mt8"><button class="btn block" data-a="store-qr" type="button">كود المتجر للمسح</button></div>';
     }
     h += '</div></div>';
     if (typeof openSheet === 'function') openSheet(h, 'المتجر');
