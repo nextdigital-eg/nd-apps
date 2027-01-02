@@ -574,7 +574,18 @@ function demoFillModules() {
     if (!m || !m.k || m.k === mainKey) return;
     var arr = DB.data[m.k] || (DB.data[m.k] = []);
     if (arr.length) return;
-    if (!m.fields || !m.fields.length) return;
+    if (!m.fields || !m.fields.length) {
+      /* موديولات بتتبني في domain.js عن طريق migrate (عقود · قطع · مواعيد · فنيين)
+         مالهاش fields صريحة، فكانت بتفضل فاضية والكارت بيطلع صفر.
+         بنولّد لها حقول عامة حسب نوعها عشان تعبئة الديمو تشتغل. */
+      var gk = String(m.t || '').toLowerCase();
+      if (gk === 'staff') m.fields = [{ k: 'name', label: 'الاسم', type: 'text', req: true }, { k: 'phone', label: 'الموبايل', type: 'tel' }, { k: 'role', label: 'التخصص' }];
+      else if (gk === 'customer') m.fields = [{ k: 'name', label: 'الاسم', type: 'text', req: true }, { k: 'phone', label: 'الموبايل', type: 'tel' }];
+      else if (gk === 'part') m.fields = [{ k: 'name', label: 'الصنف', type: 'text', req: true }, { k: 'qty', label: 'الكمية', type: 'num' }, { k: 'price', label: 'السعر', type: 'num', money: true }];
+      else if (gk === 'appt' || gk === 'sched') m.fields = [{ k: 'name', label: 'الاسم', type: 'text', req: true }, { k: 'date', label: 'التاريخ', type: 'date' }, { k: 'time', label: 'الساعة', type: 'time' }];
+      else if (gk === 'contract') m.fields = [{ k: 'name', label: 'العميل', type: 'text', req: true }, { k: 'since', label: 'من', type: 'date' }, { k: 'end', label: 'لحد', type: 'date' }, { k: 'amount', label: 'القيمة', type: 'num', money: true }];
+      else m.fields = [{ k: 'name', label: 'الاسم', type: 'text', req: true }, { k: 'note', label: 'ملاحظات' }];
+    }
     var titleK = m.title || 'name';
     for (var i = 0; i < 6; i++) {
       var r = { id: uid('rc') };
