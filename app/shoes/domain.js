@@ -100,19 +100,19 @@ window.DOMAIN = {
    },
    {
     "name": "حذاء رياضي",
-    "img": "../../assets/food/shoes/sport_1.jpg",
+    "img": "../../assets/food/shoes/sneaker.jpg",
     "price": 650,
     "cost": 360,
     "qty": 18,
     "min": 5
    },
    {
-    "name": "حذاء نسائي مسطح",
-    "img": "../../assets/food/shoes/slippers_0.jpg",
-    "price": 420,
-    "cost": 220,
-    "qty": 16,
-    "min": 5
+    "name": "شبشب طبي",
+    "img": "../../assets/food/shoes/slides.jpg",
+    "price": 180,
+    "cost": 80,
+    "qty": 26,
+    "min": 8
    },
    {
     "name": "صندل جلد",
@@ -123,12 +123,12 @@ window.DOMAIN = {
     "min": 5
    },
    {
-    "name": "شبشب",
-    "img": "../../assets/food/shoes/sandals_1.jpg",
-    "price": 150,
-    "cost": 70,
-    "qty": 26,
-    "min": 8
+    "name": "صندل نسائي",
+    "img": "../../assets/food/shoes/sandal2.jpg",
+    "price": 420,
+    "cost": 230,
+    "qty": 14,
+    "min": 5
    },
    {
     "name": "كعب نسائي",
