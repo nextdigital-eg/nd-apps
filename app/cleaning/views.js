@@ -831,6 +831,12 @@ function render(keep) {
   }
   /* التاب بار بيتبني من الموديولات */
   var tabs = tabDefs(), cur = UI.rec ? '' : (UI.tab.indexOf('mod:') === 0 ? UI.tab : UI.tab);
+  /* سقف التاب بار: ٥ عناصر (الرئيسية + ٣ + المزيد). الزيادة بتتاح من «المزيد» */
+  if (tabs.length > 5) {
+    var _more = tabs.filter(function (t) { return t.k === 'more'; })[0];
+    var _rest = tabs.filter(function (t) { return t.k !== 'more'; }).slice(0, _more ? 4 : 5);
+    tabs = _more ? _rest.concat([_more]) : _rest;
+  }
   var tb = $('#tabbar');
   if (tb) {
     tb.innerHTML = tabs.map(function (t) {
