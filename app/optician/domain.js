@@ -236,7 +236,7 @@ window.DOMAIN = {
    ],
    "lens": [
     {
-     "name": "-٢.٠٠",
+     "name": "-2.00",
      "kind": "بلو لايت",
      "qty": 2,
      "min": 4,
@@ -244,7 +244,7 @@ window.DOMAIN = {
      "price": 350
     },
     {
-     "name": "-٢.٢٥",
+     "name": "-2.25",
      "kind": "بلو لايت",
      "qty": 3,
      "min": 3,
@@ -252,7 +252,7 @@ window.DOMAIN = {
      "price": 350
     },
     {
-     "name": "+١.٥٠",
+     "name": "+1.50",
      "kind": "متعددة البؤر",
      "qty": 1,
      "min": 2,

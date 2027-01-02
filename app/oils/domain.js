@@ -243,7 +243,7 @@ window.DOMAIN = {
    ],
    "purchases": [
     {
-     "name": "توريد زيت 5W-٣٠",
+     "name": "توريد زيت 5W-30",
      "qty": 12,
      "cost": 1150,
      "status": "وصل",

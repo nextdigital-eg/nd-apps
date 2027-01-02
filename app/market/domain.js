@@ -85,15 +85,15 @@ window.DOMAIN = {
   {"name": "أرز مصري كيلو", "price": 34, "cost": 27, "qty": 60, "min": 15, "inDays": 300, "barcode": "622001000100", "batch": "B-2026-201", "img": "../../assets/food/market/rice.jpg"},
   {"name": "سكر كيلو", "price": 38, "cost": 33, "qty": 45, "min": 12, "inDays": 300, "barcode": "622001000101", "batch": "B-2026-202", "img": "../../assets/food/market/sugar.jpg"},
   {"name": "زيت عباد الشمس لتر", "price": 98, "cost": 84, "qty": 24, "min": 8, "inDays": 300, "barcode": "622001000102", "batch": "B-2026-203", "img": "../../assets/food/market/oil.jpg"},
-  {"name": "مكرونة ٤٠٠ جم", "price": 18, "cost": 13, "qty": 80, "min": 20, "inDays": 300, "barcode": "622001000103", "batch": "B-2026-204", "img": "../../assets/food/market/pasta.jpg"},
-  {"name": "شاي ٢٥٠ جم", "price": 65, "cost": 52, "qty": 30, "min": 10, "inDays": 300, "barcode": "622001000104", "batch": "B-2026-205", "img": "../../assets/food/market/tea.jpg"},
+  {"name": "مكرونة 400 جم", "price": 18, "cost": 13, "qty": 80, "min": 20, "inDays": 300, "barcode": "622001000103", "batch": "B-2026-204", "img": "../../assets/food/market/pasta.jpg"},
+  {"name": "شاي 250 جم", "price": 65, "cost": 52, "qty": 30, "min": 10, "inDays": 300, "barcode": "622001000104", "batch": "B-2026-205", "img": "../../assets/food/market/tea.jpg"},
   {"name": "لبن كامل الدسم لتر", "price": 42, "cost": 35, "qty": 36, "min": 12, "inDays": 300, "barcode": "622001000105", "batch": "B-2026-206", "img": "../../assets/food/market/milk.jpg"},
-  {"name": "جبنة بيضاء ٥٠٠ جم", "price": 75, "cost": 60, "qty": 18, "min": 6, "inDays": 300, "barcode": "622001000106", "batch": "B-2026-207", "img": "../../assets/food/market/cheese.jpg"},
+  {"name": "جبنة بيضاء 500 جم", "price": 75, "cost": 60, "qty": 18, "min": 6, "inDays": 300, "barcode": "622001000106", "batch": "B-2026-207", "img": "../../assets/food/market/cheese.jpg"},
   {"name": "بيض طبق ٣٠", "price": 165, "cost": 145, "qty": 22, "min": 8, "inDays": 300, "barcode": "622001000107", "batch": "B-2026-208", "img": "../../assets/food/market/eggs.jpg"},
   {"name": "دقيق فاخر كيلو", "price": 26, "cost": 21, "qty": 40, "min": 12, "inDays": 300, "barcode": "622001000108", "batch": "B-2026-209", "img": "../../assets/food/market/flour.jpg"},
   {"name": "عدس أصفر كيلو", "price": 48, "cost": 40, "qty": 35, "min": 10, "inDays": 300, "barcode": "622001000109", "batch": "B-2026-210", "img": "../../assets/food/market/lentils.jpg"},
-  {"name": "مياه معدنية ١.٥ لتر", "price": 9, "cost": 6, "qty": 120, "min": 36, "inDays": 300, "barcode": "622001000110", "batch": "B-2026-211", "img": "../../assets/food/market/water.jpg"},
-  {"name": "صلصة طماطم ٣٢٠ جم", "price": 22, "cost": 17, "qty": 50, "min": 15, "inDays": 300, "barcode": "622001000111", "batch": "B-2026-212", "img": "../../assets/food/market/tomato.jpg"}
+  {"name": "مياه معدنية 1.5 لتر", "price": 9, "cost": 6, "qty": 120, "min": 36, "inDays": 300, "barcode": "622001000110", "batch": "B-2026-211", "img": "../../assets/food/market/water.jpg"},
+  {"name": "صلصة طماطم 320 جم", "price": 22, "cost": 17, "qty": 50, "min": 15, "inDays": 300, "barcode": "622001000111", "batch": "B-2026-212", "img": "../../assets/food/market/tomato.jpg"}
  ],
  "payments": [
   {
