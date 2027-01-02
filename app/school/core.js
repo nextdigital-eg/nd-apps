@@ -25,6 +25,17 @@ function money(v) {
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
   return ar(parts.join('٫')) + ' جنيه';
 }
+function monthArFull(m) {
+  var names = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var p = String(m).split('-');
+  return (names[Number(p[1]) - 1] || '') + ' ' + ar(p[0]);
+}
+function fullDateAr(iso) {
+  var names = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var p = String(iso || '').split('-');
+  if (p.length < 3) return '';
+  return ar(Number(p[2])) + ' ' + (names[Number(p[1]) - 1] || '') + ' ' + ar(p[0]);
+}
 function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {

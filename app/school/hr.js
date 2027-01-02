@@ -64,17 +64,17 @@ function hrToday() {
     + stat('غايب', ar(absent))
     + stat('متأخر', ar(late))
     + '</div></div>';
-  h += '<div class="sec"><div class="field"><label>تاريخ اليوم</label><input type="date" id="hr-date" value="' + date + '"></div></div>';
-  h += '<div class="sec"><div class="sec-head"><h2>حضور ' + dateAr(date) + '</h2><span class="hint">دوس على الحالة</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="field"><label>تاريخ اليوم</label><input type="date" id="hr-date" value="' + date + '">'
+    + '<div class="hintline">' + fullDateAr(date) + '</div></div></div>';
+  h += '<div class="sec"><div class="sec-head"><h2>حضور ' + fullDateAr(date) + '</h2><span class="hint">دوس على الزرار</span></div><div class="card tight">';
   list.forEach(function (e) {
     var a = attOf(e.id, date);
     var st = a ? a.status : 'لسه';
-    var cls = st === 'حاضر' ? 'ok' : st === 'غايب' ? 'bad' : st === 'متأخر' ? 'warn' : 'mut';
     h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(e.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(e.name) + '</span>'
-      + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · من ' + ar(a.in) + ' لـ' + ar(a.out || '—') : '') + '</span></span>'
-      + '<span class="tag ' + cls + '">' + st + '</span>'
-      + '<button class="btn sm" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
+      + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · من ' + ar(a.in) + ' لـ' + ar(a.out || '—') : '') + '</span>'
+      + '<span class="sub" style="color:#64748b">الحالة: ' + st + '</span></span>'
+      + '<button class="btn sm ok" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
       + '<button class="btn sm danger" data-att="' + e.id + '" data-st="غايب">غايب</button></div>';
   });
   h += '</div></div>';
@@ -87,23 +87,29 @@ function hrPayroll() {
   var rows = (DB.employees || []).map(function (e) { return payrollRow(e, month); });
   var totalNet = rows.reduce(function (a, r) { return a + r.net; }, 0);
   var totalDed = rows.reduce(function (a, r) { return a + r.ded; }, 0);
-  var h = '<div class="sec"><div class="field"><label>الشهر</label><input type="month" id="hr-month" value="' + month + '"></div></div>';
+  var p = month.split('-');
+  var years = [String(Number(p[0]) - 1), String(Number(p[0])), String(Number(p[0]) + 1)];
+  var h = '<div class="sec"><div class="two"><div class="field"><label>الشهر</label><select id="hr-month">'
+    + ['01','02','03','04','05','06','07','08','09','10','11','12'].map(function (mm) {
+      return '<option value="' + mm + '"' + (mm === p[1] ? ' selected' : '') + '>' + monthArFull(p[0] + '-' + mm).split(' ')[0] + '</option>';
+    }).join('') + '</select></div>'
+    + '<div class="field"><label>السنة</label><select id="hr-year">'
+    + years.map(function (y) { return '<option value="' + y + '"' + (y === p[0] ? ' selected' : '') + '>' + ar(y) + '</option>'; }).join('')
+    + '</select></div></div></div>';
   h += '<div class="sec"><div class="stat-grid">'
     + stat('إجمالي الصافي', money(totalNet))
     + stat('إجمالي الخصومات', money(totalDed))
     + '</div></div>';
-  h += '<div class="sec"><div class="sec-head"><h2>مرتبات ' + monthAr(month) + '</h2><span class="hint">' + ar(rows.length) + ' موظف</span></div>'
-    + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>الموظف</th><th>الأساسي</th><th>بدلات</th><th>غياب</th><th>خصم</th><th>الصافي</th><th></th></tr></thead><tbody>';
+  h += '<div class="sec"><div class="sec-head"><h2>مرتبات ' + monthArFull(month) + '</h2><span class="hint">' + ar(rows.length) + ' موظف</span></div>'
+    + '<div class="card tight">';
   rows.forEach(function (r) {
-    h += '<tr><td>' + esc(r.emp.name) + '<br><small style="color:#5b6b7c">' + esc(r.emp.job) + '</small></td>'
-      + '<td class="num">' + money(r.base) + '</td>'
-      + '<td class="num">' + money(r.allow) + '</td>'
-      + '<td class="num">' + ar(r.abs) + '</td>'
-      + '<td class="num" style="color:#b91c1c">' + money(r.ded) + '</td>'
-      + '<td class="num"><b>' + money(r.net) + '</b></td>'
-      + '<td><button class="btn sm soft" data-pay="' + r.emp.id + '">تفاصيل</button></td></tr>';
+    h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(r.emp.name)) + '</span>'
+      + '<span class="grow"><span class="nm">' + esc(r.emp.name) + '</span>'
+      + '<span class="sub">' + esc(r.emp.job) + ' · أساسي ' + money(r.base) + ' · بدل ' + money(r.allow) + '</span>'
+      + '<span class="sub">غياب ' + ar(r.abs) + ' يوم · خصم ' + money(r.ded) + ' · <b style="color:#0f172a">الصافي ' + money(r.net) + '</b></span></span>'
+      + '<button class="btn sm soft" data-pay="' + r.emp.id + '">تفاصيل</button></div>';
   });
-  h += '</tbody></table></div></div></div>';
+  h += '</div></div>';
   return h;
 }
 
@@ -124,8 +130,9 @@ function hrStaff() {
 function bindHR() {
   var d = $('#hr-date');
   if (d) d.onchange = function () { HR.date = this.value; renderHR(); };
-  var m = $('#hr-month');
-  if (m) m.onchange = function () { HR.month = this.value; renderHR(); };
+  var mSel = $('#hr-month'), ySel = $('#hr-year');
+  if (mSel) mSel.onchange = function () { HR.month = ($('#hr-year') ? $('#hr-year').value : hrMonth().split('-')[0]) + '-' + this.value; renderHR(); };
+  if (ySel) ySel.onchange = function () { HR.month = this.value + '-' + ($('#hr-month') ? $('#hr-month').value : hrMonth().split('-')[1]); renderHR(); };
   $$('[data-att]').forEach(function (b) {
     b.onclick = function () { markAtt(b.getAttribute('data-att'), b.getAttribute('data-st')); };
   });
@@ -160,7 +167,7 @@ function payrollSheet(empId) {
   var month = hrMonth();
   var r = payrollRow(e, month);
   var manual = deductionsOf(empId, month);
-  var h = '<h3>مرتب ' + esc(e.name) + ' — ' + monthAr(month) + '</h3>'
+  var h = '<h3>مرتب ' + esc(e.name) + ' — ' + monthArFull(month) + '</h3>'
     + '<div class="stat-grid" style="margin-bottom:12px">'
     + stat('الأساسي', money(r.base)) + stat('بدلات', money(r.allow))
     + stat('خصومات', money(r.ded)) + stat('الصافي', money(r.net))
