@@ -66,13 +66,23 @@ window.DOMAIN = {
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "الدفعات",
+  "deposit": {
+   "enabled": true,
+   "pct": 30,
+   "amount": 50,
+   "label": "عربون الحجز"
+  }
  },
  "sales": {
   "enabled": false
  },
  "stock": {
-  "enabled": false
+  "enabled": true,
+  "qty": "qty",
+  "price": "price",
+  "cost": "cost",
+  "min": "min"
  },
  "seed": {
   "records": [
@@ -199,11 +209,35 @@ window.DOMAIN = {
      "price": 0
     },
     {
+     "name": "معطر جو",
+     "supplier": "مواد النظافة",
+     "qty": 6,
+     "min": 3,
+     "cost": 45,
+     "price": 0
+    },
+    {
      "name": "واكس",
      "supplier": "مواد النظافة",
      "qty": 5,
      "min": 2,
      "cost": 140,
+     "price": 0
+    },
+    {
+     "name": "إسفنج غسيل",
+     "supplier": "أدوات",
+     "qty": 12,
+     "min": 6,
+     "cost": 15,
+     "price": 0
+    },
+    {
+     "name": "مناشف مايكروفايبر",
+     "supplier": "أدوات",
+     "qty": 8,
+     "min": 10,
+     "cost": 35,
      "price": 0
     }
    ],
