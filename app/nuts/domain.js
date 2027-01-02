@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/nuts.jpg',
-  cats: [
-    { k: 'mix', label: 'فستق', img: '../../assets/cat/nuts/mix.jpg' },
-    { k: 'almond', label: 'لوز', img: '../../assets/cat/nuts/almond.jpg' },
-    { k: 'pistachio', label: 'كاجو', img: '../../assets/cat/nuts/pistachio.jpg' },
-    { k: 'roasted', label: 'محمصات', img: '../../assets/cat/nuts/roasted.jpg' },
-    { k: 'gift', label: 'علب هدايا', img: '../../assets/cat/nuts/gift.jpg' },
-  ],
  "slug": "nuts",
  "name": "Omnex Nuts",
  "demoName": "مكسرات الأمانة",
@@ -72,6 +64,50 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "weight",
+    "label": "الوزن",
+    "type": "select",
+    "options": [
+     "٢٥٠ جم",
+     "٥٠٠ جم",
+     "كيلو",
+     "٢ كيلو"
+    ]
+   },
+   {
+    "k": "roast",
+    "label": "التحميص",
+    "type": "select",
+    "options": [
+     "نيء",
+     "محمص سادة",
+     "محمص مملح",
+     "محمر بالعسل"
+    ]
+   },
+   {
+    "k": "kilo",
+    "label": "سعر الكيلو",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "fresh",
+    "label": "تاريخ التحميص",
+    "type": "text"
+   },
+   {
+    "k": "expiry",
+    "label": "الصلاحية (شهور)",
+    "type": "num"
+   },
+   {
+    "k": "wholesale",
+    "label": "سعر الجملة",
+    "type": "num",
+    "money": true
    }
   ]
  },
@@ -84,7 +120,13 @@ window.DOMAIN = {
     "cost": 340,
     "qty": 18,
     "min": 5,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "weight": "٥٠٠ جم",
+    "roast": "محمص مملح",
+    "kilo": 840,
+    "fresh": "يناير",
+    "expiry": 6,
+    "wholesale": 357
    },
    {
     "name": "فستق حلبي",
@@ -93,7 +135,13 @@ window.DOMAIN = {
     "cost": 520,
     "qty": 10,
     "min": 4,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "weight": "كيلو",
+    "roast": "محمص سادة",
+    "kilo": 780,
+    "fresh": "يناير",
+    "expiry": 6,
+    "wholesale": 527
    },
    {
     "name": "زبيب أحمر",
@@ -102,7 +150,13 @@ window.DOMAIN = {
     "cost": 190,
     "qty": 22,
     "min": 6,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "weight": "٢٥٠ جم",
+    "roast": "محمر بالعسل",
+    "kilo": 960,
+    "fresh": "ديسمبر",
+    "expiry": 4,
+    "wholesale": 221
    },
    {
     "name": "كاجو",
@@ -111,7 +165,13 @@ window.DOMAIN = {
     "cost": 460,
     "qty": 14,
     "min": 5,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "weight": "٥٠٠ جم",
+    "roast": "نيء",
+    "kilo": 700,
+    "fresh": "يناير",
+    "expiry": 8,
+    "wholesale": 476
    },
    {
     "name": "مكسرات مشكلة",
@@ -120,7 +180,13 @@ window.DOMAIN = {
     "cost": 390,
     "qty": 16,
     "min": 5,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "weight": "كيلو",
+    "roast": "محمص مملح",
+    "kilo": 650,
+    "fresh": "يناير",
+    "expiry": 6,
+    "wholesale": 408
    }
   ],
   "sales": [
@@ -195,6 +261,28 @@ window.DOMAIN = {
      "diff": 0,
      "daysAgo": 3
     }
+   ],
+   "mixes": [
+    {
+     "name": "خلطة الأمانة",
+     "price": 480,
+     "mix": "لوز · كاجو · بندق · فستق"
+    },
+    {
+     "name": "خلطة المكسرات المشكلة",
+     "price": 420,
+     "mix": "فول سوداني · لوز · بندق"
+    },
+    {
+     "name": "خلطة الهدايا",
+     "price": 560,
+     "mix": "كاجو · فستق · لوز مقشر"
+    },
+    {
+     "name": "خلطة طاقة",
+     "price": 390,
+     "mix": "لوز · زبيب · عين جمل"
+    }
    ]
   }
  },
@@ -228,10 +316,67 @@ window.DOMAIN = {
      "k": "note",
      "label": "الأصناف",
      "type": "text"
+    },
+    {
+     "k": "weight",
+     "label": "الوزن المطلوب",
+     "type": "text"
+    },
+    {
+     "k": "pack",
+     "label": "نوع العبوة",
+     "type": "select",
+     "options": [
+      "كيس",
+      "برطمان",
+      "علبة هدية"
+     ]
     }
    ],
    "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}"
+   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "quick": [
+    {
+     "label": "تعبئة علبة هدية",
+     "price": 60,
+     "issue": "علبة هدية"
+    },
+    {
+     "label": "تقطيع/تحميص زيادة",
+     "price": 40,
+     "issue": "تحميص زيادة"
+    }
+   ]
+  },
+  {
+   "k": "mixes",
+   "t": "part",
+   "label": "الخلطات",
+   "short": "خلطات",
+   "one": "خلطة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "سعر الكيلو",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم الخلطة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "سعر الكيلو",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "mix",
+     "label": "المكونات",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
