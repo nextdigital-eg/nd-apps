@@ -1,0 +1,107 @@
+[
+ {
+  "name": "برجر لحم",
+  "price": 95,
+  "cost": 62,
+  "qty": 30,
+  "min": 10,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/burger.webp"
+ },
+ {
+  "name": "دبل برجر",
+  "price": 140,
+  "cost": 95,
+  "qty": 20,
+  "min": 7,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/burger2.webp"
+ },
+ {
+  "name": "فرايز",
+  "price": 35,
+  "cost": 18,
+  "qty": 45,
+  "min": 15,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/fries.webp"
+ },
+ {
+  "name": "هوت دوج",
+  "price": 55,
+  "cost": 32,
+  "qty": 30,
+  "min": 10,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/hotdog.webp"
+ },
+ {
+  "name": "هوت دوج مزدوج",
+  "price": 85,
+  "cost": 55,
+  "qty": 18,
+  "min": 6,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/hotdog2.webp"
+ },
+ {
+  "name": "ناجتس ٦ قطع",
+  "price": 70,
+  "cost": 42,
+  "qty": 25,
+  "min": 8,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/nuggets.webp"
+ },
+ {
+  "name": "بيتزا مارجريتا",
+  "price": 130,
+  "cost": 85,
+  "qty": 14,
+  "min": 5,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/pizza.webp"
+ },
+ {
+  "name": "بيتزا مشكلة",
+  "price": 165,
+  "cost": 110,
+  "qty": 12,
+  "min": 4,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/pizza2.webp"
+ },
+ {
+  "name": "راب فراخ",
+  "price": 85,
+  "cost": 52,
+  "qty": 20,
+  "min": 7,
+  "unit": "قطعة",
+  "img": "../../assets/food/fastfood/wrap.webp"
+ },
+ {
+  "name": "وجبة كومبو",
+  "price": 155,
+  "cost": 105,
+  "qty": 18,
+  "min": 6,
+  "unit": "وجبة"
+ },
+ {
+  "name": "كولا وسط",
+  "price": 20,
+  "cost": 9,
+  "qty": 40,
+  "min": 12,
+  "unit": "كوباية"
+ },
+ {
+  "name": "مياه ٦٠٠ مل",
+  "price": 10,
+  "cost": 5,
+  "qty": 50,
+  "min": 15,
+  "unit": "زجاجة"
+ }
+]
