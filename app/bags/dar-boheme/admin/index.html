@@ -40,7 +40,7 @@ button.danger{border-color:#e7c3c0;color:var(--bad)}
 
 <div id="login">
   <div class="card">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="dot"></span><strong>لوحة دار بوهيم</strong></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="dot"></span><strong id="loginTitle">لوحة المتجر</strong></div>
     <p class="hint">ادخلي رقم الـPIN للدخول.</p>
     <input id="pin" class="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••">
     <button class="primary" id="loginBtn">دخول</button>
@@ -53,7 +53,7 @@ button.danger{border-color:#e7c3c0;color:var(--bad)}
 </div>
 
 <div id="app" hidden>
-  <header><span class="dot"></span><h1>لوحة دار بوهيم</h1><button class="ghost" id="logout">خروج</button></header>
+  <header><span class="dot"></span><h1 id="shopTitle">لوحة المتجر</h1><button class="ghost" id="logout">خروج</button></header>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="products" aria-selected="true">الأصناف</button>
     <button role="tab" data-tab="orders" aria-selected="false">الأوردرات</button>
@@ -115,13 +115,17 @@ function api(path, opts){
 function msg(id, text, ok){ var m=document.getElementById(id); if(!m) return; m.className='msg '+(ok?'ok':'err'); m.textContent=text; setTimeout(function(){ m.textContent=''; m.className=''; }, 5000); }
 function show(which){ document.getElementById('login').hidden = which!=='login'; document.getElementById('app').hidden = which!=='app'; var f=document.getElementById('forcePin'); if(f) f.hidden = which!=='forcePin'; }
 function banner(text){ if(text) console.warn(text); }
+function setShopTitle(name){
+  var t = name ? ('لوحة ' + name) : 'لوحة المتجر';
+  ['shopTitle','loginTitle'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent=t; });
+}
 
 document.getElementById('loginBtn').addEventListener('click', function(){
   var pin=(document.getElementById('pin').value||'').trim();
   if(!/^\d{4,8}$/.test(pin)){ msg('loginMsg','PIN من ٤ لـ٨ أرقام',false); return; }
   var btn=document.getElementById('loginBtn'); if(btn.disabled) return;
   api(ep('login'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ pin:pin }) })
-    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); document.getElementById('pin').value=''; checkPinState(); })
+    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); document.getElementById('pin').value=''; if(j.shop && j.shop.name) setShopTitle(j.shop.name); checkPinState(); })
     .catch(function(e){
       if(e.status===429){ var secs=(e.body&&e.body.lockedForSeconds)||60; lockLogin(secs); }
       else if(e.status===401){ var left=(e.body&&e.body.triesLeft); msg('loginMsg','PIN غلط'+(left!=null?(' — فاضل '+left+' محاولة'):''),false); }
@@ -331,6 +335,7 @@ function afterPinChange(text){
 }
 function checkPinState(){
   api(ep('me')).then(function(j){
+    if(j && j.name) setShopTitle(j.name);
     if(j && j.pinIsDefault){
       if(!document.getElementById('forceFields').children.length){ window.FORCE_F = pinForm('forceFields'); }
       show('forcePin');
