@@ -137,6 +137,11 @@ window.DOMAIN = {
   "sales": [],
   "att": [],
   "mods": {
+   "waste": [
+    { "r": 0, "item": "قميص أبيض", "tag": "L-102", "qty": 1, "reason": "بقعة مش بتطلع", "comp": 120, "date": "2027-01-02" },
+    { "r": 1, "item": "بنطلون جينز", "tag": "L-099", "qty": 1, "reason": "لون راح", "comp": 200, "date": "2027-01-01" },
+    { "r": 2, "item": "ملاية فندق", "tag": "L-104", "qty": 2, "reason": "قطعة تلفت في الغسيل", "comp": 150, "date": "2026-12-31" }
+   ],
    "tickets": [
     {
      "r": 0,
@@ -240,6 +245,23 @@ window.DOMAIN = {
  },
  "mods": [
   {
+   "k": "waste",
+   "t": "list",
+   "label": "التالف والهالك",
+   "one": "بند تالف",
+   "short": "تالف",
+   "nav": false,
+   "title": "item",
+   "fields": [
+    { "k": "item", "label": "القطعة", "type": "text", "req": true },
+    { "k": "tag", "label": "رقم الحيازة", "type": "text" },
+    { "k": "qty", "label": "العدد", "type": "num" },
+    { "k": "reason", "label": "السبب", "type": "select", "options": ["بقعة مش بتطلع", "قطعة تلفت في الغسيل", "لون راح", "قطعة ضاعت", "تلف من العميل"] },
+    { "k": "comp", "label": "تعويض العميل", "type": "num", "money": true },
+    { "k": "date", "label": "التاريخ", "type": "date" }
+   ]
+  },
+  {
    "k": "tickets",
    "t": "flow",
    "label": "أوردرات المغسلة",
@@ -301,6 +323,11 @@ window.DOMAIN = {
       "دراي كلين",
       "كوي فقط"
      ]
+    },
+    {
+     "k": "promised",
+     "label": "التسليم المتوقع",
+     "type": "date"
     }
    ],
    "priceLabel": "قيمة الأوردر",
