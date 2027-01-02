@@ -147,14 +147,24 @@ function openExam(examId) {
   $('#view').innerHTML = h;
 
   var lastMk = null;
+  function mkCount() {
+    var n = 0;
+    $$('#view input.mk').forEach(function (x) {
+      if (x.classList.contains('abs') || String(x.value).trim() !== '') n++;
+    });
+    var el = $('#mk-count');
+    if (el) el.innerHTML = 'اترصد ' + ar(n) + ' من ' + ar(studs.length) + (n === studs.length ? ' — كله اترصد' : '');
+  }
   $$('#view input.mk').forEach(function (inp) {
     inp.addEventListener('focus', function () { lastMk = inp; });
     inp.addEventListener('input', function () {
       var raw = normDigits(inp.value).replace(/[^\d.]/g, '');
       if (num(raw) > num(e.max)) raw = String(e.max);
       inp.value = raw ? ar(raw) : '';
+      mkCount();
     });
   });
+  mkCount();
   var saveBtn = $('#save-marks');
   if (saveBtn) saveBtn.onclick = function () { saveMarks(e); };
   var absBtn = $('#mark-absent');
@@ -187,8 +197,13 @@ function saveMarks(e) {
     n++;
   });
   if (save()) {
+    var t = new Date().toTimeString().slice(0, 5);
+    var el = $('#mk-count');
+    if (el) {
+      var saved = ' · اتحفظ ' + ar(t);
+      el.innerHTML = el.innerHTML.split(' · اتحفظ')[0] + saved;
+    }
     toast('اتحفظت درجات ' + ar(n) + ' طالب');
-    renderControl();
   }
 }
 

@@ -1,13 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/printing.jpg',
-  cats: [
-    { k: 'cards', label: 'كروت', img: '../../assets/cat/printing/cards.jpg' },
-    { k: 'banners', label: 'بانرات', img: '../../assets/cat/printing/banners.jpg' },
-    { k: 'stickers', label: 'استيكرات', img: '../../assets/cat/printing/stickers.jpg' },
-    { k: 'packaging', label: 'تغليف', img: '../../assets/cat/printing/packaging.jpg' },
-    { k: 'copies', label: 'تصوير', img: '../../assets/cat/printing/copies.jpg' },
-  ],
-
  "slug": "printing",
  "name": "مطبعة برو",
  demoName: 'مطبعة الإتقان',
@@ -91,25 +82,25 @@ window.DOMAIN = {
    {
     "name": "عبد الله سمير",
     "phone": "01011223344",
-    "service": "١٠٠٠ كارت شخصي",
+    "service": "1000 كارت شخصي",
     "total": 900
    },
    {
     "name": "عبد الرحمن ماهر",
     "phone": "01277889900",
-    "service": "بروشور ٥٠٠ نسخة",
+    "service": "بروشور 500 نسخة",
     "total": 1800
    },
    {
     "name": "مؤمن حسن",
     "phone": "01155667788",
-    "service": "بانر ٢×١ متر",
+    "service": "بانر 2×1 متر",
     "total": 450
    },
    {
     "name": "خالد سعيد",
     "phone": "01555443322",
-    "service": "طباعة ٥٠٠ ورقة",
+    "service": "طباعة 500 ورقة",
     "total": 350
    },
    {
@@ -187,7 +178,7 @@ window.DOMAIN = {
    ],
    "paper": [
     {
-     "name": "كوشيه ٢٥٠",
+     "name": "كوشيه 250",
      "supplier": "ورق الشرق",
      "qty": 6,
      "min": 10,
@@ -195,7 +186,7 @@ window.DOMAIN = {
      "price": 0
     },
     {
-     "name": "ورق ٣٠٠ جرام",
+     "name": "ورق 300 جرام",
      "supplier": "ورق الشرق",
      "qty": 4,
      "min": 5,
@@ -211,6 +202,77 @@ window.DOMAIN = {
     }
    ]
   }
+ ,
+  "services": [
+   {
+    "name": "كارت شخصي ١٠٠٠",
+    "price": 900,
+    "img": "../../assets/food/printing/cards.webp",
+    "on": true
+   },
+   {
+    "name": "ظرف مطبوع",
+    "price": 350,
+    "img": "../../assets/food/printing/envelope.webp",
+    "on": true
+   },
+   {
+    "name": "ظرف فاخر",
+    "price": 500,
+    "img": "../../assets/food/printing/envelope2.webp",
+    "on": true
+   },
+   {
+    "name": "دفتر ملاحظات",
+    "price": 700,
+    "img": "../../assets/food/printing/notebook.webp",
+    "on": true
+   },
+   {
+    "name": "ورق طباعة ٥٠٠ ورقة",
+    "price": 250,
+    "img": "../../assets/food/printing/paper.webp",
+    "on": true
+   },
+   {
+    "name": "ختم مطاطي",
+    "price": 220,
+    "img": "../../assets/food/printing/stamp.webp",
+    "on": true
+   },
+   {
+    "name": "مطبوعات شركة كاملة",
+    "price": 1200,
+    "img": "../../assets/food/printing/stationery.webp",
+    "on": true
+   },
+   {
+    "name": "علب تغليف",
+    "price": 400,
+    "img": "../../assets/food/printing/boxes.webp",
+    "on": true
+   },
+   {
+    "name": "فلاير ١٠٠٠ نسخة",
+    "price": 650,
+    "on": true
+   },
+   {
+    "name": "بروشور مطوي",
+    "price": 900,
+    "on": true
+   },
+   {
+    "name": "لافتة رول أب",
+    "price": 1300,
+    "on": true
+   },
+   {
+    "name": "استيكر شيت",
+    "price": 300,
+    "on": true
+   }
+  ]
  },
  "mods": [
   {
@@ -369,9 +431,9 @@ window.DOMAIN = {
   {"seed": [
     {"name": "طباعة A4 أبيض وأسود", "price": 1},
     {"name": "طباعة A4 ملونة", "price": 3},
-    {"name": "كارت شخصي — ١٠٠", "price": 250},
+    {"name": "كارت شخصي — 100", "price": 250},
     {"name": "بنر — متر", "price": 120},
-    {"name": "كتالوج ٨ صفحات", "price": 900}
+    {"name": "كتالوج 8 صفحات", "price": 900}
    ], 
    "k": "procs",
    "t": "part",
@@ -392,5 +454,75 @@ window.DOMAIN = {
   "jobs",
   "meters",
   "paper"
- ]
+ ],
+ "services": [
+   {
+    "name": "كارت شخصي ١٠٠٠",
+    "price": 900,
+    "img": "../../assets/food/printing/cards.webp",
+    "on": true
+   },
+   {
+    "name": "ظرف مطبوع",
+    "price": 350,
+    "img": "../../assets/food/printing/envelope.webp",
+    "on": true
+   },
+   {
+    "name": "ظرف فاخر",
+    "price": 500,
+    "img": "../../assets/food/printing/envelope2.webp",
+    "on": true
+   },
+   {
+    "name": "دفتر ملاحظات",
+    "price": 700,
+    "img": "../../assets/food/printing/notebook.webp",
+    "on": true
+   },
+   {
+    "name": "ورق طباعة ٥٠٠ ورقة",
+    "price": 250,
+    "img": "../../assets/food/printing/paper.webp",
+    "on": true
+   },
+   {
+    "name": "ختم مطاطي",
+    "price": 220,
+    "img": "../../assets/food/printing/stamp.webp",
+    "on": true
+   },
+   {
+    "name": "مطبوعات شركة كاملة",
+    "price": 1200,
+    "img": "../../assets/food/printing/stationery.webp",
+    "on": true
+   },
+   {
+    "name": "علب تغليف",
+    "price": 400,
+    "img": "../../assets/food/printing/boxes.webp",
+    "on": true
+   },
+   {
+    "name": "فلاير ١٠٠٠ نسخة",
+    "price": 650,
+    "on": true
+   },
+   {
+    "name": "بروشور مطوي",
+    "price": 900,
+    "on": true
+   },
+   {
+    "name": "لافتة رول أب",
+    "price": 1300,
+    "on": true
+   },
+   {
+    "name": "استيكر شيت",
+    "price": 300,
+    "on": true
+   }
+  ]
 };

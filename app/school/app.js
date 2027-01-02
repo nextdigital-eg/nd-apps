@@ -370,30 +370,11 @@ function roleSheet() {
   if ($('#sel-student')) $('#sel-student').onchange = function () { SESSION.studentId = this.value; closeSheet(); render(); };
 }
 
-/* نتائج ولي الأمر: شهادة ابنه بس */
+/* نتائج ولي الأمر: كارت الشهر بتاع ابنه بس */
 var _origResults = renderResults;
 renderResults = function () {
   if (role() !== 'parent') return _origResults();
-  var s = stu(SESSION.studentId);
-  var t = studentTotals(s.id, DB.school.term);
-  var rows = classRanking(s.classId, DB.school.term);
-  var r = rows.filter(function (x) { return x.student.id === s.id; })[0];
-  var h = '<div class="sec"><div class="stat-grid">'
-    + stat('المجموع', ar(t.total) + ' من ' + ar(t.max))
-    + stat('النسبة', pct(t.pct))
-    + stat('التقدير', esc(t.grade))
-    + stat('الترتيب', ar(r ? r.rank : 0) + ' من ' + ar(rows.length))
-    + '</div></div>';
-  h += '<div class="sec"><div class="sec-head"><h2>' + esc(s.name) + '</h2><span class="hint">' + esc(cls(s.classId).name) + '</span></div>'
-    + '<div class="card tight"><table class="tbl"><thead><tr><th>المادة</th><th>أعمال السنة</th><th>الامتحان</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>';
-  DB.subjects.forEach(function (sub) {
-    var x = subjectResult(s.id, sub.id, DB.school.term);
-    h += '<tr><td>' + esc(sub.name) + '</td><td class="num">' + ar(x.cwScore) + '</td><td class="num">' + (x.absent ? 'غائب' : ar(x.examScore)) + '</td><td class="num">' + ar(x.total) + '</td><td>' + gradeTag(x.grade) + '</td></tr>';
-  });
-  h += '</tbody></table></div></div>';
-  h += '<div class="sec"><div class="btn-row"><button class="btn primary" id="p-cert">طباعة الشهادة</button></div></div>';
-  $('#view').innerHTML = h;
-  $('#p-cert').onclick = function () { openCert(s.id); };
+  return renderParentReport();
 };
 
 boot();
