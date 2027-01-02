@@ -105,8 +105,11 @@ a.btn{display:inline-block;text-align:center}
 .tl .t{font-size:14px;font-weight:700}
 .tl .n{font-size:12.5px;color:var(--ink2)}
 
-.codebox{background:#0f1f1a;color:#c8f0e0;border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;
-  font-size:11px;word-break:break-all;max-height:88px;overflow:auto;margin-top:8px}
+.linkbox{display:flex;align-items:center;gap:8px;background:#f2f7f5;border:1px solid #cfe6dd;border-radius:12px;
+  padding:11px 12px;margin-top:8px}
+.linkbox .u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;
+  font-size:13px;font-weight:700;color:var(--g);text-decoration:none}
+.linkbox .tag{flex:none;font-size:11px;font-weight:800;color:#1c4a3c;background:#dcefe7;border-radius:999px;padding:3px 9px}
 .empty{text-align:center;padding:26px 10px;color:var(--ink2)}
 .empty .big{font-size:34px;margin-bottom:6px}
 
@@ -199,9 +202,9 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
 <section class="pane" id="pane-parent">
   <div class="card">
     <h2>متابعة ابني</h2>
-    <p class="muted">افتح اللينك اللي وصلك من السنتر على واتساب، أو الصق كود المتابعة هنا.</p>
-    <label for="pCode">كود المتابعة</label>
-    <input id="pCode" placeholder="الصق الكود هنا">
+    <p class="muted">افتح اللينك اللي وصلك من السنتر على واتساب، أو الصقه هنا.</p>
+    <label for="pCode">لينك المتابعة</label>
+    <input id="pCode" placeholder="الصق اللينك هنا">
     <div class="btns">
       <button class="btn" id="btnOpenCode">افتح التقرير</button>
       <button class="btn ghost" id="btnSampleParent">شوف مثال</button>
@@ -217,7 +220,7 @@ footer a{color:var(--g);font-weight:700;text-decoration:none}
     <p class="muted">إنكي باث منصة محترمة للمدارس والسناتر. الفرق إنها بتوصل لولي الأمر بعد ما المدرسة تسجّله، وباشتراك شهري، ومفيش فيها محتوى منهج. إحنا مختلفين في التلاتة.</p>
     <table class="cmp" style="margin-top:12px">
       <tr><th></th><th>إنكي باث</th><th>متابعة برو</th></tr>
-      <tr><td>السعر</td><td>باقات شهرية للمدرسة والسنتر بالريال (٤٩ · ٩٩ · ١٩٩ ريال)</td><td class="ours">١٩٩ ج دفعة واحدة</td></tr>
+      <tr><td>الدفع</td><td>اشتراك شهري بالريال</td><td class="ours">دفعة واحدة، من غير اشتراك شهري</td></tr>
       <tr><td>دخول ولي الأمر</td><td>المدرسة بتضيفه ويدعوه</td><td class="ours">يفتح لينك على واتساب — من غير حساب</td></tr>
       <tr><td>محتوى المنهج</td><td>بنك أسئلة بتعمله بنفسك — مفيش دروس ولا كتب منهج</td><td class="ours">منهج الوزارة كامل مجانًا من «واجب»</td></tr>
       <tr><td>النت</td><td>لازم نت</td><td class="ours">شغال أوفلاين على جهازك</td></tr>
@@ -300,8 +303,9 @@ function b64d(s){
 }
 /* payload: v, c[centre,phone], s[name,grade,group], x[next lesson], r[sessions] */
 function makeCode(st){
-  var p={v:1,c:[db.centre.name||'',db.centre.phone||''],s:[st.name,st.grade,st.group||''],x:st.next||'',
-         r:(st.sessions||[]).slice(-6).map(function(s){ return [s.d,s.a,s.h||'',s.g===''?null:s.g,s.n||'']; })};
+  var cut=function(t,n){ t=String(t||''); return t.length>n? t.slice(0,n-1)+'…' : t; };
+  var p={v:1,c:[db.centre.name||'',db.centre.phone||''],s:[st.name,st.grade,st.group||''],x:cut(st.next,40),
+         r:(st.sessions||[]).slice(-4).map(function(s){ return [s.d,s.a,cut(s.h,44),s.g===''?null:s.g,cut(s.n,70)]; })};
   return b64e(JSON.stringify(p));
 }
 function parseCode(code){
@@ -313,7 +317,7 @@ function parseCode(code){
 }
 function shareLink(code){
   var base=location.origin+location.pathname;
-  return base+'#c='+code;
+  return base+'#/p/'+code;
 }
 
 /* ---------- stats ---------- */
@@ -441,12 +445,12 @@ function openStudent(id){
     '<div class="card">'+
       '<h2>لينك ولي الأمر</h2>'+
       '<p class="muted">ده اللينك اللي تبعته لولي الأمر على واتساب. بيفتح التقرير على طول — من غير حساب ولا تسجيل.</p>'+
-      '<div class="codebox" id="codeBox">'+esc(code)+'</div>'+
+      '<div class="linkbox"><span class="tag">لينك جاهز</span><a class="u" id="linkHref" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(link)+'</a></div>'+
       '<div class="btns">'+
         '<a class="btn wa" id="waSend" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">ابعته على واتساب</a>'+
-        '<button class="btn ghost" id="btnCopyCode">انسخ الكود</button>'+
+        '<button class="btn ghost" id="btnCopyCode">انسخ اللينك</button>'+
       '</div>'+
-      '<p class="tiny">اللينك فيه بيانات آخر ٦ حصص بس، ومفيش فيه رقم تليفون ولا اسم سنتر.</p>'+
+      '<p class="tiny">اللينك فيه بيانات آخر ٤ حصص بس، ومفيش فيه رقم تليفون ولا اسم سنتر.</p>'+
     '</div>'+
 
     (ls? '<div class="card"><h2>آخر حصة</h2>'+ sessionRow(ls) +'</div>' : '')+
@@ -477,7 +481,7 @@ function openStudent(id){
 
   $('#waSend').setAttribute('href', waHref);
   $('#btnCopyCode').addEventListener('click', function(){
-    copyText(code, function(ok){ toast(ok?'الكود اتنسخ':'مش قادر أنسخ — حدد الكود بصباعك'); });
+    copyText(link, function(ok){ toast(ok?'اللينك اتنسخ':'مش قادر أنسخ — افتح اللينك وانسخه من فوق'); });
   });
   $('#btnBack').addEventListener('click', function(){
     $('#centre-student').style.display='none'; $('#centre-home').style.display='block'; renderStudents();
@@ -528,7 +532,7 @@ function renderChildren(){
   if(!db.children.length){
     box.innerHTML='<div class="card"><div class="empty"><div class="big">📲</div>'+
       '<div style="font-weight:800;color:var(--ink);margin-bottom:4px">لسه مفيش تقرير</div>'+
-      '<p class="muted">افتح اللينك اللي وصلك من السنتر على واتساب، أو الصق كود المتابعة فوق.</p></div></div>';
+      '<p class="muted">افتح اللينك اللي وصلك من السنتر على واتساب، أو الصقه فوق.</p></div></div>';
     return;
   }
   box.innerHTML = db.children.map(function(ch, i){
@@ -595,15 +599,15 @@ function weeklySummary(ch){
 }
 
 $('#btnOpenCode').addEventListener('click', function(){
-  var v=$('#pCode').value.trim();
-  if(!v){ toast('الصق الكود الأول'); return; }
+  var v=codeFromInput($('#pCode').value);
+  if(!v){ toast('الصق اللينك الأول'); return; }
   try{
     var p=parseCode(v);
     addChild(p);
     $('#pCode').value='';
     toast('التقرير اتفتح');
     showPane('parent');
-  }catch(e){ toast('الكود مش مظبوط — اتأكد إنك نسخته كله'); }
+  }catch(e){ toast('اللينك مش مظبوط — اتأكد إنك نسخته كله'); }
 });
 
 function addChild(p){
@@ -639,11 +643,18 @@ $('#btnSampleParent').addEventListener('click', function(){
 });
 
 /* ---------- deep link ---------- */
+function codeFromInput(v){
+  v=String(v||'').trim();
+  var m=v.match(/#\/p\/([A-Za-z0-9_-]+)/) || v.match(/#c=([A-Za-z0-9_%-]+)/);
+  if(m) return decodeURIComponent(m[1]);
+  return v.replace(/\s+/g,'');
+}
 function fromHash(){
   var h=location.hash||'';
-  if(h.indexOf('#c=')!==0) return false;
+  var m=h.match(/^#\/p\/(.+)$/) || h.match(/^#c=(.+)$/);
+  if(!m) return false;
   try{
-    var p=parseCode(decodeURIComponent(h.slice(3)));
+    var p=parseCode(decodeURIComponent(m[1]));
     addChild(p);
     showPane('parent');
     history.replaceState(null,'',location.pathname+location.search);
