@@ -679,10 +679,6 @@
    ]
   },
   "toys": {
-   "name": "ألعاب",
-   "slug": "toys",
-   "app": "app/toys/",
-   "hero": "assets/hero/toys.jpg",
    "items": [
     {
      "name": "مكعبات بناء",
@@ -690,24 +686,14 @@
      "img": "assets/food/toys/blocks.jpg"
     },
     {
-     "name": "عربية لعبة",
+     "name": "عربية لعبة (مقاس صغير وكبير)",
      "price": 180,
      "img": "assets/food/toys/car.jpg"
     },
     {
-     "name": "عربية لعبة صغيرة",
-     "price": 120,
-     "img": "assets/food/toys/car2.jpg"
-    },
-    {
-     "name": "دبدوب",
+     "name": "دبدوب (٣ مقاسات)",
      "price": 220,
      "img": "assets/food/toys/teddy.jpg"
-    },
-    {
-     "name": "دبدوب كبير",
-     "price": 350,
-     "img": "assets/food/toys/teddy2.jpg"
     },
     {
      "name": "عرايس",
@@ -743,6 +729,16 @@
      "name": "مكعبات ملونة",
      "price": 200,
      "img": "assets/food/toys/blocks2.jpg"
+    },
+    {
+     "name": "صلصال",
+     "price": 35,
+     "img": "assets/food/toys/clay.webp"
+    },
+    {
+     "name": "لعبة موسيقية",
+     "price": 75,
+     "img": "assets/food/toys/xylophone.webp"
     }
    ]
   },
@@ -1233,7 +1229,8 @@
     },
     {
      "name": "مثقاب كهربائي",
-     "price": 1200
+     "price": 1200,
+     "img": "assets/food/hardware/drill.webp"
     },
     {
      "name": "صنبور مياه",
@@ -1567,7 +1564,8 @@
     },
     {
      "name": "قماشة تنظيف",
-     "price": 25
+     "price": 25,
+     "img": "assets/food/optician/lenscloth.webp"
     },
     {
      "name": "مقياس نظر",
@@ -1688,7 +1686,8 @@
     },
     {
      "name": "شنطة لابتوب",
-     "price": 1100
+     "price": 1100,
+     "img": "assets/food/bags/laptopbag.webp"
     },
     {
      "name": "حقيبة مستلزمات",

@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/physio.jpg',
-  cats: [
-    { k: 'session', label: 'جلسات', img: '../../assets/cat/physio/session.jpg' },
-    { k: 'rehab', label: 'تأهيل', img: '../../assets/cat/physio/rehab.jpg' },
-    { k: 'assessment', label: 'تقييم', img: '../../assets/cat/physio/assessment.jpg' },
-    { k: 'exercise', label: 'تمارين', img: '../../assets/cat/physio/exercise.jpg' },
-    { k: 'equipment', label: 'أدوات تأهيل', img: '../../assets/cat/physio/equipment.jpg' },
-  ],
  "slug": "physio",
  "name": "علاج طبيعي برو",
  demoName: 'مركز العلاج الطبيعي',
@@ -151,37 +143,37 @@ window.DOMAIN = {
    "procs": [{"name": "جلسة كهرباء", "price": 300}, {"name": "علاج يدوي", "price": 350}, {"name": "تقييم أول", "price": 200}, {"name": "جلسة مائية", "price": 400}, {"name": "برنامج منزلي", "price": 250}],
    
    "appts": [
-    {
-     "r": 0,
-     "therapist": "أ. رانيا",
-     "session": "كهرباء",
-     "duration": 45,
-     "price": 300,
-     "time": "11:00",
-     "status": "مؤكد",
-     "daysAgo": 0
-    },
-    {
-     "r": 1,
-     "therapist": "أ. رانيا",
-     "session": "تمارين",
-     "duration": 40,
-     "price": 250,
-     "time": "12:00",
-     "status": "مؤكد",
-     "daysAgo": 0
-    },
-    {
-     "r": 2,
-     "therapist": "أ. محمود",
-     "session": "مساج علاجي",
-     "duration": 30,
-     "price": 200,
-     "time": "13:00",
-     "status": "حضر",
-     "daysAgo": 0
-    }
-   ],
+   {
+    "r": 0,
+    "therapist": "أ. رانيا",
+    "session": "كهرباء",
+    "duration": 45,
+    "price": 300,
+    "time": "11:00",
+    "status": "مؤكد",
+    "daysAgo": 0
+   },
+   {
+    "r": 1,
+    "therapist": "أ. محمود",
+    "session": "تمارين",
+    "duration": 40,
+    "price": 250,
+    "time": "12:00",
+    "status": "مؤكد",
+    "daysAgo": 0
+   },
+   {
+    "r": 2,
+    "therapist": "أ. سلمى",
+    "session": "مساج علاجي",
+    "duration": 30,
+    "price": 200,
+    "time": "13:00",
+    "status": "حضر",
+    "daysAgo": 0
+   }
+  ],
    "plans": [
     {
      "r": 0,
