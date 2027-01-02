@@ -1,433 +1,163 @@
 window.DOMAIN = {
- "slug": "nuts",
- "name": "مكسرات برو",
- "demoName": "مكسرات الأمانة",
- "sub": "مكسرات وياميش بالكيلو — مخزون وطلبات من الموبايل",
- "brand": "#a16207",
- "brandDark": "#854d0e",
- "brandSoft": "#fef9c3",
- "hero": "hero.jpg",
- "attendance": {
-  "enabled": false
- },
- "payments": {
-  "enabled": true,
-  "label": "الدفعات"
- },
- "sales": {
-  "enabled": true
- },
- "stock": {
-  "enabled": true
- },
+ "slug": "garage",
+ "name": "جراج برو",
+ "demoName": "مركز الأمانة للسيارات",
+ "sub": "ميكانيكا برو — استلام عربية وأوامر شغل وقطع غيار",
+ "brand": "#1e40af",
+ "brandDark": "#1e3a8a",
+ "brandSoft": "#dbeafe",
+ "hero": "../../assets/sectors/garage/hero.jpg",
  "units": {
-  "one": "كيلو",
-  "two": "كيلو",
-  "many": "كيلو"
+  "one": "أمر شغل",
+  "two": "أمرين",
+  "many": "أوامر"
  },
  "record": {
-  "key": "items",
-  "label": "الأصناف",
-  "one": "صنف",
+  "key": "orders",
+  "label": "أوامر الشغل",
+  "one": "أمر شغل",
   "title": "name",
-  "sub": "kind",
+  "sub": "plate",
   "fields": [
-   {
-    "k": "name",
-    "label": "اسم الصنف",
-    "type": "text",
-    "req": true
-   },
-   {
-    "k": "kind",
-    "label": "النوع",
-    "type": "text"
-   },
-   {
-    "k": "price",
-    "label": "سعر الكيلو",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "cost",
-    "label": "سعر الشراء",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "qty",
-    "label": "الكمية (كيلو)",
-    "type": "num"
-   },
-   {
-    "k": "min",
-    "label": "الحد الأدنى",
-    "type": "num"
-   },
-   {
-    "k": "weight",
-    "label": "الوزن",
-    "type": "select",
-    "options": [
-     "٢٥٠ جم",
-     "٥٠٠ جم",
-     "كيلو",
-     "٢ كيلو"
-    ]
-   },
-   {
-    "k": "roast",
-    "label": "التحميص",
-    "type": "select",
-    "options": [
-     "نيء",
-     "محمص سادة",
-     "محمص مملح",
-     "محمر بالعسل"
-    ]
-   },
-   {
-    "k": "kilo",
-    "label": "سعر الكيلو",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "fresh",
-    "label": "تاريخ التحميص",
-    "type": "text"
-   },
-   {
-    "k": "expiry",
-    "label": "الصلاحية (شهور)",
-    "type": "num"
-   },
-   {
-    "k": "wholesale",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
-   }
+   { "k": "name", "label": "اسم العميل", "type": "text", "req": true },
+   { "k": "phone", "label": "الموبايل", "type": "tel" },
+   { "k": "plate", "label": "رقم العربية", "type": "text" },
+   { "k": "km", "label": "العداد (كم)", "type": "num" },
+   { "k": "service", "label": "الشغل المطلوب", "type": "text" },
+   { "k": "total", "label": "قيمة الأوردر", "type": "num", "money": true }
   ]
  },
+ "attendance": { "enabled": false },
+ "payments": { "enabled": true, "label": "الدفعات" },
+ "sales": { "enabled": false },
+ "stock": { "enabled": false },
  "seed": {
   "records": [
-   {
-    "name": "لوز محمص",
-    "kind": "لوز",
-    "price": 420,
-    "cost": 340,
-    "qty": 18,
-    "min": 5,
-    "img": "i1.jpg",
-    "weight": "٥٠٠ جم",
-    "roast": "محمص مملح",
-    "kilo": 840,
-    "fresh": "يناير",
-    "expiry": 6,
-    "wholesale": 357
-   },
-   {
-    "name": "فستق حلبي",
-    "kind": "فستق",
-    "price": 620,
-    "cost": 520,
-    "qty": 10,
-    "min": 4,
-    "img": "i2.jpg",
-    "weight": "كيلو",
-    "roast": "محمص سادة",
-    "kilo": 780,
-    "fresh": "يناير",
-    "expiry": 6,
-    "wholesale": 527
-   },
-   {
-    "name": "زبيب أحمر",
-    "kind": "زبيب",
-    "price": 260,
-    "cost": 190,
-    "qty": 22,
-    "min": 6,
-    "img": "i3.jpg",
-    "weight": "٢٥٠ جم",
-    "roast": "محمر بالعسل",
-    "kilo": 960,
-    "fresh": "ديسمبر",
-    "expiry": 4,
-    "wholesale": 221
-   },
-   {
-    "name": "كاجو",
-    "kind": "كاجو",
-    "price": 560,
-    "cost": 460,
-    "qty": 14,
-    "min": 5,
-    "img": "i4.jpg",
-    "weight": "٥٠٠ جم",
-    "roast": "نيء",
-    "kilo": 700,
-    "fresh": "يناير",
-    "expiry": 8,
-    "wholesale": 476
-   },
-   {
-    "name": "مكسرات مشكلة",
-    "kind": "مشكل",
-    "price": 480,
-    "cost": 390,
-    "qty": 16,
-    "min": 5,
-    "img": "i5.jpg",
-    "weight": "كيلو",
-    "roast": "محمص مملح",
-    "kilo": 650,
-    "fresh": "يناير",
-    "expiry": 6,
-    "wholesale": 408
-   }
+   { "name": "شريف سمير", "phone": "01011223344", "plate": "س ط ص ٤٢٨١", "km": 84000, "service": "صيانة دورية وفلتر زيت", "total": 1850 },
+   { "name": "سيد صلاح", "phone": "01122334455", "plate": "أ ب ج ١١٩٢", "km": 132500, "service": "تيل فرامل أمامي", "total": 2400 },
+   { "name": "منى رضا", "phone": "01233445566", "plate": "ر ن م ٧٧٣٤", "km": 61000, "service": "تكييف مش بيبرد", "total": 950 },
+   { "name": "هبة رمضان", "phone": "01099887766", "plate": "م ك ل ٣٣٥٥", "km": 158000, "service": "سمكرة ودهان رفرف", "total": 6500 },
+   { "name": "أحمد الشريف", "phone": "01155667788", "plate": "ص ع د ٩٩٢١", "km": 40500, "service": "بطارية جديدة", "total": 2600 }
   ],
-  "sales": [
-   {
-    "r": 0,
-    "qty": 2,
-    "daysAgo": 1
-   },
-   {
-    "r": 2,
-    "qty": 3,
-    "daysAgo": 2
-   },
-   {
-    "r": 3,
-    "qty": 1,
-    "daysAgo": 3
-   }
+  "payments": [
+   { "r": 0, "amount": 1000, "daysAgo": 2, "note": "دفعة على الحساب" },
+   { "r": 3, "amount": 3000, "daysAgo": 1, "note": "دفعة من التأمين" }
   ],
-  "payments": [],
+  "sales": [],
   "att": [],
   "mods": {
-   "orders": [
-    {
-     "cname": "منى رشدي",
-     "cphone": "01011223344",
-     "items": "لوز ١ كيلو + كاجو نص",
-     "status": "اتجهز",
-     "price": 700,
-     "daysAgo": 0
-    },
-    {
-     "cname": "شركة النور",
-     "cphone": "01122334455",
-     "items": "مكسرات مشكلة ٣ كيلو",
-     "status": "جديد",
-     "price": 1440,
-     "daysAgo": 0
-    },
-    {
-     "cname": "هشام فتحي",
-     "cphone": "01233445566",
-     "items": "فستق كيلو",
-     "status": "اتسلّم",
-     "price": 620,
-     "daysAgo": 2
-    }
+   "jobs": [
+    { "r": 0, "device": "تويوتا كورولا ٢٠١٩", "unitId": "#1", "issue": "صيانة دورية", "tech": "أسطى محمد", "price": 1850, "dueIn": 0, "status": "شغال", "daysAgo": 1 },
+    { "r": 1, "device": "هيونداي إلنترا ٢٠٢١", "unitId": "#2", "issue": "تيل فرامل", "tech": "أسطى سامي", "price": 2400, "dueIn": 1, "status": "جديد", "daysAgo": 0 },
+    { "r": 2, "device": "نيسان صني ٢٠١٨", "unitId": "#3", "issue": "شحن فريون", "tech": "أسطى وليد", "price": 950, "dueIn": 2, "status": "مستني قطع", "daysAgo": 2 },
+    { "r": 4, "device": "فيات تيبو ٢٠٢٠", "unitId": "#4", "issue": "بطارية", "tech": "أسطى محمد", "price": 2600, "status": "اتسلّم", "deliveredAgo": 1, "warrantyDays": 180, "daysAgo": 4 }
    ],
-   "purchases": [
-    {
-     "name": "توريد لوز وكاجو",
-     "qty": 20,
-     "cost": 340,
-     "status": "وصل",
-     "daysAgo": 1
-    }
+   "units": [
+    { "customerId": "#0", "brand": "تويوتا", "model": "كورولا", "serial": "JT-88231", "btu": "٢٠١٩", "gasType": "بنزين", "installDate": "2019-06-12", "warrantyYears": 3 },
+    { "customerId": "#1", "brand": "هيونداي", "model": "إلنترا", "serial": "HY-55210", "btu": "٢٠٢١", "gasType": "بنزين", "installDate": "2021-05-02", "warrantyYears": 3 },
+    { "customerId": "#2", "brand": "نيسان", "model": "صني", "serial": "NS-11902", "btu": "٢٠١٨", "gasType": "بنزين", "installDate": "2018-07-20", "warrantyYears": 3 },
+    { "customerId": "#3", "brand": "فيات", "model": "تيبو", "serial": "FI-77410", "btu": "٢٠٢٠", "gasType": "بنزين", "installDate": "2020-02-11", "warrantyYears": 3 }
    ],
-   "suppliers": [
-    {
-     "name": "ياميش رمضان",
-     "phone": "01099887766"
-    },
-    {
-     "name": "الشرق للمكسرات",
-     "phone": "01155667788"
-    }
+   "contracts": [
+    { "r": 0, "every": 6, "nextIn": 5, "price": 1200, "visits": 2 },
+    { "r": 2, "every": 12, "nextIn": 18, "price": 900, "visits": 1 }
    ],
-   "stocktake": [
-    {
-     "name": "جرد يناير",
-     "items": 5,
-     "diff": 0,
-     "daysAgo": 3
-    }
+   "parts": [
+    { "name": "فلتر زيت", "qty": 24, "min": 8, "cost": 120, "price": 220, "supplier": "مورد قطع الأمانة" },
+    { "name": "تيل فرامل أمامي", "qty": 6, "min": 4, "cost": 900, "price": 1400, "supplier": "مورد قطع الأمانة" },
+    { "name": "بطارية ٧٠ أمبير", "qty": 3, "min": 3, "cost": 1900, "price": 2600, "supplier": "البطاريات الحديثة" },
+    { "name": "شحنة فريون R134", "qty": 10, "min": 4, "cost": 180, "price": 320, "supplier": "الخليج للتكييف" },
+    { "name": "طقم بوجيهات", "qty": 12, "min": 5, "cost": 260, "price": 420, "supplier": "مورد قطع الأمانة" }
    ],
-   "mixes": [
-    {
-     "name": "خلطة الأمانة",
-     "price": 480,
-     "mix": "لوز · كاجو · بندق · فستق"
-    },
-    {
-     "name": "خلطة المكسرات المشكلة",
-     "price": 420,
-     "mix": "فول سوداني · لوز · بندق"
-    },
-    {
-     "name": "خلطة الهدايا",
-     "price": 560,
-     "mix": "كاجو · فستق · لوز مقشر"
-    },
-    {
-     "name": "خلطة طاقة",
-     "price": 390,
-     "mix": "لوز · زبيب · عين جمل"
-    }
+   "appts": [
+    { "r": 1, "dateIn": 0, "time": "10:00", "service": "تركيب تيل", "status": "مؤكد" },
+    { "r": 2, "dateIn": 0, "time": "13:30", "service": "فحص تكييف", "status": "مؤكد" },
+    { "r": 3, "dateIn": 2, "time": "09:30", "service": "دخول سمكرة", "status": "مؤكد" }
+   ],
+   "staff": [
+    { "name": "أسطى محمد", "phone": "01099887766", "role": "ميكانيكا", "pct": 15 },
+    { "name": "أسطى سامي", "phone": "01155667788", "role": "فرامل وعفشة", "pct": 15 },
+    { "name": "أسطى وليد", "phone": "01233445566", "role": "تكييف وكهرباء", "pct": 12 },
+    { "name": "أسطى رجب", "phone": "01000223344", "role": "سمكرة ودهان", "pct": 18 }
    ]
   }
  },
  "mods": [
   {
-   "k": "orders",
-   "t": "flow",
-   "label": "طلبات",
-   "short": "طلبات",
-   "one": "طلب",
+   "k": "jobs",
+   "t": "job",
+   "label": "أوامر الشغل",
+   "one": "أمر شغل",
    "icon": "job",
    "kpi": "open",
-   "kpiLabel": "طلبات مفتوحة",
-   "statuses": [
-    "جديد",
-    "اتجهز",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "g"
-   ],
+   "kpiLabel": "أمر مفتوح",
+   "statuses": ["جديد", "شغال", "مستني قطع", "جاهز", "اتسلّم"],
+   "chips": ["n", "y", "b", "b", "g"],
+   "warrantyDays": 180,
    "fields": [
-    {
-     "k": "unitId",
-     "label": "العميل",
-     "type": "ref"
-    },
-    {
-     "k": "note",
-     "label": "الأصناف",
-     "type": "text"
-    },
-    {
-     "k": "weight",
-     "label": "الوزن المطلوب",
-     "type": "text"
-    },
-    {
-     "k": "pack",
-     "label": "نوع العبوة",
-     "type": "select",
-     "options": [
-      "كيس",
-      "برطمان",
-      "علبة هدية"
-     ]
-    }
+    { "k": "unitId", "label": "العربية", "type": "ref", "mod": "units" },
+    { "k": "km", "label": "العداد عند الدخول", "type": "num" }
    ],
-   "deviceLabel": "الطلب",
-   "wa": "أهلاً {name}، طلب {device} حالته: {status}. القيمة {price}. — {shop}",
+   "deviceLabel": "العربية والموديل",
+   "wa": "أهلاً {name}، عربيتك {device} في الورشة حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}",
    "quick": [
-    {
-     "label": "تعبئة علبة هدية",
-     "price": 60,
-     "issue": "علبة هدية"
-    },
-    {
-     "label": "تقطيع/تحميص زيادة",
-     "price": 40,
-     "issue": "تحميص زيادة"
-    }
+    { "label": "صيانة دورية", "price": 950, "issue": "صيانة دورية وفلتر زيت" },
+    { "label": "تيل فرامل", "price": 1400, "issue": "تيل فرامل" },
+    { "label": "فحص تكييف", "price": 300, "issue": "فحص تكييف" },
+    { "label": "بطارية", "price": 2600, "issue": "بطارية جديدة" }
    ]
   },
   {
-   "k": "mixes",
+   "k": "units",
+   "t": "asset",
+   "label": "عربيات العملاء",
+   "one": "عربية",
+   "icon": "asset",
+   "title": "brand",
+   "fields": [
+    { "k": "customerId", "label": "العميل", "type": "ref", "mod": "orders" },
+    { "k": "brand", "label": "الماركة", "type": "text" },
+    { "k": "model", "label": "الموديل", "type": "text" },
+    { "k": "serial", "label": "رقم الشاسيه", "type": "text" },
+    { "k": "btu", "label": "سنة الصنع", "type": "text" },
+    { "k": "gasType", "label": "نوع الوقود", "type": "text" },
+    { "k": "installDate", "label": "تاريخ الشراء", "type": "date" },
+    { "k": "warrantyYears", "label": "سنوات الضمان", "type": "num" }
+   ]
+  },
+  {
+   "k": "parts",
    "t": "part",
-   "label": "الخلطات",
-   "short": "خلطات",
-   "one": "خلطة",
-   "title": "name",
-   "price": "price",
-   "priceLabel": "سعر الكيلو",
-   "nav": true,
-   "fields": [
-    {
-     "k": "name",
-     "label": "اسم الخلطة",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "price",
-     "label": "سعر الكيلو",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "mix",
-     "label": "المكونات",
-     "type": "text"
-    }
-   ]
+   "label": "قطع الغيار",
+   "one": "قطعة",
+   "icon": "part",
+   "kpi": "value",
+   "kpiLabel": "قيمة قطع الغيار"
   },
   {
-   "k": "purchases",
-   "t": "flow",
-   "label": "التوريد",
-   "short": "توريد",
-   "one": "توريد",
-   "icon": "box",
-   "statuses": [
-    "مطلوب",
-    "وصل",
-    "مدفوع"
-   ],
-   "chips": [
-    "n",
-    "b",
-    "g"
-   ]
+   "k": "contracts",
+   "t": "contract",
+   "label": "عقود الصيانة",
+   "one": "عقد",
+   "icon": "contract",
+   "kpi": "urgent",
+   "kpiLabel": "عقود مستحقة",
+   "every": 6
   },
   {
-   "k": "suppliers",
-   "t": "list",
-   "label": "الموردين",
-   "short": "موردين",
-   "one": "مورد",
-   "title": "name",
-   "fields": [
-    {
-     "k": "name",
-     "label": "المورد",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    }
-   ]
+   "k": "appts",
+   "t": "appt",
+   "label": "مواعيد الدخول",
+   "one": "ميعاد",
+   "icon": "appt"
   },
   {
-   "k": "stocktake",
-   "t": "list",
-   "label": "جرد",
-   "short": "جرد",
-   "one": "جرد",
-   "title": "name"
+   "k": "staff",
+   "t": "staff",
+   "label": "الفنيين",
+   "one": "فني",
+   "icon": "staff"
   }
  ],
- "tabs": [
-  "orders",
-  "purchases"
- ]
+ "tabs": ["jobs", "units", "parts"]
 };
