@@ -174,21 +174,31 @@ function prettyCode(v) {
 /* أرقام عربية في النصوص الحرة — مع ترك أي رقم ملتصق بحرف لاتيني (كود منتج) زي ما هو */
 function arNumText(v) {
   var t = String(v == null ? '' : v), out = '', i = 0;
+  function isTok(c) { return /[A-Za-z0-9\-_.\/]/.test(c); }
   while (i < t.length) {
     var ch = t.charAt(i);
     if (ch >= '0' && ch <= '9') {
       var j = i;
       while (j < t.length && ((t.charAt(j) >= '0' && t.charAt(j) <= '9') || (t.charAt(j) === '.' && t.charAt(j + 1) >= '0' && t.charAt(j + 1) <= '9'))) j++;
-      var before = i > 0 ? t.charAt(i - 1) : '', after = t.charAt(j) || '';
-      var isCode = (/[A-Za-z]/.test(before) && /[A-Za-z]/.test(before)) || /[A-Za-z]/.test(before) || /[A-Za-z]/.test(after);
+      /* الكلمة كلها: لو فيها أي حرف لاتيني تبقى كود منتج (B-221 · R410 · 5W-30 · A52) ومسّيهاش */
+      var a = i; while (a > 0 && isTok(t.charAt(a - 1))) a--;
+      var b = j; while (b < t.length && isTok(t.charAt(b))) b++;
+      var tok = t.slice(a, b);
       var run = t.slice(i, j);
-      if (!isCode) { var o = ''; for (var k = 0; k < run.length; k++) { var c = run.charAt(k); o += (c >= '0' && c <= '9') ? '٠١٢٣٤٥٦٧٨٩'.charAt(+c) : c; } run = o; }
+      if (!/[A-Za-z]/.test(tok)) {
+        var o = '';
+        for (var k = 0; k < run.length; k++) { var c = run.charAt(k); o += (c >= '0' && c <= '9') ? '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+c) : c; }
+        run = o;
+      }
       out += run; i = j;
     } else { out += ch; i++; }
   }
-  return out;
+  /* كود فيه حروف لاتينية وأرقام عربية مع بعض (5W-٣٠) ← نرجّع أرقامه لاتيني عشان الكود يبقى شكل واحد */
+  return out.replace(/[A-Za-z0-9\u0660-\u0669\-_.\/]+/g, function (tok) {
+    if (!/[A-Za-z]/.test(tok) || !/[\u0660-\u0669]/.test(tok)) return tok;
+    return tok.replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
+  });
 }
-
 function money(v) {
   /* الجنيه مش بيتقسم بالقرش في واجهة محل — بنعرض أعداد صحيحة */
   var n = Math.round(num(v));

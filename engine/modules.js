@@ -170,7 +170,13 @@ function customerMod() {
 }
 
 /* ---------- الاسم اللي بيتعرض في القوائم ---------- */
-function rowTitle(m, r) { return mtitle(m, r); }
+function arText(v) {
+  var t = String(v == null ? '' : v);
+  try { if (typeof prettyCode === 'function') t = prettyCode(t); } catch (e) { }
+  try { if (typeof arNumText === 'function') t = arNumText(t); } catch (e) { }
+  return t;
+}
+function rowTitle(m, r) { return arText(mtitle(m, r)); }
 /* حرف الأفاتار: أول حرف من اسم العميل المرتبط، مش من كلمة عامة زي «اشتراك»
    (كان «ا» بيبان «١» في كل صف). */
 function avatarOf(m, r) {
@@ -202,7 +208,8 @@ function rowSub(m, r, isList) {
     var sv = String(r[m.sub]);
     /* التقنيع للأرقام اللي شكلها موبايل بس — مش لأي رقم في النص */
     var isPhone = /(^|\D)(01\d{9}|\u0660\u0661[\u0660-\u0669]{9})(\D|$)/.test(sv);
-    parts.push(isList && isPhone && typeof maskVal === 'function' ? maskVal(sv) : (typeof prettyCode === 'function' ? prettyCode(sv) : sv));
+    if (isPhone) parts.push(isList && typeof maskVal === 'function' ? maskVal(sv) : sv);
+    else parts.push(arText(sv));
   }
   (m.fields || []).forEach(function (f) {
     if (parts.length >= 2) return;
@@ -222,7 +229,8 @@ function rowSub(m, r, isList) {
         if (r[k] !== undefined && r[k] !== '' && num(r[k])) {
           var lab = '';
           (m.fields || []).forEach(function (f) { if (f.k === k) lab = f.label || ''; });
-          parts.push((lab || k) + ' ' + money(r[k]));
+          var KL = { price: 'سعر', cost: 'تكلفة', amount: 'المبلغ', total: 'الإجمالي', fee: 'رسوم', paid: 'مدفوع', due: 'متبقي' };
+          parts.push((lab || KL[k] || k) + ' ' + money(r[k]));
         }
       });
     }
@@ -236,7 +244,8 @@ function rowSub(m, r, isList) {
       var v = r[f.k];
       if (v === undefined || v === null || v === '') return;
       if (f.type === 'num' || f.type === 'money') parts.push((f.label ? f.label + ' ' : '') + fmtNum(v));
-      else parts.push(String(v));
+      else if (f.type === 'date') parts.push(typeof prettyDate === 'function' ? prettyDate(String(v).slice(0, 10)) : String(v));
+      else parts.push(arText(v));
       shown++;
     });
   }
@@ -576,12 +585,12 @@ function jobPrintHTML(m, id) {
   var rows = mfields(m).filter(function (f) { return f.type !== 'status' && f.type !== 'ref' && f.type !== 'items' && f.k !== priceK && f.k !== 'parts'; }).map(function (f) {
     var v = r[f.k];
     if (v == null || v === '') return '';
-    return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(f.money ? money(v) : (f.type === 'date' ? fullDate(v) : String(v))) + '</span></div>';
+    return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(f.money ? money(v) : (f.type === 'date' ? fullDate(v) : arText(v))) + '</span></div>';
   }).join('');
   var itemsHTML = '<table class="tbl"><thead><tr><th>#</th><th>البند</th><th class="n">كمية</th><th class="n">سعر</th><th class="n">إجمالي</th></tr></thead><tbody>' +
     (labor > 0 ? '<tr><td>1</td><td>' + esc(mtitle(m, r)) + '</td><td class="n">1</td><td class="n">' + money(labor) + '</td><td class="n">' + money(labor) + '</td></tr>' : '') +
     parts.map(function (x, i) {
-      return '<tr><td>' + (labor > 0 ? i + 2 : i + 1) + '</td><td>' + esc(x.name) + '</td><td class="n">' + arNum(x.qty) + '</td><td class="n">' + money(x.price) + '</td><td class="n">' + money(num(x.price) * num(x.qty)) + '</td></tr>';
+      return '<tr><td>' + (labor > 0 ? i + 2 : i + 1) + '</td><td>' + esc(arText(x.name)) + '</td><td class="n">' + arNum(x.qty) + '</td><td class="n">' + money(x.price) + '</td><td class="n">' + money(num(x.price) * num(x.qty)) + '</td></tr>';
     }).join('') + '</tbody></table>';
   return '<div class="receipt"><h2>' + esc(s.name || D().name) + '</h2>' +
     '<div>' + esc(s.address || '') + (s.phone ? ' · ' + esc(s.phone) : '') + '</div><hr>' +
@@ -747,7 +756,7 @@ function viewModRec(m, id) {
   if (Array.isArray(r.parts) && r.parts.length) {
     h += '<div class="sec"><div class="sec-head"><h2>القطع المستخدمة</h2><span class="hint">' + arNum(r.parts.length) + '</span></div><div class="card tight">' +
       r.parts.map(function (x) {
-        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.name) + '</div><div class="l-sub">' + arNum(x.qty) + ' × ' + money(x.price) + ' · ' + esc(prettyDate(x.at)) + '</div></div><span class="mono">' + money(num(x.price) * num(x.qty)) + '</span></div>';
+        return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(arText(x.name)) + '</div><div class="l-sub">' + arNum(x.qty) + ' × ' + money(x.price) + ' · ' + esc(prettyDate(x.at)) + '</div></div><span class="mono">' + money(num(x.price) * num(x.qty)) + '</span></div>';
       }).join('') + '</div></div>';
   }
   /* روابط: سجلات موديولات تانية بتشاور على ده */

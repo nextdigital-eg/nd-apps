@@ -56,7 +56,7 @@
     if (!(p > 0) && !(c > 0) && !(q > 0)) return '';
     var marg = (p > 0 && c > 0) ? Math.round(((p - c) / p) * 100) : null;
     var bits = [];
-    if (marg !== null) bits.push('هامش الربح ' + marg + '%');
+    if (marg !== null) bits.push('هامش الربح ' + (typeof arNum === 'function' ? arNum(marg) : marg) + '%');
     if (c > 0 && q > 0) bits.push('رأس المال ' + money(q * c));
     var d = (typeof expOf === 'function') ? expOf(r) : null;
     if (d !== null && d >= 0 && d <= 60 && q > 0) bits.push('خسارة متوقعة ' + money(q * c));
