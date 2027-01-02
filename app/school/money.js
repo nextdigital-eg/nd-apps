@@ -330,6 +330,7 @@ function renderParentMoney() {
     });
   });
   h += '</div></div>';
+  $('#view').innerHTML = h;
   return h;
 }
 
@@ -349,7 +350,7 @@ function invoiceSheet(invId) {
   var inv = invById(invId); if (!inv) return;
   var s = stu(inv.studentId), st = invStatus(inv);
   var pays = invPayments(invId);
-  var h = '<h3>' + esc(inv.no) + ' — ' + esc(s.name) + '</h3>'
+  var h = '<h3>فاتورة ' + esc(inv.no) + ' — ' + esc(s.name) + '</h3>'
     + '<div class="note">' + esc(cls(inv.classId).name) + ' · تاريخ ' + dateAr(inv.date) + ' · استحقاق ' + dateAr(inv.dueDate)
     + ' · <span class="tag ' + st.cls + '">' + st.label + '</span></div>'
     + '<div class="stat-grid" style="margin:12px 0">'
@@ -396,7 +397,7 @@ function collectSheet(invId) {
       + students.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('')
       + '</select></div>';
   } else {
-    h += '<div class="note">' + esc(stu(inv.studentId).name) + ' — ' + esc(inv.no) + ' · الباقي ' + money(invRemaining(inv)) + '</div>';
+    h += '<div class="note">' + esc(stu(inv.studentId).name) + ' — فاتورة ' + esc(inv.no) + ' · الباقي ' + money(invRemaining(inv)) + '</div>';
   }
   h += '<div class="two"><div class="field"><label>المبلغ</label><input id="c-amt" inputmode="decimal" value="' + (inv ? invRemaining(inv) : '') + '"></div>'
     + '<div class="field"><label>التاريخ</label><input id="c-date" type="date" value="' + todayISO() + '"></div></div>'
@@ -417,7 +418,7 @@ function collectSheet(invId) {
       targetInv = open[0];
     }
     if (amount > invRemaining(targetInv) + 0.5) { toast('المبلغ أكبر من الباقي (' + money(invRemaining(targetInv)) + ')', true); return; }
-    var no = 'REC-' + String(1001 + (DB.payments || []).length);
+    var no = 'ق-' + String(1001 + (DB.payments || []).length);
     DB.payments.push({
       id: uid('pay'), no: no, invoiceId: targetInv.id, studentId: targetInv.studentId,
       date: $('#c-date').value || todayISO(), amount: amount,
@@ -449,7 +450,7 @@ function newInvoiceSheet() {
     var sid = $('#n-stu').value;
     var invN = (DB.invoices || []).length + 1;
     var inv = {
-      id: uid('inv'), no: 'INV-2027-' + String(1000 + invN), studentId: sid, classId: stu(sid).classId,
+      id: uid('inv'), no: 'ف-' + String(1001 + invN), studentId: sid, classId: stu(sid).classId,
       date: $('#n-date').value, dueDate: $('#n-due').value, term: 'term2',
       items: [{ desc: $('#n-desc').value.trim() || 'مصروفات', amount: amount }], total: amount
     };
@@ -483,7 +484,7 @@ function newExpenseSheet() {
   $('#e-save').onclick = function () {
     var amount = num($('#e-amt').value);
     if (!amount || amount <= 0) { toast('اكتب مبلغ صحيح', true); return; }
-    var no = 'EXP-' + String(1001 + (DB.expenses || []).length);
+    var no = 'ص-' + String(1001 + (DB.expenses || []).length);
     DB.expenses.push({
       id: uid('exp'), no: no, date: $('#e-date').value || todayISO(),
       category: $('#e-cat').value, desc: $('#e-desc').value.trim() || $('#e-cat').value,

@@ -123,7 +123,7 @@ function seedMoney(students, classes) {
   var rnd = _rnd(77001122);
   var accounts = [
     { id: 'acc-cash', name: 'خزينة المدرسة', type: 'خزينة', opening: 45000 },
-    { id: 'acc-bank', name: 'بنك مصر — الحساب الجاري', type: 'بنك', opening: 185000, number: '1002345678' },
+    { id: 'acc-bank', name: 'بنك مصر — الحساب الجاري', type: 'بنك', opening: 420000, number: '1002345678' },
     { id: 'acc-rev', name: 'إيرادات المصروفات الدراسية', type: 'إيراد', ledger: true },
     { id: 'acc-exp', name: 'مصروفات التشغيل', type: 'مصروف', ledger: true }
   ];
@@ -133,7 +133,7 @@ function seedMoney(students, classes) {
   students.forEach(function (st, i) {
     var total = st.classId === 'c51' ? 5200 : 4500;
     var invId = 'inv-' + (++invN);
-    var no = 'INV-2027-' + String(1000 + invN);
+    var no = 'ف-' + String(1001 + invN);
     invoices.push({
       id: invId, no: no, studentId: st.id, classId: st.classId,
       date: '2026-09-05', dueDate: '2026-09-20', term: 'term1',
@@ -155,14 +155,14 @@ function seedMoney(students, classes) {
       var amount = Math.round(total * paidRatio / 50) * 50;
       var first = Math.min(amount, p1);
       payments.push({
-        id: 'pay-' + (++payN), no: 'REC-' + String(1000 + payN), invoiceId: invId, studentId: st.id,
+        id: 'pay-' + (++payN), no: 'ق-' + String(1001 + payN), invoiceId: invId, studentId: st.id,
         date: '2026-09-' + String(10 + (i % 15)).padStart(2, '0'),
         amount: first, method: methods[i % methods.length],
         accountId: i % 3 === 0 ? 'acc-bank' : 'acc-cash', note: 'القسط الأول'
       });
       if (amount > first) {
         payments.push({
-          id: 'pay-' + (++payN), no: 'REC-' + String(1000 + payN), invoiceId: invId, studentId: st.id,
+          id: 'pay-' + (++payN), no: 'ق-' + String(1001 + payN), invoiceId: invId, studentId: st.id,
           date: '2026-11-' + String(8 + (i % 18)).padStart(2, '0'),
           amount: amount - first, method: methods[(i + 2) % methods.length],
           accountId: i % 4 === 0 ? 'acc-bank' : 'acc-cash', note: 'القسط التاني'
@@ -188,7 +188,7 @@ function seedMoney(students, classes) {
     ['2026-12-29', 'مرتبات', 'مرتبات شهر ديسمبر — 9 موظفين', 64000, 'acc-bank']
   ];
   expSeed.forEach(function (e, i) {
-    expenses.push({ id: 'exp-' + (i + 1), no: 'EXP-' + String(1001 + i), date: e[0], category: e[1], desc: e[2], amount: e[3], accountId: e[4] });
+    expenses.push({ id: 'exp-' + (i + 1), no: 'ص-' + String(1001 + i), date: e[0], category: e[1], desc: e[2], amount: e[3], accountId: e[4] });
   });
 
   /* اشتراكات — الطبقة اللي هتركب عليها الأكاديمية والدفع */
