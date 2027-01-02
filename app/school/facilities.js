@@ -119,7 +119,7 @@ function facClinic() {
     h += '<div class="list-row wrap" style="cursor:default"><span class="av">' + esc(initials(s.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(s.name) + ' — ' + esc(v.complaint) + '</span>'
       + '<span class="sub">' + esc(cls(s.classId).name) + ' · ' + fullDateAr(v.date) + ' · ' + esc(v.action) + '</span>'
-      + (v.temp ? '<span class="sub">حرارة ' + ar(v.temp) + ' · ' + esc(v.nurse || '') + '</span>' : '') + '</span>'
+      + (v.temp ? '<span class="sub">حرارة ' + ar(String(v.temp).replace('.', '٫')) + ' · ' + esc(v.nurse || '') + '</span>' : '') + '</span>'
       + (v.follow ? '<span class="tag warn">متابعة</span>' : '<span class="tag ok">خرج</span>') + '</div>';
   });
   h += '</div></div>';
