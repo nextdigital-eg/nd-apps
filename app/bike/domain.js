@@ -3,7 +3,7 @@ window.DOMAIN = {
   cats: [
     { k: 'sport', label: 'موتوسيكلات', img: '../../assets/cat/bike/sport.jpg' },
     { k: 'scooter', label: 'سكوتر', img: '../../assets/cat/bike/scooter.jpg' },
-    { k: 'helmet', label: 'خوذ', img: '../../assets/cat/bike/helmet.jpg' },
+    { k: 'helmet', label: 'خوذات', img: '../../assets/cat/bike/helmet.jpg' },
     { k: 'parts', label: 'قطع غيار', img: '../../assets/cat/bike/parts.jpg' },
     { k: 'repair', label: 'صيانة', img: '../../assets/cat/bike/repair.jpg' }
   ],
