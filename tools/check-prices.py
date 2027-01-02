@@ -8,7 +8,7 @@
 الاستخدام:
   python3 tools/check-prices.py        # بيرجع ١ لو فيه مشكلة
 """
-import re, sys, glob, os, urllib.parse
+import re, sys, glob, os, urllib.parse, json
 
 NUM = r'[\d\u0660-\u0669]+'
 JENIH = '\u062c\u0646\u064a\u0647'
@@ -19,6 +19,35 @@ def decode(raw):
         return urllib.parse.unquote(raw.replace('%%', '%'))
     except Exception:
         return raw
+
+APP_PRICE = 350   # السعر المعتمد — القرار النهائي
+
+def check_source():
+    """prices.js نفسه: لازم السعر المعتمد ٣٥٠ لكل تطبيق."""
+    bad = []
+    src = open('prices.js', encoding='utf-8').read()
+    m = re.search(r'"def"\s*:\s*(\d+)', src)
+    if not m:
+        return [(0, 'مفيش سعر افتراضي في prices.js', '')]
+    if int(m.group(1)) != APP_PRICE:
+        bad.append((0, 'السعر الافتراضي في prices.js مش %d' % APP_PRICE, m.group(0)))
+    m2 = re.search(r'"apps"\s*:\s*\{(.*?)\}', src, re.S)
+    if m2:
+        for slug, val in re.findall(r'"([^"]+)"\s*:\s*(\d+)', m2.group(1)):
+            if int(val) != APP_PRICE:
+                bad.append((0, 'سعر مختلف لتطبيق %s' % slug, val))
+    return bad
+
+def check_trial(fn, days):
+    """أيام التجربة في الصفحة لازم تطابق اللي في المحرك."""
+    bad = []
+    ar = str(days).translate(str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'))
+    for ln, line in enumerate(open(fn, encoding='utf-8'), 1):
+        for num in re.findall(r'([\d\u0660-\u0669]+)\s*\u0623\u064a\u0627\u0645', line):
+            n = num.translate(str.maketrans('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669', '0123456789'))
+            if n != str(days) and n != ar:
+                bad.append((ln, 'أيام التجربة في الصفحة %s والمحرك %d' % (num, days), line.strip()[:80]))
+    return bad
 
 def check_file(fn):
     bad = []
@@ -43,6 +72,14 @@ def check_file(fn):
 def main():
     files = sorted(glob.glob('app-*.html')) + [f for f in FILES if os.path.exists(f)]
     hits = 0
+    lic = open('engine/license.js', encoding='utf-8').read()
+    m = re.search(r'LIC_TRIAL_DAYS\s*=\s*(\d+)', lic)
+    days = int(m.group(1)) if m else 7
+    for ln, why, txt in check_source():
+        print('prices.js:%d: %s — %s' % (ln, why, txt)); hits += 1
+    for fn in sorted(glob.glob('app-*.html')):
+        for ln, why, txt in check_trial(fn, days):
+            print('%s:%d: %s — %s' % (fn, ln, why, txt)); hits += 1
     for fn in files:
         for ln, why, txt in check_file(fn):
             print('%s:%d: %s — %s' % (fn, ln, why, txt))
