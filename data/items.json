@@ -25,12 +25,12 @@
      "img": "assets/food/market/oil.jpg"
     },
     {
-     "name": "مكرونة 400 جم",
+     "name": "مكرونة ٤٠٠ جم",
      "price": 18,
      "img": "assets/food/market/pasta.jpg"
     },
     {
-     "name": "شاي 250 جم",
+     "name": "شاي ٢٥٠ جم",
      "price": 65,
      "img": "assets/food/market/tea.jpg"
     },
@@ -40,7 +40,7 @@
      "img": "assets/food/market/milk.jpg"
     },
     {
-     "name": "جبنة بيضاء 500 جم",
+     "name": "جبنة بيضاء ٥٠٠ جم",
      "price": 75,
      "img": "assets/food/market/cheese.jpg"
     },
@@ -60,13 +60,13 @@
      "img": "assets/food/market/lentils.jpg"
     },
     {
-     "name": "مياه معدنية 1.5 لتر",
+     "name": "مياه معدنية ١.٥ لتر",
      "price": 9,
      "img": "assets/food/market/water.jpg"
     },
     {
-     "name": "صلصة طماطم 320 جم",
-     "price": 22,
+     "name": "طماطم طازة كيلو",
+     "price": 15,
      "img": "assets/food/market/tomato.jpg"
     }
    ]
