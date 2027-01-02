@@ -91,7 +91,7 @@
 
     <div class="cat-search">
     <input id="q" type="search" placeholder="دوّر على نشاطك… مثال: صيدلية" aria-label="بحث في التطبيقات">
-    <p class="note" id="cnt">76 تطبيق</p>
+    <p class="note" id="cnt">تطبيق</p>
     <p class="plat-hint" id="platHint"></p>
   </div>
 
@@ -691,6 +691,18 @@ if(chips)chips.addEventListener('click',function(e){
   try{history.replaceState(null,'',state.sec==='all'?location.pathname:'?sec='+state.sec);}catch(err){}
 });
 (function(){var s=new URLSearchParams(location.search).get('sec'); if(s){state.sec=s; catApply();}})();
+/* الأرقام من مصدر واحد: عدد الكروت في الصفحة نفسها — مفيش رقم مكتوب بالإيد */
+(function(){
+  var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});};
+  var total=document.querySelectorAll('.cat-card').length;
+  var plats=document.querySelectorAll('.plat-card').length;
+  var pc=document.querySelector('.plat-count'); if(pc) pc.textContent=ar(plats);
+  var ps=document.querySelector('.plat-sub');
+  if(ps) ps.textContent=ar(plats)+' منصات متخصصة، كل واحدة على صفحتها بسعرها — مش من ضمن الـ'+ar(total)+' تطبيق اللي تحت.';
+  var c=document.getElementById('cnt'); if(c && !state.v && state.sec==='all') c.textContent=ar(total)+' تطبيق';
+  document.querySelectorAll('[data-cat-total]').forEach(function(el){el.textContent=ar(total);});
+  document.querySelectorAll('[data-plat-total]').forEach(function(el){el.textContent=ar(plats);});
+})();
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f1281e1968d4a9c8e4446b94b0acb60"}'></script><!-- End Cloudflare Web Analytics -->
