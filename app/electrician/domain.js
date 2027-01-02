@@ -1,6 +1,6 @@
 window.DOMAIN = {
  "slug": "electrician",
- "name": "Omnex Electrician",
+ "name": "كهربائي برو",
  "demoName": "كهرباء الأمانة",
  "sub": "كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة",
  "brand": "#ca8a04",
