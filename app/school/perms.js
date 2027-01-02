@@ -39,7 +39,7 @@ function defaultPerms() {
     admin: mk(all, allActs),
     accountant: mk(['home', 'money', 'hr', 'settings'], ['money.collect', 'money.expense', 'money.close', 'hr.payroll']),
     registrar: mk(['home', 'students', 'control', 'bus', 'fac'], ['fac.issue']),
-    teacher: mk(['home', 'students', 'control', 'results', 'academy', 'videos'], ['hr.attend', 'control.marks', 'control.certs']),
+    teacher: mk(['home', 'students', 'control', 'results', 'academy', 'videos', 'hr'], ['hr.attend', 'control.marks', 'control.certs']),
     parent: mk(['home', 'results', 'money'], [])
   };
 }
@@ -47,6 +47,8 @@ function defaultPerms() {
 function permsOf(r) {
   DB.perms = DB.perms || defaultPerms();
   if (!DB.perms[r]) DB.perms[r] = defaultPerms()[r] || { tabs: ['home'] };
+  /* المدرس بيشوف شاشة الموظفين عشان حضوره وكشف مرتبه بس */
+  if (r === 'teacher' && DB.perms[r].tabs.indexOf('hr') < 0) DB.perms[r].tabs.push('hr');
   /* الإعدادات فيها تبديل الدور، فبتفضل مفتوحة للكل — التعديل جواها بصلاحية */
   if (DB.perms[r].tabs.indexOf('settings') < 0) DB.perms[r].tabs.push('settings');
   return DB.perms[r];
