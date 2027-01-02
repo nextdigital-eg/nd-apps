@@ -255,22 +255,26 @@ window.DOMAIN = {
    {
     "name": "فلاير ١٠٠٠ نسخة",
     "price": 650,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/flyer.webp"
    },
    {
     "name": "بروشور مطوي",
     "price": 900,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/brochure.webp"
    },
    {
     "name": "لافتة رول أب",
     "price": 1300,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/rollup.webp"
    },
    {
     "name": "استيكر شيت",
     "price": 300,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/sticker.webp"
    }
   ]
  },
@@ -507,22 +511,26 @@ window.DOMAIN = {
    {
     "name": "فلاير ١٠٠٠ نسخة",
     "price": 650,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/flyer.webp"
    },
    {
     "name": "بروشور مطوي",
     "price": 900,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/brochure.webp"
    },
    {
     "name": "لافتة رول أب",
     "price": 1300,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/rollup.webp"
    },
    {
     "name": "استيكر شيت",
     "price": 300,
-    "on": true
+    "on": true,
+    "img": "../../assets/food/printing/sticker.webp"
    }
   ]
 };
