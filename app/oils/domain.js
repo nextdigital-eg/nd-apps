@@ -1,14 +1,6 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/oils.jpg',
-  cats: [
-    { k: 'oil', label: 'زيوت وإضافات', img: '../../assets/cat/oils/oil.jpg' },
-    { k: 'change', label: 'تغيير زيت', img: '../../assets/cat/oils/change.jpg' },
-    { k: 'filters', label: 'فلاتر', img: '../../assets/cat/oils/filters.jpg' },
-    { k: 'express', label: 'خدمة سريعة', img: '../../assets/cat/oils/express.jpg' },
-    { k: 'supply', label: 'توريد', img: '../../assets/cat/oils/supply.jpg' },
-  ],
  "slug": "oils",
- "name": "زيوت برو",
+ "name": "Omnex Oils",
  "demoName": "زيوت الأمانة",
  "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
  "brand": "#b45309",
@@ -77,6 +69,48 @@ window.DOMAIN = {
     "k": "min",
     "label": "الحد الأدنى",
     "type": "num"
+   },
+   {
+    "k": "oiltype",
+    "label": "نوع الزيت",
+    "type": "select",
+    "options": [
+     "تخليقي كامل",
+     "نصف تخليقي",
+     "معدني"
+    ]
+   },
+   {
+    "k": "api",
+    "label": "التصنيف (API)",
+    "type": "text"
+   },
+   {
+    "k": "volume",
+    "label": "سعة العبوة",
+    "type": "select",
+    "options": [
+     "١ لتر",
+     "٤ لتر",
+     "٥ لتر",
+     "برميل ٢٠ لتر"
+    ]
+   },
+   {
+    "k": "usefor",
+    "label": "الاستخدام",
+    "type": "select",
+    "options": [
+     "موتور",
+     "فتيس",
+     "فرامل",
+     "هيدروليك"
+    ]
+   },
+   {
+    "k": "km",
+    "label": "يكفي كم كيلومتر",
+    "type": "num"
    }
   ]
  },
@@ -90,7 +124,12 @@ window.DOMAIN = {
     "cost": 1150,
     "qty": 18,
     "min": 5,
-    "img": "i1.jpg"
+    "img": "i1.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN",
+    "volume": "٥ لتر",
+    "usefor": "موتور",
+    "km": 10000
    },
    {
     "name": "زيت شل هيليكس — ٤ لتر",
@@ -100,7 +139,12 @@ window.DOMAIN = {
     "cost": 760,
     "qty": 24,
     "min": 6,
-    "img": "i2.jpg"
+    "img": "i2.jpg",
+    "oiltype": "نصف تخليقي",
+    "api": "SL",
+    "volume": "٤ لتر",
+    "usefor": "موتور",
+    "km": 7000
    },
    {
     "name": "زيت توتال — ٤ لتر",
@@ -110,7 +154,12 @@ window.DOMAIN = {
     "cost": 880,
     "qty": 12,
     "min": 4,
-    "img": "i3.jpg"
+    "img": "i3.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "SN Plus",
+    "volume": "١ لتر",
+    "usefor": "موتور",
+    "km": 10000
    },
    {
     "name": "فلتر زيت كورولا",
@@ -120,7 +169,12 @@ window.DOMAIN = {
     "cost": 120,
     "qty": 40,
     "min": 10,
-    "img": "i4.jpg"
+    "img": "i4.jpg",
+    "oiltype": "معدني",
+    "api": "SF",
+    "volume": "برميل ٢٠ لتر",
+    "usefor": "موتور",
+    "km": 5000
    },
    {
     "name": "فلتر هواء إلنترا",
@@ -130,7 +184,12 @@ window.DOMAIN = {
     "cost": 170,
     "qty": 22,
     "min": 8,
-    "img": "i5.jpg"
+    "img": "i5.jpg",
+    "oiltype": "تخليقي كامل",
+    "api": "ATF",
+    "volume": "١ لتر",
+    "usefor": "فتيس",
+    "km": 60000
    }
   ],
   "sales": [
@@ -208,6 +267,38 @@ window.DOMAIN = {
      "diff": 0,
      "daysAgo": 3
     }
+   ],
+   "procs": [
+    {
+     "name": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "unit": "عربية"
+    },
+    {
+     "name": "باقة زيت + فلتر",
+     "price": 620,
+     "unit": "عربية"
+    },
+    {
+     "name": "فلتر زيت أصلي",
+     "price": 180,
+     "unit": "فلتر"
+    },
+    {
+     "name": "تغيير زيت فتيس",
+     "price": 600,
+     "unit": "عربية"
+    },
+    {
+     "name": "تغيير زيت فرامل",
+     "price": 250,
+     "unit": "عربية"
+    },
+    {
+     "name": "مصنعية تغيير زيت",
+     "price": 80,
+     "unit": "عربية"
+    }
    ]
   }
  },
@@ -247,11 +338,78 @@ window.DOMAIN = {
      "k": "note",
      "label": "الشغل",
      "type": "text"
+    },
+    {
+     "k": "plate",
+     "label": "رقم اللوحة",
+     "type": "text"
+    },
+    {
+     "k": "km",
+     "label": "عداد الكيلومتر",
+     "type": "num"
+    },
+    {
+     "k": "nextkm",
+     "label": "التغيير القادم عند (كم)",
+     "type": "num"
     }
    ],
    "deviceLabel": "العربية",
    "wa": "أهلاً {name}، أمر تغيير زيت {device} حالته: {status}. القيمة {price}. — {shop}",
-   "short": "تغيير زيت"
+   "short": "تغيير زيت",
+   "quick": [
+    {
+     "label": "باقة تغيير زيت ٥ لتر",
+     "price": 450,
+     "issue": "باقة تغيير زيت"
+    },
+    {
+     "label": "فلتر زيت",
+     "price": 180,
+     "issue": "فلتر زيت"
+    },
+    {
+     "label": "تغيير زيت فتيس",
+     "price": 600,
+     "issue": "زيت فتيس"
+    },
+    {
+     "label": "تغيير زيت فرامل",
+     "price": 250,
+     "issue": "زيت فرامل"
+    }
+   ]
+  },
+  {
+   "k": "procs",
+   "t": "part",
+   "label": "الباقات والأسعار",
+   "short": "باقات",
+   "one": "باقة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
+   "nav": true,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الخدمة",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "price",
+     "label": "السعر",
+     "type": "num",
+     "money": true
+    },
+    {
+     "k": "unit",
+     "label": "الوحدة",
+     "type": "text"
+    }
+   ]
   },
   {
    "k": "purchases",
