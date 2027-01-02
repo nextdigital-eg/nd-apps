@@ -1,94 +1,86 @@
 window.DOMAIN = {
- "slug": "kiosk",
- "name": "كشك برو",
- "demoName": "عربية أبو خليل",
- "sub": "كشك برو — منيو سريع وكاشير ومخزون لعربية الأكل",
- "brand": "#dc2626",
- "brandDark": "#b91c1c",
- "brandSoft": "#fee2e2",
- "hero": "../../assets/sectors/kiosk/hero.jpg",
+ "slug": "accountant",
+ "name": "محاسب برو",
+ "demoName": "مكتب النور للمحاسبة",
+ "sub": "عملاء واشتراكات وإقرارات ومستندات",
+ "brand": "#334155",
+ "brandDark": "#1e293b",
+ "brandSoft": "#e2e8f0",
+ "hero": "../../assets/sectors/accounting/hero.jpg",
  "units": {
-  "one": "صنف",
-  "two": "صنفين",
-  "many": "أصناف"
+  "one": "عميل",
+  "two": "عميلين",
+  "many": "عملاء"
  },
  "record": {
-  "key": "items",
-  "label": "المنيو",
-  "one": "صنف",
+  "key": "clients",
+  "label": "العملاء",
+  "one": "عميل",
   "title": "name",
-  "sub": "cat",
+  "sub": "kind",
   "fields": [
    {
     "k": "name",
-    "label": "اسم الصنف",
+    "label": "اسم العميل",
     "type": "text",
     "req": true
    },
    {
-    "k": "cat",
-    "label": "القسم",
+    "k": "phone",
+    "label": "الموبايل",
+    "type": "tel"
+   },
+   {
+    "k": "kind",
+    "label": "النوع",
     "type": "select",
     "options": [
-     "ساندوتشات",
-     "مشروبات",
-     "سناكس",
-     "حلويات",
-     "كومبو"
+     "فردي",
+     "شركة",
+     "شركة صغيرة",
+     "مؤسسة"
     ]
    },
    {
-    "k": "price",
-    "label": "سعر البيع",
+    "k": "fee",
+    "label": "الاشتراك الشهري",
     "type": "num",
     "money": true
    },
    {
-    "k": "cost",
-    "label": "سعر التكلفة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "qty",
-    "label": "الكمية المتاحة",
-    "type": "num"
-   },
-   {
-    "k": "min",
-    "label": "الحد الأدنى",
-    "type": "num"
-   },
-   {
-    "k": "unit",
-    "label": "الوحدة",
-    "type": "select",
-    "options": [
-     "قطعة",
-     "علبة",
-     "كيس",
-     "كوب"
-    ]
-   },
-   {
-    "k": "expiry",
-    "label": "الصلاحية",
+    "k": "tax",
+    "label": "الرقم الضريبي",
     "type": "text"
    },
    {
-    "k": "whole",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
+    "k": "notes",
+    "label": "ملاحظات",
+    "type": "text"
    },
    {
-    "k": "best",
-    "label": "الأكثر مبيعًا",
+    "k": "activity",
+    "label": "النشاط",
+    "type": "text"
+   },
+   {
+    "k": "taxfile",
+    "label": "رقم الملف الضريبي",
+    "type": "text"
+   },
+   {
+    "k": "period",
+    "label": "دورة الإقرار",
     "type": "select",
     "options": [
-     "لا",
-     "نعم"
+     "شهري",
+     "ربع سنوي",
+     "سنوي"
     ]
+   },
+   {
+    "k": "started",
+    "label": "بداية التعامل",
+    "type": "text"
    }
   ]
  },
@@ -97,516 +89,462 @@ window.DOMAIN = {
  },
  "payments": {
   "enabled": true,
-  "label": "الدفعات"
+  "label": "التحصيل"
  },
  "sales": {
-  "enabled": true
+  "enabled": false
  },
  "stock": {
-  "enabled": true,
-  "qty": "qty",
-  "price": "price",
-  "cost": "cost",
-  "min": "min"
+  "enabled": false
  },
  "seed": {
   "records": [
    {
-    "name": "ساندوتش فول",
-    "cat": "ساندوتشات",
-    "price": 15,
-    "cost": 7,
-    "qty": 60,
-    "min": 20,
-    "unit": "قطعة",
-    "expiry": "١٠ يناير",
-    "whole": 13,
-    "best": "نعم"
+    "name": "شركة النور للتجارة",
+    "phone": "01011223344",
+    "kind": "شركة",
+    "fee": 3500,
+    "tax": "٥٤٢-١١٩-٨٨٧",
+    "activity": "مطعم",
+    "taxfile": "٤٥٦-١٢٣",
+    "period": "شهري",
+    "started": "يناير ٢٠٢٥"
    },
    {
-    "name": "ساندوتش طعمية",
-    "cat": "ساندوتشات",
-    "price": 15,
-    "cost": 7,
-    "qty": 50,
-    "min": 20,
-    "unit": "علبة",
-    "expiry": "١٥ مارس",
-    "whole": 13,
-    "best": "نعم"
+    "name": "مطعم الأصيل",
+    "phone": "01122334455",
+    "kind": "شركة صغيرة",
+    "fee": 2200,
+    "tax": "٤٤١-٧٧٢-٣٣٠",
+    "activity": "مقاولات",
+    "taxfile": "٧٨٩-٤٥٦",
+    "period": "ربع سنوي",
+    "started": "مارس ٢٠٢٤"
    },
    {
-    "name": "ساندوتش كبدة",
-    "cat": "ساندوتشات",
-    "price": 35,
-    "cost": 20,
-    "qty": 25,
-    "min": 10,
-    "unit": "كيس",
-    "expiry": "٢٠ فبراير",
-    "whole": 30,
-    "best": "نعم"
+    "name": "أ. محمود رضا",
+    "phone": "01233445566",
+    "kind": "فردي",
+    "fee": 900,
+    "tax": "",
+    "activity": "تجارة إلكترونية",
+    "taxfile": "٣٢١-٩٨٧",
+    "period": "شهري",
+    "started": "أغسطس ٢٠٢٥"
    },
    {
-    "name": "ساندوتش سجق",
-    "cat": "ساندوتشات",
-    "price": 40,
-    "cost": 24,
-    "qty": 20,
-    "min": 8,
-    "unit": "كوب",
-    "expiry": "٥ يناير",
-    "whole": 34,
-    "best": "لا"
+    "name": "عيادة د. سلمى",
+    "phone": "01099887766",
+    "kind": "مؤسسة",
+    "fee": 2800,
+    "tax": "٧٧١-٣٣٨-١٢٢",
+    "activity": "عيادة",
+    "taxfile": "٦٥٤-٣٢١",
+    "period": "سنوي",
+    "started": "مايو ٢٠٢٣"
    },
    {
-    "name": "شاي",
-    "cat": "مشروبات",
-    "price": 10,
-    "cost": 3,
-    "qty": 200,
-    "min": 50,
-    "unit": "قطعة",
-    "expiry": "١٠ يناير",
-    "whole": 8,
-    "best": "لا"
+    "name": "ورشة الأمانة",
+    "phone": "01155667788",
+    "kind": "شركة صغيرة",
+    "fee": 1800,
+    "tax": "",
+    "activity": "مطعم",
+    "taxfile": "٤٥٦-١٢٣",
+    "period": "شهري",
+    "started": "يناير ٢٠٢٥"
    },
    {
-    "name": "قهوة تركي",
-    "cat": "مشروبات",
-    "price": 20,
-    "cost": 7,
-    "qty": 150,
-    "min": 40,
-    "unit": "علبة",
-    "expiry": "١٥ مارس",
-    "whole": 17,
-    "best": "لا"
-   },
-   {
-    "name": "مياه صغيرة",
-    "cat": "مشروبات",
-    "price": 10,
-    "cost": 5,
-    "qty": 48,
-    "min": 24,
-    "unit": "كيس",
-    "expiry": "٢٠ فبراير",
-    "whole": 8,
-    "best": "لا"
-   },
-   {
-    "name": "بيبسي كانز",
-    "cat": "مشروبات",
-    "price": 20,
-    "cost": 13,
-    "qty": 30,
-    "min": 12,
-    "unit": "كوب",
-    "expiry": "٥ يناير",
-    "whole": 17,
-    "best": "لا"
-   },
-   {
-    "name": "شيبسي",
-    "cat": "سناكس",
-    "price": 15,
-    "cost": 9,
-    "qty": 40,
-    "min": 15,
-    "unit": "قطعة",
-    "expiry": "١٠ يناير",
-    "whole": 13,
-    "best": "لا"
-   },
-   {
-    "name": "بسكويت",
-    "cat": "حلويات",
-    "price": 10,
-    "cost": 5,
-    "qty": 35,
-    "min": 12,
-    "unit": "علبة",
-    "expiry": "١٥ مارس",
-    "whole": 8,
-    "best": "لا"
-   },
-   {
-    "name": "كومبو فطار (فول + شاي)",
-    "cat": "كومبو",
-    "price": 22,
-    "cost": 10,
-    "qty": 40,
-    "min": 10,
-    "unit": "كيس",
-    "expiry": "٢٠ فبراير",
-    "whole": 19,
-    "best": "لا"
+    "name": "شركة دلتا للمقاولات",
+    "phone": "01277889900",
+    "kind": "شركة",
+    "fee": 5000,
+    "tax": "٢٢٣-٩٩١-٥٥٤",
+    "activity": "مقاولات",
+    "taxfile": "٧٨٩-٤٥٦",
+    "period": "ربع سنوي",
+    "started": "مارس ٢٠٢٤"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 200,
-    "daysAgo": 1,
-    "note": "دفعة على الحساب"
-   }
-  ],
-  "sales": [
+    "amount": 3500,
+    "daysAgo": 3,
+    "note": "اشتراك يناير"
+   },
    {
-    "r": 0,
-    "qty": 12,
-    "pay": "cash",
-    "daysAgo": 0
+    "r": 3,
+    "amount": 2800,
+    "daysAgo": 1,
+    "note": "اشتراك يناير"
    },
    {
     "r": 1,
-    "qty": 9,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 4,
-    "qty": 22,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 2,
-    "qty": 6,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 7,
-    "qty": 8,
-    "pay": "cash",
-    "daysAgo": 1
-   },
-   {
-    "r": 8,
-    "qty": 11,
-    "pay": "cash",
-    "daysAgo": 1
-   },
-   {
-    "r": 10,
-    "qty": 7,
-    "pay": "cash",
-    "daysAgo": 1
+    "amount": 1500,
+    "daysAgo": 5,
+    "note": "دفعة جزئية"
    }
   ],
+  "sales": [],
   "att": [],
   "mods": {
-   "combos": [
+   "subs": [
     {
-     "name": "كومبو فطار",
-     "items": "فول + شاي",
-     "price": 22,
-     "save": 3
+     "cname": "شركة النور للتجارة",
+     "cphone": "01011223344",
+     "plan": "اشتراك شهري",
+     "price": 3500,
+     "everyMonths": 1,
+     "inDays": 4,
+     "visits": 0
     },
     {
-     "name": "كومبو غدا",
-     "items": "سجق + بيبسي",
-     "price": 55,
-     "save": 5
+     "cname": "مطعم الأصيل",
+     "cphone": "01122334455",
+     "plan": "اشتراك شهري",
+     "price": 2200,
+     "everyMonths": 1,
+     "inDays": 9,
+     "visits": 0
     },
     {
-     "name": "كومبو سناكس",
-     "items": "شيبسي + مياه",
-     "price": 22,
-     "save": 3
+     "cname": "عيادة د. سلمى",
+     "cphone": "01099887766",
+     "plan": "اشتراك شهري",
+     "price": 2800,
+     "everyMonths": 1,
+     "inDays": -3,
+     "visits": 0
+    },
+    {
+     "cname": "شركة دلتا للمقاولات",
+     "cphone": "01277889900",
+     "plan": "اشتراك ربع سنوي",
+     "price": 15000,
+     "everyMonths": 3,
+     "inDays": 20,
+     "visits": 0
     }
    ],
-   "suppliers": [
+   "declarations": [
     {
-     "name": "مخبز الجوار",
-     "phone": "01000223344",
-     "kind": "عيش",
-     "terms": "يومي"
-    },
-    {
-     "name": "توزيع المشروبات",
-     "phone": "01111334455",
-     "kind": "مياه وكانز",
-     "terms": "أسبوع"
-    },
-    {
-     "name": "مورد السناكس",
-     "phone": "01222445566",
-     "kind": "شيبسي وبسكويت",
-     "terms": "كاش"
-    }
-   ],
-   "expenses": [
-    {
-     "name": "غاز",
-     "note": "أنبوبة",
-     "price": 180,
+     "name": "شركة النور للتجارة",
+     "phone": "01011223344",
+     "kind": "إقرار ضريبة القيمة المضافة",
+     "due": "2027-01-15",
+     "price": 800,
+     "status": "شغال",
      "daysAgo": 2
     },
     {
-     "name": "عيش",
-     "note": "١٠٠ رغيف",
-     "price": 150,
+     "name": "مطعم الأصيل",
+     "phone": "01122334455",
+     "kind": "إقرار كسب عمل",
+     "due": "2027-01-20",
+     "price": 600,
+     "status": "جديد",
      "daysAgo": 0
     },
     {
-     "name": "كهرباء العربية",
-     "note": "عداد",
-     "price": 220,
+     "name": "شركة دلتا للمقاولات",
+     "phone": "01277889900",
+     "kind": "إقرار ضريبة دخل",
+     "due": "2027-01-31",
+     "price": 1500,
+     "status": "جديد",
+     "daysAgo": 1
+    },
+    {
+     "name": "عيادة د. سلمى",
+     "phone": "01099887766",
+     "kind": "إقرار قيمة مضافة",
+     "due": "2026-12-31",
+     "price": 700,
+     "status": "اتقدم",
      "daysAgo": 5
     }
    ],
-   "best": [
+   "tasks": [
     {
-     "name": "ساندوتش فول",
-     "sold": 48,
-     "day": "النهاردة"
+     "name": "مراجعة دفاتر ديسمبر",
+     "who": "أ. سامي",
+     "due": "2027-01-10",
+     "status": "شغال",
+     "daysAgo": 1
     },
     {
-     "name": "شاي",
-     "sold": 36,
-     "day": "النهاردة"
+     "name": "تسوية بنك شركة النور",
+     "who": "أ. هدى",
+     "due": "2027-01-08",
+     "status": "جديد",
+     "daysAgo": 0
     },
     {
-     "name": "شيبس",
-     "sold": 22,
-     "day": "النهاردة"
+     "name": "إعداد قوائم مالية ٢٠٢٦",
+     "who": "أ. سامي",
+     "due": "2027-02-15",
+     "status": "جديد",
+     "daysAgo": 0
+    },
+    {
+     "name": "تسليم مستندات مطعم الأصيل",
+     "who": "أ. هدى",
+     "due": "2027-01-06",
+     "status": "خلص",
+     "daysAgo": 3
     }
    ],
-   "shifts": [
+   "docs": [
     {
-     "name": "وردية الصبح",
-     "start": "7 ص",
-     "end": "3 م",
-     "sales": 1850,
-     "diff": 0
+     "name": "فواتير مشتريات ديسمبر",
+     "client": "شركة النور للتجارة",
+     "status": "ناقص",
+     "daysAgo": 2
     },
     {
-     "name": "وردية المسا",
-     "start": "3 م",
-     "end": "11 م",
-     "sales": 2400,
-     "diff": -15
+     "name": "كشف حساب بنكي",
+     "client": "مطعم الأصيل",
+     "status": "وصل",
+     "daysAgo": 1
+    },
+    {
+     "name": "عقود إيجار",
+     "client": "عيادة د. سلمى",
+     "status": "وصل",
+     "daysAgo": 4
+    },
+    {
+     "name": "إيصالات مرتبات",
+     "client": "ورشة الأمانة",
+     "status": "ناقص",
+     "daysAgo": 1
     }
    ],
-   "stocktake": [
+   "appts": [
     {
-     "name": "ساندوتش فول",
-     "system": 60,
-     "counted": 58,
-     "note": "٢ تالف"
+     "r": 0,
+     "dateIn": 0,
+     "time": "11:00",
+     "service": "مراجعة شهرية",
+     "status": "مؤكد"
     },
     {
-     "name": "شيبس",
-     "system": 40,
-     "counted": 40,
-     "note": "مطابق"
+     "r": 3,
+     "dateIn": 1,
+     "time": "16:00",
+     "service": "توقيع إقرار",
+     "status": "مؤكد"
+    }
+   ],
+   "services": [
+    {
+     "name": "مسك دفاتر شهري",
+     "price": 2500,
+     "unit": "شهر"
     },
     {
-     "name": "مياه",
-     "system": 24,
-     "counted": 22,
-     "note": "٢ مستهلك"
+     "name": "إقرار ضريبة قيمة مضافة",
+     "price": 800,
+     "unit": "إقرار"
+    },
+    {
+     "name": "مراجعة سنوية",
+     "price": 12000,
+     "unit": "سنة"
+    },
+    {
+     "name": "تأسيس شركة",
+     "price": 6000,
+     "unit": "ملف"
+    },
+    {
+     "name": "استشارة محاسبية",
+     "price": 500,
+     "unit": "ساعة"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "combos",
-   "t": "part",
-   "label": "الكومبو",
-   "one": "كومبو",
-   "title": "name",
-   "price": "price",
-   "priceLabel": "سعر الكومبو",
-   "nav": true,
+   "k": "subs",
+   "t": "recur",
+   "label": "الاشتراكات الشهرية",
+   "one": "اشتراك",
    "home": true,
-   "homeTitle": "كومبو جاهز",
+   "homeTitle": "اشتراكات مستحقة",
+   "soonDays": 10,
    "fields": [
     {
-     "k": "name",
-     "label": "اسم الكومبو",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "items",
-     "label": "بيتكوّن من"
-    },
-    {
-     "k": "price",
-     "label": "السعر",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "save",
-     "label": "توفير للعميل",
-     "type": "num"
+     "k": "plan",
+     "label": "نوع الاشتراك",
+     "type": "select",
+     "options": [
+      "اشتراك شهري",
+      "اشتراك ربع سنوي",
+      "اشتراك سنوي"
+     ]
     }
    ],
-   "short": "كومبو"
+   "priceLabel": "قيمة الاشتراك",
+   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}",
+   "short": "اشتراكات"
   },
   {
-   "k": "suppliers",
-   "t": "list",
-   "label": "الموردين",
-   "one": "مورد",
-   "customer": false,
+   "k": "declarations",
+   "t": "flow",
+   "label": "الإقرارات والمواعيد",
+   "one": "إقرار",
+   "home": true,
+   "homeTitle": "إقرارات قربت",
+   "cust": true,
+   "hint": "كل إقرار بموعده النهائي قبل ما يتأخر",
+   "statuses": [
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "اتقدم",
+     "label": "اتقدم",
+     "tone": "done"
+    },
+    {
+     "k": "متأخر",
+     "label": "متأخر",
+     "tone": "noshow"
+    }
+   ],
    "fields": [
-    {
-     "k": "name",
-     "label": "اسم المورد",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    },
     {
      "k": "kind",
-     "label": "التوريد"
+     "label": "نوع الإقرار",
+     "type": "select",
+     "options": [
+      "ضريبة دخل",
+      "ضريبة قيمة مضافة",
+      "تأمينات اجتماعية",
+      "إقرار سنوي",
+      "إقرار شهري"
+     ]
     },
     {
-     "k": "terms",
-     "label": "السداد"
+     "k": "due",
+     "label": "آخر ميعاد",
+     "type": "date"
     }
    ],
-   "nav": false,
-   "short": "موردين"
+   "priceLabel": "أتعاب الإقرار",
+   "wa": "أهلاً {name}، إقرار {kind} ميعاده {due} وحالته {status}. — {shop}",
+   "short": "إقرارات"
   },
   {
-   "k": "expenses",
-   "t": "list",
-   "label": "مصاريف يومية",
-   "one": "مصروف",
+   "k": "tasks",
+   "t": "flow",
+   "label": "مهام المكتب",
+   "one": "مهمة",
+   "home": true,
+   "homeTitle": "مهام مفتوحة",
    "customer": false,
+   "statuses": [
+    {
+     "k": "جديد",
+     "label": "جديد",
+     "tone": "new"
+    },
+    {
+     "k": "شغال",
+     "label": "شغال",
+     "tone": "active"
+    },
+    {
+     "k": "خلص",
+     "label": "خلص",
+     "tone": "done"
+    }
+   ],
    "fields": [
     {
-     "k": "name",
-     "label": "المصروف",
-     "type": "text",
-     "req": true
+     "k": "who",
+     "label": "المسؤول"
     },
     {
-     "k": "note",
-     "label": "ملاحظة"
-    },
-    {
-     "k": "price",
-     "label": "المبلغ",
-     "type": "num",
-     "money": true
+     "k": "due",
+     "label": "الميعاد",
+     "type": "date"
     }
    ],
    "nav": false,
-   "short": "مصاريف"
+   "short": "مهام"
   },
   {
-   "k": "best",
+   "k": "docs",
    "t": "list",
-   "label": "الأكثر مبيعًا",
-   "one": "صنف",
-   "nav": false,
+   "label": "المستندات",
+   "one": "مستند",
+   "customer": false,
+   "hint": "اللي وصل واللي لسه ناقص من كل عميل",
    "fields": [
     {
      "k": "name",
-     "label": "الصنف",
+     "label": "المستند",
      "type": "text",
      "req": true
     },
     {
-     "k": "sold",
-     "label": "اتبيع (قطعة)",
-     "type": "num"
+     "k": "client",
+     "label": "العميل"
     },
     {
-     "k": "day",
-     "label": "اليوم",
-     "type": "text"
+     "k": "status",
+     "label": "الحالة",
+     "type": "select",
+     "options": [
+      "وصل",
+      "ناقص",
+      "مرفوض"
+     ]
     }
    ],
-   "short": "مبيعات"
+   "nav": false,
+   "short": "مستندات"
   },
   {
-   "k": "shifts",
-   "t": "list",
-   "label": "ورديات الكاشير",
-   "one": "وردية",
-   "nav": false,
+   "k": "appts",
+   "t": "sched",
+   "label": "المواعيد",
+   "one": "ميعاد",
    "fields": [
     {
-     "k": "name",
-     "label": "الوردية",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "start",
-     "label": "بداية",
-     "type": "text"
-    },
-    {
-     "k": "end",
-     "label": "نهاية",
-     "type": "text"
-    },
-    {
-     "k": "sales",
-     "label": "مبيعات",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "diff",
-     "label": "فرق الخزينة",
-     "type": "num",
-     "money": true
+     "k": "service",
+     "label": "الموضوع"
     }
    ],
-   "short": "ورديات"
+   "nav": false,
+   "short": "مواعيد"
   },
   {
-   "k": "stocktake",
-   "t": "list",
-   "label": "الجرد اليومي",
-   "one": "صنف",
+   "k": "services",
+   "t": "part",
+   "label": "الخدمات والأسعار",
+   "one": "خدمة",
+   "title": "name",
+   "price": "price",
+   "priceLabel": "السعر",
    "nav": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "الصنف",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "system",
-     "label": "في النظام",
-     "type": "num"
-    },
-    {
-     "k": "counted",
-     "label": "اللي اتعد",
-     "type": "num"
-    },
-    {
-     "k": "note",
-     "label": "ملاحظة",
-     "type": "text"
-    }
-   ],
-   "short": "جرد"
+   "short": "خدمات"
   }
  ],
  "tabs": [
-  "combos",
-  "suppliers",
-  "expenses"
- ],
- "sellTab": true
+  "subs",
+  "declarations",
+  "tasks"
+ ]
 };

@@ -1,27 +1,27 @@
 window.DOMAIN = {
- "slug": "petshop",
- "name": "بت شوب برو",
- "demoName": "بيت الحيوانات الأليفة",
- "sub": "بت شوب برو — منتجات وطعام ومواعيد تطعيم وتنظيف",
- "brand": "#c2410c",
- "brandDark": "#9a3412",
- "brandSoft": "#ffedd5",
- "hero": "../../assets/sectors/petshop/hero.jpg",
+ "slug": "gold",
+ "name": "دهب برو",
+ "demoName": "مجوهرات النيل",
+ "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل",
+ "brand": "#a16207",
+ "brandDark": "#854d0e",
+ "brandSoft": "#fef3c7",
+ "hero": "../../assets/sectors/gold/hero.jpg",
  "units": {
-  "one": "صنف",
-  "two": "صنفين",
-  "many": "أصناف"
+  "one": "قطعة",
+  "two": "قطعتين",
+  "many": "قطع"
  },
  "record": {
   "key": "items",
-  "label": "المنتجات",
-  "one": "منتج",
+  "label": "القطع",
+  "one": "قطعة",
   "title": "name",
-  "sub": "kind",
+  "sub": "karat",
   "fields": [
    {
     "k": "name",
-    "label": "اسم المنتج",
+    "label": "اسم القطعة",
     "type": "text",
     "req": true
    },
@@ -30,62 +30,79 @@ window.DOMAIN = {
     "label": "النوع",
     "type": "select",
     "options": [
-     "أكل جاف",
-     "أكل رطب",
-     "إكسسوار",
-     "أدوية",
-     "مستلزمات نظافة",
-     "لعب"
+     "خواتم",
+     "دبل",
+     "سلاسل",
+     "أساور",
+     "حلق",
+     "تعليقات",
+     "سبائك",
+     "أطقم"
     ]
    },
    {
+    "k": "karat",
+    "label": "العيار",
+    "type": "select",
+    "options": [
+     "٢٤",
+     "٢١",
+     "١٨",
+     "١٤"
+    ]
+   },
+   {
+    "k": "qty",
+    "label": "الوزن (جرام)",
+    "type": "num"
+   },
+   {
     "k": "price",
-    "label": "سعر البيع",
+    "label": "سعر الجرام بيع",
     "type": "num",
     "money": true
    },
    {
     "k": "cost",
-    "label": "سعر الشراء",
+    "label": "تكلفة الجرام",
     "type": "num",
     "money": true
    },
    {
-    "k": "qty",
-    "label": "الكمية",
-    "type": "num"
+    "k": "making",
+    "label": "مصنعية الجرام",
+    "type": "num",
+    "money": true
    },
    {
     "k": "min",
-    "label": "الحد الأدنى",
+    "label": "أقل وزن متاح",
     "type": "num"
    },
    {
-    "k": "exp",
-    "label": "تاريخ الانتهاء",
-    "type": "date"
+    "k": "weight",
+    "label": "الوزن (جرام)",
+    "type": "num"
    },
    {
-    "k": "weight",
-    "label": "الوزن/المقاس",
+    "k": "stones",
+    "label": "فصوص/أحجار",
     "type": "text"
    },
    {
-    "k": "whole",
-    "label": "سعر الجملة",
-    "type": "num",
-    "money": true
-   },
-   {
-    "k": "brandFree",
-    "label": "النوع الفرعي",
+    "k": "stamp",
+    "label": "مدموغ",
     "type": "select",
     "options": [
-     "كلاب",
-     "قطط",
-     "طيور",
-     "أسماك"
+     "مدموغ",
+     "غير مدموغ"
     ]
+   },
+   {
+    "k": "deposit",
+    "label": "العربون",
+    "type": "num",
+    "money": true
    }
   ]
  },
@@ -104,374 +121,465 @@ window.DOMAIN = {
   "qty": "qty",
   "price": "price",
   "cost": "cost",
-  "min": "min",
-  "exp": "exp"
+  "min": "min"
  },
  "seed": {
   "records": [
    {
-    "name": "أكل قطط جاف ١ كجم",
-    "kind": "أكل جاف",
-    "price": 220,
-    "cost": 165,
-    "qty": 24,
-    "min": 8,
-    "inDays": 400,
-    "weight": "١ كجم",
-    "whole": 187,
-    "brandFree": "كلاب"
+    "name": "خاتم زفاف كلاسيك",
+    "kind": "خواتم",
+    "karat": "١٨",
+    "qty": 4.2,
+    "price": 4350,
+    "cost": 3900,
+    "making": 250,
+    "min": 1,
+    "weight": 4.2,
+    "stones": "بدون",
+    "stamp": "غير مدموغ",
+    "deposit": 500
    },
    {
-    "name": "أكل كلاب جاف ٣ كجم",
-    "kind": "أكل جاف",
-    "price": 480,
-    "cost": 380,
-    "qty": 12,
-    "min": 5,
-    "inDays": 500,
-    "weight": "٤٠٠ جم",
-    "whole": 408,
-    "brandFree": "قطط"
-   },
-   {
-    "name": "أكل رطب قطط — علبة",
-    "kind": "أكل رطب",
-    "price": 45,
-    "cost": 32,
-    "qty": 60,
-    "min": 20,
-    "inDays": 300,
-    "weight": "٢ كجم",
-    "whole": 38,
-    "brandFree": "طيور"
-   },
-   {
-    "name": "رمل قطط ٥ كجم",
-    "kind": "مستلزمات نظافة",
-    "price": 130,
-    "cost": 95,
-    "qty": 18,
-    "min": 6,
-    "inDays": 700,
-    "weight": "٥ كجم",
-    "whole": 110,
-    "brandFree": "أسماك"
-   },
-   {
-    "name": "شامبو كلاب",
-    "kind": "مستلزمات نظافة",
-    "price": 160,
-    "cost": 110,
-    "qty": 9,
-    "min": 4,
-    "inDays": 600,
-    "weight": "١.٥ كجم",
-    "whole": 136,
-    "brandFree": "قطط"
-   },
-   {
-    "name": "طوق ضد البراغيث",
-    "kind": "أدوية",
-    "price": 95,
-    "cost": 60,
-    "qty": 15,
-    "min": 5,
-    "inDays": 500,
-    "weight": "١ كجم",
-    "whole": 81,
-    "brandFree": "كلاب"
-   },
-   {
-    "name": "لعبة كرة للقطط",
-    "kind": "لعب",
-    "price": 55,
-    "cost": 30,
-    "qty": 22,
-    "min": 8,
-    "inDays": 900,
-    "weight": "٤٠٠ جم",
-    "whole": 47,
-    "brandFree": "قطط"
-   },
-   {
-    "name": "قفص نقل صغير",
-    "kind": "إكسسوار",
-    "price": 350,
-    "cost": 250,
-    "qty": 4,
+    "name": "سلسلة إيطالي ٤٥ سم",
+    "kind": "سلاسل",
+    "karat": "٢١",
+    "qty": 12.5,
+    "price": 5050,
+    "cost": 4500,
+    "making": 180,
     "min": 2,
-    "inDays": 1200,
-    "weight": "٢ كجم",
-    "whole": 298,
-    "brandFree": "طيور"
+    "weight": 3.8,
+    "stones": "فص عقيق",
+    "stamp": "مدموغ",
+    "deposit": 0
+   },
+   {
+    "name": "أسورة كارتير مقلد",
+    "kind": "أساور",
+    "karat": "٢١",
+    "qty": 18,
+    "price": 5150,
+    "cost": 4600,
+    "making": 220,
+    "min": 3,
+    "weight": 12.5,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 1500
+   },
+   {
+    "name": "حلق دائري صغير",
+    "kind": "حلق",
+    "karat": "١٨",
+    "qty": 3.1,
+    "price": 4400,
+    "cost": 3950,
+    "making": 200,
+    "min": 1,
+    "weight": 6.0,
+    "stones": "زركون",
+    "stamp": "غير مدموغ",
+    "deposit": 0
+   },
+   {
+    "name": "دبلة عريضة",
+    "kind": "دبل",
+    "karat": "٢١",
+    "qty": 6,
+    "price": 4900,
+    "cost": 4400,
+    "making": 150,
+    "min": 1,
+    "weight": 2.4,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 300
+   },
+   {
+    "name": "سبيكة ٥٠ جرام",
+    "kind": "سبائك",
+    "karat": "٢٤",
+    "qty": 50,
+    "price": 5700,
+    "cost": 5450,
+    "making": 60,
+    "min": 5,
+    "weight": 4.2,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 500
+   },
+   {
+    "name": "طقم عروس كامل",
+    "kind": "أطقم",
+    "karat": "٢١",
+    "qty": 45,
+    "price": 5250,
+    "cost": 4650,
+    "making": 260,
+    "min": 5,
+    "weight": 3.8,
+    "stones": "فص عقيق",
+    "stamp": "غير مدموغ",
+    "deposit": 0
+   },
+   {
+    "name": "تعليقة حرف أول",
+    "kind": "تعليقات",
+    "karat": "١٨",
+    "qty": 1.8,
+    "price": 4500,
+    "cost": 4000,
+    "making": 300,
+    "min": 1,
+    "weight": 12.5,
+    "stones": "بدون",
+    "stamp": "مدموغ",
+    "deposit": 1500
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 300,
+    "amount": 5000,
     "daysAgo": 2,
     "note": "دفعة على الحساب"
    },
    {
-    "r": 1,
-    "amount": 200,
+    "r": 6,
+    "amount": 20000,
     "daysAgo": 1,
-    "note": "دفعة جزئية"
+    "note": "عربون طقم"
    }
   ],
   "sales": [
    {
     "r": 0,
-    "qty": 2,
-    "pay": "cash",
-    "daysAgo": 0
-   },
-   {
-    "r": 2,
-    "qty": 6,
+    "qty": 4.2,
     "pay": "cash",
     "daysAgo": 0
    },
    {
     "r": 3,
-    "qty": 1,
+    "qty": 3.1,
+    "pay": "cash",
+    "daysAgo": 0
+   },
+   {
+    "r": 5,
+    "qty": 10,
     "pay": "cash",
     "daysAgo": 1
    },
    {
     "r": 1,
-    "qty": 1,
+    "qty": 12.5,
     "pay": "credit",
     "daysAgo": 2
    },
    {
-    "r": 5,
-    "qty": 2,
+    "r": 7,
+    "qty": 1.8,
     "pay": "cash",
     "daysAgo": 3
    }
   ],
   "att": [],
   "mods": {
-   "appts": [
+   "buybacks": [
     {
-     "name": "منى عبد الرحمن",
+     "name": "سميرة عادل",
      "phone": "01011223344",
-     "pet": "لولو — قط",
-     "service": "حلاقة وتنظيف",
-     "dateIn": 0,
-     "time": "13:00",
-     "price": 250,
-     "status": "مؤكد"
+     "karat": "١٨",
+     "weight": 8.5,
+     "rate": 3900,
+     "price": 33150,
+     "status": "اتوزن",
+     "daysAgo": 1
     },
     {
      "name": "أحمد سمير",
      "phone": "01122334455",
-     "pet": "روكي — كلب",
-     "service": "حمام وتجفيف",
-     "dateIn": 0,
-     "time": "17:30",
-     "price": 320,
-     "status": "مؤكد"
+     "karat": "٢١",
+     "weight": 14.2,
+     "rate": 4550,
+     "price": 64610,
+     "status": "اتدفع",
+     "daysAgo": 2
     },
     {
-     "name": "سارة منير",
+     "name": "هدى مصطفى",
      "phone": "01233445566",
-     "pet": "مشمش — قط",
-     "service": "تطعيم ثلاثي",
-     "dateIn": 2,
-     "time": "12:00",
-     "price": 180,
-     "status": "مؤكد"
+     "karat": "١٨",
+     "weight": 5.4,
+     "rate": 3900,
+     "price": 21060,
+     "status": "مطلوب",
+     "daysAgo": 0
     }
    ],
-   "pets": [
+   "repairs": [
     {
-     "name": "لولو",
-     "kind": "قط",
-     "owner": "منى عبد الرحمن",
-     "phone": "01011223344",
-     "age": "٢ سنة",
-     "notes": "حساسية جلد"
+     "name": "نهى فتحي",
+     "phone": "01099887766",
+     "piece": "سلسلة مقطوعة",
+     "karat": "٢١",
+     "weight": 9.4,
+     "price": 350,
+     "status": "شغال",
+     "dueIn": 1,
+     "daysAgo": 1
     },
     {
-     "name": "روكي",
-     "kind": "كلب",
-     "owner": "أحمد سمير",
-     "phone": "01122334455",
-     "age": "٣ سنين",
-     "notes": ""
+     "name": "محمود رضا",
+     "phone": "01155667788",
+     "piece": "تكبير مقاس دبلة",
+     "karat": "١٨",
+     "weight": 6.2,
+     "price": 250,
+     "status": "جديد",
+     "dueIn": 2,
+     "daysAgo": 0
     },
     {
-     "name": "مشمش",
-     "kind": "قط",
-     "owner": "سارة منير",
-     "phone": "01233445566",
-     "age": "٨ شهور",
-     "notes": "لسه تطعيماته"
+     "name": "سارة إبراهيم",
+     "phone": "01277889900",
+     "piece": "تلميع وتنظيف طقم",
+     "karat": "٢١",
+     "weight": 45,
+     "price": 300,
+     "status": "اتسلم",
+     "dueIn": -1,
+     "daysAgo": 4
     }
    ],
-   "vaccines": [
+   "rates": [
     {
-     "cname": "سارة منير",
-     "cphone": "01233445566",
-     "pet": "مشمش",
-     "plan": "تطعيم ثلاثي",
-     "price": 180,
-     "everyMonths": 12,
-     "inDays": 2,
-     "visits": 0
+     "karat": "٢٤",
+     "price": 5700,
+     "note": "سعر البيع",
+     "daysAgo": 0
     },
     {
-     "cname": "منى عبد الرحمن",
-     "cphone": "01011223344",
-     "pet": "لولو",
-     "plan": "تطعيم سنوي",
-     "price": 220,
-     "everyMonths": 12,
-     "inDays": 25,
-     "visits": 0
+     "karat": "٢١",
+     "price": 5050,
+     "note": "سعر البيع",
+     "daysAgo": 0
+    },
+    {
+     "karat": "١٨",
+     "price": 4350,
+     "note": "سعر البيع",
+     "daysAgo": 0
+    },
+    {
+     "karat": "١٤",
+     "price": 3400,
+     "note": "سعر البيع",
+     "daysAgo": 0
     }
    ],
    "suppliers": [
     {
-     "name": "شركة أطعمة الحيوانات",
+     "name": "ورشة الحاج سيد",
      "phone": "01000223344",
-     "kind": "أكل جاف ورطب",
+     "kind": "تصنيع",
+     "terms": "كاش"
+    },
+    {
+     "name": "مسبك الإسكندرية",
+     "phone": "01111334455",
+     "kind": "سبائك",
      "terms": "أسبوع"
     },
     {
-     "name": "مستلزمات الرعاية",
-     "phone": "01111334455",
-     "kind": "شامبو وأدوية",
+     "name": "مورد الأحجار",
+     "phone": "01222445566",
+     "kind": "أحجار كريمة",
      "terms": "كاش"
     }
    ],
-   "rx": [
+   "staff": [
     {
-     "pet": "لولو",
-     "med": "مضاد حيوي",
-     "dose": "½ قرص مرتين",
-     "days": 5
+     "name": "محمد البيطار",
+     "phone": "01099887766",
+     "role": "بياع",
+     "pct": 2
     },
     {
-     "pet": "سيمبا",
-     "med": "قطرة عين",
-     "dose": "قطرة ٣ مرات",
-     "days": 7
+     "name": "إسلام صاغة",
+     "phone": "01155667788",
+     "role": "صايغ",
+     "pct": 10
     },
     {
-     "pet": "كوكو",
-     "med": "فيتامين",
-     "dose": "٥ نقط في الماء",
-     "days": 10
+     "name": "أستاذ فتحي",
+     "phone": "01233445566",
+     "role": "خبير كسر",
+     "pct": 1
+    }
+   ],
+   "exchange": [
+    {
+     "name": "أسورة قديمة",
+     "karat": "٢١",
+     "weight": 8.4,
+     "newpiece": "أسورة جديدة",
+     "diff": 1250
+    },
+    {
+     "name": "خاتم مستعمل",
+     "karat": "١٨",
+     "weight": 3.1,
+     "newpiece": "دبلة ١٨",
+     "diff": -300
+    },
+    {
+     "name": "سلسلة مكسورة",
+     "karat": "٢١",
+     "weight": 5.2,
+     "newpiece": "سلسلة ٢١",
+     "diff": 900
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "appts",
-   "t": "appt",
-   "label": "مواعيد الحلاقة",
-   "one": "ميعاد",
+   "k": "buybacks",
+   "t": "flow",
+   "label": "كسر وشراء",
+   "one": "عملية كسر",
+   "icon": "cash",
    "home": true,
-   "homeTitle": "مواعيد النهاردة",
+   "homeTitle": "كسر مستني الوزن",
    "cust": true,
-   "fields": [
+   "hint": "عميل جاي يبيع ذهب — وزن، عيار، وسعر الجرام",
+   "statuses": [
     {
-     "k": "pet",
-     "label": "الحيوان"
+     "k": "مطلوب",
+     "label": "مطلوب",
+     "tone": "new"
     },
     {
-     "k": "service",
-     "label": "الخدمة"
+     "k": "اتوزن",
+     "label": "اتوزن",
+     "tone": "active"
+    },
+    {
+     "k": "اتدفع",
+     "label": "اتدفع",
+     "tone": "done"
     }
    ],
-   "priceLabel": "سعر الخدمة",
-   "wa": "أهلاً {name}، ميعاد {pet} النهاردة {time} لـ {service}. — {shop}",
-   "short": "مواعيد"
-  },
-  {
-   "k": "pets",
-   "t": "list",
-   "label": "ملف الحيوانات",
-   "one": "حيوان",
-   "customer": false,
    "fields": [
     {
-     "k": "name",
-     "label": "اسم الحيوان",
+     "k": "karat",
+     "label": "العيار",
+     "type": "select",
+     "options": [
+      "٢٤",
+      "٢١",
+      "١٨",
+      "١٤"
+     ]
+    },
+    {
+     "k": "weight",
+     "label": "الوزن (جرام)",
+     "type": "num"
+    },
+    {
+     "k": "rate",
+     "label": "سعر الجرام",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "priceLabel": "قيمة الكسر",
+   "wa": "أهلاً {name}، عملية الكسر عندنا حالتها: {status}. القيمة {price}. — {shop}",
+   "short": "كسر"
+  },
+  {
+   "k": "repairs",
+   "t": "job",
+   "label": "أوردرات تصنيع وصيانة",
+   "one": "أوردر",
+   "icon": "job",
+   "kpi": "open",
+   "kpiLabel": "أوردر مفتوح",
+   "statuses": [
+    "جديد",
+    "شغال",
+    "جاهز",
+    "اتسلم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "b",
+    "g"
+   ],
+   "fields": [
+    {
+     "k": "piece",
+     "label": "القطعة والعيب",
+     "type": "text"
+    },
+    {
+     "k": "karat",
+     "label": "العيار",
+     "type": "select",
+     "options": [
+      "٢٤",
+      "٢١",
+      "١٨",
+      "١٤"
+     ]
+    },
+    {
+     "k": "weight",
+     "label": "الوزن (جرام)",
+     "type": "num"
+    }
+   ],
+   "priceLabel": "قيمة الشغل",
+   "wa": "أهلاً {name}، أوردر {piece} جاهز حالته: {status}. وعد التسليم {due}. القيمة {price}. — {shop}",
+   "short": "تصنيع"
+  },
+  {
+   "k": "rates",
+   "t": "list",
+   "label": "أسعار العيارات",
+   "one": "عيار",
+   "customer": false,
+   "home": true,
+   "homeTitle": "سعر الجرام النهاردة",
+   "hint": "سعر البيع لكل عيار — بيتغير كل يوم",
+   "fields": [
+    {
+     "k": "karat",
+     "label": "العيار",
      "type": "text",
      "req": true
     },
     {
-     "k": "kind",
-     "label": "النوع",
-     "type": "select",
-     "options": [
-      "قط",
-      "كلب",
-      "طير",
-      "سمك",
-      "أرنب"
-     ]
+     "k": "price",
+     "label": "سعر الجرام",
+     "type": "num",
+     "money": true
     },
     {
-     "k": "owner",
-     "label": "صاحب الحيوان"
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    },
-    {
-     "k": "age",
-     "label": "السن"
-    },
-    {
-     "k": "notes",
-     "label": "ملاحظات"
+     "k": "note",
+     "label": "ملاحظة"
     }
    ],
-   "short": "حيوانات"
-  },
-  {
-   "k": "vaccines",
-   "t": "recur",
-   "label": "التطعيمات",
-   "one": "تطعيم",
-   "home": true,
-   "homeTitle": "تطعيمات مستحقة",
-   "soonDays": 10,
-   "fields": [
-    {
-     "k": "pet",
-     "label": "الحيوان"
-    },
-    {
-     "k": "plan",
-     "label": "نوع التطعيم",
-     "type": "select",
-     "options": [
-      "تطعيم ثلاثي",
-      "تطعيم سنوي",
-      "تطعيم السعار",
-      "ديدان"
-     ]
-    }
-   ],
-   "priceLabel": "سعر التطعيم",
-   "wa": "أهلاً {name}، تطعيم {pet} مستحق {date}. — {shop}",
-   "short": "تطعيمات",
-   "nav": false
+   "short": "أسعار"
   },
   {
    "k": "suppliers",
    "t": "list",
-   "label": "الموردين",
+   "label": "الموردين والورش",
    "one": "مورد",
    "customer": false,
    "fields": [
@@ -488,51 +596,79 @@ window.DOMAIN = {
     },
     {
      "k": "kind",
-     "label": "التوريد"
+     "label": "النوع",
+     "type": "text"
     },
     {
      "k": "terms",
-     "label": "السداد"
+     "label": "طريقة السداد"
     }
    ],
    "nav": false,
    "short": "موردين"
   },
   {
-   "k": "rx",
+   "k": "staff",
+   "t": "staff",
+   "label": "الفريق",
+   "one": "موظف",
+   "icon": "staff",
+   "nav": false,
+   "short": "فريق"
+  },
+  {
+   "k": "exchange",
    "t": "list",
-   "label": "الروشتات",
-   "one": "روشتة",
+   "label": "الاستبدال",
+   "one": "استبدال",
    "nav": false,
    "fields": [
     {
-     "k": "pet",
-     "label": "الحيوان",
+     "k": "name",
+     "label": "القطعة القديمة",
      "type": "text",
      "req": true
     },
     {
-     "k": "med",
-     "label": "الدواء",
-     "type": "text"
+     "k": "karat",
+     "label": "العيار",
+     "type": "select",
+     "options": [
+      "٢٤",
+      "٢١",
+      "١٨",
+      "١٤"
+     ]
     },
     {
-     "k": "dose",
-     "label": "الجرعة",
-     "type": "text"
-    },
-    {
-     "k": "days",
-     "label": "لمدة (يوم)",
+     "k": "weight",
+     "label": "الوزن",
      "type": "num"
+    },
+    {
+     "k": "newpiece",
+     "label": "القطعة الجديدة",
+     "type": "text"
+    },
+    {
+     "k": "diff",
+     "label": "فرق القيمة",
+     "type": "num",
+     "money": true
     }
    ],
-   "short": "روشتات"
+   "short": "استبدال"
   }
  ],
  "tabs": [
-  "appts",
-  "pets"
+  "buybacks",
+  "repairs",
+  "rates"
  ],
- "sellTab": true
+ "sellTab": true,
+ "dailyPrice": true,
+ "scale": {
+  "enabled": true,
+  "mode": "weight"
+ }
 };

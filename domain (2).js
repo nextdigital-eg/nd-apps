@@ -1,68 +1,63 @@
 window.DOMAIN = {
- "slug": "academy",
- "name": "أكاديمية برو",
- "demoName": "أكاديمية النجوم",
- "sub": "أكاديمية برو — كورسات ومجموعات وحضور واشتراك شهري",
- "brand": "#15803d",
- "brandDark": "#166534",
- "brandSoft": "#dcfce7",
- "hero": "../../assets/sectors/academy/hero.jpg",
+ "slug": "agency",
+ "name": "وكالة برو",
+ "demoName": "استوديو نكست",
+ "sub": "وكالة برو — عملاء ومشاريع وعقود ومهام الفريق",
+ "brand": "#4f46e5",
+ "brandDark": "#4338ca",
+ "brandSoft": "#e0e7ff",
+ "hero": "../../assets/sectors/agency/hero.jpg",
  "units": {
-  "one": "لاعب",
-  "two": "لاعبين",
-  "many": "لاعبين"
+  "one": "عميل",
+  "two": "عميلين",
+  "many": "عملاء"
  },
  "record": {
-  "key": "trainees",
-  "label": "اللاعبين",
-  "one": "لاعب",
+  "key": "orders",
+  "label": "العملاء",
+  "one": "عميل",
   "title": "name",
-  "sub": "phone",
+  "sub": "service",
   "fields": [
    {
     "k": "name",
-    "label": "اسم اللاعب",
+    "label": "اسم العميل",
     "type": "text",
     "req": true
    },
    {
     "k": "phone",
-    "label": "موبايل ولي الأمر",
+    "label": "الموبايل",
     "type": "tel"
    },
    {
-    "k": "group",
-    "label": "المجموعة/الكورس",
-    "type": "text"
-   },
-   {
-    "k": "birth",
-    "label": "سنة الميلاد",
-    "type": "num"
-   },
-   {
-    "k": "level",
-    "label": "المستوى",
+    "k": "service",
+    "label": "الخدمة",
     "type": "select",
     "options": [
-     "كورة قدم",
-     "سباحة",
-     "كرة سلة",
-     "جمباز",
-     "تنس"
+     "سوشيال ميديا",
+     "تصميم",
+     "موقع",
+     "تطبيق",
+     "إعلانات مدفوعة",
+     "محتوى"
     ]
    },
    {
-    "k": "fee",
+    "k": "retainer",
     "label": "الاشتراك الشهري",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "since",
+    "label": "عميل من",
+    "type": "date"
    }
   ]
  },
  "attendance": {
-  "enabled": true,
-  "label": "حضور النهاردة"
+  "enabled": false
  },
  "payments": {
   "enabled": true,
@@ -77,452 +72,492 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "منة الله سامي",
+    "name": "مطعم الأصيل",
     "phone": "01011223344",
-    "group": "كورس المحادثة — أ",
-    "birth": 2001,
-    "level": "مبتدئ",
-    "fee": 600
+    "service": "سوشيال ميديا",
+    "retainer": 6000,
+    "since": "2026-08-01"
    },
    {
-    "name": "أحمد فتحي",
+    "name": "عيادة د. سلمى",
     "phone": "01122334455",
-    "group": "كورس المحادثة — أ",
-    "birth": 1999,
-    "level": "متوسط",
-    "fee": 600
+    "service": "إعلانات مدفوعة",
+    "retainer": 4500,
+    "since": "2026-09-15"
    },
    {
-    "name": "ملك حسام",
+    "name": "شركة النور",
     "phone": "01233445566",
-    "group": "كورس الجرامر — ب",
-    "birth": 2003,
-    "level": "مبتدئ",
-    "fee": 550
+    "service": "موقع",
+    "retainer": 0,
+    "since": "2026-11-01"
    },
    {
-    "name": "يوسف عادل",
+    "name": "مركز الأمانة",
     "phone": "01099887766",
-    "group": "كورس الامتحانات — ج",
-    "birth": 2000,
-    "level": "متقدم",
-    "fee": 800
+    "service": "تطبيق",
+    "retainer": 0,
+    "since": "2026-12-01"
+   },
+   {
+    "name": "كافيه الياسمين",
+    "phone": "01155667788",
+    "service": "محتوى",
+    "retainer": 3500,
+    "since": "2026-10-10"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 600,
+    "amount": 6000,
     "daysAgo": 3,
     "note": "اشتراك يناير"
    },
    {
-    "r": 3,
-    "amount": 800,
+    "r": 1,
+    "amount": 4500,
     "daysAgo": 1,
     "note": "اشتراك يناير"
    },
    {
-    "r": 1,
-    "amount": 300,
-    "daysAgo": 5,
-    "note": "دفعة جزئية"
+    "r": 2,
+    "amount": 15000,
+    "daysAgo": 6,
+    "note": "دفعة موقع"
    }
   ],
   "sales": [],
-  "att": [
-   {
-    "r": 0,
-    "daysAgo": 0,
-    "status": "present"
-   },
-   {
-    "r": 1,
-    "daysAgo": 0,
-    "status": "present"
-   },
-   {
-    "r": 2,
-    "daysAgo": 0,
-    "status": "absent"
-   },
-   {
-    "r": 0,
-    "daysAgo": 1,
-    "status": "present"
-   },
-   {
-    "r": 4,
-    "daysAgo": 1,
-    "status": "present"
-   },
-   {
-    "r": 5,
-    "daysAgo": 1,
-    "status": "late"
-   }
-  ],
+  "att": [],
   "mods": {
-   "courses": [
+   "jobs": [
     {
-     "name": "كورس المحادثة — أ",
-     "coach": "مس هدى",
-     "days": "الأحد والثلاثاء",
-     "time": "5 م",
-     "capacity": 12,
-     "price": 600,
-     "level": "مبتدئ",
-     "age": "١٨+",
-     "sessions": 8
+     "r": 0,
+     "device": "خطة محتوى يناير",
+     "unitId": "#1",
+     "issue": "محتوى شهري",
+     "tech": "سارة",
+     "price": 6000,
+     "dueIn": 2,
+     "status": "شغال",
+     "daysAgo": 3,
+     "kind": "سوشيال ميديا",
+     "progress": 60,
+     "posts": 24,
+     "deliver": "٢٨ يناير"
     },
     {
-     "name": "كورس الجرامر — ب",
-     "coach": "مستر علي",
-     "days": "السبت والاثنين",
-     "time": "7 م",
-     "capacity": 10,
-     "price": 550,
-     "level": "متوسط",
-     "age": "١٦+",
-     "sessions": 8
+     "r": 1,
+     "device": "حملة إعلانات يناير",
+     "unitId": "#2",
+     "issue": "إدارة حملة",
+     "tech": "أحمد",
+     "price": 4500,
+     "dueIn": 0,
+     "status": "شغال",
+     "daysAgo": 5,
+     "kind": "تصميم",
+     "progress": 85,
+     "posts": 0,
+     "deliver": "٥ فبراير"
     },
     {
-     "name": "كورس الامتحانات — ج",
-     "coach": "مس نهى",
-     "days": "الجمعة",
-     "time": "4 م",
-     "capacity": 15,
-     "price": 800,
-     "level": "متقدم",
-     "age": "١٨+",
-     "sessions": 6
+     "r": 2,
+     "device": "موقع شركة النور",
+     "unitId": "#3",
+     "issue": "تسليم الموقع",
+     "tech": "محمود",
+     "price": 45000,
+     "dueIn": 9,
+     "status": "شغال",
+     "daysAgo": 20,
+     "kind": "موقع",
+     "progress": 40,
+     "posts": 0,
+     "deliver": "١٥ فبراير"
+    },
+    {
+     "r": 3,
+     "device": "تطبيق مركز الأمانة",
+     "unitId": "#4",
+     "issue": "نسخة تجريبية",
+     "tech": "محمود",
+     "price": 60000,
+     "dueIn": 15,
+     "status": "مستني قطع",
+     "daysAgo": 12,
+     "kind": "إعلانات مدفوعة",
+     "progress": 25,
+     "posts": 8,
+     "deliver": "١٠ يناير"
+    },
+    {
+     "r": 4,
+     "device": "تصوير كافيه الياسمين",
+     "unitId": "#5",
+     "issue": "جلسة تصوير",
+     "tech": "سارة",
+     "price": 3500,
+     "status": "اتسلّم",
+     "daysAgo": 7
     }
    ],
-   "sessions": [
+   "units": [
+    {
+     "customerId": "#1",
+     "industry": "كافيه",
+     "contact": "أحمد",
+     "scope": "سوشيال + محتوى",
+     "monthly": 6000,
+     "started": "مارس ٢٠٢٦"
+    },
+    {
+     "customerId": "#2",
+     "industry": "عيادة",
+     "contact": "د. هالة",
+     "scope": "هوية + موقع",
+     "monthly": 9000,
+     "started": "أكتوبر ٢٠٢٦"
+    }
+   ],
+   "contracts": [
+    {
+     "r": 0,
+     "every": 1,
+     "nextIn": 4,
+     "price": 6000,
+     "visits": 0
+    },
+    {
+     "r": 1,
+     "every": 1,
+     "nextIn": 9,
+     "price": 4500,
+     "visits": 0
+    },
+    {
+     "r": 4,
+     "every": 1,
+     "nextIn": -2,
+     "price": 3500,
+     "visits": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "باقة سوشيال ميديا (شهر)",
+     "qty": 1,
+     "min": 0,
+     "cost": 0,
+     "price": 6000,
+     "supplier": "فريق الوكالة"
+    },
+    {
+     "name": "تصميم هوية بصرية",
+     "qty": 1,
+     "min": 0,
+     "cost": 0,
+     "price": 12000,
+     "supplier": "فريق الوكالة"
+    },
+    {
+     "name": "موقع ٥ صفحات",
+     "qty": 1,
+     "min": 0,
+     "cost": 0,
+     "price": 25000,
+     "supplier": "فريق الوكالة"
+    },
+    {
+     "name": "إدارة حملة إعلانية (شهر)",
+     "qty": 1,
+     "min": 0,
+     "cost": 0,
+     "price": 4500,
+     "supplier": "فريق الوكالة"
+    }
+   ],
+   "appts": [
     {
      "r": 0,
      "dateIn": 0,
-     "time": "17:00",
-     "service": "حصة محادثة",
+     "time": "12:00",
+     "service": "مراجعة محتوى",
      "status": "مؤكد"
     },
     {
      "r": 2,
      "dateIn": 1,
-     "time": "19:00",
-     "service": "حصة جرامر",
-     "status": "مؤكد"
-    },
-    {
-     "r": 3,
-     "dateIn": 2,
-     "time": "16:00",
-     "service": "مراجعة امتحان",
+     "time": "15:00",
+     "service": "تسليم موقع — مراجعة",
      "status": "مؤكد"
     }
    ],
-   "subs": [
+   "staff": [
     {
-     "cname": "يوسف أحمد",
-     "cphone": "01011223344",
-     "plan": "اشتراك شهري",
-     "price": 600,
-     "everyMonths": 1,
-     "inDays": 5,
-     "visits": 0
+     "name": "سارة — محتوى",
+     "phone": "01099887766",
+     "role": "محتوى وسوشيال",
+     "pct": 0
     },
     {
-     "cname": "ليلى منير",
-     "cphone": "01099887766",
-     "plan": "اشتراك شهري",
-     "price": 800,
-     "everyMonths": 1,
-     "inDays": 9,
-     "visits": 0
+     "name": "أحمد — إعلانات",
+     "phone": "01155667788",
+     "role": "إعلانات مدفوعة",
+     "pct": 0
     },
     {
-     "cname": "عمر سامي",
-     "cphone": "01122334455",
-     "plan": "اشتراك شهري",
-     "price": 600,
-     "everyMonths": 1,
-     "inDays": -2,
-     "visits": 0
+     "name": "محمود — تطوير",
+     "phone": "01233445566",
+     "role": "مواقع وتطبيقات",
+     "pct": 0
     }
    ],
-   "coaches": [
+   "tasks": [
     {
-     "name": "مس هدى",
-     "phone": "01011112222",
-     "role": "محادثة"
+     "name": "٢٤ بوست يناير",
+     "project": "كافيه سمارت",
+     "who": "منة",
+     "status": "شغال"
     },
     {
-     "name": "مستر علي",
-     "phone": "01033334444",
-     "role": "جرامر"
-    }
-   ],
-   "services": [
-    {
-     "name": "اشتراك شهري كورة",
-     "price": 600,
-     "unit": "شهر"
+     "name": "تصميم الهوية",
+     "project": "عيادة النور",
+     "who": "كريم",
+     "status": "للمراجعة"
     },
     {
-     "name": "اشتراك شهري سباحة",
-     "price": 800,
-     "unit": "شهر"
+     "name": "تقارير الإعلانات",
+     "project": "متجر لونا",
+     "who": "سارة",
+     "status": "خلص"
     },
     {
-     "name": "حصة فردية",
-     "price": 250,
-     "unit": "حصة"
-    },
-    {
-     "name": "طقم تدريب",
-     "price": 450,
-     "unit": "طقم"
-    }
-   ],
-   "exams": [
-    {
-     "name": "امتحان المستوى الأول",
-     "group": "مجموعة الأحد",
-     "date": "١٢ يناير",
-     "max": 100
-    },
-    {
-     "name": "اختبار نصف الكورس",
-     "group": "مجموعة الثلاثاء",
-     "date": "٢٦ يناير",
-     "max": 50
-    }
-   ],
-   "certs": [
-    {
-     "name": "منة الله سامي",
-     "course": "كورس المحادثة",
-     "date": "٢ يناير",
-     "grade": "امتياز"
-    },
-    {
-     "name": "أحمد فتحي",
-     "course": "كورس الجرامر",
-     "date": "٢ يناير",
-     "grade": "جيد جدًا"
+     "name": "سكريبت فيديو",
+     "project": "كافيه سمارت",
+     "who": "منة",
+     "status": "لسه"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "courses",
-   "t": "list",
-   "label": "المجموعات",
-   "one": "مجموعة",
-   "home": true,
-   "homeTitle": "المجموعات",
+   "k": "jobs",
+   "t": "job",
+   "label": "المشاريع",
+   "one": "مشروع",
+   "icon": "job",
+   "kpi": "open",
+   "kpiLabel": "مشروع مفتوح",
+   "statuses": [
+    "جديد",
+    "شغال",
+    "مراجعة",
+    "مستني العميل",
+    "اتسلّم"
+   ],
+   "chips": [
+    "n",
+    "y",
+    "b",
+    "b",
+    "g"
+   ],
    "fields": [
     {
-     "k": "name",
-     "label": "اسم المجموعة",
+     "k": "device",
+     "label": "المشروع",
      "type": "text",
      "req": true
     },
     {
-     "k": "coach",
-     "label": "المدرب"
+     "k": "unitId",
+     "label": "العميل",
+     "type": "ref",
+     "mod": "units"
     },
     {
-     "k": "days",
-     "label": "الأيام"
+     "k": "tech",
+     "label": "المسؤول"
     },
     {
-     "k": "time",
-     "label": "الميعاد"
+     "k": "kind",
+     "label": "نوع الخدمة",
+     "type": "select",
+     "options": [
+      "سوشيال ميديا",
+      "تصميم",
+      "موقع",
+      "تطبيق",
+      "إعلانات مدفوعة",
+      "محتوى"
+     ]
     },
     {
-     "k": "capacity",
-     "label": "السعة",
+     "k": "progress",
+     "label": "نسبة الإنجاز %",
      "type": "num"
     },
     {
-     "k": "price",
-     "label": "الاشتراك",
+     "k": "posts",
+     "label": "بوستات/فيديوهات الشهر",
+     "type": "num"
+    },
+    {
+     "k": "deliver",
+     "label": "تاريخ التسليم",
+     "type": "text"
+    }
+   ],
+   "deviceLabel": "المشروع",
+   "wa": "أهلاً {name}، {device} حالته: {status}. وعد التسليم {due}. — {shop}",
+   "quick": [
+    {
+     "label": "بوست واحد",
+     "price": 350,
+     "issue": "بوست"
+    },
+    {
+     "label": "تصميم بروفايل",
+     "price": 2500,
+     "issue": "تصميم"
+    },
+    {
+     "label": "حملة إعلانية",
+     "price": 5000,
+     "issue": "إعلانات"
+    }
+   ],
+   "short": "مشاريع",
+   "title": "device"
+  },
+  {
+   "k": "units",
+   "t": "asset",
+   "label": "ملفات العملاء",
+   "one": "ملف",
+   "icon": "asset",
+   "title": "brand",
+   "fields": [
+    {
+     "k": "customerId",
+     "label": "العميل",
+     "type": "ref"
+    },
+    {
+     "k": "industry",
+     "label": "النشاط",
+     "type": "text"
+    },
+    {
+     "k": "contact",
+     "label": "المسؤول",
+     "type": "text"
+    },
+    {
+     "k": "scope",
+     "label": "نطاق العمل",
+     "type": "text"
+    },
+    {
+     "k": "monthly",
+     "label": "قيمة الشهر",
      "type": "num",
      "money": true
     },
     {
-     "k": "level",
-     "label": "المستوى",
-     "type": "select",
-     "options": [
-      "مبتدئ",
-      "متوسط",
-      "متقدم"
-     ]
-    },
-    {
-     "k": "age",
-     "label": "السن",
+     "k": "started",
+     "label": "بداية التعامل",
      "type": "text"
-    },
-    {
-     "k": "sessions",
-     "label": "عدد الحصص",
-     "type": "num"
     }
    ],
-   "short": "مجموعات"
+   "short": "عملاء"
   },
   {
-   "k": "sessions",
-   "t": "sched",
-   "label": "حصص",
-   "one": "تمرين",
+   "k": "contracts",
+   "t": "contract",
+   "label": "العقود والاشتراكات",
+   "one": "عقد",
+   "icon": "contract",
+   "kpi": "urgent",
+   "kpiLabel": "عقود مستحقة",
+   "every": 1,
    "home": true,
-   "homeTitle": "تمارين النهاردة",
-   "fields": [
-    {
-     "k": "service",
-     "label": "التمرين"
-    }
-   ],
-   "short": "حصص"
-  },
-  {
-   "k": "subs",
-   "t": "recur",
-   "label": "الاشتراكات",
-   "one": "اشتراك",
-   "home": true,
-   "homeTitle": "اشتراكات مستحقة",
-   "soonDays": 7,
-   "fields": [
-    {
-     "k": "plan",
-     "label": "نوع الاشتراك",
-     "type": "select",
-     "options": [
-      "اشتراك شهري",
-      "اشتراك ربع سنوي",
-      "حصة فردية"
-     ]
-    }
-   ],
-   "priceLabel": "قيمة الاشتراك",
-   "wa": "أهلاً {name}، اشتراك {plan} مستحق {date} بمبلغ {price}. — {shop}",
-   "short": "اشتراكات"
-  },
-  {
-   "k": "coaches",
-   "t": "list",
-   "label": "المدربين",
-   "one": "مدرب",
-   "customer": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "الاسم",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "phone",
-     "label": "الموبايل",
-     "type": "tel"
-    },
-    {
-     "k": "role",
-     "label": "التخصص"
-    }
-   ],
+   "homeTitle": "عقود مستحقة",
    "nav": false,
-   "short": "مدربين"
+   "short": "عقود"
   },
   {
-   "k": "services",
+   "k": "parts",
    "t": "part",
-   "label": "الأسعار",
-   "one": "خدمة",
-   "title": "name",
-   "price": "price",
-   "priceLabel": "السعر",
+   "label": "الباقات والأسعار",
+   "one": "باقة",
+   "icon": "part",
+   "kpi": "value",
+   "kpiLabel": "قيمة الباقات",
    "nav": false,
-   "short": "أسعار"
+   "short": "باقات"
   },
   {
-   "k": "exams",
+   "k": "appts",
+   "t": "appt",
+   "label": "مواعيد ومراجعات",
+   "one": "ميعاد",
+   "icon": "appt",
+   "nav": false,
+   "short": "مواعيد"
+  },
+  {
+   "k": "staff",
+   "t": "staff",
+   "label": "الفريق",
+   "one": "عضو",
+   "icon": "staff",
+   "nav": false,
+   "short": "فريق"
+  },
+  {
+   "k": "tasks",
    "t": "list",
-   "label": "الامتحانات",
-   "one": "امتحان",
+   "label": "مهام المشاريع",
+   "one": "مهمة",
    "nav": false,
    "fields": [
     {
      "k": "name",
-     "label": "الامتحان",
+     "label": "المهمة",
      "type": "text",
      "req": true
     },
     {
-     "k": "group",
-     "label": "المجموعة",
+     "k": "project",
+     "label": "المشروع",
      "type": "text"
     },
     {
-     "k": "date",
-     "label": "التاريخ",
+     "k": "who",
+     "label": "المسؤول",
      "type": "text"
     },
     {
-     "k": "max",
-     "label": "من كام",
-     "type": "num"
-    }
-   ],
-   "short": "امتحانات"
-  },
-  {
-   "k": "certs",
-   "t": "list",
-   "label": "الشهادات",
-   "one": "شهادة",
-   "nav": false,
-   "fields": [
-    {
-     "k": "name",
-     "label": "اسم الطالب",
-     "type": "text",
-     "req": true
-    },
-    {
-     "k": "course",
-     "label": "الكورس",
-     "type": "text"
-    },
-    {
-     "k": "date",
-     "label": "تاريخ الإصدار",
-     "type": "text"
-    },
-    {
-     "k": "grade",
-     "label": "التقدير",
+     "k": "status",
+     "label": "الحالة",
      "type": "select",
      "options": [
-      "امتياز",
-      "جيد جدًا",
-      "جيد",
-      "مقبول"
+      "لسه",
+      "شغال",
+      "للمراجعة",
+      "خلص"
      ]
     }
    ],
-   "short": "شهادات"
+   "short": "مهام"
   }
  ],
  "tabs": [
-  "courses",
-  "sessions",
-  "subs"
+  "jobs",
+  "contracts",
+  "units"
  ]
 };

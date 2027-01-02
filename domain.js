@@ -1,65 +1,122 @@
 window.DOMAIN = {
- "slug": "tailor",
- "name": "ترزي برو",
- "demoName": "مشغل الحرية",
- "sub": "ترزي برو — مقاسات وأوردرات ومواعيد تسليم",
- "brand": "#a21caf",
- "brandDark": "#86198f",
- "brandSoft": "#fae8ff",
- "hero": "../../assets/sectors/tailor/hero.jpg",
+ "slug": "trade",
+ "name": "تجارة برو",
+ "demoName": "النيل للتجارة الدولية",
+ "sub": "شحنات ومستندات وعملاء وموردين",
+ "brand": "#1e3a8a",
+ "brandDark": "#172554",
+ "brandSoft": "#dbeafe",
+ "hero": "../../assets/sectors/trade/hero.jpg",
  "units": {
-  "one": "أوردر",
-  "two": "أوردرين",
-  "many": "أوردرات"
+  "one": "شحنة",
+  "two": "شحنتين",
+  "many": "شحنات"
  },
  "record": {
-  "key": "orders",
-  "label": "الأوردرات",
-  "one": "أوردر",
+  "key": "shipments",
+  "label": "الشحنات",
+  "one": "شحنة",
   "title": "name",
-  "sub": "garment",
+  "sub": "supplier",
   "fields": [
    {
     "k": "name",
-    "label": "اسم العميل",
+    "label": "بيان الشحنة",
     "type": "text",
     "req": true
    },
    {
-    "k": "phone",
-    "label": "الموبايل",
-    "type": "tel"
-   },
-   {
-    "k": "garment",
-    "label": "نوع القطعة",
-    "type": "select",
-    "options": [
-     "قميص",
-     "بنطلون",
-     "جاكيت",
-     "فستان",
-     "بدلة",
-     "عباية",
-     "جلابية",
-     "تعديل"
-    ]
-   },
-   {
-    "k": "fabric",
-    "label": "القماش",
+    "k": "supplier",
+    "label": "المورد / المصدر",
     "type": "text"
    },
    {
-    "k": "due",
-    "label": "موعد التسليم",
+    "k": "origin",
+    "label": "بلد المنشأ",
+    "type": "text"
+   },
+   {
+    "k": "qty",
+    "label": "الكمية",
+    "type": "text"
+   },
+   {
+    "k": "value",
+    "label": "قيمة الشحنة",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "etd",
+    "label": "تاريخ الشحن",
     "type": "date"
    },
    {
-    "k": "total",
-    "label": "قيمة الأوردر",
+    "k": "eta",
+    "label": "الوصول المتوقع",
+    "type": "date"
+   },
+   {
+    "k": "port",
+    "label": "ميناء الوصول",
+    "type": "select",
+    "options": [
+     "الإسكندرية",
+     "بورسعيد",
+     "دمياط",
+     "السخنة",
+     "الدخيلة"
+    ]
+   },
+   {
+    "k": "incoterm",
+    "label": "شرط التسليم",
+    "type": "select",
+    "options": [
+     "FOB",
+     "CIF",
+     "EXW",
+     "DDP"
+    ]
+   },
+   {
+    "k": "currency",
+    "label": "العملة",
+    "type": "select",
+    "options": [
+     "دولار",
+     "يورو",
+     "درهم",
+     "جنيه"
+    ]
+   },
+   {
+    "k": "fx",
+    "label": "سعر الصرف",
+    "type": "num"
+   },
+   {
+    "k": "freight",
+    "label": "نولون الشحن",
     "type": "num",
     "money": true
+   },
+   {
+    "k": "customs",
+    "label": "الجمارك والتخليص",
+    "type": "num",
+    "money": true
+   },
+   {
+    "k": "clear",
+    "label": "حالة التخليص",
+    "type": "select",
+    "options": [
+     "لسه",
+     "مستندات ناقصة",
+     "تحت التخليص",
+     "اتخلص"
+    ]
    }
   ]
  },
@@ -79,501 +136,416 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "أحمد سمير",
-    "phone": "01011223344",
-    "garment": "قميص",
-    "fabric": "قطن أزرق",
-    "due": "2027-01-05",
-    "total": 850
+    "name": "ماكينات تغليف — ٢ كونتينر",
+    "supplier": "شركة ييوو للتجارة",
+    "origin": "الصين",
+    "qty": "٢ كونتينر ٤٠ قدم",
+    "value": 1850000,
+    "etd": "2027-01-05",
+    "eta": "2027-02-10",
+    "port": "الإسكندرية",
+    "incoterm": "شامل الشحن والتأمين",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 18000,
+    "customs": 42000,
+    "clear": "اتخلص"
    },
    {
-    "name": "منى عبد الله",
-    "phone": "01122334455",
-    "garment": "فستان",
-    "fabric": "شيفون أخضر",
-    "due": "2027-01-08",
-    "total": 2400
+    "name": "أقمشة قطن — ٥ طن",
+    "supplier": "أناتوليا للمنسوجات",
+    "origin": "تركيا",
+    "qty": "٥ طن",
+    "value": 620000,
+    "etd": "2027-01-12",
+    "eta": "2027-01-25",
+    "port": "بورسعيد",
+    "incoterm": "تسليم على ظهر السفينة",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 24000,
+    "customs": 31000,
+    "clear": "تحت التخليص"
    },
    {
-    "name": "محمود رضا",
-    "phone": "01233445566",
-    "garment": "بدلة",
-    "fabric": "صوف كحلي",
-    "due": "2027-01-12",
-    "total": 4800
+    "name": "تصدير زيوت عطرية",
+    "supplier": "مشتل الوادي",
+    "origin": "مصر",
+    "qty": "١٢٠٠ لتر",
+    "value": 480000,
+    "etd": "2027-01-08",
+    "eta": "2027-02-01",
+    "port": "دمياط",
+    "incoterm": "تسليم أرض المصنع",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 12000,
+    "customs": 18000,
+    "clear": "مستندات ناقصة"
    },
    {
-    "name": "سارة فتحي",
-    "phone": "01099887766",
-    "garment": "تعديل فستان",
-    "fabric": "حرير",
-    "due": "2027-01-06",
-    "total": 250
+    "name": "قطع غيار سيارات",
+    "supplier": "شركة قطع غيار ألمانية",
+    "origin": "ألمانيا",
+    "qty": "١٨ طرد",
+    "value": 950000,
+    "etd": "2026-12-20",
+    "eta": "2027-01-15",
+    "port": "السخنة",
+    "incoterm": "تسليم في المخزن",
+    "currency": "دولار",
+    "fx": 50.5,
+    "freight": 30000,
+    "customs": 55000,
+    "clear": "لسه"
    }
   ],
   "payments": [
    {
     "r": 0,
-    "amount": 400,
-    "daysAgo": 2,
-    "note": "مقدم"
+    "amount": 555000,
+    "daysAgo": 4,
+    "note": "دفعة مقدمة ٣٠٪"
    },
    {
-    "r": 2,
-    "amount": 2000,
-    "daysAgo": 1,
-    "note": "مقدم بدلة"
+    "r": 3,
+    "amount": 285000,
+    "daysAgo": 2,
+    "note": "دفعة عند الشحن"
    }
   ],
   "sales": [],
   "att": [],
   "mods": {
-   "jobs": [
+   "shipments": [
     {
-     "r": 0,
-     "device": "قميص قطن أزرق",
-     "unitId": "#1",
-     "issue": "قص وخياطة",
-     "tech": "أسطى رجب",
-     "price": 850,
-     "dueIn": 2,
-     "status": "شغال",
-     "daysAgo": 1,
-     "garment": "قميص",
-     "fabric": "قطن",
-     "qty": 1,
-     "deposit": 300,
-     "trial": "الأحد"
+     "name": "ماكينات تغليف — ٢ كونتينر",
+     "phone": "01011223344",
+     "supplier": "شركة ييوو للتجارة",
+     "stage": "في البحر",
+     "value": 1850000,
+     "status": "شحن",
+     "daysAgo": 6
     },
     {
-     "r": 1,
-     "device": "فستان شيفون أخضر",
-     "unitId": "#2",
-     "issue": "قص وخياطة",
-     "tech": "أم سعاد",
-     "price": 2400,
-     "dueIn": 5,
-     "status": "جديد",
-     "daysAgo": 0,
-     "garment": "فستان",
-     "fabric": "حرير",
-     "qty": 1,
-     "deposit": 800,
-     "trial": "الثلاثاء"
+     "name": "أقمشة قطن — ٥ طن",
+     "phone": "01122334455",
+     "supplier": "أناتوليا للمنسوجات",
+     "stage": "حجز شحن",
+     "value": 620000,
+     "status": "طلب",
+     "daysAgo": 2
     },
     {
-     "r": 2,
-     "device": "بدلة صوف كحلي",
-     "unitId": "#3",
-     "issue": "بروفة أولى",
-     "tech": "أسطى رجب",
-     "price": 4800,
-     "dueIn": 9,
-     "status": "جاهز",
-     "daysAgo": 3,
-     "garment": "بدلة",
-     "fabric": "صوف",
-     "qty": 1,
-     "deposit": 1500,
-     "trial": "الخميس"
-    },
-    {
-     "r": 3,
-     "device": "تعديل فستان حرير",
-     "unitId": "#4",
-     "issue": "تعديل",
-     "tech": "أم سعاد",
-     "price": 250,
-     "dueIn": 1,
-     "status": "شغال",
-     "daysAgo": 1,
-     "garment": "تعديل",
-     "fabric": "حرير",
-     "qty": 1,
-     "deposit": 50,
-     "trial": "السبت"
-    }
-   ],
-   "units": [
-    {
-     "customerId": "#1",
-     "garment": "بدلة",
-     "fabric": "صوف",
-     "chest": "104",
-     "waist": "92",
-     "length": "112",
-     "shoulder": "46",
-     "neck": "40",
-     "qty": 1
-    },
-    {
-     "customerId": "#2",
-     "garment": "قميص",
-     "fabric": "قطن",
-     "chest": "100",
-     "waist": "90",
-     "length": "78",
-     "shoulder": "45",
-     "neck": "39",
-     "qty": 2
-    }
-   ],
-   "parts": [
-    {
-     "name": "قماش كتان",
-     "kind": "قماش",
-     "color": "بيج",
-     "meters": 24,
-     "cost": 180,
-     "price": 260,
-     "qty": 24,
-     "min": 5
-    },
-    {
-     "name": "بطانة حرير",
-     "kind": "بطانة",
-     "color": "أسود",
-     "meters": 12,
-     "cost": 90,
-     "price": 140,
-     "qty": 12,
-     "min": 4
-    },
-    {
-     "name": "خيط ماكينة",
-     "kind": "خيط",
-     "color": "أبيض",
-     "meters": 0,
-     "cost": 15,
-     "price": 25,
-     "qty": 40,
-     "min": 10
-    }
-   ],
-   "appts": [
-    {
-     "r": 0,
-     "dateIn": 0,
-     "time": "17:00",
-     "service": "بروفة قميص",
-     "status": "مؤكد"
-    },
-    {
-     "r": 2,
-     "dateIn": 1,
-     "time": "18:00",
-     "service": "بروفة بدلة",
-     "status": "مؤكد"
-    }
-   ],
-   "staff": [
-    {
-     "name": "أسطى رجب",
-     "phone": "01099887766",
-     "role": "قص وبدل",
-     "pct": 25
-    },
-    {
-     "name": "أم سعاد",
-     "phone": "01155667788",
-     "role": "خياطة حريمي",
-     "pct": 25
-    },
-    {
-     "name": "عبد الله",
+     "name": "تصدير زيوت عطرية",
      "phone": "01233445566",
-     "role": "كي وتجهيز",
-     "pct": 10
+     "supplier": "مشتل الوادي",
+     "stage": "تجهيز مستندات",
+     "value": 480000,
+     "status": "جمارك",
+     "daysAgo": 1
+    },
+    {
+     "name": "قطع غيار سيارات",
+     "phone": "01099887766",
+     "supplier": "شركة قطع غيار ألمانية",
+     "stage": "وصلت المخزن",
+     "value": 950000,
+     "status": "اتسلّم",
+     "daysAgo": 9
     }
    ],
-   "procs": [
+   "clients": [
     {
-     "name": "قميص",
-     "price": 350,
-     "days": 4
+     "name": "شركة دلتا للتجارة",
+     "phone": "01000223344",
+     "kind": "مستورد",
+     "balance": 240000
     },
     {
-     "name": "بنطلون",
-     "price": 400,
-     "days": 5
+     "name": "معرض الأمانة",
+     "phone": "01111334455",
+     "kind": "موزع",
+     "balance": 85000
     },
     {
-     "name": "بدلة كاملة",
-     "price": 1800,
-     "days": 10
+     "name": "مؤسسة الخليج",
+     "phone": "01222445566",
+     "kind": "مصدّر",
+     "balance": 0
+    }
+   ],
+   "docs": [
+    {
+     "name": "بوليصة شحن",
+     "ship": "ماكينات تغليف",
+     "status": "وصل",
+     "daysAgo": 3
     },
     {
-     "name": "تعديل فستان",
-     "price": 250,
-     "days": 2
+     "name": "شهادة منشأ",
+     "ship": "أقمشة قطن",
+     "status": "ناقص",
+     "daysAgo": 1
+    },
+    {
+     "name": "فاتورة تجارية",
+     "ship": "قطع غيار سيارات",
+     "status": "وصل",
+     "daysAgo": 8
+    },
+    {
+     "name": "إقرار جمركي",
+     "ship": "تصدير زيوت",
+     "status": "تحت الإجراء",
+     "daysAgo": 0
+    }
+   ],
+   "payments": [
+    {
+     "cname": "شركة دلتا للتجارة",
+     "cphone": "01000223344",
+     "unit": "ماكينات تغليف",
+     "plan": "باقي الشحنة",
+     "price": 1295000,
+     "everyMonths": 1,
+     "inDays": 8,
+     "visits": 0
+    },
+    {
+     "cname": "معرض الأمانة",
+     "cphone": "01111334455",
+     "unit": "قطع غيار سيارات",
+     "plan": "دفعة عند التسليم",
+     "price": 400000,
+     "everyMonths": 1,
+     "inDays": 2,
+     "visits": 0
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "شركة ييوو للتجارة",
+     "phone": "٠٠٨٦١٣٨٨",
+     "kind": "الصين — ماكينات",
+     "terms": "٣٠٪ مقدم"
+    },
+    {
+     "name": "أناتوليا للمنسوجات",
+     "phone": "٠٠٩٠٥٣٣",
+     "kind": "تركيا — أقمشة",
+     "terms": "اعتماد مستندي"
+    },
+    {
+     "name": "شركة الشحن الدولية",
+     "phone": "01099887700",
+     "kind": "وكيل شحن",
+     "terms": "بالشحنة"
     }
    ]
   }
  },
  "mods": [
   {
-   "k": "jobs",
-   "t": "job",
-   "label": "شغل الورشة",
-   "one": "أوردر",
-   "icon": "job",
-   "kpi": "open",
-   "kpiLabel": "أوردر مفتوح",
+   "k": "shipments",
+   "t": "flow",
+   "label": "حركة الشحنات",
+   "one": "شحنة",
+   "home": true,
+   "homeTitle": "شحنات في الطريق",
+   "cust": true,
+   "hint": "طلب → شحن → جمارك → وصل → اتسلّم",
    "statuses": [
-    "جديد",
-    "شغال",
-    "بروفة",
-    "جاهز",
-    "اتسلّم"
-   ],
-   "chips": [
-    "n",
-    "y",
-    "b",
-    "b",
-    "g"
+    {
+     "k": "طلب",
+     "label": "طلب",
+     "tone": "new"
+    },
+    {
+     "k": "شحن",
+     "label": "شحن",
+     "tone": "active"
+    },
+    {
+     "k": "جمارك",
+     "label": "جمارك",
+     "tone": "active"
+    },
+    {
+     "k": "وصل",
+     "label": "وصل",
+     "tone": "active"
+    },
+    {
+     "k": "اتسلّم",
+     "label": "اتسلّم",
+     "tone": "done"
+    }
    ],
    "fields": [
     {
-     "k": "device",
-     "label": "الشغل/القطعة",
+     "k": "supplier",
+     "label": "المورد"
+    },
+    {
+     "k": "stage",
+     "label": "المرحلة"
+    },
+    {
+     "k": "value",
+     "label": "قيمة الشحنة",
+     "type": "num",
+     "money": true
+    }
+   ],
+   "priceLabel": "قيمة الشحنة",
+   "wa": "أهلاً {name}، شحنة {item} وصلت مرحلة: {status}. — {shop}",
+   "short": "شحنات"
+  },
+  {
+   "k": "clients",
+   "t": "list",
+   "label": "العملاء",
+   "one": "عميل",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "اسم العميل",
      "type": "text",
      "req": true
     },
     {
-     "k": "unitId",
-     "label": "الأوردر",
-     "type": "ref",
-     "mod": "units"
+     "k": "phone",
+     "label": "الموبايل",
+     "type": "tel"
     },
-    {
-     "k": "due",
-     "label": "موعد التسليم",
-     "type": "date"
-    },
-    {
-     "k": "garment",
-     "label": "نوع الشغل",
-     "type": "select",
-     "options": [
-      "بدلة",
-      "قميص",
-      "فستان",
-      "تعديل",
-      "أفرول",
-      "جاكيت"
-     ]
-    },
-    {
-     "k": "fabric",
-     "label": "القماش",
-     "type": "select",
-     "options": [
-      "قطن",
-      "كتان",
-      "حرير",
-      "صوف",
-      "بوليستر"
-     ]
-    },
-    {
-     "k": "qty",
-     "label": "عدد القطع",
-     "type": "num"
-    },
-    {
-     "k": "deposit",
-     "label": "العربون",
-     "type": "num",
-     "money": true
-    },
-    {
-     "k": "trial",
-     "label": "موعد البروفة",
-     "type": "text"
-    }
-   ],
-   "deviceLabel": "القطعة",
-   "wa": "أهلاً {name}، {device} عندنا حالته: {status}. موعد التسليم {due}. — {shop}",
-   "quick": [
-    {
-     "label": "قياس كامل",
-     "price": 50,
-     "issue": "قياس"
-    },
-    {
-     "label": "تعديل بنطلون",
-     "price": 120,
-     "issue": "تعديل"
-    },
-    {
-     "label": "كي قطعة",
-     "price": 40,
-     "issue": "كي"
-    }
-   ],
-   "short": "أوردرات",
-   "title": "device"
-  },
-  {
-   "k": "units",
-   "t": "asset",
-   "label": "القطع والقياسات",
-   "one": "قطعة",
-   "icon": "asset",
-   "title": "brand",
-   "fields": [
-    {
-     "k": "customerId",
-     "label": "العميل",
-     "type": "ref"
-    },
-    {
-     "k": "garment",
-     "label": "القطعة",
-     "type": "select",
-     "options": [
-      "بدلة",
-      "قميص",
-      "فستان",
-      "بنطلون",
-      "جاكيت",
-      "تعديل"
-     ]
-    },
-    {
-     "k": "fabric",
-     "label": "القماش",
-     "type": "select",
-     "options": [
-      "قطن",
-      "كتان",
-      "حرير",
-      "صوف",
-      "بوليستر"
-     ]
-    },
-    {
-     "k": "chest",
-     "label": "الصدر",
-     "type": "text"
-    },
-    {
-     "k": "waist",
-     "label": "الوسط",
-     "type": "text"
-    },
-    {
-     "k": "length",
-     "label": "الطول",
-     "type": "text"
-    },
-    {
-     "k": "shoulder",
-     "label": "الكتف",
-     "type": "text"
-    },
-    {
-     "k": "neck",
-     "label": "الرقبة",
-     "type": "text"
-    },
-    {
-     "k": "qty",
-     "label": "عدد القطع",
-     "type": "num"
-    }
-   ],
-   "short": "القياسات"
-  },
-  {
-   "k": "parts",
-   "t": "part",
-   "label": "الأقمشة والمستلزمات",
-   "one": "صنف",
-   "icon": "part",
-   "kpi": "value",
-   "kpiLabel": "قيمة المخزون",
-   "fields": [
     {
      "k": "kind",
      "label": "النوع",
      "type": "select",
      "options": [
-      "قماش",
-      "بطانة",
-      "خيط",
-      "سحاب",
-      "أزرار"
+      "مستورد",
+      "مصدّر",
+      "موزع"
      ]
     },
     {
-     "k": "color",
-     "label": "اللون",
-     "type": "text"
-    },
-    {
-     "k": "meters",
-     "label": "المتر المتاح",
-     "type": "num"
+     "k": "balance",
+     "label": "الرصيد",
+     "type": "num",
+     "money": true
     }
    ],
-   "short": "الأقمشة"
+   "short": "عملاء"
   },
   {
-   "k": "appts",
-   "t": "appt",
-   "label": "بروفات وقياسات",
-   "one": "ميعاد",
-   "icon": "appt",
-   "home": true,
-   "homeTitle": "مواعيد النهاردة",
-   "nav": false,
-   "short": "بروفات"
-  },
-  {
-   "k": "staff",
-   "t": "staff",
-   "label": "الورشة",
-   "one": "عامل",
-   "icon": "staff",
-   "nav": false,
-   "short": "ورشة"
-  },
-  {
-   "k": "procs",
-   "t": "part",
-   "label": "أسعار الخياطة",
-   "one": "قطعة",
-   "title": "name",
-   "price": "price",
-   "priceLabel": "سعر الخياطة",
-   "nav": false,
+   "k": "docs",
+   "t": "list",
+   "label": "المستندات",
+   "one": "مستند",
+   "customer": false,
+   "hint": "اللي وصل واللي لسه ناقص لكل شحنة",
    "fields": [
     {
      "k": "name",
-     "label": "القطعة",
+     "label": "المستند",
      "type": "text",
      "req": true
     },
     {
-     "k": "price",
-     "label": "سعر الخياطة",
-     "type": "num",
-     "money": true
+     "k": "ship",
+     "label": "الشحنة"
     },
     {
-     "k": "days",
-     "label": "مدة التنفيذ (يوم)",
-     "type": "num"
+     "k": "status",
+     "label": "الحالة",
+     "type": "select",
+     "options": [
+      "وصل",
+      "ناقص",
+      "تحت الإجراء"
+     ]
+    },
+    {
+     "k": "kind",
+     "label": "نوع المستند",
+     "type": "select",
+     "options": [
+      "فاتورة تجارية",
+      "بوليصة شحن",
+      "شهادة منشأ",
+      "إقرار جمركي",
+      "تأمين"
+     ]
     }
    ],
-   "short": "أسعار"
+   "nav": false,
+   "short": "مستندات"
+  },
+  {
+   "k": "payments",
+   "t": "recur",
+   "label": "الدفعات",
+   "one": "دفعة",
+   "home": true,
+   "homeTitle": "دفعات مستحقة",
+   "soonDays": 10,
+   "fields": [
+    {
+     "k": "unit",
+     "label": "الشحنة"
+    },
+    {
+     "k": "plan",
+     "label": "نوع الدفعة",
+     "type": "select",
+     "options": [
+      "دفعة مقدمة",
+      "دفعة عند الشحن",
+      "باقي الشحنة",
+      "دفعة عند التسليم"
+     ]
+    }
+   ],
+   "priceLabel": "قيمة الدفعة",
+   "wa": "أهلاً {name}، دفعة {unit} مستحقة {date} بمبلغ {price}. — {shop}",
+   "nav": false,
+   "short": "دفعات"
+  },
+  {
+   "k": "suppliers",
+   "t": "list",
+   "label": "الموردين ووكلاء الشحن",
+   "one": "مورد",
+   "customer": false,
+   "fields": [
+    {
+     "k": "name",
+     "label": "الاسم",
+     "type": "text",
+     "req": true
+    },
+    {
+     "k": "phone",
+     "label": "التواصل"
+    },
+    {
+     "k": "kind",
+     "label": "النوع"
+    },
+    {
+     "k": "terms",
+     "label": "شروط السداد"
+    }
+   ],
+   "nav": false,
+   "short": "موردين"
   }
  ],
  "tabs": [
-  "jobs",
-  "units",
-  "parts"
+  "shipments",
+  "clients",
+  "docs"
  ]
 };
