@@ -112,7 +112,7 @@ var I18N_MORE = {
   'الجديد في التحديث': 'What is new',
   'مزايا شغالة على الجهاز': 'Features running on this device',
   'البيانات على جهازك': 'Your data on this device',
-  'من نكست ديجيتال': 'By Next Digital',
+  'من OMNEX': 'By OMNEX',
   'بيانات تجريبية': 'Demo data',
   'ابدأ ببياناتك': 'Start with your data',
   'لمين:': 'For:',
