@@ -123,7 +123,7 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/food/bakery/baladi_bread.jpg",
     "name": "عيش بلدي",
     "price": 2,
     "cost": 1.2,
@@ -131,7 +131,7 @@ window.DOMAIN = {
     "min": 30,
     "inDays": 2
    },
-   {
+   { "img": "../../assets/food/bakery/fino_bread.jpg",
     "name": "عيش فينو",
     "price": 3,
     "cost": 1.8,
@@ -139,7 +139,7 @@ window.DOMAIN = {
     "min": 20,
     "inDays": 2
    },
-   {
+   { "img": "../../assets/food/bakery/plain_croissant.jpg",
     "name": "كرواسون سادة",
     "price": 12,
     "cost": 7,
@@ -147,7 +147,7 @@ window.DOMAIN = {
     "min": 10,
     "inDays": 3
    },
-   {
+   { "img": "../../assets/food/bakery/chocolate_cake.jpg",
     "name": "كيك شوكولاتة",
     "price": 95,
     "cost": 62,
@@ -155,7 +155,7 @@ window.DOMAIN = {
     "min": 6,
     "inDays": 6
    },
-   {
+   { "img": "../../assets/food/bakery/orange_biscuits.jpg",
     "name": "بسكويت برتقال",
     "price": 45,
     "cost": 30,
@@ -163,7 +163,7 @@ window.DOMAIN = {
     "min": 8,
     "inDays": 120
    },
-   {
+   { "img": "../../assets/food/bakery/strawberry_cake.jpg",
     "name": "تورتة فراولة",
     "price": 260,
     "cost": 180,
@@ -180,7 +180,7 @@ window.DOMAIN = {
     "inDays": 90,
     "img": "../../assets/food/bakery/kahk.webp"
    },
-   {
+   { "img": "../../assets/food/bakery/mixed_petit_four.jpg",
     "name": "بيتيفور مشكل",
     "price": 150,
     "cost": 95,

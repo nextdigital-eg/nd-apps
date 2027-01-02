@@ -99,7 +99,7 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/food/fish/tilapia.jpg",
     "name": "بلطي",
     "price": 85,
     "cost": 65,
@@ -113,42 +113,42 @@ window.DOMAIN = {
     "qty": 25,
     "min": 8
    },
-   {
+   { "img": "../../assets/food/fish/sea_bass.jpg",
     "name": "قاروص",
     "price": 190,
     "cost": 150,
     "qty": 15,
     "min": 6
    },
-   {
+   { "img": "../../assets/food/fish/medium_shrimp.jpg",
     "name": "جمبري وسط",
     "price": 380,
     "cost": 310,
     "qty": 10,
     "min": 4
    },
-   {
+   { "img": "../../assets/food/fish/squid.jpg",
     "name": "سبيط",
     "price": 260,
     "cost": 200,
     "qty": 8,
     "min": 4
    },
-   {
+   { "img": "../../assets/food/fish/calamari.jpg",
     "name": "كاليماري",
     "price": 220,
     "cost": 170,
     "qty": 6,
     "min": 3
    },
-   {
+   { "img": "../../assets/food/fish/sardines.jpg",
     "name": "سردين",
     "price": 90,
     "cost": 65,
     "qty": 20,
     "min": 8
    },
-   {
+   { "img": "../../assets/food/fish/mackerel.jpg",
     "name": "ماكريل",
     "price": 120,
     "cost": 90,

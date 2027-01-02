@@ -76,21 +76,21 @@ window.DOMAIN = {
  },
  "seed": {
   "records": [
-   {
+   { "img": "../../assets/food/butcher/beef.jpg",
     "name": "لحمة بتلو",
     "price": 420,
     "cost": 360,
     "qty": 25,
     "min": 8
    },
-   {
+   { "img": "../../assets/food/butcher/lamb.jpg",
     "name": "لحمة ضاني",
     "price": 480,
     "cost": 410,
     "qty": 14,
     "min": 6
    },
-   {
+   { "img": "../../assets/food/butcher/minced.jpg",
     "name": "كفتة مفرومة",
     "price": 400,
     "cost": 340,
@@ -104,14 +104,14 @@ window.DOMAIN = {
     "qty": 30,
     "min": 10
    },
-   {
+   { "img": "../../assets/food/butcher/sausage.jpg",
     "name": "سجق بلدي",
     "price": 380,
     "cost": 320,
     "qty": 10,
     "min": 5
    },
-   {
+   { "img": "../../assets/food/butcher/pastirma.jpg",
     "name": "بسطرمة كيلو",
     "price": 620,
     "cost": 520,
