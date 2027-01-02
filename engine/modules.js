@@ -734,7 +734,11 @@ function personBlock(m, r) {
         : '<div class="stat"><div class="k">المستحق</div><div class="v mono">' + money(due) + '</div></div>') +
       '<div class="stat"><div class="k">آخر تعامل</div><div class="v mono">' + (last ? fullDate(last) : '—') + '</div></div>' +
       '</div>';
-    if (tel) h += '<div class="btn-row mt8"><a class="btn soft block" href="https://wa.me/2' + attr(tel.replace(/^0/, '')) + '" target="_blank" rel="noopener">واتساب</a></div>';
+    var _acts = '';
+    if (tel) _acts += '<a class="btn soft block" href="https://wa.me/2' + attr(tel.replace(/^0/, '')) + '" target="_blank" rel="noopener">واتساب</a>';
+    if (typeof hasPay === 'function' && hasPay()) _acts += '<button class="btn block" data-a="add-pay" data-id="' + attr(r.id) + '" type="button">تسجيل دفعة</button>';
+    _acts += '<button class="btn block" data-a="edit-rec" data-id="' + attr(r.id) + '" data-mod="' + attr(m.k) + '" type="button">تعديل البيانات</button>';
+    h += '<div class="btn-row mt8">' + _acts + '</div>';
     h += rows.length
       ? '<div class="card tight mt8">' + rows.slice(0, 40).map(function (x) {
         return '<div class="list-row"><div class="l-main"><div class="l-title">' + esc(x.kind) + (x.what ? ' — ' + esc(x.what) : '') + '</div>' +

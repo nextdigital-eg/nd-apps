@@ -152,7 +152,7 @@ window.DOMAIN = {
     "name": "ماكريل",
     "price": 120,
     "cost": 90,
-    "qty": 0,
+    "qty": 12,
     "min": 6
    },
    {

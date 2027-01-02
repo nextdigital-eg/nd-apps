@@ -172,7 +172,7 @@ window.DOMAIN = {
     "name": "سلطة صغيرة",
     "price": 25,
     "cost": 10,
-    "qty": 0,
+    "qty": 9,
     "min": 10
    },
    {

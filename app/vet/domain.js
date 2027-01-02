@@ -1,12 +1,4 @@
 window.DOMAIN = {
-  hero: '../../assets/hero/vet.jpg',
-  cats: [
-    { k: 'exam', label: 'كشف', img: '../../assets/cat/vet/exam.jpg' },
-    { k: 'vaccine', label: 'تطعيم', img: '../../assets/cat/vet/vaccine.jpg' },
-    { k: 'cats', label: 'قطط', img: '../../assets/cat/vet/cats.jpg' },
-    { k: 'checkup', label: 'متابعة', img: '../../assets/cat/vet/checkup.jpg' },
-    { k: 'team', label: 'الفريق', img: '../../assets/cat/vet/team.jpg' },
-  ],
  "slug": "vet",
  "name": "عيادة بيطرية برو",
  demoName: 'عيادة الحيوانات',
@@ -80,37 +72,43 @@ window.DOMAIN = {
     "name": "يارا عبد الله",
     "phone": "01011223344",
     "animal": "كلب",
-    "fee": 300
+    "fee": 300,
+    "owner": "أ. هشام فؤاد"
    },
    {
     "name": "سلمى سمير",
     "phone": "01277889900",
     "animal": "قطة",
-    "fee": 250
+    "fee": 250,
+    "owner": "أ. منى صابر"
    },
    {
     "name": "بوسي صلاح",
     "phone": "01155667788",
     "animal": "عصفور",
-    "fee": 150
+    "fee": 150,
+    "owner": "أ. عميل"
    },
    {
     "name": "كارول رضا",
     "phone": "01555443322",
     "animal": "قطة",
-    "fee": 250
+    "fee": 250,
+    "owner": "أ. منى صابر"
    },
    {
     "name": "سيد عبد الله",
     "phone": "01099887766",
     "animal": "كلب",
-    "fee": 400
+    "fee": 400,
+    "owner": "أ. هشام فؤاد"
    },
    {
     "name": "زياد عبد الله",
     "phone": "01233445566",
     "animal": "أرنب",
-    "fee": 200
+    "fee": 200,
+    "owner": "أ. سارة لبيب"
    }
   ],
   "payments": [
@@ -151,27 +149,29 @@ window.DOMAIN = {
    "procs": [{"name": "كشف", "price": 150}, {"name": "تحصين سنوي", "price": 300}, {"name": "تعقيم", "price": 1200}, {"name": "تحليل دم", "price": 250}, {"name": "أشعة", "price": 400}],
    
    "appts": [
-    {
-     "r": 0,
-     "animal": "كلب",
-     "reason": "تطعيم سنوي",
-     "doctor": "د. عمرو",
-     "price": 300,
-     "time": "12:00",
-     "status": "مؤكد",
-     "daysAgo": 0
-    },
-    {
-     "r": 1,
-     "animal": "قطة",
-     "reason": "كشف — قيء",
-     "doctor": "د. عمرو",
-     "price": 200,
-     "time": "13:30",
-     "status": "مؤكد",
-     "daysAgo": 0
-    }
-   ],
+   {
+    "r": 0,
+    "animal": "كلب",
+    "reason": "تطعيم سنوي",
+    "doctor": "د. عمرو",
+    "price": 300,
+    "time": "12:00",
+    "status": "مؤكد",
+    "daysAgo": 0,
+    "owner": "أ. هشام فؤاد"
+   },
+   {
+    "r": 1,
+    "animal": "قطة",
+    "reason": "كشف — قيء",
+    "doctor": "د. عمرو",
+    "price": 200,
+    "time": "13:30",
+    "status": "مؤكد",
+    "daysAgo": 0,
+    "owner": "أ. منى صابر"
+   }
+  ],
    "vaccines": [
     {
      "r": 0,
@@ -193,27 +193,29 @@ window.DOMAIN = {
     }
    ],
    "visits": [
-    {
-     "r": 1,
-     "animal": "قطة",
-     "problem": "قيء متكرر",
-     "doctor": "د. عمرو",
-     "weight": 3.2,
-     "status": "مع الدكتور",
-     "price": 200,
-     "daysAgo": 0
-    },
-    {
-     "r": 3,
-     "animal": "طير",
-     "problem": "رفض أكل",
-     "doctor": "د. سلمى",
-     "weight": 0.4,
-     "status": "في الانتظار",
-     "price": 150,
-     "daysAgo": 0
-    }
-   ],
+   {
+    "r": 1,
+    "animal": "قطة",
+    "problem": "قيء متكرر",
+    "doctor": "د. عمرو",
+    "weight": 3.2,
+    "status": "مع الدكتور",
+    "price": 200,
+    "daysAgo": 0,
+    "owner": "أ. منى صابر"
+   },
+   {
+    "r": 3,
+    "animal": "طير",
+    "problem": "رفض أكل",
+    "doctor": "د. سلمى",
+    "weight": 0.4,
+    "status": "في الانتظار",
+    "price": 150,
+    "daysAgo": 0,
+    "owner": "أ. كريم عادل"
+   }
+  ],
    "rx": [
     {
      "r": 1,
@@ -263,6 +265,11 @@ window.DOMAIN = {
     }
    ],
    "fields": [
+    {
+     "k": "owner",
+     "label": "صاحب الحيوان",
+     "type": "text"
+    },
     {
      "k": "animal",
      "label": "الحيوان"
@@ -341,6 +348,11 @@ window.DOMAIN = {
     }
    ],
    "fields": [
+    {
+     "k": "owner",
+     "label": "صاحب الحيوان",
+     "type": "text"
+    },
     {
      "k": "animal",
      "label": "الحيوان"
