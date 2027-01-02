@@ -67,7 +67,7 @@ function monthsList() {
 function monthAr(m) {
   var names = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var p = String(m).split('-');
-  return (names[Number(p[1]) - 1] || '') + ' ' + p[0];
+  return (names[Number(p[1]) - 1] || '') + ' ' + ar(p[0]);
 }
 function dateAr(iso) { return ar(String(iso || '').split('-').reverse().join('/')); }
 

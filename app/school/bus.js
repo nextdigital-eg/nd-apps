@@ -21,11 +21,11 @@ function routeRevenue(rid) {
 function renderBus() {
   var tabs = [
     { id: 'overview', name: 'نظرة عامة' },
-    { id: 'att', name: 'حضور الحافلة' },
+    { id: 'att', name: 'الحضور' },
     { id: 'subs', name: 'الاشتراكات' },
     { id: 'routes', name: 'الخطوط' }
   ];
-  var h = '<div class="chips">';
+  var h = '<div class="chips fit">';
   tabs.forEach(function (t) { h += '<button class="chip' + (BUS.tab === t.id ? ' on' : '') + '" data-btab="' + t.id + '">' + t.name + '</button>'; });
   h += '</div><div id="bus-body"></div>';
   $('#view').innerHTML = h;
@@ -70,7 +70,7 @@ function busAttendanceView() {
   var students = routeStudents(rid);
   var boarded = 0;
   students.forEach(function (s) { var a = busAtt(rid, s.id, date); if (a && a.status === 'ركب') boarded++; });
-  var h = '<div class="chips">';
+  var h = '<div class="chips fit">';
   routes.forEach(function (r) { h += '<button class="chip' + (r.id === rid ? ' on' : '') + '" data-br="' + r.id + '">' + esc(r.name) + '</button>'; });
   h += '</div>';
   h += '<div class="two"><div class="field"><label>التاريخ</label><input type="date" id="bus-date" value="' + date + '"></div>'
@@ -99,7 +99,9 @@ function busAttendanceView() {
 
 function busSubsView() {
   var subs = (DB.busSubs || []).filter(function (s) { return s.month === busMonth(); });
-  var h = '<div class="sec"><div class="field"><label>الشهر</label><input type="month" id="bus-month" value="' + busMonth() + '"></div></div>';
+  var h = '<div class="sec"><div class="field"><label>الشهر</label>'
+    + '<button type="button" class="btn block" id="bus-month-btn" style="justify-content:space-between"><span>' + monthArFull(busMonth()) + '</span><span style="opacity:.6">تغيير</span></button>'
+    + '<input type="month" id="bus-month" data-arskip="1" value="' + busMonth() + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>اشتراكات ' + monthAr(busMonth()) + '</h2><span class="hint">' + ar(subs.length) + '</span></div><div class="card tight">';
   if (!subs.length) h += '<div class="empty">مفيش اشتراكات الشهر ده</div>';
   subs.forEach(function (s) {

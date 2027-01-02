@@ -67,7 +67,7 @@ function hrToday() {
   h += '<div class="sec"><div class="field"><label>تاريخ اليوم</label>'
     + '<button type="button" class="btn block" id="hr-date-btn" style="justify-content:space-between">'
     + '<span>' + fullDateAr(date) + '</span><span style="opacity:.6">تغيير</span></button>'
-    + '<input type="date" id="hr-date" value="' + date + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
+    + '<input type="date" id="hr-date" data-arskip="1" value="' + date + '" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none"></div></div>';
   h += '<div class="sec"><div class="sec-head"><h2>حضور ' + fullDateAr(date) + '</h2><span class="hint">' + ar(present) + ' حاضر · ' + ar(absent) + ' غايب · ' + ar(late) + ' متأخر</span></div><div class="card tight">';
   list.forEach(function (e) {
     var a = attOf(e.id, date);
@@ -75,8 +75,10 @@ function hrToday() {
     h += '<div class="list-row wrap att-row" style="cursor:default"><span class="av">' + esc(initials(e.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(e.name) + '</span>'
       + '<span class="sub">' + esc(e.job) + ' · ' + esc(e.dept) + (a && a.in ? ' · ' + ar(a.in) + '–' + ar(a.out || '—') : '') + ' · <span style="color:#64748b">' + st + '</span></span></span>'
-      + '<button class="btn sm ' + (st === 'حاضر' ? 'ok' : '') + '" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
-      + '<button class="btn sm ' + (st === 'غايب' ? 'danger' : '') + '" data-att="' + e.id + '" data-st="غايب">غايب</button></div>';
+      + '<span class="acts" style="width:100%;display:flex;gap:8px;margin-top:6px">'
+      + '<button class="btn sm' + (st === 'حاضر' ? ' ok' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="حاضر">حاضر</button>'
+      + '<button class="btn sm' + (st === 'غايب' ? ' danger' : '') + '" style="flex:1" data-att="' + e.id + '" data-st="غايب">غايب</button>'
+      + '</span></div>';
   });
   h += '</div></div>';
   h += '<div class="btn-row"><button class="btn ok" id="hr-all">تحضير الكل النهاردة</button></div>';

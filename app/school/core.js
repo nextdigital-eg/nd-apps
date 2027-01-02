@@ -36,6 +36,37 @@ function fullDateAr(iso) {
   if (p.length < 3) return '';
   return ar(Number(p[2])) + ' ' + (names[Number(p[1]) - 1] || '') + ' ' + ar(p[0]);
 }
+
+/* تاريخ/شهر عربي بدل حقول المتصفح اللاتينية */
+function arDateUI(root) {
+  root = root || document;
+  var els = root.querySelectorAll('input[type=date],input[type=month]');
+  Array.prototype.forEach.call(els, function (inp) {
+    if (inp.getAttribute('data-ardate')) return;
+    inp.setAttribute('data-ardate', '1');
+    if (inp.getAttribute('data-arskip')) return;
+    var wrap = document.createElement('div');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn block';
+    b.style.cssText = 'justify-content:space-between;width:100%';
+    var lab = document.createElement('span');
+    var ch = document.createElement('span'); ch.style.opacity = '.6'; ch.textContent = 'تغيير';
+    function paint() {
+      lab.textContent = inp.type === 'month' ? monthArFull(inp.value) : fullDateAr(inp.value);
+    }
+    paint();
+    b.appendChild(lab); b.appendChild(ch);
+    inp.style.cssText = 'position:absolute;opacity:0;width:1px;height:1px;pointer-events:none';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(b);
+    b.onclick = function () {
+      try { inp.showPicker(); } catch (e) { inp.style.pointerEvents = 'auto'; inp.focus(); inp.click(); }
+    };
+    inp.addEventListener('change', paint);
+    inp.addEventListener('input', paint);
+  });
+}
+
 function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
 /* التليفون لاتيني دايمًا (قاعدة هيام) */
 function phone(v) {
@@ -91,6 +122,7 @@ function load() {
   if (!DB || !DB.school) { DB = seedData(); save(); }
   if (!DB.roles) DB.roles = seedData().roles;
   if (!DB.academy) { DB.academy = seedAcademy(DB.teachers).academy; save(); }
+  if (!DB.books) { var fc = seedFacilities(DB.students); DB.books = fc.books; DB.loans = fc.loans; DB.stockItems = fc.stockItems; DB.stockMoves = fc.stockMoves; DB.clinicVisits = fc.clinicVisits; save(); }
   if (!DB.busRoutes) { var bs = seedBus(DB.students); DB.busRoutes = bs.busRoutes; DB.busSubs = bs.busSubs; DB.busAttendance = bs.busAttendance; save(); }
   if (!DB.employees) { var hr = seedHR(DB.teachers); DB.employees = hr.employees; DB.attendance = hr.attendance; DB.deductions = hr.deductions; save(); }
   if (!DB.videos) { DB.videos = seedVideos(DB.teachers, DB.academy || {}).videos; DB.videoLinks = DB.videoLinks || []; save(); }
@@ -219,7 +251,7 @@ function classAvg(cid, term) {
 }
 
 /* ---------- تنقّل ---------- */
-var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'settings'];
+var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'fac', 'settings'];
 function go(route) {
   if (ROUTES.indexOf(route) < 0) route = 'home';
   location.hash = '#/' + route;
