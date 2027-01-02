@@ -536,14 +536,9 @@
      "img": "assets/food/gifts/notebook.jpg"
     },
     {
-     "name": "مزهرية صغيرة",
+     "name": "مزهرية زجاج",
      "price": 160,
      "img": "assets/food/gifts/vase.jpg"
-    },
-    {
-     "name": "علبة شوكولاتة",
-     "price": 260,
-     "img": "assets/food/gifts/chocolate.jpg"
     }
    ]
   },
@@ -634,12 +629,12 @@
     {
      "name": "حذاء رياضي",
      "price": 650,
-     "img": "assets/food/shoes/sport_1.jpg"
+     "img": "assets/food/shoes/sneaker.jpg"
     },
     {
-     "name": "حذاء نسائي مسطح",
-     "price": 420,
-     "img": "assets/food/shoes/slippers_0.jpg"
+     "name": "شبشب طبي",
+     "price": 180,
+     "img": "assets/food/shoes/slides.jpg"
     },
     {
      "name": "صندل جلد",
@@ -647,9 +642,9 @@
      "img": "assets/food/shoes/sandals_0.jpg"
     },
     {
-     "name": "شبشب",
-     "price": 150,
-     "img": "assets/food/shoes/sandals_1.jpg"
+     "name": "صندل نسائي",
+     "price": 420,
+     "img": "assets/food/shoes/sandal2.jpg"
     },
     {
      "name": "كعب نسائي",
