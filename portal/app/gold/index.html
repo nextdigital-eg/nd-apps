@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23C2410C%27/%3E%3C/svg%3E">
+<title>دهب برو — تطبيقات نكست ديجيتال</title>
+<style>
+:root{--ink:#1C1917;--gray:#78716C;--bg:#FFFBF5;--line:#EDE4D8;--card:#fff;--title:#7C2D12;--brand:#C2410C;--green:#15803D;--wa:#128C7E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:13px;color:var(--gray);max-width:1060px;margin:0 auto}
+.top .back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:800;color:var(--title)}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:11px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:center;display:inline-block}
+.btn.try{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{background:#fff;color:var(--title);border:1px solid #E7D6C6}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.big{padding:13px 20px;font-size:15px}
+.hero{background:#FFF4E8;border-bottom:1px solid #F2E4D3}
+.hero .in{max-width:1060px;margin:0 auto;padding:26px 18px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.hero h1{margin:0 0 10px;font-size:31px;line-height:1.35;color:var(--title);font-weight:800}
+.hero .sub{margin:0 0 14px;font-size:15px;color:#44403C}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.points li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#44403C;font-weight:600}
+.points li:before{content:"✓ ";color:var(--green);font-weight:800}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.pic{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+.hero .pic{box-shadow:0 12px 32px rgba(124,45,18,.14)}
+.hero .pic img{max-height:520px;object-fit:cover;object-position:top}
+.zoomhint{display:block;text-align:center;font-size:11.5px;color:var(--gray);padding:6px;border-top:1px solid var(--line);background:#fff}
+section{padding:28px 0 0}
+section > h2{font-size:22px;margin:0 0 4px;color:var(--title)}
+section > .lead{margin:0 0 14px;font-size:13.5px;color:var(--gray)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:700;color:#44403C;cursor:pointer}
+.chip:active,.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{border-color:var(--green);color:var(--green);background:#F0FDF4}
+@media(min-width:821px){.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.chip{text-align:center;padding:10px 6px;font-size:13px}}
+.featured{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(124,45,18,.08);margin-bottom:14px;align-items:center}
+.featured .pic{border-radius:14px}
+.featured .pic img{max-height:470px;object-fit:cover;object-position:top}
+.featured .badge{display:inline-block;background:#FFF1E3;color:#9A3412;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;margin-bottom:8px}
+.featured h3{margin:0 0 6px;font-size:21px;color:var(--title)}
+.featured .d{margin:0 0 10px;font-size:14px;color:#44403C}
+.feats{list-style:none;margin:0 0 12px;padding:0}
+.feats li{font-size:13px;color:#44403C;padding:3px 0}
+.feats li:before{content:"✓ ";color:var(--green);font-weight:800}
+.price{font-size:16px;font-weight:800;color:var(--ink)}
+.price small{font-weight:600;color:var(--gray);font-size:12px}
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 2px 8px rgba(28,25,23,.04)}
+.row .txt{flex:0 1 auto;max-width:430px;min-width:0}
+.row .acts{margin:0;flex:0 0 auto}
+.row .th{flex:0 0 180px;width:180px;height:118px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#FBF7F1}
+.row .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.nowrap{white-space:nowrap}
+.inside{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.inside li{font-size:13.5px;color:#44403C;padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.inside li:before{content:"✓ ";color:var(--green);font-weight:800}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.trust span{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+@media(max-width:820px){.inside{grid-template-columns:1fr}.inside li{padding:5px 9px;font-size:13px}}
+.appgrid{grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:820px){.appgrid{grid-template-columns:1fr}}
+.row h4{margin:0;font-size:15px;color:var(--title)}
+.row .d{margin:2px 0 3px;font-size:12.5px;color:var(--gray)}
+.row .acts{margin:0;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rows{max-width:900px;margin:0 auto}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:15.5px;color:var(--title)}
+.step p{margin:0;font-size:13px;color:#44403C}
+.pricecard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(124,45,18,.07)}
+.pricecard > .big{font-size:34px;font-weight:800;color:var(--title);line-height:1.2}
+.pricecard .acts .btn.big{font-size:15px}
+.pricecard > .big small{font-size:15px;font-weight:700;color:var(--gray)}
+.pricecard ul{list-style:none;margin:14px auto 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px}
+.pricecard li{background:#F7F3EC;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#44403C}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:var(--brand);font-weight:800;font-size:18px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:8px 0 0;font-size:13.5px;color:#44403C}
+.end{background:#FFF4E8;border:1px solid #F2E4D3;border-radius:22px;padding:26px;text-align:center;margin-top:30px}
+.end h2{margin:0 0 6px;font-size:23px;color:var(--title)}
+.end p{margin:0 auto 16px;max-width:560px;font-size:14px;color:#44403C}
+.end .acts{justify-content:center}
+footer{padding:26px 18px 30px;text-align:center;font-size:12px;color:var(--gray)}
+.pick{position:fixed;inset:0;background:rgba(28,25,23,.62);display:none;align-items:center;justify-content:center;z-index:80;padding:14px}
+.pick.on{display:flex}
+.pbox{position:relative;background:#fff;border-radius:20px;padding:20px 18px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.pbox .x{position:absolute;top:10px;left:10px;border:0;background:#F5EFE7;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer;color:var(--title)}
+.pbox h3{margin:0 0 4px;font-size:18px;color:var(--title)}
+.pbox .q{font-size:12.5px;color:var(--gray);margin:0 0 12px}
+.pk-opt{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:#44403C}
+.pk-opt:hover{border-color:var(--green);color:var(--green)}
+.pk-bar{display:flex;gap:8px;margin-top:14px}
+#pk-body{padding-bottom:8px}
+.pk-opt:last-of-type{margin-bottom:4px}
+.pk-res .pic{max-width:250px;margin:0 auto 10px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,25,23,.08);z-index:40}
+.bar .p{font-size:13px;font-weight:800;color:var(--title);white-space:nowrap}
+.bar .p small{display:block;font-weight:600;color:var(--gray);font-size:11px}
+.bar .btn{flex:1;padding:12px 10px}
+.lb{position:fixed;inset:0;background:rgba(28,25,23,.86);display:none;align-items:center;justify-content:center;z-index:70;padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:min(430px,94vw);max-height:86vh;width:auto;border-radius:16px;background:#fff;display:block}
+.lb .x{position:absolute;top:12px;left:12px;background:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:20px;font-weight:800;cursor:pointer;color:var(--title)}
+.sheet{position:fixed;inset:0;background:rgba(28,25,23,.5);display:none;align-items:flex-end;z-index:60}
+.sheet.on{display:flex}
+.sheet .panel{background:#fff;width:100%;max-width:620px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px;max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:19px;color:var(--title)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.kv b{color:var(--title)}
+.tiny{font-size:12px;color:var(--gray)}
+@media(max-width:820px){
+ .hero .in{grid-template-columns:1fr;padding:20px 18px 24px;gap:16px}
+ .hero h1{font-size:26px}
+ .hero .pic img{max-height:360px}
+ .featured{grid-template-columns:1fr;padding:12px}
+ .featured .pic img{max-height:320px}
+ .steps{grid-template-columns:1fr}
+ section > h2{font-size:20px}
+ .row{display:grid;grid-template-columns:64px 1fr;gap:10px}
+ .row .th{flex:auto;width:64px;height:96px}
+ .row .txt{max-width:none}
+ .row .acts{grid-column:1/-1;display:flex;gap:8px;margin:0}
+ .row .acts .btn{flex:1;padding:11px 8px;font-size:13.5px}
+ .bar{display:flex}
+ body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../../sector/retail/">‹ تجارة وتجزئة</a><span>دهب برو</span></div><div class="wrap" style="padding-top:14px;padding-bottom:8px"><div class="featured appgrid"><div class="pic" data-zoom="gold.png"><img src="gold.png" alt="شاشة تطبيق دهب برو" width="390" height="844" loading="eager"><span class="zoomhint">دوس على الصورة تكبّرها</span></div><div><span class="badge">تطبيق إدارة دهب برو</span><h3 style="font-size:24px">دهب برو</h3><p class="d">دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل</p><ul class="feats"></ul><div class="tiny" style="margin:4px 0 10px"><b>لمين:</b> </div><div class="price" style="font-size:22px"><span class="nowrap">750 ج.م مرة واحدة</span></div><div class="tiny" style="margin:2px 0 8px">مش اشتراك شهري · مفيش رسوم تأسيس · مفيش عقد</div><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/gold/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AF%D9%87%D8%A8%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div><div class="tiny" style="margin-top:10px">بيشتغل من غير إنترنت · البيانات على جهازك · نسخة احتياطية من الإعدادات</div></div></div><section><h2>إيه اللي جوه دهب برو</h2><p class="lead">كل بند هنا موجود في التطبيق نفسه — مش كلام تسويق.</p><ul class="inside"><li>بيع وفاتورة من الموبايل</li><li>طباعة الفاتورة</li><li>مخزون بالكمية والحد الأدنى</li><li>تنبيه النواقص</li><li>تقارير النهاردة وآخر ٧ أيام</li><li>تصدير CSV</li><li>عملاء وآجل ومستحقات</li><li>مستخدمين وورديات (مالك/كاشير)</li><li>نسخة احتياطية بزرار</li><li>شغل من غير إنترنت</li><li>تفعيل بكود</li><li>حجز بموعد وسعر</li><li>عروض وخصومات</li><li>أكثر من فرع</li></ul><div class="tiny" style="margin-top:10px">النسخة الأساسية على جهاز واحد. وجوه التطبيق مستخدمين بصلاحيات (مالك وكاشير) وفروع.</div><div class="trust"><span>مفيش رسوم تأسيس</span><span>مفيش اشتراك شهري</span><span>مفيش عقد</span></div></section><section><h2>إزاي تشتري وإزاي يتركب</h2><div class="steps"><div class="step"><b>1</b><h3>كلّمنا على واتساب</h3><p>تبعت رسالة فيها اسم التطبيق، ونسألك عن نشاطك لو محتاجين.</p></div><div class="step"><b>2</b><h3>تدفع وتستلم اللينك والدليل</h3><p>بعد الدفع يوصلك لينك التطبيق وكود التفعيل ودليل مصوّر خطوة بخطوة على واتساب.</p></div><div class="step"><b>3</b><h3>تفعّل على جهازك</h3><p>تفتح اللينك على جهازك وتدخل كود التفعيل، والتطبيق يشتغل من غير إنترنت.</p></div></div></section><section><h2>الدعم</h2><div class="step" style="max-width:640px"><h3>على واتساب، ورد في نفس اليوم</h3><p>الدعم بيتكلم معاك على واتساب على نفس الرقم اللي بتبعت عليه. الرد في نفس يوم الشغل — مفيش مواعيد متعهد بها غير كده.</p></div></section><section><h2>بياناتك على جهازك</h2><div class="steps"><div class="step"><b>١</b><h3>من غير إنترنت</h3><p>بعد أول فتحة، بيفتح ويشتغل عادي ولو النت قطع.</p></div><div class="step"><b>٢</b><h3>البيانات على جهازك</h3><p>الأصناف والأوردرات والعملاء متخزنين على جهازك انت.</p></div><div class="step"><b>٣</b><h3>نسخة احتياطية</h3><p>من إعدادات التطبيق: «تنزيل نسخة احتياطية».</p></div></div></section><section class="end"><h2>جرّب دهب برو قبل ما تدفع</h2><p>افتح التجربة ببيانات جاهزة، ولو عاجبك كلّمنا على واتساب.</p><div class="acts"><a class="btn try big" href="https://nextdigital-eg.github.io/nd-apps/app/gold/?demo=1" target="_blank" rel="noopener">جرّب مجانًا</a><a class="btn wa big" href="https://wa.me/201041665487?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AF%D9%87%D8%A8%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1" target="_blank" rel="noopener">اسأل على واتساب</a></div></section></div><footer>دهب برو · السعر 750 ج.م مرة واحدة</footer>
+<div class="lb" id="lb"><button class="x" aria-label="قفل">×</button><img alt="شاشة التطبيق"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<script>window.PORTAL={"apps": [{"slug": "gold", "name": "دهب برو", "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل", "brand": "#a16207", "brandDark": "#854d0e", "brandSoft": "#fef3c7", "price": 750, "fields": ["اسم القطعة", "النوع"], "demo": "https://nextdigital-eg.github.io/nd-apps/app/gold/?demo=1", "what": "", "feats": [], "who": "", "sector": "retail", "noun": "دهب برو"}], "price": 750, "wa": "201041665487", "sector": "retail"};</script>
+<script>window.SECTOR_KEY="retail";window.SECTOR_APPS={"apps": [{"slug": "gold", "name": "دهب برو", "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل", "brand": "#a16207", "brandDark": "#854d0e", "brandSoft": "#fef3c7", "price": 750, "fields": ["اسم القطعة", "النوع"], "demo": "https://nextdigital-eg.github.io/nd-apps/app/gold/?demo=1", "what": "", "feats": [], "who": "", "sector": "retail", "noun": "دهب برو"}], "price": 750, "wa": "201041665487", "sector": "retail"}.apps;</script>
+<script>
+(function(){
+  var P = window.PORTAL || {}, apps = window.SECTOR_APPS || [], KEY = window.SECTOR_KEY || '';
+  var feat = apps[0] || null;
+  function wa(a){ return 'https://wa.me/' + P.wa + '?text=' + encodeURIComponent('السلام عليكم، عايز أجرب تطبيق إدارة ' + (a.noun || a.name) + ' مجانًا قبل الشراء'); }
+  function money(n){ return Number(n).toLocaleString('en-US') + ' ج.م'; }
+  function go(slug){
+    var el = document.getElementById('app-' + slug);
+    if (!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.style.outline = '2px solid #15803D';
+    setTimeout(function(){ el.style.outline = 'none'; }, 1600);
+    [].forEach.call(document.querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c.getAttribute('data-go') === slug); });
+  }
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest('[data-go]');
+    if (chip) { go(chip.getAttribute('data-go')); return; }
+    var z = e.target.closest('[data-zoom]');
+    if (z) { var lb = document.getElementById('lb'); lb.querySelector('img').src = z.getAttribute('data-zoom'); lb.classList.add('on'); return; }
+    if (e.target.closest('#lb') || e.target.id === 'lb') document.getElementById('lb').classList.remove('on');
+    var d = e.target.closest('[data-slug]');
+    if (d) { openSheet(d.getAttribute('data-slug')); return; }
+    if (e.target.closest('[data-close]')) document.getElementById('sheet').classList.remove('on');
+  });
+  function openSheet(slug){
+    var a = apps.filter(function(x){ return x.slug === slug; })[0]; if (!a) return;
+    document.getElementById('panel').innerHTML =
+      '<h2>' + a.name + '</h2><div class="tiny">' + (a.what || a.sub) + '</div>' +
+      (a.feats && a.feats.length ? '<div style="margin:10px 0 4px">' + a.feats.map(function(f){ return '<div class="kv"><span>' + f + '</span><b>✓</b></div>'; }).join('') + '</div>' : '') +
+      (a.who ? '<div class="tiny" style="margin-top:8px"><b>لمين:</b> ' + a.who + '</div>' : '') +
+      '<div class="kv"><span>السعر</span><b>' + (a.price ? money(a.price) + ' مرة واحدة' : 'لسه بيتحدد') + '</b></div>' +
+      '<div class="kv"><span>التجربة</span><b>مجانًا قبل الدفع</b></div>' +
+      '<div class="kv"><span>التشغيل</span><b>من غير إنترنت</b></div>' +
+      '<div class="kv"><span>البيانات</span><b>على جهازك</b></div>' +
+      '<div class="acts"><a class="btn try" href="' + a.demo + '" target="_blank" rel="noopener">جرّب مجانًا</a>' +
+      '<a class="btn wa" href="' + wa(a) + '" target="_blank" rel="noopener">اسأل على واتساب</a>' +
+      '<button class="btn ghost" data-close="1">قفل</button></div>';
+    document.getElementById('sheet').classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>

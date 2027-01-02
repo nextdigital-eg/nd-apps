@@ -1,20 +1,38 @@
 window.PORTAL = {
  "apps": [
   {
+   "slug": "academy",
+   "name": "أكاديمية برو",
+   "sub": "أكاديمية برو — كورسات ومجموعات وحضور واشتراك شهري",
+   "brand": "#15803d",
+   "brandDark": "#166534",
+   "brandSoft": "#dcfce7",
+   "price": 750,
+   "fields": [
+    "اسم اللاعب",
+    "موبايل ولي الأمر",
+    "المجموعة/الكورس",
+    "سنة الميلاد",
+    "المستوى"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/academy/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "education"
+  },
+  {
    "slug": "accountant",
    "name": "محاسب برو",
-   "sub": "عملاء واشتراك شهري وتحصيل من الموبايل",
-   "brand": "#4338ca",
-   "brandDark": "#3730a3",
-   "brandSoft": "#e0e7ff",
+   "sub": "عملاء واشتراكات وإقرارات ومستندات",
+   "brand": "#334155",
+   "brandDark": "#1e293b",
+   "brandSoft": "#e2e8f0",
    "price": 750,
    "fields": [
     "اسم العميل",
     "الموبايل",
-    "النشاط",
-    "الاشتراك الشهري",
-    "الرقم الضريبي",
-    "الدورة المحاسبية"
+    "النوع"
    ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/accountant/?demo=1",
    "what": "عملاء ومحاسبة كل واحد، وإقرارات وفواتير، ومستندات، ومرتبات، ومهام متابعة.",
@@ -48,6 +66,45 @@ window.PORTAL = {
     "مواعيد لكل فني"
    ],
    "who": "لشركات وورش صيانة التكييف.",
+   "sector": "services"
+  },
+  {
+   "slug": "agency",
+   "name": "وكالة برو",
+   "sub": "وكالة برو — عملاء ومشاريع وعقود ومهام الفريق",
+   "brand": "#4f46e5",
+   "brandDark": "#4338ca",
+   "brandSoft": "#e0e7ff",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الخدمة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/agency/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
+  },
+  {
+   "slug": "aluminum",
+   "name": "ألومنيوم برو",
+   "sub": "ورشة ألومنيوم ومطابخ — مقاسات وتركيب ومخزون من الموبايل",
+   "brand": "#475569",
+   "brandDark": "#334155",
+   "brandSoft": "#e2e8f0",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "العنوان",
+    "نوع الشغل"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/aluminum/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
    "sector": "services"
   },
   {
@@ -100,6 +157,54 @@ window.PORTAL = {
    ],
    "who": "لمحلات العطارة والأعشاب.",
    "sector": "food"
+  },
+  {
+   "slug": "autoparts",
+   "name": "قطع غيار برو",
+   "sub": "قطع غيار ومخزون وطلبات ورش من الموبايل",
+   "brand": "#0f766e",
+   "brandDark": "#115e59",
+   "brandSoft": "#ccfbf1",
+   "price": 750,
+   "fields": [
+    "اسم القطعة",
+    "الموديل",
+    "الكود",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "نوع القطعة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/autoparts/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "retail"
+  },
+  {
+   "slug": "bags",
+   "name": "شنط برو",
+   "sub": "شنط وحقائب ومخزون وطلبات من الموبايل",
+   "brand": "#7c3aed",
+   "brandDark": "#5b21b6",
+   "brandSoft": "#ede9fe",
+   "price": 750,
+   "fields": [
+    "اسم الموديل",
+    "اللون",
+    "الخامة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "المقاس"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/bags/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "retail"
   },
   {
    "slug": "bakery",
@@ -256,6 +361,44 @@ window.PORTAL = {
    "sector": "food"
   },
   {
+   "slug": "canteen",
+   "name": "كانتين برو",
+   "sub": "ساندوتشات ومشروبات ومبيعات سريعة من الموبايل",
+   "brand": "#0d9488",
+   "brandDark": "#0f766e",
+   "brandSoft": "#ccfbf1",
+   "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "القسم"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/canteen/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "food"
+  },
+  {
+   "slug": "carpenter",
+   "name": "نجار برو",
+   "sub": "موبيليا وأبواب ومقاسات وتنفيذ",
+   "brand": "#92400e",
+   "brandDark": "#78350f",
+   "brandSoft": "#fef3c7",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "القطعة",
+    "الخامة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carpenter/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "services"
+  },
+  {
    "slug": "carpets",
    "name": "غسيل سجاد برو",
    "sub": "أوردرات غسيل سجاد وتحصيل من الموبايل",
@@ -279,6 +422,30 @@ window.PORTAL = {
     "مستلزمات وحساب عمال"
    ],
    "who": "لمغاسل السجاد والموكيت.",
+   "sector": "services"
+  },
+  {
+   "slug": "carrental",
+   "name": "إيجار سيارات برو",
+   "sub": "إيجار سيارات برو — أسطول وعقود إيجار وتسليم واستلام",
+   "brand": "#0369a1",
+   "brandDark": "#075985",
+   "brandSoft": "#e0f2fe",
+   "price": 750,
+   "fields": [
+    "اسم المستأجر",
+    "الموبايل",
+    "العربية",
+    "من تاريخ",
+    "إلى تاريخ",
+    "عدد الأيام",
+    "قيمة العقد",
+    "التأمين"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/carrental/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
    "sector": "services"
   },
   {
@@ -309,7 +476,7 @@ window.PORTAL = {
   },
   {
    "slug": "center",
-   "name": "",
+   "name": "خديجة السيد",
    "sub": "",
    "brand": "",
    "brandDark": "",
@@ -400,6 +567,30 @@ window.PORTAL = {
    "sector": "retail"
   },
   {
+   "slug": "contracting",
+   "name": "مقاولات برو",
+   "sub": "مقاولات برو — مشاريع ومراحل ومقايسات ومستخلصات",
+   "brand": "#7c2d12",
+   "brandDark": "#5c2110",
+   "brandSoft": "#ffedd5",
+   "price": 750,
+   "fields": [
+    "اسم المشروع",
+    "العميل",
+    "موبايل العميل",
+    "قيمة العقد",
+    "تاريخ البدء",
+    "التسليم المتوقع",
+    "المكان",
+    "نوع المشروع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/contracting/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
+  },
+  {
    "slug": "courses",
    "name": "كورسات برو",
    "sub": "طلبة وحضور واشتراك شهري من الموبايل",
@@ -450,6 +641,26 @@ window.PORTAL = {
    ],
    "who": "لعيادات ومراكز الأسنان.",
    "sector": "health"
+  },
+  {
+   "slug": "electrician",
+   "name": "كهربائي برو",
+   "sub": "كهربائي برو — أعطال وتركيبات ومقايسات وعقود صيانة",
+   "brand": "#ca8a04",
+   "brandDark": "#a16207",
+   "brandSoft": "#fef9c3",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "العنوان",
+    "نوع الشغل"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/electrician/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "services"
   },
   {
    "slug": "electronics",
@@ -655,6 +866,44 @@ window.PORTAL = {
    "sector": "retail"
   },
   {
+   "slug": "gold",
+   "name": "دهب برو",
+   "sub": "دهب برو — ذهب بالوزن والمصنعية وفواتير من الموبايل",
+   "brand": "#a16207",
+   "brandDark": "#854d0e",
+   "brandSoft": "#fef3c7",
+   "price": 750,
+   "fields": [
+    "اسم القطعة",
+    "النوع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/gold/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "retail"
+  },
+  {
+   "slug": "govservices",
+   "name": "خدمات حكومية برو",
+   "sub": "مكتب خدمات حكومية — استخراج أوراق وشهادات ومتابعة من الموبايل",
+   "brand": "#1d4ed8",
+   "brandDark": "#1e3a8a",
+   "brandSoft": "#dbeafe",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الملاحظات",
+    "نوع الخدمة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/govservices/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
+  },
+  {
    "slug": "gym",
    "name": "",
    "sub": "",
@@ -672,6 +921,29 @@ window.PORTAL = {
    ],
    "who": "للجيم ومراكز اللياقة.",
    "sector": "fitness"
+  },
+  {
+   "slug": "halls",
+   "name": "قاعات برو",
+   "sub": "قاعات برو — قاعات ومناسبات وحجز وعربون وباقات",
+   "brand": "#be123c",
+   "brandDark": "#9f1239",
+   "brandSoft": "#ffe4e6",
+   "price": 750,
+   "fields": [
+    "اسم القاعة",
+    "المكان",
+    "السعة (فرد)",
+    "سعر الليلة",
+    "العربون",
+    "موبايل الحجز",
+    "نوع القاعة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/halls/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "services"
   },
   {
    "slug": "hardware",
@@ -748,6 +1020,24 @@ window.PORTAL = {
     "وردية وتقفيل كاش"
    ],
    "who": "لمحلات العصير والكوكتيلات.",
+   "sector": "food"
+  },
+  {
+   "slug": "kiosk",
+   "name": "كشك برو",
+   "sub": "كشك برو — منيو سريع وكاشير ومخزون لعربية الأكل",
+   "brand": "#dc2626",
+   "brandDark": "#b91c1c",
+   "brandSoft": "#fee2e2",
+   "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "القسم"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/kiosk/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
    "sector": "food"
   },
   {
@@ -1009,6 +1299,29 @@ window.PORTAL = {
    "sector": "education"
   },
   {
+   "slug": "nuts",
+   "name": "مكسرات برو",
+   "sub": "مكسرات وياميش بالكيلو — مخزون وطلبات من الموبايل",
+   "brand": "#a16207",
+   "brandDark": "#854d0e",
+   "brandSoft": "#fef9c3",
+   "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "النوع",
+    "سعر الكيلو",
+    "سعر الشراء",
+    "الكمية (كيلو)",
+    "الحد الأدنى",
+    "الوزن"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/nuts/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "food"
+  },
+  {
    "slug": "officefurniture",
    "name": "أثاث مكتبي برو",
    "sub": "أثاث مكتبي ومخزون وتحصيل من الموبايل",
@@ -1034,6 +1347,30 @@ window.PORTAL = {
    ],
    "who": "لمحلات الأثاث المكتبي ومجهزي المكاتب والشركات.",
    "sector": "retail"
+  },
+  {
+   "slug": "oils",
+   "name": "زيوت برو",
+   "sub": "زيوت وفلاتر وتغيير زيت — مخزون وخدمة من الموبايل",
+   "brand": "#b45309",
+   "brandDark": "#92400e",
+   "brandSoft": "#fef3c7",
+   "price": 750,
+   "fields": [
+    "اسم الصنف",
+    "اللزوجة / المقاس",
+    "الماركة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "نوع الزيت"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/oils/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "food"
   },
   {
    "slug": "optician",
@@ -1116,6 +1453,24 @@ window.PORTAL = {
    ],
    "who": "لمحلات العطور ومستحضرات التجميل.",
    "sector": "beauty"
+  },
+  {
+   "slug": "petshop",
+   "name": "بت شوب برو",
+   "sub": "بت شوب برو — منتجات وطعام ومواعيد تطعيم وتنظيف",
+   "brand": "#c2410c",
+   "brandDark": "#9a3412",
+   "brandSoft": "#ffedd5",
+   "price": 750,
+   "fields": [
+    "اسم المنتج",
+    "النوع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/petshop/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "retail"
   },
   {
    "slug": "pharmacy",
@@ -1469,6 +1824,27 @@ window.PORTAL = {
    "sector": "retail"
   },
   {
+   "slug": "spa",
+   "name": "سبا برو",
+   "sub": "سبا برو — مساج وجلسات وكروت اشتراك من الموبايل",
+   "brand": "#7e22ce",
+   "brandDark": "#6b21a8",
+   "brandSoft": "#f3e8ff",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "الخدمة المفضلة",
+    "ملاحظات (حساسية / ضغط)",
+    "النوع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/spa/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "beauty"
+  },
+  {
    "slug": "sports",
    "name": "أدوات رياضية برو",
    "sub": "أدوات وملابس رياضية ومخزون من الموبايل",
@@ -1522,6 +1898,44 @@ window.PORTAL = {
    "sector": "retail"
   },
   {
+   "slug": "stays",
+   "name": "شاليهات برو",
+   "sub": "شاليهات ووحدات إيجار بالليلة والمواسم",
+   "brand": "#0e7490",
+   "brandDark": "#155e75",
+   "brandSoft": "#cffafe",
+   "price": 750,
+   "fields": [
+    "اسم الوحدة",
+    "المكان",
+    "النوع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/stays/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "services"
+  },
+  {
+   "slug": "studio",
+   "name": "استوديو برو",
+   "sub": "استوديو تصوير — حجز جلسات وباكدجات ومدفوعات من الموبايل",
+   "brand": "#9d174d",
+   "brandDark": "#831843",
+   "brandSoft": "#fce7f3",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع الجلسة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/studio/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
+  },
+  {
    "slug": "sweets",
    "name": "حلويات برو",
    "sub": "حلويات شرقية وغربية ومخزون من الموبايل",
@@ -1535,7 +1949,7 @@ window.PORTAL = {
     "سعر الشراء",
     "الكمية (كيلو)",
     "الحد الأدنى",
-    "تاريخ الانتهاء"
+    "الوحدة"
    ],
    "demo": "https://nextdigital-eg.github.io/nd-apps/app/sweets/?demo=1",
    "what": "بيع الحلويات بالكيلو، وسعر النهاردة، وصلاحية وتنبيه نواقص.",
@@ -1546,6 +1960,49 @@ window.PORTAL = {
    ],
    "who": "لمحلات الحلويات الشرقية والغربية.",
    "sector": "food"
+  },
+  {
+   "slug": "tailor",
+   "name": "ترزي برو",
+   "sub": "ترزي برو — مقاسات وأوردرات ومواعيد تسليم",
+   "brand": "#a21caf",
+   "brandDark": "#86198f",
+   "brandSoft": "#fae8ff",
+   "price": 750,
+   "fields": [
+    "اسم العميل",
+    "الموبايل",
+    "نوع القطعة"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/tailor/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "services"
+  },
+  {
+   "slug": "tires",
+   "name": "إطارات برو",
+   "sub": "إطارات وترصيص وميزان — مخزون ومقاسات وطلبات من الموبايل",
+   "brand": "#334155",
+   "brandDark": "#1e293b",
+   "brandSoft": "#e2e8f0",
+   "price": 750,
+   "fields": [
+    "اسم الإطار",
+    "المقاس",
+    "الماركة",
+    "سعر البيع",
+    "سعر الشراء",
+    "الكمية",
+    "الحد الأدنى",
+    "نوع الإطار"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/tires/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "retail"
   },
   {
    "slug": "toys",
@@ -1573,6 +2030,30 @@ window.PORTAL = {
    ],
    "who": "لمحلات ألعاب الأطفال.",
    "sector": "retail"
+  },
+  {
+   "slug": "trade",
+   "name": "تجارة برو",
+   "sub": "شحنات ومستندات وعملاء وموردين",
+   "brand": "#1e3a8a",
+   "brandDark": "#172554",
+   "brandSoft": "#dbeafe",
+   "price": 750,
+   "fields": [
+    "بيان الشحنة",
+    "المورد / المصدر",
+    "بلد المنشأ",
+    "الكمية",
+    "قيمة الشحنة",
+    "تاريخ الشحن",
+    "الوصول المتوقع",
+    "ميناء الوصول"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/trade/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
   },
   {
    "slug": "training",
@@ -1624,6 +2105,26 @@ window.PORTAL = {
    ],
    "who": "لمكاتب الترجمة المعتمدة.",
    "sector": "education"
+  },
+  {
+   "slug": "travel",
+   "name": "سفر برو",
+   "sub": "وكالة سفر — حجوزات طيران وفنادق وتأشيرات من الموبايل",
+   "brand": "#0e7490",
+   "brandDark": "#155e75",
+   "brandSoft": "#cffafe",
+   "price": 750,
+   "fields": [
+    "اسم المسافر",
+    "الموبايل",
+    "الوجهة",
+    "نوع الحجز"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/travel/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "office"
   },
   {
    "slug": "usedphones",
@@ -1678,7 +2179,7 @@ window.PORTAL = {
   },
   {
    "slug": "workshop",
-   "name": "",
+   "name": "فلتر زيت",
    "sub": "",
    "brand": "",
    "brandDark": "",
@@ -1694,6 +2195,24 @@ window.PORTAL = {
    ],
    "who": "لورش إصلاح السيارات والسمكرة والميكانيكا.",
    "sector": "services"
+  },
+  {
+   "slug": "zozo-kitchen",
+   "name": "زوزو كيتشن",
+   "sub": "أكل بيتي — توصيل فقط",
+   "brand": "#9d174d",
+   "brandDark": "#831843",
+   "brandSoft": "#fce7f3",
+   "price": 750,
+   "fields": [
+    "اسم الطبق",
+    "النوع"
+   ],
+   "demo": "https://nextdigital-eg.github.io/nd-apps/app/zozo-kitchen/?demo=1",
+   "what": "",
+   "feats": [],
+   "who": "",
+   "sector": "food"
   }
  ],
  "sectors": [
@@ -1714,7 +2233,7 @@ window.PORTAL = {
   {
    "key": "retail",
    "name": "تجارة وتجزئة",
-   "count": 19,
+   "count": 24,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237c3aed%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234c1d95%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2270%22%20y1%3D%220%22%20x2%3D%2270%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22140%22%20y1%3D%220%22%20x2%3D%22140%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22210%22%20y1%3D%220%22%20x2%3D%22210%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22280%22%20y1%3D%220%22%20x2%3D%22280%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22350%22%20y1%3D%220%22%20x2%3D%22350%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22420%22%20y1%3D%220%22%20x2%3D%22420%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22490%22%20y1%3D%220%22%20x2%3D%22490%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22560%22%20y1%3D%220%22%20x2%3D%22560%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22630%22%20y1%3D%220%22%20x2%3D%22630%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22700%22%20y1%3D%220%22%20x2%3D%22700%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22770%22%20y1%3D%220%22%20x2%3D%22770%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22840%22%20y1%3D%220%22%20x2%3D%22840%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22910%22%20y1%3D%220%22%20x2%3D%22910%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%22980%22%20y1%3D%220%22%20x2%3D%22980%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%221050%22%20y1%3D%220%22%20x2%3D%221050%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%221120%22%20y1%3D%220%22%20x2%3D%221120%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%221190%22%20y1%3D%220%22%20x2%3D%221190%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%221260%22%20y1%3D%220%22%20x2%3D%221260%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%221330%22%20y1%3D%220%22%20x2%3D%221330%22%20y2%3D%22800%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221400%22%20y2%3D%220%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2270%22%20x2%3D%221400%22%20y2%3D%2270%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22140%22%20x2%3D%221400%22%20y2%3D%22140%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22210%22%20x2%3D%221400%22%20y2%3D%22210%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22280%22%20x2%3D%221400%22%20y2%3D%22280%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22350%22%20x2%3D%221400%22%20y2%3D%22350%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22420%22%20x2%3D%221400%22%20y2%3D%22420%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22490%22%20x2%3D%221400%22%20y2%3D%22490%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22560%22%20x2%3D%221400%22%20y2%3D%22560%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22630%22%20x2%3D%221400%22%20y2%3D%22630%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22700%22%20x2%3D%221400%22%20y2%3D%22700%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22770%22%20x2%3D%221400%22%20y2%3D%22770%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22220%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22220%22%20y%3D%22330%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22350%22%20y%3D%22440%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22480%22%20y%3D%22220%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22610%22%20y%3D%22330%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22740%22%20y%3D%22440%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%22870%22%20y%3D%22220%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%221000%22%20y%3D%22330%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20x%3D%221130%22%20y%3D%22440%22%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%23c4b5fd%22%20fill-opacity%3D%22.18%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "دكّانك بيتباع صح وهو مقفول",
    "who": "لأصحاب المحلات اللي بيبيعوا بالقطعة وبالمقاس، وبيشتغلوا على كاش وتقسيط.",
@@ -1728,7 +2247,7 @@ window.PORTAL = {
   {
    "key": "food",
    "name": "أكل وشرب",
-   "count": 12,
+   "count": 17,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b45309%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c2d12%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%2260%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22106%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22152%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22198%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22244%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22290%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22336%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22382%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22428%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22474%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22520%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22566%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22612%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%221008%22%20cy%3D%22360%22%20r%3D%22658%22%20fill%3D%22none%22%20stroke%3D%22%23fcd34d%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "من الطلب للفاتورة في ثانية",
    "who": "للكافيهات والمطاعم والساندوتشات والعصائر والمخابز ومحلات الأكل.",
@@ -1742,7 +2261,7 @@ window.PORTAL = {
   {
    "key": "services",
    "name": "خدمات وصيانة",
-   "count": 11,
+   "count": 18,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231e3a8a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Cline%20x1%3D%22-800%22%20y1%3D%22800%22%20x2%3D%220%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-736%22%20y1%3D%22800%22%20x2%3D%2264%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-672%22%20y1%3D%22800%22%20x2%3D%22128%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-608%22%20y1%3D%22800%22%20x2%3D%22192%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-544%22%20y1%3D%22800%22%20x2%3D%22256%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-480%22%20y1%3D%22800%22%20x2%3D%22320%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-416%22%20y1%3D%22800%22%20x2%3D%22384%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-352%22%20y1%3D%22800%22%20x2%3D%22448%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-288%22%20y1%3D%22800%22%20x2%3D%22512%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-224%22%20y1%3D%22800%22%20x2%3D%22576%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-160%22%20y1%3D%22800%22%20x2%3D%22640%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-96%22%20y1%3D%22800%22%20x2%3D%22704%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22-32%22%20y1%3D%22800%22%20x2%3D%22768%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%2232%22%20y1%3D%22800%22%20x2%3D%22832%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%2296%22%20y1%3D%22800%22%20x2%3D%22896%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22160%22%20y1%3D%22800%22%20x2%3D%22960%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22224%22%20y1%3D%22800%22%20x2%3D%221024%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22288%22%20y1%3D%22800%22%20x2%3D%221088%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22352%22%20y1%3D%22800%22%20x2%3D%221152%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22416%22%20y1%3D%22800%22%20x2%3D%221216%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22480%22%20y1%3D%22800%22%20x2%3D%221280%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22544%22%20y1%3D%22800%22%20x2%3D%221344%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22608%22%20y1%3D%22800%22%20x2%3D%221408%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22672%22%20y1%3D%22800%22%20x2%3D%221472%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22736%22%20y1%3D%22800%22%20x2%3D%221536%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22800%22%20y1%3D%22800%22%20x2%3D%221600%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22864%22%20y1%3D%22800%22%20x2%3D%221664%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22928%22%20y1%3D%22800%22%20x2%3D%221728%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22992%22%20y1%3D%22800%22%20x2%3D%221792%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221056%22%20y1%3D%22800%22%20x2%3D%221856%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221120%22%20y1%3D%22800%22%20x2%3D%221920%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221184%22%20y1%3D%22800%22%20x2%3D%221984%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221248%22%20y1%3D%22800%22%20x2%3D%222048%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221312%22%20y1%3D%22800%22%20x2%3D%222112%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%221376%22%20y1%3D%22800%22%20x2%3D%222176%22%20y2%3D%220%22%20stroke%3D%22%2393c5fd%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22868%22%20y%3D%220%22%20width%3D%22532%22%20height%3D%22800%22%20fill%3D%22%231e3a8a%22%20fill-opacity%3D%22.35%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "الفني مش ناسي موعد",
    "who": "لورش الصيانة وشركات التنظيف والغسيل والنقل والطبع.",
@@ -1770,7 +2289,7 @@ window.PORTAL = {
   {
    "key": "education",
    "name": "تعليم وتدريب",
-   "count": 7,
+   "count": 8,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2315803d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314532d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2260%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%2260%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%2260%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%2260%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%2260%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%2260%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%2260%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%2260%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%2260%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%2260%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%2260%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%2260%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%2260%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%2260%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%2260%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%2260%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22116%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22116%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22116%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22116%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22116%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22116%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22116%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22116%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22116%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22116%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22116%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22116%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22116%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22116%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22116%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22116%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22116%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22116%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22116%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22116%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22116%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22116%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22116%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22116%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22172%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22172%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22172%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22172%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22172%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22172%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22172%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22172%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22172%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22172%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22172%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22172%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22172%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22172%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22172%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22172%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22172%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22172%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22172%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22172%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22172%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22172%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22172%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22172%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22228%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22228%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22228%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22228%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22228%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22228%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22228%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22228%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22228%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22228%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22228%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22228%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22228%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22228%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22228%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22228%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22228%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22228%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22228%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22228%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22228%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22228%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22228%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22228%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22284%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22284%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22284%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22284%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22284%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22284%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22284%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22284%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22284%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22284%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22284%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22284%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22284%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22284%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22284%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22284%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22284%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22284%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22284%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22284%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22284%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22284%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22284%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22284%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22340%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22340%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22340%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22340%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22340%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22340%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22340%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22340%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22340%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22340%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22340%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22340%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22340%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22340%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22340%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22340%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22340%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22340%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22340%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22340%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22340%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22396%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22396%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22396%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22396%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22396%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22396%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22396%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22396%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22396%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22396%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22396%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22396%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22396%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22396%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22396%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22396%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22396%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22396%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22396%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22396%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22396%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22396%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22396%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22396%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22452%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22452%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22452%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22452%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22452%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22452%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22452%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22452%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22452%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22452%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22452%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22452%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22452%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22452%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22452%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22452%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22452%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22452%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22452%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22452%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22452%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22452%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22508%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22508%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22508%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22508%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22508%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22508%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22508%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22508%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22508%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22508%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22508%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22508%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22508%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22508%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22508%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22508%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22508%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22508%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22508%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22508%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22508%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22508%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22508%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22508%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22564%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22564%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22564%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22564%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22564%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22564%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22564%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22564%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22564%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22564%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22564%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22564%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22564%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22564%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22564%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22564%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22564%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22564%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22564%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22564%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22564%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22564%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22564%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22564%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22620%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22620%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22620%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22620%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22620%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22620%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22620%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22620%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22620%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22620%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22620%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22620%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22620%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22620%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22620%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22620%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22620%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22620%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22620%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22620%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22620%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22620%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22620%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22620%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22676%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22676%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22676%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22676%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22676%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22676%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22676%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22676%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22676%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22676%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22676%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22676%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22676%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22676%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22676%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22676%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22676%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22676%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22676%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22676%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22676%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22676%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22676%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22676%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22732%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22732%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22732%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22732%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22732%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22732%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22732%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22732%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22732%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22732%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22732%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22732%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22732%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22732%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22732%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22732%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22732%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22732%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22732%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22732%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22732%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22732%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22732%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22732%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22788%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22788%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22788%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22788%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22788%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22788%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22788%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22788%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22508%22%20cy%3D%22788%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22564%22%20cy%3D%22788%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22788%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22676%22%20cy%3D%22788%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22788%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22788%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22788%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%22788%22%20r%3D%228%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22956%22%20cy%3D%22788%22%20r%3D%2210%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221012%22%20cy%3D%22788%22%20r%3D%223%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22788%22%20r%3D%225%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221124%22%20cy%3D%22788%22%20r%3D%227%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22788%22%20r%3D%229%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221236%22%20cy%3D%22788%22%20r%3D%2211%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221292%22%20cy%3D%22788%22%20r%3D%224%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%221348%22%20cy%3D%22788%22%20r%3D%226%22%20fill%3D%22%23bbf7d0%22%20fill-opacity%3D%22.22%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "حضور وفلوس ومتابعة أهل في شاشة",
    "who": "للسناتر والكورسات والحضانات وحلقات التحفيظ والتدريب.",
@@ -1784,7 +2303,7 @@ window.PORTAL = {
   {
    "key": "beauty",
    "name": "جمال وعناية",
-   "count": 4,
+   "count": 5,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23be185d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23831843%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M%200%20440%20L%2040%20458%20L%2080%20474%20L%20120%20487%20L%20160%20496%20L%20200%20499%20L%20240%20497%20L%20280%20490%20L%20320%20477%20L%20360%20461%20L%20400%20443%20L%20440%20425%20L%20480%20408%20L%20520%20394%20L%20560%20384%20L%20600%20380%20L%20640%20381%20L%20680%20387%20L%20720%20399%20L%20760%20414%20L%20800%20432%20L%20840%20450%20L%20880%20468%20L%20920%20482%20L%20960%20493%20L%201000%20499%20L%201040%20499%20L%201080%20493%20L%201120%20483%20L%201160%20468%20L%201200%20451%20L%201240%20433%20L%201280%20415%20L%201320%20400%20L%201360%20388%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M%200%20516%20L%2040%20523%20L%2080%20525%20L%20120%20522%20L%20160%20513%20L%20200%20500%20L%20240%20483%20L%20280%20465%20L%20320%20447%20L%20360%20430%20L%20400%20417%20L%20440%20409%20L%20480%20406%20L%20520%20408%20L%20560%20416%20L%20600%20428%20L%20640%20444%20L%20680%20462%20L%20720%20481%20L%20760%20498%20L%20800%20511%20L%20840%20521%20L%20880%20525%20L%20920%20524%20L%20960%20517%20L%201000%20506%20L%201040%20490%20L%201080%20473%20L%201120%20454%20L%201160%20437%20L%201200%20422%20L%201240%20412%20L%201280%20406%20L%201320%20406%20L%201360%20412%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M%200%20546%20L%2040%20536%20L%2080%20522%20L%20120%20505%20L%20160%20486%20L%20200%20468%20L%20240%20453%20L%20280%20441%20L%20320%20433%20L%20360%20432%20L%20400%20435%20L%20440%20445%20L%20480%20458%20L%20520%20475%20L%20560%20493%20L%20600%20511%20L%20640%20527%20L%20680%20540%20L%20720%20549%20L%20760%20551%20L%20800%20549%20L%20840%20541%20L%20880%20528%20L%20920%20512%20L%20960%20494%20L%201000%20476%20L%201040%20459%20L%201080%20445%20L%201120%20436%20L%201160%20432%20L%201200%20433%20L%201240%20440%20L%201280%20452%20L%201320%20467%20L%201360%20485%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M%200%20526%20L%2040%20508%20L%2080%20490%20L%20120%20475%20L%20160%20464%20L%20200%20458%20L%20240%20458%20L%20280%20463%20L%20320%20474%20L%20360%20488%20L%20400%20505%20L%20440%20524%20L%20480%20541%20L%20520%20557%20L%20560%20569%20L%20600%20576%20L%20640%20577%20L%20680%20573%20L%20720%20564%20L%20760%20550%20L%20800%20534%20L%20840%20515%20L%20880%20497%20L%20920%20481%20L%20960%20468%20L%201000%20460%20L%201040%20458%20L%201080%20460%20L%201120%20469%20L%201160%20482%20L%201200%20498%20L%201240%20516%20L%201280%20534%20L%201320%20551%20L%201360%20564%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M%200%20498%20L%2040%20488%20L%2080%20484%20L%20120%20485%20L%20160%20491%20L%20200%20503%20L%20240%20518%20L%20280%20536%20L%20320%20554%20L%20360%20572%20L%20400%20586%20L%20440%20597%20L%20480%20603%20L%20520%20603%20L%20560%20597%20L%20600%20587%20L%20640%20572%20L%20680%20555%20L%20720%20537%20L%20760%20519%20L%20800%20504%20L%20840%20492%20L%20880%20485%20L%20920%20484%20L%20960%20488%20L%201000%20497%20L%201040%20511%20L%201080%20528%20L%201120%20546%20L%201160%20564%20L%201200%20580%20L%201240%20593%20L%201280%20601%20L%201320%20603%20L%201360%20600%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M%200%20512%20L%2040%20520%20L%2080%20532%20L%20120%20548%20L%20160%20566%20L%20200%20585%20L%20240%20602%20L%20280%20615%20L%20320%20625%20L%20360%20629%20L%20400%20628%20L%20440%20621%20L%20480%20610%20L%20520%20594%20L%20560%20577%20L%20600%20558%20L%20640%20541%20L%20680%20526%20L%20720%20516%20L%20760%20510%20L%20800%20510%20L%20840%20516%20L%20880%20527%20L%20920%20541%20L%20960%20559%20L%201000%20577%20L%201040%20595%20L%201080%20610%20L%201120%20622%20L%201160%20628%20L%201200%20629%20L%201240%20625%20L%201280%20615%20L%201320%20601%20L%201360%20584%22%20fill%3D%22none%22%20stroke%3D%22%23fbcfe8%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%225%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "المواعيد مظبوطة والفنّان مش متزاحم",
    "who": "للحلاقة ومراكز التجميل والصالونات ومحلات العطور.",
@@ -1798,7 +2317,7 @@ window.PORTAL = {
   {
    "key": "office",
    "name": "مهن ومكاتب",
-   "count": 4,
+   "count": 10,
    "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23334155%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2240%22%20x2%3D%221400%22%20y2%3D%2240%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%2270%22%20x2%3D%221400%22%20y2%3D%2270%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22100%22%20x2%3D%221400%22%20y2%3D%22100%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22130%22%20x2%3D%221400%22%20y2%3D%22130%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%221400%22%20y2%3D%22160%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22190%22%20x2%3D%221400%22%20y2%3D%22190%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22220%22%20x2%3D%221400%22%20y2%3D%22220%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22250%22%20x2%3D%221400%22%20y2%3D%22250%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22280%22%20x2%3D%221400%22%20y2%3D%22280%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22310%22%20x2%3D%221400%22%20y2%3D%22310%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22340%22%20x2%3D%221400%22%20y2%3D%22340%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22370%22%20x2%3D%221400%22%20y2%3D%22370%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%221400%22%20y2%3D%22400%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22430%22%20x2%3D%221400%22%20y2%3D%22430%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22460%22%20x2%3D%221400%22%20y2%3D%22460%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22490%22%20x2%3D%221400%22%20y2%3D%22490%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22520%22%20x2%3D%221400%22%20y2%3D%22520%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22550%22%20x2%3D%221400%22%20y2%3D%22550%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22580%22%20x2%3D%221400%22%20y2%3D%22580%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22610%22%20x2%3D%221400%22%20y2%3D%22610%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22640%22%20x2%3D%221400%22%20y2%3D%22640%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22670%22%20x2%3D%221400%22%20y2%3D%22670%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22700%22%20x2%3D%221400%22%20y2%3D%22700%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22730%22%20x2%3D%221400%22%20y2%3D%22730%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22760%22%20x2%3D%221400%22%20y2%3D%22760%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%220%22%20y1%3D%22790%22%20x2%3D%221400%22%20y2%3D%22790%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%220%22%20y%3D%22440%22%20width%3D%221400%22%20height%3D%2290%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%22.12%22/%3E%3Crect%20width%3D%221400%22%20height%3D%22800%22%20fill%3D%22%23020617%22%20fill-opacity%3D%22.16%22/%3E%3C/svg%3E",
    "headline": "شغلك الورقي في مكان واحد",
    "who": "للمحاسبين والمحامين والمكاتب العقارية ومكاتب الفواتير.",
