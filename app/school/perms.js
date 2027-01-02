@@ -6,6 +6,7 @@ var PERM_ACTIONS = [
   { id: 'money.expense', name: 'تسجيل مصروف', desc: 'إضافة مصروف على الخزينة' },
   { id: 'money.close', name: 'تقفيل الخزينة', desc: 'تقفيل الشهر وفتحه تاني' },
   { id: 'hr.attend', name: 'تحضير الموظفين', desc: 'تسجيل حاضر/غايب' },
+  { id: 'att.mark', name: 'تحضير الطلبة', desc: 'تسجيل حاضر/غايب/إذن للطلبة وإشعار أولياء الأمور' },
   { id: 'hr.payroll', name: 'المرتبات', desc: 'شوف المرتبات والخصومات' },
   { id: 'fac.issue', name: 'صرف المخزن', desc: 'صرف وإضافة أصناف' },
   { id: 'control.marks', name: 'رصد الدرجات', desc: 'إدخال درجات الامتحانات وأعمال السنة' },
@@ -16,6 +17,7 @@ var PERM_ACTIONS = [
 var PERM_TAB_LIST = [
   { id: 'home', name: 'الرئيسية' },
   { id: 'students', name: 'الطلبة' },
+  { id: 'att', name: 'الحضور' },
   { id: 'control', name: 'الكنترول' },
   { id: 'results', name: 'النتيجة' },
   { id: 'money', name: 'الحسابات' },
@@ -28,7 +30,7 @@ var PERM_TAB_LIST = [
 ];
 
 function defaultPerms() {
-  var all = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'fac', 'settings'];
+  var all = ['home', 'students', 'att', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'fac', 'settings'];
   function mk(tabs, acts) {
     var o = { tabs: tabs };
     PERM_ACTIONS.forEach(function (a) { o[a.id] = acts.indexOf(a.id) >= 0; });
@@ -38,9 +40,9 @@ function defaultPerms() {
   return {
     admin: mk(all, allActs),
     accountant: mk(['home', 'money', 'hr', 'settings'], ['money.collect', 'money.expense', 'money.close', 'hr.payroll']),
-    registrar: mk(['home', 'students', 'control', 'bus', 'fac'], ['fac.issue']),
-    teacher: mk(['home', 'students', 'control', 'results', 'academy', 'videos', 'hr'], ['hr.attend', 'control.marks', 'control.certs']),
-    parent: mk(['home', 'results', 'money'], [])
+    registrar: mk(['home', 'students', 'att', 'control', 'bus', 'fac'], ['fac.issue', 'att.mark']),
+    teacher: mk(['home', 'students', 'att', 'control', 'results', 'academy', 'videos', 'hr'], ['hr.attend', 'att.mark', 'control.marks', 'control.certs']),
+    parent: mk(['home', 'att', 'results', 'money'], [])
   };
 }
 
@@ -49,6 +51,8 @@ function permsOf(r) {
   if (!DB.perms[r]) DB.perms[r] = defaultPerms()[r] || { tabs: ['home'] };
   /* المدرس بيشوف شاشة الموظفين عشان حضوره وكشف مرتبه بس */
   if (r === 'teacher' && DB.perms[r].tabs.indexOf('hr') < 0) DB.perms[r].tabs.push('hr');
+  /* ولي الأمر بيشوف حضور ابنه — التاب دي مش بتتقفل */
+  if (r === 'parent' && DB.perms[r].tabs.indexOf('att') < 0) DB.perms[r].tabs.push('att');
   /* الإعدادات فيها تبديل الدور، فبتفضل مفتوحة للكل — التعديل جواها بصلاحية */
   if (DB.perms[r].tabs.indexOf('settings') < 0) DB.perms[r].tabs.push('settings');
   return DB.perms[r];

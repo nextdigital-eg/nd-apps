@@ -3,6 +3,7 @@
 
 var IC = {
   home: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  att: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/><path d="M9 7h6"/></svg>',
   students: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M16.5 5.6a3 3 0 0 1 0 5.8"/><path d="M18 14.6c2.2.5 3.7 2.2 3.7 4.6"/></svg>',
   control: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5V21H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg>',
   results: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
@@ -17,9 +18,10 @@ var IC = {
 var TABS = [
   { id: 'home', name: 'الرئيسية' },
   { id: 'students', name: 'الطلبة' },
+  { id: 'att', name: 'الحضور' },
   { id: 'control', name: 'الكنترول' },
-  { id: 'results', name: 'النتيجة' },
   { id: 'money', name: 'الحسابات' },
+  { id: 'results', name: 'النتيجة' },
   { id: 'academy', name: 'الأكاديمية' },
   { id: 'videos', name: 'الفيديوهات' },
   { id: 'hr', name: 'الموظفين' },
@@ -54,12 +56,13 @@ function render() {
   renderTop(route);
   renderTabs(route);
   if (!canSee(route)) {
-    var nm = { students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' }[route] || '';
+    var nm = { students: 'الطلبة والفصول', att: 'حضور الطلبة', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' }[route] || '';
     $('#view').innerHTML = noAccess(nm);
     return;
   }
   if (route === 'home') renderHome();
   else if (route === 'students') renderStudents();
+  else if (route === 'att') renderAtt();
   else if (route === 'control') renderControl();
   else if (route === 'results') renderResults();
   else if (route === 'money') renderMoney();
@@ -80,7 +83,7 @@ function examWait(n) {
 }
 
 function renderTop(route) {
-  var names = { home: '', students: 'الطلبة والفصول', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
+  var names = { home: '', students: 'الطلبة والفصول', att: 'حضور الطلبة', control: 'الكنترول والامتحانات', results: 'النتيجة والترتيب', money: 'الحسابات والأقساط', academy: 'أكاديمية المدرس', videos: 'دروس الفيديو', hr: 'الموظفين والحضور', bus: 'الحافلات', fac: 'المكتبة والمخازن', settings: 'الإعدادات' };
   var rn = roleName(role());
   var sub = route === 'home'
     ? ar(DB.school.year) + ' · ' + (DB.school.term === 'term1' ? 'الترم الأول' : 'الترم الثاني') + ' · ' + rn
@@ -188,7 +191,7 @@ function renderHome() {
     + roadmapRow('الكنترول والامتحانات', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الطلبة والفصول والحضور', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الحسابات العامة والأقساط', 'شغّال دلوقتي', 'ok')
-    + roadmapRow('الموارد البشرية والحضور', 'جاي', 'mut')
+    + roadmapRow('حضور الطلبة وإشعار أولياء الأمور', 'شغّال دلوقتي', 'ok')
     + roadmapRow('أكاديمية المدرس', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الفيديو المحمي', 'شغّال دلوقتي', 'ok')
     + roadmapRow('الموارد البشرية والحضور', 'شغّال دلوقتي', 'ok')

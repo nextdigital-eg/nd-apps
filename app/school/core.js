@@ -86,7 +86,8 @@ var UNIT_FORMS = {
   'لمبة': ['لمبة', 'لمبتين', 'لمبات'],
   'قطعة': ['قطعة', 'قطعتين', 'قطع'],
   'كرسي': ['كرسي', 'كرسيين', 'كراسي'],
-  'كتاب': ['كتاب', 'كتابين', 'كتب']
+  'كتاب': ['كتاب', 'كتابين', 'كتب'],
+  'طالب': ['طالب', 'طالبين', 'طلبة']
 };
 function unitForms(u) {
   var k = String(u || '').trim();
@@ -178,6 +179,7 @@ function load() {
     for (var k in m) DB[k] = m[k];
     save();
   }
+  if (!DB.attStudents) { var sa = seedStudentAtt(DB.students, DB.classes); DB.attStudents = sa.attStudents; DB.attNotices = sa.attNotices; save(); }
   if (!DB.weights) DB.weights = { coursework: 20, exam: 80 };
 }
 function save() {
@@ -299,7 +301,7 @@ function classAvg(cid, term) {
 }
 
 /* ---------- تنقّل ---------- */
-var ROUTES = ['home', 'students', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'fac', 'settings'];
+var ROUTES = ['home', 'students', 'att', 'control', 'results', 'money', 'academy', 'videos', 'hr', 'bus', 'fac', 'settings'];
 function go(route) {
   if (ROUTES.indexOf(route) < 0) route = 'home';
   location.hash = '#/' + route;
