@@ -106,28 +106,28 @@ window.DOMAIN = {
     "qty": 40,
     "min": 10
    },
-   {
+   { "img": "../../assets/food/fish/mullet.jpg",
     "name": "بوري",
     "price": 140,
     "cost": 110,
     "qty": 25,
     "min": 8
    },
-   { "img": "../../assets/food/fish/sea_bass.jpg",
+   { "img": "../../assets/food/fish/seabass.jpg",
     "name": "قاروص",
     "price": 190,
     "cost": 150,
     "qty": 15,
     "min": 6
    },
-   { "img": "../../assets/food/fish/medium_shrimp.jpg",
+   { "img": "../../assets/food/fish/shrimp.jpg",
     "name": "جمبري وسط",
     "price": 380,
     "cost": 310,
     "qty": 10,
     "min": 4
    },
-   { "img": "../../assets/food/fish/squid.jpg",
+   { "img": "../../assets/food/fish/cuttlefish.jpg",
     "name": "سبيط",
     "price": 260,
     "cost": 200,
@@ -141,7 +141,7 @@ window.DOMAIN = {
     "qty": 6,
     "min": 3
    },
-   { "img": "../../assets/food/fish/sardines.jpg",
+   { "img": "../../assets/food/fish/sardine.jpg",
     "name": "سردين",
     "price": 90,
     "cost": 65,
@@ -161,7 +161,7 @@ window.DOMAIN = {
     "cost": 100,
     "qty": 20,
     "min": 6,
-    "img": "../../assets/food/fish/wholefish.webp"
+    "img": "../../assets/food/fish/whole_fish.jpg"
    },
    {
     "name": "سمك صغير طازج",
@@ -169,16 +169,16 @@ window.DOMAIN = {
     "cost": 70,
     "qty": 25,
     "min": 8,
-    "img": "../../assets/food/fish/smallfish.webp"
+    "img": "../../assets/food/fish/small_fish.jpg"
    },
-   {
+   { "img": "../../assets/food/fish/smoked_herring.jpg",
     "name": "رنجة",
     "price": 160,
     "cost": 120,
     "qty": 15,
     "min": 5
    },
-   {
+   { "img": "../../assets/food/fish/salted_fish.jpg",
     "name": "فسيخ",
     "price": 220,
     "cost": 170,
