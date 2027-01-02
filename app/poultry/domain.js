@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/poultry.jpg',
+  cats: [
+    { k: 'chicks', label: 'كتاكيت', img: '../../assets/cat/poultry/chicks.jpg' },
+    { k: 'hens', label: 'فراخ', img: '../../assets/cat/poultry/hens.jpg' },
+    { k: 'farm', label: 'المزرعة', img: '../../assets/cat/poultry/farm.jpg' },
+    { k: 'feed', label: 'أعلاف', img: '../../assets/cat/poultry/feed.jpg' },
+    { k: 'eggs', label: 'بيض', img: '../../assets/cat/poultry/eggs.jpg' },
+  ],
  "slug": "poultry",
  "name": "مزرعة فراخ برو",
  demoName: 'دواجن الفلاح',

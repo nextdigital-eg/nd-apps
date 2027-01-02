@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/petshop.jpg',
+  cats: [
+    { k: 'food', label: 'أكل', img: '../../assets/cat/petshop/food.jpg' },
+    { k: 'dogs', label: 'كلاب', img: '../../assets/cat/petshop/dogs.jpg' },
+    { k: 'cats', label: 'قطط', img: '../../assets/cat/petshop/cats.jpg' },
+    { k: 'toys', label: 'ألعاب', img: '../../assets/cat/petshop/toys.jpg' },
+    { k: 'fish', label: 'أسماك', img: '../../assets/cat/petshop/fish.jpg' },
+  ],
  "slug": "petshop",
  "name": "بت شوب برو",
  "demoName": "بيت الحيوانات الأليفة",

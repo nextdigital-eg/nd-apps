@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/marble.jpg',
+  cats: [
+    { k: 'slabs', label: 'بلوكات', img: '../../assets/cat/marble/slabs.jpg' },
+    { k: 'kitchen', label: 'مطابخ', img: '../../assets/cat/marble/kitchen.jpg' },
+    { k: 'floor', label: 'أرضيات', img: '../../assets/cat/marble/floor.jpg' },
+    { k: 'stairs', label: 'سلالم', img: '../../assets/cat/marble/stairs.jpg' },
+    { k: 'polish', label: 'جلي وتلميع', img: '../../assets/cat/marble/polish.jpg' },
+  ],
  "slug": "marble",
  "name": "رخام وجرانيت برو",
  demoName: 'رخام أسوان',

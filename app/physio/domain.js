@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/physio.jpg',
+  cats: [
+    { k: 'session', label: 'جلسات', img: '../../assets/cat/physio/session.jpg' },
+    { k: 'rehab', label: 'تأهيل', img: '../../assets/cat/physio/rehab.jpg' },
+    { k: 'assessment', label: 'تقييم', img: '../../assets/cat/physio/assessment.jpg' },
+    { k: 'exercise', label: 'تمارين', img: '../../assets/cat/physio/exercise.jpg' },
+    { k: 'equipment', label: 'أدوات تأهيل', img: '../../assets/cat/physio/equipment.jpg' },
+  ],
  "slug": "physio",
  "name": "علاج طبيعي برو",
  demoName: 'مركز العلاج الطبيعي',

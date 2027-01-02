@@ -1,4 +1,12 @@
 window.DOMAIN = {
+  hero: '../../assets/hero/officefurniture.jpg',
+  cats: [
+    { k: 'desks', label: 'مكاتب', img: '../../assets/cat/officefurniture/desks.jpg' },
+    { k: 'chairs', label: 'كراسي', img: '../../assets/cat/officefurniture/chairs.jpg' },
+    { k: 'meeting', label: 'اجتماعات', img: '../../assets/cat/officefurniture/meeting.jpg' },
+    { k: 'storage', label: 'دواليب وأرشيف', img: '../../assets/cat/officefurniture/storage.jpg' },
+    { k: 'showroom', label: 'المعرض', img: '../../assets/cat/officefurniture/showroom.jpg' },
+  ],
  "slug": "officefurniture",
  "name": "أثاث مكتبي برو",
  demoName: 'أثاث المكاتب',

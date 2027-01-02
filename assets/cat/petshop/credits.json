@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "38587869",
+  "author": "Matheus Pires",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/38587869/"
+ },
+ "food.jpg": {
+  "file": "7309448",
+  "author": "RDNE Stock project",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7309448/"
+ },
+ "dogs.jpg": {
+  "file": "16254917",
+  "author": "Sudhir Sangwan",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/16254917/"
+ },
+ "cats.jpg": {
+  "file": "40061529",
+  "author": "Liisbet Luup",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/40061529/"
+ },
+ "toys.jpg": {
+  "file": "38724017",
+  "author": "Valentin Ivantsov",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/38724017/"
+ },
+ "fish.jpg": {
+  "file": "8365225",
+  "author": "Twiggy Jia",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/8365225/"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "hero.jpg": {
+  "file": "19893586",
+  "author": "achraf borkadi",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/19893586/"
+ },
+ "desks.jpg": {
+  "file": "7658310",
+  "author": "Pavel Danilyuk",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7658310/"
+ },
+ "chairs.jpg": {
+  "file": "5824550",
+  "author": "Charlotte May",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/5824550/"
+ },
+ "meeting.jpg": {
+  "file": "7693692",
+  "author": "Yan Krukau",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/7693692/"
+ },
+ "storage.jpg": {
+  "file": "6893380",
+  "author": "Mikhail Nilov",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/6893380/"
+ },
+ "showroom.jpg": {
+  "file": "13068373",
+  "author": "Max Vakhtbovych",
+  "license": "Pexels License",
+  "page": "https://www.pexels.com/photo/13068373/"
+ }
+}
