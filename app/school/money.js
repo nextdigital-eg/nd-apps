@@ -115,7 +115,7 @@ function moneyOverview() {
   var ms = monthsList();
   var maxV = 1;
   ms.forEach(function (m) { maxV = Math.max(maxV, collectedIn(m), expensesIn(m)); });
-  h += '<div class="sec"><div class="sec-head"><h2>التحصيل والمصروفات</h2><span class="hint">آخر ' + ms.length + ' شهور</span></div><div class="card">'
+  h += '<div class="sec"><div class="sec-head"><h2>التحصيل والمصروفات</h2><span class="hint">آخر ' + ar(ms.length) + ' شهور</span></div><div class="card">'
     + '<div class="bars">';
   ms.forEach(function (m) {
     var c = collectedIn(m), e = expensesIn(m);
@@ -159,7 +159,7 @@ function moneyInvoices() {
       var nm = { all: 'الكل', paid: 'مدفوع', part: 'جزئي', late: 'متأخر', due: 'غير مدفوع' }[k];
       return '<button class="chip' + (MONEY.filter === k ? ' on' : '') + '" data-ifilter="' + k + '">' + nm + '</button>';
     }).join('') + '</div>';
-  h += '<div class="sec"><div class="sec-head"><h2>الفواتير</h2><span class="hint">' + list.length + ' فاتورة</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>الفواتير</h2><span class="hint">' + ar(list.length) + ' فاتورة</span></div><div class="card tight">';
   if (!list.length) h += '<div class="empty">مفيش فواتير بالفلتر ده</div>';
   list.slice(0, 60).forEach(function (inv) {
     var s = stu(inv.studentId), st = invStatus(inv);
@@ -190,7 +190,7 @@ function moneyInstallments() {
     + stat('أقرب استحقاق', dueSoon.length ? dateAr(dueSoon[0].i.dueDate) : '—')
     + '</div></div>';
 
-  h += '<div class="sec"><div class="sec-head"><h2>أقساط متأخرة</h2><span class="hint">' + late.length + '</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>أقساط متأخرة</h2><span class="hint">' + ar(late.length) + '</span></div><div class="card tight">';
   if (!late.length) h += '<div class="empty">مفيش أقساط متأخرة</div>';
   late.slice(0, 40).forEach(function (r) {
     var s = stu(r.inv.studentId);
@@ -201,7 +201,7 @@ function moneyInstallments() {
   });
   h += '</div></div>';
 
-  h += '<div class="sec"><div class="sec-head"><h2>أقساط جاية</h2><span class="hint">' + dueSoon.length + '</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>أقساط جاية</h2><span class="hint">' + ar(dueSoon.length) + '</span></div><div class="card tight">';
   dueSoon.forEach(function (r) {
     var s = stu(r.inv.studentId);
     h += '<div class="list-row" style="cursor:default"><span class="av">' + ar(r.i.no) + '</span>'
@@ -227,7 +227,7 @@ function moneyTreasury() {
     moves.push({ date: e.date, desc: e.desc, acc: e.accountId, in: 0, out: num(e.amount), method: e.category });
   });
   moves.sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
-  h += '<div class="sec"><div class="sec-head"><h2>آخر الحركات</h2><span class="hint">' + moves.length + ' حركة</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>آخر الحركات</h2><span class="hint">' + ar(moves.length) + ' حركة</span></div><div class="card tight">';
   moves.slice(0, 25).forEach(function (m) {
     var acc = accById(m.acc);
     h += '<div class="list-row" style="cursor:default"><span class="av">' + (m.in ? 'ق' : 'ص') + '</span>'
@@ -274,7 +274,7 @@ function moneyJournal() {
     rows.push({ date: e.date, desc: e.desc, dr: 'مصروفات التشغيل — ' + e.category, cr: accById(e.accountId).name, amount: num(e.amount), ref: e.no });
   });
   rows.sort(function (a, b) { return String(b.date) < String(a.date) ? -1 : 1; });
-  var h = '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + rows.length + ' قيد</span></div>'
+  var h = '<div class="sec"><div class="sec-head"><h2>القيود اليومية</h2><span class="hint">' + ar(rows.length) + ' قيد</span></div>'
     + '<div class="card tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المبلغ</th></tr></thead><tbody>';
   rows.slice(0, 80).forEach(function (r) {
     h += '<tr><td>' + dateAr(r.date) + '</td><td>' + esc(r.desc) + '</td><td>' + esc(r.dr) + '</td><td>' + esc(r.cr) + '</td><td class="num">' + money(r.amount) + '</td></tr>';
@@ -290,7 +290,7 @@ function moneySubs() {
     + stat('اشتراكات سارية', ar(list.filter(function (s) { return s.status === 'ساري'; }).length))
     + stat('قيمة الاشتراكات', money(list.reduce(function (a, s) { return a + num(s.price); }, 0)))
     + '</div></div>';
-  h += '<div class="sec"><div class="sec-head"><h2>الاشتراكات</h2><span class="hint">' + list.length + '</span></div><div class="card tight">';
+  h += '<div class="sec"><div class="sec-head"><h2>الاشتراكات</h2><span class="hint">' + ar(list.length) + '</span></div><div class="card tight">';
   list.forEach(function (s) {
     var st = stu(s.studentId);
     h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(initials(st.name)) + '</span>'
