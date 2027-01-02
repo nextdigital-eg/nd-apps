@@ -79,6 +79,13 @@
     return out;
   }
 
+  /* صور حقيقية للأطباق اللي صورتها موجودة فعلاً — غير كده مفيش صورة */
+  var PHOTO = {
+    'رز معمّر (وسط)': 'img/z1.jpg', 'رز معمّر (كبير)': 'img/z1.jpg',
+    'رز معمّر لحمة (وسط)': 'img/z4.jpg', 'رز معمّر لحمة (كبير)': 'img/z4.jpg',
+    'بامية باللحمة (وسط)': 'img/z2.jpg', 'بامية باللحمة (كبير)': 'img/z2.jpg',
+    'طواجن فريك لحمة (وسط)': 'img/z6.jpg', 'طواجن فريك لحمة (كبير)': 'img/z6.jpg'
+  };
   function apply() {
     try {
       if (typeof DB === 'undefined' || !DB) return;
@@ -89,6 +96,7 @@
           name: x.name,
           cat: x.cat,
           price: x.price,
+          photo: PHOTO[x.name] || '',
           cost: Math.round(x.price * 0.55)
         };
       });
@@ -104,7 +112,12 @@
         if (DB.zozo && typeof DB.zozo === 'object') {
           DB.zozo.menu = {};
           var t = todayISO();
-          DB.zozo.menu[t] = list.slice(0, 12).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
+          /* منيو النهاردة: أول الأصناف + الأصناف اللي ليها صور حقيقية (عشان تبان) */
+          var pick = [], seen = {};
+          function take(x) { if (!x || seen[x.id]) return; seen[x.id] = 1; pick.push(x); }
+          list.forEach(function (x) { if (x.photo) take(x); });
+          list.forEach(function (x) { if (pick.length < 14) take(x); });
+          DB.zozo.menu[t] = pick.slice(0, 14).map(function (x, i) { return { itemId: x.id, qty: 8 + (i % 4) * 4 }; });
         }
       } catch (e1) { }
       /* طلبات الديمو كانت مربوطة بأصناف قديمة — بنعيد بناء سطورها من المنيو الحقيقي
