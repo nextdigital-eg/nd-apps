@@ -106,7 +106,9 @@ function usersSection() {
   list.forEach(function (u) {
     h += '<div class="list-row" style="cursor:default"><span class="av">' + esc(initials(u.name)) + '</span>'
       + '<span class="grow"><span class="nm">' + esc(u.name) + '</span>'
-      + '<span class="sub">' + esc(roleName(u.role)) + (u.phone ? ' · ' + phone(u.phone) : '') + (u.active === false ? ' · موقوف' : '') + '</span></span>'
+      + '<span class="sub">' + esc(roleName(u.role)) + (u.active === false ? ' · موقوف' : '') + '</span>'
+      + (u.phone ? '<span class="sub" style="direction:ltr;text-align:right;font-size:11.5px">' + phone(u.phone) + '</span>' : '')
+      + '</span>'
       + '<button class="btn sm soft" data-user-code="' + u.id + '">كود جديد</button>'
       + '<button class="btn sm" data-user-toggle="' + u.id + '">' + (u.active === false ? 'تفعيل' : 'إيقاف') + '</button></div>';
   });

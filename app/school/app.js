@@ -81,7 +81,7 @@ function renderTop(route) {
     + '<h1>' + esc(DB.school.name) + '</h1>'
     + '<div class="sub">' + sub + '</div>'
     + '</div>'
-    + (isDemo() ? '<button class="pill" id="role-btn">' + rn + ' ▾</button>' : '<span class="pill">' + rn + '</span>')
+    + (isDemo() ? '<button class="pill" id="role-btn">' + rn + ' ▾</button>' : '')
     + '</div>';
   $('#topbar').innerHTML = h;
   if (isDemo() && $('#role-btn')) $('#role-btn').onclick = roleSheet;
