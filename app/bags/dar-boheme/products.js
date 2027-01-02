@@ -4,7 +4,8 @@ const STORE_LATIN = 'dar bohème';
 const STORE_SUB   = 'حقائب يد';
 const WA_NUMBER   = ''; // فاضي لحد ما البراند يحط رقمه من اللوحة (بكود الدولة، بدون +)
 const CURRENCY    = 'د.م.';
-const API_BASE    = ''; // عنوان API لوحة التحكم (مشروع nd-shops) — بيتحدد لما يجهز
+const API_BASE    = 'https://nd-shops.pages.dev'; // API لوحة التحكم (nd-shops)
+const API_SLUG    = 'darboheme';
 
 // السعر الموحّد ١٦٠ درهم للشنطة الواحدة (زي ما هيام قالت).
 // كل الأسعار في المكان ده وبس: عدّلي رقم price في سطر الحقيبة، والصفحة كلها
