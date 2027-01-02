@@ -54,7 +54,7 @@ function b64dec(s){var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while
 function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function shortCode(str){var s=String(str||''),h1=0,h2=0,i;for(i=0;i<s.length;i++){h1=(h1*31+s.charCodeAt(i))>>>0;h2=(h2*17+s.charCodeAt(i)*7)>>>0;}
   var A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',o='';for(i=0;i<5;i++){o+=A.charAt((h1+i*7)%A.length);h1=((h1>>>3)^(h2>>>2)^(i*2654435761))>>>0;}return 'BKG-'+o;}
-function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0ج.م';}
+function money(v){var n=Math.round(Number(v||0)*100)/100;return n.toLocaleString('en-US')+'\u00a0جنيه';}
 var D=null;try{D=JSON.parse(b64dec(new URLSearchParams(location.search).get('d')));}catch(e){D=null;}
 /* اللينك القصير (v2): الأوقات والأيام والأوقات المشغولة بأرقام مش نصوص — عشان الـQR يبقى أقل كثافة */
 if(D&&D.v===3){

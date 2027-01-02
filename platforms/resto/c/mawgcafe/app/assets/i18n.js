@@ -44,7 +44,7 @@
       new_order: "طلب جديد", send_kitchen: "أرسل للمطبخ", sent: "راح للمطبخ", empty_cart: "اختار أصناف من المنيو",
       bill: "الحساب", pay_now: "تم الدفع", paid_toast: "الفاتورة اتقفلت", method: "طريقة الدفع",
       total: "الإجمالي", items: "أصناف", cancel_order: "إلغاء الطلب", cancelled: "الطلب اتلغى",
-      empty: "مفيش حاجة هنا", egp: "ج.م", qty: "كمية", note: "ملاحظة",
+      empty: "مفيش حاجة هنا", egp: "جنيه", qty: "كمية", note: "ملاحظة",
       demo_note: "البيانات كلها تجريبية ومحفوظة على الجهاز ده بس (localStorage). مفيش سيرفر ولا مزامنة.",
       msg_member: "رسالة", print: "طباعة"
     },

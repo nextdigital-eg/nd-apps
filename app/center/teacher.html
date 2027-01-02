@@ -126,7 +126,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI","Noto Kufi A
       if (g.c) bits.push(g.c + ' طالب');
       return '<div class="row"><div><div class="t">' + esc(g.n || 'مجموعة') + '</div>' +
         '<div class="s">' + bits.join(' · ') + '</div></div>' +
-        (g.f ? '<div class="fee">' + money(g.f) + ' ج.م</div>' : '') + '</div>';
+        (g.f ? '<div class="fee">' + money(g.f) + ' جنيه</div>' : '') + '</div>';
     }).join('');
   }
 

@@ -128,7 +128,7 @@ var CFG = {
 };
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ar(v){return String(v==null?'':v).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));});}
-function money(v){var n=Number(v||0);return ar(n.toLocaleString('en-US'))+' ج.م';}
+function money(v){var n=Number(v||0);return ar(n.toLocaleString('en-US'))+' جنيه';}
 var CART={}, CAT='all', MODE='delivery';
 try{ CART=JSON.parse(localStorage.getItem('zk.cart')||'{}')||{}; }catch(e){ CART={}; }
 function saveCart(){ try{ localStorage.setItem('zk.cart',JSON.stringify(CART)); }catch(e){} }
@@ -202,7 +202,7 @@ function openCart(){ cartHTML(); document.getElementById('sheet').classList.add(
 /* تهيئة الحقول */
 (function initFields(){
   var sel=document.getElementById('f-area');
-  sel.innerHTML = CFG.areas.map(function(a){ return '<option value="'+esc(a.n)+'">'+esc(a.n)+' — توصيل '+ar(a.f)+' ج.م</option>'; }).join('');
+  sel.innerHTML = CFG.areas.map(function(a){ return '<option value="'+esc(a.n)+'">'+esc(a.n)+' — توصيل '+ar(a.f)+' جنيه</option>'; }).join('');
   var t=document.getElementById('f-time');
   var opts=CFG.slots.map(function(s){ return '<option value="'+s+'">'+ar(Number(s.split(':')[0]))+':'+s.split(':')[1].replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(Number(c));})+'</option>'; }).join('');
   t.innerHTML = opts;

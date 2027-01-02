@@ -48,7 +48,7 @@ var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','ي
 function ar(v){return String(v==null?'':v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fullDate(iso){ if(!iso) return '—'; var d=new Date(String(iso).slice(0,10)+'T12:00:00'); if(isNaN(d)) return String(iso); return DAYS[d.getDay()]+' '+ar(d.getDate())+' '+MONTHS[d.getMonth()]; }
-function money(v){ return ar(Math.round(Number(v||0)*100)/100) + '\u00a0ج.م'; }
+function money(v){ return ar(Math.round(Number(v||0)*100)/100) + '\u00a0جنيه'; }
 function b64dec(s){ var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var bin=atob(b); var bytes=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
 function render(){
   var box=document.getElementById('app');

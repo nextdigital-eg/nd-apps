@@ -15,7 +15,7 @@
     el.textContent = msg; el.classList.add('on');
     clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 2400);
   }
-  function money(n) { return window.num(Math.round(Number(n) || 0)) + ' ' + (window.langNow() === 'en' ? 'EGP' : 'ج.م'); }
+  function money(n) { return window.num(Math.round(Number(n) || 0)) + ' ' + (window.langNow() === 'en' ? 'EGP' : 'جنيه'); }
 
   /* ---------- الهوية ---------- */
   function paintBrand() {

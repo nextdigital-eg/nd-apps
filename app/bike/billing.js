@@ -39,7 +39,7 @@ function lineTotal(it) { return Math.round(num(it.qty != null ? it.qty : 1) * nu
    على الورق، ٥ العربية-هندية بتتقري ٠ في الخطوط الصغيرة (١٥٥٠ بتتقري ١٠٠٠)،
    فالفواتير المطبوعة بتستخدم أرقام لاتينية بفاصل آلاف. الواجهة تفضل عربية-هندية. */
 function pnum(v) { return latGroup(Math.round(num(v) * 100) / 100); }   /* المطبوع لاتيني */
-function pmoney(v) { return pnum(v) + '\u00a0ج.م'; }
+function pmoney(v) { return pnum(v) + '\u00a0جنيه'; }
 function pdate(iso) {
   if (!iso) return '';
   var d = new Date(String(iso).slice(0, 10) + 'T12:00:00');

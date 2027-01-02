@@ -1068,7 +1068,7 @@ else boot();
      ============================================================ */
   try {
     PRICE.once = (typeof ND_price === 'function') ? ND_price('center') : 199;
-    PRICE.currency = 'ج.م';
+    PRICE.currency = 'جنيه';
     PRICE.note = 'مرة واحدة';
   } catch (e) { }
 

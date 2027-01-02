@@ -38,7 +38,7 @@
       saved: "اتحفظ", need_name: "اكتب الاسم الأول", confirm_del: "متأكد من الحذف؟",
       paid_toast: "الدفعة اتسجلت", renewed: "الاشتراك اتجدد", checked: "تم تسجيل الحضور", unchecked: "اتشال الحضور",
       demo_note: "البيانات كلها تجريبية ومحفوظة على الجهاز ده بس (localStorage). مفيش سيرفر ولا بيانات حقيقية.",
-      empty: "مفيش حاجة هنا", sessions: "حضور", egp: "ج.م", day: "يوم", days: "يوم", no_plan: "بدون اشتراك"
+      empty: "مفيش حاجة هنا", sessions: "حضور", egp: "جنيه", day: "يوم", days: "يوم", no_plan: "بدون اشتراك"
     },
     en: {
       app_title: "Gym manager", nav_today: "Today", nav_members: "Members", nav_money: "Payments", nav_settings: "Settings",

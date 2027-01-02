@@ -25,7 +25,7 @@ var LIC_WA_URL = 'https://wa.me/201041665487';
 var PRICE = { once: (function () {
   try { if (typeof ND_price === 'function') { var v = ND_price(LIC_PRODUCT); if (v) return v; } } catch (e) { }
   return 750;
-})(), currency: 'ج.م', note: 'مرة واحدة — مفيش اشتراك شهري' };
+})(), currency: 'جنيه', note: 'مرة واحدة — مفيش اشتراك شهري' };
 function priceLine() { return (typeof enNow === 'function' && enNow()) ? ('EGP ' + fmtNum(PRICE.once) + ' one-time, no monthly subscription') : (fmtNum(PRICE.once) + '\u00a0' + PRICE.currency + ' ' + PRICE.note); }
 function licWaBtn(label) { return '<a class="btn block" style="text-align:center;text-decoration:none" href="' + LIC_WA_URL + '" target="_blank" rel="noopener">' + (label || 'كلّمنا على واتساب') + '</a>'; }
 

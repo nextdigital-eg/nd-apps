@@ -55,7 +55,7 @@ window.I18N = {
     set_add_doctor: "إضافة دكتور", set_add_service: "إضافة خدمة", set_price: "السعر", set_min: "المدة",
     set_lang: "اللغة", set_saved: "اتحفظ", set_demo_note: "البيانات كلها تجريبية ومحفوظة على الجهاز ده بس (localStorage). مفيش سيرفر ومفيش بيانات حقيقية.",
     set_spec: "التخصص",
-    common_today: "النهاردة", common_tomorrow: "بكرة", common_yesterday: "امبارح", common_min: "د", common_egp: "ج.م",
+    common_today: "النهاردة", common_tomorrow: "بكرة", common_yesterday: "امبارح", common_min: "د", common_egp: "جنيه",
     common_close: "قفل", common_yes: "أيوه", common_no: "لأ", common_optional: "اختياري", common_patient: "المريض",
     common_doctor: "الدكتور", common_service: "الخدمة", common_price: "السعر", common_time: "الميعاد", common_date: "التاريخ",
     toast_saved: "اتحفظ", toast_booked: "تم الحجز", toast_checkin: "تم تسجيل الوصول", toast_started: "بدأ الكشف",

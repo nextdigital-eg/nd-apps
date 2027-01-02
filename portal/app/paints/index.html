@@ -150,7 +150,7 @@ footer{padding:26px 18px 30px;text-align:center;font-size:12px;color:var(--gray)
   var P = window.PORTAL || {}, apps = window.SECTOR_APPS || [], KEY = window.SECTOR_KEY || '';
   var feat = apps[0] || null;
   function wa(a){ return 'https://wa.me/' + P.wa + '?text=' + encodeURIComponent('السلام عليكم، عايز أجرب تطبيق إدارة ' + (a.noun || a.name) + ' مجانًا قبل الشراء'); }
-  function money(n){ return Number(n).toLocaleString('en-US') + ' ج.م'; }
+  function money(n){ return Number(n).toLocaleString('en-US') + ' جنيه'; }
   function go(slug){
     var el = document.getElementById('app-' + slug);
     if (!el) return;
