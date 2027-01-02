@@ -340,3 +340,20 @@ function photoFieldHTML(r) {
     });
   }, true);
 })();
+
+/* حالة التوصيل على البيع: في متغير مش في الـDOM — الشيت بيتعاد رسمه وبيضيع القيم */
+window.ND_DLV = window.ND_DLV || { on: false, cust: '', phone: '', addr: '', fee: 15 };
+document.addEventListener('change', function (e) {
+  if (!e.target || e.target.id !== 'f-dlv') return;
+  window.ND_DLV.on = !!e.target.checked;
+  var b = document.getElementById('dlv-box');
+  if (b) b.hidden = !e.target.checked;
+  try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { }
+}, true);
+document.addEventListener('input', function (e) {
+  var t = e.target; if (!t) return;
+  if (t.id === 'f-cname') window.ND_DLV.cust = t.value;
+  else if (t.id === 'f-cphone') window.ND_DLV.phone = String(t.value || '').replace(/[^\d+]/g, '');
+  else if (t.id === 'f-caddr') window.ND_DLV.addr = t.value;
+  else if (t.id === 'f-fee') { window.ND_DLV.fee = (typeof num === 'function' ? num(t.value) : Number(t.value)) || 0; try { if (typeof updSaleTotal === 'function') updSaleTotal(); } catch (e0) { } }
+}, true);
