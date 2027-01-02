@@ -55,6 +55,10 @@ function toast(msg, bad) {
   t.textContent = msg;
   t.className = 'toastbar' + (bad ? ' bad' : '');
   t.hidden = false;
+  try {
+    var r = t.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > (window.innerHeight || 0)) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } catch (e) { }
   clearTimeout(toast._t);
   toast._t = setTimeout(function () { t.hidden = true; }, 3200);
 }
