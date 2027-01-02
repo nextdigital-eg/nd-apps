@@ -1,0 +1,197 @@
+/* مدرسة برو — النواة: تخزين، أرقام عربية، أدوار، تنقّل */
+'use strict';
+
+var KEY = 'school.pro.v1';
+var DB = null;
+var SESSION = { role: 'admin', teacherId: 't1', studentId: 's1' };
+
+/* ---------- أرقام ---------- */
+var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+function ar(v) {
+  return String(v == null ? '' : v).replace(/\d/g, function (d) { return ARD[+d]; });
+}
+function normDigits(v) {
+  return String(v == null ? '' : v)
+    .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+}
+function num(v) { var n = Number(normDigits(v).replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
+function money(v) {
+  var n = Math.round(num(v) * 100) / 100;
+  var s = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
+  var parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+  return ar(parts.join('.')) + ' ج.م';
+}
+function pct(v) { return ar((Math.round(num(v) * 10) / 10).toString()) + '٪'; }
+/* التليفون لاتيني دايمًا (قاعدة هيام) */
+function phone(v) {
+  var s = normDigits(v).replace(/\D/g, '');
+  if (s.length === 11) return s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  return s;
+}
+function phoneHref(v) { return 'tel:+2' + normDigits(v).replace(/\D/g, ''); }
+function waHref(v, txt) {
+  var p = normDigits(v).replace(/\D/g, '');
+  if (p.indexOf('0') === 0) p = '2' + p;
+  return 'https://wa.me/' + p + (txt ? '?text=' + encodeURIComponent(txt) : '');
+}
+
+/* ---------- أدوات ---------- */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function initials(n) {
+  return String(n || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('');
+}
+function toast(msg, bad) {
+  var t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast' + (bad ? ' bad' : '');
+  t.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { t.hidden = true; }, 2600);
+}
+
+/* ---------- تخزين ---------- */
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { DB = JSON.parse(raw); }
+  } catch (e) { DB = null; }
+  if (!DB || !DB.school) { DB = seedData(); save(); }
+  if (!DB.roles) DB.roles = seedData().roles;
+  if (!DB.weights) DB.weights = { coursework: 20, exam: 80 };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
+  catch (e) { toast('الحفظ فشل: مساحة المتصفح مليانة', true); return false; }
+}
+function resetDemo() {
+  DB = seedData();
+  save();
+}
+
+/* ---------- استعلامات ---------- */
+function cls(id) { return DB.classes.filter(function (c) { return c.id === id; })[0] || { name: '—' }; }
+function subj(id) { return DB.subjects.filter(function (s) { return s.id === id; })[0] || { name: '—', max: 80 }; }
+function stu(id) { return DB.students.filter(function (s) { return s.id === id; })[0] || { name: '—' }; }
+function teacher(id) { return DB.teachers.filter(function (t) { return t.id === id; })[0] || null; }
+function classStudents(cid) { return DB.students.filter(function (s) { return s.classId === cid; }); }
+function exam(id) { return DB.exams.filter(function (e) { return e.id === id; })[0] || null; }
+function markOf(examId, studentId) {
+  return DB.marks.filter(function (m) { return m.examId === examId && m.studentId === studentId; })[0] || null;
+}
+function cwOf(studentId, subjectId, term) {
+  return DB.coursework.filter(function (c) {
+    return c.studentId === studentId && c.subject === subjectId && c.term === (term || DB.school.term);
+  })[0] || null;
+}
+
+/* ---------- الصلاحيات ---------- */
+function role() { return SESSION.role; }
+function isAdmin() { return role() === 'admin'; }
+function myTeacher() { return teacher(SESSION.teacherId) || DB.teachers[0]; }
+function visibleClasses() {
+  if (isAdmin()) return DB.classes;
+  if (role() === 'teacher') {
+    var t = myTeacher();
+    return DB.classes.filter(function (c) { return (t.classes || []).indexOf(c.id) >= 0; });
+  }
+  if (role() === 'parent') {
+    var s = stu(SESSION.studentId);
+    return DB.classes.filter(function (c) { return c.id === s.classId; });
+  }
+  return DB.classes;
+}
+function canEditMarks(e) {
+  if (isAdmin()) return true;
+  if (role() !== 'teacher') return false;
+  var t = myTeacher();
+  return t.subject === e.subject && (t.classes || []).indexOf(e.classId) >= 0;
+}
+
+/* ---------- حساب النتيجة ---------- */
+function cwTotal(cw) {
+  if (!cw) return 0;
+  return num(cw.participation) + num(cw.homework) + num(cw.behavior) + num(cw.quizzes);
+}
+/* درجة المادة = أعمال سنة (من ٢٠) + امتحان آخر الفصل (من ٨٠) */
+function subjectResult(studentId, subjectId, term) {
+  var s = stu(studentId);
+  var exams = DB.exams.filter(function (e) {
+    return e.subject === subjectId && e.classId === s.classId && e.term === (term || DB.school.term) && e.title.indexOf('آخر') >= 0;
+  });
+  var e = exams[0] || null;
+  var m = e ? markOf(e.id, studentId) : null;
+  var cw = cwOf(studentId, subjectId, term);
+  var cwScore = cwTotal(cw);
+  var examScore = m && !m.absent ? num(m.mark) : 0;
+  var total = cwScore + examScore;
+  return {
+    examId: e ? e.id : '',
+    examScore: examScore,
+    absent: !!(m && m.absent),
+    cwScore: cwScore,
+    total: total,
+    max: 100,
+    grade: gradeOf(total),
+    pass: total >= 50
+  };
+}
+function gradeOf(t) {
+  if (t >= 85) return 'ممتاز';
+  if (t >= 75) return 'جيد جدًا';
+  if (t >= 65) return 'جيد';
+  if (t >= 50) return 'مقبول';
+  return 'ضعيف';
+}
+function gradeTag(g) {
+  var c = g === 'ممتاز' || g === 'جيد جدًا' ? 'ok' : g === 'جيد' || g === 'مقبول' ? 'warn' : 'bad';
+  return '<span class="tag ' + c + '">' + esc(g) + '</span>';
+}
+function studentTotals(studentId, term) {
+  var total = 0, max = 0, failed = [];
+  DB.subjects.forEach(function (sub) {
+    var r = subjectResult(studentId, sub.id, term);
+    total += r.total; max += r.max;
+    if (!r.pass) failed.push(sub.name);
+  });
+  var p = max ? (total / max) * 100 : 0;
+  return { total: total, max: max, pct: p, failed: failed, grade: gradeOf(p), pass: p >= 50 && failed.length === 0 };
+}
+function classRanking(cid, term) {
+  var rows = classStudents(cid).map(function (s) {
+    var t = studentTotals(s.id, term);
+    return { student: s, total: t.total, pct: t.pct, grade: t.grade, pass: t.pass, failed: t.failed };
+  });
+  rows.sort(function (a, b) { return b.total - a.total; });
+  var rank = 0, prev = null, seen = 0;
+  rows.forEach(function (r) {
+    seen++;
+    if (prev === null || r.total !== prev) { rank = seen; prev = r.total; }
+    r.rank = rank;
+  });
+  return rows;
+}
+function classAvg(cid, term) {
+  var rows = classRanking(cid, term);
+  if (!rows.length) return 0;
+  return rows.reduce(function (a, r) { return a + r.pct; }, 0) / rows.length;
+}
+
+/* ---------- تنقّل ---------- */
+var ROUTES = ['home', 'students', 'control', 'results', 'settings'];
+function go(route) {
+  if (ROUTES.indexOf(route) < 0) route = 'home';
+  location.hash = '#/' + route;
+}
+function currentRoute() {
+  var h = (location.hash || '').replace(/^#\/?/, '');
+  return ROUTES.indexOf(h) >= 0 ? h : 'home';
+}
