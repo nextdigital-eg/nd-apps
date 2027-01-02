@@ -126,7 +126,7 @@ window.DOMAIN = {
     "inDays": 900
    },
    {
-    "name": "كمامة طبية ٥٠",
+    "name": "كمامة طبية 50",
      "unit": "كرتونة",
     "price": 120,
     "cost": 70,
@@ -135,7 +135,7 @@ window.DOMAIN = {
     "inDays": 500
    },
    {
-    "name": "قفازات لاتكس ١٠٠",
+    "name": "قفازات لاتكس 100",
      "unit": "علبة",
     "price": 180,
     "cost": 110,
@@ -248,7 +248,7 @@ window.DOMAIN = {
   "mods": {
    "batches": [
     {
-     "name": "سرنجات ٥ مل",
+     "name": "سرنجات 5 مل",
      "batch": "S-2201",
      "exp": "2028-01-01",
      "supplier": "المستلزمات الطبية",
@@ -268,7 +268,7 @@ window.DOMAIN = {
      "price": 20
     },
     {
-     "name": "كحول ٧٠٪",
+     "name": "كحول 70٪",
      "batch": "A-77",
      "exp": "2026-12-31",
      "supplier": "شركة المعقمات",
@@ -313,7 +313,7 @@ window.DOMAIN = {
    ],
    "waste": [
     {
-     "name": "كحول ٧٠٪",
+     "name": "كحول 70٪",
      "reason": "انتهاء صلاحية",
      "qty": 2,
      "cost": 90,

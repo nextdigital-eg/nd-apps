@@ -136,7 +136,7 @@ window.DOMAIN = {
     "min": 6
    },
    {
-    "name": "مياه ٦٠٠ مل",
+    "name": "مياه 600 مل",
     "price": 10,
     "cost": 5,
     "qty": 80,

@@ -93,7 +93,7 @@ window.DOMAIN = {
   {"name": "دقيق فاخر كيلو", "price": 26, "cost": 21, "qty": 40, "min": 12, "inDays": 300, "barcode": "622001000108", "batch": "B-2026-209", "img": "../../assets/food/market/flour.jpg"},
   {"name": "عدس أصفر كيلو", "price": 48, "cost": 40, "qty": 35, "min": 10, "inDays": 300, "barcode": "622001000109", "batch": "B-2026-210", "img": "../../assets/food/market/lentils.jpg"},
   {"name": "مياه معدنية ١.٥ لتر", "price": 9, "cost": 6, "qty": 120, "min": 36, "inDays": 300, "barcode": "622001000110", "batch": "B-2026-211", "img": "../../assets/food/market/water.jpg"},
-  {"name": "صلصة طماطم ٣٢٠ جم", "price": 22, "cost": 17, "qty": 50, "min": 15, "inDays": 300, "barcode": "622001000111", "batch": "B-2026-212", "img": "../../assets/food/market/tomato.jpg"}
+  {"name": "طماطم طازة كيلو", "price": 22, "cost": 17, "qty": 50, "min": 15, "inDays": 300, "barcode": "622001000111", "batch": "B-2026-212", "img": "../../assets/food/market/tomato.jpg"}
  ],
  "payments": [
   {

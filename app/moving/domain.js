@@ -184,13 +184,13 @@ window.DOMAIN = {
    ],
    "fleet": [
     {
-     "name": "جامبو ١",
+     "name": "جامبو 1",
      "plate": "أ ب ج 456",
      "driver": "صابر",
      "capacity": 8
     },
     {
-     "name": "جامبو ٢",
+     "name": "جامبو 2",
      "plate": "د هـ و 789",
      "driver": "رجب",
      "capacity": 10

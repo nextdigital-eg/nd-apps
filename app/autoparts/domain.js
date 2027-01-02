@@ -177,7 +177,7 @@ window.DOMAIN = {
     "wholesale": 357
    },
    {
-    "name": "بطارية ٧٠ أمبير",
+    "name": "بطارية 70 أمبير",
     "car": "متعدد",
     "oem": "70AH",
     "price": 2600,

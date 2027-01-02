@@ -23,10 +23,10 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
 .bio{font-size:14px;color:#334155;background:#f8fafc;border:1px solid #e2e8ee;border-radius:14px;padding:12px 14px}
 .course{display:flex;align-items:center;gap:12px;border:1px solid #e2e8ee;border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .course .ic{width:44px;height:44px;border-radius:13px;background:var(--soft);color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
-.course .g{flex:1;min-width:0}
+.course .g{flex:1;min-width:0;overflow-wrap:anywhere}
 .course .t{font-weight:800;font-size:14.5px}
 .course .s{font-size:12.5px;color:#5b6b7c}
-.course .p{font-weight:800;font-size:13.5px;color:var(--brand-d);white-space:nowrap}
+.course .p{font-weight:800;font-size:13.5px;color:var(--brand-d);white-space:nowrap;margin-top:3px}
 .cta{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin:6px 18px 18px;font-size:15px}
 .cta.alt{background:var(--brand)}
 .foot{text-align:center;font-size:11.5px;color:#64748b;padding:0 18px 26px}
@@ -86,8 +86,9 @@ body{background:#f4f7fb;color:#0f172a;font-family:"Segoe UI","Noto Kufi Arabic",
   if (!d.k || !d.k.length) h += '<div class="empty">لسه مفيش كورسات منشورة</div>';
   (d.k || []).forEach(function (k) {
     h += '<div class="course"><div class="ic">' + esc((k.t || '').slice(0, 2)) + '</div>'
-      + '<div class="g"><div class="t">' + esc(k.t) + '</div><div class="s">' + esc(k.s || '') + (k.n ? ' · ' + ar(k.n) + ' ' + studentsWord(k.n) : '') + '</div></div>'
-      + '<div class="p">' + (k.p ? ar(k.p) + ' جنيه' : '') + '</div></div>';
+      + '<div class="g"><div class="t">' + esc(k.t) + '</div>'
+      + '<div class="s">' + esc(k.s || '') + (k.n ? '<span style="white-space:nowrap"> · ' + ar(k.n) + ' ' + studentsWord(k.n) + '</span>' : '') + '</div>'
+      + '<div class="p">' + (k.p ? ar(k.p) + ' جنيه' : '') + '</div></div></div>';
   });
   h += '</div>';
   h += '<a class="cta" target="_blank" rel="noopener" href="' + wa + '">احجز مكانك على واتساب</a>';

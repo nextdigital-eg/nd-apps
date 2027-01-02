@@ -86,21 +86,21 @@ window.DOMAIN = {
  "seed": {
   "records": [
    {
-    "name": "كنبة ٣ مقعد",
+    "name": "كنبة 3 مقعد",
     "price": 8500,
     "cost": 6200,
     "qty": 4,
     "min": 2
    },
    {
-    "name": "سرير خشب ١٨٠",
+    "name": "سرير خشب 180",
     "price": 7000,
     "cost": 5100,
     "qty": 3,
     "min": 2
    },
    {
-    "name": "دولاب ٣ ضلفة",
+    "name": "دولاب 3 ضلفة",
     "price": 9500,
     "cost": 7000,
     "qty": 2,
@@ -121,7 +121,7 @@ window.DOMAIN = {
     "min": 3
    },
    {
-    "name": "مرتبة ١٦٠",
+    "name": "مرتبة 160",
     "price": 4500,
     "cost": 3200,
     "qty": 6,
