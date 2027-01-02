@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F7F3EE">
+<title>لوحة دار بوهيم</title>
+<style>
+:root{--ink:#1B1A18;--soft:#4A443C;--muted:#7C7268;--line:#E6DDD1;--ivory:#F7F3EE;--paper:#FFFCF8;--brand:#8a5a3b;--ok:#2e7d4f;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:rgba(247,243,238,.96);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;flex:1}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--brand)}
+.wrap{padding:16px;max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 16px 0;max-width:760px;margin:0 auto}
+.tabs button{flex:1;padding:11px 6px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+button.primary{width:100%;padding:14px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:15px;cursor:pointer;margin-top:12px}
+button.ghost{padding:10px 14px;border:1px solid var(--line);background:transparent;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+button.danger{border-color:#e7c3c0;color:var(--bad)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#EDE5DA;border:1px solid var(--line)}
+.prod{display:grid;grid-template-columns:96px 1fr;gap:12px}
+.hint{font-size:12px;color:var(--muted)}
+.msg{font-size:13px;padding:10px 12px;border-radius:8px;margin-top:10px}
+.msg.ok{background:#e8f3ec;color:var(--ok)}.msg.err{background:#fbeceb;color:var(--bad)}
+.order{border-bottom:1px solid var(--line);padding:10px 0}.order:last-child{border-bottom:0}
+.order .t{font-size:12px;color:var(--muted)}.order .i{font-size:14px}
+#login{max-width:380px;margin:12vh auto;padding:0 18px}
+.pin{font-size:26px;letter-spacing:10px;text-align:center;padding:14px}
+.banner{background:#fff4d6;border:1px solid #eadfae;color:#6b5a20;font-size:13px;padding:10px 12px;border-radius:8px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="dot"></span><strong>لوحة دار بوهيم</strong></div>
+    <p class="hint">ادخلي رقم الـPIN للدخول.</p>
+    <input id="pin" class="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••">
+    <button class="primary" id="loginBtn">دخول</button>
+    <div id="loginMsg"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header><span class="dot"></span><h1>لوحة دار بوهيم</h1><button class="ghost" id="logout">خروج</button></header>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="products" aria-selected="true">الأصناف</button>
+    <button role="tab" data-tab="orders" aria-selected="false">الأوردرات</button>
+    <button role="tab" data-tab="settings" aria-selected="false">الإعدادات</button>
+  </div>
+  <div class="wrap">
+    <div id="apiWarn" class="banner" hidden>الـAPI مش متوصل لسه — اللوحة بتعرض الشكل بس، والحفظ مش هيشتغل.</div>
+    <section id="tab-products">
+      <div id="prodList"></div>
+      <button class="ghost" id="addProd" style="width:100%;margin-top:6px">+ أضيفي حقيبة</button>
+      <button class="primary" id="saveStore">حفظ التعديلات</button>
+      <div id="storeMsg"></div>
+    </section>
+    <section id="tab-orders" hidden><div class="card" id="orderList">—</div></section>
+    <section id="tab-settings" hidden><div class="card" id="settingsForm"></div><button class="primary" id="saveSettings">حفظ الإعدادات</button><div id="settingsMsg"></div></section>
+  </div>
+</div>
+
+<script>
+/* ====== إعدادات الاتصال بالـAPI (مشروع nd-shops) ====== */
+var CFG = {
+  api: '',                    // مثال: 'https://nd-shops.pages.dev'
+  slug: 'darboheme',
+  endpoints: {
+    login:    '/api/shop/{slug}/login',
+    data:     '/api/shop/{slug}/admin',
+    products: '/api/shop/{slug}/admin/products',
+    settings: '/api/shop/{slug}/admin/settings',
+    orders:   '/api/shop/{slug}/admin/orders',
+    image:    '/api/shop/{slug}/admin/image'
+  }
+};
+function ep(name){ return CFG.api + CFG.endpoints[name].replace('{slug}', CFG.slug); }
+/* ==================================================== */
+
+var TOKEN = localStorage.getItem('db_admin_token') || '';
+var STATE = { settings: {}, products: [] };
+function el(tag, attrs, html){ var e=document.createElement(tag); if(attrs){for(var k in attrs){ if(k==='class') e.className=attrs[k]; else e.setAttribute(k, attrs[k]); }} if(html!=null) e.innerHTML=html; return e; }
+function api(path, opts){
+  opts=opts||{}; opts.headers=opts.headers||{};
+  if(TOKEN) opts.headers['authorization']='Bearer '+TOKEN;
+  return fetch(path, opts).then(function(r){ return r.text().then(function(t){ var j={}; try{ j=JSON.parse(t); }catch(e){} if(!r.ok){ var er=new Error(j.error||('HTTP '+r.status)); er.status=r.status; er.body=j; throw er; } return j; }); });
+}
+function msg(id, text, ok){ var m=document.getElementById(id); if(!m) return; m.className='msg '+(ok?'ok':'err'); m.textContent=text; setTimeout(function(){ m.textContent=''; m.className=''; }, 4000); }
+function show(which){ document.getElementById('login').hidden = which!=='login'; document.getElementById('app').hidden = which!=='app'; }
+
+document.getElementById('loginBtn').addEventListener('click', function(){
+  var pin=(document.getElementById('pin').value||'').trim();
+  if(!/^\d{4,8}$/.test(pin)){ msg('loginMsg','PIN من ٤ لـ٨ أرقام',false); return; }
+  if(!CFG.api){ msg('loginMsg','الـAPI مش متوصل لسه.',false); return; }
+  api(ep('login'), { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ pin:pin }) })
+    .then(function(j){ TOKEN=j.token; localStorage.setItem('db_admin_token',TOKEN); show('app'); loadStore(); })
+    .catch(function(e){ msg('loginMsg', e.message==='wrong_pin'?'PIN غلط':'تعذّر الدخول: '+e.message, false); });
+});
+document.getElementById('pin').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('loginBtn').click(); });
+document.getElementById('logout').addEventListener('click', function(){ localStorage.removeItem('db_admin_token'); TOKEN=''; show('login'); });
+
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+  b.addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.setAttribute('aria-selected', String(x===b)); });
+    ['products','orders','settings'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.dataset.tab); });
+    if(b.dataset.tab==='orders') loadOrders();
+  });
+});
+
+function loadStore(){
+  document.getElementById('apiWarn').hidden = !!CFG.api;
+  if(!CFG.api){ renderProducts(); renderSettings(); return; }
+  api(ep('data')).then(function(s){ STATE={ settings:s.settings||{}, products:s.products||[] }; renderProducts(); renderSettings(); })
+    .catch(function(e){ if(e.status===401){ localStorage.removeItem('db_admin_token'); TOKEN=''; show('login'); } else msg('storeMsg','تعذّر التحميل: '+e.message,false); });
+}
+function loadOrders(){
+  var box=document.getElementById('orderList');
+  if(!CFG.api){ box.textContent='الـAPI مش متوصل لسه.'; return; }
+  api(ep('orders')).then(function(j){ renderOrders(j.orders||[]); }).catch(function(e){ box.textContent='تعذّر التحميل: '+e.message; });
+}
+function field(label, value, oninput, type){
+  var w=el('div'); w.appendChild(el('label',null,label));
+  var i=el(type==='textarea'?'textarea':'input'); if(type!=='textarea') i.type=type||'text';
+  if(type==='number') i.setAttribute('inputmode','numeric');
+  i.value=value==null?'':value; i.addEventListener('input', function(){ oninput(i.value); });
+  w.appendChild(i); return w;
+}
+function imgSrc(p){ var s=p.img||''; if(s && !/^(data:|https?:|\/)/.test(s)) s='https://apps.omnexeg.com/app/bags/dar-boheme/'+s; return s; }
+function renderProducts(){
+  var box=document.getElementById('prodList'); box.textContent='';
+  STATE.products.forEach(function(p, idx){
+    var card=el('div',{class:'card'}), top=el('div',{class:'prod'});
+    var img=el('img',{class:'thumb',src:imgSrc(p),alt:p.name||''});
+    var right=el('div');
+    right.appendChild(field('الاسم', p.name, function(v){ p.name=v; }));
+    right.appendChild(field('السعر', p.price, function(v){ p.price=Number(v)||0; }, 'number'));
+    top.appendChild(img); top.appendChild(right); card.appendChild(top);
+    card.appendChild(field('اللون', p.color, function(v){ p.color=v; }));
+    card.appendChild(field('المقاسات (بفاصلة)', (p.sizes||[]).join(', '), function(v){ p.sizes=v.split(',').map(function(s){return s.trim();}).filter(Boolean); }));
+    card.appendChild(field('الوصف', p.desc, function(v){ p.desc=v; }, 'textarea'));
+    var row=el('div',{class:'row'});
+    var up=el('div'); up.appendChild(el('label',null,'صورة الحقيبة'));
+    var file=el('input'); file.type='file'; file.accept='image/*'; file.setAttribute('capture','environment');
+    file.addEventListener('change', function(){
+      if(!file.files || !file.files[0]) return;
+      msg('storeMsg','جارٍ رفع الصورة…', true);
+      compress(file.files[0]).then(function(blob){
+        if(!CFG.api) throw new Error('الـAPI مش متوصل');
+        return fetch(ep('image'), { method:'POST', headers:{ 'content-type':'image/jpeg', 'authorization':'Bearer '+TOKEN }, body:blob });
+      }).then(function(r){ return r.json(); }).then(function(j){
+        var url = j.url || j.path || j.dataUrl;
+        if(!url) throw new Error(j.error||'فشل الرفع');
+        p.img=url; img.src=imgSrc(p); msg('storeMsg','الصورة اترفعت. اضغطي حفظ.',true);
+      }).catch(function(e){ msg('storeMsg','فشل رفع الصورة: '+e.message,false); });
+    });
+    up.appendChild(file); row.appendChild(up);
+    var del=el('div'); del.appendChild(el('label',null,'حذف'));
+    var db=el('button',{class:'ghost danger'},'حذف الحقيبة');
+    db.addEventListener('click', function(){ if(confirm('تحذف '+p.name+'؟')){ STATE.products.splice(idx,1); renderProducts(); } });
+    del.appendChild(db); row.appendChild(del); card.appendChild(row);
+    box.appendChild(card);
+  });
+}
+function compress(file){
+  return new Promise(function(res){
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      var max=1000, w=img.width, h=img.height;
+      if(w>h && w>max){ h=Math.round(h*max/w); w=max; } else if(h>=w && h>max){ w=Math.round(w*max/h); h=max; }
+      var c=document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      c.toBlob(function(b){ URL.revokeObjectURL(url); res(b||file); },'image/jpeg',0.8);
+    };
+    img.onerror=function(){ res(file); };
+    img.src=url;
+  });
+}
+document.getElementById('addProd').addEventListener('click', function(){
+  STATE.products.push({ id:'p'+Date.now().toString(36), name:'', price:160, color:'', sizes:['مقاس واحد'], img:'', desc:'', available:true });
+  renderProducts();
+});
+document.getElementById('saveStore').addEventListener('click', function(){
+  if(!CFG.api){ msg('storeMsg','الـAPI مش متوصل لسه — مفيش حفظ.',false); return; }
+  api(ep('products'), { method:'PUT', headers:{'content-type':'application/json'}, body:JSON.stringify({ products: STATE.products }) })
+    .then(function(){ msg('storeMsg','اتحفظ. التغيير ظاهر في المتجر فورًا.',true); })
+    .catch(function(e){ msg('storeMsg','تعذّر الحفظ: '+e.message,false); });
+});
+function renderSettings(){
+  var box=document.getElementById('settingsForm'); box.textContent='';
+  var s=STATE.settings||{};
+  box.appendChild(field('اسم المتجر', s.name, function(v){ s.name=v; }));
+  box.appendChild(field('الاسم اللاتيني', s.latin, function(v){ s.latin=v; }));
+  box.appendChild(field('العنوان الفرعي', s.sub, function(v){ s.sub=v; }));
+  box.appendChild(field('رقم واتساب (أرقام فقط، بكود الدولة)', s.whatsapp, function(v){ s.whatsapp=v.replace(/[^0-9]/g,''); }));
+  box.appendChild(field('العملة', s.currency, function(v){ s.currency=v; }));
+  box.appendChild(field('لون اللوجو (#hex)', s.logoColor, function(v){ s.logoColor=v; }));
+  box.appendChild(el('p',{class:'hint'},'رقم واتساب: اكتبي رقم البراند بصيغة دولية بدون + أو مسافات، مثال 2126XXXXXXXX. لو فاضي، أزرار واتساب بتفتح واتساب من غير رقم محدد.'));
+}
+document.getElementById('saveSettings').addEventListener('click', function(){
+  if(!CFG.api){ msg('settingsMsg','الـAPI مش متوصل لسه — مفيش حفظ.',false); return; }
+  api(ep('settings'), { method:'PUT', headers:{'content-type':'application/json'}, body:JSON.stringify({ settings: STATE.settings }) })
+    .then(function(){ msg('settingsMsg','اتحفظ.',true); })
+    .catch(function(e){ msg('settingsMsg','تعذّر الحفظ: '+e.message,false); });
+});
+function renderOrders(list){
+  var box=document.getElementById('orderList'); box.textContent='';
+  if(!list.length){ box.appendChild(el('p',{class:'hint'},'مفيش أوردرات لسه.')); return; }
+  list.forEach(function(o){
+    var d=el('div',{class:'order'});
+    var t=new Date(o.at || o.created_at || Date.now());
+    d.appendChild(el('div',{class:'t'}, t.toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}) + ' · ' + (o.id||'')));
+    (o.items||[]).forEach(function(it){
+      var line=el('div',{class:'i'});
+      line.appendChild(document.createTextNode((it.name||'')+' — '+(it.color||'')+' — '+(it.size||'')+' — '));
+      line.appendChild(el('span',{dir:'ltr'}, ((it.qty>1? it.qty+' × ':'') + it.price)));
+      d.appendChild(line);
+    });
+    var tot=el('div',{class:'i'}); tot.appendChild(document.createTextNode('الإجمالي: ')); tot.appendChild(el('strong',{dir:'ltr'}, String(o.total||0))); d.appendChild(tot);
+    box.appendChild(d);
+  });
+}
+
+if(TOKEN){ show('app'); loadStore(); } else { show('login'); }
+</script>
+</body>
+</html>
